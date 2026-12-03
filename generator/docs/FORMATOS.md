@@ -44,10 +44,25 @@ Las curvas (Gait, IK de 2 huesos, mezcla de poses, transiciones) están en `anim
 el C++ debe replicar las fórmulas de `anim/common.py`, `biped.py`, `quadruped.py`, `tree.py`, `machine.py`.
 
 ## 2. Arquetipo
-`{"archetype": "humanoid|pig|dog|cat|tree|chair", "params": {...}}` es un asset válido (se expande con
+`{"archetype": "humanoid|pig|dog|cat|tree|item|chair", "params": {...}}` es un asset válido (se expande con
 `archetypes.build`). Los parámetros por defecto y sus rangos estadísticos están en `archetypes.py`
 (`defaults`, `sample`). **Orden de muestreo** = orden de evaluación de `sample()` en el código fuente
 (humanoid: hat, height, head, build, legs, skin, hair, hair_style, shirt, pants, shoes, hat_color, backpack, beard).
+
+### Esquema de parámetros (`schema.py`)
+Lista JSON por arquetipo (`python -m generator schema <arq>` / `pm_archetype_schema`), indentada con 1 espacio,
+`ensure_ascii=false`, salida idéntica en Python y C++:
+`{"id","label_es","type":"float|int|bool|enum","min","max","step","default","options":[{"id","label_es"}],"group"}`
+(`min/max/step` = null en bool/enum; `options` = [] salvo enum). Normalización (`normalize`): se conservan solo
+claves del esquema, floats/ints recortados a [min,max] (int redondeado), bool por veracidad, enum inválido -> default;
+los parámetros ausentes toman el default. Los sliders continuos están normalizados alrededor de 1.0 (o de 0..1 para
+`muscle`, `belly`, `lean`, `wind`). Los muestreadores (`sample`) usan el mismo orden PRNG que `archetypes.py`.
+Efecto en animación: la gordura/`build`/`belly` acortan la zancada y aumentan el rebote; `legs`/`leg_len` alargan la
+zancada; `foot` alarga talón/punta (ángulos de pivote 10/18 grados máx.).
+
+### Objetos (`item`) y modo icono
+`item` acepta `kind` (`sword axe potion chest coin shield bow`), `size length width style metal trim wood accent`.
+El asset guarda `icon_roll` (grados; giro de cámara en su eje de visión) que `Camera(roll=...)` aplica a `right/up`.
 
 ### PRNG determinista (semillas)
 PCG32 XSH-RR hecho a mano (`archetypes.PCG32`), nunca `random`/numpy:
@@ -69,6 +84,10 @@ Los valores continuos se redondean a 3 decimales con `round` (mitad a par de Pyt
 - Direcciones (azimut `a` en grados): 8 = down 0, down_right -45, right -90, up_right -135, up 180, up_left 135, left 90,
   down_left 45 (en ese orden de filas); 4 (legado) = down, up, left, right; 1 = down; N = `dir{i}`, `a=-360·i/N`.
 - Anclaje: `(size/2, round(size·0.84))`; si pitch >= 75°, `(size/2, size/2)`.
+- Ajuste `fit`: `"frame"` (por defecto: `ppu = size·0.78 / fit`) o `"bounds"` (icono): `ppu = size·fill / max(w,h)` con
+  `w,h` de la caja proyectada analítica del reposo; `ppu` y ancla se redondean a 5 decimales; `fill` 0.85.
+- Preset `icon`: size 32, rpg34, 1 dirección, sin sombra, `fit: bounds`, `fill` 0.85, `roll` desde `icon_roll`.
+  `roll` también se acepta como opción (`--roll`, clave JSON `roll`).
 - Preset `paradice`: size 32, rpg34, 8 dirs, frames idle 4 / walk 6 / run 6, fps 4/8/12, orden de filas del sheet
   combinado walk, idle, run, transiciones; sombra RGBA (60,56,66,90) núcleo y (60,56,66,48) borde.
 - Render: supersampling 4x, ray casting analítico (`primitives.py`), bandas toon por `n·L`

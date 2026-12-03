@@ -8,7 +8,7 @@
   "name": "rpg34",
   "pitch_deg": 40.0,
   "yaw_offset_deg": 0.0,
-  "pixels_per_unit": 23.5472,
+  "pixels_per_unit": 27.486,
   "mirrored_dirs": false
  },
  "frame": {
@@ -91,8 +91,8 @@
     "left": 6,
     "down_left": 7
    },
-   "speed_px_per_s": 16.018,
-   "stride_px": 9.611
+   "speed_px_per_s": 21.339,
+   "stride_px": 12.803
   },
   "walk_to_run": {
    "frames": 3,
@@ -133,11 +133,11 @@
  "palette": [
   "#1a1218",
   "#1c1218",
-  "#1e1f35",
+  "#1e203a",
   "#1f2f5a",
-  "#271918",
-  "#2a1918",
-  "#2b1a18",
+  "#281918",
+  "#2b1918",
+  "#2c1b18",
   "#32508a",
   "#33221a",
   "#3a2218",
@@ -145,9 +145,9 @@
   "#4f78b8",
   "#503a2a",
   "#5a3822",
-  "#5c332e",
   "#5e3b25",
   "#6e5238",
+  "#713f36",
   "#7d5230",
   "#835638",
   "#83a6dc",

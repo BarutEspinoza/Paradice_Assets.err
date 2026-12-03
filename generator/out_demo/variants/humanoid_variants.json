@@ -3,10 +3,10 @@
   "index": 0,
   "seed": 1000,
   "params": {
-   "height": 0.95,
-   "head": 1.201,
+   "height": 0.965,
+   "head": 1.101,
    "build": 1.113,
-   "legs": 1.072,
+   "legs": 1.08,
    "skin": "skin_2",
    "hair": "hair_blond",
    "hair_style": "tuft",
@@ -16,17 +16,25 @@
    "hat": "none",
    "hat_color": "cloth_purple",
    "backpack": true,
-   "beard": false
+   "beard": false,
+   "muscle": 0.219,
+   "belly": 0.0,
+   "shoulders": 0.987,
+   "torso_len": 1.06,
+   "arm_len": 1.036,
+   "hand": 1.235,
+   "foot": 1.056,
+   "neck": 0.323
   }
  },
  {
   "index": 1,
   "seed": 1001,
   "params": {
-   "height": 0.924,
-   "head": 1.177,
+   "height": 0.942,
+   "head": 1.077,
    "build": 1.074,
-   "legs": 0.854,
+   "legs": 0.883,
    "skin": "skin_2",
    "hair": "hair_blond",
    "hair_style": "tuft",
@@ -36,17 +44,25 @@
    "hat": "straw",
    "hat_color": "cloth_teal",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.173,
+   "belly": 0.0,
+   "shoulders": 0.965,
+   "torso_len": 1.007,
+   "arm_len": 1.131,
+   "hand": 0.899,
+   "foot": 0.871,
+   "neck": 0.314
   }
  },
  {
   "index": 2,
   "seed": 1002,
   "params": {
-   "height": 0.994,
-   "head": 1.183,
+   "height": 1.005,
+   "head": 1.083,
    "build": 1.129,
-   "legs": 0.97,
+   "legs": 0.988,
    "skin": "skin_1",
    "hair": "hair_brown",
    "hair_style": "bald",
@@ -56,17 +72,25 @@
    "hat": "cap",
    "hat_color": "cloth_green",
    "backpack": true,
-   "beard": false
+   "beard": false,
+   "muscle": 0.371,
+   "belly": 0.337,
+   "shoulders": 0.998,
+   "torso_len": 1.049,
+   "arm_len": 1.017,
+   "hand": 0.979,
+   "foot": 1.063,
+   "neck": 0.158
   }
  },
  {
   "index": 3,
   "seed": 1003,
   "params": {
-   "height": 0.945,
-   "head": 1.06,
+   "height": 0.961,
+   "head": 0.96,
    "build": 1.188,
-   "legs": 0.944,
+   "legs": 0.964,
    "skin": "skin_2",
    "hair": "hair_grey",
    "hair_style": "tuft",
@@ -76,17 +100,25 @@
    "hat": "none",
    "hat_color": "cloth_teal",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.576,
+   "belly": 0.0,
+   "shoulders": 1.077,
+   "torso_len": 1.148,
+   "arm_len": 1.064,
+   "hand": 0.95,
+   "foot": 0.997,
+   "neck": 0.133
   }
  },
  {
   "index": 4,
   "seed": 1004,
   "params": {
-   "height": 0.926,
-   "head": 1.17,
+   "height": 0.943,
+   "head": 1.07,
    "build": 1.164,
-   "legs": 1.077,
+   "legs": 1.084,
    "skin": "skin_1",
    "hair": "hair_blond",
    "hair_style": "short",
@@ -96,17 +128,25 @@
    "hat": "hood",
    "hat_color": "cloth_purple",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.272,
+   "belly": 0.0,
+   "shoulders": 0.982,
+   "torso_len": 0.966,
+   "arm_len": 1.121,
+   "hand": 0.975,
+   "foot": 0.891,
+   "neck": 0.277
   }
  },
  {
   "index": 5,
   "seed": 1005,
   "params": {
-   "height": 0.934,
-   "head": 1.066,
+   "height": 0.951,
+   "head": 0.966,
    "build": 0.977,
-   "legs": 1.107,
+   "legs": 1.111,
    "skin": "skin_3",
    "hair": "hair_blond",
    "hair_style": "tuft",
@@ -116,17 +156,25 @@
    "hat": "none",
    "hat_color": "cloth_ochre",
    "backpack": false,
-   "beard": true
+   "beard": true,
+   "muscle": 0.001,
+   "belly": 0.0,
+   "shoulders": 0.937,
+   "torso_len": 1.063,
+   "arm_len": 1.067,
+   "hand": 1.139,
+   "foot": 0.866,
+   "neck": 0.307
   }
  },
  {
   "index": 6,
   "seed": 1006,
   "params": {
-   "height": 1.09,
-   "head": 1.107,
+   "height": 1.091,
+   "head": 1.007,
    "build": 0.975,
-   "legs": 1.015,
+   "legs": 1.029,
    "skin": "skin_4",
    "hair": "hair_blond",
    "hair_style": "short",
@@ -136,17 +184,25 @@
    "hat": "none",
    "hat_color": "cloth_green",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.211,
+   "belly": 0.25,
+   "shoulders": 0.936,
+   "torso_len": 0.943,
+   "arm_len": 0.946,
+   "hand": 0.95,
+   "foot": 0.928,
+   "neck": 0.206
   }
  },
  {
   "index": 7,
   "seed": 1007,
   "params": {
-   "height": 1.03,
-   "head": 1.216,
+   "height": 1.037,
+   "head": 1.116,
    "build": 0.934,
-   "legs": 1.13,
+   "legs": 1.132,
    "skin": "skin_2",
    "hair": "hair_brown",
    "hair_style": "tuft",
@@ -156,17 +212,25 @@
    "hat": "straw",
    "hat_color": "cloth_purple",
    "backpack": true,
-   "beard": false
+   "beard": false,
+   "muscle": 0.527,
+   "belly": 0.0,
+   "shoulders": 0.943,
+   "torso_len": 1.074,
+   "arm_len": 1.13,
+   "hand": 0.997,
+   "foot": 1.058,
+   "neck": 0.16
   }
  },
  {
   "index": 8,
   "seed": 1008,
   "params": {
-   "height": 0.903,
-   "head": 1.016,
+   "height": 0.923,
+   "head": 0.916,
    "build": 1.179,
-   "legs": 0.931,
+   "legs": 0.953,
    "skin": "skin_2",
    "hair": "hair_grey",
    "hair_style": "bald",
@@ -176,17 +240,25 @@
    "hat": "none",
    "hat_color": "cloth_green",
    "backpack": true,
-   "beard": false
+   "beard": false,
+   "muscle": 0.384,
+   "belly": 0.301,
+   "shoulders": 1.194,
+   "torso_len": 1.098,
+   "arm_len": 0.987,
+   "hand": 0.961,
+   "foot": 0.95,
+   "neck": 0.302
   }
  },
  {
   "index": 9,
   "seed": 1009,
   "params": {
-   "height": 0.914,
-   "head": 1.167,
+   "height": 0.933,
+   "head": 1.067,
    "build": 1.023,
-   "legs": 0.892,
+   "legs": 0.918,
    "skin": "skin_4",
    "hair": "hair_blond",
    "hair_style": "tuft",
@@ -196,17 +268,25 @@
    "hat": "none",
    "hat_color": "cloth_ochre",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.242,
+   "belly": 0.0,
+   "shoulders": 0.998,
+   "torso_len": 1.08,
+   "arm_len": 1.053,
+   "hand": 1.049,
+   "foot": 1.241,
+   "neck": 0.152
   }
  },
  {
   "index": 10,
   "seed": 1010,
   "params": {
-   "height": 0.942,
-   "head": 1.123,
+   "height": 0.958,
+   "head": 1.023,
    "build": 1.26,
-   "legs": 0.856,
+   "legs": 0.885,
    "skin": "skin_2",
    "hair": "hair_brown",
    "hair_style": "bald",
@@ -216,17 +296,25 @@
    "hat": "none",
    "hat_color": "cloth_red",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.512,
+   "belly": 0.0,
+   "shoulders": 1.105,
+   "torso_len": 1.127,
+   "arm_len": 1.115,
+   "hand": 0.874,
+   "foot": 1.116,
+   "neck": 0.124
   }
  },
  {
   "index": 11,
   "seed": 1011,
   "params": {
-   "height": 1.026,
-   "head": 1.028,
+   "height": 1.033,
+   "head": 0.928,
    "build": 0.936,
-   "legs": 0.99,
+   "legs": 1.006,
    "skin": "skin_3",
    "hair": "hair_red",
    "hair_style": "short",
@@ -236,17 +324,25 @@
    "hat": "cap",
    "hat_color": "cloth_green",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.186,
+   "belly": 0.016,
+   "shoulders": 0.993,
+   "torso_len": 0.95,
+   "arm_len": 1.111,
+   "hand": 1.175,
+   "foot": 0.936,
+   "neck": 0.271
   }
  },
  {
   "index": 12,
   "seed": 1012,
   "params": {
-   "height": 0.938,
-   "head": 1.02,
+   "height": 0.954,
+   "head": 0.92,
    "build": 0.91,
-   "legs": 0.953,
+   "legs": 0.973,
    "skin": "skin_1",
    "hair": "hair_blond",
    "hair_style": "tuft",
@@ -256,17 +352,25 @@
    "hat": "cap",
    "hat_color": "cloth_teal",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.398,
+   "belly": 0.0,
+   "shoulders": 1.094,
+   "torso_len": 1.115,
+   "arm_len": 1.018,
+   "hand": 1.246,
+   "foot": 1.103,
+   "neck": 0.358
   }
  },
  {
   "index": 13,
   "seed": 1013,
   "params": {
-   "height": 0.932,
-   "head": 1.131,
+   "height": 0.948,
+   "head": 1.031,
    "build": 1.271,
-   "legs": 0.982,
+   "legs": 0.999,
    "skin": "skin_2",
    "hair": "hair_brown",
    "hair_style": "tuft",
@@ -276,17 +380,25 @@
    "hat": "none",
    "hat_color": "cloth_linen",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.493,
+   "belly": 0.299,
+   "shoulders": 1.173,
+   "torso_len": 1.083,
+   "arm_len": 0.994,
+   "hand": 1.017,
+   "foot": 1.109,
+   "neck": 0.049
   }
  },
  {
   "index": 14,
   "seed": 1014,
   "params": {
-   "height": 0.99,
-   "head": 1.181,
+   "height": 1.001,
+   "head": 1.081,
    "build": 0.975,
-   "legs": 1.029,
+   "legs": 1.041,
    "skin": "skin_3",
    "hair": "hair_blond",
    "hair_style": "short",
@@ -296,17 +408,25 @@
    "hat": "none",
    "hat_color": "cloth_red",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.291,
+   "belly": 0.0,
+   "shoulders": 1.08,
+   "torso_len": 1.059,
+   "arm_len": 1.068,
+   "hand": 0.936,
+   "foot": 1.075,
+   "neck": 0.07
   }
  },
  {
   "index": 15,
   "seed": 1015,
   "params": {
-   "height": 1.032,
-   "head": 1.123,
+   "height": 1.038,
+   "head": 1.023,
    "build": 1.164,
-   "legs": 1.095,
+   "legs": 1.101,
    "skin": "skin_4",
    "hair": "hair_grey",
    "hair_style": "short",
@@ -316,7 +436,15 @@
    "hat": "straw",
    "hat_color": "cloth_teal",
    "backpack": false,
-   "beard": false
+   "beard": false,
+   "muscle": 0.51,
+   "belly": 0.0,
+   "shoulders": 0.978,
+   "torso_len": 0.966,
+   "arm_len": 0.919,
+   "hand": 1.101,
+   "foot": 1.091,
+   "neck": 0.596
   }
  }
 ]

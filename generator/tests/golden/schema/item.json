@@ -1,0 +1,206 @@
+[
+ {
+  "id": "kind",
+  "label_es": "Objeto",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "sword",
+  "options": [
+   {
+    "id": "sword",
+    "label_es": "Espada"
+   },
+   {
+    "id": "axe",
+    "label_es": "Hacha"
+   },
+   {
+    "id": "potion",
+    "label_es": "Poción"
+   },
+   {
+    "id": "chest",
+    "label_es": "Cofre"
+   },
+   {
+    "id": "coin",
+    "label_es": "Moneda"
+   },
+   {
+    "id": "shield",
+    "label_es": "Escudo"
+   },
+   {
+    "id": "bow",
+    "label_es": "Arco"
+   }
+  ],
+  "group": "forma"
+ },
+ {
+  "id": "size",
+  "label_es": "Tamaño",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "forma"
+ },
+ {
+  "id": "length",
+  "label_es": "Largo",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "forma"
+ },
+ {
+  "id": "width",
+  "label_es": "Ancho",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "forma"
+ },
+ {
+  "id": "style",
+  "label_es": "Estilo",
+  "type": "int",
+  "min": 0,
+  "max": 2,
+  "step": 1,
+  "default": 0,
+  "options": [],
+  "group": "forma"
+ },
+ {
+  "id": "metal",
+  "label_es": "Metal",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "metal",
+  "options": [
+   {
+    "id": "metal",
+    "label_es": "Acero"
+   },
+   {
+    "id": "iron",
+    "label_es": "Hierro"
+   },
+   {
+    "id": "bronze",
+    "label_es": "Bronce"
+   },
+   {
+    "id": "gold",
+    "label_es": "Oro"
+   }
+  ],
+  "group": "material"
+ },
+ {
+  "id": "trim",
+  "label_es": "Remates",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "gold",
+  "options": [
+   {
+    "id": "gold",
+    "label_es": "Oro"
+   },
+   {
+    "id": "bronze",
+    "label_es": "Bronce"
+   },
+   {
+    "id": "metal",
+    "label_es": "Acero"
+   },
+   {
+    "id": "iron",
+    "label_es": "Hierro"
+   }
+  ],
+  "group": "material"
+ },
+ {
+  "id": "wood",
+  "label_es": "Madera",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "wood",
+  "options": [
+   {
+    "id": "wood",
+    "label_es": "Madera"
+   },
+   {
+    "id": "wood_light",
+    "label_es": "Madera clara"
+   },
+   {
+    "id": "bark",
+    "label_es": "Corteza"
+   }
+  ],
+  "group": "material"
+ },
+ {
+  "id": "accent",
+  "label_es": "Color de acento",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "cloth_red",
+  "options": [
+   {
+    "id": "cloth_red",
+    "label_es": "Rojo"
+   },
+   {
+    "id": "cloth_blue",
+    "label_es": "Azul"
+   },
+   {
+    "id": "cloth_green",
+    "label_es": "Verde"
+   },
+   {
+    "id": "cloth_ochre",
+    "label_es": "Ocre"
+   },
+   {
+    "id": "cloth_purple",
+    "label_es": "Morado"
+   },
+   {
+    "id": "cloth_teal",
+    "label_es": "Turquesa"
+   },
+   {
+    "id": "cloth_linen",
+    "label_es": "Lino"
+   }
+  ],
+  "group": "material"
+ }
+]

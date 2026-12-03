@@ -13,22 +13,40 @@
  "samples": {
   "cat": {
    "0": {
+    "body_len": 0.917,
     "coat": "fur_black",
+    "ear_size": 0.876,
     "ears": "pointed",
     "fat": 1.13,
-    "size": 1.069
+    "head": 0.906,
+    "leg_len": 1.153,
+    "size": 1.069,
+    "snout_len": 1.097,
+    "tail_len": 1.071
    },
    "1": {
+    "body_len": 1.044,
     "coat": "fur_black",
+    "ear_size": 1.234,
     "ears": "pointed",
     "fat": 0.93,
-    "size": 0.984
+    "head": 0.9,
+    "leg_len": 1.198,
+    "size": 0.984,
+    "snout_len": 1.297,
+    "tail_len": 1.33
    },
    "7": {
+    "body_len": 1.084,
     "coat": "fur_cream",
+    "ear_size": 1.065,
     "ears": "pointed",
     "fat": 1.081,
-    "size": 0.961
+    "head": 1.044,
+    "leg_len": 1.198,
+    "size": 0.961,
+    "snout_len": 0.856,
+    "tail_len": 1.339
    }
   },
   "chair": {
@@ -53,123 +71,227 @@
   },
   "dog": {
    "0": {
+    "body_len": 1.096,
     "coat": "fur_white",
     "ear_color": "fur_grey",
+    "ear_size": 0.896,
     "ears": "floppy",
     "fat": 1.228,
-    "size": 1.148
+    "head": 1.105,
+    "leg_len": 1.174,
+    "size": 1.148,
+    "snout_len": 1.044,
+    "tail_len": 1.112
    },
    "1": {
+    "body_len": 1.022,
     "coat": "fur_cream",
     "ear_color": "fur_grey",
+    "ear_size": 0.941,
     "ears": "pointed",
     "fat": 1.211,
-    "size": 0.971
+    "head": 0.972,
+    "leg_len": 0.86,
+    "size": 0.971,
+    "snout_len": 0.902,
+    "tail_len": 0.883
    },
    "7": {
+    "body_len": 0.99,
     "coat": "fur_grey",
     "ear_color": "fur_grey",
+    "ear_size": 1.018,
     "ears": "pointed",
     "fat": 1.008,
-    "size": 0.842
+    "head": 1.018,
+    "leg_len": 1.145,
+    "size": 0.842,
+    "snout_len": 1.011,
+    "tail_len": 1.316
    }
   },
   "humanoid": {
    "0": {
+    "arm_len": 1.11,
     "backpack": false,
     "beard": false,
+    "belly": 0.0,
     "build": 1.294,
+    "foot": 1.113,
     "hair": "hair_brown",
     "hair_style": "short",
+    "hand": 1.194,
     "hat": "none",
     "hat_color": "cloth_red",
-    "head": 1.132,
-    "height": 1.028,
-    "legs": 1.141,
+    "head": 1.032,
+    "height": 1.035,
+    "legs": 1.142,
+    "muscle": 0.424,
+    "neck": 0.447,
     "pants": "pants_blue",
     "shirt": "cloth_linen",
     "shoes": "pants_grey",
-    "skin": "skin_3"
+    "shoulders": 0.952,
+    "skin": "skin_3",
+    "torso_len": 0.921
    },
    "1": {
+    "arm_len": 0.919,
     "backpack": false,
     "beard": false,
+    "belly": 0.0,
     "build": 0.928,
+    "foot": 0.881,
     "hair": "hair_blond",
     "hair_style": "tuft",
+    "hand": 1.241,
     "hat": "none",
     "hat_color": "cloth_linen",
-    "head": 1.044,
-    "height": 0.999,
-    "legs": 0.927,
+    "head": 0.944,
+    "height": 1.009,
+    "legs": 0.949,
+    "muscle": 0.217,
+    "neck": 0.15,
     "pants": "pants_brown",
     "shirt": "cloth_blue",
     "shoes": "leather",
-    "skin": "skin_4"
+    "shoulders": 1.168,
+    "skin": "skin_4",
+    "torso_len": 1.011
    },
    "7": {
+    "arm_len": 1.109,
     "backpack": false,
     "beard": true,
+    "belly": 0.0,
     "build": 1.17,
+    "foot": 1.246,
     "hair": "hair_brown",
     "hair_style": "bald",
+    "hand": 1.029,
     "hat": "none",
     "hat_color": "cloth_teal",
-    "head": 1.112,
+    "head": 1.012,
     "height": 1.096,
-    "legs": 1.016,
+    "legs": 1.029,
+    "muscle": 0.321,
+    "neck": 0.157,
     "pants": "leather",
     "shirt": "cloth_blue",
     "shoes": "leather",
-    "skin": "skin_1"
+    "shoulders": 1.118,
+    "skin": "skin_1",
+    "torso_len": 1.069
+   }
+  },
+  "item": {
+   "0": {
+    "accent": "cloth_red",
+    "kind": "chest",
+    "length": 1.137,
+    "metal": "iron",
+    "size": 1.055,
+    "style": 0,
+    "trim": "iron",
+    "width": 1.191,
+    "wood": "bark"
+   },
+   "1": {
+    "accent": "cloth_purple",
+    "kind": "bow",
+    "length": 0.964,
+    "metal": "metal",
+    "size": 0.951,
+    "style": 1,
+    "trim": "bronze",
+    "width": 0.881,
+    "wood": "bark"
+   },
+   "7": {
+    "accent": "cloth_ochre",
+    "kind": "shield",
+    "length": 0.95,
+    "metal": "metal",
+    "size": 1.095,
+    "style": 1,
+    "trim": "bronze",
+    "width": 0.969,
+    "wood": "wood_light"
    }
   },
   "pig": {
    "0": {
+    "body_len": 0.973,
     "coat": "pig_pale",
-    "ears": "small",
+    "ear_size": 0.843,
+    "ears": "floppy",
     "fat": 1.048,
-    "size": 1.076
+    "head": 1.147,
+    "leg_len": 1.176,
+    "size": 1.076,
+    "snout_len": 1.265,
+    "tail_len": 1.368
    },
    "1": {
+    "body_len": 1.067,
     "coat": "pig_pale",
+    "ear_size": 1.188,
     "ears": "floppy",
     "fat": 0.983,
-    "size": 0.937
+    "head": 1.051,
+    "leg_len": 1.066,
+    "size": 0.937,
+    "snout_len": 1.263,
+    "tail_len": 1.302
    },
    "7": {
+    "body_len": 0.914,
     "coat": "pig_pale",
+    "ear_size": 0.838,
     "ears": "small",
     "fat": 0.894,
-    "size": 1.043
+    "head": 0.978,
+    "leg_len": 1.157,
+    "size": 1.043,
+    "snout_len": 0.97,
+    "tail_len": 1.054
    }
   },
   "tree": {
    "0": {
     "blobs": 4,
+    "canopy": 1.08,
+    "canopy_shape": "oval",
     "height": 0.898,
+    "lean": 0.31,
     "leaves": "leaf_green",
     "leaves2": "leaf_autumn",
     "trunk": "wood",
-    "width": 1.08,
+    "trunk_width": 1.161,
     "wind": 0.831
    },
    "1": {
     "blobs": 5,
+    "canopy": 1.119,
+    "canopy_shape": "cone",
     "height": 0.962,
+    "lean": -0.252,
     "leaves": "leaf_dark",
     "leaves2": "leaf_green",
     "trunk": "bark",
-    "width": 1.119,
+    "trunk_width": 0.894,
     "wind": 0.829
    },
    "7": {
     "blobs": 3,
+    "canopy": 1.177,
+    "canopy_shape": "round",
     "height": 0.9,
+    "lean": 0.05,
     "leaves": "leaf_autumn",
     "leaves2": "leaf_dark",
     "trunk": "bark",
-    "width": 1.177,
+    "trunk_width": 0.929,
     "wind": 1.292
    }
   }

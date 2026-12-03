@@ -1,0 +1,92 @@
+[
+ {
+  "id": "wood",
+  "label_es": "Madera",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "wood",
+  "options": [
+   {
+    "id": "wood",
+    "label_es": "Madera"
+   },
+   {
+    "id": "wood_light",
+    "label_es": "Madera clara"
+   },
+   {
+    "id": "bark",
+    "label_es": "Corteza"
+   }
+  ],
+  "group": "material"
+ },
+ {
+  "id": "cushion",
+  "label_es": "Cojín",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "cushion",
+  "options": [
+   {
+    "id": "cloth_red",
+    "label_es": "Rojo"
+   },
+   {
+    "id": "cloth_blue",
+    "label_es": "Azul"
+   },
+   {
+    "id": "cloth_green",
+    "label_es": "Verde"
+   },
+   {
+    "id": "cloth_ochre",
+    "label_es": "Ocre"
+   },
+   {
+    "id": "cloth_purple",
+    "label_es": "Morado"
+   },
+   {
+    "id": "cloth_teal",
+    "label_es": "Turquesa"
+   },
+   {
+    "id": "cloth_linen",
+    "label_es": "Lino"
+   },
+   {
+    "id": "cushion",
+    "label_es": "Granate"
+   }
+  ],
+  "group": "material"
+ },
+ {
+  "id": "width",
+  "label_es": "Ancho",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "forma"
+ },
+ {
+  "id": "back",
+  "label_es": "Alto del respaldo",
+  "type": "float",
+  "min": 0.6,
+  "max": 1.6,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "forma"
+ }
+]

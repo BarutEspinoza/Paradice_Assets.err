@@ -1,0 +1,185 @@
+{
+ "generator": "paradice-motor",
+ "version": 1,
+ "name": "dog",
+ "seed": null,
+ "preset": "paradice",
+ "view": {
+  "name": "rpg34",
+  "pitch_deg": 40.0,
+  "yaw_offset_deg": 0.0,
+  "pixels_per_unit": 26.2737,
+  "mirrored_dirs": false
+ },
+ "frame": {
+  "width": 32,
+  "height": 32
+ },
+ "anchor": {
+  "x": 16.0,
+  "y": 27
+ },
+ "directions": [
+  {
+   "name": "down",
+   "azimuth": 0,
+   "row": 0
+  },
+  {
+   "name": "down_right",
+   "azimuth": -45,
+   "row": 1
+  },
+  {
+   "name": "right",
+   "azimuth": -90,
+   "row": 2
+  },
+  {
+   "name": "up_right",
+   "azimuth": -135,
+   "row": 3
+  },
+  {
+   "name": "up",
+   "azimuth": 180,
+   "row": 4
+  },
+  {
+   "name": "up_left",
+   "azimuth": 135,
+   "row": 5
+  },
+  {
+   "name": "left",
+   "azimuth": 90,
+   "row": 6
+  },
+  {
+   "name": "down_left",
+   "azimuth": 45,
+   "row": 7
+  }
+ ],
+ "animations": {
+  "walk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "kind": "gait",
+   "events": [
+    {
+     "frame": 0,
+     "name": "footstep",
+     "foot": "lf"
+    },
+    {
+     "frame": 2,
+     "name": "footstep",
+     "foot": "lh"
+    },
+    {
+     "frame": 3,
+     "name": "footstep",
+     "foot": "rf"
+    },
+    {
+     "frame": 5,
+     "name": "footstep",
+     "foot": "rh"
+    }
+   ],
+   "sheet": "dog_paradice_walk.png",
+   "combined_row_start": 0,
+   "rows": {
+    "down": 0,
+    "down_right": 1,
+    "right": 2,
+    "up_right": 3,
+    "up": 4,
+    "up_left": 5,
+    "left": 6,
+    "down_left": 7
+   },
+   "speed_px_per_s": 12.008,
+   "stride_px": 7.205
+  },
+  "run": {
+   "frames": 6,
+   "fps": 12,
+   "loop": true,
+   "kind": "gait",
+   "events": [
+    {
+     "frame": 0,
+     "name": "footstep",
+     "foot": "lf"
+    },
+    {
+     "frame": 0,
+     "name": "footstep",
+     "foot": "rh"
+    },
+    {
+     "frame": 3,
+     "name": "footstep",
+     "foot": "rf"
+    },
+    {
+     "frame": 3,
+     "name": "footstep",
+     "foot": "lh"
+    }
+   ],
+   "sheet": "dog_paradice_run.png",
+   "combined_row_start": 8,
+   "rows": {
+    "down": 8,
+    "down_right": 9,
+    "right": 10,
+    "up_right": 11,
+    "up": 12,
+    "up_left": 13,
+    "left": 14,
+    "down_left": 15
+   },
+   "speed_px_per_s": 18.787,
+   "stride_px": 8.052
+  }
+ },
+ "transitions": [],
+ "combined_sheet": "dog_paradice_sheet.png",
+ "palette": [
+  "#1a1218",
+  "#1a1620",
+  "#1c1218",
+  "#1c131b",
+  "#2c2733",
+  "#351f19",
+  "#433c4a",
+  "#4a2c1a",
+  "#665e6c",
+  "#7a4c2c",
+  "#a56f42",
+  "#cf9b66"
+ ],
+ "outline": {
+  "mode": "selective",
+  "global_color": "#1e1218"
+ },
+ "shadow": {
+  "enabled": true,
+  "core": [
+   60,
+   56,
+   66,
+   90
+  ],
+  "edge": [
+   60,
+   56,
+   66,
+   48
+  ]
+ }
+}

@@ -1,0 +1,404 @@
+[
+ {
+  "id": "height",
+  "label_es": "Altura",
+  "type": "float",
+  "min": 0.8,
+  "max": 1.25,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "build",
+  "label_es": "Complexión (delgado - grueso)",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.45,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "muscle",
+  "label_es": "Musculatura",
+  "type": "float",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "default": 0.2,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "belly",
+  "label_es": "Barriga",
+  "type": "float",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "default": 0.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "shoulders",
+  "label_es": "Anchura de hombros",
+  "type": "float",
+  "min": 0.75,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "torso_len",
+  "label_es": "Largo del torso",
+  "type": "float",
+  "min": 0.75,
+  "max": 1.35,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "legs",
+  "label_es": "Largo de piernas",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "arm_len",
+  "label_es": "Largo de brazos",
+  "type": "float",
+  "min": 0.75,
+  "max": 1.35,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "hand",
+  "label_es": "Tamaño de manos",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.6,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "foot",
+  "label_es": "Tamaño de pies",
+  "type": "float",
+  "min": 0.7,
+  "max": 1.6,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "skin",
+  "label_es": "Piel",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "skin_1",
+  "options": [
+   {
+    "id": "skin_1",
+    "label_es": "Beige"
+   },
+   {
+    "id": "skin_2",
+    "label_es": "Bronceada"
+   },
+   {
+    "id": "skin_3",
+    "label_es": "Oscura"
+   },
+   {
+    "id": "skin_4",
+    "label_es": "Pálida"
+   }
+  ],
+  "group": "cuerpo"
+ },
+ {
+  "id": "head",
+  "label_es": "Tamaño de cabeza",
+  "type": "float",
+  "min": 0.8,
+  "max": 1.4,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cabeza"
+ },
+ {
+  "id": "neck",
+  "label_es": "Cuello",
+  "type": "float",
+  "min": 0.0,
+  "max": 1.0,
+  "step": 0.01,
+  "default": 0.25,
+  "options": [],
+  "group": "cabeza"
+ },
+ {
+  "id": "hair_style",
+  "label_es": "Peinado",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "short",
+  "options": [
+   {
+    "id": "short",
+    "label_es": "Corto"
+   },
+   {
+    "id": "long",
+    "label_es": "Largo"
+   },
+   {
+    "id": "bald",
+    "label_es": "Calvo"
+   },
+   {
+    "id": "tuft",
+    "label_es": "Mechón"
+   }
+  ],
+  "group": "cabeza"
+ },
+ {
+  "id": "hair",
+  "label_es": "Color de pelo",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "hair_brown",
+  "options": [
+   {
+    "id": "hair_black",
+    "label_es": "Negro"
+   },
+   {
+    "id": "hair_brown",
+    "label_es": "Castaño"
+   },
+   {
+    "id": "hair_blond",
+    "label_es": "Rubio"
+   },
+   {
+    "id": "hair_red",
+    "label_es": "Pelirrojo"
+   },
+   {
+    "id": "hair_grey",
+    "label_es": "Canoso"
+   }
+  ],
+  "group": "cabeza"
+ },
+ {
+  "id": "beard",
+  "label_es": "Barba",
+  "type": "bool",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": false,
+  "options": [],
+  "group": "cabeza"
+ },
+ {
+  "id": "shirt",
+  "label_es": "Camisa",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "cloth_blue",
+  "options": [
+   {
+    "id": "cloth_red",
+    "label_es": "Rojo"
+   },
+   {
+    "id": "cloth_blue",
+    "label_es": "Azul"
+   },
+   {
+    "id": "cloth_green",
+    "label_es": "Verde"
+   },
+   {
+    "id": "cloth_ochre",
+    "label_es": "Ocre"
+   },
+   {
+    "id": "cloth_purple",
+    "label_es": "Morado"
+   },
+   {
+    "id": "cloth_teal",
+    "label_es": "Turquesa"
+   },
+   {
+    "id": "cloth_linen",
+    "label_es": "Lino"
+   }
+  ],
+  "group": "ropa"
+ },
+ {
+  "id": "pants",
+  "label_es": "Pantalón",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "pants_brown",
+  "options": [
+   {
+    "id": "pants_brown",
+    "label_es": "Marrón"
+   },
+   {
+    "id": "pants_blue",
+    "label_es": "Azul"
+   },
+   {
+    "id": "pants_grey",
+    "label_es": "Gris"
+   },
+   {
+    "id": "leather",
+    "label_es": "Cuero"
+   }
+  ],
+  "group": "ropa"
+ },
+ {
+  "id": "shoes",
+  "label_es": "Calzado",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "leather",
+  "options": [
+   {
+    "id": "leather",
+    "label_es": "Cuero"
+   },
+   {
+    "id": "pants_grey",
+    "label_es": "Gris"
+   },
+   {
+    "id": "pants_blue",
+    "label_es": "Azul"
+   }
+  ],
+  "group": "ropa"
+ },
+ {
+  "id": "hat",
+  "label_es": "Sombrero",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label_es": "Ninguno"
+   },
+   {
+    "id": "cap",
+    "label_es": "Gorra"
+   },
+   {
+    "id": "straw",
+    "label_es": "Paja"
+   },
+   {
+    "id": "hood",
+    "label_es": "Capucha"
+   }
+  ],
+  "group": "ropa"
+ },
+ {
+  "id": "hat_color",
+  "label_es": "Color del sombrero",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "cloth_ochre",
+  "options": [
+   {
+    "id": "cloth_red",
+    "label_es": "Rojo"
+   },
+   {
+    "id": "cloth_blue",
+    "label_es": "Azul"
+   },
+   {
+    "id": "cloth_green",
+    "label_es": "Verde"
+   },
+   {
+    "id": "cloth_ochre",
+    "label_es": "Ocre"
+   },
+   {
+    "id": "cloth_purple",
+    "label_es": "Morado"
+   },
+   {
+    "id": "cloth_teal",
+    "label_es": "Turquesa"
+   },
+   {
+    "id": "cloth_linen",
+    "label_es": "Lino"
+   }
+  ],
+  "group": "ropa"
+ },
+ {
+  "id": "backpack",
+  "label_es": "Mochila",
+  "type": "bool",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": false,
+  "options": [],
+  "group": "accesorios"
+ }
+]

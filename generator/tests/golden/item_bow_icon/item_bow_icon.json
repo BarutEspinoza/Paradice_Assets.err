@@ -1,0 +1,83 @@
+{
+ "generator": "paradice-motor",
+ "version": 1,
+ "name": "item",
+ "seed": null,
+ "preset": "icon",
+ "view": {
+  "name": "28",
+  "pitch_deg": 28.0,
+  "yaw_offset_deg": 28.0,
+  "pixels_per_unit": 153.8436,
+  "mirrored_dirs": false
+ },
+ "frame": {
+  "width": 32,
+  "height": 32
+ },
+ "anchor": {
+  "x": 4.64923,
+  "y": 29.52732
+ },
+ "directions": [
+  {
+   "name": "down",
+   "azimuth": 0.0,
+   "row": 0
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "kind": "static",
+   "events": [],
+   "sheet": "item_bow_icon_idle.png",
+   "combined_row_start": 0,
+   "rows": {
+    "down": 0
+   }
+  }
+ },
+ "transitions": [],
+ "combined_sheet": "item_bow_icon_sheet.png",
+ "palette": [
+  "#2d1b16",
+  "#3d2514",
+  "#451821",
+  "#5f3b20",
+  "#603e13",
+  "#6a1f2a",
+  "#85572e",
+  "#8a5a10",
+  "#9b3240",
+  "#a09896",
+  "#aa7a46",
+  "#c4505a",
+  "#d09a1c",
+  "#e07c80",
+  "#e8e2dc",
+  "#f2c93a",
+  "#fff0a0"
+ ],
+ "outline": {
+  "mode": "selective",
+  "global_color": "#1e1218"
+ },
+ "shadow": {
+  "enabled": false,
+  "core": [
+   60,
+   56,
+   66,
+   90
+  ],
+  "edge": [
+   60,
+   56,
+   66,
+   48
+  ]
+ }
+}

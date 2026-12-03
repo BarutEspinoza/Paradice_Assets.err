@@ -1,0 +1,164 @@
+[
+ {
+  "id": "height",
+  "label_es": "Altura",
+  "type": "float",
+  "min": 0.6,
+  "max": 1.6,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "tronco"
+ },
+ {
+  "id": "trunk_width",
+  "label_es": "Grosor del tronco",
+  "type": "float",
+  "min": 0.6,
+  "max": 1.8,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "tronco"
+ },
+ {
+  "id": "lean",
+  "label_es": "Inclinación",
+  "type": "float",
+  "min": -1.0,
+  "max": 1.0,
+  "step": 0.01,
+  "default": 0.0,
+  "options": [],
+  "group": "tronco"
+ },
+ {
+  "id": "trunk",
+  "label_es": "Corteza",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "bark",
+  "options": [
+   {
+    "id": "bark",
+    "label_es": "Corteza"
+   },
+   {
+    "id": "wood",
+    "label_es": "Madera"
+   }
+  ],
+  "group": "tronco"
+ },
+ {
+  "id": "canopy",
+  "label_es": "Tamaño de la copa",
+  "type": "float",
+  "min": 0.6,
+  "max": 1.6,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "copa"
+ },
+ {
+  "id": "canopy_shape",
+  "label_es": "Forma de la copa",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "round",
+  "options": [
+   {
+    "id": "round",
+    "label_es": "Redonda"
+   },
+   {
+    "id": "oval",
+    "label_es": "Ovalada"
+   },
+   {
+    "id": "wide",
+    "label_es": "Ancha"
+   },
+   {
+    "id": "cone",
+    "label_es": "Cónica"
+   }
+  ],
+  "group": "copa"
+ },
+ {
+  "id": "blobs",
+  "label_es": "Volúmenes de la copa",
+  "type": "int",
+  "min": 3,
+  "max": 5,
+  "step": 1,
+  "default": 4,
+  "options": [],
+  "group": "copa"
+ },
+ {
+  "id": "leaves",
+  "label_es": "Hoja principal",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "leaf_green",
+  "options": [
+   {
+    "id": "leaf_green",
+    "label_es": "Verde"
+   },
+   {
+    "id": "leaf_dark",
+    "label_es": "Verde oscuro"
+   },
+   {
+    "id": "leaf_autumn",
+    "label_es": "Otoño"
+   }
+  ],
+  "group": "copa"
+ },
+ {
+  "id": "leaves2",
+  "label_es": "Hoja secundaria",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "leaf_dark",
+  "options": [
+   {
+    "id": "leaf_green",
+    "label_es": "Verde"
+   },
+   {
+    "id": "leaf_dark",
+    "label_es": "Verde oscuro"
+   },
+   {
+    "id": "leaf_autumn",
+    "label_es": "Otoño"
+   }
+  ],
+  "group": "copa"
+ },
+ {
+  "id": "wind",
+  "label_es": "Viento",
+  "type": "float",
+  "min": 0.0,
+  "max": 2.0,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "animación"
+ }
+]

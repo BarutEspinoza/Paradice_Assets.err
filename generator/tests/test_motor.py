@@ -19,7 +19,7 @@ from generator.camera import directions                        # noqa: E402
 from generator.cli import main                                 # noqa: E402
 from generator.pipeline import build_result                    # noqa: E402
 
-ASSETS = ["humanoid", "pig", "dog", "cat", "tree", "chair"]
+ASSETS = ["humanoid", "pig", "dog", "cat", "tree", "chair", "item"]
 ASSET_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
 
@@ -34,7 +34,7 @@ class TestPalette(unittest.TestCase):
     def test_closed_palette(self):
         for name in ASSETS:
             for view in ("side", "rpg34", "iso", "top"):
-                res = build_result(name, view=view, ndirs=4, anims=["idle"], preset="paradice")
+                res = build_result(name, view=view, ndirs=4, anims=["idle"], preset="icon" if name == "item" else "paradice")
                 allowed = res.renderer.allowed_colors()
                 for a in res.frames.values():
                     for ims in a.values():
@@ -208,6 +208,101 @@ class TestCli(unittest.TestCase):
             log = json.load(open(os.path.join(d, "humanoid_variants.json")))
             self.assertEqual(len(log), 4)
             self.assertNotEqual(log[0]["params"], log[1]["params"])
+
+
+class TestSchema(unittest.TestCase):
+    ARCHS = ("humanoid", "pig", "dog", "cat", "tree", "item", "chair")
+
+    def test_schema_fields_and_defaults(self):
+        from generator import schema
+        for a in self.ARCHS:
+            sc = json.loads(schema.schema_json(a))
+            self.assertTrue(sc)
+            for p in sc:
+                self.assertEqual(set(p), {"id", "label_es", "type", "min", "max", "step", "default", "options", "group"})
+                self.assertIn(p["type"], ("float", "int", "bool", "enum"))
+                if p["type"] in ("float", "int"):
+                    self.assertLessEqual(p["min"], p["default"])
+                    self.assertLessEqual(p["default"], p["max"])
+                if p["type"] == "enum":
+                    self.assertIn(p["default"], [o["id"] for o in p["options"]])
+
+    def test_clamp_and_invalid(self):
+        from generator import schema
+        n = schema.normalize("humanoid", {"height": 99, "build": -5, "hat": "no_existe", "bogus": 1})
+        sc = {p["id"]: p for p in json.loads(schema.schema_json("humanoid"))}
+        self.assertEqual(n["height"], sc["height"]["max"])
+        self.assertEqual(n["build"], sc["build"]["min"])
+        self.assertEqual(n["hat"], sc["hat"]["default"])
+        self.assertNotIn("bogus", n)
+
+    def test_cli_schema_matches(self):
+        from generator import schema
+        for a in self.ARCHS:
+            buf = io.StringIO()
+            old, sys.stdout = sys.stdout, buf
+            try:
+                main(["schema", a])
+            finally:
+                sys.stdout = old
+            self.assertEqual(json.loads(buf.getvalue()), json.loads(schema.schema_json(a)))
+
+    def test_header_fresh(self):
+        from generator.tools import gen_schema_header
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                            "engine", "src", "schema_data.hpp")
+        with open(path, encoding="utf-8") as f:
+            self.assertEqual(f.read(), gen_schema_header.render())
+
+    def test_params_change_render_and_determinism(self):
+        a = build_result("humanoid", ndirs=1, anims=["idle"], extra_params={"belly": 1.0, "legs": 1.3})
+        b = build_result("humanoid", ndirs=1, anims=["idle"], extra_params={"belly": 1.0, "legs": 1.3})
+        c = build_result("humanoid", ndirs=1, anims=["idle"])
+        fa, fb, fc = (next(iter(r.frames["idle"].values()))[0] for r in (a, b, c))
+        self.assertEqual(png_bytes(fa), png_bytes(fb))
+        self.assertNotEqual(png_bytes(fa), png_bytes(fc))
+
+    def test_slide_with_extreme_params(self):
+        from generator import schema
+        for name in ("humanoid", "pig", "dog"):
+            for p in json.loads(schema.schema_json(name)):
+                if p["type"] != "float":
+                    continue
+                for v in (p["min"], p["max"]):
+                    a = build_asset({"archetype": name, "params": {p["id"]: v}})
+                    ppu = 32 * 0.78 / a.fit
+                    an = make_animator(a, 1 / ppu)
+                    for kind in ("walk", "run"):
+                        for leg, r in foot_slide(an, kind).items():
+                            self.assertLess(max(r["ankle_dz"], r["ankle_dy"]) * ppu, 1.0, f"{name} {p['id']}={v} {kind}")
+
+    def test_stride_responds_to_params(self):
+        def stride(params):
+            a = build_asset({"archetype": "humanoid", "params": params})
+            return make_animator(a, 1 / (32 * 0.78 / a.fit)).gaits["walk"].stride
+        self.assertGreater(stride({"legs": 1.3}), stride({}))
+        self.assertLess(stride({"belly": 1.0}), stride({}) * 1.0001)
+
+
+class TestIcons(unittest.TestCase):
+    KINDS = ("sword", "axe", "potion", "chest", "coin", "shield", "bow")
+
+    def test_icon_fill_no_shadow(self):
+        for k in self.KINDS:
+            res = build_result("item", preset="icon", extra_params={"kind": k})
+            self.assertEqual(len(res.dirs), 1)
+            im = res.frames["idle"][res.dirs[0][0]][0]
+            ys, xs = np.nonzero(im[..., 3] > 0)
+            self.assertGreater(max(ys.max() - ys.min(), xs.max() - xs.min()) + 1, 32 * 0.7, k)
+            self.assertLessEqual(ys.max() - ys.min() + 1, 32)
+            self.assertTrue(((im[..., 3] == 0) | (im[..., 3] == 255)).all())
+
+    def test_item_variants_differ_and_repeat(self):
+        def sheet(seed):
+            r = build_result("item", preset="icon", seed=seed, extra_params={"kind": "sword"})
+            return png_bytes(r.frames["idle"][r.dirs[0][0]][0])
+        self.assertEqual(sheet(3), sheet(3))
+        self.assertNotEqual(sheet(3), sheet(4))
 
 
 class TestPerformance(unittest.TestCase):
