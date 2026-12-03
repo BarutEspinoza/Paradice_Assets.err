@@ -21,6 +21,7 @@
 #include "export.hpp"
 #include "options.hpp"
 #include "session.hpp"
+#include "tiles.hpp"
 
 #ifdef _WIN32
 #include <direct.h>
@@ -63,7 +64,15 @@ void usage() {
       "      catalog sheet <categoría> [--sizes 16,32,64] [--seed S] [--cols N] --out FILE.png\n"
       "      catalog validate                                                   (construye y renderiza todo a 16/32/64 px)\n"
       "      catalog export <dir> [--variants N] [--dirs N] [--size PX] [--view V]\n"
-      "      (todas aceptan --catalog DIR; por defecto $PIXMOTOR_CATALOG o ./catalog)\n\n"
+      "      (todas aceptan --catalog DIR; por defecto $PIXMOTOR_CATALOG o ./catalog)\n"
+      "  pixmotor-cli tiles list|render|autotile|wall|biome|preview-map|validate|ramps ...   (tiles y biomas; ver catalog/README.md)\n"
+      "      tiles render <receta> [--size 16|32|64] [--state nuevo|gastado|musgoso|ruinas] [--seed S] [--param K=V] [--scale N] [--gif] --out F.png\n"
+      "      tiles autotile <A> <B|none> [--style grass|curb|shore|dark|shadow|rim] [--trim-ramp R] [--mode blob47|corners16] [--spec JSON]\n"
+      "                     [--size N] [--scale N] --out atlas.png [--tres F.tres] [--res-path res://tiles/]\n"
+      "      tiles wall <receta> [--height 1..3] [--size N] [--scale N] --out hoja.png\n"
+      "      tiles biome <bioma> [--state S] [--size N] [--seed S] --out DIR      (atlas PNG + TileSet .tres + JSON)\n"
+      "      tiles preview-map <bioma> [--state S] [--size N] [--seed S] [--scale N] [--gif] --out F.png\n"
+      "      tiles validate                                                  (todo a 16/32/64 px y 4 estados)\n\n"
       "Opciones de render/preview/variants:\n"
       "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default|icon  --icon  --roll DEG  --seed S\n"
       "  --anim a,b|all  --frames ANIM=N (repetible)  --param K=V (repetible)  --mirror  --jobs N  --ss N\n"
@@ -74,7 +83,8 @@ void usage() {
 bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
-                            "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes"};
+                            "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes",
+                            "--state", "--style", "--spec", "--height", "--scale", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -98,7 +108,7 @@ Args parse_args(int argc, char** argv) {
     } else {
       a.pos.push_back(k);
       if (a.target.empty()) a.target = k;
-      else if (a.cmd != "catalog" && a.pos.size() > 1) die("argumento inesperado: " + k);
+      else if (a.cmd != "catalog" && a.cmd != "tiles" && a.pos.size() > 1) die("argumento inesperado: " + k);
     }
   }
   return a;
@@ -605,6 +615,201 @@ int cmd_catalog(const Args& a) {
   die("subcomando de catalog desconocido: " + sub);
 }
 
+// ---------------------------------------------------------------- tiles
+TileCatalog load_tiles(const Args& a) {
+  TileCatalog c;
+  std::string dir = opt(a, "--catalog");
+  if (dir.empty()) { const char* e = std::getenv("PIXMOTOR_CATALOG"); dir = e ? e : "catalog"; }
+  c.load_dir(dir);
+  return c;
+}
+void write_png_image(const std::string& path, const Image& im) {
+  const auto png = encode_png(im.rgba.data(), im.w, im.h);
+  write_file(path, png.data(), png.size());
+}
+std::string dir_of(const std::string& path) {
+  const size_t p = path.find_last_of("/\\");
+  return p == std::string::npos ? "" : path.substr(0, p);
+}
+void ensure_dir(const std::string& d) {
+  if (d.empty()) return;
+  std::string cur;
+  for (size_t i = 0; i <= d.size(); i++) {
+    if (i == d.size() || d[i] == '/') { if (!cur.empty()) PM_MKDIR(cur.c_str()); }
+    if (i < d.size()) cur += d[i];
+  }
+}
+Json state_overrides(const std::string& st) {
+  Json ov = Json::object();
+  if (st.empty()) return ov;
+  const BiomeState s = biome_default_state(st);
+  for (const auto& m : s.weathering.members()) ov.set(m.first, m.second);
+  return ov;
+}
+
+int cmd_tiles(const Args& a) {
+  if (a.pos.empty()) die("tiles espera un subcomando: list, render, autotile, wall, biome, preview-map, validate, ramps");
+  const std::string sub = a.pos[0];
+  const std::string arg = a.pos.size() > 1 ? a.pos[1] : "";
+  const int px = has(a, "--size") ? (int)to_long(opt(a, "--size"), "--size") : 16;
+  const uint64_t seed = has(a, "--seed") ? to_seed(opt(a, "--seed")) : 1;
+  const int scale = has(a, "--scale") ? (int)to_long(opt(a, "--scale"), "--scale") : 0;
+  if (sub == "ramps") {
+    for (const auto& n : tile_ramp_names()) {
+      std::printf("%-14s", n.c_str());
+      for (const Rgb& c : tile_ramp(n)) std::printf(" %s", hex_string(c).c_str());
+      std::printf("\n");
+    }
+    std::printf("generadores:");
+    for (const auto& n : gen_names()) std::printf(" %s", n.c_str());
+    std::printf("\nornamentos de muro:");
+    for (const auto& n : wall_feature_names()) std::printf(" %s", n.c_str());
+    std::printf("\n");
+    return 0;
+  }
+  TileCatalog cat = load_tiles(a);
+  if (sub == "list") {
+    std::printf("recetas de tile:\n");
+    const Json listing = cat.list_json(opt(a, "--category"));
+    for (const Json& e : listing.items())
+      std::printf("  %-28s %-6s %-22s %s\n", e.get("id").str().c_str(), e.get("kind").str().c_str(), e.get("category").str().c_str(), e.get("label_es").str().c_str());
+    std::printf("biomas:\n");
+    for (const auto& id : cat.biome_order) std::printf("  %-16s %s\n", id.c_str(), cat.biome(id).label_es.c_str());
+    return 0;
+  }
+  if (sub == "validate") {
+    int errors = 0;
+    const Json rep = cat.validate(&errors);
+    std::printf("tiles validate: %lld recetas, %lld biomas, %lld construcciones en %.1fs: %d errores, %lld avisos\n", (long long)rep.get("recipes").as_int(),
+                (long long)rep.get("biomes").as_int(), (long long)rep.get("builds").as_int(), rep.get("seconds").num(), errors, (long long)rep.get("warnings").as_int());
+    const Json issues = rep.get("issues");
+    for (const Json& i : issues.items())
+      std::printf("  [%s] %s: %s\n", i.get("severity").str().c_str(), i.get("where").str().c_str(), i.get("message").str().c_str());
+    if (has(a, "--out")) write_text(opt(a, "--out"), rep.dump(1));
+    return errors ? 1 : 0;
+  }
+  if (arg.empty()) die("tiles " + sub + " espera un argumento (receta o bioma)");
+  if (sub == "render") {
+    if (!has(a, "--out")) die("falta --out");
+    Json ov = state_overrides(opt(a, "--state"));
+    for (const std::string& kv : a.params) {
+      const size_t p = kv.find('=');
+      if (p == std::string::npos) die("--param espera K=V");
+      ov.set(kv.substr(0, p), auto_value(kv.substr(p + 1)));
+    }
+    const TileRecipe& R = cat.recipe(arg);
+    if (R.kind == "wall") {
+      // un muro se previsualiza como su textura de frente
+    }
+    const double t0 = now();
+    const TileOut o = cat.render(arg, ov, seed, px);
+    const int sc = scale ? scale : (px == 16 ? 8 : (px == 32 ? 4 : 2));
+    // hoja: frames sueltos y un mosaico 3x3 del primero (comprueba que no hay costuras)
+    std::vector<Image> items;
+    for (const Image& f : o.frames) items.push_back(f);
+    Image mosaic;
+    mosaic.w = mosaic.h = px * 3;
+    mosaic.rgba.assign((size_t)mosaic.w * (size_t)mosaic.h * 4, 0);
+    for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++) blit_over(mosaic, o.frames[0], x * px, y * px);
+    items.insert(items.begin(), mosaic);
+    ensure_dir(dir_of(opt(a, "--out")));
+    write_png_image(opt(a, "--out"), tile_sheet(items, std::min<int>(4, (int)items.size()), std::max(1, sc / 2), 4));
+    if (flag(a, "--gif") && o.frames.size() > 1) {
+      std::vector<Image> up;
+      for (const Image& f : o.frames) up.push_back(upscale(f, sc));
+      const auto gif = encode_gif(up, std::max(1, (int)std::lround(100.0 / std::max(1.0, o.fps))));
+      write_file(opt(a, "--out") + ".gif", gif.data(), gif.size());
+    }
+    std::printf("%s a %d px: %d frame(s), %zu colores, %.0f ms -> %s\n", arg.c_str(), px, (int)o.frames.size(), o.palette.size(), (now() - t0) * 1000, opt(a, "--out").c_str());
+    return 0;
+  }
+  if (sub == "autotile") {
+    if (a.pos.size() < 3) die("tiles autotile espera <A> <B|none>");
+    if (!has(a, "--out")) die("falta --out");
+    Json spec = Json::object();
+    if (has(a, "--spec")) {
+      std::string err;
+      const std::string t = opt(a, "--spec");
+      if (!Json::parse(t.data(), t.size(), spec, err)) die("--spec: " + err);
+    }
+    if (has(a, "--style")) spec.set("style", opt(a, "--style"));
+    if (has(a, "--trim-ramp")) spec.set("trim_ramp", opt(a, "--trim-ramp"));
+    if (has(a, "--mode")) spec.set("mode", opt(a, "--mode"));
+    if (has(a, "--inset")) spec.set("inset", to_double(opt(a, "--inset"), "--inset"));
+    Json ova = state_overrides(opt(a, "--state"));
+    const std::string b = a.pos[2] == "none" ? "" : a.pos[2];
+    const AutoSet as = cat.autotile(arg, b, ova, ova, spec, seed, px);
+    const int sc = scale ? scale : (px == 16 ? 4 : (px == 32 ? 2 : 1));
+    ensure_dir(dir_of(opt(a, "--out")));
+    write_png_image(opt(a, "--out"), autoset_sheet(as, sc));
+    if (has(a, "--tres")) {
+      const std::string png_name = "autotile.png";
+      write_png_image(dir_of(opt(a, "--tres")).empty() ? png_name : dir_of(opt(a, "--tres")) + "/" + png_name, as.atlas);
+      TsSource ts;
+      ts.png = png_name; ts.px = px; ts.w = as.atlas.w; ts.h = as.atlas.h; ts.mode = as.spec.mode; ts.fps = as.fps;
+      const int ta = 0, tb = b.empty() ? -1 : 1;
+      for (const AutoCell& c : as.cells) {
+        TsTile t;
+        t.ax = c.ax; t.ay = c.ay; t.frames = as.frames; t.terrain = ta;
+        const int nb = as.spec.mode == "blob47" ? 8 : 4;
+        for (int k = 0; k < nb; k++) t.bits.push_back((c.mask & (1 << k)) ? ta : tb);
+        ts.tiles.push_back(t);
+      }
+      std::vector<TsTerrain> terr = {{arg, Rgb{{90, 160, 80}}}};
+      if (!b.empty()) {
+        terr.push_back({b, Rgb{{140, 110, 80}}});
+        TsTile full;
+        full.ax = (as.cols * as.frames) % 64; full.ay = as.rows;   // el tile B completo no está en el atlas: se omite
+        (void)full;
+      }
+      write_text(opt(a, "--tres"), godot_tileset_tres({ts}, terr, opt(a, "--res-path", "res://tiles/"), px, false));
+    }
+    std::printf("autotile %s sobre %s: %zu piezas (%s), %d px, %zu colores -> %s\n", arg.c_str(), b.empty() ? "transparente" : b.c_str(), as.cells.size(),
+                as.spec.mode.c_str(), px, as.palette.size(), opt(a, "--out").c_str());
+    return 0;
+  }
+  if (sub == "wall") {
+    if (!has(a, "--out")) die("falta --out");
+    const int h = has(a, "--height") ? (int)to_long(opt(a, "--height"), "--height") : 2;
+    Json ov = state_overrides(opt(a, "--state"));
+    const WallPieces w = build_wall(cat, arg, ov, seed, px, h);
+    ensure_dir(dir_of(opt(a, "--out")));
+    const Image sheet = wall_sheet(w);
+    const int sc = scale ? scale : 1;
+    write_png_image(opt(a, "--out"), sc > 1 ? upscale(sheet, sc) : sheet);
+    std::printf("muro %s: tapa de %zu piezas, %zu frentes, %zu ornamentos, altura %d, %d px -> %s\n", arg.c_str(), w.caps.cells.size(), w.face.size(),
+                w.features.size(), h, px, opt(a, "--out").c_str());
+    return 0;
+  }
+  if (sub == "biome" || sub == "preview-map") {
+    if (!has(a, "--out")) die("falta --out");
+    const std::string state = opt(a, "--state", "nuevo");
+    const double t0 = now();
+    const TilePack p = cat.build_pack(arg, state, px, seed);
+    const double tb = now() - t0;
+    if (sub == "biome") {
+      export_pack(p, opt(a, "--out"), opt(a, "--res-path", "res://tiles/"));
+      const int sc = scale ? scale : 2;
+      write_png_image(join(opt(a, "--out"), arg + "_" + state + "_" + std::to_string(px) + "_preview.png"), upscale(preview_map(p, seed), sc));
+      std::printf("bioma %s (%s) a %d px: %zu atlas, %zu terrenos, %zu colores, %.0f ms -> %s\n", arg.c_str(), state.c_str(), px, p.sources.size(), p.terrains.size(),
+                  p.palette.size(), tb * 1000, opt(a, "--out").c_str());
+      return 0;
+    }
+    const int sc = scale ? scale : (px == 16 ? 3 : (px == 32 ? 2 : 1));
+    ensure_dir(dir_of(opt(a, "--out")));
+    write_png_image(opt(a, "--out"), upscale(preview_map(p, seed), sc));
+    if (flag(a, "--gif")) {
+      std::vector<Image> fr;
+      for (const Image& f : preview_map_frames(p, seed)) fr.push_back(upscale(f, sc));
+      const auto gif = encode_gif(fr, 16);
+      write_file(opt(a, "--out") + ".gif", gif.data(), gif.size());
+    }
+    std::printf("mapa de %s (%s) a %d px -> %s (%.0f ms)\n", arg.c_str(), state.c_str(), px, opt(a, "--out").c_str(), tb * 1000);
+    return 0;
+  }
+  die("subcomando de tiles desconocido: " + sub);
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -616,6 +821,7 @@ int main(int argc, char** argv) {
     if (a.cmd == "export-asset") return cmd_export_asset(a);
     if (a.cmd == "bench") return cmd_bench(a);
     if (a.cmd == "catalog") return cmd_catalog(a);
+    if (a.cmd == "tiles") return cmd_tiles(a);
     if (a.cmd == "sizes") return cmd_sizes(a);
     if (a.cmd == "schema") {
       if (a.target.empty() || !archetype_exists(a.target)) die("schema espera un arquetipo válido");

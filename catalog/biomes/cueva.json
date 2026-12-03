@@ -1,0 +1,76 @@
+{
+ "id": "cueva",
+ "label_es": "Cueva",
+ "tags": [
+  "subterráneo",
+  "roca"
+ ],
+ "description": "Galerías de roca con grava y lagos subterráneos.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.cave"
+  },
+  "floor_alt": {
+   "recipe": "floor.gravel",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "wall_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "recipe": "floor.cave"
+  },
+  "path": {
+   "recipe": "floor.gravel",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "shadow",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_deep",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "water",
+    "trim2_ramp": "slate",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.mine",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "arch_open",
+    "window": "window_barred",
+    "window2": "window_barred",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.cave",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "rocas",
+   "iluminacion"
+  ],
+  "tags": [
+   "cueva",
+   "roca"
+  ],
+  "density": 0.1
+ }
+}

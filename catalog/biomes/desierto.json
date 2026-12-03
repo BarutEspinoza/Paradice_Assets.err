@@ -1,0 +1,85 @@
+{
+ "id": "desierto",
+ "label_es": "Desierto",
+ "tags": [
+  "árido",
+  "exterior"
+ ],
+ "description": "Dunas, muros de arenisca y un oasis.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.sand"
+  },
+  "floor_alt": {
+   "recipe": "floor.dirt",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "sand",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor",
+   "params": {
+    "ramp": "sandstone"
+   }
+  },
+  "floor_in": {
+   "recipe": "floor.flagstone",
+   "params": {
+    "ramp": "sandstone"
+   }
+  },
+  "path": {
+   "recipe": "floor.cobble",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "sandstone",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor",
+   "params": {
+    "ramp": "sandstone"
+   }
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "foam",
+    "trim2_ramp": "sand",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.sandstone",
+   "height": 2,
+   "rubble": "rubble.sand",
+   "features": {
+    "door": "door_wood",
+    "window": "window_arched",
+    "window2": "window_square",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.sandstone",
+   "rubble": "rubble.sand"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "rocas",
+   "mobiliario"
+  ],
+  "tags": [
+   "desierto",
+   "arena"
+  ],
+  "density": 0.1
+ }
+}

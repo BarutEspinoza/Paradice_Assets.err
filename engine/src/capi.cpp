@@ -11,6 +11,7 @@
 #include "export.hpp"
 #include "options.hpp"
 #include "session.hpp"
+#include "tiles.hpp"
 
 struct pm_model {
   std::shared_ptr<pm::Asset> asset;
@@ -20,6 +21,13 @@ struct pm_model {
 
 struct pm_catalog {
   pm::Catalog cat;
+};
+
+struct pm_tiles {
+  pm::TileCatalog cat;
+};
+struct pm_tile_pack {
+  pm::TilePack pack;
 };
 
 struct pm_renderer {
@@ -88,6 +96,31 @@ pm_status make_renderer_session(pm_renderer* r, const char* options_json) {
   pm::SessionOptions o = pm::parse_options(oj);
   r->session.reset(new pm::Session(r->asset, r->has_seed, r->seed, o));
   r->jobs = o.jobs > 0 ? o.jobs : 1;
+  return PM_OK;
+}
+
+pm_status put_image_png(pm_buffer* out, const pm::Image& im) {
+  const std::vector<uint8_t> d = pm::encode_png(im.rgba.data(), im.w, im.h);
+  return put_buffer(out, d.data(), d.size(), false);
+}
+pm::Image hstrip(const std::vector<pm::Image>& fr) {
+  pm::Image o;
+  if (fr.empty()) return o;
+  o.w = fr[0].w * (int)fr.size();
+  o.h = fr[0].h;
+  o.rgba = std::vector<uint8_t>((size_t)o.w * (size_t)o.h * 4, 0);
+  for (size_t k = 0; k < fr.size(); k++)
+    for (int y = 0; y < fr[k].h; y++)
+      std::memcpy(&o.rgba[((size_t)y * (size_t)o.w + (size_t)k * (size_t)fr[0].w) * 4], &fr[k].rgba[(size_t)y * (size_t)fr[k].w * 4], (size_t)fr[k].w * 4);
+  return o;
+}
+pm::Json palette_json(const std::vector<pm::Rgb>& pal) {
+  pm::Json a = pm::Json::array();
+  for (const pm::Rgb& c : pal) a.push(pm::hex_string(c));
+  return a;
+}
+pm_status check_px(int px) {
+  if (px != 16 && px != 32 && px != 64) return fail(PM_ERR_INVALID_ARG, "px debe ser 16, 32 o 64");
   return PM_OK;
 }
 
@@ -386,6 +419,173 @@ pm_status pm_model_animations(const pm_model* m, pm_buffer* out) {
   PM_BEGIN
   if (!m) return fail(PM_ERR_INVALID_ARG, "modelo nulo");
   return put_text(out, pm::asset_animations(*m->asset).dump(1));
+  PM_END
+}
+
+// ---------------------------------------------------------------- tiles (hito 5a)
+pm_status pm_tiles_create(pm_tiles** out) {
+  PM_BEGIN
+  if (!out) return fail(PM_ERR_INVALID_ARG, "salida nula");
+  *out = new pm_tiles();
+  return PM_OK;
+  PM_END
+}
+void pm_tiles_free(pm_tiles* t) { delete t; }
+pm_status pm_tiles_load_dir(pm_tiles* t, const char* dir) {
+  PM_BEGIN
+  if (!t || !dir) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  t->cat.load_dir(dir);
+  return PM_OK;
+  PM_END
+}
+pm_status pm_tiles_load_json(pm_tiles* t, const char* kind, const char* json, const char* source, const char* dc) {
+  PM_BEGIN
+  if (!t || !kind || !json) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  const std::string k = kind, src = source ? source : "(cadena)";
+  if (k == "recipes") t->cat.add_recipes_json(json, src, dc ? dc : "");
+  else if (k == "biomes") t->cat.add_biomes_json(json, src);
+  else return fail(PM_ERR_INVALID_ARG, "kind debe ser recipes o biomes");
+  return PM_OK;
+  PM_END
+}
+pm_status pm_tiles_list(const pm_tiles* t, const char* category, pm_buffer* out) {
+  PM_BEGIN
+  if (!t) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, t->cat.list_json(category ? category : "").dump(1));
+  PM_END
+}
+pm_status pm_tiles_biomes(const pm_tiles* t, pm_buffer* out) {
+  PM_BEGIN
+  if (!t) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, t->cat.biomes_json().dump(1));
+  PM_END
+}
+pm_status pm_tiles_schema(const pm_tiles* t, const char* id, pm_buffer* out) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  return put_text(out, t->cat.schema(id).dump(1));
+  PM_END
+}
+pm_status pm_tiles_validate(const pm_tiles* t, pm_buffer* out) {
+  PM_BEGIN
+  if (!t) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  int errors = 0;
+  pm::Json issues = t->cat.validate(&errors);
+  pm::Json rep = pm::Json::object();
+  rep.set("ok", errors == 0);
+  rep.set("errors", errors);
+  rep.set("issues", issues);
+  return put_text(out, rep.dump(1));
+  PM_END
+}
+pm_status pm_tiles_render(const pm_tiles* t, const char* id, const char* overrides, uint64_t seed, int32_t px, pm_buffer* meta,
+                          pm_buffer* png) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  if (check_px(px) != PM_OK) return PM_ERR_INVALID_ARG;
+  pm::Json ov = overrides ? parse_json(overrides, 0, "overrides") : pm::Json::object();
+  const pm::TileOut o = t->cat.render(id, ov, seed, px);
+  if (png) { const pm_status st = put_image_png(png, hstrip(o.frames)); if (st != PM_OK) return st; }
+  pm::Json m = pm::Json::object();
+  m.set("id", id); m.set("tile_size", px); m.set("frames", (int)o.frames.size()); m.set("fps", o.fps);
+  m.set("palette", palette_json(o.palette));
+  return meta ? put_text(meta, m.dump(1)) : PM_OK;
+  PM_END
+}
+pm_status pm_tiles_autotile(const pm_tiles* t, const char* a_id, const char* b_id, const char* spec_json, uint64_t seed, int32_t px,
+                            const char* res_path, pm_buffer* meta, pm_buffer* atlas, pm_buffer* tres) {
+  PM_BEGIN
+  if (!t || !a_id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  if (check_px(px) != PM_OK) return PM_ERR_INVALID_ARG;
+  const std::string b = b_id ? b_id : "";
+  pm::Json spec = spec_json && *spec_json ? parse_json(spec_json, 0, "spec") : pm::Json::object();
+  const pm::AutoSet as = t->cat.autotile(a_id, b, pm::Json::object(), pm::Json::object(), spec, seed, px);
+  if (atlas) { const pm_status st = put_image_png(atlas, as.atlas); if (st != PM_OK) return st; }
+  if (tres) {
+    pm::TsSource ts;
+    ts.png = "autotile.png"; ts.px = px; ts.w = as.atlas.w; ts.h = as.atlas.h; ts.mode = as.spec.mode; ts.fps = as.fps;
+    const int ta = 0, tb = b.empty() ? -1 : 1;
+    for (const pm::AutoCell& c : as.cells) {
+      pm::TsTile tt;
+      tt.ax = c.ax; tt.ay = c.ay; tt.frames = as.frames; tt.terrain = ta;
+      const int nb = as.spec.mode == "blob47" ? 8 : 4;
+      for (int k = 0; k < nb; k++) tt.bits.push_back((c.mask & (1 << k)) ? ta : tb);
+      ts.tiles.push_back(tt);
+    }
+    std::vector<pm::TsTerrain> terr = {{a_id, pm::Rgb{{90, 160, 80}}}};
+    if (!b.empty()) terr.push_back({b, pm::Rgb{{140, 110, 80}}});
+    const pm_status st = put_text(tres, pm::godot_tileset_tres({ts}, terr, res_path ? res_path : "res://tiles/", px, false));
+    if (st != PM_OK) return st;
+  }
+  pm::Json m = pm::Json::object();
+  m.set("mode", as.spec.mode); m.set("tile_size", px); m.set("frames", as.frames); m.set("columns", as.cols); m.set("rows", as.rows);
+  pm::Json cells = pm::Json::array();
+  for (const pm::AutoCell& c : as.cells) {
+    pm::Json o = pm::Json::object();
+    o.set("mask", c.mask); o.set("atlas", pm::Json::vec3(c.ax, c.ay, 0));
+    cells.push(o);
+  }
+  m.set("cells", cells);
+  m.set("palette", palette_json(as.palette));
+  return meta ? put_text(meta, m.dump(1)) : PM_OK;
+  PM_END
+}
+pm_status pm_tiles_wall(const pm_tiles* t, const char* id, const char* overrides, uint64_t seed, int32_t px, int32_t height,
+                        pm_buffer* meta, pm_buffer* sheet) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  if (check_px(px) != PM_OK) return PM_ERR_INVALID_ARG;
+  if (height < 0 || height > 3) return fail(PM_ERR_INVALID_ARG, "height debe estar entre 1 y 3 (0 = receta)");
+  pm::Json ov = overrides ? parse_json(overrides, 0, "overrides") : pm::Json::object();
+  const pm::TileRecipe& R = t->cat.recipe(id);
+  const int H = height > 0 ? height : (R.body.has("wall") ? (int)R.body.get("wall").get_num("height", 2) : 2);
+  const pm::WallPieces w = pm::build_wall(t->cat, id, ov, seed, px, H);
+  if (sheet) { const pm_status st = put_image_png(sheet, pm::wall_sheet(w)); if (st != PM_OK) return st; }
+  pm::Json m = pm::Json::object();
+  m.set("id", id); m.set("tile_size", px); m.set("height", w.height); m.set("caps", (int)w.caps.cells.size());
+  m.set("faces", (int)w.face.size());
+  pm::Json fe = pm::Json::array();
+  for (const auto& kv : w.features) fe.push(kv.first);
+  m.set("features", fe);
+  m.set("palette", palette_json(w.palette));
+  return meta ? put_text(meta, m.dump(1)) : PM_OK;
+  PM_END
+}
+pm_status pm_tiles_build_pack(const pm_tiles* t, const char* biome, const char* state, uint64_t seed, int32_t px, pm_tile_pack** out) {
+  PM_BEGIN
+  if (!out) return fail(PM_ERR_INVALID_ARG, "salida nula");
+  *out = nullptr;
+  if (!t || !biome) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  std::unique_ptr<pm_tile_pack> p(new pm_tile_pack());
+  p->pack = t->cat.build_pack(biome, state && *state ? state : "nuevo", px, seed);
+  *out = p.release();
+  return PM_OK;
+  PM_END
+}
+void pm_tile_pack_free(pm_tile_pack* p) { delete p; }
+pm_status pm_tile_pack_meta(const pm_tile_pack* p, pm_buffer* out) {
+  PM_BEGIN
+  if (!p) return fail(PM_ERR_INVALID_ARG, "paquete nulo");
+  return put_text(out, p->pack.meta.dump(1));
+  PM_END
+}
+int32_t pm_tile_pack_source_count(const pm_tile_pack* p) { return p ? (int32_t)p->pack.sources.size() : 0; }
+pm_status pm_tile_pack_source_png(const pm_tile_pack* p, int32_t index, pm_buffer* out) {
+  PM_BEGIN
+  if (!p || index < 0 || (size_t)index >= p->pack.sources.size()) return fail(PM_ERR_INVALID_ARG, "índice de fuente fuera de rango");
+  return put_image_png(out, p->pack.sources[(size_t)index].atlas);
+  PM_END
+}
+pm_status pm_tile_pack_tileset_tres(const pm_tile_pack* p, const char* res_path, pm_buffer* out) {
+  PM_BEGIN
+  if (!p) return fail(PM_ERR_INVALID_ARG, "paquete nulo");
+  return put_text(out, pm::godot_tileset_tres(p->pack.ts_sources, p->pack.terrains, res_path ? res_path : "res://", p->pack.px, true));
+  PM_END
+}
+pm_status pm_tile_pack_preview_png(const pm_tile_pack* p, uint64_t seed, int32_t w, int32_t h, pm_buffer* out) {
+  PM_BEGIN
+  if (!p) return fail(PM_ERR_INVALID_ARG, "paquete nulo");
+  return put_image_png(out, pm::preview_map(p->pack, seed, w > 0 ? w : 24, h > 0 ? h : 16));
   PM_END
 }
 
