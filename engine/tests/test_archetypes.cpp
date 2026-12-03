@@ -1,0 +1,78 @@
+// © 2026 Byleem Codex.
+// Constructores de arquetipos: coinciden con los assets exportados por Python y con las huellas numéricas.
+#include <cmath>
+#include "archetypes.hpp"
+#include "asset.hpp"
+#include "testutil.hpp"
+
+using namespace pm;
+
+static bool num_equal(const Json& a, const Json& b, std::string& where, const std::string& path) {
+  if (a.is_num() && b.is_num()) {
+    if (a.num() != b.num()) { where = path + ": " + a.dump() + " != " + b.dump(); return false; }
+    return true;
+  }
+  if (a.type() != b.type()) { where = path + ": tipos distintos"; return false; }
+  if (a.is_string()) { if (a.str() != b.str()) { where = path + ": " + a.str() + " != " + b.str(); return false; } return true; }
+  if (a.is_bool()) return a.as_bool() == b.as_bool();
+  if (a.is_array()) {
+    if (a.size() != b.size()) { where = path + ": longitud"; return false; }
+    for (size_t i = 0; i < a.size(); i++) if (!num_equal(a.at(i), b.at(i), where, path + "[" + std::to_string(i) + "]")) return false;
+    return true;
+  }
+  if (a.is_object()) {
+    if (a.size() != b.size()) { where = path + ": nº de claves"; return false; }
+    for (size_t i = 0; i < a.size(); i++) {
+      if (a.members()[i].first != b.members()[i].first) { where = path + ": orden de claves " + a.members()[i].first; return false; }
+      if (!num_equal(a.members()[i].second, b.members()[i].second, where, path + "." + a.members()[i].first)) return false;
+    }
+    return true;
+  }
+  return true;
+}
+
+struct Fp { double n = 0, s = 0, sum = 0, len = 0; };
+static void walk(const Json& o, Fp& f) {
+  if (o.is_bool() || o.is_null()) return;
+  if (o.is_num()) { f.n++; f.sum += o.num(); }
+  else if (o.is_string()) { f.s++; f.len += (double)o.str().size(); }
+  else if (o.is_object()) for (const auto& m : o.members()) { f.s++; f.len += (double)m.first.size(); walk(m.second, f); }
+  else if (o.is_array()) for (const Json& v : o.items()) walk(v, f);
+}
+
+int main() {
+  // 1) defaults == assets/*.json de la referencia (orden de claves incluido)
+  for (const std::string& n : archetype_names()) {
+    Json want = read_json(std::string(PM_ASSETS_DIR) + "/" + n + ".json");
+    Json got = archetype_build(n, Json::object());
+    std::string where;
+    CHECK_MSG(num_equal(got, want, where, n), where);
+    // el asset debe cargarse
+    std::shared_ptr<Asset> a = build_asset(got);
+    CHECK(a->parts.size() == want.get("parts").size());
+  }
+  // 2) huellas numéricas de assets muestreados (idénticas bit a bit a la referencia)
+  Json e = read_json(std::string(PM_DATA_DIR) + "/prng_extended.json");
+  int n = 0;
+  for (const auto& am : e.get("fingerprints").members()) {
+    for (const auto& sm : am.second.members()) {
+      uint64_t seed = std::strtoull(sm.first.c_str(), nullptr, 10);
+      Json asset = archetype_build(am.first, archetype_sample(am.first, seed));
+      Fp f;
+      walk(asset, f);
+      const Json& w = sm.second;
+      bool ok = (double)w.at(0).as_int() == f.n && (double)w.at(1).as_int() == f.s &&
+                std::strtod(w.at(2).str().c_str(), nullptr) == f.sum && (double)w.at(3).as_int() == f.len &&
+                (size_t)w.at(4).as_int() == asset.get("parts").size() && (size_t)w.at(5).as_int() == asset.get("bones").size() &&
+                (size_t)w.at(6).as_int() == asset.get("materials").size();
+      CHECK_MSG(ok, "huella " + am.first + " semilla " + sm.first);
+      n++;
+    }
+  }
+  std::printf("  %d huellas de assets comprobadas\n", n);
+  // 3) errores: arquetipo inexistente
+  bool threw = false;
+  try { archetype_build("dragon", Json::object()); } catch (const Error& er) { threw = er.code == E_ARCH; }
+  CHECK(threw);
+  return finish("test_archetypes");
+}

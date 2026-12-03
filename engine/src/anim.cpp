@@ -1,0 +1,482 @@
+// © 2026 Byleem Codex.
+#include "anim.hpp"
+#include <algorithm>
+#include <cmath>
+
+namespace pm {
+
+Pose Clip::pose_at_frame(int frame) const {
+  if (!fixed.empty()) return fixed[(size_t)std::min(std::max(frame, 0), (int)fixed.size() - 1)];
+  return fn((double)frame / (double)frames);
+}
+Pose Clip::pose_at_phase(double phase) const {
+  if (!fixed.empty()) {
+    int f = (int)std::floor(phase * frames);
+    return fixed[(size_t)std::min(std::max(f, 0), (int)fixed.size() - 1)];
+  }
+  return fn(phase);
+}
+
+// ---------------------------------------------------------------- marcha
+static double ease(double u) { return 0.5 - 0.5 * std::cos(kPi * u); }
+
+double Gait::hip_y(double phi) const {
+  double k = 0.5 - 0.5 * std::cos(4 * kPi * (phi - beta / 2));
+  return y_ref + bounce * y_amp * k;
+}
+
+void Gait::foot(double phi, double ah, double& z, double& y, double& ang) const {
+  phi = py_mod1(phi);
+  const double b = beta, S = stride;
+  if (phi < b) {   // apoyo: el pie retrocede a la velocidad del cuerpo -> sin deslizamiento
+    z = b * S / 2 - S * phi;
+    y = ah;
+    ang = 0.0;
+    return;
+  }
+  double u = (phi - b) / (1 - b);
+  z = -b * S / 2 + b * S * ease(u);
+  y = ah + lift * std::sin(kPi * u);
+  double s = std::fmin(1.0, u / 0.4);
+  ang = 25.0 * (1 - s * s * (3 - 2 * s)) - 10.0 * std::sin(kPi * std::fmax(0.0, (u - 0.5) / 0.5));
+}
+
+static void fit_stride(Gait& g, double L, double ah, double margin) {
+  for (int it = 0; it < 80; it++) {
+    bool ok = true;
+    for (int i = 0; i <= 40; i++) {
+      double phi = g.beta * i / 40;
+      double z, y, a;
+      g.foot(phi, ah, z, y, a);
+      if (py_hypot(z, g.hip_y(phi) - ah) > margin * L) { ok = false; break; }
+    }
+    if (ok) return;
+    g.stride *= 0.97;
+  }
+}
+
+static Gait make_gait(const GaitSpec& s, double L, double ah, double upp, double b, double sf) {
+  Gait g;
+  g.beta = s.beta;
+  g.stride = s.stride_k * L * sf;
+  g.lift = std::fmax(s.lift_k * L, s.lift_min * upp);
+  g.y_ref = ah + s.yref_k * L;
+  double amp = std::fmax(s.amp_k * L * b, s.amp_min * upp);
+  g.y_amp = std::isinf(s.amp_max_k) ? amp : std::fmin(amp, s.amp_max_k * L);
+  g.bounce = s.bounce;
+  fit_stride(g, L, ah, s.margin);
+  return g;
+}
+
+static void override_spec(GaitSpec& s, const Json* j) {
+  if (!j || !j->is_object()) return;
+  s.beta = j->get_num("beta", s.beta);
+  s.stride_k = j->get_num("stride_k", s.stride_k);
+  s.lift_k = j->get_num("lift_k", s.lift_k);
+  s.lift_min = j->get_num("lift_min", s.lift_min);
+  s.yref_k = j->get_num("yref_k", s.yref_k);
+  s.amp_k = j->get_num("amp_k", s.amp_k);
+  s.amp_min = j->get_num("amp_min", s.amp_min);
+  if (const Json* m = j->find("amp_max_k")) s.amp_max_k = m->is_null() ? kInf : m->num();
+  s.margin = j->get_num("margin", s.margin);
+  s.bounce = (int)j->get_num("bounce", s.bounce);
+}
+
+// ---------------------------------------------------------------- pierna (IK de 2 huesos)
+struct Leg {
+  int upper, lower, foot;
+  double phase, bend;
+  std::string name;
+  double L1, L2, z0;
+  const Skeleton* skel;
+
+  Leg(const Skeleton& sk, int up, int lo, int ft, double ph, double bd, const std::string& nm)
+      : upper(up), lower(lo), foot(ft), phase(ph), bend(bd), name(nm), skel(&sk) {
+    L1 = norm(sk.pos[(size_t)lo]);
+    L2 = norm(sk.pos[(size_t)ft]);
+    z0 = sk.fk(nullptr)[(size_t)up].t[2];
+    if (sk.parent[(size_t)up] < 0) throw Error(E_ASSET, "la pierna '" + sk.names[(size_t)up] + "' no tiene hueso padre");
+  }
+
+  double solve(Pose& pose, const std::vector<BoneXf>& fk, double ty, double tz, double foot_deg) const {
+    const BoneXf& pb = fk[(size_t)skel->parent[(size_t)upper]];
+    V3 hip = mulv(pb.R, skel->pos[(size_t)upper]) + pb.t;
+    double ap = std::atan2(pb.R.m[2][1], pb.R.m[1][1]);
+    tz = tz + z0;
+    double dy = ty - hip[1], dz = tz - hip[2];
+    double d_real = py_hypot(dy, dz);
+    double d = std::fmin(std::fmax(d_real, std::fabs(L1 - L2) + 1e-4), (L1 + L2) * 0.9995);
+    double b0 = std::atan2(-dz, -dy);
+    double cosA = (py_pow2(L1) + py_pow2(d) - py_pow2(L2)) / (2 * L1 * d);
+    double A = std::acos(std::fmin(1.0, std::fmax(-1.0, cosA)));
+    double a1 = b0 - bend * A;
+    double ky = hip[1] - L1 * std::cos(a1), kz = hip[2] - L1 * std::sin(a1);
+    double a2 = std::atan2(-(tz - kz), -(ty - ky));
+    pose.r(upper, (a1 - ap) * kRadToDeg);
+    pose.r(lower, (a2 - a1) * kRadToDeg);
+    pose.r(foot, foot_deg - a2 * kRadToDeg);
+    return std::fabs(d_real - d);
+  }
+};
+
+static std::vector<ClipEvent> foot_events(const std::vector<const Leg*>& legs, int frames) {
+  std::vector<ClipEvent> ev;
+  for (const Leg* lg : legs) {
+    int f = (int)py_imod(py_round_int(lg->phase * frames), frames);
+    ev.push_back({f, "footstep", lg->name});
+  }
+  std::stable_sort(ev.begin(), ev.end(), [](const ClipEvent& a, const ClipEvent& b) { return a.frame < b.frame; });
+  return ev;
+}
+
+static int bone_of(const Skeleton& sk, const Json& cfg, const char* key) { return sk.require(cfg.get(key).str()); }
+static int bone_opt(const Skeleton& sk, const Json& cfg, const char* key) {
+  const Json* j = cfg.find(key);
+  if (!j || j->is_null()) return -1;
+  return sk.require(j->str());
+}
+
+static int frames_of(const std::map<std::string, int>& m, const char* k, int dflt) {
+  auto it = m.find(k);
+  int n = it == m.end() ? dflt : it->second;
+  if (n < 1 || n > 4096) throw Error(E_ARG, std::string("número de frames inválido para '") + k + "'");
+  return n;
+}
+
+// ================================================================ bípedo
+class Biped : public Animator {
+ public:
+  Biped(const Asset& a, double upp) : Animator(a, upp) {
+    const Json& c = cfg_;
+    pelvis_ = bone_of(skel_, c, "pelvis");
+    chest_ = bone_of(skel_, c, "chest");
+    head_ = bone_of(skel_, c, "head");
+    build_ = c.get_num("build", 1.0);
+    const Json& lj = c.get("legs");
+    for (size_t i = 0; i < lj.size(); i++) {
+      const Json& lg = lj.at(i);
+      legs_.push_back(Leg(skel_, skel_.require(lg.get("upper").str()), skel_.require(lg.get("lower").str()),
+                          skel_.require(lg.get("foot").str()), 0.5 * (double)(i % 2), lg.get_num("bend", 1.0),
+                          lg.get_str("side", std::to_string(i))));
+    }
+    if (legs_.empty()) throw Error(E_ASSET, "el animador 'biped' necesita al menos una pierna");
+    if (const Json* aj = c.find("arms"))
+      for (size_t i = 0; i < aj->size(); i++) {
+        const Json& a_ = aj->at(i);
+        arms_.push_back({skel_.require(a_.get("upper").str()), skel_.require(a_.get("lower").str()), a_.get("side").str()});
+      }
+    auto fk = skel_.fk(nullptr);
+    ah_ = fk[(size_t)legs_[0].foot].t[1];
+    L_ = legs_[0].L1 + legs_[0].L2;
+    hip_rest_ = fk[(size_t)pelvis_].t[1];
+    double leg_ratio = L_ / asset_.fit;
+    sf_ = std::fmin(1.2, std::fmax(0.7, leg_ratio / 0.25)) / std::sqrt(build_);
+    // marchas (datos): valores por defecto de la referencia, sobreescribibles desde animator.gaits
+    GaitSpec walk{0.6, 1.6, 0.15, 1.4, 0.975, 0.05, 1.0, kInf, 0.985, -1};
+    GaitSpec run{0.36, 2.8, 0.35, 2.0, 0.74, 0.12, 1.0, 0.22, 0.985, +1};
+    const Json* g = c.find("gaits");
+    if (g) { override_spec(walk, g->find("walk")); override_spec(run, g->find("run")); }
+    gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_);
+    gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_);
+  }
+
+  Pose idle_pose(double phi) const {
+    Pose p(skel_.size());
+    double br = 0.5 - 0.5 * std::cos(2 * kPi * phi);
+    double brl = 0.5 - 0.5 * std::cos(2 * kPi * (phi - 0.12));
+    p.o(chest_, 0.0, 0.8 * upp_ * br - 0.4 * upp_);
+    p.o(head_, 0.0, 0.5 * upp_ * (brl - br));
+    p.r(head_, 1.5 * (brl - 0.5));
+    for (const Arm& a : arms_) {
+      double sgn = a.side == "l" ? 1 : -1;
+      p.r(a.upper, 2.0 * brl, 0.0, sgn * (1.5 + 2.0 * brl));
+      p.r(a.lower, -4 - 3.0 * brl);
+    }
+    return p;
+  }
+
+  Pose gait_pose(int kind, double phi) const {
+    const Gait& g = gait_[kind];
+    const bool run = kind == 1;
+    Pose p(skel_.size());
+    double hy = g.hip_y(phi);
+    p.o(pelvis_, 0.0, hy - hip_rest_);
+    double lean = run ? 16.0 : 3.0;
+    double twist = run ? 10.0 : 5.0;
+    double c2 = std::cos(2 * kPi * phi);
+    p.r(chest_, lean + (run ? 2.0 : 0.6) * std::cos(4 * kPi * (phi - g.beta / 2)) * (run ? 1 : -1), twist * c2,
+        (run ? 1.5 : 2.0) * c2);
+    p.r(head_, -lean * 0.75, -0.55 * twist * c2);
+    double A = run ? 52.0 : 26.0;
+    double b0 = run ? 78.0 : 10.0, b1 = run ? 14.0 : 16.0;
+    double lag = 0.09;
+    for (const Arm& a : arms_) {
+      const Leg* opp = nullptr;
+      for (const Leg& lg : legs_) if (lg.name != a.side) { opp = &lg; break; }
+      if (!opp) throw Error(E_ASSET, "brazo '" + a.side + "': no hay pierna opuesta");
+      double ph = py_mod1(phi + opp->phase);
+      double fwd = A * std::cos(2 * kPi * (ph - lag * 0.4));
+      double bend = b0 + b1 * (0.5 + 0.5 * std::cos(2 * kPi * (ph - lag)));
+      p.r(a.upper, -fwd * 1.0 + (0), 0.0, (a.side == "l" ? 1 : -1) * (run ? 8 : 3));
+      p.r(a.lower, -bend);
+    }
+    auto fk = skel_.fk(&p);
+    for (const Leg& lg : legs_) {
+      double z, y, ang;
+      g.foot(py_mod1(phi + lg.phase), ah_, z, y, ang);
+      lg.solve(p, fk, y, z, ang);
+    }
+    return p;
+  }
+
+  std::vector<Clip> clips(const std::map<std::string, int>& frames) override {
+    const int fr_idle = frames_of(frames, "idle", 4), fr_walk = frames_of(frames, "walk", 8), fr_run = frames_of(frames, "run", 8);
+    std::vector<Clip> out;
+    Clip idle;
+    idle.name = "idle"; idle.frames = fr_idle; idle.fps = 4; idle.loop = true; idle.kind = "idle";
+    idle.fn = [this](double ph) { return idle_pose(ph); };
+    out.push_back(idle);
+    std::vector<const Leg*> lp;
+    for (const Leg& l : legs_) lp.push_back(&l);
+    for (int k = 0; k < 2; k++) {
+      Clip c;
+      const int fr = k == 0 ? fr_walk : fr_run;
+      const double fps = k == 0 ? 10 : 14;
+      c.name = k == 0 ? "walk" : "run"; c.frames = fr; c.fps = fps; c.loop = true; c.kind = "gait";
+      c.fn = [this, k](double ph) { return gait_pose(k, ph); };
+      c.events = foot_events(lp, fr);
+      c.has_speed = true;
+      c.stride = gait_[k].stride;
+      c.beta = gait_[k].beta;
+      c.speed = gait_[k].stride * fps / fr;
+      out.push_back(c);
+    }
+    return out;
+  }
+
+ private:
+  struct Arm { int upper, lower; std::string side; };
+  int pelvis_, chest_, head_;
+  double build_, ah_, L_, hip_rest_, sf_;
+  std::vector<Leg> legs_;
+  std::vector<Arm> arms_;
+  Gait gait_[2];
+};
+
+// ================================================================ cuadrúpedo
+class Quadruped : public Animator {
+ public:
+  Quadruped(const Asset& a, double upp) : Animator(a, upp) {
+    const Json& c = cfg_;
+    body_ = bone_of(skel_, c, "body");
+    head_ = bone_opt(skel_, c, "head");
+    neck_ = bone_opt(skel_, c, "neck");
+    tail_ = bone_opt(skel_, c, "tail");
+    build_ = c.get_num("build", 1.0);
+    auto fk = skel_.fk(nullptr);
+    const Json& lj = c.get("legs");
+    for (size_t k = 0; k < lj.size(); k++) {
+      const Json& lg = lj.at(k);
+      const std::string n = lg.get("name").str();
+      double wp, rp;
+      if (n == "lf") { wp = 0.0; rp = 0.0; }
+      else if (n == "rh") { wp = 0.9; rp = 0.0; }
+      else if (n == "rf") { wp = 0.5; rp = 0.5; }
+      else if (n == "lh") { wp = 0.4; rp = 0.5; }
+      else throw Error(E_ASSET, "pata desconocida: " + n);
+      const Json* front = lg.find("front");
+      double bend = lg.get_num("bend", (front && front->as_bool()) ? -1.0 : 1.0);
+      int up = skel_.require(lg.get("upper").str()), lo = skel_.require(lg.get("lower").str()),
+          ft = skel_.require(lg.get("foot").str());
+      names_.push_back(n);
+      legs_.push_back({Leg(skel_, up, lo, ft, wp, bend, n), Leg(skel_, up, lo, ft, rp, bend, n)});
+    }
+    if (legs_.empty()) throw Error(E_ASSET, "el animador 'quadruped' necesita patas");
+    ah_ = fk[(size_t)legs_[0].first.foot].t[1];
+    L_ = legs_[0].first.L1 + legs_[0].first.L2;
+    for (const auto& l : legs_) L_ = std::fmin(L_, l.first.L1 + l.first.L2);
+    hip_rest_ = fk[(size_t)body_].t[1];
+    sf_ = std::fmin(1.2, std::fmax(0.7, (L_ / asset_.fit) / 0.2)) / std::sqrt(build_);
+    GaitSpec walk{0.66, 1.7, 0.14, 1.2, 0.95, 0.03, 0.7, 0.1, 0.97, -1};
+    GaitSpec run{0.42, 3.0, 0.3, 1.8, 0.76, 0.1, 1.0, 0.2, 0.97, +1};
+    const Json* g = c.find("gaits");
+    if (g) { override_spec(walk, g->find("walk")); override_spec(run, g->find("run")); }
+    gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_);
+    gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_);
+  }
+
+  Pose idle_pose(double phi) const {
+    Pose p(skel_.size());
+    double br = 0.5 - 0.5 * std::cos(2 * kPi * phi);
+    p.o(body_, 0.0, 0.6 * upp_ * br - 0.3 * upp_);
+    if (neck_ >= 0) p.r(neck_, 2.0 * std::sin(2 * kPi * (phi - 0.1)));
+    if (head_ >= 0) p.r(head_, -1.5 * std::sin(2 * kPi * (phi - 0.1)), 3.0 * std::sin(2 * kPi * phi));
+    if (tail_ >= 0) p.r(tail_, -5, 12 * std::sin(2 * kPi * phi));
+    return p;
+  }
+
+  Pose gait_pose(int kind, double phi) const {
+    const Gait& g = gait_[kind];
+    const bool run = kind == 1;
+    Pose p(skel_.size());
+    p.o(body_, 0.0, g.hip_y(phi) - hip_rest_);
+    double a2 = 4 * kPi * (phi - g.beta / 2);
+    p.r(body_, (run ? 3.0 : 1.4) * std::sin(a2));
+    if (neck_ >= 0) p.r(neck_, (run ? 5.0 : 3.0) * std::sin(a2 + 1.0));
+    if (head_ >= 0) p.r(head_, -(run ? 4.0 : 2.0) * std::sin(a2 + 1.0));
+    if (tail_ >= 0) p.r(tail_, (run ? -25 : -8), (run ? 24 : 14) * std::sin(2 * kPi * phi));
+    auto fk = skel_.fk(&p);
+    for (const auto& lgs : legs_) {
+      const Leg& lg = kind == 0 ? lgs.first : lgs.second;
+      double z, y, ang;
+      g.foot(py_mod1(phi + lg.phase), ah_, z, y, ang);
+      lg.solve(p, fk, y, z, ang * 0.6);
+    }
+    return p;
+  }
+
+  std::vector<Clip> clips(const std::map<std::string, int>& frames) override {
+    const int fr_idle = frames_of(frames, "idle", 4), fr_walk = frames_of(frames, "walk", 8), fr_run = frames_of(frames, "run", 8);
+    std::vector<Clip> out;
+    Clip idle;
+    idle.name = "idle"; idle.frames = fr_idle; idle.fps = 4; idle.loop = true; idle.kind = "idle";
+    idle.fn = [this](double ph) { return idle_pose(ph); };
+    out.push_back(idle);
+    for (int k = 0; k < 2; k++) {
+      Clip c;
+      const int fr = k == 0 ? fr_walk : fr_run;
+      const double fps = k == 0 ? 10 : 14;
+      c.name = k == 0 ? "walk" : "run"; c.frames = fr; c.fps = fps; c.loop = true; c.kind = "gait";
+      c.fn = [this, k](double ph) { return gait_pose(k, ph); };
+      for (size_t i = 0; i < legs_.size(); i++) {
+        const Leg& l = k == 0 ? legs_[i].first : legs_[i].second;
+        c.events.push_back({(int)py_imod(py_round_int(l.phase * fr), fr), "footstep", names_[i]});
+      }
+      std::stable_sort(c.events.begin(), c.events.end(), [](const ClipEvent& a, const ClipEvent& b) { return a.frame < b.frame; });
+      c.has_speed = true;
+      c.stride = gait_[k].stride;
+      c.beta = gait_[k].beta;
+      c.speed = gait_[k].stride * fps / fr;
+      out.push_back(c);
+    }
+    return out;
+  }
+
+ private:
+  int body_, head_, neck_, tail_;
+  double build_, ah_, L_, hip_rest_, sf_;
+  std::vector<std::string> names_;
+  std::vector<std::pair<Leg, Leg>> legs_;
+  Gait gait_[2];
+};
+
+// ================================================================ viento y estático
+class Sway : public Animator {
+ public:
+  using Animator::Animator;
+  Pose sway_pose(double phi) const {
+    Pose p(skel_.size());
+    for (const auto& s : skel_.sway) {
+      double a = 2 * kPi * (phi - s.lag);
+      p.r(s.bone, 0.55 * s.amp * std::sin(a + 1.1) + 0.12 * s.amp * std::sin(2 * a),
+          0.0, s.amp * std::sin(a) + 0.22 * s.amp * std::sin(2 * a - 1.7));
+    }
+    return p;
+  }
+  std::vector<Clip> clips(const std::map<std::string, int>& frames) override {
+    Clip c;
+    c.name = "idle"; c.frames = frames_of(frames, "idle", 8); c.loop = true; c.kind = "idle";
+    const Json* f = cfg_.find("fps");
+    c.fps = f ? f->num() : 6;
+    c.fps_int = f ? f->is_int() : true;
+    c.fn = [this](double ph) { return sway_pose(ph); };
+    return {c};
+  }
+};
+
+class Static : public Animator {
+ public:
+  using Animator::Animator;
+  std::vector<Clip> clips(const std::map<std::string, int>&) override {
+    Clip c;
+    c.name = "idle"; c.frames = 1; c.fps = 1; c.loop = false; c.kind = "static";
+    size_t nb = skel_.size();
+    c.fn = [nb](double) { return Pose(nb); };
+    return {c};
+  }
+};
+
+std::unique_ptr<Animator> make_animator(const Asset& asset, double upp) {
+  const std::string type = asset.animator.get_str("type", "static");
+  if (type == "biped") return std::unique_ptr<Animator>(new Biped(asset, upp));
+  if (type == "quadruped") return std::unique_ptr<Animator>(new Quadruped(asset, upp));
+  if (type == "sway" || type == "tree") return std::unique_ptr<Animator>(new Sway(asset, upp));
+  if (type == "static") return std::unique_ptr<Animator>(new Static(asset, upp));
+  throw Error(E_ASSET, "tipo de animador desconocido: " + type);
+}
+
+// ================================================================ transiciones
+static Clip make_transition(const Clip& a, const Clip& b, int K, size_t nbones) {
+  (void)nbones;
+  const bool ga = a.kind == "gait", gb = b.kind == "gait";
+  const int Na = a.frames, Nb = b.frames;
+  int fs;
+  std::vector<double> phases;
+  std::function<Pose(double)> pa, pb;
+  if (ga && gb) {
+    fs = (int)py_imod(Na - (K + 1), Na);
+    double ps = (double)fs / Na;
+    for (int k = 0; k < K; k++) phases.push_back(ps + (1 - ps) * (k + 1) / (K + 1));
+    pa = [&a](double ph) { return a.fn(py_mod1(ph)); };
+    pb = [&b](double ph) { return b.fn(py_mod1(ph)); };
+  } else if (gb) {   // reposo -> marcha: la marcha llega a fase 1 (= 0) en el siguiente frame
+    fs = 0;
+    for (int k = 0; k < K; k++) phases.push_back((double)(k - K) / Nb);
+    pa = [&a](double) { return a.fn(0.0); };
+    pb = [&b](double ph) { return b.fn(py_mod1(ph)); };
+  } else if (ga) {   // marcha -> reposo: desde la fase de paso (mitad de apoyo)
+    double beta = a.beta;
+    fs = (int)py_imod(py_round_int(beta / 2 * Na), Na);
+    double ps = (double)fs / Na;
+    for (int k = 0; k < K; k++) phases.push_back(ps + (double)(k + 1) / Na);
+    pa = [&a](double ph) { return a.fn(py_mod1(ph)); };
+    pb = [&b](double) { return b.fn(0.0); };
+  } else {
+    fs = 0;
+    phases.assign((size_t)K, 0.0);
+    pa = [&a](double) { return a.fn(0.0); };
+    pb = [&b](double) { return b.fn(0.0); };
+  }
+  Clip cl;
+  cl.name = a.name + "_to_" + b.name;
+  cl.frames = K;
+  const Clip& hi = (b.fps > a.fps) ? b : a;   // max(a.fps, b.fps)
+  cl.fps = hi.fps;
+  cl.fps_int = hi.fps_int;
+  cl.loop = false;
+  cl.kind = "transition";
+  cl.from = a.name; cl.to = b.name; cl.from_frame = fs; cl.to_frame = 0;
+  for (int k = 0; k < K; k++) {
+    double w = smoothstep((double)(k + 1) / (K + 1));
+    cl.fixed.push_back(blend(pa(phases[(size_t)k]), pb(phases[(size_t)k]), w));
+  }
+  return cl;
+}
+
+std::vector<Clip> build_transitions(const std::vector<Clip>& clips, int K) {
+  static const char* kPairs[6][2] = {{"idle", "walk"}, {"walk", "idle"}, {"walk", "run"},
+                                     {"run", "walk"},  {"run", "idle"},  {"idle", "run"}};
+  auto find = [&](const char* n) -> const Clip* {
+    for (const Clip& c : clips) if (c.name == n) return &c;
+    return nullptr;
+  };
+  std::vector<Clip> out;
+  for (const auto& pr : kPairs) {
+    const Clip* x = find(pr[0]);
+    const Clip* y = find(pr[1]);
+    if (x && y && x->kind != "static") out.push_back(make_transition(*x, *y, K, 0));
+  }
+  return out;
+}
+
+}  // namespace pm

@@ -1,0 +1,100 @@
+# © 2026 Byleem Codex.
+# CI del motor C++ (engine/): compila y ejecuta las pruebas en Linux (g++ y clang++), Windows (MSVC) y macOS,
+# y comprueba que la librería compila para WebAssembly (Emscripten) y Android (NDK).
+name: engine
+
+on:
+  push:
+    paths:
+      - "engine/**"
+      - "generator/tests/golden/**"
+      - "generator/assets/**"
+      - ".github/workflows/engine.yml"
+  pull_request:
+    paths:
+      - "engine/**"
+      - "generator/tests/golden/**"
+      - "generator/assets/**"
+      - ".github/workflows/engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-gcc, os: ubuntu-latest, cc: gcc, cxx: g++, werror: "ON" }
+          - { name: linux-clang, os: ubuntu-latest, cc: clang, cxx: clang++, werror: "ON" }
+          - { name: windows-msvc, os: windows-latest, werror: "OFF" }
+          - { name: macos, os: macos-latest, cc: clang, cxx: clang++, werror: "ON" }
+    steps:
+      # Los golden (JSON/.tres/PNG) se comparan byte a byte: sin conversión de finales de línea.
+      - name: Git sin autocrlf
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - name: Configurar (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: cmake -S engine -B build -DCMAKE_BUILD_TYPE=Release -DPIXMOTOR_WERROR=${{ matrix.werror }}
+      - name: Configurar (Windows, MSVC)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: cmake -S engine -B build -DPIXMOTOR_WERROR=${{ matrix.werror }}
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - name: Pruebas (ctest)
+        run: ctest --test-dir build --build-config Release --output-on-failure --timeout 600
+      - name: Humo de la CLI
+        shell: bash
+        run: |
+          CLI=build/pixmotor-cli
+          [ -f build/Release/pixmotor-cli.exe ] && CLI=build/Release/pixmotor-cli.exe
+          "$CLI" render humanoid --preset paradice --seed 3 --out out-ci
+          "$CLI" bench humanoid --count 2
+
+  wasm:
+    name: wasm-emscripten
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: "3.1.64"
+          actions-cache-folder: emsdk-cache
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Configurar (emcmake)
+        run: >
+          emcmake cmake -S engine -B build-wasm -DCMAKE_BUILD_TYPE=Release
+          -DPIXMOTOR_BUILD_CLI=OFF -DPIXMOTOR_BUILD_TESTS=OFF -DPIXMOTOR_BUILD_WASM_SMOKE=ON
+      - name: Compilar librería + prueba mínima
+        run: cmake --build build-wasm --parallel
+      - name: Ejecutar la prueba mínima con node
+        run: node build-wasm/wasm_smoke.js
+
+  android:
+    name: android-ndk (solo compila)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      matrix:
+        abi: [arm64-v8a, armeabi-v7a, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar con el NDK preinstalado
+        run: >
+          cmake -S engine -B build-android -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake
+          -DANDROID_ABI=${{ matrix.abi }} -DANDROID_PLATFORM=android-24
+          -DPIXMOTOR_BUILD_CLI=OFF -DPIXMOTOR_BUILD_TESTS=OFF -DPIXMOTOR_BUILD_WASM_SMOKE=ON
+          && cmake --build build-android --parallel
