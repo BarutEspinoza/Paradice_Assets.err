@@ -41,7 +41,9 @@ def _common(p):
     p.add_argument("--outline", choices=["selective", "global", "none"], default=None)
     p.add_argument("--no-shadow", action="store_true")
     p.add_argument("--transition-frames", type=int, default=None)
-    p.add_argument("--yaw-offset", type=float, default=0.0)
+    p.add_argument("--yaw-offset", type=float, default=None)
+    p.add_argument("--roll", type=float, default=None, help="giro de cámara en grados (iconos)")
+    p.add_argument("--icon", action="store_true", help="modo icono: preset 'icon' (objeto al ~85 %% del frame, sin sombra, 1 dirección)")
     p.add_argument("--ppu", type=float, default=None, help="píxeles por unidad (por defecto auto)")
     p.add_argument("--fill", type=float, default=None, help="fracción del frame que ocupa el asset")
     p.add_argument("--anchor", default=None, help="x,y del pivote en px")
@@ -54,10 +56,10 @@ def _jobs(a):
 def _render(a, spec):
     anchor = tuple(float(x) for x in a.anchor.split(",")) if a.anchor else None
     return build_result(
-        spec, view=a.view, ndirs=a.dirs, size=a.size, anims=a.anim.split(","), seed=a.seed, preset=a.preset,
+        spec, view=a.view, ndirs=a.dirs, size=a.size, anims=a.anim.split(","), seed=a.seed, preset="icon" if a.icon else a.preset,
         frames=_kv(a.frames, int), mirror=a.mirror, jobs=_jobs(a), ss=a.ss, outline=a.outline,
         shadow=False if a.no_shadow else None, transition_frames=a.transition_frames, yaw_offset=a.yaw_offset,
-        extra_params=_kv(a.param, _auto), ppu=a.ppu, fill=a.fill, anchor=anchor)
+        extra_params=_kv(a.param, _auto), ppu=a.ppu, fill=a.fill, anchor=anchor, roll=a.roll)
 
 
 def cmd_render(a):
@@ -92,7 +94,7 @@ def cmd_variants(a):
         params = archetypes.sample(a.archetype, seed)
         params.update(_kv(a.param, _auto))
         res = build_result({"archetype": a.archetype, "params": params}, view=a.view, ndirs=a.dirs, size=a.size,
-                           anims=a.anim.split(","), seed=seed, preset=a.preset, frames=_kv(a.frames, int),
+                           anims=a.anim.split(","), seed=seed, preset="icon" if a.icon else a.preset, frames=_kv(a.frames, int),
                            mirror=a.mirror, jobs=_jobs(a), ss=a.ss, outline=a.outline,
                            shadow=False if a.no_shadow else None, ppu=a.ppu, fill=a.fill)
         results.append(res)
@@ -109,10 +111,18 @@ def cmd_variants(a):
 
 def cmd_export_asset(a):
     params = archetypes.sample(a.archetype, a.seed) if a.seed is not None else {}
+    params.update(_kv(a.param, _auto))
     data = archetypes.build(a.archetype, params)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=1)
     print(f"asset escrito en {a.out}")
+    return 0
+
+
+def cmd_schema(a):
+    """Esquema de parámetros (JSON) de un arquetipo, idéntico al de `pixmotor-cli schema`."""
+    from . import schema
+    sys.stdout.write(schema.schema_json(a.archetype) + "\n")
     return 0
 
 
@@ -140,7 +150,11 @@ def main(argv=None):
     p = sp.add_parser("export-asset", help="escribe el asset de un arquetipo como JSON")
     p.add_argument("archetype", choices=archetypes.names())
     p.add_argument("--seed", type=int, default=None)
+    p.add_argument("--param", action="append", metavar="K=V", help="parámetro del arquetipo (repetible)")
     p.add_argument("--out", required=True)
     p.set_defaults(fn=cmd_export_asset)
+    p = sp.add_parser("schema", help="esquema de parámetros de un arquetipo (JSON para la interfaz de sliders)")
+    p.add_argument("archetype", choices=archetypes.names())
+    p.set_defaults(fn=cmd_schema)
     a = ap.parse_args(argv)
     return a.fn(a)

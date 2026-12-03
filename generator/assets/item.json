@@ -1,0 +1,112 @@
+{
+ "name": "item",
+ "fit": 0.95,
+ "bones": {
+  "root": {
+   "parent": null
+  }
+ },
+ "parts": [
+  {
+   "name": "pommel",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.022,
+    0
+   ],
+   "size": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "material": "trim"
+  },
+  {
+   "name": "grip",
+   "bone": "root",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    0.115,
+    0
+   ],
+   "radius": 0.015,
+   "material": "accent"
+  },
+  {
+   "name": "guard",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    0.125,
+    0
+   ],
+   "size": [
+    0.07,
+    0.013,
+    0.02
+   ],
+   "round": 0.006,
+   "material": "trim"
+  },
+  {
+   "name": "blade",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    0.268,
+    0
+   ],
+   "size": [
+    0.028,
+    0.13,
+    0.009
+   ],
+   "round": 0.002,
+   "material": "metal"
+  },
+  {
+   "name": "tip",
+   "bone": "root",
+   "shape": "cone",
+   "from": [
+    0,
+    0.398,
+    0
+   ],
+   "to": [
+    0,
+    0.458,
+    0
+   ],
+   "radius": 0.028,
+   "scale": [
+    1.0,
+    0.32
+   ],
+   "material": "metal"
+  }
+ ],
+ "materials": {
+  "metal": "metal",
+  "trim": "gold",
+  "accent": "cloth_red"
+ },
+ "shadow": {
+  "rx": 0.1,
+  "rz": 0.08
+ },
+ "icon_roll": 45.0,
+ "animator": {
+  "type": "static"
+ }
+}

@@ -69,6 +69,11 @@ def ease(u):
     return 0.5 - 0.5 * math.cos(math.pi * u)
 
 
+def smooth01(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
 @dataclass
 class Gait:
     beta: float          # fracción del ciclo con el pie en el suelo
@@ -77,22 +82,49 @@ class Gait:
     y_ref: float         # altura de cadera en mitad de apoyo
     y_amp: float         # amplitud de rebote
     bounce: int          # -1 = péndulo invertido (marcha), +1 = rebote (carrera)
+    heel: float = 0.0    # inclinación del pie al apoyar el talón (grados, punta arriba)
+    toe: float = 25.0    # inclinación del pie al despegar (grados, punta abajo)
+    ht: float = 0.0      # 1 = talón-punta en apoyo (bípedos); 0 = pie plano (cuadrúpedos)
+    ball: float = 0.0    # distancia del metatarso al tobillo (pivote al despegar)
+    heel_d: float = 0.0  # distancia del talón al tobillo (pivote al apoyar)
+    piv_y: float = 0.0   # altura del tobillo sobre el suelo
 
     def hip_y(self, phi):
         k = 0.5 - 0.5 * math.cos(4 * math.pi * (phi - self.beta / 2))
         return self.y_ref + self.bounce * self.y_amp * k
+
+    def _pivot_shift(self, ang):
+        """Desplazamiento (dz, dy) del tobillo al girar el pie `ang` grados alrededor del talón (ang<0) o del
+        metatarso (ang>0), de modo que el punto de apoyo no se mueva."""
+        if ang == 0.0 or self.piv_y == 0.0:
+            return 0.0, 0.0
+        a = math.radians(ang)
+        c, s = math.cos(a), math.sin(a)
+        vz = self.heel_d if ang < 0 else -self.ball
+        vy = self.piv_y
+        return vz * (c - 1) + vy * s, -vz * s + vy * (c - 1)
 
     def foot(self, phi, ah):
         """(z, y, ángulo_pie_deg) del tobillo en el marco del personaje para la fase del pie."""
         phi %= 1.0
         b, S = self.beta, self.stride
         if phi < b:  # apoyo: el pie retrocede a la velocidad del cuerpo -> sin deslizamiento
-            return b * S / 2 - S * phi, ah, 0.0
+            q = phi / b
+            ang = 0.0
+            if self.ht > 0:
+                if q < 0.22:
+                    ang = -self.heel * (1 - smooth01(q / 0.22))
+                elif q > 0.62:
+                    ang = self.toe * smooth01((q - 0.62) / 0.38)
+            dz, dy = self._pivot_shift(ang)
+            return b * S / 2 - S * phi + dz, ah + dy, ang
         u = (phi - b) / (1 - b)
         z = -b * S / 2 + b * S * ease(u)
         y = ah + self.lift * math.sin(math.pi * u)
-        s = min(1.0, u / 0.4)
-        ang = 25.0 * (1 - s * s * (3 - 2 * s)) - 10.0 * math.sin(math.pi * max(0.0, (u - 0.5) / 0.5))
+        ang = self.toe * (1 - smooth01(u / 0.4)) - self.heel * smooth01((u - 0.5) / 0.5)
+        if self.ht > 0:
+            dz, dy = self._pivot_shift(ang)
+            z, y = z + dz, y + dy
         return z, y, ang
 
 
@@ -103,7 +135,7 @@ def fit_stride(gait: Gait, L, ah, margin=0.985):
         for i in range(0, 41):
             phi = gait.beta * i / 40
             z, y, _ = gait.foot(phi, ah)
-            if math.hypot(z, gait.hip_y(phi) - ah) > margin * L:
+            if math.hypot(z, gait.hip_y(phi) - y) > margin * L:
                 ok = False
                 break
         if ok:

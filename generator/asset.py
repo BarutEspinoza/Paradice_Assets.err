@@ -78,6 +78,7 @@ class Asset:
         self.fit = float(data.get("fit", 1.0))
         self.shadow = data.get("shadow", {"rx": 0.2, "rz": 0.2})
         self.animator = data.get("animator", {"type": "static"})
+        self.icon_roll = float(data.get("icon_roll", 0.0))
 
     def palette(self):
         cols = set()

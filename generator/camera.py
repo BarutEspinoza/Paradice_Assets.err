@@ -36,7 +36,7 @@ def directions(n):
 
 
 class Camera:
-    def __init__(self, azimuth, pitch, ppu, size, anchor, ss):
+    def __init__(self, azimuth, pitch, ppu, size, anchor, ss, roll=0.0):
         self.az = math.radians(azimuth)
         self.pitch = pitch
         e = math.radians(pitch)
@@ -47,6 +47,10 @@ class Camera:
         self.d = -c                   # dirección de los rayos
         self.up = up
         self.right = np.cross(up, c)
+        if roll != 0.0:               # giro alrededor del eje de visión (iconos en diagonal)
+            rr = math.radians(roll)
+            cr, sr = math.cos(rr), math.sin(rr)
+            self.right, self.up = cr * self.right + sr * self.up, -sr * self.right + cr * self.up
         self.ppu, self.size, self.anchor, self.ss = ppu, size, anchor, ss
 
     def project(self, p):

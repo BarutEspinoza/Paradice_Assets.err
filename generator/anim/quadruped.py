@@ -13,6 +13,7 @@ class Quadruped(Animator):
         super().__init__(asset, upp)
         c = self.cfg
         self.body, self.head, self.neck, self.tail = c["body"], c.get("head"), c.get("neck"), c.get("tail")
+        self.tail2 = c.get("tail2")
         self.build = float(c.get("build", 1.0))
         fk = self.skel.fk()
         self.legs_def = c["legs"]
@@ -29,23 +30,28 @@ class Quadruped(Animator):
         self.hip_rest = fk[self.body][1][1]
         self.sf = min(1.2, max(0.7, (self.L / asset.fit) / 0.2)) / math.sqrt(self.build)
         L, ah, u, b = self.L, self.ah, self.upp, self.build
+        bob = 0.7 + 0.3 * b          # más rebote cuanto más gordo
         self.gaits = {
             "walk": fit_stride(Gait(0.66, 1.7 * L * self.sf, max(0.14 * L, 1.2 * u), ah + 0.95 * L,
-                                    min(max(0.03 * L * b, 0.7 * u), 0.1 * L), -1), L, ah, 0.97),
+                                    min(max(0.03 * L * b, 0.7 * u), 0.1 * L) * bob, -1, 10.0, 25.0), L, ah, 0.97),
             "run": fit_stride(Gait(0.42, 3.0 * L * self.sf, max(0.3 * L, 1.8 * u), ah + 0.76 * L,
-                                   min(max(0.1 * L * b, 1.0 * u), 0.2 * L), +1), L, ah, 0.97),
+                                   min(max(0.1 * L * b, 1.0 * u), 0.2 * L) * (0.8 + 0.2 * b), +1, 10.0, 25.0), L, ah, 0.97),
         }
 
     def idle_pose(self, phi):
         p = Pose()
+        s1 = math.sin(2 * math.pi * (phi - 0.1))
         br = 0.5 - 0.5 * math.cos(2 * math.pi * phi)
-        p.o(self.body, y=0.6 * self.upp * br - 0.3 * self.upp)
+        p.o(self.body, y=0.7 * self.upp * br - 0.35 * self.upp)
+        p.r(self.body, x=0.6 * s1)
         if self.neck:
-            p.r(self.neck, x=2.0 * math.sin(2 * math.pi * (phi - 0.1)))
+            p.r(self.neck, x=2.5 * s1)
         if self.head:
-            p.r(self.head, x=-1.5 * math.sin(2 * math.pi * (phi - 0.1)), y=3.0 * math.sin(2 * math.pi * phi))
+            p.r(self.head, x=-2.0 * s1, y=4.0 * math.sin(2 * math.pi * phi))
         if self.tail:
-            p.r(self.tail, y=12 * math.sin(2 * math.pi * phi), x=-5)
+            p.r(self.tail, y=14 * math.sin(2 * math.pi * phi), x=4)
+        if self.tail2:
+            p.r(self.tail2, y=20 * math.sin(2 * math.pi * (phi - 0.15)))
         return p
 
     def gait_pose(self, kind, phi):
@@ -55,13 +61,16 @@ class Quadruped(Animator):
         p = Pose()
         p.o(self.body, y=g.hip_y(phi) - self.hip_rest)
         a2 = 4 * math.pi * (phi - g.beta / 2)
-        p.r(self.body, x=(3.0 if run else 1.4) * math.sin(a2))
-        if self.neck:
-            p.r(self.neck, x=(5.0 if run else 3.0) * math.sin(a2 + 1.0))
+        p.r(self.body, x=(3.5 if run else 1.6) * math.sin(a2))
+        if self.neck:                       # cabeceo: cuello y cabeza compensan el pitch del cuerpo con retardo
+            p.r(self.neck, x=(7.0 if run else 4.0) * math.sin(a2 + 1.0))
         if self.head:
-            p.r(self.head, x=-(4.0 if run else 2.0) * math.sin(a2 + 1.0))
+            p.r(self.head, x=-(6.0 if run else 3.0) * math.sin(a2 + 1.0))
+        sw = 2 * math.pi * phi
         if self.tail:
-            p.r(self.tail, y=(24 if run else 14) * math.sin(2 * math.pi * phi), x=(-25 if run else -8))
+            p.r(self.tail, y=(22 if run else 12) * math.sin(sw), x=(12 if run else 4))
+        if self.tail2:                      # continuación de la cola: más amplitud y retardo (follow-through)
+            p.r(self.tail2, y=(34 if run else 22) * math.sin(sw - 0.9), x=(8 if run else 3))
         fk = self.skel.fk(p)
         for n, lgs in self.legs.items():
             lg = lgs[i]

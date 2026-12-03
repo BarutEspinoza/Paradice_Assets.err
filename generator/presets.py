@@ -11,6 +11,14 @@ PRESETS = {
         shadow_core=(60, 56, 66, 90), shadow_edge=(60, 56, 66, 48),
         transition_frames=3,
     ),
+    # iconos de objetos: 1 dirección, ligero 3/4, el objeto llena ~85 % del frame (caja proyectada), sin sombra
+    "icon": dict(
+        size=32, view="28", dirs=1, yaw_offset=28.0, fit="bounds",
+        frames={"idle": 1}, fps={}, anim_order=None,
+        outline="selective", shadow=False, fill=0.85,
+        shadow_core=(60, 56, 66, 90), shadow_edge=(60, 56, 66, 48),
+        transition_frames=3,
+    ),
     "default": dict(
         size=32, view="rpg34", dirs=4,
         frames={}, fps={}, anim_order=None,

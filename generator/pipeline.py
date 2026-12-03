@@ -49,7 +49,7 @@ def _mirror_pairs(dirs):
 
 def build_result(asset_spec, view=None, ndirs=None, size=None, anims=None, seed=None, preset="default",
                  frames=None, mirror=False, jobs=1, ss=4, outline=None, shadow=None, transition_frames=None,
-                 yaw_offset=0.0, extra_params=None, ppu=None, fill=None, anchor=None):
+                 yaw_offset=None, extra_params=None, ppu=None, fill=None, anchor=None, roll=None):
     pr = presets_mod.get(preset)
     if isinstance(asset_spec, str) and not os.path.exists(asset_spec):
         from . import archetypes
@@ -61,10 +61,12 @@ def build_result(asset_spec, view=None, ndirs=None, size=None, anims=None, seed=
     view = view or pr["view"]
     size = size or pr["size"]
     ndirs = int(ndirs or pr["dirs"])
+    if yaw_offset is None:
+        yaw_offset = pr.get("yaw_offset", 0.0)
     cfg = RenderConfig(size=size, pitch=view_pitch(view), ss=ss, outline=outline or pr["outline"],
                        shadow=pr["shadow"] if shadow is None else shadow, fill=fill or pr["fill"],
                        shadow_core=pr["shadow_core"], shadow_edge=pr["shadow_edge"], yaw_offset=yaw_offset,
-                       ppu=ppu, anchor=anchor)
+                       ppu=ppu, anchor=anchor, fit=pr.get("fit", "frame"), roll=roll)
     rd = Renderer(asset, cfg)
     an = make_animator(asset, 1.0 / rd.cfg.ppu)
     fr = dict(pr["frames"])
