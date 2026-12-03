@@ -73,11 +73,30 @@ inline double tri(double x) { x -= std::floor(x); return x < 0.5 ? x * 2 : 2 - x
 inline double frac(double x) { return x - std::floor(x); }
 const double kTau = 6.283185307179586;
 
-// color de piedra: tono por pieza + ruido de superficie + grano por píxel
-double surf(GenCtx& c, double u, double v, int x, int y, double amount, uint32_t salt) {
-  const double n = c.N.fbm(u, v, 5, 5, 2, salt);
+// Tonos en franjas de la rampa (colores planos): la textura se lee como píxel art limpio, no como ruido.
+inline int nramp(GenCtx& c, int r) { return (int)c.rs->ramps[(size_t)r].size(); }
+inline double snap(GenCtx& c, int r, double t) {
+  const int n = nramp(c, r);
+  const int i = std::max(0, std::min(n - 1, (int)std::floor(clamp01(t) * n)));
+  return (i + 0.5) / n;
+}
+// Tono de piedra: base de la pieza (franja), manchas de +-1 franja con ruido de baja frecuencia y algún grano suelto.
+double stone_tone(GenCtx& c, int r, double base, double u, double v, int x, int y, double amount, uint32_t salt) {
+  const double step = 1.0 / nramp(c, r);
+  double t = snap(c, r, base);
+  const double nz = c.N.fbm(u, v, 4, 4, 2, salt) - 0.5;
+  const double thr = std::max(0.07, 0.34 - 1.4 * amount);
+  if (nz > thr) t += step;
+  else if (nz < -thr) t -= step;
   const double g = c.rnd(x + c.ox, y + c.oy, salt + 5);
-  return (n - 0.5) * amount * 1.6 + (g - 0.5) * amount * 0.7;
+  if (g < amount * 0.30) t -= step;
+  else if (g > 1.0 - amount * 0.30) t += step;
+  return clamp01(t);
+}
+// Junta: línea plana y oscura (con un píxel más claro de vez en cuando).
+inline double joint_tone(GenCtx& c, int r, int x, int y, double lo) {
+  const double step = 1.0 / nramp(c, r);
+  return clamp01(snap(c, r, lo) + (c.rnd(x + c.ox, y + c.oy, 3) > 0.9 ? step : 0.0));
 }
 
 // ---------------------------------------------------------------- césped
@@ -175,11 +194,12 @@ void gen_snow(GenCtx& c, Field& f) {
   const int r = c.ramp("ramp", "snow");
   const double drifts = c.num("drifts", 0.5), sparkle = c.num("sparkle", 0.5);
   each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
-    double t = 0.78 + (c.N.fbm(u, v, 2, 2, 3, 81) - 0.5) * 0.5 * drifts;
-    if (c.N.value(u, v, 3, 3, 83) < 0.28 * drifts) t -= 0.30;
+    const double st = 1.0 / nramp(c, r);
+    double t = snap(c, r, 0.62 + (c.N.fbm(u, v, 2, 2, 3, 81) - 0.5) * 0.6 * drifts);
+    if (c.N.value(u, v, 3, 3, 83) < 0.30 * drifts) t -= st;
     const double g = c.rnd(x + c.ox, y + c.oy, 13);
     if (g > 1.0 - 0.02 * sparkle) t = 1.0;
-    else if (g < 0.02) t -= 0.12;
+    else if (g < 0.02) t -= st;
     put(f, i, r, clamp01(t), 0, 1, 0);
   });
 }
@@ -190,23 +210,26 @@ void voronoi_pieces(GenCtx& c, Field& f, bool round_stones) {
   const double jitter = c.num("jitter", round_stones ? 0.85 : 0.7), mortar = c.num("mortar", round_stones ? 0.045 : 0.05);
   const double var = c.num("tone_var", 0.2), surface = c.num("surface", 0.10), bev = c.num("bevel", 0.2), dome = c.num("dome", round_stones ? 0.5 : 0.0);
   const int r = c.ramp("ramp", round_stones ? "cobble" : "flag"), rg = c.ramp("gap_ramp", "mortar");
+  const double base = c.num("tone", 0.5);
   const double mw = std::max(mortar, 1.0 / c.px) * 0.5;
+  const double step = 1.0 / nramp(c, r);
   each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
     const Noise::Cell w = c.N.worley(u, v, cells, cells, jitter, 5);
     const double line = (w.f2 - w.f1) * 0.5;
     if (line < mw) {
-      put(f, i, rg, 0.15 + 0.3 * c.rnd(x + c.ox, y + c.oy, 3), 1, 0, 0);
+      put(f, i, rg, joint_tone(c, rg, x, y, 0.1), 1, 0, 0);
       return;
     }
-    double t = 0.5 + (hrand(w.id) - 0.5) * var * 2 + surf(c, u, v, x, y, surface, 7);
+    double t = stone_tone(c, r, base + (hrand(w.id) - 0.5) * var * 2, u, v, x, y, surface, 7);
     if (dome > 0) {
       const double rad = 0.5 / cells;
-      const double rr = clamp01(w.f1 / (w.f2 * 0.5 + 1e-6));
-      t += (0.45 - rr) * dome * 0.9 + (w.dx + w.dy) / rad * 0.12;
+      const double sh = (w.dx + w.dy) / rad;   // >0: el píxel está arriba-izquierda del centro de la piedra
+      if (sh > 0.6) t += step * (dome > 0.3 ? 1 : 0.5);
+      else if (sh < -0.7) t -= step;
     }
     put(f, i, r, clamp01(t), 0, line, w.id | 1u);
   });
-  bevel(f, bev, bev * 0.8);
+  bevel(f, bev, bev * 0.8, c.rs);
 }
 void gen_slabs(GenCtx& c, Field& f) { voronoi_pieces(c, f, false); }
 void gen_cobble(GenCtx& c, Field& f) { voronoi_pieces(c, f, true); }
@@ -219,6 +242,7 @@ void gen_bricks(GenCtx& c, Field& f) {
   const double mortar = c.num("mortar", 0.07), var = c.num("tone_var", 0.2), surface = c.num("surface", 0.12), bev = c.num("bevel", 0.22);
   const double chip = c.num("chip", 0.0);
   const int r = c.ramp("ramp", "brick"), rg = c.ramp("gap_ramp", "mortar");
+  const double base = c.num("tone", 0.5);
   if (bond != "running" && bond != "stack" && bond != "flemish") throw Error(E_ASSET, c.where + ".bond: debe ser running, stack o flemish");
   if ((rows & 1) && bond != "stack") rows++;
   const double mw = std::max(mortar, 1.0 / c.px) * 0.5;
@@ -236,16 +260,17 @@ void gen_bricks(GenCtx& c, Field& f) {
     }
     const double ex = std::min(fx - a, b - fx) / cols, ey = std::min(ry, 1 - ry) / rows;
     const double e = std::min(ex, ey);
-    if (e < mw) {
-      put(f, i, rg, 0.12 + 0.3 * c.rnd(x + c.ox, y + c.oy, 3), 1, 0, 0);
+    // junta de un píxel: se mide desde el borde de arriba/izquierda de cada ladrillo
+    if (std::min((fx - a) / cols, ry / rows) < mw * 2) {
+      put(f, i, rg, joint_tone(c, rg, x, y, 0.1), 1, 0, 0);
       return;
     }
     const uint32_t id = thash((uint32_t)pmod(ri, rows), (uint32_t)pmod(j, cols), (uint32_t)part, c.N.seed + 9u);
-    double t = 0.5 + (hrand(id) - 0.5) * var * 2 + surf(c, u, v, x, y, surface, 7);
-    if (chip > 0 && hrand(id ^ 0x55u) < chip && ex < 0.05 && ey < 0.07) t -= 0.3;
+    double t = stone_tone(c, r, base + (hrand(id) - 0.5) * var * 2, u, v, x, y, surface, 7);
+    if (chip > 0 && hrand(id ^ 0x55u) < chip && ex < 0.05 && ey < 0.07) t -= 1.0 / nramp(c, r);
     put(f, i, r, clamp01(t), 0, e, id | 1u);
   });
-  bevel(f, bev, bev * 0.8);
+  bevel(f, bev, bev * 0.8, c.rs);
 }
 
 // ---------------------------------------------------------------- tablones
@@ -254,9 +279,11 @@ void gen_planks(GenCtx& c, Field& f) {
   const std::string dir = c.str("dir", "h");
   const double mortar = c.num("mortar", 0.035), var = c.num("tone_var", 0.18), grain = c.num("grain", 0.12), bev = c.num("bevel", 0.14);
   const bool nails = c.flag("nails", true);
+  const double base = c.num("tone", 0.5);
   const int r = c.ramp("ramp", "wood_light"), rg = c.ramp("gap_ramp", "wood");
   if (dir != "h" && dir != "v") throw Error(E_ASSET, c.where + ".dir: debe ser h o v");
   const double mw = std::max(mortar, 1.0 / c.px) * 0.5, px1 = 1.0 / c.px;
+  const double step = 1.0 / nramp(c, r);
   each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
     const double a = dir == "h" ? u : v, b = dir == "h" ? v : u;
     const double bv = b * boards;
@@ -267,19 +294,22 @@ void gen_planks(GenCtx& c, Field& f) {
     const int j = (int)std::floor(q);
     const double fq = q - j;
     const double ea = std::min(fq, 1 - fq) / segs, eb = std::min(ry, 1 - ry) / boards;
-    if (eb < mw || ea < mw * 0.7) {
-      put(f, i, rg, 0.0 + 0.25 * c.rnd(x + c.ox, y + c.oy, 3), 1, 0, 0);
+    if (ry / boards < mw * 2 || fq / segs < mw * 1.4) {
+      put(f, i, rg, joint_tone(c, rg, x, y, 0.1), 1, 0, 0);
       return;
     }
     const uint32_t id = thash((uint32_t)pmod(bi, boards), (uint32_t)pmod(j, segs), 5u, c.N.seed + 3u);
-    const double st = dir == "h" ? c.N.value(u, v, 2, boards * 4, 37) : c.N.value(u, v, boards * 4, 2, 37);
-    double t = 0.52 + (hrand(id) - 0.5) * var * 2 + (st - 0.5) * grain * 3.0;
+    // veta: franjas finas a lo largo del tablón
+    const double st = dir == "h" ? c.N.value(u, v, 2, boards * 5, 37) : c.N.value(u, v, boards * 5, 2, 37);
+    double t = snap(c, r, base + (hrand(id) - 0.5) * var * 2);
+    if (st > 0.5 + 0.5 * (1.0 - grain * 3.0) && grain > 0) t += step;
+    else if (st < 0.5 - 0.5 * (1.0 - grain * 3.0) && grain > 0) t -= step;
     if (nails && ((std::fabs(fq - 0.1) / segs < px1 * 0.5 || std::fabs(fq - 0.9) / segs < px1 * 0.5) && std::fabs(ry - 0.5) / boards < px1 * 0.5))
-      t = 0.05;
+      t = 0.02;
     put(f, i, r, clamp01(t), 0, std::min(ea, eb), id | 1u);
   });
-  // bisel en la dirección de la veta
-  bevel(f, bev, bev);
+  // bisel solo en la dirección transversal a la veta
+  bevel(f, bev, bev, c.rs, dir == "h" ? 1 : 2);
 }
 
 // ---------------------------------------------------------------- baldosas / ajedrez / interior
@@ -295,7 +325,7 @@ void gen_tiles(GenCtx& c, Field& f) {
   const double gw = std::max(grout, 1.0 / c.px) * 0.5;
   each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
     int ci, cj;
-    double ex, ey;
+    double ex, ey, lx = 1, ly = 1;
     if (pat == "diamond") {
       const double p = (u + v) * n * 0.5 * 2 / 2.0, q = (u - v) * n * 0.5 * 2 / 2.0;
       ci = (int)std::floor(p); cj = (int)std::floor(q);
@@ -305,21 +335,24 @@ void gen_tiles(GenCtx& c, Field& f) {
       const double p = u * n + sx, q = v * n;
       ci = (int)std::floor(p); cj = (int)std::floor(q);
       ex = std::min(frac(p), 1 - frac(p)) / n; ey = std::min(frac(q), 1 - frac(q)) / n;
+      lx = frac(p) / n; ly = frac(q) / n;   // junta de un píxel desde el borde de arriba/izquierda
     }
     const double e = std::min(ex, ey);
-    if (e < gw) {
-      put(f, i, rg, 0.15 + 0.3 * c.rnd(x + c.ox, y + c.oy, 3), 1, 0, 0);
+    if (pat == "diamond" ? e < gw : std::min(lx, ly) < gw * 2) {
+      put(f, i, rg, joint_tone(c, rg, x, y, 0.1), 1, 0, 0);
       return;
     }
     const bool alt = pat == "plain" ? false : ((pmod(ci, 2) + pmod(cj, 2)) & 1) != 0;
     const uint32_t id = thash((uint32_t)pmod(ci, n), (uint32_t)pmod(cj, n), 3u, c.N.seed);
-    double t = (alt ? tb : 0.55) + (hrand(id) - 0.5) * var * 2;
+    const int rr = alt ? rb : ra;
+    double t = snap(c, rr, (alt ? tb : 0.55) + (hrand(id) - 0.5) * var * 2);
     const double g = c.rnd(x + c.ox, y + c.oy, 5);
-    if (g < speck * 0.5) t -= 0.12;
-    else if (g > 1 - speck * 0.5) t += 0.12;
-    put(f, i, alt ? rb : ra, clamp01(t), 0, e, id | 1u);
+    const double st = 1.0 / nramp(c, rr);
+    if (g < speck * 0.5) t -= st;
+    else if (g > 1 - speck * 0.5) t += st;
+    put(f, i, rr, clamp01(t), 0, e, id | 1u);
   });
-  bevel(f, bev, bev * 0.7);
+  bevel(f, bev, bev * 0.7, c.rs);
 }
 
 // ---------------------------------------------------------------- mármol
@@ -333,10 +366,9 @@ void gen_marble(GenCtx& c, Field& f) {
     double ph = 0;
     if (n > 0) {
       const double p = u * n, q = v * n;
-      const double ex = std::min(frac(p), 1 - frac(p)) / n, ey = std::min(frac(q), 1 - frac(q)) / n;
       id = thash((uint32_t)pmod((int)std::floor(p), n), (uint32_t)pmod((int)std::floor(q), n), 8u, c.N.seed);
-      if (std::min(ex, ey) < gw) {
-        put(f, i, rg, 0.25 + 0.1 * c.rnd(x + c.ox, y + c.oy, 3), 1, 0, 0);
+      if (std::min(frac(p) / n, frac(q) / n) < gw * 2) {
+        put(f, i, rg, joint_tone(c, rg, x, y, 0.3), 1, 0, 0);
         return;
       }
       ph = hrand(id);
@@ -344,13 +376,15 @@ void gen_marble(GenCtx& c, Field& f) {
     const double w = (c.N.fbm(u, v, 2, 2, 4, 91 + (uint32_t)(ph * 3.0)) - 0.5) * warp;
     const double s1 = std::fabs(std::sin(kTau * (k1 * u + (k1 + 1) * v + w + ph) * 0.5));
     const double s2 = std::fabs(std::sin(kTau * ((k1 + 1) * u - k1 * v + w * 1.3 + ph) * 0.5));
-    double t = 0.82 + (c.N.fbm(u, v, 3, 3, 3, 93) - 0.5) * 0.35 + (c.rnd(x + c.ox, y + c.oy, 5) - 0.5) * 0.06;
-    if (s1 < vw) t = 0.22;
-    else if (s1 < vw * 2.2) t -= 0.18;
-    if (s2 < vw * 0.6) t = std::min(t, 0.4);
+    const double st = 1.0 / nramp(c, r);
+    double t = snap(c, r, 0.66 + (c.N.fbm(u, v, 3, 3, 3, 93) - 0.5) * 0.9);
+    if (c.rnd(x + c.ox, y + c.oy, 5) > 0.97) t += st;
+    if (s1 < vw) t = 0.5 * st;
+    else if (s1 < vw * 2.2) t -= st;
+    if (s2 < vw * 0.6) t = std::min(t, 1.5 * st);
     put(f, i, r, clamp01(t), 0, n > 0 ? 0.1 : 1.0, id | (n > 0 ? 1u : 0u));
   });
-  if (n > 0) bevel(f, bev, bev * 0.7);
+  if (n > 0) bevel(f, bev, bev * 0.7, c.rs);
 }
 
 // ---------------------------------------------------------------- alfombra
@@ -406,38 +440,51 @@ void gen_gravel(GenCtx& c, Field& f) {
 }
 
 // ---------------------------------------------------------------- agua (animada, bucle perfecto)
+// Agua tranquila: bandas anchas de 3 tonos medios que se desplazan despacio y unos pocos destellos pequeños.
 void gen_water(GenCtx& c, Field& f) {
   const int r = c.ramp("ramp", "water"), rfoam = c.ramp("foam_ramp", "foam");
-  const double sparkle = c.num("sparkle", 0.5), ripple = c.num("ripple", 0.5), flow = c.num("flow", 1.0);
+  const double sparkle = c.num("sparkle", 0.5), ripple = c.num("ripple", 0.5), flow = std::max(1.0, std::round(c.num("flow", 1.0)));
   const double ph = c.t;
   const double ca = std::cos(kTau * ph), sa = std::sin(kTau * ph);
-  each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
-    const double w1 = c.N.fbm(u + 0.10 * ca, v + 0.10 * sa, 3, 3, 3, 101);
-    const double a = std::sin(kTau * (u * 1 + v * 2 + ph * flow + w1 * 0.8));
-    const double b = std::sin(kTau * (u * 2 - v * 1 - ph * flow * 1.0 + w1 * 0.6));
-    const double d = std::sin(kTau * (u * 3 + v * 1 + ph * 2.0 * flow));
-    double h = 0.5 + 0.20 * a + 0.16 * b + 0.07 * ripple * d + (w1 - 0.5) * 0.35;
-    double t = clamp01((h - 0.18) / 0.62);
-    put(f, i, r, t, 0, 1, 0);
-    const double p = c.rnd(x + c.ox, y + c.oy, 17), p2 = c.rnd(x + c.ox, y + c.oy, 19);
-    if (p2 < sparkle * 0.10 && frac(ph + p) < 0.16) put(f, i, rfoam, 0.95);
+  const int nr = nramp(c, r);
+  each_px(c, f, [&](int, int, double u, double v, size_t i) {
+    const double w1 = c.N.fbm(u + 0.05 * ca, v + 0.05 * sa, 2, 2, 2, 101);
+    const double a = std::sin(kTau * (u * 1 + v * 2 + ph * flow + w1 * 0.6));
+    const double b = std::sin(kTau * (u * 2 - v * 1 - ph * flow + w1 * 0.5));
+    const double h = 0.5 + 0.11 * a + 0.08 * ripple * b + (w1 - 0.5) * 0.32;
+    // tres franjas (la rampa de 5: se evitan el más oscuro y el más claro)
+    const int band = h < 0.38 ? 1 : (h > 0.62 ? 3 : 2);
+    put(f, i, r, (std::min(band, nr - 2) + 0.5) / nr, 0, 1, 0);
   });
+  // destellos: rayitas horizontales cortas que aparecen y se apagan en el bucle
+  const int count = (int)std::lround(sparkle * 4.0 * c.N.W * c.N.H);
+  const int len = std::max(2, c.px / 8);
+  for (int k = 0; k < count; k++) {
+    const int X = (int)(c.N.rnd((uint32_t)k, 1, 0, 17) * c.dw()), Y = (int)(c.N.rnd((uint32_t)k, 2, 0, 17) * c.dh());
+    const double fr = frac(ph + c.N.rnd((uint32_t)k, 3, 0, 17));
+    if (fr >= 0.34) continue;
+    const int dx = fr < 0.12 || fr > 0.22 ? 1 : 0;   // aparece más corto y crece
+    for (int d = 0; d < len - dx; d++) stamp(c, f, X + d, Y, rfoam, 0.45);
+  }
 }
 
 // ---------------------------------------------------------------- lava (animada)
+// Costra oscura en placas anchas con lava naranja entre ellas; el brillo amarillo solo en unos pocos puntos.
 void gen_lava(GenCtx& c, Field& f) {
   const int r = c.ramp("ramp", "lava"), rc = c.ramp("crust_ramp", "lava_crust");
   const double crust = c.num("crust", 0.50), glow = c.num("glow", 0.5);
   const double ca = std::cos(kTau * c.t), sa = std::sin(kTau * c.t);
-  each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
-    const double n1 = c.N.fbm(u + 0.12 * ca, v + 0.12 * sa, 3, 3, 3, 111);
-    const double n2 = c.N.fbm(u - 0.08 * sa, v + 0.08 * ca, 5, 5, 2, 113);
-    const double m = n1 * 0.7 + n2 * 0.3;
+  each_px(c, f, [&](int, int, double u, double v, size_t i) {
+    const double n1 = c.N.fbm(u + 0.08 * ca, v + 0.08 * sa, 2, 2, 3, 111);
+    const double n2 = c.N.fbm(u - 0.05 * sa, v + 0.05 * ca, 3, 3, 2, 113);
+    const double m = n1 * 0.8 + n2 * 0.2;
     if (m < crust) {
-      put(f, i, rc, clamp01(0.35 + (c.N.value(u, v, 6, 6, 3) - 0.5) * 0.8 + (m - crust) * 2), 0, 1, 0);
+      put(f, i, rc, m < crust - 0.07 ? 0.30 : 0.55, 0, 1, 0);   // costra: dos tonos (más clara junto al borde)
     } else {
-      const double t = clamp01(0.30 + (m - crust) * 3.2 * glow + (c.rnd(x + c.ox, y + c.oy, 3) - 0.5) * 0.08);
-      put(f, i, r, t, 0, 1, 0);
+      const double k = (m - crust) / (1.0 - crust) * glow * 4.0;
+      const int band = k < 0.35 ? 1 : (k < 0.9 ? 2 : 3);
+      put(f, i, r, (band + 0.5) / 5.0, 0, 1, 0);
+      if (k > 1.5) put(f, i, r, 0.9, 0, 1, 0);
     }
   });
 }
@@ -447,13 +494,14 @@ void gen_ice(GenCtx& c, Field& f) {
   const int r = c.ramp("ramp", "ice");
   const double cracksd = c.num("fissures", 0.6), sheen = c.num("sheen", 0.5);
   each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
-    double t = 0.58 + (c.N.fbm(u, v, 2, 2, 3, 121) - 0.5) * 0.45;
+    const double st = 1.0 / nramp(c, r);
+    double t = snap(c, r, 0.5 + (c.N.fbm(u, v, 2, 2, 3, 121) - 0.5) * 0.5);
     const double band = frac((u + v) * 2);
-    if (band < 0.08 * sheen) t += 0.22;
+    if (band < 0.08 * sheen) t += st;
     const Noise::Cell w = c.N.worley(u + (c.N.value(u, v, 6, 6, 3) - 0.5) * 0.05, v, 3, 3, 0.9, 123);
     const double line = (w.f2 - w.f1) * 0.5;
     if (line < std::max(0.025, 0.7 / c.px) && c.N.value(u, v, 4, 4, 125) < cracksd) t = 0.97;
-    else if (line < std::max(0.05, 1.5 / c.px) && c.N.value(u, v, 4, 4, 125) < cracksd) t -= 0.18;
+    else if (line < std::max(0.05, 1.5 / c.px) && c.N.value(u, v, 4, 4, 125) < cracksd) t -= st;
     if (c.rnd(x + c.ox, y + c.oy, 9) > 0.985) t = 1.0;
     put(f, i, r, clamp01(t), 0, 1, 0);
   });
@@ -465,19 +513,20 @@ void gen_cave_rock(GenCtx& c, Field& f) {
   const double jitter = c.num("jitter", 0.9), mortar = c.num("mortar", 0.05), var = c.num("tone_var", 0.22), surface = c.num("surface", 0.30);
   (void)c.num("bevel", 0.0);   // aceptado por herencia de recetas de muro; la roca usa su propio bisel
   const int r = c.ramp("ramp", "cave_rock"), rg = c.ramp("gap_ramp", "cave_rock");
+  const double base = c.num("tone", 0.42);
   const double mw = std::max(mortar, 1.0 / c.px) * 0.5;
   each_px(c, f, [&](int x, int y, double u, double v, size_t i) {
     const Noise::Cell w = c.N.worley(u, v, cells, cells, jitter, 5);
     const double line = (w.f2 - w.f1) * 0.5;
     if (line < mw) {
-      put(f, i, rg, 0.0 + 0.12 * c.rnd(x + c.ox, y + c.oy, 3), 1, 0, 0);
+      put(f, i, rg, joint_tone(c, rg, x, y, 0.02), 1, 0, 0);
       return;
     }
-    double t = 0.38 + (hrand(w.id) - 0.5) * var * 2 + surf(c, u, v, x, y, surface, 7);
-    if (c.rnd(x + c.ox, y + c.oy, 11) > 0.985) t += 0.3;
+    double t = stone_tone(c, r, base + (hrand(w.id) - 0.5) * var * 2, u, v, x, y, surface * 0.6, 7);
+    if (c.rnd(x + c.ox, y + c.oy, 11) > 0.985) t += 1.0 / nramp(c, r);
     put(f, i, r, clamp01(t), 0, line, w.id | 1u);
   });
-  bevel(f, 0.16, 0.14);
+  bevel(f, 0.16, 0.14, c.rs);
 }
 
 // ---------------------------------------------------------------- asfalto con marcas viales
@@ -511,46 +560,56 @@ void gen_road(GenCtx& c, Field& f) {
 void gen_flat(GenCtx& c, Field& f) {
   const int r = c.ramp("ramp", "cave_rock");
   const double tone = c.num("tone", 0.3), speck = c.num("speckle", 0.1);
+  const double st = 1.0 / nramp(c, r);
   each_px(c, f, [&](int x, int y, double, double, size_t i) {
-    put(f, i, r, clamp01(tone + (c.rnd(x + c.ox, y + c.oy, 3) - 0.5) * speck * 2), 0, 1, 0);
+    double t = snap(c, r, tone);
+    const double g = c.rnd(x + c.ox, y + c.oy, 3);
+    if (g < speck * 0.5) t -= st;
+    else if (g > 1.0 - speck * 0.5) t += st;
+    put(f, i, r, clamp01(t), 0, 1, 0);
   });
 }
 
 // ---------------------------------------------------------------- escombros (superpuesto, con alfa)
 void gen_rubble(GenCtx& c, Field& f) {
   const int r = c.ramp("ramp", "wall_stone"), rs_ = c.ramp("shadow_ramp", "shadow");
-  const int count = std::max(1, c.inum("count", 9));
-  const double size = c.num("size", 0.12);
+  const int count = std::max(1, c.inum("count", 7));
+  const double size = c.num("size", 0.15);
   for (size_t i = 0; i < f.rid.size(); i++) { f.rid[i] = 255; f.alpha[i] = 0; f.tone[i] = 0.5f; }
   struct St { double cx, cy, rx, ry, t; };
   std::vector<St> sts;
   for (int k = 0; k < count; k++) {
-    const double big = k < 2 ? 1.0 : 0.55 + 0.35 * c.N.rnd((uint32_t)k, 4, 0, 61);
-    const double cx = 0.15 + 0.7 * c.N.rnd((uint32_t)k, 1, 0, 61), cy = 0.3 + 0.6 * c.N.rnd((uint32_t)k, 2, 0, 61);
-    sts.push_back({cx, cy, size * big * (0.8 + 0.5 * c.N.rnd((uint32_t)k, 5, 0, 61)), size * big * 0.7, 0.35 + 0.5 * c.N.rnd((uint32_t)k, 3, 0, 61)});
+    const double big = k < 2 ? 1.0 : 0.5 + 0.35 * c.N.rnd((uint32_t)k, 4, 0, 61);
+    const double cx = 0.16 + 0.68 * c.N.rnd((uint32_t)k, 1, 0, 61), cy = 0.3 + 0.55 * c.N.rnd((uint32_t)k, 2, 0, 61);
+    sts.push_back({cx, cy, size * big * (0.85 + 0.45 * c.N.rnd((uint32_t)k, 5, 0, 61)), size * big * 0.72, 0.4 + 0.3 * c.N.rnd((uint32_t)k, 3, 0, 61)});
   }
   std::sort(sts.begin(), sts.end(), [](const St& a, const St& b) { return a.cy < b.cy; });
+  const double step = 1.0 / nramp(c, r);
   // sombra primero
   for (const St& s : sts)
     for (int y = 0; y < f.h; y++)
       for (int x = 0; x < f.w; x++) {
-        const double u = (x + 0.5) / c.px - (s.cx + 0.03), v = (y + 0.5) / c.px - (s.cy + 0.04);
+        const double u = (x + 0.5) / c.px - (s.cx + 0.025), v = (y + 0.5) / c.px - (s.cy + 0.05);
         if ((u * u) / (s.rx * s.rx) + (v * v) / (s.ry * s.ry) < 1.0) {
           const size_t i = f.at(x, y);
           if (f.rid[i] == 255) { f.rid[i] = (uint8_t)rs_; f.alpha[i] = 90; }
         }
       }
-  for (const St& s : sts)
+  for (const St& s : sts) {
+    const bool big = s.rx * c.px >= 3.0;
     for (int y = 0; y < f.h; y++)
       for (int x = 0; x < f.w; x++) {
         const double u = ((x + 0.5) / c.px - s.cx) / s.rx, v = ((y + 0.5) / c.px - s.cy) / s.ry;
         const double d = u * u + v * v;
         if (d >= 1.0) continue;
         const size_t i = f.at(x, y);
-        double t = s.t + (-(u + v) * 0.22) + (0.5 - d) * 0.3;
-        if (d > 0.62) t = 0.06;
+        double t = snap(c, r, s.t);
+        if (-(u + v) > 0.35) t += step;            // cara iluminada (arriba-izquierda)
+        else if (-(u + v) < -0.55) t -= step;      // cara en sombra
+        if (d > 0.62 && (big || -(u + v) < 0.0)) t = std::min(t, snap(c, r, 0.1));   // contorno oscuro
         put(f, i, r, clamp01(t), 0, 1.0 - d, 0);
       }
+  }
 }
 
 // ---------------------------------------------------------------- roca / peñasco (superpuesto, con alfa)
@@ -618,7 +677,7 @@ std::vector<std::string> gen_names() {
 }
 
 Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSet& rs, int px, int W, int H, uint32_t seed, double t,
-                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where) {
+                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where, int wall_rows) {
   if (!gen.is_object() || !gen.has("type") || !gen.get("type").is_string()) throw Error(E_ASSET, where + ": 'gen' debe ser un objeto con 'type'");
   const std::string type = gen.get("type").str();
   const GenDef* gd = find_gen(type);
@@ -644,7 +703,7 @@ Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSe
   if (wx.any()) {
     auto rname = [&](const char* k, const char* d) { return weather_ramps.is_object() ? weather_ramps.get_str(k, d) : std::string(d); };
     const int mr = rs.add(rname("moss", "moss")), dr = rs.add(rname("dirt", "dirt")), hr = rs.add(rname("hole", "mortar"));
-    apply_weather(f, rs, c.N, wx, px, ox, oy, mr, dr, hr, gd->overlay);
+    apply_weather(f, rs, c.N, wx, px, ox, oy, mr, dr, hr, gd->overlay, wall_rows);
   }
   return f;
 }

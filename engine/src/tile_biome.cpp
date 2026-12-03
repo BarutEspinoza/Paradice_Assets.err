@@ -117,7 +117,7 @@ void default_wx(const std::string& gen, double out[5]) {
   const double* d = stone;
   static const double grass[5] = {0.4, 0, 0.7, 0, 0}, dirt[5] = {0.3, 0.4, 0.2, 0, 0}, liquid[5] = {0, 0, 0, 0, 0}, snow[5] = {0, 0, 0.5, 0, 0},
                       ice[5] = {0, 0, 0.2, 1, 0}, sand[5] = {0.3, 0, 0.4, 0, 0}, carpet[5] = {1, 0.3, 1, 0, 0.6}, rubble[5] = {0.5, 0.5, 0.5, 0, 0},
-                      planks[5] = {1, 0.8, 1, 0.8, 0.6};
+                      planks[5] = {1, 0.8, 1, 0.8, 0.6}, cave[5] = {1, 0.30, 1, 1, 1};
   if (gen == "grass") d = grass;
   else if (gen == "dirt") d = dirt;
   else if (gen == "water" || gen == "lava") d = liquid;
@@ -127,6 +127,7 @@ void default_wx(const std::string& gen, double out[5]) {
   else if (gen == "carpet") d = carpet;
   else if (gen == "rubble" || gen == "rock") d = rubble;
   else if (gen == "planks") d = planks;
+  else if (gen == "cave_rock" || gen == "gravel") d = cave;
   for (int i = 0; i < 5; i++) out[i] = d[i];
 }
 

@@ -30,12 +30,12 @@ const std::vector<TR>& tile_ramp_defs() {
     {"grass_dry", {"#5a5a2c", "#7a7a38", "#98963f", "#bab556", "#d4cf78"}},
     {"grass_swamp", {"#1d3a2c", "#2b4f35", "#3d6b3e", "#587f45"}},
     {"earth", {"#3e2e24", "#5d4637", "#7a5f48", "#967a5d", "#b09878"}},
-    {"mud", {"#261c17", "#3b2c22", "#52402f", "#6c5740"}},
-    {"bog", {"#222c22", "#34412c", "#4b5a38", "#69774a"}},
+    {"mud", {"#33261d", "#4a382a", "#625038", "#7c6648"}},
+    {"bog", {"#2a3626", "#3c4a30", "#526038", "#6c7c4a"}},
     {"sand", {"#a98a54", "#c4a56c", "#d8bf86", "#e8d4a0", "#f4e6bc"}},
     {"sandstone", {"#7a5630", "#9a7040", "#b78d56", "#d0a86f", "#e6c48c"}},
-    {"snow", {"#8aa2bd", "#b0c6dc", "#d4e3f0", "#eef6fc", "#ffffff"}},
-    {"ice", {"#5f86ab", "#86aecb", "#b4d4e8", "#dff0fa", "#ffffff"}},
+    {"snow", {"#7a93b0", "#9bb3cc", "#bdd0e2", "#dbe8f3", "#f3f9fd"}},
+    {"ice", {"#4a7399", "#6a98bc", "#8fbad6", "#b5d8ea", "#dcf0fa"}},
     {"gravel", {"#3f3b3a", "#5a5552", "#78726d", "#98918a", "#b8b0a6"}},
     // piedra y construcción
     {"flag", {"#4f4339", "#665653", "#8a7a62", "#a89678", "#c4b392"}},
@@ -43,15 +43,15 @@ const std::vector<TR>& tile_ramp_defs() {
     {"wall_dark", {"#241f22", "#363842", "#454854", "#565a65"}},
     {"cream", {"#8e8074", "#b4a58f", "#c7b39b", "#e2d5b9", "#fff5d8"}},
     {"mortar", {"#2f2929", "#3d3434", "#4d4240", "#625650"}},
-    {"cobble", {"#3a3436", "#5a5256", "#7a7076", "#9c9298", "#b9afb2"}},
+    {"cobble", {"#58504e", "#766a66", "#968a82", "#b5a89b", "#d0c4b2"}},
     {"brick", {"#4a2424", "#6d1924", "#8a2a2a", "#9e3931", "#c0584a"}},
     {"brick_brown", {"#3a2420", "#5a3328", "#7a4636", "#98604a", "#b57c5e"}},
-    {"cave_rock", {"#19171f", "#27252f", "#393741", "#4d4b58", "#666373"}},
+    {"cave_rock", {"#22202a", "#33313d", "#464452", "#5b5868", "#737082"}},
     {"slate", {"#2a2d38", "#3c4150", "#515869", "#69728a"}},
-    {"marble", {"#9a98a8", "#bdbbc8", "#dcdae4", "#f0eef6", "#ffffff"}},
+    {"marble", {"#6e6a80", "#8f8ba3", "#b2aebf", "#d0cdd9", "#ebe8f0"}},
     {"marble_dark", {"#24222e", "#38364a", "#524f68", "#73708f"}},
-    {"concrete", {"#55555b", "#707076", "#8b8b91", "#a6a6ab", "#c0c0c4"}},
-    {"asphalt", {"#222329", "#30323a", "#40424b", "#54565f"}},
+    {"concrete", {"#66666d", "#787880", "#8a8a92", "#9c9ca4", "#aeaeb6"}},
+    {"asphalt", {"#3a3b43", "#4a4c55", "#5c5e68", "#70727c"}},
     {"paint_white", {"#b8b8b2", "#d8d8d0", "#eeeee6", "#fffff6"}},
     {"paint_yellow", {"#a67f18", "#cca22a", "#e8c040", "#fcdc6c"}},
     {"carpet_red", {"#4c141c", "#6e1f28", "#8c2c34", "#aa3c44", "#c4585c"}},
@@ -195,23 +195,27 @@ void stamp(GenCtx& c, Field& f, int X, int Y, int rid, double tone) {
   f.rid[i] = (uint8_t)rid; f.tone[i] = (float)tone; f.alpha[i] = 255;
 }
 
-void bevel(Field& f, double hl, double sh) {
+// Bisel: el borde claro (arriba/izquierda de la junta) sube una franja de la rampa y el oscuro (abajo/derecha) baja una; así
+// el relieve queda en colores planos y no en ruido de píxeles. axis: 0 ambos ejes, 1 solo filas (juntas horizontales), 2 solo columnas.
+void bevel(Field& f, double hl, double sh, const RampSet* rs, int axis) {
   std::vector<float> nt = f.tone;
   for (int y = 0; y < f.h; y++)
     for (int x = 0; x < f.w; x++) {
       const size_t i = f.at(x, y);
       if (f.gap[i] > 0.5f || f.rid[i] == 255) continue;
-      const bool lit = f.gap[f.wrap(x - 1, y)] > 0.5f || f.gap[f.wrap(x, y - 1)] > 0.5f;
-      const bool dark = f.gap[f.wrap(x + 1, y)] > 0.5f || f.gap[f.wrap(x, y + 1)] > 0.5f;
-      if (lit && !dark) nt[i] = (float)clamp01(f.tone[i] + hl);
-      else if (dark && !lit) nt[i] = (float)clamp01(f.tone[i] - sh);
+      const bool gl = axis != 1 && f.gap[f.wrap(x - 1, y)] > 0.5f, gt = axis != 2 && f.gap[f.wrap(x, y - 1)] > 0.5f;
+      const bool gr = axis != 1 && f.gap[f.wrap(x + 1, y)] > 0.5f, gb = axis != 2 && f.gap[f.wrap(x, y + 1)] > 0.5f;
+      const bool lit = gl || gt, dark = gr || gb;
+      const double step = rs ? 1.0 / (double)rs->ramps[f.rid[i]].size() : 0.0;
+      if (lit && !dark) nt[i] = (float)clamp01(f.tone[i] + (rs ? (hl > 0 ? step : 0.0) : hl));
+      else if (dark && !lit) nt[i] = (float)clamp01(f.tone[i] - (rs ? (sh > 0 ? step : 0.0) : sh));
     }
   f.tone.swap(nt);
 }
 
 // ---------------------------------------------------------------- desgaste
 void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, int px, int ox, int oy, int moss_r, int dirt_r, int hole_r,
-                   bool keep_alpha) {
+                   bool keep_alpha, int wall_rows) {
   if (!w.any()) return;
   const size_t n = f.rid.size();
   const double dpx = 1.0 / px;
@@ -246,23 +250,6 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
         }
       }
   }
-  // musgo: sobre todo en juntas y bordes de pieza
-  if (w.moss > 0) {
-    for (int y = 0; y < f.h; y++)
-      for (int x = 0; x < f.w; x++) {
-        const size_t i = f.at(x, y);
-        if (f.rid[i] == 255) continue;
-        double u, v; UV(x, y, u, v);
-        const double near = f.gap[i] > 0.5f ? 1.0 : clamp01(1.0 - f.edge[i] / 0.14);
-        const double m = 0.55 * N.fbm(u, v, 6, 6, 3, 961) + 0.5 * near;
-        if (m > 1.08 - w.moss * 0.85) {
-          const double t0 = f.gap[i] > 0.5f ? 0.2 + 0.3 * N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 9, 4) : f.tone[i];
-          f.rid[i] = (uint8_t)moss_r;
-          f.tone[i] = (float)clamp01(t0 * 0.85 + 0.12 + 0.2 * (N.fbm(u, v, 9, 9, 2, 977) - 0.5));
-          f.gap[i] = 0;
-        }
-      }
-  }
   // grietas: líneas de un Voronoi poco denso, con trazo irregular y que aparecen progresivamente
   if (w.cracks > 0) {
     const double cw = std::max(0.030, 0.8 * dpx);
@@ -274,11 +261,62 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
         const double wu = u + (N.value(u, v, 7, 7, 991) - 0.5) * 0.06, wv = v + (N.value(u, v, 7, 7, 993) - 0.5) * 0.06;
         const Noise::Cell c = N.worley(wu, wv, 3, 3, 0.95, 1001);
         const double line = (c.f2 - c.f1) * 0.5;
-        if (line < cw && N.value(u, v, 5, 5, 1009) < w.cracks * 0.95 + 0.05 * (w.cracks > 0)) {
+        if (line < cw && N.value(u, v, 5, 5, 1009) < w.cracks * 0.7 + 0.05 * (w.cracks > 0)) {
           f.tone[i] = (float)(line < cw * 0.55 ? 0.0 : std::min<double>(f.tone[i], 0.25));
           f.gap[i] = std::max(f.gap[i], 0.6f);
         }
       }
+  }
+  // musgo: en juntas, grietas, base del muro y zonas sombreadas, como manchas con ruido. La afinidad (0..~1.3) dice dónde
+  // prefiere crecer; el umbral baja con 'moss' (0,5 ~ juntas + base; 1 = abundante pero la piedra se sigue leyendo).
+  if (w.moss > 0) {
+    const double ned = std::max(0.05, 1.1 * dpx);   // ancho de la franja "junto a la junta" en tiles
+    std::vector<uint8_t> mm(n, 0);
+    std::vector<float> mp(n, 0.f);
+    const double theta = 1.05 - w.moss * 0.75;
+    for (int y = 0; y < f.h; y++)
+      for (int x = 0; x < f.w; x++) {
+        const size_t i = f.at(x, y);
+        if (f.rid[i] == 255) continue;
+        double u, v; UV(x, y, u, v);
+        double aff = 0;
+        if (f.gap[i] >= 0.9f) aff = 1.0;
+        else if (f.gap[i] > 0.5f) aff = 0.5;   // grietas: menos que las juntas
+        else aff = 0.55 * clamp01(1.0 - f.edge[i] / ned);
+        if (wall_rows > 0) {
+          const double db = (f.h - 1 - y + 0.5) * dpx;          // distancia al pie del muro (tiles)
+          aff += 0.65 * clamp01(1.0 - std::max(0.0, db - 0.25) / 0.6);
+        }
+        aff += 0.20 * clamp01((0.42 - f.tone[i]) / 0.42);       // zonas sombreadas
+        const double p = 0.65 * N.fbm(u, v, 3, 3, 3, 961) + 0.35 * N.fbm(u, v, 8, 8, 2, 967);
+        const double s = aff * 0.85 + 0.15 * w.moss * w.moss + (p - 0.5) * 0.95 + (N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 9, 4) - 0.5) * 0.12;
+        if (s > theta && (aff > 0.12 || w.moss > 0.7)) { mm[i] = 1; mp[i] = (float)p; }
+      }
+    // limpieza de píxeles sueltos de musgo en la cara de la piedra (no en juntas) y relieve: borde superior claro, inferior oscuro
+    auto is_m = [&](int x, int y) { return mm[f.wrap(x, y)] != 0; };
+    for (int y = 0; y < f.h; y++)
+      for (int x = 0; x < f.w; x++) {
+        const size_t i = f.at(x, y);
+        if (!mm[i]) continue;
+        const bool lone = !is_m(x - 1, y) && !is_m(x + 1, y) && !is_m(x, y - 1) && !is_m(x, y + 1);
+        if (lone && f.gap[i] <= 0.5f && px >= 16) { mm[i] = 2; }
+      }
+    std::vector<float> nt = f.tone;
+    for (int y = 0; y < f.h; y++)
+      for (int x = 0; x < f.w; x++) {
+        const size_t i = f.at(x, y);
+        if (mm[i] == 2) { mm[i] = 0; continue; }
+        if (!mm[i]) continue;
+        const bool up = is_m(x, y - 1), dn = is_m(x, y + 1);
+        double t = 0.26 + 0.38 * mp[i] + 0.20 * (N.fbm((x + ox + 0.5) / px, (y + oy + 0.5) / px, 11, 11, 2, 977) - 0.5);
+        if (!up) t += 0.14;
+        else if (!dn) t -= 0.12;
+        if (f.gap[i] > 0.5f) t = 0.10 + 0.30 * N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 9, 4) + (up ? 0 : 0.1);
+        f.rid[i] = (uint8_t)moss_r;
+        nt[i] = (float)clamp01(t);
+        f.gap[i] = 0;
+      }
+    f.tone.swap(nt);
   }
   // daño: trozos que faltan (de la pieza entera o manchas) con borde astillado
   if (w.damage > 0) {

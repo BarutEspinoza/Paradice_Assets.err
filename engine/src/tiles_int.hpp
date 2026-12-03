@@ -58,7 +58,7 @@ inline void put(Field& f, size_t i, int rid, double tone, double gap = 0, double
 // estampa un píxel en coordenadas absolutas del dominio (con envoltura y desplazamiento)
 void stamp(GenCtx& c, Field& f, int X, int Y, int rid, double tone);
 // sombreado de bisel sobre piezas con juntas (gap > 0.5): luz arriba-izquierda
-void bevel(Field& f, double hl, double sh);
+void bevel(Field& f, double hl, double sh, const RampSet* rs = nullptr, int axis = 0);
 
 struct EnvHolder {
   Env env;
@@ -72,9 +72,9 @@ inline uint32_t tile_noise_seed(const std::string& id, uint64_t seed) { return (
 
 // Pipeline completo: campo de un frame (generador + desgaste)
 Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSet& rs, int px, int W, int H, uint32_t seed, double t,
-                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where);
+                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where, int wall_rows = 0);
 Image resolve_field(const Field& f, const RampSet& rs, int ox, int oy, double dither);
 void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, int px, int ox, int oy, int moss_r, int dirt_r, int hole_r,
-                   bool keep_alpha);
+                   bool keep_alpha, int wall_rows = 0);
 
 }  // namespace pm

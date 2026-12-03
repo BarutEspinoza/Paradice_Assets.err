@@ -2,7 +2,7 @@
  {"id":"floor.flagstone","label_es":"Losas irregulares","tags":["piedra","losas","castillo"],
   "params":[
    {"id":"ramp","label_es":"Piedra","type":"enum","options_ramps":["flag","wall_stone","cobble","sandstone","slate"],"default":"flag","group":"aspecto"},
-   {"id":"cells","label_es":"Losas por tile","type":"int","min":2,"max":8,"default":4,"group":"forma"},
+   {"id":"cells","label_es":"Losas por lado","type":"int","min":2,"max":8,"default":3,"group":"forma"},
    {"id":"jitter","label_es":"Irregularidad","type":"float","min":0,"max":1,"default":0.7,"group":"forma"},
    {"id":"mortar","label_es":"Junta","type":"float","min":0.02,"max":0.12,"default":0.05,"group":"forma"}],
   "gen":{"type":"slabs","ramp":"$ramp","cells":"cells","jitter":"jitter","mortar":"mortar","gap_ramp":"mortar"}},
@@ -11,7 +11,7 @@
  {"id":"floor.cobble","label_es":"Adoquín","tags":["adoquín","calle","aldea"],
   "params":[
    {"id":"ramp","label_es":"Piedra","type":"enum","options_ramps":["cobble","flag","gravel","wall_stone","sandstone"],"default":"cobble","group":"aspecto"},
-   {"id":"cells","label_es":"Piedras por tile","type":"int","min":4,"max":12,"default":6,"group":"forma"},
+   {"id":"cells","label_es":"Piedras por lado","type":"int","min":3,"max":12,"default":4,"group":"forma"},
    {"id":"mortar","label_es":"Junta","type":"float","min":0.02,"max":0.1,"default":0.05,"group":"forma"}],
   "gen":{"type":"cobble","ramp":"$ramp","cells":"cells","mortar":"mortar","gap_ramp":"mortar"}},
  {"id":"floor.bricks","label_es":"Suelo de ladrillo","tags":["ladrillo"],

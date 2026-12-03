@@ -15,7 +15,7 @@
   "params":[{"id":"size","label_es":"Tamaño","type":"float","min":0.3,"max":0.95,"default":0.36}]},
  {"id":"rubble.stone","label_es":"Escombros de piedra","category":"rocas","kind":"rock","tags":["escombros","ruinas"],
   "params":[{"id":"ramp","label_es":"Piedra","type":"enum","options_ramps":["wall_stone","cave_rock","sandstone","brick","cream"],"default":"wall_stone"},
-            {"id":"count","label_es":"Cantidad","type":"int","min":3,"max":16,"default":9}],
+            {"id":"count","label_es":"Cantidad","type":"int","min":3,"max":16,"default":7}],
   "gen":{"type":"rubble","ramp":"$ramp","count":"count"}},
  {"id":"rubble.brick","label_es":"Escombros de ladrillo","extends":"rubble.stone",
   "params":[{"id":"ramp","label_es":"Piedra","type":"enum","options_ramps":["wall_stone","cave_rock","sandstone","brick","cream"],"default":"brick"}]},

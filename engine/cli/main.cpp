@@ -647,6 +647,16 @@ Json state_overrides(const std::string& st) {
   return ov;
 }
 
+Json overrides_from(const Args& a) {
+  Json ov = state_overrides(opt(a, "--state"));
+  for (const std::string& kv : a.params) {
+    const size_t p = kv.find('=');
+    if (p == std::string::npos) die("--param espera K=V");
+    ov.set(kv.substr(0, p), auto_value(kv.substr(p + 1)));
+  }
+  return ov;
+}
+
 int cmd_tiles(const Args& a) {
   if (a.pos.empty()) die("tiles espera un subcomando: list, render, autotile, wall, biome, preview-map, validate, ramps");
   const std::string sub = a.pos[0];
@@ -691,12 +701,7 @@ int cmd_tiles(const Args& a) {
   if (arg.empty()) die("tiles " + sub + " espera un argumento (receta o bioma)");
   if (sub == "render") {
     if (!has(a, "--out")) die("falta --out");
-    Json ov = state_overrides(opt(a, "--state"));
-    for (const std::string& kv : a.params) {
-      const size_t p = kv.find('=');
-      if (p == std::string::npos) die("--param espera K=V");
-      ov.set(kv.substr(0, p), auto_value(kv.substr(p + 1)));
-    }
+    Json ov = overrides_from(a);
     const TileRecipe& R = cat.recipe(arg);
     if (R.kind == "wall") {
       // un muro se previsualiza como su textura de frente
@@ -771,7 +776,7 @@ int cmd_tiles(const Args& a) {
   if (sub == "wall") {
     if (!has(a, "--out")) die("falta --out");
     const int h = has(a, "--height") ? (int)to_long(opt(a, "--height"), "--height") : 2;
-    Json ov = state_overrides(opt(a, "--state"));
+    Json ov = overrides_from(a);
     const WallPieces w = build_wall(cat, arg, ov, seed, px, h);
     ensure_dir(dir_of(opt(a, "--out")));
     const Image sheet = wall_sheet(w);

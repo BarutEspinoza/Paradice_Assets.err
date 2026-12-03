@@ -301,7 +301,7 @@ WallPieces build_wall(const TileCatalog& cat, const std::string& recipe_id, cons
 
   RampSet rs;
   // ---- frente
-  Field base = make_field(R.body.get("gen"), H.env, H.cache, H.rng, rs, px, 1, height, ns, 0, 0, 1, 0, 0, wx, wr ? *wr : Json(), where + ".gen");
+  Field base = make_field(R.body.get("gen"), H.env, H.cache, H.rng, rs, px, 1, height, ns, 0, 0, 1, 0, 0, wx, wr ? *wr : Json(), where + ".gen", height);
   const int r_out = ramp_of(W.has("outline") ? W.get("outline") : Json(), "mortar", rs, H, where + ".wall.outline");
   const Json trimj = W.has("trim") ? W.get("trim") : Json::object();
   const bool trim_on = !(trimj.is_bool() && !trimj.as_bool());
