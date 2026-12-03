@@ -68,7 +68,7 @@ jobs:
           CLI=build/pixmotor-cli
           [ -f build/Release/pixmotor-cli.exe ] && CLI=build/Release/pixmotor-cli.exe
           "$CLI" catalog validate --catalog catalog
-      - name: Validar tiles y biomas (catalog/tiles, catalog/biomes: 16/32/64 px y 4 estados)
+      - name: "Validar tiles y biomas (catalog/tiles, catalog/biomes: 16/32/64 px y 4 estados)"
         shell: bash
         run: |
           CLI=build/pixmotor-cli

@@ -103,9 +103,9 @@ void init_window(void* window, const unsigned char*, size_t) {
   if (!hwnd) return;
   HINSTANCE inst = GetModuleHandleW(nullptr);
   HICON big = (HICON)LoadImageW(inst, MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON), LR_DEFAULTCOLOR);
-  HICON small = (HICON)LoadImageW(inst, MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
+  HICON icon_small = (HICON)LoadImageW(inst, MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
   if (big) SendMessageW(hwnd, WM_SETICON, ICON_BIG, (LPARAM)big);
-  if (small) SendMessageW(hwnd, WM_SETICON, ICON_SMALL, (LPARAM)small);
+  if (icon_small) SendMessageW(hwnd, WM_SETICON, ICON_SMALL, (LPARAM)icon_small);
 }
 }  // namespace plat
 }  // namespace studio
