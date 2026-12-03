@@ -1,0 +1,32 @@
+// © 2026 Byleem Codex.
+#include <winver.h>
+#pragma code_page(1252)
+1 ICON "icon.ico"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "0c0a04b0"
+    BEGIN
+      VALUE "CompanyName", "Byleem Codex"
+      VALUE "FileDescription", "Pixmotor Studio"
+      VALUE "FileVersion", "1.0.0"
+      VALUE "InternalName", "Pixmotor Studio"
+      VALUE "LegalCopyright", "\251 2026 Byleem Codex."
+      VALUE "OriginalFilename", "Pixmotor Studio.exe"
+      VALUE "ProductName", "Pixmotor Studio"
+      VALUE "ProductVersion", "1.0.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0c0a, 1200
+  END
+END

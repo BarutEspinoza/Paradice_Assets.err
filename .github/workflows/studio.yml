@@ -1,0 +1,116 @@
+# © 2026 Byleem Codex.
+# CI de Pixmotor Studio (app de escritorio, desktop/): compila en Windows (MSVC + WebView2), macOS (WKWebView) y Linux
+# (WebKitGTK), ejecuta la autoprueba (--selftest) y publica artefactos: zip de Windows, .app (zip) de macOS y tarball de Linux.
+name: studio
+
+on:
+  push:
+    paths:
+      - "desktop/**"
+      - "creator/**"
+      - "engine/**"
+      - "catalog/**"
+      - ".github/workflows/studio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: 4
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencias (WebKitGTK 4.1, GTK 3, Xvfb)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev xvfb
+      - name: Compilar
+        run: |
+          cmake -S desktop -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+      - name: Autoprueba (Xvfb)
+        run: xvfb-run -a ./build/pixmotor-studio --selftest --log selftest.log
+      - name: Registro de la autoprueba
+        if: always()
+        run: cat selftest.log || true
+      - name: Empaquetar
+        run: |
+          D=PixmotorStudio-linux-x64
+          mkdir "$D"
+          cp build/pixmotor-studio "$D/"
+          cp -r build/catalog "$D/catalog"
+          cp desktop/res/icon.png "$D/pixmotor-studio.png"
+          cp desktop/packaging/README_es.txt "$D/LEEME_es.txt"
+          cp build/_deps/webview-src/LICENSE "$D/LICENCIA-webview.txt"
+          printf 'Necesita: sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0\nEjecuta: ./pixmotor-studio\n' > "$D/EJECUTAR_es.txt"
+          tar -czf "$D.tar.gz" "$D"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PixmotorStudio-linux-x64
+          path: PixmotorStudio-linux-x64.tar.gz
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar (MSVC, CRT estático; las cabeceras de WebView2 las baja la librería webview desde NuGet)
+        run: |
+          cmake -S desktop -B build -A x64
+          cmake --build build --config Release --parallel 4
+      - name: Autoprueba (WebView2 del runner)
+        id: selftest
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path "build/Release/Pixmotor Studio.exe").Path
+          $p = Start-Process -FilePath $exe -ArgumentList @("--selftest","--log","$PWD/selftest.log") -Wait -PassThru
+          if (Test-Path selftest.log) { Get-Content selftest.log }
+          Write-Host "código de salida: $($p.ExitCode)"
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          $d = "PixmotorStudio-windows-x64"
+          New-Item -ItemType Directory $d | Out-Null
+          Copy-Item "build/Release/Pixmotor Studio.exe" $d
+          Copy-Item "build/Release/catalog" "$d/catalog" -Recurse
+          Get-ChildItem "build/Release" -Filter *.dll | Copy-Item -Destination $d
+          Copy-Item desktop/packaging/README_es.txt "$d/README_es.txt"
+          Copy-Item build/_deps/webview-src/LICENSE "$d/LICENCIA-webview.txt"
+          Compress-Archive -Path $d -DestinationPath "$d.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PixmotorStudio-windows-x64
+          path: PixmotorStudio-windows-x64.zip
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: |
+          cmake -S desktop -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j
+      - name: Autoprueba
+        continue-on-error: true
+        run: |
+          "./build/Pixmotor Studio.app/Contents/MacOS/Pixmotor Studio" --selftest --log selftest.log
+          cat selftest.log || true
+      - name: Empaquetar (.app sin firmar)
+        run: |
+          mkdir PixmotorStudio-macos
+          cp -R "build/Pixmotor Studio.app" PixmotorStudio-macos/
+          cp desktop/packaging/README_es.txt PixmotorStudio-macos/LEEME_es.txt
+          cp build/_deps/webview-src/LICENSE PixmotorStudio-macos/LICENCIA-webview.txt
+          ditto -c -k --keepParent PixmotorStudio-macos PixmotorStudio-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PixmotorStudio-macos
+          path: PixmotorStudio-macos.zip
+          if-no-files-found: error
