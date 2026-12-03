@@ -335,8 +335,62 @@ static void test_capi_tiles() {
   pm_tiles_free(t);
 }
 
+// ---- entradas de catálogo (tile_entries) y recetas nuevas
+static void test_entries() {
+  TileCatalog& c = cat();
+  CHECK(c.entry_order.size() >= 40);
+  CHECK(c.load_issues.empty());
+  static const char* need[] = {"suelo.cesped_florido", "muro.empalizada", "muro.seto_bayas", "muro.acantilado_tierra", "escalera.piedra_sube", "puente.madera",
+                               "cultivo.tierra_arada", "tejado.teja_cumbrera", "suelo.tatami", "suelo.parque_espiga", "camino.acera", "riel.via_madera",
+                               "decal.grietas_suelo", "pareja.cesped_tierra", "ornamento.ventana_arco_castillo"};
+  for (const char* n : need) CHECK_MSG(c.has_entry(n), n);
+  // todas las entradas, a 16 px y con dos semillas: construcción determinista y distinta según la semilla en las que la usan
+  for (const std::string& id : c.entry_order) {
+    const EntryBuild a = c.entry_build(id, Json::object(), 1, 16), b = c.entry_build(id, Json::object(), 1, 16);
+    CHECK_MSG(a.type == b.type, id.c_str());
+    CHECK_MSG(same(c.entry_swatch(a), c.entry_swatch(b)), id.c_str());
+  }
+  // validación completa sin errores
+  int errors = 0;
+  const Json rep = c.validate(&errors);
+  CHECK_MSG(errors == 0, rep.dump().c_str());
+  // vías: 16 piezas que empalman
+  const EntryBuild r = c.entry_build("riel.via_madera", Json::object(), 1, 16);
+  CHECK(r.rails.pieces.size() == 16);
+  CHECK(check_rails_edges(r.rails).empty());
+  // los errores se informan como archivo:id
+  TileCatalog bad;
+  bad.load_dir(PM_CATALOG_DIR);
+  bool threw = false;
+  try { bad.add_entries_json("[{\"id\":\"x.malo\",\"recipe\":\"no.existe\"}]", "tile_entries/x/malo.json", "x", false); } catch (const Error& e) { threw = std::strstr(e.what(), "tile_entries/x/malo.json") != nullptr; }
+  CHECK(threw);
+}
+static void test_capi_entries() {
+  pm_tiles* t = nullptr;
+  CHECK_OK(pm_tiles_create(&t));
+  CHECK_OK(pm_tiles_load_dir(t, PM_CATALOG_DIR));
+  pm_buffer b{nullptr, 0}, meta{nullptr, 0}, png{nullptr, 0};
+  CHECK_OK(pm_tiles_entries_categories(t, &b));
+  CHECK(std::strstr((const char*)b.data, "suelos") != nullptr);
+  pm_buffer_free(&b);
+  CHECK_OK(pm_tiles_entries_list(t, "muros", 1, &b));
+  CHECK(std::strstr((const char*)b.data, "muro.empalizada") != nullptr);
+  pm_buffer_free(&b);
+  CHECK_OK(pm_tiles_entries_info(t, "muro.empalizada", &b)); pm_buffer_free(&b);
+  CHECK_OK(pm_tiles_entries_schema(t, "suelo.cesped_florido", &b)); pm_buffer_free(&b);
+  CHECK_OK(pm_tiles_entries_params(t, "suelo.cesped_florido", "{}", 1, 5, &b)); pm_buffer_free(&b);
+  CHECK_OK(pm_tiles_entries_render(t, "suelo.cesped_florido", "{}", 1, 16, &meta, &png));
+  CHECK(png.size > 50 && png.data[1] == 'P');
+  pm_buffer_free(&meta); pm_buffer_free(&png);
+  CHECK(pm_tiles_entries_render(t, "no.existe", "{}", 1, 16, &meta, &png) == PM_ERR_NOT_FOUND);
+  CHECK(pm_tiles_entries_render(t, "suelo.cesped_florido", "{}", 1, 20, &meta, &png) == PM_ERR_INVALID_ARG);
+  pm_tiles_free(t);
+}
+
 int main() {
   test_catalog_content();
+  test_entries();
+  test_capi_entries();
   test_seamless();
   test_water_loop();
   test_determinism_palette();

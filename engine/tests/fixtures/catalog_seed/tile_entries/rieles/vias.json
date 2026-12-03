@@ -1,0 +1,4 @@
+[
+ {"id":"riel.via_madera","label_es":"Vía con traviesas","recipe":"rail.track","tags":["vía","tren"]},
+ {"id":"riel.via_balasto","label_es":"Vía con balasto","recipe":"rail.track","tags":["vía","tren","balasto"],"params":{"bed":1}}
+]

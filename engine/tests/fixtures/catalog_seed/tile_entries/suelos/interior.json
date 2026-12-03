@@ -1,0 +1,8 @@
+[
+ {"id":"suelo.losas_castillo","label_es":"Losas de castillo","recipe":"floor.flagstone","tags":["piedra","castillo","interior"],"params":{"cells":3},"variation":{"jitter":[0.5,0.8]}},
+ {"id":"suelo.adoquin_calle","label_es":"Adoquín de calle","recipe":"floor.cobble","tags":["adoquín","calle"],"params":{"cells":4}},
+ {"id":"suelo.tablones_casa","label_es":"Tablones de casa","recipe":"floor.planks","tags":["madera","casa","interior"],"params":{"boards":4},"variation":{"segments":[1,3]}},
+ {"id":"suelo.parque_espiga","label_es":"Parqué en espiga","recipe":"floor.parquet","tags":["parqué","salón","interior"],"params":{"pattern":"herringbone"}},
+ {"id":"suelo.parque_cesteria","label_es":"Parqué de cestería","recipe":"floor.parquet","tags":["parqué","cestería"],"params":{"pattern":"basket"}},
+ {"id":"suelo.tatami","label_es":"Tatami","recipe":"floor.tatami","tags":["tatami","oriental","interior"],"params":{"mats":2}}
+]

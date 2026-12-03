@@ -1,0 +1,5 @@
+[
+ {"id":"floor.tatami","label_es":"Tatami","tags":["tatami","interior","oriental","casa"],"params":[{"id":"mats","label_es":"Esteras por tile","type":"int","min":1,"max":4,"default":2}],"gen":{"type":"tatami","mats":"mats"}},
+ {"id":"floor.parquet","label_es":"Parqué","tags":["parqué","madera","interior","salón"],"params":[{"id":"pattern","label_es":"Dibujo","type":"enum","options":[{"id":"herringbone","label_es":"Espiga"},{"id":"basket","label_es":"Cestería"}],"default":"herringbone","group":"forma"},{"id":"ramp","label_es":"Madera","type":"enum","options_ramps":["wood_light","wood","bark"],"default":"wood_light","group":"aspecto"},{"id":"n","label_es":"Piezas por tile","type":"int","min":2,"max":6,"default":4}],"gen":{"type":"parquet","pattern":"$pattern","ramp":"$ramp","n":"n"}},
+ {"id":"floor.parquet_basket","label_es":"Parqué de cestería","extends":"floor.parquet","tags":["cestería"],"params":[{"id":"pattern","label_es":"Dibujo","type":"enum","options":[{"id":"herringbone","label_es":"Espiga"},{"id":"basket","label_es":"Cestería"}],"default":"basket","group":"forma"}]}
+]

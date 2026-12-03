@@ -1,0 +1,6 @@
+[
+ {"id":"tejado.paja","label_es":"Tejado de paja","recipe":"roof.thatch","tags":["tejado","paja"],"params":{"piece":"surface"}},
+ {"id":"tejado.teja_cumbrera","label_es":"Cumbrera de teja","recipe":"roof.clay","tags":["tejado","teja","cumbrera"],"params":{"piece":"ridge"}},
+ {"id":"tejado.pizarra_alero","label_es":"Alero de pizarra","recipe":"roof.slate","tags":["tejado","pizarra","alero"],"params":{"piece":"eave"}},
+ {"id":"tejado.tablillas_borde","label_es":"Borde de tablillas","recipe":"roof.shingle","tags":["tejado","tablillas","borde"],"params":{"piece":"edge_l"}}
+]

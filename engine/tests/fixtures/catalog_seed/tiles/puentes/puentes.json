@@ -1,0 +1,4 @@
+[
+ {"id":"bridge.wood","label_es":"Puente de madera","tags":["puente","agua","madera"],"params":[{"id":"dir","label_es":"Dirección","type":"enum","options":[{"id":"h","label_es":"Horizontal"},{"id":"v","label_es":"Vertical"}],"default":"h","group":"forma"},{"id":"width","label_es":"Ancho","type":"float","min":0.5,"max":0.9,"default":0.72}],"gen":{"type":"bridge","material":"wood","dir":"$dir","width":"width"}},
+ {"id":"bridge.stone","label_es":"Puente de piedra","tags":["puente","agua","piedra"],"params":[{"id":"dir","label_es":"Dirección","type":"enum","options":[{"id":"h","label_es":"Horizontal"},{"id":"v","label_es":"Vertical"}],"default":"h","group":"forma"},{"id":"width","label_es":"Ancho","type":"float","min":0.5,"max":0.9,"default":0.72}],"gen":{"type":"bridge","material":"stone","dir":"$dir","width":"width"}}
+]

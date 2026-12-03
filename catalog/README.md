@@ -284,6 +284,53 @@ door_iron arch_open gate door_wood_broken pillar torch torch_lit banner`). Clave
 `pixmotor-cli tiles render rock.boulder` y la API `breakable` dan 4 etapas de grietas (0..3), escombros (`rubble.*`) y una tira
 de *shatter* de 6 frames. Los biomas la exportan como `rock_stage0..3`, `rubble` y `rock_shatter`.
 
+### Entradas de tile (`tile_entries`)
+
+Una *receta* (`catalog/tiles/`) es el generador con sus parámetros; una *entrada* (`catalog/tile_entries/<categoría>/*.json`) es una
+variante concreta lista para usar: receta + valores + variación. Pensadas para escribir cientos sin tocar el motor. Cada archivo es un
+array; la categoría es la carpeta (`suelos/exterior`, `muros/ornamentos`...).
+
+```json
+[{"id":"suelo.cesped_florido","label_es":"Césped florido","recipe":"floor.grass","tags":["hierba","flores"],
+  "params":{"flowers":6},"variation":{"mottle":[0.25,0.4]}},
+ {"id":"ornamento.ventana_arco_castillo","label_es":"Ventana en arco","recipe":"wall.castle","feature":"window_arched","tags":["ventana"]},
+ {"id":"pareja.cesped_tierra","label_es":"Césped sobre tierra","pair":["suelo.cesped_florido","suelo.tierra_rodadas"],"style":"grass","tags":["transición"]}]
+```
+
+- Campos: `id` (minúsculas, dígitos, `_` y `.`; único en todo el catálogo), `label_es`, `recipe`, `params` (valores fijos; también
+  `age/moss/dirt/cracks/damage`), `variation`, `tags` (al menos uno), `kind` opcional (se deduce de la receta), `seed` opcional,
+  `gen`/`wall`/`animation` para sobrescribir partes de la receta sin crear otra, y `height` en muros.
+- `variation`: por parámetro `[min,max]` (número en rango), `["a","b"]` (elige uno) o una lista de números; se sortea con la semilla de
+  quien la pide (cada bioma/rol/semilla da una variante distinta, siempre la misma para la misma semilla).
+- **Ornamentos**: con `feature` sobre una receta de muro (`window_square`, `window_arched`, `window_barred`, `window_stained`,
+  `window_broken`, `door_wood`, `door_iron`, `arch_open`, `gate`, `door_wood_broken`, `pillar`, `torch`, `torch_lit`, `banner`).
+- **Parejas**: `pair:[A,B]` (entradas o recetas; `B` puede ser `"none"`), `style` (`grass`, `curb`, `shore`, `dark`, `shadow`, `rim`) y
+  opcionalmente `trim_ramp`, `trim2_ramp`, `mode` (`blob47`/`corners16`) o `spec`.
+- Los biomas usan una entrada en un rol con `"entry":"suelo.cesped_florido"` (en vez de `recipe`); `params` del rol se aplican encima y el
+  desgaste del estado se suma al de la entrada.
+- Comandos: `tiles entries list [--category C]`, `tiles entries info <id>`, `tiles entries sheet <categoría|all> --size 16|32` (hoja
+  etiquetada con muestras 2x2 para ver las costuras), `tiles entries render <id> [--seed S] [--gif]`. `tiles validate` construye cada
+  entrada a 16/32/64 px y con 2 semillas y comprueba: continuidad (sin costura), paleta cerrada, bucle de las animaciones, piezas de muro
+  y empalmes de vías y parejas. Los errores salen como `archivo:id@px/sN`. Con hilos en nativo (`--jobs N`); en WASM va en serie.
+- API C: `pm_tiles_entries_categories/list/info/schema/params/render`, igual que `pm_catalog_*`.
+
+**Guía rápida de autoría**
+
+1. Parte de una receta existente y cambia pocos parámetros; para otro aspecto usa `variation` en lugar de duplicar entradas.
+2. Legible a 16 px: pocos tonos (3 a 5), juntas de 1 px, formas de 3 px o más, nada de ruido fino. Mira siempre `tiles entries sheet`
+   a 16 px antes que a 32.
+3. Evitar repetición: sube el número de piezas (`cells`, `boards`) con moderación y combina 2 o 3 entradas del mismo rol en vez de una
+   textura enorme; `moss` ~0.5 da musgo en juntas y base, 1 es denso pero la piedra se sigue leyendo.
+4. Un ornamento no es una receta nueva: reutiliza el muro y elige `feature`. Una transición es una pareja, no un tile pintado.
+5. Elige una etiqueta de `tags` por material, lugar y época; ayudan a buscar entre cientos de entradas.
+
+**Tipos nuevos de receta** (cada uno con receta y entrada de ejemplo): vallas y empalizadas (`gen fence`: `logs`, `pickets`, `rails`) y
+setos (`hedge`) como muros; acantilados (`cliff`) como muro de 1-2 filas con tapa de hierba o grava; escaleras (`stairs`: `dir`, `face`,
+`steps`); puentes (`bridge`: madera o piedra, `dir`); tierra arada (`farmland`, con `crop`); tejados (`roof`: `thatch`, `clay`, `slate`,
+`shingle`, y `piece` = `surface`, `ridge`, `eave`, `edge_l`, `edge_r`); suelos `tatami` y `parquet`; `sidewalk` (con `kerb`) y marcas viales
+(`road`: añade `stopline` y `parking`); vías (`rails`, 16 piezas por máscara N=1 E=2 S=4 O=8: rectas, curvas, bifurcaciones y cruce) y
+calcomanías (`decal`: `cracks`, `puddle`, `leaves`, `stain`, `footprints`, con alfa).
+
 ### Biomas
 
 ```json

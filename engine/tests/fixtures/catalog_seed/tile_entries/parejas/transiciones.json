@@ -1,0 +1,5 @@
+[
+ {"id":"pareja.cesped_tierra","label_es":"Césped sobre tierra","pair":["suelo.cesped_florido","suelo.tierra_rodadas"],"style":"grass","tags":["transición","hierba"]},
+ {"id":"pareja.acera_calle","label_es":"Acera con bordillo","pair":["camino.acera","floor.cobble"],"style":"curb","trim_ramp":"concrete","tags":["transición","calle"]},
+ {"id":"pareja.agua_orilla","label_es":"Orilla de agua","pair":["liquido.agua_clara","suelo.cesped_florido"],"style":"shore","tags":["transición","agua"]}
+]

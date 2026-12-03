@@ -535,8 +535,9 @@ void gen_road(GenCtx& c, Field& f) {
   const double lane = c.num("lane_width", 0.09), wear = c.num("wear", 0.3);
   const int r = c.ramp("ramp", "asphalt"), rw = c.ramp("mark_ramp", "paint_white"), ry = c.ramp("mark2_ramp", "paint_yellow");
   if (dir != "h" && dir != "v") throw Error(E_ASSET, c.where + ".dir: debe ser h o v");
-  if (marks != "none" && marks != "center" && marks != "double" && marks != "dashed" && marks != "edges" && marks != "crosswalk")
-    throw Error(E_ASSET, c.where + ".marks: none, center, double, dashed, edges o crosswalk");
+  if (marks != "none" && marks != "center" && marks != "double" && marks != "dashed" && marks != "edges" && marks != "crosswalk" &&
+      marks != "stopline" && marks != "parking")
+    throw Error(E_ASSET, c.where + ".marks: none, center, double, dashed, edges, crosswalk, stopline o parking");
   const double lw = std::max(lane, 2.0 / c.px);
   each_px(c, f, [&](int x, int y, double u0, double v0, size_t i) {
     const double a = frac(dir == "h" ? u0 : v0), b = frac(dir == "h" ? v0 : u0);   // a: a lo largo, b: a lo ancho
@@ -549,6 +550,8 @@ void gen_road(GenCtx& c, Field& f) {
     else if (marks == "double") mark = (std::fabs(b - 0.5 - lw * 0.9) < lw * 0.4 || std::fabs(b - 0.5 + lw * 0.9) < lw * 0.4) ? 2 : 0;
     else if (marks == "edges") mark = (std::fabs(b - 0.1) < lw * 0.45 || std::fabs(b - 0.9) < lw * 0.45) ? 1 : 0;
     else if (marks == "crosswalk") mark = (b > 0.08 && b < 0.92 && frac(a * 4) < 0.5) ? 1 : 0;
+    else if (marks == "stopline") mark = (b > 0.06 && b < 0.94 && std::fabs(a - 0.5) < lw * 0.8) ? 1 : 0;
+    else if (marks == "parking") mark = ((std::fabs(b - 0.06) < lw * 0.4) || (b < 0.5 && b > 0.06 && (frac(a * 2) < lw * 0.7 || frac(a * 2) > 1 - lw * 0.7))) ? 1 : 0;
     if (mark) {
       const double wt = 0.7 + (c.rnd(x + c.ox, y + c.oy, 7) - 0.5) * 0.3 - wear * c.N.value(u0, v0, 6, 6, 9) * 0.5;
       put(f, i, mark == 2 ? ry : rw, clamp01(wt), 0, 1, 0);
@@ -668,11 +671,12 @@ static const GenDef kGens[] = {
 };
 const GenDef* find_gen(const std::string& name) {
   for (const GenDef& g : kGens) if (name == g.name) return &g;
-  return nullptr;
+  return find_gen2(name);
 }
 std::vector<std::string> gen_names() {
   std::vector<std::string> v;
   for (const GenDef& g : kGens) v.push_back(g.name);
+  for (const auto& n : gen_names2()) v.push_back(n);
   return v;
 }
 

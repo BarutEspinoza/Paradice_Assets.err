@@ -1,0 +1,4 @@
+[
+ {"id":"cultivo.tierra_arada","label_es":"Tierra arada","recipe":"floor.farmland","tags":["cultivo","granja"]},
+ {"id":"cultivo.trigal","label_es":"Trigal","recipe":"floor.farmland_wheat","tags":["cultivo","trigo"]}
+]

@@ -1,0 +1,8 @@
+[
+ {"id":"suelo.cesped_florido","label_es":"Césped florido","recipe":"floor.grass","tags":["hierba","flores"],"params":{"flowers":6},"variation":{"mottle":[0.25,0.4]}},
+ {"id":"suelo.hierba_seca_pajiza","label_es":"Hierba seca pajiza","recipe":"floor.grass_dry","tags":["hierba","seca","sabana"],"params":{"mottle":0.35}},
+ {"id":"suelo.tierra_rodadas","label_es":"Tierra con rodadas","recipe":"floor.dirt_road","tags":["camino","tierra"],"params":{"ruts":0.8},"variation":{"pebbles":[2,7]}},
+ {"id":"suelo.arena_dunas","label_es":"Arena de dunas","recipe":"floor.sand","tags":["arena","desierto"],"params":{"ripples":4},"variation":{"contrast":[0.2,0.3]}},
+ {"id":"suelo.nieve_virgen","label_es":"Nieve virgen","recipe":"floor.snow","tags":["nieve","invierno"],"params":{"drifts":0.5}},
+ {"id":"suelo.barro_pantano","label_es":"Barro de pantano","recipe":"floor.mud","tags":["barro","pantano"],"params":{"wet":0.7}}
+]

@@ -103,7 +103,7 @@ Guía completa en [`catalog/README.md`](../catalog/README.md); CLI `pixmotor-cli
 
 El **sistema de tiles** (suelos, agua animada, autotiles blob 47/corners 16, muros 3/4, rocas rompibles y biomas con estados de
 conservación) vive en `src/tile_*.cpp`: CLI `pixmotor-cli tiles ...`, API C `pm_tiles_*` y `pm_tile_pack_*`, exporta atlas PNG y
-TileSet de Godot 4 (`.tres`, terrain_set 0). Guía de autoría en [`catalog/README.md`](../catalog/README.md#tiles-y-biomas).
+TileSet de Godot 4 (`.tres`, terrain_set 0). Entradas de tile (`catalog/tile_entries`) validadas por `tiles validate` y API `pm_tiles_entries_*`. Guía de autoría en [`catalog/README.md`](../catalog/README.md#tiles-y-biomas).
 Los goldens de regresión de las recetas están en `tests/golden_cpp/` (`PM_UPDATE_GOLDEN=1 ./test_golden_cpp` los regenera).
 La referencia Python (`generator/`) está congelada y no cubre el catálogo.
 

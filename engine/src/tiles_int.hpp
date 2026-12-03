@@ -55,6 +55,8 @@ struct GenDef {
 };
 const GenDef* find_gen(const std::string& name);
 std::vector<std::string> gen_names();
+const GenDef* find_gen2(const std::string& name);   // generadores de tile_gens2.cpp
+std::vector<std::string> gen_names2();
 
 inline void put(Field& f, size_t i, int rid, double tone, double gap = 0, double edge = 1, uint32_t pid = 0) {
   f.rid[i] = (uint8_t)rid; f.tone[i] = (float)tone; f.gap[i] = (float)gap; f.edge[i] = (float)edge; f.pid[i] = pid; f.alpha[i] = 255;

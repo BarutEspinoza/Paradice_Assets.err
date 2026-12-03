@@ -1,0 +1,7 @@
+[
+ {"id":"decal.grietas_suelo","label_es":"Grietas de suelo","recipe":"decal.cracks","tags":["grietas"]},
+ {"id":"decal.charco_lluvia","label_es":"Charco de lluvia","recipe":"decal.puddle","tags":["charco","lluvia"]},
+ {"id":"decal.hojas_otono","label_es":"Hojas de otoño","recipe":"decal.leaves","tags":["hojas","otoño"],"params":{"count":8}},
+ {"id":"decal.mancha_aceite","label_es":"Mancha de aceite","recipe":"decal.stain","tags":["mancha"]},
+ {"id":"decal.huellas_barro","label_es":"Huellas en barro","recipe":"decal.footprints","tags":["huellas"]}
+]

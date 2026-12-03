@@ -1,0 +1,4 @@
+[
+ {"id":"liquido.agua_clara","label_es":"Agua clara","recipe":"liquid.water","tags":["agua","río","estanque"]},
+ {"id":"liquido.lava_calma","label_es":"Lava en calma","recipe":"liquid.lava","tags":["lava","volcán"]}
+]

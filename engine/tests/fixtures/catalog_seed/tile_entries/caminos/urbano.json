@@ -1,0 +1,6 @@
+[
+ {"id":"camino.acera","label_es":"Acera","recipe":"road.sidewalk","tags":["acera","ciudad"]},
+ {"id":"camino.bordillo_sur","label_es":"Bordillo sur","recipe":"road.curb","tags":["bordillo","calle"]},
+ {"id":"camino.paso_cebra","label_es":"Paso de cebra","recipe":"road.crosswalk","tags":["calle","señal"]},
+ {"id":"camino.linea_detencion","label_es":"Línea de detención","recipe":"road.stopline","tags":["calle","señal"]}
+]
