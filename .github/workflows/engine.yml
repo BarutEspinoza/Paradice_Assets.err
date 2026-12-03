@@ -3,21 +3,9 @@
 # y comprueba que la librería compila para WebAssembly (Emscripten) y Android (NDK).
 name: engine
 
+# Solo manual (decisión del usuario, 2026-12-03): no se compila en cada push para no gastar minutos.
+# Para correrlo: GitHub → Actions → este flujo → «Run workflow».
 on:
-  push:
-    paths:
-      - "engine/**"
-      - "generator/tests/golden/**"
-      - "generator/assets/**"
-      - "catalog/**"       # incluye catalog/tiles/** y catalog/biomes/**
-      - ".github/workflows/engine.yml"
-  pull_request:
-    paths:
-      - "engine/**"
-      - "generator/tests/golden/**"
-      - "generator/assets/**"
-      - "catalog/**"       # incluye catalog/tiles/** y catalog/biomes/**
-      - ".github/workflows/engine.yml"
   workflow_dispatch:
 
 permissions:

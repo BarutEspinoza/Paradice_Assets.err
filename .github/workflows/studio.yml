@@ -3,14 +3,9 @@
 # (WebKitGTK), ejecuta la autoprueba (--selftest) y publica artefactos: zip de Windows, .app (zip) de macOS y tarball de Linux.
 name: studio
 
+# Solo manual (decisión del usuario, 2026-12-03): no se compila en cada push para no gastar minutos.
+# Para correrlo: GitHub → Actions → este flujo → «Run workflow».
 on:
-  push:
-    paths:
-      - "desktop/**"
-      - "creator/**"
-      - "engine/**"
-      - "catalog/**"
-      - ".github/workflows/studio.yml"
   workflow_dispatch:
 
 permissions:

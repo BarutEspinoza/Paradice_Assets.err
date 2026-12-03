@@ -3,19 +3,9 @@
 # (render por arquetipo y comparación byte a byte con la CLI nativa).
 name: creator
 
+# Solo manual (decisión del usuario, 2026-12-03): no se compila en cada push para no gastar minutos.
+# Para correrlo: GitHub → Actions → este flujo → «Run workflow».
 on:
-  push:
-    paths:
-      - "creator/**"
-      - "engine/**"
-      - "catalog/**"
-      - ".github/workflows/creator.yml"
-  pull_request:
-    paths:
-      - "creator/**"
-      - "engine/**"
-      - "catalog/**"
-      - ".github/workflows/creator.yml"
   workflow_dispatch:
 
 permissions:
