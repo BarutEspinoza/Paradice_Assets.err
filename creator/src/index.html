@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Creador de personajes · Paradice</title>
+<!-- © 2026 Byleem Codex. Todo se ejecuta en local: sin red, sin analítica. -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#params">Saltar a los parámetros</a>
+
+<header class="top">
+  <h1>Creador de personajes <span class="tag">Paradice</span></h1>
+  <div id="archetypes" class="seg seg-lg" role="radiogroup" aria-label="Tipo de personaje"></div>
+  <div class="actions" role="toolbar" aria-label="Acciones globales">
+    <button type="button" id="btnUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>↶<span class="tx"> Deshacer</span></button>
+    <button type="button" id="btnRedo" title="Rehacer (Ctrl+Mayús+Z)" aria-label="Rehacer" disabled>↷<span class="tx"> Rehacer</span></button>
+    <button type="button" id="btnReset" title="Volver a los valores por defecto">Restablecer</button>
+    <span class="seedbox">
+      <button type="button" id="btnRandom" class="primary" title="Tirada aleatoria con semilla">Aleatorio</button>
+      <label class="seedlabel" for="seed">Semilla</label>
+      <input id="seed" type="number" min="0" max="4294967295" step="1" inputmode="numeric" value="" placeholder="—">
+    </span>
+  </div>
+</header>
+
+<main>
+  <section id="preview" aria-label="Vista previa">
+    <div id="stageWrap" class="stage">
+      <canvas id="stage" role="img" aria-label="Vista previa animada del personaje"></canvas>
+      <canvas id="gridCanvas" role="img" aria-label="Las ocho direcciones a la vez" hidden></canvas>
+    </div>
+    <p id="readout" class="readout">Cargando motor…</p>
+
+    <details id="viewopts" class="viewopts" open>
+      <summary>Vista previa</summary>
+      <div class="vgrid">
+        <div class="field">
+          <label for="selAnim">Animación</label>
+          <select id="selAnim"></select>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblSize">Tamaño de fotograma</span>
+          <div id="segSize" class="seg" role="radiogroup" aria-labelledby="lblSize"></div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblDir">Dirección</span>
+          <div id="compass" class="compass" role="group" aria-labelledby="lblDir"></div>
+        </div>
+        <div class="field toggles">
+          <label class="switch"><input type="checkbox" id="chkPause"><span class="track"></span><span>Pausa</span></label>
+          <label class="switch"><input type="checkbox" id="chkGrid"><span class="track"></span><span>Cuadrícula 8 direcciones</span></label>
+          <label class="switch"><input type="checkbox" id="chkRotate"><span class="track"></span><span>Girar</span></label>
+          <label class="switch" id="rowIcon" hidden><input type="checkbox" id="chkIcon"><span class="track"></span><span>Modo icono</span></label>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblView">Vista</span>
+          <div id="segView" class="seg" role="radiogroup" aria-labelledby="lblView"></div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblBg">Fondo</span>
+          <div id="segBg" class="seg" role="radiogroup" aria-labelledby="lblBg"></div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblZoom">Zoom</span>
+          <div id="segZoom" class="seg" role="radiogroup" aria-labelledby="lblZoom"></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section id="side" aria-label="Editor">
+    <div class="tabs" role="tablist" aria-label="Secciones">
+      <button type="button" role="tab" id="tabEdit" aria-controls="params" aria-selected="true">Editar</button>
+      <button type="button" role="tab" id="tabSave" aria-controls="saved" aria-selected="false" tabindex="-1">Mis personajes</button>
+      <button type="button" role="tab" id="tabExport" aria-controls="export" aria-selected="false" tabindex="-1">Exportar</button>
+    </div>
+
+    <div id="params" role="tabpanel" aria-labelledby="tabEdit" tabindex="-1"></div>
+
+    <div id="saved" role="tabpanel" aria-labelledby="tabSave" tabindex="-1" hidden>
+      <div class="card">
+        <div class="field">
+          <label for="charName">Nombre</label>
+          <input id="charName" type="text" maxlength="40" autocomplete="off" placeholder="Mi personaje">
+        </div>
+        <div class="row">
+          <button type="button" id="btnSaveLocal" class="primary">Guardar en este navegador</button>
+          <button type="button" id="btnDownloadJson">Descargar JSON</button>
+          <button type="button" id="btnUploadJson">Cargar JSON…</button>
+          <input type="file" id="fileJson" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint">Los personajes guardados se quedan solo en este navegador (almacenamiento local). No se envía nada a ningún sitio.</p>
+      </div>
+      <ul id="savedList" class="savedlist" aria-label="Personajes guardados"></ul>
+      <p id="savedEmpty" class="hint">Todavía no hay personajes guardados.</p>
+    </div>
+
+    <div id="export" role="tabpanel" aria-labelledby="tabExport" tabindex="-1" hidden>
+      <div class="card">
+        <div class="field">
+          <label for="expName">Nombre de los archivos</label>
+          <input id="expName" type="text" maxlength="40" autocomplete="off" placeholder="personaje">
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblExpSize">Tamaño de fotograma</span>
+          <div id="expSize" class="seg" role="radiogroup" aria-labelledby="lblExpSize"></div>
+        </div>
+        <div class="field" id="expDirsField">
+          <span class="lbl" id="lblExpDirs">Direcciones</span>
+          <div id="expDirs" class="seg" role="radiogroup" aria-labelledby="lblExpDirs"></div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="lblExpView">Vista</span>
+          <div id="expView" class="seg" role="radiogroup" aria-labelledby="lblExpView"></div>
+        </div>
+        <fieldset class="field" id="expAnimsField">
+          <legend>Animaciones</legend>
+          <div class="row small">
+            <button type="button" id="expAll">Todas</button>
+            <button type="button" id="expNone">Ninguna</button>
+          </div>
+          <div id="expAnims" class="checks"></div>
+        </fieldset>
+        <label class="switch"><input type="checkbox" id="expPerAnim"><span class="track"></span><span>Incluir también una hoja por animación</span></label>
+        <div class="row">
+          <button type="button" id="btnExportZip" class="primary">Exportar .zip (hoja + JSON + .tres)</button>
+          <button type="button" id="btnExportPng">Exportar fotograma PNG</button>
+        </div>
+        <p id="expInfo" class="hint"></p>
+        <p class="hint">El .zip se genera en tu navegador. Contiene la hoja combinada (PNG), los metadatos (JSON) y el recurso SpriteFrames para Godot (.tres).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">© 2026 Byleem Codex. · Motor pixmotor en WebAssembly · Sin red ni analítica.</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript><p class="hint">Esta herramienta necesita JavaScript.</p></noscript>
+<script src="pixmotor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

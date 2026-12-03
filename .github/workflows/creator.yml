@@ -1,0 +1,40 @@
+# © 2026 Byleem Codex.
+# CI del creador de personajes web (creator/): compila el WASM con Emscripten y ejecuta la prueba de Node
+# (render por arquetipo y comparación byte a byte con la CLI nativa).
+name: creator
+
+on:
+  push:
+    paths:
+      - "creator/**"
+      - "engine/**"
+      - ".github/workflows/creator.yml"
+  pull_request:
+    paths:
+      - "creator/**"
+      - "engine/**"
+      - ".github/workflows/creator.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: "3.1.64"
+          actions-cache-folder: emsdk-cache
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Compilar el WASM
+        run: creator/build.sh
+      - name: Prueba de Node (WASM vs CLI nativa)
+        run: node creator/tests/node_test.js
+      - name: La app de dist/ coincide con src/
+        run: |
+          for f in index.html app.js styles.css; do cmp creator/src/$f creator/dist/$f; done
