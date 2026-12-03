@@ -61,6 +61,8 @@ typedef enum pm_status {
 typedef struct pm_model pm_model;       /* asset cargado (esqueleto, partes, materiales) */
 typedef struct pm_renderer pm_renderer; /* asset + vista + direcciones + clips */
 typedef struct pm_catalog pm_catalog;   /* catálogo de recetas + entradas (datos JSON) */
+typedef struct pm_tiles pm_tiles;       /* catálogo de recetas de tile y biomas (hito 5a) */
+typedef struct pm_tile_pack pm_tile_pack; /* paquete de un bioma en un estado y un tamaño (atlas + TileSet) */
 
 typedef struct pm_buffer {
   uint8_t* data; /* propiedad del motor; liberar con pm_buffer_free */
@@ -173,6 +175,39 @@ PM_API pm_status pm_catalog_entry_params(const pm_catalog* c, const char* entry_
 PM_API pm_status pm_catalog_validate(const pm_catalog* c, pm_buffer* report_json);
 /* Animaciones de un modelo (JSON: name, kind, frames, fps, loop, effect). */
 PM_API pm_status pm_model_animations(const pm_model* m, pm_buffer* out);
+
+/* ---- sistema de tiles (hito 5a) ----
+ * Recetas de tile (catalog/tiles, subcarpetas) y biomas (catalog/biomes). Entrada/salida JSON UTF-8; las imágenes
+ * salen como PNG en pm_buffer. Un pm_tiles es de solo lectura tras cargarse. px debe ser 16, 32 o 64. */
+PM_API pm_status pm_tiles_create(pm_tiles** out);
+PM_API void pm_tiles_free(pm_tiles* t);
+/* Carga las carpetas tiles y biomes de <dir> (dir = carpeta catalog/). */
+PM_API pm_status pm_tiles_load_dir(pm_tiles* t, const char* dir);
+/* kind = "recipes" (tiles, muros, rocas) o "biomes". */
+PM_API pm_status pm_tiles_load_json(pm_tiles* t, const char* kind, const char* json, const char* source, const char* default_category);
+PM_API pm_status pm_tiles_list(const pm_tiles* t, const char* category, pm_buffer* out);   /* [{id,label_es,kind,category,tags,...}] */
+PM_API pm_status pm_tiles_biomes(const pm_tiles* t, pm_buffer* out);                       /* [{id,label_es,roles,states,props,...}] */
+PM_API pm_status pm_tiles_schema(const pm_tiles* t, const char* recipe_id, pm_buffer* out);
+/* Informe JSON de la validación completa (costuras, paleta cerrada, 16/32/64, 4 estados por bioma). */
+PM_API pm_status pm_tiles_validate(const pm_tiles* t, pm_buffer* report_json);
+/* Textura de una receta. meta_json: {frames,fps,tile_size,palette[]}; png: los frames en una tira horizontal. */
+PM_API pm_status pm_tiles_render(const pm_tiles* t, const char* recipe_id, const char* overrides_json, uint64_t seed, int32_t px,
+                                 pm_buffer* meta_json, pm_buffer* png);
+/* Autotile de A sobre B (b_id NULL o "" = transparente). spec_json (puede ser NULL): mode blob47|corners16, style, inset, noise...
+ * atlas_png = atlas, meta_json = piezas con máscara y posición, tres = TileSet Godot 4 (terrain_set 0, peering bits), puede ser NULL. */
+PM_API pm_status pm_tiles_autotile(const pm_tiles* t, const char* a_id, const char* b_id, const char* spec_json, uint64_t seed, int32_t px,
+                                   const char* res_path, pm_buffer* meta_json, pm_buffer* atlas_png, pm_buffer* tres);
+/* Piezas de un muro 3/4 (tapas, frentes, ornamentos): hoja PNG + metadatos. height 1..3 (0 = la de la receta). */
+PM_API pm_status pm_tiles_wall(const pm_tiles* t, const char* wall_id, const char* overrides_json, uint64_t seed, int32_t px, int32_t height,
+                               pm_buffer* meta_json, pm_buffer* sheet_png);
+/* Paquete de un bioma. state = nuevo|gastado|musgoso|ruinas. */
+PM_API pm_status pm_tiles_build_pack(const pm_tiles* t, const char* biome_id, const char* state, uint64_t seed, int32_t px, pm_tile_pack** out);
+PM_API void pm_tile_pack_free(pm_tile_pack* p);
+PM_API pm_status pm_tile_pack_meta(const pm_tile_pack* p, pm_buffer* out);                       /* JSON: terrenos, fuentes, tiles, paleta */
+PM_API int32_t pm_tile_pack_source_count(const pm_tile_pack* p);
+PM_API pm_status pm_tile_pack_source_png(const pm_tile_pack* p, int32_t index, pm_buffer* out);  /* atlas de la fuente */
+PM_API pm_status pm_tile_pack_tileset_tres(const pm_tile_pack* p, const char* res_path, pm_buffer* out);
+PM_API pm_status pm_tile_pack_preview_png(const pm_tile_pack* p, uint64_t seed, int32_t map_w, int32_t map_h, pm_buffer* out);
 
 #ifdef __cplusplus
 }

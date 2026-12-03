@@ -236,10 +236,79 @@ Todo sprite debe poder generarse a 16, 32 y 64 px (`--size`, o `px` en `pm_catal
 8. **Animaciones sutiles**: amplitudes de 1-3° en la punta del árbol bastan a 32 px; más se ve como un temblor.
 9. Mantén `catalog validate` sin errores ni avisos antes de subir cambios (también corre en CI).
 
-## Compatibilidad futura (tiles)
+## Tiles y biomas
 
-El diseño separa receta, entrada y encuadre (`fit`, `anchor_y`) y no asume nada sobre el suelo, de modo que
-un futuro sistema de tiles puede consumir `entry_info`/`build_model` tal cual. No hay código de tiles en esta fase.
+El sistema de tiles (hito 5a) comparte carpeta con el catálogo pero es independiente de él: `catalog/tiles/<categoría>/*.json`
+(recetas de tile, muro y roca) y `catalog/biomes/*.json` (biomas). `pixmotor-cli catalog validate` no los toca;
+`pixmotor-cli tiles validate` construye todo a 16, 32 y 64 px y los 4 estados de cada bioma.
+
+### Receta de tile
+
+```json
+{"id":"floor.grass","label_es":"Césped","tags":["hierba"],"category":"suelos",
+ "params":[{"id":"tufts","label_es":"Matas","type":"float","min":0,"max":40,"default":14}],
+ "gen":{"type":"grass","ramp":"grass","tufts":"tufts"},
+ "animation":{"frames":6,"fps":5}}
+```
+
+- `params`: igual que en las recetas de modelos (`float`, `int`, `bool`, `enum` con `options` u `options_ramps`).
+  Cada receta recibe además los parámetros de **desgaste** `age`, `moss`, `dirt`, `cracks`, `damage` (0..1).
+- `gen.type`: `grass dirt sand snow slabs cobble bricks planks tiles marble carpet gravel water lava ice cave_rock road flat`
+  y los de superposición con alfa `rubble rock`. Las claves de `gen` aceptan números, cadenas, `"$param"` (valor de enum/rampa)
+  y **expresiones** del parser de recetas (`"n*2"`, `"px/8"`). Una clave desconocida es un error con la lista de las válidas.
+- `extends`: hereda `params` y `gen` de otra receta y los combina (los parámetros se sustituyen por `id`).
+- `animation.frames` (4-8) y `fps`: el agua y la lava son periódicas en el tiempo, así que el último frame enlaza con el primero.
+- `kind`: `tile` (por defecto), `rock` (rocas y escombros, con alfa) o `feature`; es `wall` si la receta tiene la clave `wall`.
+- Todos los generadores son **funciones de coordenadas con módulo** (ruido periódico): el tile no tiene costura, es
+  determinista (PCG32 + semilla) y su paleta es la de las rampas usadas (`pixmotor-cli tiles ramps` las lista).
+
+### Autotiles
+
+`pixmotor-cli tiles autotile <A> <B|none> --style grass|curb|shore|dark|shadow|rim [--mode blob47|corners16] --out atlas.png --tres ts.tres`.
+La pieza de A se dibuja sobre B con un borde de ruido; `--spec` admite `inset`, `noise`, `noise_freq`, `round` y `trims`
+(rampas de borde: `side` a|b, `dirs` `all` o letras `NESW` o `=S`, `ramp`, `width`, `tone`, `jitter`, `fringe`, `alpha`).
+`blob47` genera las 47 piezas de *Match Corners and Sides* y escribe un `.tres` de Godot 4 con `terrain_set_0/mode = 0`
+y `terrains_peering_bit/*`; `corners16` usa `mode = 1`. Los bordes de cada pieza dependen solo de los vecinos que los tocan,
+así que cualquier combinación de vecinos encaja.
+
+### Muros 3/4
+
+Una receta con clave `wall` produce: **tapas** (47 piezas blob sobre la huella, borde claro), **frentes** de 1 a 3 filas
+(`r<fila>_L<izq>R<der>`; extremo 0 continúa, 1 abierto, 2 pegado a otro muro) con cornisa, zócalo claro y sombra suave, la
+pieza `wall_shadow` y **ornamentos** (`window_square window_arched window_barred window_stained window_broken door_wood
+door_iron arch_open gate door_wood_broken pillar torch torch_lit banner`). Claves de `wall`: `height`, `cap`, `cornice`,
+`trim`, `frame`, `glass`, `door`, `metal`, `cloth`, `stone`, `pillar`, `outline`. Hoja de piezas: `pixmotor-cli tiles wall <receta> --height 2 --out hoja.png`.
+
+### Rocas rompibles
+
+`pixmotor-cli tiles render rock.boulder` y la API `breakable` dan 4 etapas de grietas (0..3), escombros (`rubble.*`) y una tira
+de *shatter* de 6 frames. Los biomas la exportan como `rock_stage0..3`, `rubble` y `rock_shatter`.
+
+### Biomas
+
+```json
+{"id":"castillo","label_es":"Castillo","tags":["medieval"],
+ "tiles":{"floor":{"recipe":"floor.grass"},
+          "floor_alt":{"recipe":"floor.dirt","autotile":{"style":"grass","trim_ramp":"grass"},"over":"floor"},
+          "floor_in":{"recipe":"floor.flagstone"},
+          "path":{"recipe":"floor.cobble","params":{"ramp":"flag"},"autotile":{"style":"curb","trim_ramp":"wall_stone"}},
+          "water":{"recipe":"liquid.water","autotile":{"style":"shore","trim_ramp":"foam"}},
+          "wall":{"recipe":"wall.castle","height":2,"rubble":"rubble.stone","features":{"door":"door_wood","window":"window_arched"}},
+          "rock":{"recipe":"rock.boulder","rubble":"rubble.stone"}},
+ "props":{"categories":["mobiliario","iluminacion"],"tags":["medieval"],"density":0.1},
+ "states":{"ruinas":{"weathering":{"cracks":0.9},"rubble":0.5}}}
+```
+
+- Roles: `floor` (obligatorio), `floor_alt`, `floor_in`, `path`, `water`, `edge`, `wall`, `rock` y `decor*`. Con `autotile` el rol es un
+  terreno (47 piezas sobre `over`, por defecto `floor`); `terrain_names` renombra los terrenos (por ejemplo `Barro`, `Pasto`, `Piedras`, `Camino`).
+- Estados de conservación `nuevo`, `gastado`, `musgoso`, `ruinas`: fijan `age/moss/dirt/cracks/damage` en cada tile (multiplicados por un
+  factor según el generador: el agua no se desgasta, la hierba no se agrieta; se cambia con `wx` en el rol), `swaps` (ornamentos
+  sustitutos, p. ej. `window_square` por `window_broken`), `rubble` (fracción de muro derruido en el mapa de ejemplo) y `broken`.
+- `props.categories`/`tags` enlazan con el catálogo de objetos (`catalog/categories.json`).
+- `pixmotor-cli tiles biome <id> --state musgoso --size 32 --out dir` exporta atlas PNG, `<id>_<estado>_<px>.tres` y `.json`;
+  `tiles preview-map` dibuja un mapa de ejemplo (sala amurallada, puerta, ventanas, estanque, rocas) y `--gif` anima el agua.
+- API C: `pm_tiles_*` (cargar, listar, `render`, `autotile`, `wall`, `validate`) y `pm_tile_pack_*` (paquete de un bioma: meta JSON,
+  PNG de cada fuente, `.tres`, mapa de vista previa). Demo: `python3 catalog/make_tiles_demo.py` -> `catalog/out_demo/tiles/`.
 
 ## Paquete JSON (web y escritorio)
 

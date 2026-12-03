@@ -1,0 +1,20 @@
+[
+ {"id":"liquid.water","label_es":"Agua","tags":["agua","animado"],"animation":{"frames":6,"fps":5},
+  "params":[{"id":"ramp","label_es":"Agua","type":"enum","options_ramps":["water","water_deep","water_swamp"],"default":"water"},
+            {"id":"sparkle","label_es":"Destellos","type":"float","min":0,"max":1,"default":0.5},
+            {"id":"ripple","label_es":"Oleaje","type":"float","min":0,"max":1,"default":0.5}],
+  "gen":{"type":"water","ramp":"$ramp","sparkle":"sparkle","ripple":"ripple"}},
+ {"id":"liquid.water_swamp","label_es":"Agua de pantano","extends":"liquid.water","tags":["pantano"],
+  "params":[{"id":"ramp","label_es":"Agua","type":"enum","options_ramps":["water","water_deep","water_swamp"],"default":"water_swamp"},
+            {"id":"sparkle","label_es":"Destellos","type":"float","min":0,"max":1,"default":0.15}]},
+ {"id":"liquid.water_deep","label_es":"Agua profunda","extends":"liquid.water",
+  "params":[{"id":"ramp","label_es":"Agua","type":"enum","options_ramps":["water","water_deep","water_swamp"],"default":"water_deep"}]},
+ {"id":"liquid.lava","label_es":"Lava","tags":["lava","animado","fuego"],"animation":{"frames":8,"fps":4},
+  "params":[{"id":"crust","label_es":"Costra","type":"float","min":0.3,"max":0.7,"default":0.5},
+            {"id":"glow","label_es":"Brillo","type":"float","min":0.2,"max":1,"default":0.6}],
+  "gen":{"type":"lava","crust":"crust","glow":"glow"}},
+ {"id":"liquid.ice","label_es":"Hielo","tags":["hielo","frío"],
+  "params":[{"id":"fissures","label_es":"Fisuras","type":"float","min":0,"max":1,"default":0.6},
+            {"id":"sheen","label_es":"Brillo","type":"float","min":0,"max":1,"default":0.5}],
+  "gen":{"type":"ice","fissures":"fissures","sheen":"sheen"}}
+]
