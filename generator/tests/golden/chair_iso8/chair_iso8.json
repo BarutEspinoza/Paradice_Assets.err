@@ -1,0 +1,118 @@
+{
+ "generator": "paradice-motor",
+ "version": 1,
+ "name": "chair",
+ "seed": null,
+ "preset": "default",
+ "view": {
+  "name": "iso",
+  "pitch_deg": 35.264,
+  "yaw_offset_deg": 0.0,
+  "pixels_per_unit": 40.2581,
+  "mirrored_dirs": false
+ },
+ "frame": {
+  "width": 32,
+  "height": 32
+ },
+ "anchor": {
+  "x": 16.0,
+  "y": 27
+ },
+ "directions": [
+  {
+   "name": "down",
+   "azimuth": 0,
+   "row": 0
+  },
+  {
+   "name": "down_right",
+   "azimuth": -45,
+   "row": 1
+  },
+  {
+   "name": "right",
+   "azimuth": -90,
+   "row": 2
+  },
+  {
+   "name": "up_right",
+   "azimuth": -135,
+   "row": 3
+  },
+  {
+   "name": "up",
+   "azimuth": 180,
+   "row": 4
+  },
+  {
+   "name": "up_left",
+   "azimuth": 135,
+   "row": 5
+  },
+  {
+   "name": "left",
+   "azimuth": 90,
+   "row": 6
+  },
+  {
+   "name": "down_left",
+   "azimuth": 45,
+   "row": 7
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": 1,
+   "fps": 1,
+   "loop": false,
+   "kind": "static",
+   "events": [],
+   "sheet": "chair_iso8_idle.png",
+   "combined_row_start": 0,
+   "rows": {
+    "down": 0,
+    "down_right": 1,
+    "right": 2,
+    "up_right": 3,
+    "up": 4,
+    "up_left": 5,
+    "left": 6,
+    "down_left": 7
+   }
+  }
+ },
+ "transitions": [],
+ "combined_sheet": "chair_iso8_sheet.png",
+ "palette": [
+  "#2b1a16",
+  "#38171d",
+  "#3d2514",
+  "#5a1f24",
+  "#5f3b20",
+  "#85572e",
+  "#8a3238",
+  "#aa7a46",
+  "#b4505a",
+  "#d87a80"
+ ],
+ "outline": {
+  "mode": "selective",
+  "global_color": "#1e1218"
+ },
+ "shadow": {
+  "enabled": true,
+  "core": [
+   60,
+   56,
+   66,
+   90
+  ],
+  "edge": [
+   60,
+   56,
+   66,
+   48
+  ]
+ }
+}

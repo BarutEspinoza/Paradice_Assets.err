@@ -1,0 +1,461 @@
+{
+ "name": "humanoid",
+ "fit": 1.06,
+ "bones": {
+  "root": {
+   "parent": null
+  },
+  "pelvis": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.30000000000000004,
+    0
+   ]
+  },
+  "spine": {
+   "parent": "pelvis",
+   "pos": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  "head": {
+   "parent": "spine",
+   "pos": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  "thigh_l": {
+   "parent": "pelvis",
+   "pos": [
+    0.075,
+    0,
+    0
+   ]
+  },
+  "shin_l": {
+   "parent": "thigh_l",
+   "pos": [
+    0,
+    -0.14,
+    0
+   ]
+  },
+  "foot_l": {
+   "parent": "shin_l",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  "arm_l": {
+   "parent": "spine",
+   "pos": [
+    0.185,
+    0.25,
+    0
+   ]
+  },
+  "forearm_l": {
+   "parent": "arm_l",
+   "pos": [
+    0,
+    -0.13,
+    0
+   ]
+  },
+  "thigh_r": {
+   "parent": "pelvis",
+   "pos": [
+    -0.075,
+    0,
+    0
+   ]
+  },
+  "shin_r": {
+   "parent": "thigh_r",
+   "pos": [
+    0,
+    -0.14,
+    0
+   ]
+  },
+  "foot_r": {
+   "parent": "shin_r",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  "arm_r": {
+   "parent": "spine",
+   "pos": [
+    -0.185,
+    0.25,
+    0
+   ]
+  },
+  "forearm_r": {
+   "parent": "arm_r",
+   "pos": [
+    0,
+    -0.13,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "thigh_l",
+   "bone": "thigh_l",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0,
+    -0.14,
+    0
+   ],
+   "radius": 0.058,
+   "material": "pants"
+  },
+  {
+   "name": "shin_l",
+   "bone": "shin_l",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.11,
+    0
+   ],
+   "radius": 0.048,
+   "material": "pants"
+  },
+  {
+   "name": "foot_l",
+   "bone": "foot_l",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.012,
+    0.035
+   ],
+   "size": [
+    0.05,
+    0.032,
+    0.075
+   ],
+   "round": 0.02,
+   "material": "shoes"
+  },
+  {
+   "name": "arm_l",
+   "bone": "arm_l",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.01,
+    0
+   ],
+   "to": [
+    0,
+    -0.13,
+    0
+   ],
+   "radius": 0.046,
+   "material": "shirt"
+  },
+  {
+   "name": "forearm_l",
+   "bone": "forearm_l",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.1,
+    0
+   ],
+   "radius": 0.042,
+   "material": "skin"
+  },
+  {
+   "name": "hand_l",
+   "bone": "forearm_l",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    -0.125,
+    0
+   ],
+   "size": [
+    0.043,
+    0.043,
+    0.043
+   ],
+   "material": "skin"
+  },
+  {
+   "name": "thigh_r",
+   "bone": "thigh_r",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0,
+    -0.14,
+    0
+   ],
+   "radius": 0.058,
+   "material": "pants"
+  },
+  {
+   "name": "shin_r",
+   "bone": "shin_r",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.11,
+    0
+   ],
+   "radius": 0.048,
+   "material": "pants"
+  },
+  {
+   "name": "foot_r",
+   "bone": "foot_r",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.012,
+    0.035
+   ],
+   "size": [
+    0.05,
+    0.032,
+    0.075
+   ],
+   "round": 0.02,
+   "material": "shoes"
+  },
+  {
+   "name": "arm_r",
+   "bone": "arm_r",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.01,
+    0
+   ],
+   "to": [
+    0,
+    -0.13,
+    0
+   ],
+   "radius": 0.046,
+   "material": "shirt"
+  },
+  {
+   "name": "forearm_r",
+   "bone": "forearm_r",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.1,
+    0
+   ],
+   "radius": 0.042,
+   "material": "skin"
+  },
+  {
+   "name": "hand_r",
+   "bone": "forearm_r",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    -0.125,
+    0
+   ],
+   "size": [
+    0.043,
+    0.043,
+    0.043
+   ],
+   "material": "skin"
+  },
+  {
+   "name": "pelvis",
+   "bone": "pelvis",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.0,
+    0
+   ],
+   "size": [
+    0.135,
+    0.065,
+    0.095
+   ],
+   "material": "pants"
+  },
+  {
+   "name": "torso",
+   "bone": "spine",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "size": [
+    0.145,
+    0.155,
+    0.105
+   ],
+   "material": "shirt"
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1495,
+    0
+   ],
+   "size": [
+    0.1725,
+    0.1725,
+    0.161
+   ],
+   "material": "skin"
+  },
+  {
+   "name": "eye_l",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06325,
+    0.13225,
+    0.1472
+   ],
+   "size": [
+    0.024,
+    0.03,
+    0.02
+   ],
+   "material": "eye"
+  },
+  {
+   "name": "eye_r",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.06325,
+    0.13225,
+    0.1472
+   ],
+   "size": [
+    0.024,
+    0.03,
+    0.02
+   ],
+   "material": "eye"
+  },
+  {
+   "name": "hair",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.18975,
+    -0.034499999999999996
+   ],
+   "size": [
+    0.1817,
+    0.15525,
+    0.1725
+   ],
+   "material": "hair"
+  }
+ ],
+ "materials": {
+  "skin": "skin_1",
+  "shirt": "cloth_blue",
+  "pants": "pants_brown",
+  "shoes": "leather",
+  "eye": {
+   "ramp": "eye",
+   "keep": true
+  },
+  "hair": "hair_brown"
+ },
+ "shadow": {
+  "rx": 0.17,
+  "rz": 0.14
+ },
+ "animator": {
+  "type": "biped",
+  "pelvis": "pelvis",
+  "chest": "spine",
+  "head": "head",
+  "legs": [
+   {
+    "upper": "thigh_l",
+    "lower": "shin_l",
+    "foot": "foot_l",
+    "side": "l"
+   },
+   {
+    "upper": "thigh_r",
+    "lower": "shin_r",
+    "foot": "foot_r",
+    "side": "r"
+   }
+  ],
+  "arms": [
+   {
+    "upper": "arm_l",
+    "lower": "forearm_l",
+    "side": "l"
+   },
+   {
+    "upper": "arm_r",
+    "lower": "forearm_r",
+    "side": "r"
+   }
+  ],
+  "build": 1.0
+ }
+}

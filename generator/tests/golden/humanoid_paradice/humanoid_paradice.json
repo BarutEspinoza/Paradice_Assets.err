@@ -1,0 +1,181 @@
+{
+ "generator": "paradice-motor",
+ "version": 1,
+ "name": "humanoid",
+ "seed": null,
+ "preset": "paradice",
+ "view": {
+  "name": "rpg34",
+  "pitch_deg": 40.0,
+  "yaw_offset_deg": 0.0,
+  "pixels_per_unit": 23.5472,
+  "mirrored_dirs": false
+ },
+ "frame": {
+  "width": 32,
+  "height": 32
+ },
+ "anchor": {
+  "x": 16.0,
+  "y": 27
+ },
+ "directions": [
+  {
+   "name": "down",
+   "azimuth": 0,
+   "row": 0
+  },
+  {
+   "name": "down_right",
+   "azimuth": -45,
+   "row": 1
+  },
+  {
+   "name": "right",
+   "azimuth": -90,
+   "row": 2
+  },
+  {
+   "name": "up_right",
+   "azimuth": -135,
+   "row": 3
+  },
+  {
+   "name": "up",
+   "azimuth": 180,
+   "row": 4
+  },
+  {
+   "name": "up_left",
+   "azimuth": 135,
+   "row": 5
+  },
+  {
+   "name": "left",
+   "azimuth": 90,
+   "row": 6
+  },
+  {
+   "name": "down_left",
+   "azimuth": 45,
+   "row": 7
+  }
+ ],
+ "animations": {
+  "walk": {
+   "frames": 6,
+   "fps": 8,
+   "loop": true,
+   "kind": "gait",
+   "events": [
+    {
+     "frame": 0,
+     "name": "footstep",
+     "foot": "l"
+    },
+    {
+     "frame": 3,
+     "name": "footstep",
+     "foot": "r"
+    }
+   ],
+   "sheet": "humanoid_paradice_walk.png",
+   "combined_row_start": 0,
+   "rows": {
+    "down": 0,
+    "down_right": 1,
+    "right": 2,
+    "up_right": 3,
+    "up": 4,
+    "up_left": 5,
+    "left": 6,
+    "down_left": 7
+   },
+   "speed_px_per_s": 16.018,
+   "stride_px": 9.611
+  },
+  "walk_to_run": {
+   "frames": 3,
+   "fps": 12,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "humanoid_paradice_walk_to_run.png",
+   "combined_row_start": 8,
+   "rows": {
+    "down": 8,
+    "down_right": 9,
+    "right": 10,
+    "up_right": 11,
+    "up": 12,
+    "up_left": 13,
+    "left": 14,
+    "down_left": 15
+   },
+   "from": "walk",
+   "to": "run",
+   "from_frame": 2,
+   "to_frame": 0
+  }
+ },
+ "transitions": [
+  {
+   "name": "walk_to_run",
+   "from": "walk",
+   "to": "run",
+   "from_frame": 2,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  }
+ ],
+ "combined_sheet": "humanoid_paradice_sheet.png",
+ "palette": [
+  "#1a1218",
+  "#1c1218",
+  "#1e1f35",
+  "#1f2f5a",
+  "#271918",
+  "#2a1918",
+  "#2b1a18",
+  "#32508a",
+  "#33221a",
+  "#3a2218",
+  "#3b2518",
+  "#4f78b8",
+  "#503a2a",
+  "#5a3822",
+  "#5c332e",
+  "#5e3b25",
+  "#6e5238",
+  "#7d5230",
+  "#835638",
+  "#83a6dc",
+  "#8d6d4c",
+  "#a0723f",
+  "#a77a52",
+  "#a85d4a",
+  "#d98e6a",
+  "#efb58c",
+  "#fbd9b3"
+ ],
+ "outline": {
+  "mode": "selective",
+  "global_color": "#1e1218"
+ },
+ "shadow": {
+  "enabled": true,
+  "core": [
+   60,
+   56,
+   66,
+   90
+  ],
+  "edge": [
+   60,
+   56,
+   66,
+   48
+  ]
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "fnv1a64_humanoid": 10949912913326353602,
+ "pcg32_seed42_stream54_first8": [
+  2707161783,
+  2068313097,
+  3122475824,
+  2211639955,
+  3215226955,
+  3421331566,
+  3217466285,
+  2167406445
+ ],
+ "samples": {
+  "cat": {
+   "0": {
+    "coat": "fur_black",
+    "ears": "pointed",
+    "fat": 1.13,
+    "size": 1.069
+   },
+   "1": {
+    "coat": "fur_black",
+    "ears": "pointed",
+    "fat": 0.93,
+    "size": 0.984
+   },
+   "7": {
+    "coat": "fur_cream",
+    "ears": "pointed",
+    "fat": 1.081,
+    "size": 0.961
+   }
+  },
+  "chair": {
+   "0": {
+    "back": 1.0,
+    "cushion": "cloth_purple",
+    "width": 1.154,
+    "wood": "wood"
+   },
+   "1": {
+    "back": 0.888,
+    "cushion": "cloth_blue",
+    "width": 1.051,
+    "wood": "bark"
+   },
+   "7": {
+    "back": 1.103,
+    "cushion": "cloth_green",
+    "width": 0.905,
+    "wood": "wood_light"
+   }
+  },
+  "dog": {
+   "0": {
+    "coat": "fur_white",
+    "ear_color": "fur_grey",
+    "ears": "floppy",
+    "fat": 1.228,
+    "size": 1.148
+   },
+   "1": {
+    "coat": "fur_cream",
+    "ear_color": "fur_grey",
+    "ears": "pointed",
+    "fat": 1.211,
+    "size": 0.971
+   },
+   "7": {
+    "coat": "fur_grey",
+    "ear_color": "fur_grey",
+    "ears": "pointed",
+    "fat": 1.008,
+    "size": 0.842
+   }
+  },
+  "humanoid": {
+   "0": {
+    "backpack": false,
+    "beard": false,
+    "build": 1.294,
+    "hair": "hair_brown",
+    "hair_style": "short",
+    "hat": "none",
+    "hat_color": "cloth_red",
+    "head": 1.132,
+    "height": 1.028,
+    "legs": 1.141,
+    "pants": "pants_blue",
+    "shirt": "cloth_linen",
+    "shoes": "pants_grey",
+    "skin": "skin_3"
+   },
+   "1": {
+    "backpack": false,
+    "beard": false,
+    "build": 0.928,
+    "hair": "hair_blond",
+    "hair_style": "tuft",
+    "hat": "none",
+    "hat_color": "cloth_linen",
+    "head": 1.044,
+    "height": 0.999,
+    "legs": 0.927,
+    "pants": "pants_brown",
+    "shirt": "cloth_blue",
+    "shoes": "leather",
+    "skin": "skin_4"
+   },
+   "7": {
+    "backpack": false,
+    "beard": true,
+    "build": 1.17,
+    "hair": "hair_brown",
+    "hair_style": "bald",
+    "hat": "none",
+    "hat_color": "cloth_teal",
+    "head": 1.112,
+    "height": 1.096,
+    "legs": 1.016,
+    "pants": "leather",
+    "shirt": "cloth_blue",
+    "shoes": "leather",
+    "skin": "skin_1"
+   }
+  },
+  "pig": {
+   "0": {
+    "coat": "pig_pale",
+    "ears": "small",
+    "fat": 1.048,
+    "size": 1.076
+   },
+   "1": {
+    "coat": "pig_pale",
+    "ears": "floppy",
+    "fat": 0.983,
+    "size": 0.937
+   },
+   "7": {
+    "coat": "pig_pale",
+    "ears": "small",
+    "fat": 0.894,
+    "size": 1.043
+   }
+  },
+  "tree": {
+   "0": {
+    "blobs": 4,
+    "height": 0.898,
+    "leaves": "leaf_green",
+    "leaves2": "leaf_autumn",
+    "trunk": "wood",
+    "width": 1.08,
+    "wind": 0.831
+   },
+   "1": {
+    "blobs": 5,
+    "height": 0.962,
+    "leaves": "leaf_dark",
+    "leaves2": "leaf_green",
+    "trunk": "bark",
+    "width": 1.119,
+    "wind": 0.829
+   },
+   "7": {
+    "blobs": 3,
+    "height": 0.9,
+    "leaves": "leaf_autumn",
+    "leaves2": "leaf_dark",
+    "trunk": "bark",
+    "width": 1.177,
+    "wind": 1.292
+   }
+  }
+ }
+}

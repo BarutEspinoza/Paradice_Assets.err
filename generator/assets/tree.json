@@ -1,0 +1,235 @@
+{
+ "name": "tree",
+ "fit": 1.75,
+ "bones": {
+  "root": {
+   "parent": null
+  },
+  "trunk": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "sway": {
+    "amp": 0.8,
+    "lag": 0.0
+   }
+  },
+  "trunk2": {
+   "parent": "trunk",
+   "pos": [
+    0,
+    0.45,
+    0
+   ],
+   "sway": {
+    "amp": 1.8,
+    "lag": 0.05
+   }
+  },
+  "top": {
+   "parent": "trunk2",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "sway": {
+    "amp": 3.0,
+    "lag": 0.11
+   }
+  },
+  "br_l": {
+   "parent": "trunk2",
+   "pos": [
+    0.05,
+    0.12,
+    0
+   ],
+   "sway": {
+    "amp": 3.5,
+    "lag": 0.15
+   }
+  },
+  "br_r": {
+   "parent": "trunk2",
+   "pos": [
+    -0.05,
+    0.2,
+    0
+   ],
+   "sway": {
+    "amp": 3.5,
+    "lag": 0.19
+   }
+  }
+ },
+ "parts": [
+  {
+   "name": "trunk",
+   "bone": "trunk",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.47,
+    0
+   ],
+   "radius": 0.1,
+   "radius2": 0.075,
+   "material": "trunk"
+  },
+  {
+   "name": "trunk2",
+   "bone": "trunk2",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.42,
+    0
+   ],
+   "radius": 0.075,
+   "radius2": 0.05,
+   "material": "trunk"
+  },
+  {
+   "name": "flare",
+   "bone": "trunk",
+   "shape": "cone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.12,
+    0
+   ],
+   "radius": 0.15,
+   "material": "trunk"
+  },
+  {
+   "name": "br_l",
+   "bone": "br_l",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0.16,
+    0.16,
+    0.0
+   ],
+   "radius": 0.03,
+   "material": "trunk"
+  },
+  {
+   "name": "br_r",
+   "bone": "br_r",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    -0.15,
+    0.14,
+    0.02
+   ],
+   "radius": 0.03,
+   "material": "trunk"
+  },
+  {
+   "name": "canopy",
+   "bone": "top",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.36,
+    0.3,
+    0.34
+   ],
+   "material": "leaf"
+  },
+  {
+   "name": "canopy_l",
+   "bone": "br_l",
+   "shape": "ellipsoid",
+   "pos": [
+    0.2,
+    0.2,
+    0.02
+   ],
+   "size": [
+    0.24,
+    0.2,
+    0.22
+   ],
+   "material": "leaf2"
+  },
+  {
+   "name": "canopy_r",
+   "bone": "br_r",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.2,
+    0.18,
+    0.03
+   ],
+   "size": [
+    0.23,
+    0.19,
+    0.21
+   ],
+   "material": "leaf2"
+  },
+  {
+   "name": "canopy_t",
+   "bone": "top",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    0.42,
+    0.0
+   ],
+   "size": [
+    0.24,
+    0.18,
+    0.22
+   ],
+   "material": "leaf"
+  }
+ ],
+ "materials": {
+  "trunk": "bark",
+  "leaf": "leaf_green",
+  "leaf2": "leaf_dark"
+ },
+ "shadow": {
+  "rx": 0.34,
+  "rz": 0.3
+ },
+ "animator": {
+  "type": "sway",
+  "fps": 6
+ }
+}

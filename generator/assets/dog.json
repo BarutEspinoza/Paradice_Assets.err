@@ -1,0 +1,550 @@
+{
+ "name": "dog",
+ "fit": 0.95,
+ "bones": {
+  "root": {
+   "parent": null
+  },
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.265,
+    0
+   ]
+  },
+  "neck": {
+   "parent": "body",
+   "pos": [
+    0,
+    0.09,
+    0.18
+   ]
+  },
+  "head": {
+   "parent": "neck",
+   "pos": [
+    0,
+    0.0,
+    0.03
+   ]
+  },
+  "tail": {
+   "parent": "body",
+   "pos": [
+    0,
+    0.08,
+    -0.19
+   ]
+  },
+  "lf_up": {
+   "parent": "body",
+   "pos": [
+    0.06,
+    0,
+    0.15
+   ]
+  },
+  "lf_lo": {
+   "parent": "lf_up",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  "lf_ft": {
+   "parent": "lf_lo",
+   "pos": [
+    0,
+    -0.11,
+    0
+   ]
+  },
+  "rf_up": {
+   "parent": "body",
+   "pos": [
+    -0.06,
+    0,
+    0.15
+   ]
+  },
+  "rf_lo": {
+   "parent": "rf_up",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  "rf_ft": {
+   "parent": "rf_lo",
+   "pos": [
+    0,
+    -0.11,
+    0
+   ]
+  },
+  "lh_up": {
+   "parent": "body",
+   "pos": [
+    0.06,
+    0,
+    -0.15
+   ]
+  },
+  "lh_lo": {
+   "parent": "lh_up",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  "lh_ft": {
+   "parent": "lh_lo",
+   "pos": [
+    0,
+    -0.11,
+    0
+   ]
+  },
+  "rh_up": {
+   "parent": "body",
+   "pos": [
+    -0.06,
+    0,
+    -0.15
+   ]
+  },
+  "rh_lo": {
+   "parent": "rh_up",
+   "pos": [
+    0,
+    -0.12,
+    0
+   ]
+  },
+  "rh_ft": {
+   "parent": "rh_lo",
+   "pos": [
+    0,
+    -0.11,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "name": "body",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.056999999999999995,
+    0
+   ],
+   "size": [
+    0.085,
+    0.095,
+    0.2
+   ],
+   "material": "coat"
+  },
+  {
+   "name": "lf_up",
+   "bone": "lf_up",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    -0.12,
+    0
+   ],
+   "radius": 0.038,
+   "material": "coat"
+  },
+  {
+   "name": "lf_lo",
+   "bone": "lf_lo",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.105,
+    0
+   ],
+   "radius": 0.028,
+   "material": "coat"
+  },
+  {
+   "name": "lf_ft",
+   "bone": "lf_ft",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.008,
+    0.012
+   ],
+   "size": [
+    0.029400000000000003,
+    0.03,
+    0.04
+   ],
+   "round": 0.012,
+   "material": "coat"
+  },
+  {
+   "name": "rf_up",
+   "bone": "rf_up",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    -0.12,
+    0
+   ],
+   "radius": 0.038,
+   "material": "coat"
+  },
+  {
+   "name": "rf_lo",
+   "bone": "rf_lo",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.105,
+    0
+   ],
+   "radius": 0.028,
+   "material": "coat"
+  },
+  {
+   "name": "rf_ft",
+   "bone": "rf_ft",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.008,
+    0.012
+   ],
+   "size": [
+    0.029400000000000003,
+    0.03,
+    0.04
+   ],
+   "round": 0.012,
+   "material": "coat"
+  },
+  {
+   "name": "lh_up",
+   "bone": "lh_up",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    -0.12,
+    0
+   ],
+   "radius": 0.038,
+   "material": "coat"
+  },
+  {
+   "name": "lh_lo",
+   "bone": "lh_lo",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.105,
+    0
+   ],
+   "radius": 0.028,
+   "material": "coat"
+  },
+  {
+   "name": "lh_ft",
+   "bone": "lh_ft",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.008,
+    0.012
+   ],
+   "size": [
+    0.029400000000000003,
+    0.03,
+    0.04
+   ],
+   "round": 0.012,
+   "material": "coat"
+  },
+  {
+   "name": "rh_up",
+   "bone": "rh_up",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    -0.12,
+    0
+   ],
+   "radius": 0.038,
+   "material": "coat"
+  },
+  {
+   "name": "rh_lo",
+   "bone": "rh_lo",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.105,
+    0
+   ],
+   "radius": 0.028,
+   "material": "coat"
+  },
+  {
+   "name": "rh_ft",
+   "bone": "rh_ft",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.008,
+    0.012
+   ],
+   "size": [
+    0.029400000000000003,
+    0.03,
+    0.04
+   ],
+   "round": 0.012,
+   "material": "coat"
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0,
+    0.04
+   ],
+   "size": [
+    0.085,
+    0.08075,
+    0.08925000000000001
+   ],
+   "material": "coat"
+  },
+  {
+   "name": "snout",
+   "bone": "head",
+   "shape": "cylinder",
+   "from": [
+    0,
+    -0.012,
+    0.07
+   ],
+   "to": [
+    0,
+    -0.012,
+    0.13
+   ],
+   "radius": 0.04,
+   "material": "coat"
+  },
+  {
+   "name": "eye_l",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0442,
+    0.017,
+    0.10579
+   ],
+   "size": [
+    0.017,
+    0.022,
+    0.015
+   ],
+   "material": "eye"
+  },
+  {
+   "name": "eye_r",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.0442,
+    0.017,
+    0.10579
+   ],
+   "size": [
+    0.017,
+    0.022,
+    0.015
+   ],
+   "material": "eye"
+  },
+  {
+   "name": "nose",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.0,
+    0.14500000000000002
+   ],
+   "size": [
+    0.02,
+    0.015,
+    0.012
+   ],
+   "material": "eye"
+  },
+  {
+   "name": "ear1",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    0.07650000000000001,
+    0.02975,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    18
+   ],
+   "size": [
+    0.026,
+    0.065,
+    0.045
+   ],
+   "material": "ear"
+  },
+  {
+   "name": "ear-1",
+   "bone": "head",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.07650000000000001,
+    0.02975,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    -18
+   ],
+   "size": [
+    0.026,
+    0.065,
+    0.045
+   ],
+   "material": "ear"
+  },
+  {
+   "name": "tail",
+   "bone": "tail",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    -0.07
+   ],
+   "radius": 0.022,
+   "material": "coat"
+  }
+ ],
+ "materials": {
+  "coat": "fur_brown",
+  "eye": {
+   "ramp": "eye",
+   "keep": true
+  },
+  "snoutm": "snout",
+  "ear": "fur_black"
+ },
+ "shadow": {
+  "rx": 0.08925000000000001,
+  "rz": 0.22999999999999998
+ },
+ "animator": {
+  "type": "quadruped",
+  "body": "body",
+  "head": "head",
+  "neck": "neck",
+  "tail": "tail",
+  "legs": [
+   {
+    "name": "lf",
+    "upper": "lf_up",
+    "lower": "lf_lo",
+    "foot": "lf_ft",
+    "front": true
+   },
+   {
+    "name": "rf",
+    "upper": "rf_up",
+    "lower": "rf_lo",
+    "foot": "rf_ft",
+    "front": true
+   },
+   {
+    "name": "lh",
+    "upper": "lh_up",
+    "lower": "lh_lo",
+    "foot": "lh_ft",
+    "front": false
+   },
+   {
+    "name": "rh",
+    "upper": "rh_up",
+    "lower": "rh_lo",
+    "foot": "rh_ft",
+    "front": false
+   }
+  ],
+  "build": 1.0
+ }
+}

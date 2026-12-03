@@ -1,0 +1,137 @@
+{
+ "name": "chair",
+ "fit": 0.62,
+ "bones": {
+  "root": {
+   "parent": null
+  }
+ },
+ "parts": [
+  {
+   "name": "seat",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    0.21,
+    0
+   ],
+   "size": [
+    0.15,
+    0.022,
+    0.15
+   ],
+   "round": 0.008,
+   "material": "wood"
+  },
+  {
+   "name": "cushion",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    0.25,
+    0.005
+   ],
+   "size": [
+    0.13,
+    0.022,
+    0.13
+   ],
+   "round": 0.015,
+   "material": "cushion"
+  },
+  {
+   "name": "back",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    0.4,
+    -0.14
+   ],
+   "size": [
+    0.15,
+    0.17,
+    0.018
+   ],
+   "round": 0.006,
+   "material": "wood"
+  },
+  {
+   "name": "leg0",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0.13,
+    0.095,
+    0.12
+   ],
+   "size": [
+    0.018,
+    0.095,
+    0.018
+   ],
+   "material": "wood"
+  },
+  {
+   "name": "leg1",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    -0.13,
+    0.095,
+    0.12
+   ],
+   "size": [
+    0.018,
+    0.095,
+    0.018
+   ],
+   "material": "wood"
+  },
+  {
+   "name": "leg2",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0.13,
+    0.095,
+    -0.12
+   ],
+   "size": [
+    0.018,
+    0.095,
+    0.018
+   ],
+   "material": "wood"
+  },
+  {
+   "name": "leg3",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    -0.13,
+    0.095,
+    -0.12
+   ],
+   "size": [
+    0.018,
+    0.095,
+    0.018
+   ],
+   "material": "wood"
+  }
+ ],
+ "materials": {
+  "wood": "wood",
+  "cushion": "cushion"
+ },
+ "shadow": {
+  "rx": 0.17,
+  "rz": 0.17
+ },
+ "animator": {
+  "type": "static"
+ }
+}
