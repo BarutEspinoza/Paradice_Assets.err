@@ -14,7 +14,7 @@ sin red, sin telemetría, sin hilos obligatorios.
 |---|---|
 | `mathx` | Vectores/matrices 3x3, emulación de `round`, `hypot`, `pow`, `%` de Python |
 | `json` | JSON mínimo con orden de claves, distinción entero/real, volcado compatible con Python |
-| `palette`, `archetypes` | Paletas y arquetipos (humanoid, pig, dog, cat, tree, chair), PCG32, FNV-1a |
+| `palette`, `archetypes` | Paletas y arquetipos (humanoid, pig, dog, cat, tree, item, chair), esquema de parámetros (`schema_data.hpp` generado), PCG32, FNV-1a |
 | `asset`, `primitives` | Esqueleto/poses, partes/materiales, intersección rayo-primitiva |
 | `renderer` | Un frame a RGBA para una pose y un azimut |
 | `anim` | Clips (biped, quadruped, sway, static), IK de piernas, marchas (`GaitSpec`, datos), transiciones |
@@ -47,7 +47,11 @@ liberados con `pm_buffer_free`. Un `pm_renderer` no admite llamadas concurrentes
 (usar uno por hilo); un `pm_model` es de solo lectura y compartible. Carga de assets/arquetipos desde cadenas
 JSON, metadatos con `pm_export_metadata_json` y Godot con `pm_export_godot_tres`. Opciones del renderer en
 JSON (ver cabecera): `preset`, `view`, `dirs`, `size`, `fill`, `ppu`, `anchor`, `ss`, `outline`, `shadow`,
-`yaw_offset`, `light`, `anims`, `frames`, `transition_frames`, `mirror`, `jobs`.
+`yaw_offset`, `roll`, `light`, `anims`, `frames`, `transition_frames`, `mirror`, `jobs`.
+Esquema de parámetros: `pm_archetype_schema("humanoid", &buf)` devuelve el JSON de sliders (idéntico al de
+`python -m generator schema humanoid`); los parámetros se pasan como JSON a `pm_model_from_archetype` y se recortan al
+rango. Preset `icon` (`"preset":"icon"`, o `--icon` en la CLI): objeto al ~85 % del frame, sin sombra, 1 dirección;
+opción `roll`. Arquetipos: humanoid, pig, dog, cat, tree, item, chair (7).
 Rendimiento: ~0,4 ms por frame de 32 px (1 hilo), muy por encima de 60 fps incluso con varios personajes.
 
 ## CLI
@@ -57,6 +61,8 @@ pixmotor-cli render humanoid --preset paradice --dirs 8 --anim all --out out/
 pixmotor-cli variants dog --count 8 --seed 1 --sheets --out out/
 pixmotor-cli preview cat --view iso --out out/
 pixmotor-cli export-asset pig --seed 5 --out pig.json
+pixmotor-cli schema humanoid                       # esquema de parámetros (JSON)
+pixmotor-cli render item --icon --param kind=sword --seed 3 --out out/
 pixmotor-cli bench humanoid --count 20
 ```
 
@@ -89,8 +95,9 @@ API C. `tests/tools/parity_sweep.py` compara Python y C++ sobre configuraciones 
 
 ## Estado de paridad
 
-- Golden: 5 casos, **0 píxeles distintos**; JSON y `.tres` idénticos byte a byte; `prng.json` exacto.
-- Barrido aleatorio Python vs C++ (60 configuraciones, 28.204.032 píxeles): 0 diferencias.
+- Golden: 16 casos (incluye 7 iconos, parámetros extremos y esquemas), **0 píxeles distintos**; JSON y `.tres` idénticos byte a byte; `prng.json` exacto.
+- Barrido aleatorio Python vs C++ (60 y 120 configuraciones con parámetros del esquema, extremos y valores fuera de rango, objetos e iconos; 17.375.488 y 38.865.152 píxeles): 0 diferencias.
+- Esquemas JSON de los 7 arquetipos: idénticos byte a byte entre Python y C++ (test de golden).
 - PNG: los bytes del archivo difieren (Pillow usa zlib-ng, `stb` otro compresor); se comparan los píxeles
   decodificados. No se porta deflate.
 - Compilado con g++ y clang++ con `-Wall -Wextra -Werror`. MSVC, macOS, Emscripten y Android: solo en CI,

@@ -96,6 +96,7 @@ class Asset {
   std::vector<Material> materials;
   std::vector<Part> parts;
   double fit = 1.0;
+  double icon_roll = 0.0;   // giro de cámara (grados) que aplica el modo icono
   ShadowSpec shadow;
   Json animator;     // {"type": ...}
   std::vector<Rgb> palette() const;   // conjunto de colores (rampas + contornos), sin duplicados, ordenado

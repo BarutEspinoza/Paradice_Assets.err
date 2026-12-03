@@ -9,7 +9,7 @@ namespace pm {
 static const double kT0 = 8.0;
 
 // ---------------------------------------------------------------- cámara
-Camera::Camera(double azimuth_deg, double pitch_deg, double ppu_, int size_, double ax_, double ay_, int ss_) {
+Camera::Camera(double azimuth_deg, double pitch_deg, double ppu_, int size_, double ax_, double ay_, int ss_, double roll_deg) {
   az = azimuth_deg * kDegToRad;
   pitch = pitch_deg;
   double e = pitch_deg * kDegToRad;
@@ -18,6 +18,14 @@ Camera::Camera(double azimuth_deg, double pitch_deg, double ppu_, int size_, dou
   up = v3(-std::sin(e) * std::sin(a), std::cos(e), -std::sin(e) * std::cos(a));
   d = v3(-c[0], -c[1], -c[2]);
   right = v3(up[1] * c[2] - up[2] * c[1], up[2] * c[0] - up[0] * c[2], up[0] * c[1] - up[1] * c[0]);
+  if (roll_deg != 0.0) {   // giro alrededor del eje de visión (iconos en diagonal)
+    double rr = roll_deg * kDegToRad;
+    double cr = std::cos(rr), sr = std::sin(rr);
+    V3 r2 = v3(cr * right[0] + sr * up[0], cr * right[1] + sr * up[1], cr * right[2] + sr * up[2]);
+    V3 u2 = v3(-sr * right[0] + cr * up[0], -sr * right[1] + cr * up[1], -sr * right[2] + cr * up[2]);
+    right = r2;
+    up = u2;
+  }
   ppu = ppu_;
   size = size_;
   ax = ax_;
@@ -39,8 +47,62 @@ V3 Camera::light_world(const double lc0[3]) const {
   return o;
 }
 
+// Semiextensión conservadora de una parte (orientada con Rw) a lo largo de la dirección unitaria d.
+static double part_extent(const Part& p, const M3& Rw, const V3& d) {
+  const double q0 = (Rw.m[0][0] * d[0] + Rw.m[1][0] * d[1]) + Rw.m[2][0] * d[2];
+  const double q1 = (Rw.m[0][1] * d[0] + Rw.m[1][1] * d[1]) + Rw.m[2][1] * d[2];
+  const double q2 = (Rw.m[0][2] * d[0] + Rw.m[1][2] * d[1]) + Rw.m[2][2] * d[2];
+  switch (p.kind) {
+    case Shape::Ellipsoid: {
+      const double a0 = q0 * p.size[0], a1 = q1 * p.size[1], a2 = q2 * p.size[2];
+      return std::sqrt((a0 * a0 + a1 * a1) + a2 * a2);
+    }
+    case Shape::Box:
+      return (std::fabs(q0) * p.size[0] + std::fabs(q1) * p.size[1]) + std::fabs(q2) * p.size[2];
+    case Shape::Capsule:
+      return std::fabs(q1) * p.half + p.radius;
+    case Shape::Frustum: {
+      const double a0 = p.sx * q0, a2 = p.sz * q2;
+      return std::fabs(q1) * p.half + std::max(p.r0, p.r1) * std::sqrt(a0 * a0 + a2 * a2);
+    }
+  }
+  return 0.0;
+}
+
 RenderConfig resolve_config(const Asset& asset, const RenderConfig& cfg) {
   RenderConfig c = cfg;
+  if (!c.has_roll) {
+    c.roll = c.fit_bounds ? asset.icon_roll : 0.0;
+    c.has_roll = true;
+  }
+  if (c.fit_bounds) {
+    Camera cam(c.yaw_offset, c.pitch, 1.0, c.size, 0.0, 0.0, 1, c.roll);
+    std::vector<BoneXf> fk = asset.skeleton->fk(nullptr);
+    double x0 = 1e30, y0 = 1e30, x1 = -1e30, y1 = -1e30;
+    for (const Part& p : asset.parts) {
+      const BoneXf& b = fk[(size_t)p.bone];
+      M3 Rw = mul(b.R, p.R);
+      V3 ctr = mulv(b.R, p.t) + b.t;
+      for (int h = 0; h < 2; h++) {
+        const V3& d = h == 0 ? cam.right : cam.up;
+        double e = part_extent(p, Rw, d);
+        double m = (ctr[0] * d[0] + ctr[1] * d[1]) + ctr[2] * d[2];
+        if (h == 0) { x0 = std::min(x0, m - e); x1 = std::max(x1, m + e); }
+        else { y0 = std::min(y0, m - e); y1 = std::max(y1, m + e); }
+      }
+    }
+    if (!c.has_ppu) {
+      c.ppu = py_round_digits(c.size * c.fill / std::max(std::max(x1 - x0, y1 - y0), 1e-6), 5);
+      c.has_ppu = true;
+    }
+    if (!c.has_anchor) {
+      c.anchor[0] = py_round_digits(c.size / 2.0 - (x0 + x1) / 2 * c.ppu, 5);
+      c.anchor[1] = py_round_digits(c.size / 2.0 + (y0 + y1) / 2 * c.ppu, 5);
+      c.anchor_y_int = false;
+      c.has_anchor = true;
+    }
+    return c;
+  }
   if (!c.has_ppu) {
     c.ppu = cfg.size * cfg.fill / asset.fit;
     c.has_ppu = true;
@@ -82,7 +144,7 @@ Renderer::Renderer(std::shared_ptr<const Asset> asset, const RenderConfig& cfg)
 }
 
 Camera Renderer::camera(double azimuth_deg, double pitch_deg) const {
-  return Camera(azimuth_deg + cfg_.yaw_offset, std::isnan(pitch_deg) ? cfg_.pitch : pitch_deg, cfg_.ppu, cfg_.size, cfg_.anchor[0], cfg_.anchor[1], cfg_.ss);
+  return Camera(azimuth_deg + cfg_.yaw_offset, std::isnan(pitch_deg) ? cfg_.pitch : pitch_deg, cfg_.ppu, cfg_.size, cfg_.anchor[0], cfg_.anchor[1], cfg_.ss, cfg_.roll);
 }
 
 std::vector<uint32_t> Renderer::allowed_colors() const {

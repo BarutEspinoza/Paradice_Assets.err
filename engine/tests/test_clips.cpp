@@ -21,9 +21,9 @@ int main() {
   for (const std::string& arch : archetype_names()) {
     std::shared_ptr<Asset> asset = asset_from_archetype(arch, true, 1, Json::object());
     SessionOptions o;
-    o.preset = "paradice";
+    o.preset = arch == "item" ? "icon" : "paradice";   // los objetos se renderizan como iconos (1 dirección)
     Session s(asset, true, 1, o);
-    CHECK(s.dirs.size() == 8);
+    CHECK(s.dirs.size() == (arch == "item" ? 1u : 8u));
     FrameSet fs = s.render_all(2);
     for (size_t ci = 0; ci < s.clip_count(); ci++) {
       const Clip& c = s.clip(ci);
@@ -50,7 +50,7 @@ int main() {
       CHECK(s.clip(0).name == "walk" && s.clip(1).name == "idle" && s.clip(2).name == "run");
     }
   }
-  std::printf("  %d frames comprobados (todos los clips x 8 direcciones x 6 arquetipos)\n", total);
+  std::printf("  %d frames comprobados (todos los clips x direcciones x 7 arquetipos)\n", total);
   // número de clips esperado: bípedos/cuadrúpedos 3 + 6 transiciones; árbol y silla 1
   {
     Session s(asset_from_archetype("humanoid", false, 0, Json::object()), false, 0, SessionOptions{});

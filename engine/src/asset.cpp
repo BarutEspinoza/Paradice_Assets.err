@@ -179,6 +179,7 @@ Asset::Asset(const Json& d) : data(d) {
   for (size_t i = 0; i < pj.size(); i++) parts.push_back(make_part(pj.at(i), i, *skeleton, mid));
   fit = d.get_num("fit", 1.0);
   if (!(fit > 0)) throw Error(E_ASSET, "'fit' debe ser > 0");
+  icon_roll = d.get_num("icon_roll", 0.0);
   if (const Json* s = d.find("shadow")) {
     shadow.rx = s->get_num("rx", 0.2);
     shadow.rz = s->get_num("rz", 0.2);

@@ -2,8 +2,11 @@
 #include "archetypes.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstring>
+#include <map>
 #include "mathx.hpp"
 #include "palette.hpp"
+#include "schema_data.hpp"
 
 namespace pm {
 
@@ -33,78 +36,85 @@ namespace {
 using Strs = std::vector<std::string>;
 double r3(double x) { return py_round_digits(x, 3); }   // round(x, 3) de Python
 
-Json J3(double x, double y, double z) { return Json::vec3(x, y, z); }
-Json Jarr(std::initializer_list<Json> v) {
-  Json a = Json::array();
-  for (const Json& x : v) a.push(x);
-  return a;
-}
+Json V(double x, double y, double z) { return Json::vec3(x, y, z); }
 
-// ---- helpers de construcción (equivalentes a _cap, _legs de archetypes.py)
-Json cap(const std::string& name, const std::string& bone, const Json& pos, const Json& size, const std::string& mat) {
+// ---- helpers de construcción (equivalentes 1:1 a los de generator/archetypes.py)
+Json ell(const std::string& name, const std::string& bone, const Json& pos, const Json& size, const std::string& mat,
+         const Json* rot = nullptr) {
   Json o = Json::object();
-  o.set("name", name); o.set("bone", bone); o.set("shape", "ellipsoid");
-  o.set("pos", pos); o.set("size", size); o.set("material", mat);
-  return o;
-}
-Json bone(const Json& parent, const Json* pos) {
-  Json o = Json::object();
-  o.set("parent", parent);
-  if (pos) o.set("pos", *pos);
-  return o;
-}
-Json capsule(const std::string& name, const std::string& b, const Json& from, const Json& to, double radius, const std::string& mat) {
-  Json o = Json::object();
-  o.set("name", name); o.set("bone", b); o.set("shape", "capsule");
-  o.set("from", from); o.set("to", to); o.set("radius", radius); o.set("material", mat);
-  return o;
-}
-Json boxp(const std::string& name, const std::string& b, const Json& pos, const Json& size, const Json* round, const std::string& mat) {
-  Json o = Json::object();
-  o.set("name", name); o.set("bone", b); o.set("shape", "box");
-  o.set("pos", pos); o.set("size", size);
-  if (round) o.set("round", *round);
+  o.set("name", name); o.set("bone", bone); o.set("shape", "ellipsoid"); o.set("pos", pos); o.set("size", size);
+  if (rot) o.set("rot", *rot);
   o.set("material", mat);
   return o;
 }
-
-std::string pstr(const Json& p, const char* k) { return p.get(k).str(); }
-double pnum(const Json& p, const char* k) { return p.get(k).num(); }
-
-void legs_block(Json& bones, Json& parts, const std::string& s, double x, double b, double L1, double L2,
-                const std::string& mat_pants, const std::string& mat_shoe) {
-  const std::string t = "thigh_" + s, sh = "shin_" + s, ft = "foot_" + s;
-  Json pel = Json("pelvis");
-  Json p1 = J3(x, 0, 0);
-  bones.set(t, bone(pel, &p1));
-  Json p2 = J3(0, -L1, 0);
-  bones.set(sh, bone(Json(t), &p2));
-  Json p3 = J3(0, -L2, 0);
-  bones.set(ft, bone(Json(sh), &p3));
-  parts.push(capsule(t, t, J3(0, 0.02, 0), J3(0, -L1, 0), 0.058 * b, mat_pants));
-  parts.push(capsule(sh, sh, J3(0, 0, 0), J3(0, -L2 + 0.01, 0), 0.048 * b, mat_pants));
-  Json rd = Json(0.02);
-  parts.push(boxp(ft, ft, J3(0, -0.012, 0.035), J3(0.05 * b, 0.032, 0.075), &rd, mat_shoe));
+Json box(const std::string& name, const std::string& bone, const Json& pos, const Json& size, double rnd, const std::string& mat) {
+  Json o = Json::object();
+  o.set("name", name); o.set("bone", bone); o.set("shape", "box"); o.set("pos", pos); o.set("size", size);
+  if (rnd > 0) o.set("round", rnd);
+  o.set("material", mat);
+  return o;
+}
+Json caps(const std::string& name, const std::string& bone, const Json& a, const Json& b, double r, const std::string& mat) {
+  Json o = Json::object();
+  o.set("name", name); o.set("bone", bone); o.set("shape", "capsule"); o.set("from", a); o.set("to", b);
+  o.set("radius", r); o.set("material", mat);
+  return o;
+}
+Json cyl(const std::string& name, const std::string& bone, const Json& a, const Json& b, double r, const std::string& mat,
+         const char* shape = "cylinder", const double* r2 = nullptr, const double* scale = nullptr) {
+  Json o = Json::object();
+  o.set("name", name); o.set("bone", bone); o.set("shape", shape); o.set("from", a); o.set("to", b); o.set("radius", r);
+  if (r2) o.set("radius2", *r2);
+  if (scale) { Json sc = Json::array(); sc.push(scale[0]); sc.push(scale[1]); o.set("scale", sc); }
+  o.set("material", mat);
+  return o;
+}
+Json disc(const std::string& name, const std::string& bone, const Json& pos, double r, double half, const std::string& mat) {
+  return cyl(name, bone, V(pos.at(0).num(), pos.at(1).num(), pos.at(2).num() - half),
+             V(pos.at(0).num(), pos.at(1).num(), pos.at(2).num() + half), r, mat);
+}
+Json bone_(const Json& parent, const Json* pos = nullptr, const Json* rot = nullptr) {
+  Json o = Json::object();
+  o.set("parent", parent);
+  if (pos) o.set("pos", *pos);
+  if (rot) o.set("rot", *rot);
+  return o;
+}
+Json bone_p(const std::string& parent, const Json& pos) { return bone_(Json(parent), &pos); }
+Json root_bone() {
+  Json r = Json::object();
+  r.set("parent", Json());
+  return r;
+}
+Json eye_mat() {
+  Json eye = Json::object();
+  eye.set("ramp", "eye"); eye.set("keep", true);
+  return eye;
 }
 
+double pnum(const Json& p, const char* k) { return p.get(k).num(); }
+std::string pstr(const Json& p, const char* k) { return p.get(k).str(); }
+
 // ================================================================ humanoide
-Json humanoid_defaults() {
-  Json d = Json::object();
-  d.set("height", 1.0); d.set("head", 1.15); d.set("build", 1.0); d.set("legs", 1.0);
-  d.set("skin", "skin_1"); d.set("hair", "hair_brown"); d.set("hair_style", "short");
-  d.set("shirt", "cloth_blue"); d.set("pants", "pants_brown"); d.set("shoes", "leather");
-  d.set("hat", "none"); d.set("hat_color", "cloth_ochre"); d.set("backpack", false); d.set("beard", false);
-  return d;
+void legs_block(Json& bones, Json& parts, const std::string& s, double x, double lw, double L1, double L2, double ft,
+                const std::string& mat_pants, const std::string& mat_shoe) {
+  const std::string t = "thigh_" + s, sh = "shin_" + s, fo = "foot_" + s;
+  bones.set(t, bone_p("pelvis", V(x, 0, 0)));
+  bones.set(sh, bone_p(t, V(0, -L1, 0)));
+  bones.set(fo, bone_p(sh, V(0, -L2, 0)));
+  parts.push(caps(t, t, V(0, 0.02, 0), V(0, -L1, 0), 0.052 * lw, mat_pants));
+  parts.push(caps(sh, sh, V(0, 0, 0), V(0, -L2 + 0.01, 0), 0.044 * lw, mat_pants));
+  parts.push(box(fo, fo, V(0, -0.012, 0.032 * ft), V(0.044 * lw, 0.03, 0.07 * ft), 0.02, mat_shoe));
 }
 
 Json humanoid_sample(PCG32& rng) {
   const Strs hats = {"none", "none", "cap", "straw", "hood"};
   const std::string hat = rng.choice(hats);
   Json p = Json::object();
-  p.set("height", r3(rng.uniform(0.9, 1.1)));
-  p.set("head", r3(rng.uniform(1.0, 1.25)));
+  p.set("height", r3(rng.uniform(0.92, 1.1)));
+  p.set("head", r3(rng.uniform(0.9, 1.15)));
   p.set("build", r3(rng.uniform(0.85, 1.3)));
-  p.set("legs", r3(rng.uniform(0.85, 1.15)));
+  p.set("legs", r3(rng.uniform(0.88, 1.15)));
   p.set("skin", rng.choice(family("skin")));
   p.set("hair", rng.choice(family("hair")));
   p.set("hair_style", rng.choice(Strs{"short", "short", "long", "bald", "tuft"}));
@@ -115,100 +125,107 @@ Json humanoid_sample(PCG32& rng) {
   p.set("hat_color", rng.choice(family("cloth")));
   p.set("backpack", rng.random() < 0.3);
   p.set("beard", rng.random() < 0.2);
+  p.set("muscle", r3(rng.uniform(0.0, 0.6)));
+  if (rng.random() < 0.4) p.set("belly", r3(rng.uniform(0.0, 0.5)));
+  else p.set("belly", 0.0);
+  p.set("shoulders", r3(rng.uniform(0.9, 1.2)));
+  p.set("torso_len", r3(rng.uniform(0.9, 1.15)));
+  p.set("arm_len", r3(rng.uniform(0.9, 1.15)));
+  p.set("hand", r3(rng.uniform(0.85, 1.25)));
+  p.set("foot", r3(rng.uniform(0.85, 1.25)));
+  p.set("neck", r3(rng.uniform(0.0, 0.6)));
   return p;
 }
 
 Json humanoid_build(const Json& p) {
-  const double h = pnum(p, "height"), hd = pnum(p, "head"), b = pnum(p, "build"), lg = pnum(p, "legs");
-  const double L1 = 0.14 * lg * h, L2 = 0.12 * lg * h, ah = 0.04;
+  const double H = pnum(p, "height"), hd = pnum(p, "head"), b = pnum(p, "build"), lg = pnum(p, "legs");
+  const double mu = pnum(p, "muscle"), bel = pnum(p, "belly"), sw = pnum(p, "shoulders"), tl = pnum(p, "torso_len");
+  const double al = pnum(p, "arm_len"), hn = pnum(p, "hand"), ft = pnum(p, "foot"), nk = pnum(p, "neck");
+  const double bw = std::sqrt(b);
+  const double mw = 1.0 + 0.35 * mu;
+  const double lw = bw * mw;
+  const double L1 = 0.13 * lg * H, L2 = 0.12 * lg * H, ah = 0.035;
   const double hipy = ah + L1 + L2;
-  const double hx = 0.075 * b;
+  const double hx = 0.07 * bw;
+  const double TL = tl * H;
+  const double hdx = 1.02 * hd * (0.85 + 0.15 * H);
+  const double neck_h = 0.05 * nk * H;
+  const double head_y = 0.235 * TL + neck_h;
+  const double tx = 0.135 * bw * (1.0 + 0.1 * mu) * (0.55 + 0.45 * sw);
+  const double UA = 0.10 * al * H, FA = 0.085 * al * H;
   Json bones = Json::object();
-  {
-    Json root = Json::object();
-    root.set("parent", Json());
-    bones.set("root", root);
-    Json pp = J3(0, hipy, 0);
-    bones.set("pelvis", bone(Json("root"), &pp));
-    Json ps = J3(0, 0.02, 0);
-    bones.set("spine", bone(Json("pelvis"), &ps));
-    Json ph = J3(0, 0.30 * h, 0);
-    bones.set("head", bone(Json("spine"), &ph));
-  }
+  bones.set("root", root_bone());
+  bones.set("pelvis", bone_p("root", V(0, hipy, 0)));
+  bones.set("spine", bone_p("pelvis", V(0, 0.02, 0)));
+  bones.set("head", bone_p("spine", V(0, head_y, 0)));
   Json parts = Json::array();
   const struct { const char* s; int sg; } sides[2] = {{"l", 1}, {"r", -1}};
   for (const auto& sd : sides) {
     const std::string s = sd.s;
     const int sg = sd.sg;
-    legs_block(bones, parts, s, sg * hx, b, L1, L2, "pants", "shoes");
-    const double sh = sg * (0.14 * b + 0.045);
-    Json pa = J3(sh, 0.25 * h, 0);
-    bones.set("arm_" + s, bone(Json("spine"), &pa));
-    Json pf = J3(0, -0.13 * h, 0);
-    bones.set("forearm_" + s, bone(Json("arm_" + s), &pf));
-    parts.push(capsule("arm_" + s, "arm_" + s, J3(0, 0.01, 0), J3(0, -0.13 * h, 0), 0.046 * b, "shirt"));
-    parts.push(capsule("forearm_" + s, "forearm_" + s, J3(0, 0, 0), J3(0, -0.10 * h, 0), 0.042 * b, "skin"));
-    parts.push(cap("hand_" + s, "forearm_" + s, J3(0, -0.125 * h, 0), J3(0.043, 0.043, 0.043), "skin"));
+    legs_block(bones, parts, s, sg * hx, lw, L1, L2, ft, "pants", "shoes");
+    const double shx = sg * (0.135 * bw * sw * (1.0 + 0.1 * mu) + 0.035 * mw);
+    bones.set("arm_" + s, bone_p("spine", V(shx, 0.205 * TL, 0)));
+    bones.set("forearm_" + s, bone_p("arm_" + s, V(0, -UA, 0)));
+    parts.push(caps("arm_" + s, "arm_" + s, V(0, 0.01, 0), V(0, -UA, 0), 0.04 * lw, "shirt"));
+    parts.push(caps("forearm_" + s, "forearm_" + s, V(0, 0, 0), V(0, -FA + 0.005, 0), 0.036 * lw, "skin"));
+    parts.push(ell("hand_" + s, "forearm_" + s, V(0, -FA, 0), V(0.04 * hn, 0.04 * hn, 0.04 * hn), "skin"));
   }
-  parts.push(cap("pelvis", "pelvis", J3(0, 0.0, 0), J3(0.135 * b, 0.065, 0.095 * b), "pants"));
-  parts.push(cap("torso", "spine", J3(0, 0.13 * h, 0), J3(0.145 * b, 0.155 * h, 0.105 * b), "shirt"));
-  parts.push(cap("head", "head", J3(0, 0.13 * hd, 0), J3(0.15 * hd, 0.15 * hd, 0.14 * hd), "skin"));
-  parts.push(cap("eye_l", "head", J3(0.055 * hd, 0.115 * hd, 0.128 * hd), J3(0.024, 0.03, 0.02), "eye"));
-  parts.push(cap("eye_r", "head", J3(-0.055 * hd, 0.115 * hd, 0.128 * hd), J3(0.024, 0.03, 0.02), "eye"));
+  parts.push(ell("pelvis", "pelvis", V(0, 0.0, 0), V(0.12 * bw, 0.06, 0.09 * bw), "pants"));
+  parts.push(ell("torso", "spine", V(0, 0.115 * TL, 0), V(tx, 0.135 * TL, 0.1 * bw), "shirt"));
+  if (bel > 0.02)
+    parts.push(ell("belly", "spine", V(0, 0.07 * TL, 0.05 + 0.03 * bel),
+                   V((0.1 + 0.03 * bel) * bw, 0.08 + 0.04 * bel, 0.06 + 0.07 * bel), "shirt"));
+  if (nk > 0.05) parts.push(cyl("neck", "spine", V(0, 0.2 * TL, 0), V(0, head_y + 0.02, 0), 0.045 * bw, "skin"));
+  parts.push(ell("head", "head", V(0, 0.13 * hdx, 0), V(0.15 * hdx, 0.15 * hdx, 0.14 * hdx), "skin"));
+  parts.push(ell("eye_l", "head", V(0.055 * hdx, 0.115 * hdx, 0.128 * hdx), V(0.02 * hdx, 0.026 * hdx, 0.017 * hdx), "eye"));
+  parts.push(ell("eye_r", "head", V(-0.055 * hdx, 0.115 * hdx, 0.128 * hdx), V(0.02 * hdx, 0.026 * hdx, 0.017 * hdx), "eye"));
   Json mats = Json::object();
   mats.set("skin", p.get("skin")); mats.set("shirt", p.get("shirt")); mats.set("pants", p.get("pants"));
   mats.set("shoes", p.get("shoes"));
-  {
-    Json eye = Json::object();
-    eye.set("ramp", "eye"); eye.set("keep", true);
-    mats.set("eye", eye);
-  }
+  mats.set("eye", eye_mat());
   const std::string hs = pstr(p, "hair_style");
   if (hs != "bald") {
     mats.set("hair", p.get("hair"));
-    Json hp = J3(0, 0.165 * hd, -0.03 * hd);
-    parts.push(cap("hair", "head", hp, J3(0.158 * hd, 0.135 * hd, 0.15 * hd), "hair"));
+    parts.push(ell("hair", "head", V(0, 0.165 * hdx, -0.03 * hdx), V(0.158 * hdx, 0.135 * hdx, 0.15 * hdx), "hair"));
     if (hs == "long")
-      parts.push(cap("hair_back", "head", J3(0, 0.07 * hd, -0.07 * hd), J3(0.155 * hd, 0.17 * hd, 0.10 * hd), "hair"));
-    if (hs == "tuft") parts.push(cap("tuft", "head", J3(0, 0.29 * hd, 0.02), J3(0.05, 0.05, 0.05), "hair"));
+      parts.push(ell("hair_back", "head", V(0, 0.07 * hdx, -0.07 * hdx), V(0.155 * hdx, 0.17 * hdx, 0.10 * hdx), "hair"));
+    if (hs == "tuft") parts.push(ell("tuft", "head", V(0, 0.29 * hdx, 0.02), V(0.05, 0.05, 0.05), "hair"));
   }
   const std::string hat = pstr(p, "hat");
   if (hat != "none") {
     mats.set("hat", p.get("hat_color"));
     if (hat == "cap") {
-      parts.push(cap("cap", "head", J3(0, 0.2 * hd, -0.005), J3(0.16 * hd, 0.115 * hd, 0.155 * hd), "hat"));
-      Json rd = Json(0.008);
-      parts.push(boxp("visor", "head", J3(0, 0.185 * hd, 0.15 * hd), J3(0.08, 0.012, 0.06), &rd, "hat"));
+      parts.push(ell("cap", "head", V(0, 0.2 * hdx, -0.005), V(0.16 * hdx, 0.115 * hdx, 0.155 * hdx), "hat"));
+      parts.push(box("visor", "head", V(0, 0.185 * hdx, 0.15 * hdx), V(0.08, 0.012, 0.06), 0.008, "hat"));
     } else if (hat == "straw") {
       Json o = Json::object();
-      o.set("name", "brim"); o.set("bone", "head"); o.set("shape", "cylinder"); o.set("pos", J3(0, 0.235 * hd, 0));
-      o.set("radius", 0.24 * hd); o.set("half", 0.012); o.set("material", "hat");
+      o.set("name", "brim"); o.set("bone", "head"); o.set("shape", "cylinder"); o.set("pos", V(0, 0.235 * hdx, 0));
+      o.set("radius", 0.24 * hdx); o.set("half", 0.012); o.set("material", "hat");
       parts.push(o);
       Json c = Json::object();
-      c.set("name", "crown"); c.set("bone", "head"); c.set("shape", "cylinder"); c.set("pos", J3(0, 0.285 * hd, 0));
-      c.set("radius", 0.12 * hd); c.set("half", 0.045); c.set("material", "hat");
+      c.set("name", "crown"); c.set("bone", "head"); c.set("shape", "cylinder"); c.set("pos", V(0, 0.285 * hdx, 0));
+      c.set("radius", 0.12 * hdx); c.set("half", 0.045); c.set("material", "hat");
       parts.push(c);
     } else if (hat == "hood") {
-      Json c = cap("hood", "head", J3(0, 0.15 * hd, -0.03), J3(0.175 * hd, 0.17 * hd, 0.17 * hd), "hat");
-      c.set("size", J3(0.17 * hd, 0.165 * hd, 0.155 * hd));
-      parts.push(c);
+      parts.push(ell("hood", "head", V(0, 0.15 * hdx, -0.03), V(0.17 * hdx, 0.165 * hdx, 0.155 * hdx), "hat"));
     }
   }
   if (p.get("beard").as_bool()) {
     mats.setdefault("hair", p.get("hair"));
-    parts.push(cap("beard", "head", J3(0, 0.045 * hd, 0.075 * hd), J3(0.1 * hd, 0.075 * hd, 0.075 * hd), "hair"));
+    parts.push(ell("beard", "head", V(0, 0.045 * hdx, 0.075 * hdx), V(0.1 * hdx, 0.075 * hdx, 0.075 * hdx), "hair"));
   }
   if (p.get("backpack").as_bool()) {
     mats.set("pack", "leather");
-    Json rd = Json(0.02);
-    parts.push(boxp("pack", "spine", J3(0, 0.12 * h, -0.125 * b), J3(0.09 * b, 0.1, 0.045), &rd, "pack"));
+    parts.push(box("pack", "spine", V(0, 0.12 * TL, -0.12 * bw), V(0.09 * bw, 0.1, 0.045), 0.02, "pack"));
   }
+  const double top = hipy + 0.02 + head_y + 0.28 * hdx;
   Json out = Json::object();
   out.set("name", "humanoid");
-  out.set("fit", 1.0 * std::max(h, 1.0) + 0.06);
+  out.set("fit", top + 0.07);
   out.set("bones", bones); out.set("parts", parts); out.set("materials", mats);
   Json sh = Json::object();
-  sh.set("rx", 0.17); sh.set("rz", 0.14);
+  sh.set("rx", 0.15 * bw + 0.02); sh.set("rz", 0.13);
   out.set("shadow", sh);
   Json an = Json::object();
   an.set("type", "biped"); an.set("pelvis", "pelvis"); an.set("chest", "spine"); an.set("head", "head");
@@ -223,9 +240,13 @@ Json humanoid_build(const Json& p) {
     l.set("upper", std::string("arm_") + s); l.set("lower", std::string("forearm_") + s); l.set("side", s);
     return l;
   };
-  an.set("legs", Jarr({leg("l"), leg("r")}));
-  an.set("arms", Jarr({arm("l"), arm("r")}));
-  an.set("build", b);
+  Json legs = Json::array(); legs.push(leg("l")); legs.push(leg("r"));
+  Json arms = Json::array(); arms.push(arm("l")); arms.push(arm("r"));
+  an.set("legs", legs);
+  an.set("arms", arms);
+  an.set("build", b * (1.0 + 0.25 * bel + 0.1 * mu));
+  an.set("arm_len", al * H);
+  an.set("foot", ft);
   out.set("animator", an);
   return out;
 }
@@ -237,163 +258,129 @@ struct QuadD {
   double body[3];
   double wx, zf, head, neck_y, neck_z, tail_y, r1, r2;
   const char* foot_mat;
-  double snout[2];
-  const char* snout_mat;
+  double snout[4];
   bool nostrils, nose;
-  double tail[3];
+  double ear[2];
+  double tail[5];
   double fit;
 };
-const QuadD kPig = {"pig", 0.085, 0.075, 0.03, {0.14, 0.12, 0.26}, 0.08, 0.15, 0.11, 0.05, 0.24, 0.09, 0.048, 0.036,
-                    "hoof", {0.06, 0.058}, "snoutm", true, false, {0.05, 0.05, 0.016}, 0.95};
-const QuadD kDog = {"dog", 0.12, 0.11, 0.035, {0.085, 0.095, 0.2}, 0.06, 0.15, 0.085, 0.09, 0.18, 0.08, 0.038, 0.028,
-                    "coat", {0.06, 0.04}, "coat", false, true, {0.1, 0.07, 0.022}, 0.95};
-const QuadD kCat = {"cat", 0.1, 0.09, 0.03, {0.07, 0.08, 0.17}, 0.05, 0.12, 0.075, 0.07, 0.15, 0.07, 0.03, 0.023,
-                    "coat", {0.035, 0.03}, "coat", false, true, {0.15, 0.1, 0.02}, 0.8};
+const QuadD kPig = {"pig", 0.05, 0.04, 0.02, {0.14, 0.14, 0.21}, 0.07, 0.12, 0.135, 0.07, 0.2, 0.11, 0.046, 0.04,
+                    "hoof", {0.14, 0.07, 0.07, 0.07}, true, false, {0.07, 0.05}, {0.03, -0.035, 0.04, 0.015, 0.014}, 0.78};
+const QuadD kDog = {"dog", 0.115, 0.105, 0.03, {0.075, 0.085, 0.2}, 0.055, 0.15, 0.08, 0.09, 0.18, 0.09, 0.036, 0.026,
+                    "coat", {0.06, 0.1, 0.036, 0.03}, false, true, {0.1, 0.04}, {0.07, -0.08, 0.085, -0.03, 0.022}, 0.95};
+const QuadD kCat = {"cat", 0.095, 0.085, 0.03, {0.062, 0.072, 0.17}, 0.045, 0.12, 0.075, 0.075, 0.15, 0.07, 0.028, 0.021,
+                    "coat", {0.05, 0.03, 0.03, 0.028}, false, true, {0.105, 0.045}, {0.06, -0.1, 0.15, -0.03, 0.02}, 0.8};
 
 Json quad_build(const Json& p, const QuadD& d) {
-  const double s = pnum(p, "size");
-  const double fat = pnum(p, "fat");
-  const double L1 = d.L1 * s, L2 = d.L2 * s, ah = d.ah * s;
+  const double s = pnum(p, "size"), fat = pnum(p, "fat"), bl = pnum(p, "body_len"), ll = pnum(p, "leg_len");
+  const double hdp = pnum(p, "head"), sn = pnum(p, "snout_len"), es = pnum(p, "ear_size"), tl = pnum(p, "tail_len");
+  const double fw = std::sqrt(fat);
+  const double L1 = d.L1 * s * ll, L2 = d.L2 * s * ll, ah = d.ah * s;
   const double hipy = ah + L1 + L2;
-  const double bx = d.body[0] * s * fat, by = d.body[1] * s * fat, bz = d.body[2] * s;
-  const double wx = d.wx * s * fat, zf = d.zf * s;
-  const double hs = d.head * s;
+  const double bx = d.body[0] * s * fw, by = d.body[1] * s * fw, bz = d.body[2] * s * bl;
+  const double wx = d.wx * s * fw, zf = d.zf * s * bl;
+  const double hs = d.head * s * hdp;
+  const double* t = d.tail;
+  const std::string dname = d.name;
   Json bones = Json::object();
-  {
-    Json root = Json::object();
-    root.set("parent", Json());
-    bones.set("root", root);
-    Json pb = J3(0, hipy, 0);
-    bones.set("body", bone(Json("root"), &pb));
-    Json pn = J3(0, d.neck_y * s, d.neck_z * s);
-    bones.set("neck", bone(Json("body"), &pn));
-    Json ph = J3(0, 0.0, 0.03 * s);
-    bones.set("head", bone(Json("neck"), &ph));
-    Json pt = J3(0, d.tail_y * s, -bz * 0.95);
-    bones.set("tail", bone(Json("body"), &pt));
-  }
+  bones.set("root", root_bone());
+  bones.set("body", bone_p("root", V(0, hipy, 0)));
+  bones.set("neck", bone_p("body", V(0, d.neck_y * s, d.neck_z * s)));
+  bones.set("head", bone_p("neck", V(0, 0.0, 0.03 * s)));
+  bones.set("tail", bone_p("body", V(0, d.tail_y * s, -bz * 0.95)));
+  bones.set("tail2", bone_p("tail", V(0, t[0] * s * tl, t[1] * s * tl)));
   Json parts = Json::array();
-  parts.push(cap("body", "body", J3(0, by * 0.6, 0), J3(bx, by, bz), "coat"));
+  parts.push(ell("body", "body", V(0, by * 0.6, 0), V(bx, by, bz), "coat"));
   Json legs = Json::array();
   const struct { const char* n; int x; double z; bool front; } lg[4] = {
       {"lf", 1, zf, true}, {"rf", -1, zf, true}, {"lh", 1, -zf, false}, {"rh", -1, -zf, false}};
   for (const auto& l : lg) {
     const std::string n = l.n;
     const std::string up = n + "_up", lo = n + "_lo", ft = n + "_ft";
-    Json pu = J3(l.x * wx, 0, l.z);
-    bones.set(up, bone(Json("body"), &pu));
-    Json pl = J3(0, -L1, 0);
-    bones.set(lo, bone(Json(up), &pl));
-    Json pf = J3(0, -L2, 0);
-    bones.set(ft, bone(Json(lo), &pf));
-    parts.push(capsule(up, up, J3(0, 0.03 * s, 0), J3(0, -L1, 0), d.r1 * s * fat, "coat"));
-    parts.push(capsule(lo, lo, J3(0, 0, 0), J3(0, -L2 + 0.005, 0), d.r2 * s * fat, "coat"));
-    Json rd = Json(0.012 * s);
-    parts.push(boxp(ft, ft, J3(0, -0.008 * s, 0.012 * s), J3(d.r2 * s * 1.05, 0.03 * s, 0.04 * s), &rd, d.foot_mat));
+    bones.set(up, bone_p("body", V(l.x * wx, 0, l.z)));
+    bones.set(lo, bone_p(up, V(0, -L1, 0)));
+    bones.set(ft, bone_p(lo, V(0, -L2, 0)));
+    parts.push(caps(up, up, V(0, 0.03 * s, 0), V(0, -L1, 0), d.r1 * s * fw, "coat"));
+    parts.push(caps(lo, lo, V(0, 0, 0), V(0, -L2 + 0.005, 0), d.r2 * s * fw, "coat"));
+    parts.push(box(ft, ft, V(0, -0.008 * s, 0.012 * s), V(d.r2 * s * 1.05, 0.03 * s, 0.04 * s), 0.012 * s, d.foot_mat));
     Json e = Json::object();
     e.set("name", n); e.set("upper", up); e.set("lower", lo); e.set("foot", ft); e.set("front", l.front);
     legs.push(e);
   }
-  parts.push(cap("head", "head", J3(0, 0, 0.04 * s), J3(hs, hs * 0.95, hs * 1.05), "coat"));
+  parts.push(ell("head", "head", V(0, 0, 0.04 * s), V(hs, hs * 0.95, hs * 1.05), "coat"));
+  const double sa = d.snout[0] * s, sl = d.snout[1] * s * sn;
   {
-    Json o = Json::object();
-    o.set("name", "snout"); o.set("bone", "head"); o.set("shape", "cylinder");
-    o.set("from", J3(0, -0.012 * s, 0.07 * s));
-    o.set("to", J3(0, -0.012 * s, (0.07 + d.snout[0]) * s));
-    o.set("radius", d.snout[1] * s); o.set("material", d.snout_mat);
-    parts.push(o);
+    const double r2 = d.snout[3] * s;
+    parts.push(cyl("snout", "head", V(0, -0.012 * s, sa), V(0, -0.012 * s, sa + sl), d.snout[2] * s,
+                   dname == "pig" ? "snoutm" : "coat", "cylinder", &r2));
   }
-  const double ex = hs * 0.52, ey = hs * 0.2, ez = hs * 0.86;
   Json mats = Json::object();
   mats.set("coat", p.get("coat"));
-  {
-    Json eye = Json::object();
-    eye.set("ramp", "eye"); eye.set("keep", true);
-    mats.set("eye", eye);
-  }
-  mats.set("hoof", "pig_dark");
-  mats.set("snoutm", "snout");
-  parts.push(cap("eye_l", "head", J3(ex, ey, ez * 0.9 + 0.04 * s), J3(0.017 * s, 0.022 * s, 0.015 * s), "eye"));
-  parts.push(cap("eye_r", "head", J3(-ex, ey, ez * 0.9 + 0.04 * s), J3(0.017 * s, 0.022 * s, 0.015 * s), "eye"));
-  if (d.nose)
-    parts.push(cap("nose", "head", J3(0, 0.0, (0.07 + d.snout[0]) * s + 0.015 * s), J3(0.02 * s, 0.015 * s, 0.012 * s), "eye"));
+  mats.set("eye", eye_mat());
+  if (dname == "pig") mats.set("snoutm", "snout");
+  if (std::string(d.foot_mat) == "hoof") mats.set("hoof", "pig_dark");
+  const double ex = hs * 0.52, ey = hs * 0.2, ez = hs * 0.86;
+  const double ers = 0.017 * s;
+  parts.push(ell("eye_l", "head", V(ex, ey, ez * 0.9 + 0.04 * s), V(ers, ers * 1.3, ers * 0.9), "eye"));
+  parts.push(ell("eye_r", "head", V(-ex, ey, ez * 0.9 + 0.04 * s), V(ers, ers * 1.3, ers * 0.9), "eye"));
+  if (d.nose) parts.push(ell("nose", "head", V(0, 0.0, sa + sl + 0.008 * s), V(0.02 * s, 0.015 * s, 0.012 * s), "eye"));
   if (d.nostrils) {
     for (int sg : {1, -1})
-      parts.push(cap("nostril" + std::to_string(sg), "head",
-                     J3(sg * 0.02 * s, -0.012 * s, (0.07 + d.snout[0]) * s + 0.008 * s),
-                     J3(0.011 * s, 0.014 * s, 0.01 * s), "eye"));
+      parts.push(ell("nostril" + std::to_string(sg), "head", V(sg * 0.024 * s, -0.012 * s, sa + sl + 0.004 * s),
+                     V(0.012 * s, 0.016 * s, 0.01 * s), "eye"));
   }
   const std::string ear = pstr(p, "ears");
+  const double el = d.ear[0] * s * es, er = d.ear[1] * s * es;
+  const std::string ecol = pstr(p, "ear_color") == "coat" ? pstr(p, "coat") : pstr(p, "ear_color");
   for (int sg : {1, -1}) {
     const std::string en = "ear" + std::to_string(sg);
     if (ear == "pointed") {
-      Json o = Json::object();
-      o.set("name", en); o.set("bone", "head"); o.set("shape", "cone");
-      o.set("from", J3(sg * 0.06 * s, 0.07 * s, 0.0));
-      o.set("to", J3(sg * 0.075 * s, 0.17 * s, -0.01 * s));
-      o.set("radius", 0.038 * s); o.set("material", "coat");
-      parts.push(o);
+      parts.push(cyl(en, "head", V(sg * 0.5 * hs, 0.75 * hs, 0.0), V(sg * (0.5 * hs + 0.2 * el), 0.75 * hs + el, -0.01 * s), er,
+                     "coat", "cone"));
+    } else if (ear == "floppy" && dname == "pig") {
+      parts.push(cyl(en, "head", V(sg * 0.5 * hs, 0.8 * hs, 0.0), V(sg * (0.5 * hs + 0.9 * el), 0.8 * hs - 0.45 * el, 0.7 * el),
+                     er * 1.1, "ear", "cone"));
     } else if (ear == "floppy") {
-      Json o = Json::object();
-      o.set("name", en); o.set("bone", "head"); o.set("shape", "ellipsoid");
-      o.set("pos", J3(sg * hs * 0.9, hs * 0.35, 0.0));
-      o.set("rot", J3(0, 0, sg * 18));
-      o.set("size", J3(0.026 * s, 0.065 * s, 0.045 * s)); o.set("material", "ear");
-      parts.push(o);
-      const Json* ec = p.find("ear_color");
-      mats.set("ear", ec ? *ec : p.get("coat"));
+      Json rot = V(0, 0, sg * 18);
+      parts.push(ell(en, "head", V(sg * hs * 0.9, hs * 0.35, 0.0), V(0.026 * s * es, 0.065 * s * es, 0.045 * s * es), "ear", &rot));
     } else {
-      Json o = Json::object();
-      o.set("name", en); o.set("bone", "head"); o.set("shape", "ellipsoid");
-      o.set("pos", J3(sg * hs * 0.68, hs * 0.78, 0.0));
-      o.set("rot", J3(25, 0, sg * -25));
-      o.set("size", J3(0.05 * s, 0.014 * s, 0.05 * s)); o.set("material", "coat");
-      parts.push(o);
+      Json rot = V(25, 0, sg * -25);
+      parts.push(ell(en, "head", V(sg * hs * 0.68, hs * 0.78, 0.0), V(0.05 * s * es, 0.014 * s * es, 0.05 * s * es), "ear", &rot));
     }
   }
-  {
-    Json o = Json::object();
-    o.set("name", "tail"); o.set("bone", "tail"); o.set("shape", "capsule");
-    o.set("from", J3(0, 0, 0));
-    o.set("to", J3(0, d.tail[0] * s, -d.tail[1] * s));
-    o.set("radius", d.tail[2] * s); o.set("material", "coat");
-    parts.push(o);
-  }
-  const std::string foot_mat = d.foot_mat;
-  mats.set("hoof", foot_mat == "hoof" ? Json("pig_dark") : p.get("coat"));
-  if (foot_mat == "coat") mats.erase("hoof");
+  if (ear != "pointed") mats.set("ear", ecol);
+  parts.push(caps("tail", "tail", V(0, 0, 0), V(0, t[0] * s * tl, t[1] * s * tl), t[4] * s, "coat"));
+  parts.push(caps("tail2", "tail2", V(0, 0, 0), V(0, t[2] * s * tl, t[3] * s * tl), t[4] * s * 0.85, "coat"));
   Json out = Json::object();
   out.set("name", d.name);
-  out.set("fit", d.fit * s);
+  out.set("fit", d.fit * s * (0.65 + 0.35 * bl));
   out.set("bones", bones); out.set("parts", parts); out.set("materials", mats);
   Json sh = Json::object();
   sh.set("rx", bx * 1.05); sh.set("rz", bz * 1.15);
   out.set("shadow", sh);
   Json an = Json::object();
   an.set("type", "quadruped"); an.set("body", "body"); an.set("head", "head"); an.set("neck", "neck");
-  an.set("tail", "tail"); an.set("legs", legs); an.set("build", p.get("fat"));
+  an.set("tail", "tail"); an.set("tail2", "tail2"); an.set("legs", legs); an.set("build", fat);
   out.set("animator", an);
   return out;
 }
 
-Json pig_defaults() {
-  Json d = Json::object();
-  d.set("size", 1.0); d.set("fat", 1.0); d.set("coat", "pig_pink"); d.set("ears", "small");
-  return d;
+void extra_quad(PCG32& rng, Json& p) {
+  p.set("body_len", r3(rng.uniform(0.9, 1.15)));
+  p.set("leg_len", r3(rng.uniform(0.85, 1.2)));
+  p.set("head", r3(rng.uniform(0.9, 1.15)));
+  p.set("snout_len", r3(rng.uniform(0.8, 1.3)));
+  p.set("ear_size", r3(rng.uniform(0.8, 1.3)));
+  p.set("tail_len", r3(rng.uniform(0.7, 1.4)));
 }
 Json pig_sample(PCG32& rng) {
   Json p = Json::object();
   p.set("size", r3(rng.uniform(0.85, 1.1)));
   p.set("fat", r3(rng.uniform(0.85, 1.3)));
   p.set("coat", rng.choice(family("pig")));
-  p.set("ears", rng.choice(Strs{"small", "small", "floppy"}));
+  p.set("ears", rng.choice(Strs{"small", "floppy", "floppy"}));
+  extra_quad(rng, p);
   return p;
-}
-Json dog_defaults() {
-  Json d = Json::object();
-  d.set("size", 1.0); d.set("fat", 1.0); d.set("coat", "fur_brown"); d.set("ears", "floppy");
-  d.set("ear_color", "fur_black");
-  return d;
 }
 Json dog_sample(PCG32& rng) {
   Json p = Json::object();
@@ -402,12 +389,8 @@ Json dog_sample(PCG32& rng) {
   p.set("coat", rng.choice(family("fur")));
   p.set("ears", rng.choice(Strs{"floppy", "pointed"}));
   p.set("ear_color", rng.choice(Strs{"fur_black", "fur_brown", "fur_grey"}));
+  extra_quad(rng, p);
   return p;
-}
-Json cat_defaults() {
-  Json d = Json::object();
-  d.set("size", 1.0); d.set("fat", 1.0); d.set("coat", "fur_orange"); d.set("ears", "pointed");
-  return d;
 }
 Json cat_sample(PCG32& rng) {
   Json p = Json::object();
@@ -415,16 +398,11 @@ Json cat_sample(PCG32& rng) {
   p.set("fat", r3(rng.uniform(0.85, 1.2)));
   p.set("coat", rng.choice(family("fur")));
   p.set("ears", "pointed");
+  extra_quad(rng, p);
   return p;
 }
 
 // ================================================================ árbol
-Json tree_defaults() {
-  Json d = Json::object();
-  d.set("height", 1.0); d.set("trunk", "bark"); d.set("leaves", "leaf_green"); d.set("leaves2", "leaf_dark");
-  d.set("blobs", 4); d.set("width", 1.0); d.set("wind", 1.0);
-  return d;
-}
 Json tree_sample(PCG32& rng) {
   const Strs leaf = family("leaf");
   const std::string lf = rng.choice(leaf);
@@ -436,8 +414,11 @@ Json tree_sample(PCG32& rng) {
   for (const auto& x : leaf) if (x != lf) others.push_back(x);
   p.set("leaves2", rng.choice(others));
   p.set("blobs", rng.choice(std::vector<int>{3, 4, 5}));
-  p.set("width", r3(rng.uniform(0.85, 1.2)));
+  p.set("canopy", r3(rng.uniform(0.85, 1.2)));
   p.set("wind", r3(rng.uniform(0.8, 1.3)));
+  p.set("trunk_width", r3(rng.uniform(0.8, 1.3)));
+  p.set("lean", r3(rng.uniform(-0.4, 0.4)));
+  p.set("canopy_shape", rng.choice(Strs{"round", "round", "oval", "wide", "cone"}));
   return p;
 }
 Json sway(double amp, double lag) {
@@ -446,50 +427,54 @@ Json sway(double amp, double lag) {
   return s;
 }
 Json tree_build(const Json& p) {
-  const double h = pnum(p, "height"), w = pnum(p, "width"), wd = pnum(p, "wind");
+  const double h = pnum(p, "height"), cs = pnum(p, "canopy"), wd = pnum(p, "wind"), tw = pnum(p, "trunk_width"),
+               lean = pnum(p, "lean");
+  const std::string shape = pstr(p, "canopy_shape");
+  const double sx = shape == "oval" ? 0.8 : (shape == "wide" ? 1.25 : 1.0);
+  const double sy = shape == "oval" ? 1.3 : (shape == "wide" ? 0.78 : 1.0);
+  const double w = cs * sx;
+  const double hv = h * (0.7 + 0.3 * cs) * sy;
   Json bones = Json::object();
-  {
-    Json root = Json::object();
-    root.set("parent", Json());
-    bones.set("root", root);
-    auto add = [&](const char* name, const char* parent, Json pos, double amp, double lag) {
-      Json b = bone(Json(parent), &pos);
-      b.set("sway", sway(amp, lag));
-      bones.set(name, b);
-    };
-    add("trunk", "root", J3(0, 0, 0), 0.8 * wd, 0.0);
-    add("trunk2", "trunk", J3(0, 0.45 * h, 0), 1.8 * wd, 0.05);
-    add("top", "trunk2", J3(0, 0.4 * h, 0), 3.0 * wd, 0.11);
-    add("br_l", "trunk2", J3(0.05, 0.12 * h, 0), 3.5 * wd, 0.15);
-    add("br_r", "trunk2", J3(-0.05, 0.2 * h, 0), 3.5 * wd, 0.19);
-  }
-  Json parts = Json::array();
-  auto frustum = [&](const char* name, const char* b, Json from, Json to, double r, double r2, const char* mat) {
-    Json o = Json::object();
-    o.set("name", name); o.set("bone", b); o.set("shape", "frustum"); o.set("from", from); o.set("to", to);
-    o.set("radius", r); o.set("radius2", r2); o.set("material", mat);
-    parts.push(o);
+  bones.set("root", root_bone());
+  auto add = [&](const char* name, const char* parent, Json pos, const Json* rot, double amp, double lag) {
+    Json b = Json::object();
+    b.set("parent", parent);
+    b.set("pos", pos);
+    if (rot) b.set("rot", *rot);
+    b.set("sway", sway(amp, lag));
+    bones.set(name, b);
   };
-  frustum("trunk", "trunk", J3(0, 0, 0), J3(0, 0.47 * h, 0), 0.1, 0.075, "trunk");
-  frustum("trunk2", "trunk2", J3(0, 0, 0), J3(0, 0.42 * h, 0), 0.075, 0.05, "trunk");
+  Json r1 = V(0, 0, -4.0 * lean), r2 = V(0, 0, -8.0 * lean);
+  add("trunk", "root", V(0, 0, 0), &r1, 0.8 * wd, 0.0);
+  add("trunk2", "trunk", V(0, 0.45 * h, 0), &r2, 1.8 * wd, 0.05);
+  add("top", "trunk2", V(0, 0.4 * h, 0), nullptr, 3.0 * wd, 0.11);
+  add("br_l", "trunk2", V(0.05, 0.12 * h, 0), nullptr, 3.5 * wd, 0.15);
+  add("br_r", "trunk2", V(-0.05, 0.2 * h, 0), nullptr, 3.5 * wd, 0.19);
+  Json parts = Json::array();
   {
-    Json o = Json::object();
-    o.set("name", "flare"); o.set("bone", "trunk"); o.set("shape", "cone"); o.set("from", J3(0, 0, 0));
-    o.set("to", J3(0, 0.12, 0)); o.set("radius", 0.15); o.set("material", "trunk");
-    parts.push(o);
+    const double a = 0.075 * tw, b2 = 0.05 * tw;
+    parts.push(cyl("trunk", "trunk", V(0, 0, 0), V(0, 0.47 * h, 0), 0.1 * tw, "trunk", "frustum", &a));
+    parts.push(cyl("trunk2", "trunk2", V(0, 0, 0), V(0, 0.42 * h, 0), 0.075 * tw, "trunk", "frustum", &b2));
   }
-  parts.push(capsule("br_l", "br_l", J3(0, 0, 0), J3(0.16, 0.16, 0.0), 0.03, "trunk"));
-  parts.push(capsule("br_r", "br_r", J3(0, 0, 0), J3(-0.15, 0.14, 0.02), 0.03, "trunk"));
-  parts.push(cap("canopy", "top", J3(0, 0.2 * h, 0), J3(0.36 * w, 0.3 * h, 0.34 * w), "leaf"));
-  parts.push(cap("canopy_l", "br_l", J3(0.2 * w, 0.2, 0.02), J3(0.24 * w, 0.2, 0.22 * w), "leaf2"));
-  parts.push(cap("canopy_r", "br_r", J3(-0.2 * w, 0.18, 0.03), J3(0.23 * w, 0.19, 0.21 * w), "leaf2"));
-  const double blobs = pnum(p, "blobs");
-  if (blobs >= 4) parts.push(cap("canopy_t", "top", J3(0.04, 0.42 * h, 0.0), J3(0.24 * w, 0.18 * h, 0.22 * w), "leaf"));
-  if (blobs >= 5) parts.push(cap("canopy_f", "top", J3(0, 0.12 * h, 0.2 * w), J3(0.2 * w, 0.17 * h, 0.14 * w), "leaf2"));
+  parts.push(cyl("flare", "trunk", V(0, 0, 0), V(0, 0.12, 0), 0.15 * tw, "trunk", "cone"));
+  parts.push(caps("br_l", "br_l", V(0, 0, 0), V(0.16, 0.16, 0.0), 0.03 * tw, "trunk"));
+  parts.push(caps("br_r", "br_r", V(0, 0, 0), V(-0.15, 0.14, 0.02), 0.03 * tw, "trunk"));
+  if (shape == "cone") {
+    parts.push(cyl("cone_a", "top", V(0, -0.12 * h, 0), V(0, 0.26 * h, 0), 0.36 * cs, "leaf2", "cone"));
+    parts.push(cyl("cone_b", "top", V(0, 0.06 * h, 0), V(0, 0.46 * h, 0), 0.28 * cs, "leaf", "cone"));
+    parts.push(cyl("cone_c", "top", V(0, 0.24 * h, 0), V(0, 0.66 * h, 0), 0.19 * cs, "leaf2", "cone"));
+  } else {
+    parts.push(ell("canopy", "top", V(0, 0.2 * h, 0), V(0.36 * w, 0.3 * hv, 0.34 * w), "leaf"));
+    parts.push(ell("canopy_l", "br_l", V(0.2 * w, 0.2, 0.02), V(0.24 * w, 0.2 * (0.7 + 0.3 * sy), 0.22 * w), "leaf2"));
+    parts.push(ell("canopy_r", "br_r", V(-0.2 * w, 0.18, 0.03), V(0.23 * w, 0.19 * (0.7 + 0.3 * sy), 0.21 * w), "leaf2"));
+    const double blobs = pnum(p, "blobs");
+    if (blobs >= 4) parts.push(ell("canopy_t", "top", V(0.04, 0.42 * h * sy, 0.0), V(0.24 * w, 0.18 * hv, 0.22 * w), "leaf"));
+    if (blobs >= 5) parts.push(ell("canopy_f", "top", V(0, 0.12 * h, 0.2 * w), V(0.2 * w, 0.17 * hv, 0.14 * w), "leaf2"));
+  }
   Json mats = Json::object();
   mats.set("trunk", p.get("trunk")); mats.set("leaf", p.get("leaves")); mats.set("leaf2", p.get("leaves2"));
   Json out = Json::object();
-  out.set("name", "tree"); out.set("fit", 1.55 * h + 0.2);
+  out.set("name", "tree"); out.set("fit", 1.55 * h + 0.2 + 0.25 * (std::max(cs, 1.0) - 1.0));
   out.set("bones", bones); out.set("parts", parts); out.set("materials", mats);
   Json sh = Json::object();
   sh.set("rx", 0.34 * w); sh.set("rz", 0.3 * w);
@@ -501,11 +486,6 @@ Json tree_build(const Json& p) {
 }
 
 // ================================================================ silla
-Json chair_defaults() {
-  Json d = Json::object();
-  d.set("wood", "wood"); d.set("cushion", "cushion"); d.set("width", 1.0); d.set("back", 1.0);
-  return d;
-}
 Json chair_sample(PCG32& rng) {
   Json p = Json::object();
   p.set("wood", rng.choice(Strs{"wood", "wood_light", "bark"}));
@@ -517,23 +497,14 @@ Json chair_sample(PCG32& rng) {
 Json chair_build(const Json& p) {
   const double w = 0.15 * pnum(p, "width"), bk = pnum(p, "back");
   Json parts = Json::array();
-  {
-    Json r = Json(0.008);
-    parts.push(boxp("seat", "root", J3(0, 0.21, 0), J3(w, 0.022, 0.15), &r, "wood"));
-    Json r2 = Json(0.015);
-    parts.push(boxp("cushion", "root", J3(0, 0.25, 0.005), J3(w - 0.02, 0.022, 0.13), &r2, "cushion"));
-    Json r3_ = Json(0.006);
-    parts.push(boxp("back", "root", J3(0, 0.21 + 0.02 + 0.17 * bk, -0.14), J3(w, 0.17 * bk, 0.018), &r3_, "wood"));
-  }
+  parts.push(box("seat", "root", V(0, 0.21, 0), V(w, 0.022, 0.15), 0.008, "wood"));
+  parts.push(box("cushion", "root", V(0, 0.25, 0.005), V(w - 0.02, 0.022, 0.13), 0.015, "cushion"));
+  parts.push(box("back", "root", V(0, 0.21 + 0.02 + 0.17 * bk, -0.14), V(w, 0.17 * bk, 0.018), 0.006, "wood"));
   const double lp[4][2] = {{w - 0.02, 0.12}, {-w + 0.02, 0.12}, {w - 0.02, -0.12}, {-w + 0.02, -0.12}};
   for (int i = 0; i < 4; i++)
-    parts.push(boxp("leg" + std::to_string(i), "root", J3(lp[i][0], 0.095, lp[i][1]), J3(0.018, 0.095, 0.018), nullptr, "wood"));
+    parts.push(box("leg" + std::to_string(i), "root", V(lp[i][0], 0.095, lp[i][1]), V(0.018, 0.095, 0.018), 0.0, "wood"));
   Json bones = Json::object();
-  {
-    Json root = Json::object();
-    root.set("parent", Json());
-    bones.set("root", root);
-  }
+  bones.set("root", root_bone());
   Json mats = Json::object();
   mats.set("wood", p.get("wood")); mats.set("cushion", p.get("cushion"));
   Json out = Json::object();
@@ -548,25 +519,211 @@ Json chair_build(const Json& p) {
   return out;
 }
 
-struct Arch {
-  const char* name;
-  Json (*defaults)();
-  Json (*sample)(PCG32&);
-  Json (*build)(const Json&);
-};
+// ================================================================ objetos
+const Strs kItemKinds = {"sword", "axe", "potion", "chest", "coin", "shield", "bow"};
+double item_roll(const std::string& k) {
+  if (k == "sword") return 45.0;
+  if (k == "axe") return 40.0;
+  if (k == "bow") return 40.0;
+  return 0.0;
+}
+
+void item_sword(Json& parts, double s, double ln, double wd, int st) {
+  const double bl = 0.26 * ln;
+  const double gw = (0.07 + 0.02 * (st == 1 ? 1 : 0)) * wd * (st == 2 ? 1.2 : 1.0);
+  const double bw = 0.028 * wd * (st == 2 ? 1.3 : 1.0);
+  parts.push(ell("pommel", "root", V(0, 0.022 * s, 0), V(0.022 * s, 0.022 * s, 0.022 * s), "trim"));
+  parts.push(cyl("grip", "root", V(0, 0.03 * s, 0), V(0, 0.115 * s, 0), 0.015 * s, "accent"));
+  parts.push(box("guard", "root", V(0, 0.125 * s, 0), V(gw * s, 0.013 * s, 0.02 * s), 0.006 * s, "trim"));
+  parts.push(box("blade", "root", V(0, (0.138 + 0.5 * bl) * s, 0), V(bw * s, 0.5 * bl * s, 0.009 * s), 0.002 * s, "metal"));
+  const double sc[2] = {1.0, 0.32};
+  parts.push(cyl("tip", "root", V(0, (0.138 + bl) * s, 0), V(0, (0.138 + bl + 0.06 * wd) * s, 0), bw * s, "metal", "cone", nullptr, sc));
+  if (st == 1) parts.push(ell("gem", "root", V(0, 0.125 * s, 0.02 * s), V(0.014 * s, 0.014 * s, 0.01 * s), "accent"));
+  if (st == 2)
+    parts.push(box("fuller", "root", V(0, (0.138 + 0.45 * bl) * s, 0.008 * s), V(0.007 * s, 0.4 * bl * s, 0.003 * s), 0.001 * s, "trim"));
+}
+
+void item_axe(Json& parts, double s, double ln, double wd, int st) {
+  const double hl = 0.3 * ln;
+  parts.push(cyl("handle", "root", V(0, 0.0, 0), V(0, hl * s, 0), 0.016 * s, "wood"));
+  parts.push(ell("knob", "root", V(0, 0.004 * s, 0), V(0.02 * s, 0.014 * s, 0.02 * s), "wood"));
+  parts.push(box("socket", "root", V(0, (hl - 0.045) * s, 0), V(0.026 * s, 0.05 * s, 0.026 * s), 0.008 * s, "trim"));
+  parts.push(box("head", "root", V(0.06 * wd * s, (hl - 0.045) * s, 0), V(0.055 * wd * s, 0.065 * s, 0.012 * s), 0.004 * s, "metal"));
+  parts.push(ell("edge", "root", V(0.115 * wd * s, (hl - 0.045) * s, 0), V(0.03 * wd * s, 0.085 * s, 0.012 * s), "metal"));
+  if (st == 1) {
+    parts.push(box("head2", "root", V(-0.06 * wd * s, (hl - 0.045) * s, 0), V(0.055 * wd * s, 0.065 * s, 0.012 * s), 0.004 * s, "metal"));
+    parts.push(ell("edge2", "root", V(-0.115 * wd * s, (hl - 0.045) * s, 0), V(0.03 * wd * s, 0.085 * s, 0.012 * s), "metal"));
+  }
+  if (st == 2) parts.push(cyl("spike", "root", V(0, hl * s, 0), V(0, (hl + 0.06) * s, 0), 0.014 * s, "metal", "cone"));
+}
+
+void item_potion(Json& parts, double s, double ln, double wd, int st) {
+  double top;
+  if (st == 0) {
+    parts.push(ell("bottle", "root", V(0, 0.07 * s * ln, 0), V(0.07 * wd * s, 0.07 * ln * s, 0.07 * wd * s), "accent"));
+    top = 0.14 * ln;
+  } else if (st == 1) {
+    parts.push(ell("bottle", "root", V(0, 0.085 * s * ln, 0), V(0.05 * wd * s, 0.085 * ln * s, 0.05 * wd * s), "accent"));
+    top = 0.17 * ln;
+  } else {
+    parts.push(box("bottle", "root", V(0, 0.065 * s * ln, 0), V(0.06 * wd * s, 0.065 * ln * s, 0.045 * wd * s), 0.02 * s, "accent"));
+    top = 0.13 * ln;
+  }
+  parts.push(cyl("neck", "root", V(0, (top - 0.015) * s, 0), V(0, (top + 0.04) * s, 0), 0.022 * s, "glass"));
+  parts.push(cyl("cork", "root", V(0, (top + 0.04) * s, 0), V(0, (top + 0.065) * s, 0), 0.02 * s, "wood"));
+  parts.push(ell("shine", "root", V(-0.03 * wd * s, (top - 0.06) * s, 0.04 * wd * s), V(0.012 * s, 0.025 * s, 0.01 * s), "glass"));
+}
+
+void item_chest(Json& parts, double s, double ln, double wd, int st) {
+  const double w = 0.13 * ln * s, d_ = 0.09 * wd * s;
+  parts.push(box("base", "root", V(0, 0.055 * s, 0), V(w, 0.055 * s, d_), 0.008 * s, "wood"));
+  parts.push(cyl("lid", "root", V(-w, 0.11 * s, 0), V(w, 0.11 * s, 0), d_ * 0.92, "wood"));
+  parts.push(box("band_l", "root", V(-0.65 * w, 0.055 * s, 0), V(0.014 * s, 0.058 * s, d_ + 0.004 * s), 0.003 * s, "trim"));
+  parts.push(box("band_r", "root", V(0.65 * w, 0.055 * s, 0), V(0.014 * s, 0.058 * s, d_ + 0.004 * s), 0.003 * s, "trim"));
+  parts.push(box("lock", "root", V(0, 0.1 * s, d_ + 0.004 * s), V(0.02 * s, 0.025 * s, 0.01 * s), 0.003 * s, "metal"));
+  if (st >= 1) parts.push(cyl("hoop", "root", V(-0.02 * s, 0.11 * s, 0), V(0.02 * s, 0.11 * s, 0), d_ * 0.96, "trim"));
+  if (st == 2) {
+    parts.push(box("corner_a", "root", V(w, 0.01 * s, d_), V(0.012 * s, 0.012 * s, 0.012 * s), 0.003 * s, "trim"));
+    parts.push(box("corner_b", "root", V(-w, 0.01 * s, d_), V(0.012 * s, 0.012 * s, 0.012 * s), 0.003 * s, "trim"));
+  }
+}
+
+void item_coin(Json& parts, double s, double ln, double, int st) {
+  const double r = 0.075 * s * ln;
+  parts.push(disc("rim", "root", V(0, r, 0), r, 0.009 * s, "trim"));
+  parts.push(disc("face", "root", V(0, r, 0.003 * s), r * 0.78, 0.009 * s, "trim"));
+  if (st == 0) {
+    parts.push(disc("emblem", "root", V(0, r, 0.008 * s), r * 0.35, 0.007 * s, "trim"));
+  } else if (st == 1) {
+    parts.push(box("emblem", "root", V(0, r, 0.011 * s), V(r * 0.12, r * 0.45, 0.005 * s), 0.002 * s, "trim"));
+    parts.push(box("emblem2", "root", V(0, r, 0.011 * s), V(r * 0.45, r * 0.12, 0.005 * s), 0.002 * s, "trim"));
+  } else {
+    parts.push(ell("emblem", "root", V(0, r, 0.011 * s), V(r * 0.3, r * 0.4, 0.006 * s), "trim"));
+  }
+}
+
+void item_shield(Json& parts, double s, double ln, double wd, int st) {
+  if (st == 0) {
+    const double r = 0.13 * s * ln;
+    parts.push(disc("rim", "root", V(0, r, 0), r, 0.012 * s, "metal"));
+    parts.push(disc("face", "root", V(0, r, 0.004 * s), r * 0.85, 0.012 * s, "wood"));
+    parts.push(disc("stripe", "root", V(0, r, 0.01 * s), r * 0.55, 0.01 * s, "accent"));
+    parts.push(ell("boss", "root", V(0, r, 0.02 * s), V(0.035 * s, 0.035 * s, 0.025 * s), "metal"));
+    return;
+  }
+  const double hw = 0.1 * wd * s, hh = 0.075 * ln * s;
+  parts.push(box("top", "root", V(0, 0.17 * s * ln, 0), V(hw, hh, 0.012 * s), 0.006 * s, "wood"));
+  const double sc[2] = {1.0, 0.12 / wd};
+  parts.push(cyl("point", "root", V(0, 0.1 * s * ln, 0), V(0, 0.0, 0), hw, "wood", "cone", nullptr, sc));
+  parts.push(box("band", "root", V(0, 0.17 * s * ln, 0.012 * s), V(0.025 * wd * s, hh, 0.006 * s), 0.002 * s, "accent"));
+  parts.push(ell("boss", "root", V(0, 0.17 * s * ln, 0.018 * s), V(0.03 * s, 0.03 * s, 0.02 * s), "metal"));
+  if (st == 2) parts.push(box("bar", "root", V(0, 0.2 * s * ln, 0.013 * s), V(hw * 0.9, 0.015 * s, 0.005 * s), 0.002 * s, "trim"));
+}
+
+void item_bow(Json& parts, double s, double ln, double wd, int st) {
+  const double L = 0.11 * ln * s;
+  const double cx = 0.045 * wd * s;
+  double px[5] = {0.0, cx * 0.8, cx, cx * 0.8, 0.0};
+  double py[5] = {0.0, L * 0.5, L, L * 1.5, L * 2.0};
+  for (int i = 0; i < 5; i++) py[i] = py[i] + 0.02 * s;
+  for (int i = 0; i < 4; i++)
+    parts.push(caps("limb" + std::to_string(i), "root", V(px[i], py[i], 0), V(px[i + 1], py[i + 1], 0), 0.012 * s, "wood"));
+  parts.push(caps("string", "root", V(px[0], py[0], 0), V(px[4], py[4], 0), 0.004 * s, "string"));
+  parts.push(cyl("grip", "root", V(cx * 0.95, L * 0.8 + 0.02 * s, 0), V(cx * 0.95, L * 1.2 + 0.02 * s, 0), 0.016 * s, "accent"));
+  if (st >= 1) {
+    parts.push(ell("tip_a", "root", V(px[0], py[0], 0), V(0.014 * s, 0.014 * s, 0.014 * s), "trim"));
+    parts.push(ell("tip_b", "root", V(px[4], py[4], 0), V(0.014 * s, 0.014 * s, 0.014 * s), "trim"));
+  }
+}
+
+Json item_sample(PCG32& rng) {
+  const std::string kind = rng.choice(kItemKinds);
+  Json p = Json::object();
+  p.set("kind", kind);
+  p.set("size", r3(rng.uniform(0.9, 1.15)));
+  p.set("length", r3(rng.uniform(0.85, 1.25)));
+  p.set("width", r3(rng.uniform(0.85, 1.25)));
+  p.set("style", rng.choice(std::vector<int>{0, 1, 2}));
+  p.set("metal", rng.choice(Strs{"metal", "iron"}));
+  p.set("trim", rng.choice(Strs{"gold", "bronze", "metal", "iron"}));
+  p.set("wood", rng.choice(Strs{"wood", "wood_light", "bark"}));
+  p.set("accent", rng.choice(family("cloth")));
+  return p;
+}
+
+Json item_build(const Json& p) {
+  const std::string kind = pstr(p, "kind");
+  const double s = pnum(p, "size"), ln = pnum(p, "length"), wd = pnum(p, "width");
+  const int st = (int)p.get("style").as_int();
+  Json parts = Json::array();
+  if (kind == "sword") item_sword(parts, s, ln, wd, st);
+  else if (kind == "axe") item_axe(parts, s, ln, wd, st);
+  else if (kind == "potion") item_potion(parts, s, ln, wd, st);
+  else if (kind == "chest") item_chest(parts, s, ln, wd, st);
+  else if (kind == "coin") item_coin(parts, s, ln, wd, st);
+  else if (kind == "shield") item_shield(parts, s, ln, wd, st);
+  else item_bow(parts, s, ln, wd, st);
+  std::vector<std::pair<std::string, Json>> all = {{"metal", p.get("metal")}, {"trim", p.get("trim")},
+                                                   {"wood", p.get("wood")}, {"accent", p.get("accent")},
+                                                   {"glass", Json("glass")}};
+  if (kind == "bow") all.push_back({"string", Json("white")});
+  Json mats = Json::object();
+  for (const auto& kv : all) {
+    bool used = false;
+    for (const Json& pt : parts.items()) used |= pt.get("material").str() == kv.first;
+    if (used) mats.set(kv.first, kv.second);
+  }
+  Json bones = Json::object();
+  bones.set("root", root_bone());
+  Json out = Json::object();
+  out.set("name", "item"); out.set("fit", 0.95);
+  out.set("bones", bones); out.set("parts", parts); out.set("materials", mats);
+  Json sh = Json::object();
+  sh.set("rx", 0.1 * s); sh.set("rz", 0.08 * s);
+  out.set("shadow", sh);
+  out.set("icon_roll", item_roll(kind));
+  Json an = Json::object();
+  an.set("type", "static");
+  out.set("animator", an);
+  return out;
+}
+
 Json pig_b(const Json& p) { return quad_build(p, kPig); }
 Json dog_b(const Json& p) { return quad_build(p, kDog); }
 Json cat_b(const Json& p) { return quad_build(p, kCat); }
+
+struct Arch {
+  const char* name;
+  Json (*sample)(PCG32&);
+  Json (*build)(const Json&);
+};
 const Arch kArch[] = {
-    {"cat", cat_defaults, cat_sample, cat_b},
-    {"chair", chair_defaults, chair_sample, chair_build},
-    {"dog", dog_defaults, dog_sample, dog_b},
-    {"humanoid", humanoid_defaults, humanoid_sample, humanoid_build},
-    {"pig", pig_defaults, pig_sample, pig_b},
-    {"tree", tree_defaults, tree_sample, tree_build},
+    {"cat", cat_sample, cat_b},
+    {"chair", chair_sample, chair_build},
+    {"dog", dog_sample, dog_b},
+    {"humanoid", humanoid_sample, humanoid_build},
+    {"item", item_sample, item_build},
+    {"pig", pig_sample, pig_b},
+    {"tree", tree_sample, tree_build},
 };
 const Arch& find_arch(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return a;
+  throw Error(E_ARCH, "arquetipo desconocido: " + name);
+}
+
+// ---------------------------------------------------------------- esquema (JSON incrustado)
+const Json& schema_of(const std::string& name) {
+  static std::map<std::string, Json> cache;
+  auto it = cache.find(name);
+  if (it != cache.end()) return it->second;
+  for (const SchemaText& t : kSchemaTexts) {
+    if (name == t.name) {
+      Json j;
+      std::string err;
+      if (!Json::parse(t.json, std::strlen(t.json), j, err)) throw Error(E_INTERNAL, "esquema incrustado inválido: " + err);
+      return cache.emplace(name, std::move(j)).first->second;
+    }
+  }
   throw Error(E_ARCH, "arquetipo desconocido: " + name);
 }
 
@@ -581,7 +738,11 @@ bool archetype_exists(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return true;
   return false;
 }
-Json archetype_defaults(const std::string& name) { return find_arch(name).defaults(); }
+Json archetype_defaults(const std::string& name) {
+  Json d = Json::object();
+  for (const Json& s : schema_of(name).items()) d.set(s.get("id").str(), s.get("default"));
+  return d;
+}
 
 Json archetype_sample(const std::string& name, uint64_t seed) {
   const Arch& a = find_arch(name);
@@ -590,12 +751,43 @@ Json archetype_sample(const std::string& name, uint64_t seed) {
   return a.sample(rng);
 }
 
+std::string archetype_schema_text(const std::string& name) {
+  find_arch(name);
+  for (const SchemaText& t : kSchemaTexts) if (name == t.name) return t.json;
+  throw Error(E_ARCH, "arquetipo desconocido: " + name);
+}
+
+Json archetype_normalize(const std::string& name, const Json& params) {
+  Json out = Json::object();
+  for (const Json& s : schema_of(name).items()) {
+    const std::string id = s.get("id").str();
+    const std::string type = s.get("type").str();
+    const Json* g = params.is_object() ? params.find(id) : nullptr;
+    const bool numeric = g && g->is_num();
+    if (type == "float") {
+      double v = numeric ? g->num() : s.get("default").num();
+      v = std::fmin(std::fmax(v, s.get("min").num()), s.get("max").num());
+      out.set(id, v);
+    } else if (type == "int") {
+      double v = numeric ? g->num() : s.get("default").num();
+      long r = py_round_int(v);
+      long lo = (long)s.get("min").as_int(), hi = (long)s.get("max").as_int();
+      out.set(id, (int64_t)std::min(std::max(r, lo), hi));
+    } else if (type == "bool") {
+      out.set(id, g ? g->as_bool() : s.get("default").as_bool());
+    } else {
+      std::string v = (g && g->is_string()) ? g->str() : s.get("default").str();
+      bool ok = false;
+      for (const Json& o : s.get("options").items()) ok |= o.get("id").str() == v;
+      out.set(id, ok ? v : s.get("default").str());
+    }
+  }
+  return out;
+}
+
 Json archetype_build(const std::string& name, const Json& params) {
   const Arch& a = find_arch(name);
-  Json p = a.defaults();
-  if (params.is_object())
-    for (const auto& m : params.members()) p.set(m.first, m.second);
-  return a.build(p);
+  return a.build(archetype_normalize(name, params));
 }
 
 }  // namespace pm

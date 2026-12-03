@@ -15,14 +15,29 @@ struct Case {
   int has_seed;
   uint64_t seed;
   const char* options;
+  const char* params;   // JSON de parámetros (o nullptr)
 };
 
 static const Case kCases[] = {
-    {"humanoid_paradice", "humanoid", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"walk\",\"walk_to_run\"]}"},
-    {"pig_paradice", "pig", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"walk\",\"idle\"]}"},
-    {"chair_iso8", "chair", 0, 0, "{\"view\":\"iso\",\"dirs\":8,\"anims\":[\"idle\"]}"},
-    {"tree_side", "tree", 0, 0, "{\"view\":\"side\",\"dirs\":4,\"anims\":[\"idle\"]}"},
-    {"humanoid_seed7_top", "humanoid", 1, 7, "{\"view\":\"top\",\"dirs\":4,\"anims\":[\"idle\"]}"},
+    {"humanoid_paradice", "humanoid", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"walk\",\"walk_to_run\"]}", nullptr},
+    {"pig_paradice", "pig", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"walk\",\"idle\"]}", nullptr},
+    {"chair_iso8", "chair", 0, 0, "{\"view\":\"iso\",\"dirs\":8,\"anims\":[\"idle\"]}", nullptr},
+    {"tree_side", "tree", 0, 0, "{\"view\":\"side\",\"dirs\":4,\"anims\":[\"idle\"]}", nullptr},
+    {"humanoid_seed7_top", "humanoid", 1, 7, "{\"view\":\"top\",\"dirs\":4,\"anims\":[\"idle\"]}", nullptr},
+    {"humanoid_run_params", "humanoid", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"run\",\"idle\"]}",
+     "{\"build\":1.4,\"legs\":1.3,\"belly\":0.6,\"muscle\":0.8,\"head\":1.3,\"hand\":1.5}"},
+    {"dog_paradice", "dog", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"walk\",\"run\"]}", nullptr},
+    {"cat_params", "cat", 0, 0, "{\"preset\":\"paradice\",\"anims\":[\"walk\",\"idle\"]}",
+     "{\"tail_len\":1.6,\"ears\":\"floppy\",\"snout_len\":1.5}"},
+    {"tree_lean_cone", "tree", 0, 0, "{\"view\":\"rpg34\",\"dirs\":4,\"anims\":[\"idle\"]}",
+     "{\"lean\":0.8,\"canopy_shape\":\"cone\",\"trunk_width\":1.4}"},
+    {"item_sword_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"sword\",\"style\":1}"},
+    {"item_axe_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"axe\",\"style\":1}"},
+    {"item_potion_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"potion\",\"style\":1}"},
+    {"item_chest_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"chest\",\"style\":1}"},
+    {"item_coin_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"coin\",\"style\":1}"},
+    {"item_shield_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"shield\",\"style\":1}"},
+    {"item_bow_icon", "item", 0, 0, "{\"preset\":\"icon\",\"anims\":[\"idle\"]}", "{\"kind\":\"bow\",\"style\":1}"},
 };
 
 // Los .json/.tres de referencia se leen sin '\r' (Git en Windows puede convertir los finales de línea).
@@ -40,7 +55,7 @@ int main() {
   for (const Case& c : kCases) {
     pm_model* m = nullptr;
     pm_renderer* r = nullptr;
-    CHECK_OK(pm_model_from_archetype(c.archetype, c.has_seed, c.seed, nullptr, &m));
+    CHECK_OK(pm_model_from_archetype(c.archetype, c.has_seed, c.seed, c.params, &m));
     CHECK_OK(pm_renderer_create(m, c.options, &r));
     if (!m || !r) continue;
     // sheets por animación y combinado
@@ -89,6 +104,17 @@ int main() {
     pm_renderer_free(r);
     pm_model_free(m);
   }
+  // esquemas de parámetros: texto idéntico al de `python -m generator schema <arquetipo>`
+  for (size_t i = 0; i < pm_archetype_count(); i++) {
+    const char* an = pm_archetype_name(i);
+    pm_buffer sb = {nullptr, 0};
+    CHECK_OK(pm_archetype_schema(an, &sb));
+    std::string want = strip_cr(read_file(std::string(PM_GOLDEN_DIR) + "/schema/" + an + ".json"));
+    CHECK_MSG(!want.empty() && sb.size + 1 == want.size() && std::memcmp(sb.data, want.data(), sb.size) == 0 && want.back() == '\n',
+              std::string("schema ") + an);
+    pm_buffer_free(&sb);
+  }
+  CHECK(pm_archetype_schema("dragon", nullptr) != PM_OK);
   std::printf("  píxeles distintos: %d de %d; PNG idénticos byte a byte: %d de %d (informativo: compresor distinto)\n",
               px_diff, px_total, png_bytes_equal, png_total);
   return finish("test_golden");

@@ -70,6 +70,37 @@ int main() {
     }
   }
   std::printf("  %d huellas de assets comprobadas\n", n);
+  // 2b) extremos: cada parámetro en mín/máx/fuera de rango y cada opción de enum (clamp idéntico a la referencia)
+  int nx = 0;
+  for (const auto& am : e.get("extremes").members()) {
+    for (const Json& it : am.second.items()) {
+      Json params = Json::object();
+      params.set(it.at(0).str(), it.at(1));
+      Json asset = archetype_build(am.first, params);
+      Fp f;
+      walk(asset, f);
+      const Json& w = it.at(2);
+      bool ok = (double)w.at(0).as_int() == f.n && (double)w.at(1).as_int() == f.s &&
+                std::strtod(w.at(2).str().c_str(), nullptr) == f.sum && (double)w.at(3).as_int() == f.len &&
+                (size_t)w.at(4).as_int() == asset.get("parts").size() && (size_t)w.at(5).as_int() == asset.get("bones").size() &&
+                (size_t)w.at(6).as_int() == asset.get("materials").size();
+      CHECK_MSG(ok, "extremo " + am.first + " " + it.at(0).str());
+      build_asset(asset);
+      nx++;
+    }
+  }
+  std::printf("  %d huellas de extremos de parámetros comprobadas\n", nx);
+  // 2c) normalización: clamp, enum inválido -> defecto, claves desconocidas ignoradas
+  {
+    Json q = Json::object();
+    q.set("height", 99.0); q.set("legs", -3); q.set("hat", "sombrero_loco"); q.set("backpack", true); q.set("nada", 1);
+    Json n = archetype_normalize("humanoid", q);
+    CHECK(n.get("height").num() == 1.25 && n.get("legs").num() == 0.7 && n.get("hat").str() == "none");
+    CHECK(n.get("backpack").as_bool() && !n.has("nada"));
+    Json t = Json::object();
+    t.set("blobs", 17);
+    CHECK(archetype_normalize("tree", t).get("blobs").as_int() == 5);
+  }
   // 3) errores: arquetipo inexistente
   bool threw = false;
   try { archetype_build("dragon", Json::object()); } catch (const Error& er) { threw = er.code == E_ARCH; }

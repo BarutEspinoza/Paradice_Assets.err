@@ -25,6 +25,8 @@ struct Preset {
   int shadow_core[4] = {60, 56, 66, 90};
   int shadow_edge[4] = {60, 56, 66, 48};
   int transition_frames = 3;
+  double yaw_offset = 0.0;     // yaw por defecto del preset (iconos: ligero 3/4)
+  bool fit_bounds = false;     // encaje por caja proyectada (iconos)
 };
 const Preset& get_preset(const std::string& name);   // lanza E_ARG si no existe
 std::vector<std::string> preset_names();
@@ -53,6 +55,9 @@ struct SessionOptions {
   bool shadow = true;
   int transition_frames = 0;
   double yaw_offset = 0.0;
+  bool has_yaw = false;              // false: yaw del preset
+  bool has_roll = false;
+  double roll = 0.0;
   bool has_ppu = false;
   double ppu = 0;
   double fill = 0;                   // 0 = preset

@@ -26,14 +26,19 @@ static std::vector<Preset> make_presets() {
   d.name = "default"; d.size = 32; d.view = "rpg34"; d.dirs = 4;
   d.outline = OutlineMode::Selective; d.shadow = true; d.fill = 0.78; d.transition_frames = 3;
   v.push_back(d);
+  Preset ic;
+  ic.name = "icon"; ic.size = 32; ic.view = "28"; ic.dirs = 1; ic.frames = {{"idle", 1}};
+  ic.outline = OutlineMode::Selective; ic.shadow = false; ic.fill = 0.85; ic.transition_frames = 3;
+  ic.yaw_offset = 28.0; ic.fit_bounds = true;
+  v.push_back(ic);
   return v;
 }
 const Preset& get_preset(const std::string& name) {
   static const std::vector<Preset> presets = make_presets();
   for (const Preset& p : presets) if (p.name == name) return p;
-  throw Error(E_ARG, "preset desconocido: " + name + " (disponibles: paradice, default)");
+  throw Error(E_ARG, "preset desconocido: " + name + " (disponibles: paradice, default, icon)");
 }
-std::vector<std::string> preset_names() { return {"paradice", "default"}; }
+std::vector<std::string> preset_names() { return {"paradice", "default", "icon"}; }
 
 double view_pitch(const std::string& v) {
   if (v == "side") return 0.0;
@@ -92,7 +97,9 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   cfg.shadow = o.has_shadow ? o.shadow : preset.shadow;
   cfg.fill = o.fill != 0 ? o.fill : preset.fill;
   for (int i = 0; i < 4; i++) { cfg.shadow_core[i] = preset.shadow_core[i]; cfg.shadow_edge[i] = preset.shadow_edge[i]; }
-  cfg.yaw_offset = o.yaw_offset;
+  cfg.yaw_offset = o.has_yaw ? o.yaw_offset : preset.yaw_offset;
+  cfg.fit_bounds = preset.fit_bounds;
+  if (o.has_roll) { cfg.has_roll = true; cfg.roll = o.roll; }
   if (o.has_ppu && o.ppu != 0) { cfg.has_ppu = true; cfg.ppu = o.ppu; }
   if (o.has_anchor) { cfg.has_anchor = true; cfg.anchor[0] = o.anchor[0]; cfg.anchor[1] = o.anchor[1]; }
   if (o.has_light) for (int i = 0; i < 3; i++) cfg.light[i] = o.light[i];

@@ -42,12 +42,15 @@ struct Clip {
 struct GaitSpec {
   double beta, stride_k, lift_k, lift_min, yref_k, amp_k, amp_min, amp_max_k, margin;
   int bounce;
+  double heel = 0.0, toe = 25.0, ht = 0.0;   // talón-punta (ángulos en grados; ht=1 activa el apoyo talón-punta)
 };
 
 struct Gait {
   double beta, stride, lift, y_ref, y_amp;
   int bounce;
+  double heel = 0.0, toe = 25.0, ht = 0.0, ball = 0.0, heel_d = 0.0, piv_y = 0.0;
   double hip_y(double phi) const;
+  void pivot_shift(double ang, double& dz, double& dy) const;
   void foot(double phi, double ah, double& z, double& y, double& ang) const;
 };
 

@@ -19,26 +19,53 @@ Pose Clip::pose_at_phase(double phase) const {
 
 // ---------------------------------------------------------------- marcha
 static double ease(double u) { return 0.5 - 0.5 * std::cos(kPi * u); }
+static double smooth01(double x) {
+  x = std::fmin(1.0, std::fmax(0.0, x));
+  return x * x * (3 - 2 * x);
+}
 
 double Gait::hip_y(double phi) const {
   double k = 0.5 - 0.5 * std::cos(4 * kPi * (phi - beta / 2));
   return y_ref + bounce * y_amp * k;
 }
 
+// Desplazamiento del tobillo al girar el pie `ang` grados alrededor del talón (ang<0) o del metatarso (ang>0).
+void Gait::pivot_shift(double ang, double& dz, double& dy) const {
+  if (ang == 0.0 || piv_y == 0.0) { dz = 0.0; dy = 0.0; return; }
+  double a = ang * kDegToRad;
+  double c = std::cos(a), s = std::sin(a);
+  double vz = ang < 0 ? heel_d : -ball;
+  double vy = piv_y;
+  dz = vz * (c - 1) + vy * s;
+  dy = -vz * s + vy * (c - 1);
+}
+
 void Gait::foot(double phi, double ah, double& z, double& y, double& ang) const {
   phi = py_mod1(phi);
   const double b = beta, S = stride;
   if (phi < b) {   // apoyo: el pie retrocede a la velocidad del cuerpo -> sin deslizamiento
-    z = b * S / 2 - S * phi;
-    y = ah;
+    double q = phi / b;
     ang = 0.0;
+    if (ht > 0) {
+      if (q < 0.22) ang = -heel * (1 - smooth01(q / 0.22));
+      else if (q > 0.62) ang = toe * smooth01((q - 0.62) / 0.38);
+    }
+    double dz, dy;
+    pivot_shift(ang, dz, dy);
+    z = b * S / 2 - S * phi + dz;
+    y = ah + dy;
     return;
   }
   double u = (phi - b) / (1 - b);
   z = -b * S / 2 + b * S * ease(u);
   y = ah + lift * std::sin(kPi * u);
-  double s = std::fmin(1.0, u / 0.4);
-  ang = 25.0 * (1 - s * s * (3 - 2 * s)) - 10.0 * std::sin(kPi * std::fmax(0.0, (u - 0.5) / 0.5));
+  ang = toe * (1 - smooth01(u / 0.4)) - heel * smooth01((u - 0.5) / 0.5);
+  if (ht > 0) {
+    double dz, dy;
+    pivot_shift(ang, dz, dy);
+    z = z + dz;
+    y = y + dy;
+  }
 }
 
 static void fit_stride(Gait& g, double L, double ah, double margin) {
@@ -48,22 +75,25 @@ static void fit_stride(Gait& g, double L, double ah, double margin) {
       double phi = g.beta * i / 40;
       double z, y, a;
       g.foot(phi, ah, z, y, a);
-      if (py_hypot(z, g.hip_y(phi) - ah) > margin * L) { ok = false; break; }
+      if (py_hypot(z, g.hip_y(phi) - y) > margin * L) { ok = false; break; }
     }
     if (ok) return;
     g.stride *= 0.97;
   }
 }
 
-static Gait make_gait(const GaitSpec& s, double L, double ah, double upp, double b, double sf) {
+static Gait make_gait(const GaitSpec& s, double L, double ah, double upp, double b, double sf, double amp_mul,
+                      double ball = 0.0, double heel_d = 0.0, double piv_y = 0.0) {
   Gait g;
   g.beta = s.beta;
   g.stride = s.stride_k * L * sf;
   g.lift = std::fmax(s.lift_k * L, s.lift_min * upp);
   g.y_ref = ah + s.yref_k * L;
   double amp = std::fmax(s.amp_k * L * b, s.amp_min * upp);
-  g.y_amp = std::isinf(s.amp_max_k) ? amp : std::fmin(amp, s.amp_max_k * L);
+  g.y_amp = (std::isinf(s.amp_max_k) ? amp : std::fmin(amp, s.amp_max_k * L)) * amp_mul;
   g.bounce = s.bounce;
+  g.heel = s.heel; g.toe = s.toe; g.ht = s.ht;
+  g.ball = ball; g.heel_d = heel_d; g.piv_y = piv_y;
   fit_stride(g, L, ah, s.margin);
   return g;
 }
@@ -80,6 +110,9 @@ static void override_spec(GaitSpec& s, const Json* j) {
   if (const Json* m = j->find("amp_max_k")) s.amp_max_k = m->is_null() ? kInf : m->num();
   s.margin = j->get_num("margin", s.margin);
   s.bounce = (int)j->get_num("bounce", s.bounce);
+  s.heel = j->get_num("heel", s.heel);
+  s.toe = j->get_num("toe", s.toe);
+  s.ht = j->get_num("ht", s.ht);
 }
 
 // ---------------------------------------------------------------- pierna (IK de 2 huesos)
@@ -152,6 +185,7 @@ class Biped : public Animator {
     chest_ = bone_of(skel_, c, "chest");
     head_ = bone_of(skel_, c, "head");
     build_ = c.get_num("build", 1.0);
+    foot_k_ = c.get_num("foot", 1.0);
     const Json& lj = c.get("legs");
     for (size_t i = 0; i < lj.size(); i++) {
       const Json& lg = lj.at(i);
@@ -169,28 +203,33 @@ class Biped : public Animator {
     ah_ = fk[(size_t)legs_[0].foot].t[1];
     L_ = legs_[0].L1 + legs_[0].L2;
     hip_rest_ = fk[(size_t)pelvis_].t[1];
+    hipw_ = std::fabs(fk[(size_t)legs_[0].upper].t[0]);
     double leg_ratio = L_ / asset_.fit;
-    sf_ = std::fmin(1.2, std::fmax(0.7, leg_ratio / 0.25)) / std::sqrt(build_);
+    sf_ = std::fmin(1.25, std::fmax(0.7, leg_ratio / 0.21)) / std::sqrt(build_);
     // marchas (datos): valores por defecto de la referencia, sobreescribibles desde animator.gaits
-    GaitSpec walk{0.6, 1.6, 0.15, 1.4, 0.975, 0.05, 1.0, kInf, 0.985, -1};
-    GaitSpec run{0.36, 2.8, 0.35, 2.0, 0.74, 0.12, 1.0, 0.22, 0.985, +1};
+    const double bob = 0.6 + 0.4 * build_;
+    GaitSpec walk{0.6, 1.6, 0.17, 1.4, 0.975, 0.05, 1.0, kInf, 0.985, -1, 10.0, 18.0, 1.0};
+    GaitSpec run{0.30, 2.8, 0.35, 2.0, 0.74, 0.12, 1.0, 0.22, 0.985, +1, 8.0, 18.0, 1.0};
     const Json* g = c.find("gaits");
     if (g) { override_spec(walk, g->find("walk")); override_spec(run, g->find("run")); }
-    gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_);
-    gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_);
+    gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_, bob, 0.07 * foot_k_, 0.038 * foot_k_, ah_);
+    gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_, 0.8 + 0.2 * build_, 0.07 * foot_k_, 0.038 * foot_k_, ah_);
   }
 
   Pose idle_pose(double phi) const {
     Pose p(skel_.size());
     double br = 0.5 - 0.5 * std::cos(2 * kPi * phi);
     double brl = 0.5 - 0.5 * std::cos(2 * kPi * (phi - 0.12));
-    p.o(chest_, 0.0, 0.8 * upp_ * br - 0.4 * upp_);
+    double sway = std::sin(2 * kPi * phi);
+    p.o(pelvis_, 0.18 * hipw_ * sway);
+    p.o(chest_, 0.0, 1.0 * upp_ * br - 0.5 * upp_);
     p.o(head_, 0.0, 0.5 * upp_ * (brl - br));
-    p.r(head_, 1.5 * (brl - 0.5));
+    p.r(head_, 1.5 * (brl - 0.5), 0.0, -1.0 * sway);
+    p.r(chest_, 0.8 * br, 0.0, 0.8 * sway);
     for (const Arm& a : arms_) {
       double sgn = a.side == "l" ? 1 : -1;
-      p.r(a.upper, 2.0 * brl, 0.0, sgn * (1.5 + 2.0 * brl));
-      p.r(a.lower, -4 - 3.0 * brl);
+      p.r(a.upper, 2.5 * brl, 0.0, sgn * (2.0 + 2.5 * brl));
+      p.r(a.lower, -5 - 4.0 * brl);
     }
     return p;
   }
@@ -200,15 +239,17 @@ class Biped : public Animator {
     const bool run = kind == 1;
     Pose p(skel_.size());
     double hy = g.hip_y(phi);
-    p.o(pelvis_, 0.0, hy - hip_rest_);
-    double lean = run ? 16.0 : 3.0;
-    double twist = run ? 10.0 : 5.0;
+    double c1 = std::cos(2 * kPi * (phi - g.beta / 2));
+    p.o(pelvis_, (run ? 0.12 : 0.25) * hipw_ * c1, hy - hip_rest_);
+    double lean = run ? 14.0 : 2.5;
+    double twist = run ? 12.0 : 6.0;
     double c2 = std::cos(2 * kPi * phi);
-    p.r(chest_, lean + (run ? 2.0 : 0.6) * std::cos(4 * kPi * (phi - g.beta / 2)) * (run ? 1 : -1), twist * c2,
-        (run ? 1.5 : 2.0) * c2);
-    p.r(head_, -lean * 0.75, -0.55 * twist * c2);
-    double A = run ? 52.0 : 26.0;
-    double b0 = run ? 78.0 : 10.0, b1 = run ? 14.0 : 16.0;
+    p.r(pelvis_, 0.0, -0.4 * twist * c2, -(run ? 1.5 : 2.5) * c1);
+    p.r(chest_, lean + (run ? 2.5 : 0.8) * std::cos(4 * kPi * (phi - g.beta / 2)) * (run ? 1 : -1), twist * c2,
+        (run ? 2.0 : 2.5) * c1);
+    p.r(head_, -lean * 0.8, -0.6 * twist * c2, -(run ? 1.0 : 1.5) * c1);
+    double A = run ? 62.0 : 32.0;
+    double b0 = run ? 80.0 : 12.0, b1 = run ? 20.0 : 20.0;
     double lag = 0.09;
     for (const Arm& a : arms_) {
       const Leg* opp = nullptr;
@@ -217,7 +258,7 @@ class Biped : public Animator {
       double ph = py_mod1(phi + opp->phase);
       double fwd = A * std::cos(2 * kPi * (ph - lag * 0.4));
       double bend = b0 + b1 * (0.5 + 0.5 * std::cos(2 * kPi * (ph - lag)));
-      p.r(a.upper, -fwd * 1.0 + (0), 0.0, (a.side == "l" ? 1 : -1) * (run ? 8 : 3));
+      p.r(a.upper, -fwd - (run ? 6.0 : 0.0), 0.0, (a.side == "l" ? 1 : -1) * (run ? 10 : 5));
       p.r(a.lower, -bend);
     }
     auto fk = skel_.fk(&p);
@@ -257,7 +298,7 @@ class Biped : public Animator {
  private:
   struct Arm { int upper, lower; std::string side; };
   int pelvis_, chest_, head_;
-  double build_, ah_, L_, hip_rest_, sf_;
+  double build_, foot_k_ = 1.0, hipw_ = 0.0, ah_, L_, hip_rest_, sf_;
   std::vector<Leg> legs_;
   std::vector<Arm> arms_;
   Gait gait_[2];
@@ -272,6 +313,7 @@ class Quadruped : public Animator {
     head_ = bone_opt(skel_, c, "head");
     neck_ = bone_opt(skel_, c, "neck");
     tail_ = bone_opt(skel_, c, "tail");
+    tail2_ = bone_opt(skel_, c, "tail2");
     build_ = c.get_num("build", 1.0);
     auto fk = skel_.fk(nullptr);
     const Json& lj = c.get("legs");
@@ -297,21 +339,24 @@ class Quadruped : public Animator {
     for (const auto& l : legs_) L_ = std::fmin(L_, l.first.L1 + l.first.L2);
     hip_rest_ = fk[(size_t)body_].t[1];
     sf_ = std::fmin(1.2, std::fmax(0.7, (L_ / asset_.fit) / 0.2)) / std::sqrt(build_);
-    GaitSpec walk{0.66, 1.7, 0.14, 1.2, 0.95, 0.03, 0.7, 0.1, 0.97, -1};
-    GaitSpec run{0.42, 3.0, 0.3, 1.8, 0.76, 0.1, 1.0, 0.2, 0.97, +1};
+    GaitSpec walk{0.66, 1.7, 0.14, 1.2, 0.95, 0.03, 0.7, 0.1, 0.97, -1, 10.0, 25.0, 0.0};
+    GaitSpec run{0.42, 3.0, 0.3, 1.8, 0.76, 0.1, 1.0, 0.2, 0.97, +1, 10.0, 25.0, 0.0};
     const Json* g = c.find("gaits");
     if (g) { override_spec(walk, g->find("walk")); override_spec(run, g->find("run")); }
-    gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_);
-    gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_);
+    gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_, 0.7 + 0.3 * build_);
+    gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_, 0.8 + 0.2 * build_);
   }
 
   Pose idle_pose(double phi) const {
     Pose p(skel_.size());
+    double s1 = std::sin(2 * kPi * (phi - 0.1));
     double br = 0.5 - 0.5 * std::cos(2 * kPi * phi);
-    p.o(body_, 0.0, 0.6 * upp_ * br - 0.3 * upp_);
-    if (neck_ >= 0) p.r(neck_, 2.0 * std::sin(2 * kPi * (phi - 0.1)));
-    if (head_ >= 0) p.r(head_, -1.5 * std::sin(2 * kPi * (phi - 0.1)), 3.0 * std::sin(2 * kPi * phi));
-    if (tail_ >= 0) p.r(tail_, -5, 12 * std::sin(2 * kPi * phi));
+    p.o(body_, 0.0, 0.7 * upp_ * br - 0.35 * upp_);
+    p.r(body_, 0.6 * s1);
+    if (neck_ >= 0) p.r(neck_, 2.5 * s1);
+    if (head_ >= 0) p.r(head_, -2.0 * s1, 4.0 * std::sin(2 * kPi * phi));
+    if (tail_ >= 0) p.r(tail_, 4, 14 * std::sin(2 * kPi * phi));
+    if (tail2_ >= 0) p.r(tail2_, 0.0, 20 * std::sin(2 * kPi * (phi - 0.15)));
     return p;
   }
 
@@ -321,10 +366,12 @@ class Quadruped : public Animator {
     Pose p(skel_.size());
     p.o(body_, 0.0, g.hip_y(phi) - hip_rest_);
     double a2 = 4 * kPi * (phi - g.beta / 2);
-    p.r(body_, (run ? 3.0 : 1.4) * std::sin(a2));
-    if (neck_ >= 0) p.r(neck_, (run ? 5.0 : 3.0) * std::sin(a2 + 1.0));
-    if (head_ >= 0) p.r(head_, -(run ? 4.0 : 2.0) * std::sin(a2 + 1.0));
-    if (tail_ >= 0) p.r(tail_, (run ? -25 : -8), (run ? 24 : 14) * std::sin(2 * kPi * phi));
+    p.r(body_, (run ? 3.5 : 1.6) * std::sin(a2));
+    if (neck_ >= 0) p.r(neck_, (run ? 7.0 : 4.0) * std::sin(a2 + 1.0));
+    if (head_ >= 0) p.r(head_, -(run ? 6.0 : 3.0) * std::sin(a2 + 1.0));
+    double sw = 2 * kPi * phi;
+    if (tail_ >= 0) p.r(tail_, (run ? 12 : 4), (run ? 22 : 12) * std::sin(sw));
+    if (tail2_ >= 0) p.r(tail2_, (run ? 8 : 3), (run ? 34 : 22) * std::sin(sw - 0.9));
     auto fk = skel_.fk(&p);
     for (const auto& lgs : legs_) {
       const Leg& lg = kind == 0 ? lgs.first : lgs.second;
@@ -363,7 +410,7 @@ class Quadruped : public Animator {
   }
 
  private:
-  int body_, head_, neck_, tail_;
+  int body_, head_, neck_, tail_, tail2_ = -1;
   double build_, ah_, L_, hip_rest_, sf_;
   std::vector<std::string> names_;
   std::vector<std::pair<Leg, Leg>> legs_;

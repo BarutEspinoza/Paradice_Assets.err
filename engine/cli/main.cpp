@@ -50,11 +50,12 @@ void usage() {
       "  pixmotor-cli render <asset.json|arquetipo> [opciones] --out DIR\n"
       "  pixmotor-cli variants <arquetipo> --count N --seed S [--sheets] [--cols N] --out DIR\n"
       "  pixmotor-cli preview <asset.json|arquetipo> [opciones] --out DIR      (hoja de contacto PNG; sin GIF)\n"
-      "  pixmotor-cli export-asset <arquetipo> [--seed S] --out asset.json\n"
+      "  pixmotor-cli export-asset <arquetipo> [--seed S] [--param K=V] --out asset.json\n"
+      "  pixmotor-cli schema <arquetipo>                                        (esquema de parámetros en JSON)\n"
       "  pixmotor-cli bench [arquetipo] [--count N] [--size PX]                (coste de render por frame, 1 hilo)\n"
       "  pixmotor-cli list                                                      (arquetipos y presets)\n\n"
       "Opciones de render/preview/variants:\n"
-      "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default  --seed S\n"
+      "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default|icon  --icon  --roll DEG  --seed S\n"
       "  --anim a,b|all  --frames ANIM=N (repetible)  --param K=V (repetible)  --mirror  --jobs N  --ss N\n"
       "  --outline selective|global|none  --no-shadow  --transition-frames N  --yaw-offset DEG\n"
       "  --ppu F  --fill F  --anchor X,Y  --name NOMBRE  --no-tres  --res-path res://  --contact");
@@ -62,7 +63,7 @@ void usage() {
 
 bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
-                            "--outline", "--transition-frames", "--yaw-offset", "--ppu", "--fill", "--anchor", "--out", "--name",
+                            "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
                             "--res-path", "--count", "--cols"};
   for (const char* s : v) if (k == s) return true;
   return false;
@@ -170,7 +171,7 @@ std::string join(const std::string& dir, const std::string& f) {
 
 SessionOptions session_options(const Args& a) {
   SessionOptions o;
-  o.preset = opt(a, "--preset", "default");
+  o.preset = flag(a, "--icon") ? "icon" : opt(a, "--preset", "default");
   o.view = opt(a, "--view");
   if (has(a, "--dirs")) o.ndirs = (int)to_long(opt(a, "--dirs"), "--dirs");
   if (has(a, "--size")) o.size = (int)to_long(opt(a, "--size"), "--size");
@@ -196,7 +197,8 @@ SessionOptions session_options(const Args& a) {
   }
   if (flag(a, "--no-shadow")) { o.has_shadow = true; o.shadow = false; }
   if (has(a, "--transition-frames")) o.transition_frames = (int)to_long(opt(a, "--transition-frames"), "--transition-frames");
-  if (has(a, "--yaw-offset")) o.yaw_offset = to_double(opt(a, "--yaw-offset"), "--yaw-offset");
+  if (has(a, "--yaw-offset")) { o.has_yaw = true; o.yaw_offset = to_double(opt(a, "--yaw-offset"), "--yaw-offset"); }
+  if (has(a, "--roll")) { o.has_roll = true; o.roll = to_double(opt(a, "--roll"), "--roll"); }
   if (has(a, "--ppu")) { o.has_ppu = true; o.ppu = to_double(opt(a, "--ppu"), "--ppu"); }
   if (has(a, "--fill")) o.fill = to_double(opt(a, "--fill"), "--fill");
   if (has(a, "--anchor")) {
@@ -396,6 +398,8 @@ int cmd_export_asset(const Args& a) {
   if (a.target.empty() || !archetype_exists(a.target)) die("export-asset espera un arquetipo válido");
   if (!has(a, "--out")) die("falta --out");
   Json params = has(a, "--seed") ? archetype_sample(a.target, to_seed(opt(a, "--seed"))) : Json::object();
+  const Json extra = params_json(a);
+  for (const auto& m : extra.members()) params.set(m.first, m.second);
   write_text(opt(a, "--out"), archetype_build(a.target, params).dump(1));
   std::printf("asset escrito en %s\n", opt(a, "--out").c_str());
   return 0;
@@ -411,6 +415,11 @@ int main(int argc, char** argv) {
     if (a.cmd == "variants") return cmd_variants(a);
     if (a.cmd == "export-asset") return cmd_export_asset(a);
     if (a.cmd == "bench") return cmd_bench(a);
+    if (a.cmd == "schema") {
+      if (a.target.empty() || !archetype_exists(a.target)) die("schema espera un arquetipo válido");
+      std::printf("%s\n", archetype_schema_text(a.target).c_str());
+      return 0;
+    }
     if (a.cmd == "list") {
       std::printf("arquetipos:");
       for (const auto& n : archetype_names()) std::printf(" %s", n.c_str());

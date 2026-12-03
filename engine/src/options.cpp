@@ -26,7 +26,7 @@ SessionOptions parse_options(const Json& j) {
   if (j.is_null()) return o;
   if (!j.is_object()) throw Error(E_ARG, "las opciones deben ser un objeto JSON");
   static const std::set<std::string> known = {"preset", "view", "dirs", "size", "fill", "ppu", "anchor", "ss", "outline",
-                                              "shadow", "yaw_offset", "light", "anims", "frames", "transition_frames",
+                                              "shadow", "yaw_offset", "roll", "light", "anims", "frames", "transition_frames",
                                               "mirror", "jobs"};
   for (const auto& m : j.members()) {
     const std::string& k = m.first;
@@ -53,7 +53,8 @@ SessionOptions parse_options(const Json& j) {
       else throw Error(E_ARG, "'outline' debe ser selective|global|none");
     }
     else if (k == "shadow") { o.has_shadow = true; o.shadow = v.as_bool(); }
-    else if (k == "yaw_offset") o.yaw_offset = v.num();
+    else if (k == "yaw_offset") { o.has_yaw = true; o.yaw_offset = v.num(); }
+    else if (k == "roll") { o.has_roll = true; o.roll = v.num(); }
     else if (k == "light") {
       if (!v.is_array() || v.size() != 3) throw Error(E_ARG, "'light' debe ser [x,y,z]");
       o.has_light = true;

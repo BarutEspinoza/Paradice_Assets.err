@@ -22,7 +22,7 @@ int main(void) {
   pm_buffer buf = {NULL, 0};
   CHECK(pm_api_version() == PM_API_VERSION);
   CHECK(strcmp(pm_version(), "1.0.0") == 0);
-  CHECK(pm_archetype_count() == 6);
+  CHECK(pm_archetype_count() == 7);
   CHECK(strcmp(pm_archetype_name(3), "humanoid") == 0);
 
   /* errores: devuelven códigos, nunca abortan */

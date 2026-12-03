@@ -14,8 +14,9 @@
  *  - Texto: UTF-8. Imágenes: RGBA de 8 bits, fila 0 arriba, sin premultiplicar.
  *
  * Opciones del renderer (cadena JSON, todas opcionales; claves desconocidas = error):
- *   "preset": "paradice" | "default"        "view": "rpg34"|"side"|"iso"|"top"| grados (número o cadena)
+ *   "preset": "paradice" | "default" | "icon"      "view": "rpg34"|"side"|"iso"|"top"| grados (número o cadena)
  *   "dirs": 1|4|8|N     "size": px del frame cuadrado   "fill": fracción del frame   "ppu": píxeles por unidad
+ *   "roll": grados (giro de cámara)         (preset "icon": 1 dirección, ~85 % del frame, sin sombra, ligero 3/4)
  *   "anchor": [x,y]     "ss": supersampling (1..16)     "outline": "selective"|"global"|"none"
  *   "shadow": bool      "yaw_offset": grados            "light": [x,y,z] relativa a la cámara
  *   "anims": ["walk","idle",...] | "all"    "frames": {"walk": 8, ...}    "transition_frames": n
@@ -92,6 +93,10 @@ PM_API const char* pm_archetype_name(size_t index);
 PM_API pm_status pm_archetype_sample_json(const char* name, uint64_t seed, pm_buffer* out);
 /* Asset completo (JSON) a partir de parámetros parciales (params_json puede ser NULL). */
 PM_API pm_status pm_archetype_build_json(const char* name, const char* params_json, pm_buffer* out);
+/* Esquema de parámetros del arquetipo (JSON UTF-8): lista de {id, label_es, type: "float"|"int"|"bool"|"enum", min, max,
+ * step, default, options: [{id, label_es}], group}. Idéntico byte a byte a `python -m generator schema <arquetipo>`.
+ * Los valores de params_json de pm_archetype_build_json / pm_model_from_archetype se acotan a estos rangos (clamp). */
+PM_API pm_status pm_archetype_schema(const char* name, pm_buffer* out);
 /* Semilla de la variante i de una tanda: base*1000 + i (convención de `variants`). */
 PM_API uint64_t pm_variant_seed(uint64_t base_seed, uint32_t index);
 

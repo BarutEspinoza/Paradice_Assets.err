@@ -39,9 +39,26 @@ def fingerprint(obj):
     return [st["n"], st["s"], repr(st["sum"]), st["len"], len(obj["parts"]), len(obj["bones"]), len(obj["materials"])]
 
 
-out = {"samples": {}, "fingerprints": {}}
+def extremes(name):
+    """Huellas de assets con cada parámetro numérico en su mínimo, máximo y fuera de rango, y cada opción de enum."""
+    from generator import schema
+    res = []
+    for s in schema.schema(name):
+        if s["type"] in ("float", "int"):
+            vals = [s["min"], s["max"], s["max"] + 5, s["min"] - 5]
+        elif s["type"] == "bool":
+            vals = [True, False]
+        else:
+            vals = [o["id"] for o in s["options"]] + ["__invalido__"]
+        for v in vals:
+            res.append([s["id"], v, fingerprint(A.build(name, {s["id"]: v}))])
+    return res
+
+
+out = {"samples": {}, "fingerprints": {}, "extremes": {}}
 for name in A.names():
     out["samples"][name] = {str(s): A.sample(name, s) for s in SEEDS}
+    out["extremes"][name] = extremes(name)
     out["fingerprints"][name] = {str(s): fingerprint(A.build(name, A.sample(name, s))) for s in FP_SEEDS}
 dest = os.path.join(ROOT, "engine", "tests", "data", "prng_extended.json")
 with open(dest, "w", encoding="utf-8") as f:

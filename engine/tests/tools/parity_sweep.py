@@ -19,8 +19,62 @@ import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-ARCH = ["humanoid", "pig", "dog", "cat", "tree", "chair"]
+ARCH = ["humanoid", "pig", "dog", "cat", "tree", "chair", "item"]
+ITEMS = ["sword", "axe", "potion", "chest", "coin", "shield", "bow"]
 VIEWS = ["rpg34", "side", "iso", "top", "25", "60", "90"]
+
+
+def random_params(rng, arch):
+    """Parámetros del esquema (incluye extremos y valores fuera de rango que deben recortarse)."""
+    ps = []
+
+    def f(k, lo, hi):
+        if rng.random() < 0.3:
+            ps.append(f"{k}={rng.choice([lo, hi, lo - 0.7, hi + 0.9])}")
+        else:
+            ps.append(f"{k}={rng.uniform(lo, hi):.3f}")
+
+    def pick(k, opts):
+        ps.append(f"{k}={rng.choice(opts)}")
+
+    if arch == "humanoid":
+        for k, lo, hi in (("height", 0.8, 1.25), ("build", 0.7, 1.4), ("muscle", 0, 1), ("belly", 0, 1),
+                          ("shoulders", 0.8, 1.3), ("torso_len", 0.8, 1.2), ("legs", 0.8, 1.3), ("arm_len", 0.8, 1.2),
+                          ("hand", 0.7, 1.4), ("foot", 0.7, 1.6), ("head", 0.8, 1.3), ("neck", 0.5, 1.5)):
+            if rng.random() < 0.35:
+                f(k, lo, hi)
+        if rng.random() < 0.5:
+            pick("hat", ["none", "straw", "hood", "cap"])
+        if rng.random() < 0.4:
+            pick("hair_style", ["short", "long", "bald"])
+        if rng.random() < 0.3:
+            pick("backpack", ["true", "false"])
+        if rng.random() < 0.3:
+            pick("beard", ["true", "false"])
+    elif arch in ("pig", "dog", "cat"):
+        for k, lo, hi in (("size", 0.6, 1.4), ("fat", 0.6, 1.5), ("body_len", 0.8, 1.3), ("leg_len", 0.7, 1.4),
+                          ("head", 0.8, 1.3), ("snout_len", 0.5, 1.5), ("ear_size", 0.6, 1.5), ("tail_len", 0.4, 1.6)):
+            if rng.random() < 0.35:
+                f(k, lo, hi)
+        if rng.random() < 0.4:
+            pick("ears", ["floppy", "pointed", "small"])
+    elif arch == "tree":
+        for k, lo, hi in (("height", 0.7, 1.4), ("trunk_width", 0.6, 1.5), ("lean", -1, 1), ("canopy", 0.6, 1.5),
+                          ("blobs", 3, 8), ("wind", 0, 2.5)):
+            if rng.random() < 0.4:
+                f(k, lo, hi)
+        if rng.random() < 0.4:
+            pick("canopy_shape", ["round", "oval", "wide", "cone"])
+    elif arch == "item":
+        pick("kind", ITEMS)
+        for k, lo, hi in (("size", 0.7, 1.3), ("length", 0.7, 1.4), ("width", 0.7, 1.4)):
+            if rng.random() < 0.5:
+                f(k, lo, hi)
+        if rng.random() < 0.5:
+            ps.append(f"style={rng.randint(0, 3)}")
+        if rng.random() < 0.4:
+            pick("metal", ["metal", "iron", "bronze", "gold"])
+    return ps or None
 
 
 def make_config(rng):
@@ -34,13 +88,12 @@ def make_config(rng):
            "tframes": rng.choice([None, None, 2, 4]), "ss": rng.choice([None, None, 2, 3]),
            "fill": rng.choice([None, None, 0.6, 0.9]), "anchor": rng.choice([None, None, "10.5,20"]),
            "ppu": rng.choice([None, None, None, 18.25]), "param": None}
-    if a == "humanoid":
-        cfg["param"] = rng.choice([None, "hat=straw", "hat=hood", "hat=cap", "hair_style=long", "backpack=true", "beard=true",
-                                   "height=1.3", "build=1.4"])
-    elif a in ("pig", "dog", "cat"):
-        cfg["param"] = rng.choice([None, "ears=floppy", "ears=pointed", "fat=1.35", "size=0.7"])
-    elif a == "tree":
-        cfg["param"] = rng.choice([None, "blobs=5", "wind=2.0", "width=1.3"])
+    cfg["param"] = random_params(rng, a)
+    cfg["icon"] = False
+    if a == "item":
+        cfg["icon"] = rng.random() < 0.75
+        cfg["anim"] = "idle"
+        cfg["frames"] = None
     if cfg["anim"] != "all" and a in ("tree", "chair"):
         cfg["anim"] = "idle"
     if cfg["frames"] and a in ("tree", "chair"):
@@ -76,8 +129,10 @@ def args_for(cfg):
         a += ["--anchor", cfg["anchor"]]
     if cfg.get("ppu"):
         a += ["--ppu", str(cfg["ppu"])]
-    if cfg.get("param"):
-        a += ["--param", cfg["param"]]
+    if cfg.get("icon"):
+        a += ["--icon"]
+    for p in cfg.get("param") or []:
+        a += ["--param", p]
     return a
 
 

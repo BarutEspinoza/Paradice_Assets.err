@@ -29,7 +29,11 @@ std::vector<std::string> archetype_names();            // ordenados alfabéticam
 bool archetype_exists(const std::string& name);
 // PCG32(seed, stream=fnv1a64(nombre)) + 8 salidas descartadas, y muestreo de parámetros.
 Json archetype_sample(const std::string& name, uint64_t seed);
-Json archetype_defaults(const std::string& name);
+Json archetype_defaults(const std::string& name);     // valores por defecto (del esquema)
+// Esquema de parámetros (JSON canónico idéntico a `python -m generator schema <arq>`).
+std::string archetype_schema_text(const std::string& name);
+// Parámetros completos y acotados: faltantes = defecto, números fuera de rango = clamp, enum inválido = defecto.
+Json archetype_normalize(const std::string& name, const Json& params);
 // params (parcial) + valores por defecto -> asset (JSON listo para Asset)
 Json archetype_build(const std::string& name, const Json& params);
 

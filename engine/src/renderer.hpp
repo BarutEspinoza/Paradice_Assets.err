@@ -33,6 +33,9 @@ struct RenderConfig {
   int shadow_core[4] = {52, 48, 60, 96};
   int shadow_edge[4] = {52, 48, 60, 52};
   double yaw_offset = 0.0;
+  bool fit_bounds = false;       // true: ppu y pivote encajan la caja proyectada del modelo (iconos)
+  bool has_roll = false;         // false: roll = asset.icon_roll en modo bounds, 0 si no
+  double roll = 0.0;             // giro de cámara alrededor del eje de visión (grados)
 };
 
 struct Camera {
@@ -41,7 +44,7 @@ struct Camera {
   double ppu = 1, ax = 0, ay = 0;
   int size = 32, ss = 4;
   Camera() = default;
-  Camera(double azimuth_deg, double pitch_deg, double ppu, int size, double ax, double ay, int ss);
+  Camera(double azimuth_deg, double pitch_deg, double ppu, int size, double ax, double ay, int ss, double roll_deg = 0.0);
   void project(const V3& p, double& px, double& py) const;
   V3 light_world(const double lc[3]) const;
 };

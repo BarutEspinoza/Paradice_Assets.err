@@ -132,6 +132,12 @@ pm_status pm_archetype_build_json(const char* name, const char* params_json, pm_
   return put_text(out, pm::archetype_build(name, params).dump(1));
   PM_END
 }
+pm_status pm_archetype_schema(const char* name, pm_buffer* out) {
+  PM_BEGIN
+  if (!name) return fail(PM_ERR_INVALID_ARG, "nombre nulo");
+  return put_text(out, pm::archetype_schema_text(name));
+  PM_END
+}
 uint64_t pm_variant_seed(uint64_t base, uint32_t index) { return base * 1000ULL + index; }
 
 pm_status pm_model_from_json(const char* json, size_t len, pm_model** out) {

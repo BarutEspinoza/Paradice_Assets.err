@@ -1,5 +1,6 @@
 // © 2026 Byleem Codex.
 // Rampas de color (sombra -> base -> luz -> brillo) y familias. Datos idénticos a generator/palette.py.
+#include <algorithm>
 #include "palette.hpp"
 #include <cstdlib>
 
@@ -31,10 +32,10 @@ const std::vector<RampDef>& ramp_defs() {
     {"pants_brown", {"#33221a", "#503a2a", "#6e5238", "#8d6d4c"}},
     {"pants_blue", {"#1c2540", "#2d3d6a", "#44588e", "#6a80b4"}},
     {"pants_grey", {"#2b2830", "#46434c", "#656169", "#88838a"}},
-    {"pig_pink", {"#b86a6a", "#e39a94", "#f4bdb2", "#fddbd0"}},
-    {"pig_pale", {"#c48a80", "#ecb5a8", "#f8d2c4", "#fff0e6"}},
-    {"pig_dark", {"#4f3030", "#7a4a46", "#9b6660", "#be8a80"}},
-    {"snout", {"#8f4a50", "#bd6a70", "#d98a8a", "#eeb0a8"}},
+    {"pig_pink", {"#9a5f63", "#d68981", "#f09a8c", "#ffc3b4"}},
+    {"pig_pale", {"#b27a78", "#e8a898", "#f6c8b8", "#ffe8dc"}},
+    {"pig_dark", {"#4a2c32", "#7a4a4c", "#9b6660", "#be8a80"}},
+    {"snout", {"#8a4252", "#c8687a", "#e892a0", "#fcc4c8"}},
     {"fur_brown", {"#4a2c1a", "#7a4c2c", "#a56f42", "#cf9b66"}},
     {"fur_black", {"#1a1620", "#2c2733", "#433c4a", "#665e6c"}},
     {"fur_grey", {"#494650", "#716e78", "#98959e", "#c0bdc4"}},
@@ -51,7 +52,11 @@ const std::vector<RampDef>& ramp_defs() {
     {"leaf_dark", {"#17301e", "#245028", "#367a34", "#5ea84c"}},
     {"leaf_autumn", {"#6e2410", "#a8481c", "#d27a2a", "#eeae48"}},
     {"stone", {"#3c3a44", "#5e5c68", "#827f8c", "#aaa7b2"}},
-    {"metal", {"#34343e", "#5c5e6c", "#8c90a0", "#c4c8d4"}},
+    {"metal", {"#4a4e60", "#7e849a", "#b8c0d4", "#f2f6ff"}},
+    {"iron", {"#34343e", "#5c5e6c", "#8c90a0", "#c4c8d4"}},
+    {"bronze", {"#5a3418", "#9a5e2a", "#cf8a3e", "#f0b866"}},
+    {"gold", {"#8a5a10", "#d09a1c", "#f2c93a", "#fff0a0"}},
+    {"glass", {"#6a88a0", "#9cc0d6", "#c8e4f0", "#f4fcff"}},
     {"cushion", {"#5a1f24", "#8a3238", "#b4505a", "#d87a80"}},
     {"eye", {"#1a1218"}},
     {"white", {"#e8e2dc"}},
@@ -69,6 +74,7 @@ const std::vector<FamDef>& fam_defs() {
     {"fur", {"fur_brown", "fur_black", "fur_grey", "fur_cream", "fur_orange", "fur_white"}},
     {"leaf", {"leaf_green", "leaf_dark", "leaf_autumn"}},
     {"feather", {"feather_red", "feather_blue", "fur_orange"}},
+    {"metal", {"metal", "iron", "bronze", "gold"}},
   };
   return d;
 }
@@ -141,8 +147,10 @@ std::vector<Rgb> ramp_colors(const Json& spec) {
 }
 
 Rgb outline_of(const std::vector<Rgb>& ramp) {
-  const double k = 0.55;
   const Rgb& r = ramp[0];
+  const Rgb& l = ramp[std::min((size_t)2, ramp.size() - 1)];
+  const double lum = (0.299 * l.v[0] + 0.587 * l.v[1] + 0.114 * l.v[2]) / 255.0;
+  const double k = 0.62 - 0.30 * lum;
   return Rgb{{(int)(r.v[0] * (1 - k) + kDefaultOutline.v[0] * k),
               (int)(r.v[1] * (1 - k) + kDefaultOutline.v[1] * k),
               (int)(r.v[2] * (1 - k) + kDefaultOutline.v[2] * k)}};
