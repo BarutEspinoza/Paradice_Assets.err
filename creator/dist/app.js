@@ -444,7 +444,17 @@
   }
 
   // ------------------------------------------------------------------ archivos: JSON, guardados locales
-  function download(blob, filename) {
+  // Dentro del visor de Claude las descargas normales se bloquean: se usa su capacidad "downloads" si existe.
+  let hostDl = null;
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then((d) => { hostDl = d; }).catch(() => {});
+  }
+  async function download(blob, filename) {
+    if (hostDl) {
+      try { await hostDl.save({ filename, data: blob }); }
+      catch (e) { toast('La descarga se canceló o no está permitida aquí.', true); }
+      return;
+    }
     const a = el('a', { href: URL.createObjectURL(blob), download: filename });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
