@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # © 2026 Byleem Codex.
 """Genera catalog/out_demo/tiles/: mapas de ejemplo por bioma, castillo en sus 4 estados, aldea a 16/32/64,
-atlas de autotile, hoja de piezas de muro y GIF del agua.
+atlas de autotile, hoja de piezas de muro, GIF del agua, hojas de entradas (tipos nuevos) y tira de musgo.
 
 Uso: python3 catalog/make_tiles_demo.py [--cli build/pixmotor-cli]
 Solo usa el CLI del motor (no requiere Pillow).
@@ -35,6 +35,14 @@ def main():
     run(cli, "tiles", "render", "liquid.water", "--size", "32", "--scale", "4", "--gif", "--out", f"{OUT}/agua.png")
     os.replace(f"{OUT}/agua.png.gif", f"{OUT}/agua.gif")
     os.remove(f"{OUT}/agua.png")
+    # tipos nuevos de receta (tejados, acantilados, escaleras, puentes, vallas, vías, calcomanías...): hojas etiquetadas de las entradas
+    for cat in ("tejados", "elevacion", "muros", "rieles", "decals", "cultivo", "caminos", "parejas"):
+        run(cli, "tiles", "entries", "sheet", cat, "--size", "16", "--scale", "3", "--out", f"{OUT}/entradas_{cat}.png")
+    run(cli, "tiles", "entries", "sheet", "suelos", "--size", "32", "--scale", "2", "--out", f"{OUT}/entradas_suelos_32.png")
+    # musgo: 0 / 0.5 / 1 en muro y suelo (antes de musgo, "juntas y base", "denso")
+    for m in ("0", "0.5", "1"):
+        run(cli, "tiles", "wall", "wall.castle", "--height", "2", "--size", "16", "--scale", "3", "--param", f"moss={m}", "--out", f"{OUT}/musgo_muro_{m}.png")
+        run(cli, "tiles", "render", "floor.flagstone", "--size", "16", "--scale", "8", "--param", f"moss={m}", "--out", f"{OUT}/musgo_suelo_{m}.png")
 
 
 if __name__ == "__main__":
