@@ -1,0 +1,73 @@
+[
+ {
+  "id": "chair_wood",
+  "recipe": "furniture.chair",
+  "label_es": "Silla de madera",
+  "params": {},
+  "variation": {
+   "width": 0.1,
+   "back_height": 0.2,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "chair_cushion",
+  "recipe": "furniture.chair",
+  "label_es": "Silla con cojín",
+  "params": {
+   "cushion": true,
+   "cloth": "cloth_blue",
+   "wood": "wood_light"
+  },
+  "variation": {
+   "cloth": 0.5
+  }
+ },
+ {
+  "id": "stool",
+  "recipe": "furniture.chair",
+  "label_es": "Taburete",
+  "params": {
+   "back": false,
+   "width": 0.8,
+   "seat_height": 1.1
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "armchair_red",
+  "recipe": "furniture.armchair",
+  "label_es": "Sillón rojo",
+  "params": {},
+  "variation": {
+   "width": 0.1,
+   "cloth": 0.4
+  }
+ },
+ {
+  "id": "sofa_green",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá verde",
+  "params": {
+   "cloth": "cloth_green",
+   "wood": "wood_light"
+  },
+  "variation": {
+   "seats": 0.0
+  }
+ },
+ {
+  "id": "sofa_big",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá de tres plazas",
+  "params": {
+   "seats": 3,
+   "cloth": "cloth_ochre"
+  },
+  "variation": {
+   "cloth": 0.5
+  }
+ }
+]

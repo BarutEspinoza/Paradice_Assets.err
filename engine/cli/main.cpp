@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <functional>
 #include <map>
 #include <sstream>
 #include <string>
@@ -16,6 +17,7 @@
 #endif
 #include "../include/pixmotor.h"
 #include "archetypes.hpp"
+#include "catalog.hpp"
 #include "export.hpp"
 #include "options.hpp"
 #include "session.hpp"
@@ -34,7 +36,7 @@ namespace {
 struct Args {
   std::string cmd, target;
   std::map<std::string, std::string> opt;
-  std::vector<std::string> frames, params;
+  std::vector<std::string> frames, params, pos;
   std::map<std::string, bool> flag;
 };
 
@@ -53,7 +55,15 @@ void usage() {
       "  pixmotor-cli export-asset <arquetipo> [--seed S] [--param K=V] --out asset.json\n"
       "  pixmotor-cli schema <arquetipo>                                        (esquema de parámetros en JSON)\n"
       "  pixmotor-cli bench [arquetipo] [--count N] [--size PX]                (coste de render por frame, 1 hilo)\n"
-      "  pixmotor-cli list                                                      (arquetipos y presets)\n\n"
+      "  pixmotor-cli list                                                      (arquetipos y presets)\n"
+      "  pixmotor-cli sizes <arquetipo[,arquetipo...]> [--seed S] --out FILE    (hoja 16/32/64 px lado a lado)\n"
+      "  pixmotor-cli catalog list|render|sheet|validate|export ...             (catálogo de recetas; ver catalog/README.md)\n"
+      "      catalog list [--category C]\n"
+      "      catalog render <entrada> [--seed S] [--anim a,b] [--view V] [--dirs N] [--size PX] [--icon] [--param K=V] --out DIR\n"
+      "      catalog sheet <categoría> [--sizes 16,32,64] [--seed S] [--cols N] --out FILE.png\n"
+      "      catalog validate                                                   (construye y renderiza todo a 16/32/64 px)\n"
+      "      catalog export <dir> [--variants N] [--dirs N] [--size PX] [--view V]\n"
+      "      (todas aceptan --catalog DIR; por defecto $PIXMOTOR_CATALOG o ./catalog)\n\n"
       "Opciones de render/preview/variants:\n"
       "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default|icon  --icon  --roll DEG  --seed S\n"
       "  --anim a,b|all  --frames ANIM=N (repetible)  --param K=V (repetible)  --mirror  --jobs N  --ss N\n"
@@ -64,7 +74,7 @@ void usage() {
 bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
-                            "--res-path", "--count", "--cols"};
+                            "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -85,10 +95,10 @@ Args parse_args(int argc, char** argv) {
       } else {
         a.flag[k] = true;
       }
-    } else if (a.target.empty()) {
-      a.target = k;
     } else {
-      die("argumento inesperado: " + k);
+      a.pos.push_back(k);
+      if (a.target.empty()) a.target = k;
+      else if (a.cmd != "catalog" && a.pos.size() > 1) die("argumento inesperado: " + k);
     }
   }
   return a;
@@ -405,6 +415,196 @@ int cmd_export_asset(const Args& a) {
   return 0;
 }
 
+
+// ---------------------------------------------------------------- catálogo
+Catalog load_catalog(const Args& a) {
+  Catalog c;
+  std::string dir = opt(a, "--catalog");
+  if (dir.empty()) { const char* e = std::getenv("PIXMOTOR_CATALOG"); dir = e ? e : "catalog"; }
+  c.load_dir(dir);
+  return c;
+}
+
+std::string safe_path(const std::string& cat) { return cat.empty() ? "sin_categoria" : cat; }
+
+// Primer frame (clip 0, dirección 0) de un asset a un tamaño dado.
+Image first_frame(const std::shared_ptr<Asset>& asset, int size, const char* preset = "default") {
+  SessionOptions so;
+  so.preset = preset;
+  so.ndirs = 8;   // las hojas muestran la dirección 1 (down_right): un 3/4 que lee mejor los muebles
+  so.size = size;
+  Session s(asset, false, 0, so);
+  Scratch sc;
+  Image im;
+  im.w = im.h = size;
+  im.rgba.resize((size_t)size * (size_t)size * 4);
+  s.render_frame(0, 0, 1, sc, im.rgba.data());
+  return im;
+}
+
+const uint8_t kTextCol[4] = {240, 236, 220, 255};
+
+// Hoja de contacto: una celda por entrada (o por tamaño), con índice y etiqueta.
+Image labeled_sheet(const std::vector<std::vector<Image>>& cells, const std::vector<std::string>& labels, int cols, const std::vector<int>& sizes) {
+  const int cellh = 128 + 14, pad = 4;
+  int cw = 0;
+  for (int s : sizes) cw += (s <= 16 ? 8 : (s <= 32 ? 4 : 2)) * s + pad;
+  cw = std::max(cw, 136);
+  const int rows = ((int)cells.size() + cols - 1) / cols;
+  Image img;
+  img.w = cols * cw + pad;
+  img.h = rows * (cellh + pad) + pad;
+  img.rgba.resize((size_t)img.w * (size_t)img.h * 4);
+  for (size_t i = 0; i < (size_t)img.w * (size_t)img.h; i++) { img.rgba[i * 4] = 70; img.rgba[i * 4 + 1] = 92; img.rgba[i * 4 + 2] = 62; img.rgba[i * 4 + 3] = 255; }
+  for (size_t i = 0; i < cells.size(); i++) {
+    int x = pad + ((int)i % cols) * cw, y = pad + ((int)i / cols) * (cellh + pad);
+    for (size_t k = 0; k < cells[i].size(); k++) {
+      const int sc = cells[i][k].w <= 16 ? 8 : (cells[i][k].w <= 32 ? 4 : 2);
+      Image b = scaled_on_bg(cells[i][k], sc);
+      for (int yy = 0; yy < b.h; yy++)
+        std::memcpy(&img.rgba[((size_t)(y + yy) * (size_t)img.w + (size_t)x) * 4], &b.rgba[(size_t)yy * (size_t)b.w * 4], (size_t)b.w * 4);
+      x += b.w + pad;
+    }
+    x = pad + ((int)i % cols) * cw;
+    draw_text(img, x + 1, y + 130, 2, std::to_string(i) + " " + labels[i].substr(0, std::max<size_t>(4, (size_t)(cw / 8) - 4)), kTextCol);
+  }
+  return img;
+}
+
+std::vector<int> parse_sizes(const std::string& s, int dflt) {
+  std::vector<int> v;
+  std::string cur;
+  for (char c : s + ",") {
+    if (c == ',') { if (!cur.empty()) v.push_back((int)to_long(cur, "--sizes")); cur.clear(); } else cur += c;
+  }
+  if (v.empty()) v.push_back(dflt);
+  return v;
+}
+
+int cmd_sizes(const Args& a) {
+  if (a.target.empty()) die("sizes espera arquetipos separados por comas");
+  const std::vector<int> sizes = parse_sizes(opt(a, "--sizes", "16,32,64"), 32);
+  std::vector<std::vector<Image>> cells;
+  std::vector<std::string> labels;
+  std::string cur;
+  std::vector<std::string> names;
+  for (char c : a.target + ",") { if (c == ',') { if (!cur.empty()) names.push_back(cur); cur.clear(); } else cur += c; }
+  const bool hs = has(a, "--seed");
+  for (const std::string& n : names) {
+    std::shared_ptr<Asset> asset = asset_from_archetype(n, hs, hs ? to_seed(opt(a, "--seed")) : 0, params_json(a));
+    std::vector<Image> row;
+    for (int s : sizes) row.push_back(first_frame(asset, s, flag(a, "--icon") ? "icon" : "default"));
+    cells.push_back(row);
+    labels.push_back(n);
+  }
+  const std::string out = opt(a, "--out", "sizes.png");
+  write_png(out, labeled_sheet(cells, labels, (int)std::min<size_t>(cells.size(), 3), sizes));
+  std::printf("hoja de tamaños -> %s\n", out.c_str());
+  return 0;
+}
+
+int cmd_catalog(const Args& a) {
+  if (a.pos.empty()) die("catalog espera un subcomando: list, render, sheet, validate, export");
+  const std::string sub = a.pos[0];
+  const std::string arg = a.pos.size() > 1 ? a.pos[1] : "";
+  Catalog cat = load_catalog(a);
+  if (sub == "list") {
+    const std::string c = opt(a, "--category");
+    if (c.empty()) {
+      std::printf("categorías:\n");
+      std::function<void(const Json&, int)> walk = [&](const Json& arr, int d) {
+        for (const Json& n : arr.items()) {
+          std::printf("%*s%s  (%s, %lld)\n", d * 2 + 2, "", n.get("path").str().c_str(), n.get("label_es").str().c_str(), (long long)n.get("count").as_int());
+          walk(n.get("children"), d + 1);
+        }
+      };
+      const Json tree = cat.categories_json();
+      walk(tree, 0);
+    }
+    std::printf("entradas:\n");
+    const Json listing = cat.list_entries_json(c, true);
+    for (const Json& e : listing.items())
+      std::printf("  %-28s %-24s %-24s %s\n", e.get("id").str().c_str(), e.get("recipe").str().c_str(), e.get("category").str().c_str(), e.get("label_es").str().c_str());
+    return 0;
+  }
+  if (sub == "validate") {
+    ValidationReport r = cat.validate();
+    for (const auto& i : r.issues) std::printf("%s: %s: %s\n", i.warning ? "aviso" : "ERROR", i.where.c_str(), i.message.c_str());
+    const int per = r.entries + r.recipes > 0 ? 1 : 0;
+    (void)per;
+    std::printf("%d recetas, %d entradas, %d construcciones, %d renders, %d errores, %d avisos en %.2fs (%.2f ms por entrada)\n", r.recipes,
+                r.entries, r.builds, r.renders, r.errors(), r.warnings(), r.seconds, r.entries ? r.seconds * 1000.0 / r.entries : 0.0);
+    if (has(a, "--out")) write_text(opt(a, "--out"), r.to_json().dump(1));
+    return r.errors() ? 1 : 0;
+  }
+  const bool hs = has(a, "--seed");
+  const uint64_t seed = hs ? to_seed(opt(a, "--seed")) : 0;
+  if (sub == "render") {
+    if (arg.empty()) die("catalog render espera un id de entrada");
+    SessionOptions so = session_options(a);
+    const int px = so.size ? so.size : (so.preset == "icon" ? 32 : 32);
+    std::shared_ptr<Asset> asset = cat.build(arg, params_json(a), hs, seed, px);
+    Session s(asset, hs, seed, so);
+    FrameSet fs = s.render_all(so.jobs);
+    write_all(s, fs, opt(a, "--out", "out"), opt(a, "--name"), !flag(a, "--no-tres"), opt(a, "--res-path", "res://"));
+    write_png(join(opt(a, "--out", "out"), s.name + "_contact.png"), contact_sheet(s, fs, 3));
+    std::printf("%s: %zu animaciones, %zu direcciones -> %s\n", arg.c_str(), s.clip_count(), s.dirs.size(), opt(a, "--out", "out").c_str());
+    return 0;
+  }
+  if (sub == "sheet") {
+    const std::vector<int> sizes = parse_sizes(opt(a, "--sizes", "32"), 32);
+    std::vector<const CatalogEntry*> es = cat.entries_in(arg, true);
+    if (es.empty()) die("no hay entradas en la categoría '" + arg + "'");
+    std::vector<std::vector<Image>> cells;
+    std::vector<std::string> labels;
+    std::string legend;
+    for (size_t i = 0; i < es.size(); i++) {
+      std::vector<Image> row;
+      for (int s : sizes) row.push_back(first_frame(cat.build(es[i]->id, params_json(a), hs, seed, s), s));
+      cells.push_back(row);
+      labels.push_back(es[i]->id);
+      legend += std::to_string(i) + "\t" + es[i]->id + "\t" + es[i]->label_es + "\n";
+    }
+    std::string out = opt(a, "--out", "sheet.png");
+    const int cols = has(a, "--cols") ? (int)to_long(opt(a, "--cols"), "--cols") : (sizes.size() > 1 ? 2 : 6);
+    write_png(out, labeled_sheet(cells, labels, cols, sizes));
+    write_text(out + ".txt", legend);
+    std::printf("%zu entradas -> %s (índice en %s.txt)\n", es.size(), out.c_str(), out.c_str());
+    return 0;
+  }
+  if (sub == "export") {
+    if (arg.empty()) die("catalog export espera un directorio de salida");
+    const int variants = has(a, "--variants") ? (int)to_long(opt(a, "--variants"), "--variants") : 0;
+    SessionOptions so = session_options(a);
+    if (!has(a, "--dirs")) so.ndirs = 8;
+    const int px = so.size ? so.size : 32;
+    double t = now();
+    int n = 0;
+    Json index = Json::array();
+    for (const CatalogEntry& e : cat.entries()) {
+      for (int v = 0; v <= variants; v++) {
+        const std::string id = v ? e.id + "_v" + std::to_string(v) : e.id;
+        std::shared_ptr<Asset> asset = cat.build(e.id, Json::object(), v > 0, (uint64_t)v, px);
+        Session s(asset, v > 0, (uint64_t)v, so);
+        FrameSet fs = s.render_all(so.jobs);
+        std::string c = e.category;
+        if (c.empty()) c = cat.recipes().get(e.recipe).category;
+        const std::string dir = join(join(arg, safe_path(c)), id);
+        write_all(s, fs, dir, id, true, opt(a, "--res-path", "res://") + safe_path(c) + "/" + id + "/");
+        Json ie = Json::object();
+        ie.set("id", id); ie.set("entry", e.id); ie.set("category", c); ie.set("label_es", e.label_es);
+        ie.set("seed", v); ie.set("dir", safe_path(c) + "/" + id);
+        index.push(ie);
+        n++;
+      }
+    }
+    write_text(join(arg, "index.json"), index.dump(1));
+    std::printf("%d objetos exportados en %.2fs -> %s\n", n, now() - t, arg.c_str());
+    return 0;
+  }
+  die("subcomando de catalog desconocido: " + sub);
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -415,6 +615,8 @@ int main(int argc, char** argv) {
     if (a.cmd == "variants") return cmd_variants(a);
     if (a.cmd == "export-asset") return cmd_export_asset(a);
     if (a.cmd == "bench") return cmd_bench(a);
+    if (a.cmd == "catalog") return cmd_catalog(a);
+    if (a.cmd == "sizes") return cmd_sizes(a);
     if (a.cmd == "schema") {
       if (a.target.empty() || !archetype_exists(a.target)) die("schema espera un arquetipo válido");
       std::printf("%s\n", archetype_schema_text(a.target).c_str());

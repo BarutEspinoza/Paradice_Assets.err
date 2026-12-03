@@ -1,0 +1,28 @@
+{
+  "id": "light.lantern", "label_es": "Farol", "category": "iluminacion", "tags": ["luz", "farol", "fuego"],
+  "params": [
+    {"id": "height", "label_es": "Altura", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "metal", "label_es": "Metal", "type": "enum", "options": [{"id": "iron", "label_es": "Hierro"}, {"id": "bronze", "label_es": "Bronce"}, {"id": "gold", "label_es": "Oro"}], "default": "iron", "group": "material"},
+    {"id": "glow", "label_es": "Brillo de la llama", "type": "float", "min": 0.5, "max": 1.6, "step": 0.01, "default": 1.0, "group": "llama"},
+    {"id": "hanging", "label_es": "Con asa", "type": "bool", "default": true, "group": "forma"}
+  ],
+  "vars": {"H": "0.2*height"},
+  "fit": 0.5,
+  "bones": {"root": {}, "body": {"parent": "root", "pos": [0, 0, 0]}, "flame": {"parent": "body", "pos": [0, "H*0.5", 0]}},
+  "parts": [
+    {"id": "base", "bone": "body", "shape": "box", "pos": [0, 0.012, 0], "size": [0.07, 0.012, 0.07], "material": "metal"},
+    {"id": "posts", "bone": "body", "shape": "box", "pos": [0.062, "H*0.5+0.012", 0.062], "size": [0.008, "H*0.5", 0.008], "material": "metal", "mirror": "xz"},
+    {"id": "glass_back", "bone": "body", "shape": "box", "pos": [0, "H*0.5+0.012", -0.058], "size": [0.054, "H*0.45", 0.004], "material": "glass"},
+    {"id": "top", "bone": "body", "shape": "frustum", "from": [0, "H+0.02", 0], "to": [0, "H+0.07", 0], "radius": 0.09, "radius2": 0.03, "material": "metal"},
+    {"id": "ring", "if": "hanging", "bone": "body", "shape": "capsule", "from": [0, "H+0.07", 0], "to": [0, "H+0.12", 0], "radius": 0.01, "material": "metal"},
+    {"id": "flame_o", "bone": "flame", "shape": "ellipsoid", "pos": [0, 0.01, 0], "size": ["0.03*glow", "0.05*glow", "0.03*glow"], "material": "flame"},
+    {"id": "flame_c", "bone": "flame", "shape": "ellipsoid", "pos": [0, 0.0, 0.015], "size": ["0.016*glow", "0.03*glow", "0.016*glow"], "material": "flame_core"}
+  ],
+  "materials": {"metal": {"ramp": "$metal"}, "glass": {"ramp": "glass"},
+    "flame": {"ramp": ["#c0402a", "#e8802e", "#f6b43c", "#ffe27a"], "keep": true, "outline": "#7a2a1a"},
+    "flame_core": {"ramp": ["#f6b43c", "#ffe27a", "#fff2b8", "#fffbe0"], "keep": true, "outline": false}},
+  "animations": [
+    {"name": "idle", "animator": "flicker", "params": {"bones": ["flame"], "amp": 0.14, "lean": 3, "shift": ["flame", "flame_core"]}, "frames": 8, "fps": 8},
+    {"name": "swing", "animator": "bob", "params": {"bones": ["body"], "amp": 0.0, "roll": 4, "freq": 1}, "frames": 8, "fps": 6}
+  ]
+}

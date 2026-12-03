@@ -58,6 +58,8 @@ const std::vector<RampDef>& ramp_defs() {
     {"gold", {"#8a5a10", "#d09a1c", "#f2c93a", "#fff0a0"}},
     {"glass", {"#6a88a0", "#9cc0d6", "#c8e4f0", "#f4fcff"}},
     {"cushion", {"#5a1f24", "#8a3238", "#b4505a", "#d87a80"}},
+    {"moss", {"#22381c", "#3a5c28", "#5a8a36", "#8cb450"}},
+    {"dirt", {"#241a14", "#3a2a1e", "#52402c", "#6e5a40"}},
     {"eye", {"#1a1218"}},
     {"white", {"#e8e2dc"}},
     {"ink", {"#2a1e24"}},

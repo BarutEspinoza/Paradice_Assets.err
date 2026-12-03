@@ -1,0 +1,48 @@
+[
+{
+  "id": "container.crate", "label_es": "Caja de madera", "category": "contenedores", "tags": ["caja", "contenedor", "rompible"],
+  "params": [
+    {"id": "size", "label_es": "Tamaño", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}, {"id": "bark", "label_es": "Corteza"}], "default": "wood_light", "group": "material"}
+  ],
+  "vars": {"s": "0.12*size"},
+  "bones": {"root": {}},
+  "parts": [
+    {"id": "body", "bone": "root", "shape": "box", "pos": [0, "s", 0], "size": ["s", "s", "s"], "round": 0.006, "material": "wood"},
+    {"id": "frame", "bone": "root", "shape": "box", "pos": ["s*0.9", "s", "s*0.9"], "size": ["s*0.14", "s+0.004", "s*0.14"], "material": "wood2", "mirror": "xz"},
+    {"id": "band_top", "bone": "root", "shape": "box", "pos": [0, "s*1.84", 0], "size": ["s+0.004", "s*0.16", "s+0.004"], "material": "wood2"},
+    {"id": "band_bot", "bone": "root", "shape": "box", "pos": [0, "s*0.16", 0], "size": ["s+0.004", "s*0.16", "s+0.004"], "material": "wood2"},
+    {"id": "brace", "bone": "root", "shape": "box", "pos": [0, "s", "s+0.002"], "size": ["s*0.8", "s*0.1", 0.006], "rot": [0, 0, 40], "material": "wood2"}
+  ],
+  "materials": {"wood": {"ramp": "$wood"}, "wood2": {"ramp": "wood"}},
+  "animations": [
+    {"name": "idle", "animator": "static"},
+    {"name": "hit", "animator": "shake", "params": {"amp": 4, "shift": 0.012, "cycles": 3}, "frames": 6, "fps": 14},
+    {"name": "cracking", "animator": "crack", "params": {"max": 1}, "frames": 4, "fps": 4},
+    {"name": "break", "animator": "shatter", "params": {"chunks": 10, "debris": 18}, "frames": 10, "fps": 12}
+  ]
+},
+{
+  "id": "container.barrel", "label_es": "Barril", "category": "contenedores", "tags": ["barril", "contenedor", "rompible"],
+  "params": [
+    {"id": "height", "label_es": "Altura", "type": "float", "min": 0.6, "max": 1.5, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}], "default": "wood", "group": "material"},
+    {"id": "metal", "label_es": "Aros", "type": "enum", "options": [{"id": "iron", "label_es": "Hierro"}, {"id": "bronze", "label_es": "Bronce"}], "default": "iron", "group": "material"}
+  ],
+  "vars": {"H": "0.3*height"},
+  "bones": {"root": {}},
+  "parts": [
+    {"id": "low", "bone": "root", "shape": "frustum", "from": [0, 0, 0], "to": [0, "H*0.5", 0], "radius": 0.085, "radius2": 0.105, "material": "wood"},
+    {"id": "high", "bone": "root", "shape": "frustum", "from": [0, "H*0.5", 0], "to": [0, "H", 0], "radius": 0.105, "radius2": 0.085, "material": "wood"},
+    {"id": "hoop_a", "bone": "root", "shape": "frustum", "from": [0, "H*0.14", 0], "to": [0, "H*0.22", 0], "radius": 0.093, "radius2": 0.097, "material": "metal"},
+    {"id": "hoop_b", "bone": "root", "shape": "frustum", "from": [0, "H*0.78", 0], "to": [0, "H*0.86", 0], "radius": 0.097, "radius2": 0.093, "material": "metal"},
+    {"id": "lid", "bone": "root", "shape": "cylinder", "from": [0, "H-0.006", 0], "to": [0, "H+0.004", 0], "radius": 0.085, "material": "wood2"}
+  ],
+  "materials": {"wood": {"ramp": "$wood"}, "wood2": {"ramp": "wood_light"}, "metal": {"ramp": "$metal"}},
+  "animations": [
+    {"name": "idle", "animator": "static"},
+    {"name": "hit", "animator": "shake", "params": {"amp": 3, "shift": 0.01}, "frames": 6, "fps": 14},
+    {"name": "break", "animator": "shatter", "params": {"chunks": 9, "debris": 16}, "frames": 10, "fps": 12}
+  ]
+}
+]

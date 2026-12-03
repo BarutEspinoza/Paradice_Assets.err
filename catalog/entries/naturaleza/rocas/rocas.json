@@ -1,0 +1,6 @@
+[
+  {"id": "boulder_grey", "recipe": "rock.boulder", "label_es": "Roca gris", "params": {}, "variation": {"size": 0.25, "lumps": 1.5, "flat": 0.15}},
+  {"id": "boulder_mossy", "recipe": "rock.boulder", "label_es": "Roca con musgo", "params": {"size": 1.3, "moss": 0.7, "dirt": 0.3, "age": 0.3}, "variation": {"size": 0.2, "lumps": 1.5}},
+  {"id": "boulder_ruin", "recipe": "rock.boulder", "label_es": "Roca ruinosa", "params": {"size": 1.1, "age": 0.8, "cracks": 0.6, "damage": 0.35, "stone": "wood_light"}, "variation": {"size": 0.15}},
+  {"id": "ore_copper", "recipe": "rock.boulder", "label_es": "Mena de cobre", "params": {"stone": "bronze", "size": 0.8, "lumps": 5}, "variation": {"size": 0.15}}
+]

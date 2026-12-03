@@ -1,0 +1,6 @@
+[
+  {"id": "candle_white", "recipe": "light.candle", "label_es": "Vela blanca", "params": {}, "variation": {"height": 0.3, "flame_size": 0.15}},
+  {"id": "candle_red_short", "recipe": "light.candle", "label_es": "Vela roja corta", "params": {"wax": "cloth_red", "height": 0.6, "holder": false}, "variation": {"flame_size": 0.15}},
+  {"id": "lantern_iron", "recipe": "light.lantern", "label_es": "Farol de hierro", "params": {}, "variation": {"height": 0.2, "glow": 0.15}},
+  {"id": "lantern_gold", "recipe": "light.lantern", "label_es": "Farol dorado", "params": {"metal": "gold", "height": 1.2, "hanging": false}, "variation": {"glow": 0.15}}
+]

@@ -17,6 +17,13 @@ struct ClipEvent {
   std::string foot;
 };
 
+// Efecto "shatter" (rotura en trozos sobre la silueta renderizada). Ver effects.cpp.
+struct ShatterCfg {
+  int chunks = 9, debris = 16;
+  double speed = 1.0, gravity = 1.0, spin = 1.0, bounce = 0.35, shrink = 0.5;
+  uint64_t seed = 0;
+};
+
 struct Clip {
   std::string name;
   int frames = 1;
@@ -33,6 +40,8 @@ struct Clip {
   // curva: pose en función de la fase (clips normales) o poses fijas (transiciones)
   std::function<Pose(double)> fn;
   std::vector<Pose> fixed;
+  std::string stage_key;                    // clip "stages"/"crack": cada frame usa asset.stage_assets[stage_key][frame]
+  std::shared_ptr<ShatterCfg> shatter;      // clip "shatter": el frame se calcula sobre la silueta (fase = frame/(frames-1))
 
   Pose pose_at_frame(int frame) const;        // frame en [0, frames)
   Pose pose_at_phase(double phase) const;     // fase arbitraria; transiciones: frame = floor(fase*frames)
@@ -56,7 +65,8 @@ struct Gait {
 
 class Animator {
  public:
-  Animator(const Asset& asset, double upp) : asset_(asset), skel_(*asset.skeleton), upp_(upp), cfg_(asset.animator) {}
+  Animator(const Asset& asset, double upp, const Json* cfg = nullptr)
+      : asset_(asset), skel_(*asset.skeleton), upp_(upp), cfg_(cfg ? *cfg : asset.animator) {}
   virtual ~Animator() {}
   // frames: nombre del clip -> número de frames (los ausentes usan el valor por defecto del animador)
   virtual std::vector<Clip> clips(const std::map<std::string, int>& frames) = 0;
@@ -70,6 +80,10 @@ class Animator {
 
 // upp = unidades por píxel (1/ppu)
 std::unique_ptr<Animator> make_animator(const Asset& asset, double upp);
+// Animadores de personaje (biped/quadruped) con configuración explícita (los usa el animador de recetas).
+std::unique_ptr<Animator> make_character_animator(const std::string& type, const Asset& asset, double upp, const Json& cfg);
+// Animador de recetas ("type": "recipe"): ver animators.cpp
+std::unique_ptr<Animator> make_recipe_animator(const Asset& asset, double upp);
 
 // Clips de transición a_to_b (K frames) entre los pares estándar.
 std::vector<Clip> build_transitions(const std::vector<Clip>& clips, int K);

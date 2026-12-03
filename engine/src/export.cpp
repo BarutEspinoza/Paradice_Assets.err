@@ -2,6 +2,7 @@
 #include "export.hpp"
 #include <algorithm>
 #include <cstdio>
+#include <cctype>
 #include <cstring>
 
 namespace pm {
@@ -238,6 +239,44 @@ Image contact_sheet(const Session& s, const FrameSet& fs, int scale) {
     y += b.h + pad;
   }
   return img;
+}
+
+Image scaled_on_bg(const Image& im, int scale) { return on_bg(im, scale); }
+
+static const char* glyph(char c) {
+  switch (c) {
+    case 'A': return "010101111101101"; case 'B': return "110101110101110"; case 'C': return "011100100100011";
+    case 'D': return "110101101101110"; case 'E': return "111100110100111"; case 'F': return "111100110100100";
+    case 'G': return "011100101101011"; case 'H': return "101101111101101"; case 'I': return "111010010010111";
+    case 'J': return "001001001101010"; case 'K': return "101101110101101"; case 'L': return "100100100100111";
+    case 'M': return "101111111101101"; case 'N': return "110101101101101"; case 'O': return "010101101101010";
+    case 'P': return "110101110100100"; case 'Q': return "010101101111011"; case 'R': return "110101110101101";
+    case 'S': return "011100010001110"; case 'T': return "111010010010010"; case 'U': return "101101101101111";
+    case 'V': return "101101101101010"; case 'W': return "101101111111101"; case 'X': return "101101010101101";
+    case 'Y': return "101101010010010"; case 'Z': return "111001010100111"; case '0': return "111101101101111";
+    case '1': return "010110010010111"; case '2': return "110001010100111"; case '3': return "110001010001110";
+    case '4': return "101101111001001"; case '5': return "111100110001110"; case '6': return "011100111101111";
+    case '7': return "111001010010010"; case '8': return "111101111101111"; case '9': return "111101111001110";
+    case '_': return "000000000000111"; case '.': return "000000000000010"; case '-': return "000000111000000";
+    case '/': return "001001010100100"; case ':': return "000010000010000";
+    default: return "000000000000000";
+  }
+}
+
+void draw_text(Image& im, int x, int y, int scale, const std::string& text, const uint8_t rgba[4]) {
+  for (char ch : text) {
+    const char* g = glyph((char)std::toupper((unsigned char)ch));
+    for (int r = 0; r < 5; r++)
+      for (int c = 0; c < 3; c++)
+        if (g[r * 3 + c] == '1')
+          for (int sy = 0; sy < scale; sy++)
+            for (int sx = 0; sx < scale; sx++) {
+              const int px = x + c * scale + sx, py = y + r * scale + sy;
+              if (px < 0 || py < 0 || px >= im.w || py >= im.h) continue;
+              std::memcpy(&im.rgba[((size_t)py * (size_t)im.w + (size_t)px) * 4], rgba, 4);
+            }
+    x += 4 * scale;
+  }
 }
 
 Image variants_sheet(const std::vector<Image>& cells, int scale, int cols) {

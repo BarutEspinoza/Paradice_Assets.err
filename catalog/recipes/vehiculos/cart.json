@@ -1,0 +1,36 @@
+{
+  "id": "vehicle.cart", "label_es": "Carreta", "category": "vehiculos", "tags": ["vehículo", "carro", "ruedas"],
+  "params": [
+    {"id": "length", "label_es": "Largo de la caja", "type": "float", "min": 0.7, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "width", "label_es": "Ancho", "type": "float", "min": 0.7, "max": 1.4, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "wheel", "label_es": "Radio de rueda", "type": "float", "min": 0.7, "max": 1.4, "step": 0.01, "default": 1.0, "group": "ruedas"},
+    {"id": "spokes", "label_es": "Radios", "type": "int", "min": 4, "max": 8, "step": 2, "default": 6, "group": "ruedas"},
+    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}], "default": "wood_light", "group": "material"},
+    {"id": "cargo", "label_es": "Carga", "type": "enum", "options": [{"id": "none", "label_es": "Vacía"}, {"id": "crates", "label_es": "Cajas"}, {"id": "hay", "label_es": "Heno"}], "default": "none", "group": "carga"},
+    {"id": "speed", "label_es": "Velocidad de las ruedas", "type": "float", "min": 0.5, "max": 2, "step": 0.01, "default": 1.0, "group": "animación"}
+  ],
+  "vars": {"L": "0.26*length", "W": "0.15*width", "R": "0.075*wheel", "ax": "W+0.03"},
+  "bones": {
+    "root": {},
+    "body": {"parent": "root", "pos": [0, "R", 0]},
+    "wheel_l": {"parent": "root", "pos": ["ax", "R", "-0.02"]},
+    "wheel_r": {"parent": "root", "pos": ["-ax", "R", "-0.02"]}
+  },
+  "parts": [
+    {"id": "bed", "bone": "body", "shape": "box", "pos": [0, "0.035", 0], "size": ["W", 0.012, "L"], "material": "wood"},
+    {"id": "sides", "bone": "body", "shape": "box", "pos": ["W-0.006", "0.075", 0], "size": [0.008, 0.032, "L"], "material": "wood2", "mirror": "x"},
+    {"id": "front_back", "bone": "body", "shape": "box", "pos": [0, "0.075", "L-0.006"], "size": ["W", 0.032, 0.008], "material": "wood2", "mirror": "z"},
+    {"id": "axle", "bone": "body", "shape": "capsule", "from": ["-ax", 0, "-0.02"], "to": ["ax", 0, "-0.02"], "radius": 0.008, "material": "iron"},
+    {"id": "shafts", "bone": "body", "shape": "cylinder", "from": ["W*0.7", 0.04, "-L*0.5"], "to": ["W*0.7", 0.05, "L+0.28"], "radius": 0.009, "material": "wood2", "mirror": "x"},
+    {"id": "crates", "if": "cargo=='crates'", "bone": "body", "shape": "box", "pos": ["W*0.45", 0.085, "-L*0.2"], "size": [0.055, 0.05, 0.055], "material": "wood3", "mirror": "x"},
+    {"id": "hay", "if": "cargo=='hay'", "bone": "body", "shape": "ellipsoid", "pos": [0, 0.09, 0], "size": ["W*1.0", 0.06, "L*0.85"], "material": "hay"},
+    {"id": "tyre", "bone": "wheel_l", "shape": "cylinder", "from": [-0.011, 0, 0], "to": [0.011, 0, 0], "radius": "R", "material": "wood2", "mirror": "x", "mirror_bone": "wheel_r"},
+    {"id": "hub", "bone": "wheel_l", "shape": "cylinder", "from": [-0.016, 0, 0], "to": [0.016, 0, 0], "radius": "R*0.3", "material": "iron", "mirror": "x", "mirror_bone": "wheel_r"},
+    {"id": "spoke", "repeat": "spokes/2", "as": "k", "bone": "wheel_l", "shape": "box", "pos": [0.0, 0, 0], "rot": ["k*360/spokes", 0, 0], "size": [0.008, "R*0.92", 0.011], "material": "wood", "mirror": "x", "mirror_bone": "wheel_r"}
+  ],
+  "materials": {"wood": {"ramp": "$wood"}, "wood2": {"ramp": "wood"}, "wood3": {"ramp": "wood_light"}, "iron": {"ramp": "iron"}, "hay": {"ramp": "cloth_ochre"}},
+  "animations": [
+    {"name": "idle", "animator": "static"},
+    {"name": "drive", "animator": "drive", "params": {"wheels": ["wheel_l", "wheel_r"], "body": ["body"], "axis": "x", "degrees": "720*speed/spokes", "bob": 0.006, "rock": 0.8, "freq": 2}, "frames": 8, "fps": 8}
+  ]
+}

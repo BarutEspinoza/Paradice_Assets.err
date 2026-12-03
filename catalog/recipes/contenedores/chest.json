@@ -1,0 +1,24 @@
+{
+  "id": "container.chest", "label_es": "Cofre", "category": "contenedores", "tags": ["cofre", "contenedor"],
+  "params": [
+    {"id": "width", "label_es": "Anchura", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "height", "label_es": "Altura", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}, {"id": "bark", "label_es": "Corteza"}], "default": "wood", "group": "material"},
+    {"id": "metal", "label_es": "Herrajes", "type": "enum", "options": [{"id": "iron", "label_es": "Hierro"}, {"id": "bronze", "label_es": "Bronce"}, {"id": "gold", "label_es": "Oro"}], "default": "bronze", "group": "material"}
+  ],
+  "vars": {"w": "0.17*width", "hb": "0.1*height", "d": "0.12"},
+  "bones": {"root": {}, "lid": {"parent": "root", "pos": [0, "hb*2", "-d"]}},
+  "parts": [
+    {"id": "body", "bone": "root", "shape": "box", "pos": [0, "hb", 0], "size": ["w", "hb", "d"], "round": 0.008, "material": "wood"},
+    {"id": "bands", "bone": "root", "shape": "box", "pos": ["w*0.62", "hb", 0], "size": [0.014, "hb+0.003", "d+0.003"], "material": "metal", "mirror": "x"},
+    {"id": "lid", "bone": "lid", "shape": "box", "pos": [0, "0.025", "d"], "size": ["w", 0.025, "d"], "round": 0.01, "material": "wood"},
+    {"id": "lid_bands", "bone": "lid", "shape": "box", "pos": ["w*0.62", "0.026", "d"], "size": [0.014, 0.028, "d+0.003"], "material": "metal", "mirror": "x"},
+    {"id": "lock", "bone": "root", "shape": "box", "pos": [0, "hb*1.6", "d+0.004"], "size": [0.02, 0.026, 0.008], "material": "gold"}
+  ],
+  "materials": {"wood": {"ramp": "$wood"}, "metal": {"ramp": "$metal"}, "gold": {"ramp": "gold"}},
+  "animations": [
+    {"name": "idle", "animator": "static"},
+    {"name": "open", "animator": "hinge", "params": {"bones": ["lid"], "axis": "x", "angle": -105}, "frames": 6, "fps": 10},
+    {"name": "close", "animator": "hinge", "params": {"bones": ["lid"], "axis": "x", "angle": -105, "reverse": true}, "frames": 6, "fps": 10}
+  ]
+}

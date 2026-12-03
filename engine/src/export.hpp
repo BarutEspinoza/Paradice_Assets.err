@@ -30,6 +30,10 @@ Image decode_png(const uint8_t* data, size_t len);                        // par
 
 // previsualización
 Image contact_sheet(const Session& s, const FrameSet& fs, int scale);
+// Texto con fuente 3x5 propia (A-Z, 0-9, _ . - / :), escala entera. Recorta fuera de la imagen.
+void draw_text(Image& im, int x, int y, int scale, const std::string& text, const uint8_t rgba[4]);
+// Compone sobre el fondo de la hoja y escala por vecino más cercano.
+Image scaled_on_bg(const Image& im, int scale);
 Image variants_sheet(const std::vector<Image>& cells, int scale, int cols);
 
 }  // namespace pm

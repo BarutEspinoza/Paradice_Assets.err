@@ -1,0 +1,223 @@
+[
+ {
+  "id": "furniture.chair_base",
+  "abstract": true,
+  "label_es": "Base de silla",
+  "category": "mobiliario/sillas",
+  "tags": [
+   "mueble"
+  ],
+  "params": [
+   {
+    "id": "width",
+    "label_es": "Anchura",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "seats",
+    "label_es": "Plazas",
+    "type": "int",
+    "min": 1,
+    "max": 4,
+    "step": 1,
+    "default": 1,
+    "group": "forma"
+   },
+   {
+    "id": "seat_height",
+    "label_es": "Altura del asiento",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "back",
+    "label_es": "Respaldo",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "back_height",
+    "label_es": "Altura del respaldo",
+    "type": "float",
+    "min": 0.4,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "wood",
+    "label_es": "Madera",
+    "type": "enum",
+    "options": [
+     {
+      "id": "wood",
+      "label_es": "Madera oscura"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Madera clara"
+     },
+     {
+      "id": "bark",
+      "label_es": "Corteza"
+     }
+    ],
+    "default": "wood",
+    "group": "material"
+   },
+   {
+    "id": "cushion",
+    "label_es": "Cojín",
+    "type": "bool",
+    "default": true,
+    "group": "material"
+   },
+   {
+    "id": "cloth",
+    "label_es": "Tela",
+    "type": "enum",
+    "options_family": "cloth",
+    "default": "cloth_red",
+    "group": "material"
+   }
+  ],
+  "vars": {
+   "w": "0.15*width*seats",
+   "d": "0.15",
+   "sh": "0.21*seat_height",
+   "bh": "0.24*back_height"
+  },
+  "bones": {
+   "root": {}
+  },
+  "parts": [
+   {
+    "id": "seat",
+    "bone": "root",
+    "shape": "box",
+    "pos": [
+     0,
+     "sh",
+     0
+    ],
+    "size": [
+     "w",
+     0.022,
+     "d"
+    ],
+    "round": 0.008,
+    "material": "wood"
+   },
+   {
+    "id": "legs",
+    "bone": "root",
+    "shape": "frustum",
+    "from": [
+     "w-0.025",
+     0,
+     "d-0.025"
+    ],
+    "to": [
+     "w-0.025",
+     "sh",
+     "d-0.025"
+    ],
+    "radius": 0.018,
+    "radius2": 0.014,
+    "material": "wood",
+    "mirror": "xz"
+   },
+   {
+    "id": "posts",
+    "bone": "root",
+    "shape": "box",
+    "pos": [
+     "w-0.014",
+     "sh+bh*0.5",
+     "-d+0.014"
+    ],
+    "size": [
+     0.014,
+     "bh*0.5",
+     0.014
+    ],
+    "material": "wood",
+    "mirror": "x",
+    "if": "back"
+   },
+   {
+    "id": "rail",
+    "bone": "root",
+    "shape": "box",
+    "pos": [
+     0,
+     "sh+bh-0.012",
+     "-d+0.014"
+    ],
+    "size": [
+     "w",
+     0.022,
+     0.014
+    ],
+    "material": "wood",
+    "if": "back"
+   },
+   {
+    "id": "slats",
+    "repeat": 2,
+    "as": "k",
+    "bone": "root",
+    "shape": "box",
+    "pos": [
+     0,
+     "sh+0.03+k*(bh-0.06)/2.2",
+     "-d+0.014"
+    ],
+    "size": [
+     "w-0.02",
+     0.012,
+     0.01
+    ],
+    "material": "wood",
+    "if": "back"
+   },
+   {
+    "id": "cushion",
+    "if": "cushion",
+    "bone": "root",
+    "shape": "box",
+    "pos": [
+     0,
+     "sh+0.03",
+     0.01
+    ],
+    "size": [
+     "w-0.022",
+     0.022,
+     "d-0.022"
+    ],
+    "round": 0.01,
+    "material": "cloth"
+   }
+  ],
+  "materials": {
+   "wood": {
+    "ramp": "$wood"
+   },
+   "cloth": {
+    "ramp": "$cloth"
+   }
+  }
+ }
+]

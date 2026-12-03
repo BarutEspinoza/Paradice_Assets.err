@@ -179,7 +179,7 @@ static int frames_of(const std::map<std::string, int>& m, const char* k, int dfl
 // ================================================================ bípedo
 class Biped : public Animator {
  public:
-  Biped(const Asset& a, double upp) : Animator(a, upp) {
+  Biped(const Asset& a, double upp, const Json* cfg = nullptr) : Animator(a, upp, cfg) {
     const Json& c = cfg_;
     pelvis_ = bone_of(skel_, c, "pelvis");
     chest_ = bone_of(skel_, c, "chest");
@@ -307,7 +307,7 @@ class Biped : public Animator {
 // ================================================================ cuadrúpedo
 class Quadruped : public Animator {
  public:
-  Quadruped(const Asset& a, double upp) : Animator(a, upp) {
+  Quadruped(const Asset& a, double upp, const Json* cfg = nullptr) : Animator(a, upp, cfg) {
     const Json& c = cfg_;
     body_ = bone_of(skel_, c, "body");
     head_ = bone_opt(skel_, c, "head");
@@ -459,7 +459,14 @@ std::unique_ptr<Animator> make_animator(const Asset& asset, double upp) {
   if (type == "quadruped") return std::unique_ptr<Animator>(new Quadruped(asset, upp));
   if (type == "sway" || type == "tree") return std::unique_ptr<Animator>(new Sway(asset, upp));
   if (type == "static") return std::unique_ptr<Animator>(new Static(asset, upp));
+  if (type == "recipe") return make_recipe_animator(asset, upp);
   throw Error(E_ASSET, "tipo de animador desconocido: " + type);
+}
+
+std::unique_ptr<Animator> make_character_animator(const std::string& type, const Asset& asset, double upp, const Json& cfg) {
+  if (type == "biped") return std::unique_ptr<Animator>(new Biped(asset, upp, &cfg));
+  if (type == "quadruped") return std::unique_ptr<Animator>(new Quadruped(asset, upp, &cfg));
+  throw Error(E_ASSET, "animador de personaje desconocido: " + type);
 }
 
 // ================================================================ transiciones

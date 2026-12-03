@@ -1,0 +1,7 @@
+[
+  {"id": "handcart", "recipe": "vehicle.cart", "label_es": "Carretilla de mano", "params": {}, "variation": {"length": 0.1, "wood": 0.3}},
+  {"id": "cart_hay", "recipe": "vehicle.cart", "label_es": "Carreta con heno", "params": {"cargo": "hay", "length": 1.3, "spokes": 8}, "variation": {"length": 0.1}},
+  {"id": "cart_crates", "recipe": "vehicle.cart", "label_es": "Carreta con cajas", "params": {"cargo": "crates", "wood": "wood", "wheel": 1.15}, "variation": {"wheel": 0.1}},
+  {"id": "rowboat", "recipe": "vehicle.boat", "label_es": "Bote de remos", "params": {}, "variation": {"length": 0.15, "wood": 0.3}},
+  {"id": "sailboat", "recipe": "vehicle.boat", "label_es": "Bote con vela", "params": {"sail": true, "length": 1.2, "sail_color": "cloth_red"}, "variation": {"length": 0.1}}
+]

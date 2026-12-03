@@ -1,6 +1,7 @@
 // © 2026 Byleem Codex.
 #include "asset.hpp"
 #include <algorithm>
+#include <cmath>
 #include <set>
 #include "archetypes.hpp"
 
@@ -8,7 +9,17 @@ namespace pm {
 
 Pose blend(const Pose& a, const Pose& b, double w) {
   Pose out(a.rot.size());
+  out.mshift.assign(std::max(a.mshift.size(), b.mshift.size()), 0);
+  for (size_t k = 0; k < out.mshift.size(); k++) {
+    double x = k < a.mshift.size() ? a.mshift[k] : 0, y = k < b.mshift.size() ? b.mshift[k] : 0;
+    out.mshift[k] = (signed char)std::lround(x * (1 - w) + y * w);
+  }
   for (size_t k = 0; k < a.rot.size(); k++) {
+    if (a.has_sc[k] || b.has_sc[k]) {
+      out.has_sc[k] = 1;
+      out.scaled = true;
+      for (int c = 0; c < 3; c++) out.sc[k][c] = a.sc[k][c] * (1 - w) + b.sc[k][c] * w;
+    }
     if (a.has_rot[k] || b.has_rot[k]) {
       out.has_rot[k] = 1;
       for (int c = 0; c < 3; c++) out.rot[k][c] = a.rot[k][c] * (1 - w) + b.rot[k][c] * w;
@@ -68,6 +79,9 @@ void Skeleton::fk(const Pose* pose, std::vector<BoneXf>& out) const {
     V3 local_t = pos[n];
     if (pose && pose->has_off[n]) local_t = local_t + pose->off[n];
     M3 R = (pose && pose->has_rot[n]) ? mul(rest_R[n], euler_deg(pose->rot[n])) : rest_R[n];
+    if (pose && n < pose->has_sc.size() && pose->has_sc[n])
+      for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) R.m[i][j] *= pose->sc[n][j];
     int p = parent[n];
     if (p < 0) {
       out[n] = BoneXf{R, local_t};
@@ -144,6 +158,18 @@ Asset::Asset(const Json& d) : data(d) {
   const Json& mats = d.get("materials");
   if (!mats.is_object() || mats.size() == 0) throw Error(E_ASSET, "'materials' debe ser un objeto no vacío");
   std::map<std::string, int> mid;
+  Json wj = Json::object();
+  if (const Json* w = d.find("weather")) {
+    if (!w->is_object()) throw Error(E_ASSET, "'weather' debe ser un objeto");
+    wj = *w;
+    weather.age = std::fmin(1.0, std::fmax(0.0, wj.get_num("age", 0.0)));
+    weather.moss = std::fmin(1.0, std::fmax(0.0, wj.get_num("moss", 0.0)));
+    weather.dirt = std::fmin(1.0, std::fmax(0.0, wj.get_num("dirt", 0.0)));
+    weather.cracks = std::fmin(1.0, std::fmax(0.0, wj.get_num("cracks", 0.0)));
+    weather.damage = std::fmin(1.0, std::fmax(0.0, wj.get_num("damage", 0.0)));
+    weather.seed = (uint32_t)(uint64_t)wj.get_num("seed", 0.0);
+    weather.on = weather.moss > 0 || weather.dirt > 0 || weather.cracks > 0 || weather.damage > 0 || weather.age > 0;
+  }
   for (const auto& m : mats.members()) {
     Material mt;
     mt.name = m.first;
@@ -151,6 +177,14 @@ Asset::Asset(const Json& d) : data(d) {
     const Json* ramp = &spec;
     if (spec.is_object()) ramp = &spec.get("ramp");
     mt.ramp = ramp_colors(*ramp);
+    if (weather.age > 0) {   // envejecido: desaturación hacia un neutro cálido (los escalones de la rampa se conservan)
+      const double k = 0.6 * weather.age;
+      for (Rgb& c : mt.ramp) {
+        const double lum = 0.299 * c.v[0] + 0.587 * c.v[1] + 0.114 * c.v[2];
+        const double tgt[3] = {0.55 * lum + 0.45 * 150, 0.55 * lum + 0.45 * 142, 0.55 * lum + 0.45 * 130};
+        for (int i = 0; i < 3; i++) c.v[i] = (int)std::lround(c.v[i] * (1 - k) + tgt[i] * k);
+      }
+    }
     if (mt.ramp.size() > 4) throw Error(E_ASSET, "material '" + m.first + "': rampas de más de 4 colores no soportadas");
     if (spec.is_object()) {
       if (const Json* k = spec.find("keep")) mt.keep = k->as_bool();
@@ -173,12 +207,37 @@ Asset::Asset(const Json& d) : data(d) {
     mid[m.first] = (int)materials.size();
     materials.push_back(std::move(mt));
   }
+  if (weather.on) {
+    auto add_ramp = [&](const char* key, const char* dflt, const char* nm) {
+      Material mt;
+      mt.name = nm;
+      mt.ramp = ramp_colors(Json(wj.get_str(key, dflt)));
+      if (mt.ramp.size() > 4) throw Error(E_ASSET, "rampa de desgaste de más de 4 colores");
+      mt.has_outline = true;
+      mt.outline = outline_of(mt.ramp);
+      materials.push_back(std::move(mt));
+      return (int)materials.size() - 1;
+    };
+    if (weather.moss > 0) weather.moss_mat = add_ramp("moss_ramp", "moss", "__moss");
+    if (weather.dirt > 0) weather.dirt_mat = add_ramp("dirt_ramp", "dirt", "__dirt");
+  }
   const Json& pj = d.get("parts");
   if (!pj.is_array()) throw Error(E_ASSET, "'parts' debe ser una lista");
   if (pj.size() > 30000 || materials.size() > 30000) throw Error(E_ASSET, "demasiadas partes o materiales");
   for (size_t i = 0; i < pj.size(); i++) parts.push_back(make_part(pj.at(i), i, *skeleton, mid));
   fit = d.get_num("fit", 1.0);
   if (!(fit > 0)) throw Error(E_ASSET, "'fit' debe ser > 0");
+  weather.scale = fit;
+  if (d.has("anchor_y")) { has_anchor_y = true; anchor_y = d.get_num("anchor_y", 0.84); }
+  if (d.has("icon_yaw")) { has_icon_yaw = true; icon_yaw = d.get_num("icon_yaw", 0.0); }
+  if (const Json* sa = d.find("stage_assets")) {
+    if (!sa->is_object()) throw Error(E_ASSET, "'stage_assets' debe ser un objeto");
+    for (const auto& m : sa->members()) {
+      std::vector<std::shared_ptr<Asset>> v;
+      for (const Json& a : m.second.items()) v.push_back(std::make_shared<Asset>(a));
+      stage_assets[m.first] = std::move(v);
+    }
+  }
   icon_roll = d.get_num("icon_roll", 0.0);
   if (const Json* s = d.find("shadow")) {
     shadow.rx = s->get_num("rx", 0.2);

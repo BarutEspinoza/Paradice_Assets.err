@@ -1,0 +1,242 @@
+<!-- © 2026 Byleem Codex. -->
+# Catálogo de recetas y entradas (DSL JSON)
+
+El catálogo describe objetos del mundo (árboles, plantas, mobiliario, luces, herramientas, contenedores, rocas,
+vehículos…) como **datos**, sin tocar C++. Hay dos tipos de archivo:
+
+- **Receta** (`catalog/recipes/**.json`): la *plantilla* paramétrica de un tipo de objeto (huesos, partes, materiales,
+  animaciones y el esquema de parámetros que verá un editor).
+- **Entrada** (`catalog/entries/**.json`): un objeto concreto = receta + valores de parámetros + `variation`.
+  Es lo que el usuario elige en una paleta ("Roble", "Pino nevado", "Carreta con heno").
+
+`catalog/categories.json` define el árbol de categorías. La categoría por defecto de una receta/entrada es la ruta de
+su carpeta (`recipes/naturaleza/arboles/x.json` -> `naturaleza/arboles`), salvo que el archivo indique `category`.
+
+Un archivo puede contener un objeto o una lista de objetos. El motor C++ (`engine/`) es la única implementación.
+La referencia Python (`generator/`) está congelada y no entiende este formato.
+
+## Herramientas
+
+```
+pixmotor-cli catalog list     [--category C] [--catalog DIR]
+pixmotor-cli catalog render   <entrada> [--seed S] [--anim a,b] [--view V] [--dirs N] [--size PX] [--icon] [--param K=V] --out DIR
+pixmotor-cli catalog sheet    <categoría> [--sizes 16,32,64] [--seed S] [--cols N] --out FILE.png
+pixmotor-cli catalog validate [--catalog DIR]
+pixmotor-cli catalog export   <dir> [--variants N] [--dirs N] [--size PX] [--view V]
+pixmotor-cli sizes humanoid,pig --out hoja.png         # comparativa 16/32/64 de arquetipos
+```
+
+El directorio se toma de `--catalog`, de `$PIXMOTOR_CATALOG` o de `./catalog`.
+`catalog validate` construye y renderiza **cada entrada a 16, 32 y 64 px** (más 3 semillas) y comprueba que no esté vacía,
+que sea cerrada a la paleta y (a 32 px) que no toque el borde del frame. Los errores llevan `archivo:ruta`
+(p. ej. `catalog/recipes/x.json:parts[3].size[1]: variable desconocida 'hh' (disponibles: ...)`).
+
+API C (`engine/include/pixmotor.h`): `pm_catalog_create/free/load_dir/load_json/categories/list_entries/entry_info/
+entry_schema/entry_animations/build_model/validate` y `pm_model_animations`. `pm_catalog_build_model(c, id, overrides,
+has_seed, seed, px, &model)` devuelve un `pm_model` normal que se renderiza con `pm_renderer_create`.
+
+## Receta: campos
+
+```json
+{
+  "id": "tree.broadleaf", "label_es": "Árbol de hoja ancha", "category": "naturaleza/arboles", "tags": ["árbol"],
+  "extends": "otra.receta", "abstract": false, "weathering": true,
+  "params": [ ... ], "vars": { ... }, "bones": { ... }, "parts": [ ... ], "materials": { ... },
+  "shadow": { ... }, "fit": 0.9, "icon": { "roll": 0, "yaw": 0 }, "weather": { ... }, "animations": [ ... ]
+}
+```
+
+| Campo | Descripción |
+|---|---|
+| `id` | Identificador único (`familia.nombre`). |
+| `label_es`, `tags`, `category` | Texto de interfaz, etiquetas de búsqueda y categoría. |
+| `extends` | Hereda de otra receta (ver más abajo). |
+| `abstract` | `true`: no se puede usar en entradas; solo sirve de base. |
+| `weathering` | `false`: no se añaden los parámetros automáticos de desgaste (grupo `desgaste`). |
+| `params` | Esquema de parámetros (mismo formato que `pm_archetype_schema`). |
+| `vars` | Variables derivadas, evaluadas en orden. Se pueden usar en todo lo posterior. |
+| `bones` | Objeto `nombre -> {parent, pos, rot}`. Un padre debe declararse antes que sus hijos. Admite `if`, `repeat`/`as`, `let`. |
+| `parts` | Lista de partes (ver abajo). |
+| `materials` | `nombre -> {ramp: "<id de rampa>" \| "$param"}`. |
+| `shadow` | `{off:[x,z], ...}`: sombra manual. Si falta, se calcula sola. |
+| `fit` | Escala de encuadre. Número = fijo; ausente o `"auto"` = automático (ver "Encuadre"). |
+| `icon` | `{roll, yaw}` para la vista de icono (herramientas apoyadas, etc.). |
+| `weather` | Valores por defecto de desgaste y rampas propias (`moss_ramp`, `dirt_ramp`). |
+| `animations` | Lista de clips (ver "Animadores"). |
+
+### Parámetros
+
+```json
+{"id":"height","label_es":"Altura","type":"float","min":0.6,"max":1.6,"step":0.01,"default":1.0,"group":"tronco"}
+{"id":"lobes","type":"int","min":3,"max":8,"default":5}
+{"id":"snow","type":"bool","default":false}
+{"id":"leaf","type":"enum","options":[{"id":"leaf_green","label_es":"Verde"}],"default":"leaf_green"}
+{"id":"leaf","type":"enum","options_family":"leaf","default":"leaf_green"}      // opciones = rampas de la familia
+```
+
+Los valores llegan a las expresiones por su `id`. Los enum se comparan con cadenas: `leaf=='leaf_green'`.
+
+### Partes
+
+Cada parte es un objeto con `id`, `bone`, `shape`, `material` y la geometría:
+
+- `shape`: `ellipsoid`, `box` (usan `pos` y `size` [x,y,z]), `capsule`, `cylinder`, `cone`, `frustum`
+  (usan `from`/`to` [x,y,z] y `radius`, `radius2`, o bien `pos`/`rot`/`half`).
+- Coordenadas en el espacio local del hueso. Los ejes son y arriba.
+- `rot`: grados (x,y,z). Todos los valores numéricos admiten expresiones: `"size": ["0.30*c", "h*0.2", 0.1]`.
+
+Modificadores de parte:
+
+| Campo | Efecto |
+|---|---|
+| `if` | La parte (o hueso) existe solo si la expresión es verdadera: `"if": "px>=32"`. |
+| `repeat` + `as` | Repite N veces (máx. 512) con la variable del bucle (`as`, por defecto `i`, desde 0). |
+| `let` | `{nombre: expr}`: variables locales para esa parte y sus hijas. |
+| `mirror` | `"x"`, `"y"`, `"z"` o combinaciones (`"xz"`): crea las copias espejo (2 o 4 piezas). |
+| `mirror_bone` | Hueso al que van las copias espejo (p. ej. rueda izquierda -> rueda derecha). |
+| `jitter` | `{pos, rot, size}`: variación sembrada por parte (determinista con la semilla). |
+| `parts` | Grupo anidado: las partes del grupo ven el `if`, los `let` y la variable de `repeat` del grupo (no hereda `bone` ni `material`). |
+| `remove` | `true` (solo en recetas que extienden): elimina la parte heredada con ese `id`. |
+
+Los `id` admiten interpolación `{expr}`: `"id": "leaf_{i}"`. Con `repeat` conviene incluir la variable del bucle en el `id`
+para poder distinguir cada instancia en los mensajes de error.
+
+Ejemplo de ruedas con repeat, mirror y giro (carreta):
+
+```json
+"bones": {"wheel_l": {"parent":"root","pos":["ax","R",-0.02]}, "wheel_r": {"parent":"root","pos":["-ax","R",-0.02]}},
+"parts": [{"id":"spoke","repeat":"spokes/2","as":"k","bone":"wheel_l","shape":"box","rot":["k*360/spokes",0,0],
+           "size":[0.008,"R*0.92",0.011],"material":"wood","mirror":"x","mirror_bone":"wheel_r"}],
+"animations": [{"name":"drive","animator":"drive","params":{"wheels":["wheel_l","wheel_r"],"degrees":"720*speed/spokes"}}]
+```
+
+## Expresiones
+
+Cualquier valor numérico, booleano o de texto en una receta puede ser un número, un booleano, una cadena o una
+expresión (cadena). `$nombre` se acorta a `nombre` para referirse a un parámetro como cadena de rampa o enum.
+
+- Operadores: `+ - * / % ^` (`^` asocia por la derecha), comparaciones `< <= > >= == !=`, lógicos `&& || !`,
+  ternario `c ? a : b`, paréntesis y cadenas `'texto'` (para enums).
+- Funciones: `min max clamp abs sin cos lerp floor ceil round sqrt pow rand randi choice`.
+  `sin`/`cos` trabajan en **grados**. `lerp(a,b,t)`, `clamp(x,lo,hi)`, `rand(a,b)` (real en [a,b)),
+  `randi(a,b)` (entero en [a,b]), `choice(a,b,c,...)` (uno de los valores).
+- Constantes: `pi`, `true`, `false`.
+- Variables: parámetros, `vars`, `let`, la variable del `repeat`, `px` (tamaño del frame en píxeles: 16, 32, 64…) y `seed`.
+- Límites: 600 caracteres y profundidad 48. Los errores indican archivo, ruta y columna.
+
+El azar (`rand`, `randi`, `choice`, `jitter`) es **determinista**: cada parte tiene su propio flujo PCG32 derivado de la
+semilla y del id de la receta, así que añadir una parte no cambia el azar de las demás de forma impredecible, y
+el mismo (receta, parámetros, semilla) da siempre los mismos píxeles en cualquier compilador.
+
+## extends
+
+`"extends": "furniture.chair_base"` toma el cuerpo de la receta base y aplica encima el del hijo:
+
+- `params`, `parts` y `animations` se fusionan por clave (`id` o `name`): la misma clave sustituye; una clave nueva se añade.
+- `vars`, `bones`, `materials`, `shadow`, `icon` y `weather` se fusionan por clave (el hijo gana).
+- `parts_replace: true` descarta las partes heredadas.
+- `{"id":"respaldo","remove":true}` elimina una parte heredada. (El `id` es el de la plantilla; no se pueden eliminar
+  instancias sueltas de un `repeat`.)
+- Se detectan ciclos. Una receta `abstract` no se puede instanciar.
+
+## Entradas
+
+```json
+{"id":"oak_old_mossy","recipe":"tree.broadleaf","label_es":"Roble viejo con musgo","tags":["roble"],
+ "params":{"height":1.15,"moss":0.6,"age":0.4},
+ "variation":{"height":0.1,"canopy":0.1,"lobes":1.5}}
+```
+
+`params` solo cambia lo que difiere del defecto de la receta. Con **semilla** (`has_seed`), `variation` desplaza el preset:
+
+- `float`/`int`: dispersión **absoluta** (el valor se elige uniforme en `±dispersión` y se recorta a `min..max`;
+  para `int` se redondea). `"height": 0.15` = ±0,15 sobre el valor del preset.
+- `enum`/`bool`: **probabilidad** (0..1) de salirse del preset hacia otra opción / de invertir el valor.
+- **Sin semilla** se obtiene exactamente el preset. La variación usa `PCG32(seed, fnv1a64("var:"+id))`, independiente
+  del azar de la receta.
+
+## Desgaste (weathering)
+
+Es una característica del **renderizador**, no de la receta: funciona en todas las vistas y direcciones, es
+determinista y cerrada a la paleta (usa rampas propias `moss` y `dirt`). Cada receta recibe automáticamente cinco
+parámetros en el grupo `desgaste` (salvo `"weathering": false`):
+
+| Parámetro | Efecto |
+|---|---|
+| `age` | Desatura los colores hacia un neutro cálido. |
+| `moss` | Musgo en las caras superiores y en zonas bajas húmedas. |
+| `dirt` | Suciedad en la base y tizne. |
+| `cracks` | Grietas (cortes oscuros) en la superficie. |
+| `damage` | Mellas: píxeles borrados en el borde y esquinas rotas. |
+
+Valores 0..1. `weather` en la receta fija sus defectos y puede cambiar `moss_ramp`/`dirt_ramp`.
+Las grietas y el musgo se calculan con ruido en el espacio **local** del objeto, así que no "nadan" al rotar la vista.
+
+## Animadores
+
+Cada elemento de `animations` es `{name, animator, params, frames, fps}`. Todos los `params` aceptan expresiones.
+Los parámetros admitidos por animador están en la tabla `anim_defs` (`engine/src/animators.cpp`); uno desconocido da error.
+`bones` admite un comodín de prefijo (`"frond_*"`). Los clips con bucle usan fases periódicas (el frame N+1 = frame 0);
+los demás empiezan y terminan en poses exactas (`u = frame/(frames-1)`).
+
+| Animador | Uso | Parámetros |
+|---|---|---|
+| `static` | Pose de reposo. | - |
+| `sway` | Viento en cadena de huesos. | `bones amp freq lag lag_by_height gust power axis_mix preset` (`gentle gusty palm grass`) |
+| `flicker` | Llama. | `bones amp lean shift shift_thr` |
+| `bob` | Flotar/cabecear. | `bones amp freq roll pitch spread` |
+| `spin` | Giro continuo. | `bones axis degrees` |
+| `hinge` | Abrir/cerrar (sin bucle). | `bones axis angle reverse dx dy dz` |
+| `pulse` | Respiración de escala. | `bones amp freq squash shift shift_thr` |
+| `stages` | Un parámetro de la receta pasa de `from` a `to` en N frames (cultivo). | `param from to` |
+| `crack` | Grietas crecientes. | `max damage` |
+| `shake` | Golpe amortiguado (sin bucle). | `bones amp cycles decay power shift` |
+| `fall` | Caída con rebote (sin bucle). | `bone axis angle bounce dx` |
+| `shatter` | Rotura: trozos con gravedad, giro, un rebote, encogen y se desvanecen, más píxeles de escombro. | `chunks debris speed gravity spin bounce shrink` |
+| `drive` | Vehículo en marcha: ruedas + rebote. | `wheels body axis degrees bob rock freq` |
+| `biped`, `quadruped` | Marchas de personaje con el esqueleto de la receta. | los del arquetipo |
+
+Notas:
+
+- `stages` y `crack` generan un modelo por etapa (se vuelven a construir con el mismo encuadre y ancla).
+- `shatter` es un efecto 2D sobre la silueta renderizada (trozos Voronoi con bordes ruidosos): sirve en cualquier
+  vista y dirección y respeta la paleta, pero los trozos no son geometría 3D.
+- Las poses admiten escala por hueso y desplazamiento de rampa (`shift`), que usan `flicker` y `pulse`.
+
+## Encuadre, ancla y escala
+
+Si la receta **no** define `fit`, el motor mide la geometría en reposo (a 40° de cabeceo) y ajusta `fit` y `anchor_y`
+para que el objeto llene el frame con margen y apoye en el suelo. Eso hace que cualquier receta salga bien
+a la primera, pero **todos los objetos llenan su frame**: un arbusto y un roble ocuparán lo mismo. Para tamaños
+relativos reales (una flor más pequeña que un árbol) fija un `fit` numérico en la receta y deja el resto a ojo.
+Con `fit` explícito se desactiva el ancla automática; revisa que `catalog validate` no avise de "toca el borde".
+
+Las animaciones `stages`/`crack` usan el `fit` máximo de todas las etapas para que el objeto no salte de tamaño.
+
+## 16, 32 y 64 px (LOD)
+
+Todo sprite debe poder generarse a 16, 32 y 64 px (`--size`, o `px` en `pm_catalog_build_model`).
+
+- La variable **`px`** permite quitar detalle: `"if": "px>=32"` en radios, nervaduras, tornillos, hojas pequeñas.
+- A ≤16 px el renderizador aplica reglas propias: contorno exterior más claro (sin contorno interior), rampas de
+  4 tonos reducidas a 3, cobertura de muestreo menor y limpieza que **conserva** rasgos finos (no elimina píxeles
+  huérfanos de 1 px que son parte de la silueta).
+- Los rasgos de 1 px se mantienen: una vela o un mango fino no deben desaparecer, por eso conviene dibujarlos
+  con un grosor mínimo de ~1/`px` del frame.
+
+## Buenas prácticas para siluetas legibles a 32 px
+
+1. **Silueta primero.** Una forma reconocible en negro (copa + tronco, caja + tapa). Los detalles solo ayudan.
+2. **Pocas formas grandes**: 3-6 volúmenes principales; el resto son parejas `mirror` o `repeat` pequeños con `if: "px>=32"`.
+3. **Contraste de valor** entre partes vecinas (usa materiales distintos o `*_shade`), no solo de tono.
+4. **Grosores mínimos**: a 32 px, un elemento de menos de ~0,03 unidades queda en 1 px o desaparece. Engrosa asas, patas y radios.
+5. **Evita simetrías perfectas** con `jitter` pequeño (`pos` 0.02, `size` 0.1) y deja que `variation` haga el resto.
+6. **Pruébalo a 16, 32 y 64**: `pixmotor-cli catalog sheet <categoría> --sizes 16,32,64 --out hoja.png`.
+7. **Rampas, no colores sueltos**: el desgaste y la paleta cerrada solo funcionan con rampas del motor.
+8. **Animaciones sutiles**: amplitudes de 1-3° en la punta del árbol bastan a 32 px; más se ve como un temblor.
+9. Mantén `catalog validate` sin errores ni avisos antes de subir cambios (también corre en CI).
+
+## Compatibilidad futura (tiles)
+
+El diseño separa receta, entrada y encuadre (`fit`, `anchor_y`) y no asume nada sobre el suelo, de modo que
+un futuro sistema de tiles puede consumir `entry_info`/`build_model` tal cual. No hay código de tiles en esta fase.

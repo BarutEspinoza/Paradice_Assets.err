@@ -8,11 +8,13 @@ on:
     paths:
       - "creator/**"
       - "engine/**"
+      - "catalog/**"
       - ".github/workflows/creator.yml"
   pull_request:
     paths:
       - "creator/**"
       - "engine/**"
+      - "catalog/**"
       - ".github/workflows/creator.yml"
   workflow_dispatch:
 

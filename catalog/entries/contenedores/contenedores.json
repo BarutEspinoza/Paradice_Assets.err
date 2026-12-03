@@ -1,0 +1,7 @@
+[
+  {"id": "chest_wood", "recipe": "container.chest", "label_es": "Cofre de madera", "params": {}, "variation": {"width": 0.15, "height": 0.1, "wood": 0.3}},
+  {"id": "chest_gold", "recipe": "container.chest", "label_es": "Cofre con herrajes dorados", "params": {"metal": "gold", "wood": "wood_light", "width": 1.2}, "variation": {"width": 0.1}},
+  {"id": "crate_wood", "recipe": "container.crate", "label_es": "Caja de madera", "params": {}, "variation": {"size": 0.2, "wood": 0.3}},
+  {"id": "crate_old", "recipe": "container.crate", "label_es": "Caja vieja y musgosa", "params": {"wood": "wood", "age": 0.7, "moss": 0.4, "cracks": 0.4, "dirt": 0.3}, "variation": {"size": 0.15}},
+  {"id": "barrel_wood", "recipe": "container.barrel", "label_es": "Barril", "params": {}, "variation": {"height": 0.15, "wood": 0.3}}
+]

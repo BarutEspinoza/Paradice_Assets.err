@@ -1,0 +1,25 @@
+{
+  "id": "plant.bush", "label_es": "Arbusto", "category": "naturaleza/plantas", "tags": ["planta", "arbusto"],
+  "params": [
+    {"id": "size", "label_es": "Tamaño", "type": "float", "min": 0.5, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "blobs", "label_es": "Masas", "type": "int", "min": 3, "max": 9, "step": 1, "default": 5, "group": "forma"},
+    {"id": "leaf", "label_es": "Hoja", "type": "enum", "options_family": "leaf", "default": "leaf_green", "group": "color"},
+    {"id": "berries", "label_es": "Bayas", "type": "bool", "default": false, "group": "color"},
+    {"id": "berry_color", "label_es": "Color de bayas", "type": "enum", "options": [{"id": "cloth_red", "label_es": "Rojo"}, {"id": "cloth_purple", "label_es": "Morado"}, {"id": "cloth_blue", "label_es": "Azul"}], "default": "cloth_red", "group": "color"},
+    {"id": "wind", "label_es": "Viento", "type": "float", "min": 0, "max": 1.5, "step": 0.01, "default": 0.6, "group": "animación"}
+  ],
+  "vars": {"s": "0.2*size"},
+  "bones": {"root": {}, "b": {"parent": "root", "pos": [0, "s*0.5", 0]}},
+  "parts": [
+    {"id": "core", "bone": "b", "shape": "ellipsoid", "pos": [0, "s*0.3", 0], "size": ["s*1.0", "s*0.8", "s*1.0"], "material": "m_0"},
+    {"repeat": "blobs", "as": "i", "bone": "b", "shape": "ellipsoid",
+     "pos": ["sin(i*360/blobs)*s*0.85", "s*(0.05+0.25*(i%2))", "cos(i*360/blobs)*s*0.85"],
+     "size": ["s*0.62", "s*0.5", "s*0.62"], "material": "m_{i%2}", "jitter": {"pos": "s*0.1", "size": 0.15}},
+    {"if": "berries", "repeat": 5, "as": "k", "bone": "b", "shape": "ellipsoid",
+     "pos": ["sin(k*72+20)*s*1.0", "s*(0.35+0.25*(k%2))", "cos(k*72+20)*s*1.0"], "size": ["s*0.14", "s*0.14", "s*0.14"], "material": "berry", "jitter": {"pos": "s*0.15"}}
+  ],
+  "materials": {"m_0": {"ramp": "$leaf"}, "m_1": {"ramp": "leaf_dark"}, "berry": {"ramp": "$berry_color"}},
+  "animations": [
+    {"name": "idle", "animator": "sway", "params": {"preset": "grass", "amp": "1+wind*2", "freq": 1}, "frames": 8, "fps": 6}
+  ]
+}

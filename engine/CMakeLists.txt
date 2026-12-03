@@ -34,7 +34,7 @@ option(PIXMOTOR_THREADS "Permitir render paralelo de sheets con std::thread" ${P
 # ---------------------------------------------------------------- librería
 set(PM_SOURCES
   src/mathx.cpp src/json.cpp src/palette.cpp src/archetypes.cpp src/asset.cpp src/primitives.cpp
-  src/renderer.cpp src/anim.cpp src/session.cpp src/options.cpp src/export.cpp src/png.cpp src/capi.cpp)
+  src/renderer.cpp src/expr.cpp src/recipe.cpp src/animators.cpp src/effects.cpp src/catalog.cpp src/anim.cpp src/session.cpp src/options.cpp src/export.cpp src/png.cpp src/capi.cpp)
 
 if(PIXMOTOR_SHARED)
   add_library(pixmotor SHARED ${PM_SOURCES})

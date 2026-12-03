@@ -1,0 +1,167 @@
+{
+ "id": "plant.crop",
+ "label_es": "Cultivo",
+ "category": "naturaleza/plantas",
+ "tags": [
+  "cultivo",
+  "huerto"
+ ],
+ "params": [
+  {
+   "id": "growth",
+   "label_es": "Crecimiento",
+   "type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "stalks",
+   "label_es": "Tallos",
+   "type": "int",
+   "min": 3,
+   "max": 9,
+   "step": 1,
+   "default": 6,
+   "group": "forma"
+  },
+  {
+   "id": "ripe",
+   "label_es": "Color del fruto",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Trigo"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Tomate"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Berenjena"
+    }
+   ],
+   "default": "cloth_ochre",
+   "group": "color"
+  },
+  {
+   "id": "wind",
+   "label_es": "Viento",
+   "type": "float",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 0.7,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "g": "0.1+0.9*growth"
+ },
+ "bones": {
+  "root": {},
+  "crop": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.04,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "soil",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.0,
+    0
+   ],
+   "size": [
+    0.2,
+    0.035,
+    0.2
+   ],
+   "material": "soil"
+  },
+  {
+   "repeat": "stalks",
+   "as": "i",
+   "bone": "crop",
+   "shape": "capsule",
+   "from": [
+    "sin(i*137)*0.1*(0.4+0.6*g)",
+    0,
+    "cos(i*137)*0.1*(0.4+0.6*g)"
+   ],
+   "to": [
+    "sin(i*137)*0.1*(0.4+0.6*g)*1.15",
+    "0.04+0.3*g*(0.8+0.2*(i%3)/2)",
+    "cos(i*137)*0.1*(0.4+0.6*g)*1.15"
+   ],
+   "radius": 0.014,
+   "material": "stem"
+  },
+  {
+   "if": "growth>0.55",
+   "repeat": "stalks",
+   "as": "i",
+   "bone": "crop",
+   "shape": "ellipsoid",
+   "pos": [
+    "sin(i*137)*0.1*(0.4+0.6*g)*1.15",
+    "0.04+0.3*g*(0.8+0.2*(i%3)/2)+0.03",
+    "cos(i*137)*0.1*(0.4+0.6*g)*1.15"
+   ],
+   "size": [
+    0.022,
+    0.06,
+    0.022
+   ],
+   "material": "fruit"
+  }
+ ],
+ "materials": {
+  "soil": {
+   "ramp": "pants_brown"
+  },
+  "stem": {
+   "ramp": "leaf_green"
+  },
+  "fruit": {
+   "ramp": "$ripe"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "preset": "grass",
+    "amp": "1+wind*2",
+    "bones": [
+     "crop"
+    ]
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "grow",
+   "animator": "stages",
+   "params": {
+    "param": "growth",
+    "from": 0,
+    "to": 1
+   },
+   "frames": 5,
+   "fps": 2
+  }
+ ]
+}

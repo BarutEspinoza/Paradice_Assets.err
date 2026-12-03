@@ -48,7 +48,7 @@ V3 Camera::light_world(const double lc0[3]) const {
 }
 
 // Semiextensión conservadora de una parte (orientada con Rw) a lo largo de la dirección unitaria d.
-static double part_extent(const Part& p, const M3& Rw, const V3& d) {
+double part_extent(const Part& p, const M3& Rw, const V3& d) {
   const double q0 = (Rw.m[0][0] * d[0] + Rw.m[1][0] * d[1]) + Rw.m[2][0] * d[2];
   const double q1 = (Rw.m[0][1] * d[0] + Rw.m[1][1] * d[1]) + Rw.m[2][1] * d[2];
   const double q2 = (Rw.m[0][2] * d[0] + Rw.m[1][2] * d[1]) + Rw.m[2][2] * d[2];
@@ -112,6 +112,10 @@ RenderConfig resolve_config(const Asset& asset, const RenderConfig& cfg) {
       c.anchor[0] = c.size / 2.0;
       c.anchor[1] = c.size / 2.0;
       c.anchor_y_int = false;
+    } else if (asset.has_anchor_y) {
+      c.anchor[0] = c.size / 2.0;
+      c.anchor[1] = asset.anchor_y * c.size;
+      c.anchor_y_int = false;
     } else {
       c.anchor[0] = c.size / 2.0;
       c.anchor[1] = (double)py_round_int(c.size * 0.84);
@@ -128,14 +132,22 @@ Renderer::Renderer(std::shared_ptr<const Asset> asset, const RenderConfig& cfg)
   if (cfg_.ss < 1 || cfg_.ss > 16) throw Error(E_ARG, "ss fuera de rango (1..16)");
   if ((long)cfg_.size * cfg_.ss > 4096) throw Error(E_ARG, "size*ss excede 4096 (memoria de trabajo)");
   if (!(cfg_.ppu > 0)) throw Error(E_ARG, "ppu debe ser > 0");
+  // LOD: a <=16 px el contorno interior, la limpieza de huérfanos/ruido y la 4.ª banda se simplifican para conservar
+  // detalles finos (mangos, tallos) de 1 px; los frames de >16 px no cambian.
+  if (cfg_.size <= 16) {
+    cfg_.inner_outline = false;
+    cfg_.coverage = std::min(cfg_.coverage, 0.34);
+  }
   const auto& mats = asset_->materials;
   colors_.assign(mats.size() * 12, 0);
   outlines_.assign(mats.size() * 3, -1);
   for (size_t i = 0; i < mats.size(); i++) {
-    nbands_.push_back((int)mats[i].ramp.size());
+    std::vector<Rgb> ramp = mats[i].ramp;
+    if (cfg_.size <= 16 && ramp.size() == 4) ramp = {ramp[0], ramp[2], ramp[3]};   // 3 bandas a 16 px
+    nbands_.push_back((int)ramp.size());
     keep_.push_back(mats[i].keep ? 1 : 0);
     for (int b = 0; b < 4; b++) {
-      const Rgb& c = mats[i].ramp[std::min((size_t)b, mats[i].ramp.size() - 1)];
+      const Rgb& c = ramp[std::min((size_t)b, ramp.size() - 1)];
       for (int k = 0; k < 3; k++) colors_[(i * 4 + (size_t)b) * 3 + (size_t)k] = (uint8_t)c.v[k];
     }
     if (mats[i].has_outline)
@@ -160,6 +172,63 @@ std::vector<uint32_t> Renderer::allowed_colors() const {
   return s;
 }
 
+// ---------------------------------------------------------------- desgaste (ruido determinista)
+static inline double hash01(int x, int y, int z, uint32_t s) {
+  uint32_t h = s * 374761393u + (uint32_t)x * 668265263u + (uint32_t)y * 2246822519u + (uint32_t)z * 3266489917u;
+  h = (h ^ (h >> 13)) * 1274126177u;
+  h ^= h >> 16;
+  return (double)h / 4294967295.0;
+}
+static double vnoise(double x, double y, double z, uint32_t s) {
+  const double fx = std::floor(x), fy = std::floor(y), fz = std::floor(z);
+  const int ix = (int)fx, iy = (int)fy, iz = (int)fz;
+  const double u = smoothstep(x - fx), v = smoothstep(y - fy), w = smoothstep(z - fz);
+  double c[2][2][2];
+  for (int a = 0; a < 2; a++)
+    for (int b = 0; b < 2; b++)
+      for (int d = 0; d < 2; d++) c[a][b][d] = hash01(ix + a, iy + b, iz + d, s);
+  auto lerp = [](double p, double q, double t) { return p + (q - p) * t; };
+  return lerp(lerp(lerp(c[0][0][0], c[1][0][0], u), lerp(c[0][1][0], c[1][1][0], u), v),
+              lerp(lerp(c[0][0][1], c[1][0][1], u), lerp(c[0][1][1], c[1][1][1], u), v), w);
+}
+static double fbm(double x, double y, double z, uint32_t s) {
+  return 0.66 * vnoise(x, y, z, s) + 0.34 * vnoise(x * 2.07 + 11.1, y * 2.07 + 5.3, z * 2.07 + 7.7, s + 101u);
+}
+
+enum : uint8_t { WX_CARVE = 1, WX_CRACK = 2, WX_MOSS = 4, WX_DIRT = 8 };
+// Decide qué hace el desgaste con una muestra: pl = punto local de la parte (unidades), nw = normal en el mundo,
+// wy = altura en el mundo, ndv = cuánto mira la superficie a la cámara.
+static uint8_t weather_flags(const Weather& W, size_t k, const V3& pl, const V3& nw, double wy, double ndv) {
+  const double inv = 1.0 / W.scale;
+  const double ox = (double)k * 17.3, oy = (double)k * 5.1, oz = (double)k * 9.7;
+  const double hn = std::fmin(1.0, std::fmax(0.0, wy * inv));
+  uint8_t f = 0;
+  if (W.age > 0 && ndv < 0.5) {   // desconchado de aristas
+    const double n = vnoise(pl[0] * 14 * inv + ox, pl[1] * 14 * inv + oy, pl[2] * 14 * inv + oz, W.seed + 7u);
+    if (n > 1.0 - 0.55 * W.age) return WX_CARVE;
+  }
+  if (W.damage > 0) {   // trozos arrancados (más probables arriba)
+    const double n = fbm(pl[0] * 5.5 * inv + ox, pl[1] * 5.5 * inv + oy, pl[2] * 5.5 * inv + oz, W.seed + 13u);
+    if (n + 0.22 * hn > 1.0 - 0.30 * W.damage) return WX_CARVE;
+  }
+  if (W.cracks > 0) {
+    const double n = vnoise(pl[0] * 6.0 * inv + ox, pl[1] * 6.0 * inv + oy, pl[2] * 6.0 * inv + oz, W.seed + 29u);
+    const double m = vnoise(pl[0] * 3.0 * inv + oz, pl[1] * 3.0 * inv + ox, pl[2] * 3.0 * inv + oy, W.seed + 31u);
+    if (std::fabs(n - 0.5) < 0.016 + 0.03 * W.cracks && m > 0.72 - 0.62 * W.cracks) f |= WX_CRACK;
+  }
+  if (W.moss_mat >= 0) {
+    const double mask = fbm(pl[0] * 11 * inv + oy, pl[1] * 11 * inv + oz, pl[2] * 11 * inv + ox, W.seed + 43u);
+    const double up = std::fmax(0.0, nw[1]);
+    const double score = 0.6 * up + 0.5 * mask + 0.25 * (1.0 - hn);
+    if (nw[1] > 0.1 && score > 1.12 - 0.8 * W.moss) f |= WX_MOSS;
+  }
+  if (W.dirt_mat >= 0) {
+    const double mask = vnoise(pl[0] * 12 * inv + oz, pl[1] * 12 * inv + oy, pl[2] * 12 * inv + ox, W.seed + 59u);
+    if (hn < W.dirt * (0.10 + 0.30 * mask)) f |= WX_DIRT;
+  }
+  return f;
+}
+
 // ---------------------------------------------------------------- ray casting
 static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, const V3& light_w, Scratch& sc) {
   (void)sc_in;
@@ -171,13 +240,15 @@ static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, co
   sc.pid.assign(n, -1);
   sc.lam.assign(n, 0.0f);
   const V3 dT = v3(cam.d[0] * kT0, cam.d[1] * kT0, cam.d[2] * kT0);
+  const Weather& wx = asset.weather;
   for (size_t k = 0; k < asset.parts.size(); k++) {
     const Part& part = asset.parts[k];
     const M3& R = sc.pw[k].R;
     const V3& t = sc.pw[k].t;
     double cx, cy;
     cam.project(t, cx, cy);
-    double r = part.bound * cam.ppu + 1.0;
+    const Scratch::PartW& pwk = sc.pw[k];
+    double r = part.bound * (pwk.gen ? pwk.smax : 1.0) * cam.ppu + 1.0;
     auto clampi = [](double v, int lo, int hi) {
       if (!(v > lo)) return lo;
       if (v > hi) return hi;
@@ -188,7 +259,7 @@ static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, co
     int y0 = clampi(std::floor((cy - r) * S), 0, H);
     int y1 = clampi(std::ceil((cy + r) * S), 0, H);
     if (x1 <= x0 || y1 <= y0) continue;
-    V3 dl = vmul(cam.d, R);
+    V3 dl = pwk.gen ? mulv(pwk.Li, cam.d) : vmul(cam.d, R);
     PrimCtx ctx;
     prim_prepare(part, dl, ctx);
     const int16_t pmat = (int16_t)part.mat;
@@ -199,16 +270,33 @@ static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, co
         V3 o;
         for (int c = 0; c < 3; c++) o[c] = (gx * cam.right[c] + gy * cam.up[c]) - dT[c];
         V3 oc = v3(o[0] - t[0], o[1] - t[1], o[2] - t[2]);
-        V3 ol = vmul(oc, R);
+        V3 ol = pwk.gen ? mulv(pwk.Li, oc) : vmul(oc, R);
         V3 nl;
         double tt = prim_hit(ctx, ol, nl);
         size_t idx = (size_t)iy * (size_t)W + (size_t)ix;
         if (!(tt < sc.depth[idx])) continue;
-        V3 nw = vmulT(nl, R);
+        V3 nw = pwk.gen ? vmul(nl, pwk.Li) : vmulT(nl, R);
+        if (pwk.gen) {
+          const double nn = std::fmax(norm(nw), 1e-12);
+          nw = v3(nw[0] / nn, nw[1] / nn, nw[2] / nn);
+        }
+        int16_t mat_here = pmat;
+        bool crack = false;
+        if (wx.on) {
+          const V3 pl = v3(ol[0] + tt * dl[0], ol[1] + tt * dl[1], ol[2] + tt * dl[2]);
+          const double wy = o[1] + tt * cam.d[1];
+          const double ndv = -dot(nw, cam.d);
+          const uint8_t f = weather_flags(wx, k, pl, nw, wy, ndv);
+          if (f & WX_CARVE) continue;
+          if (f & WX_DIRT) mat_here = (int16_t)wx.dirt_mat;
+          if (f & WX_MOSS) mat_here = (int16_t)wx.moss_mat;
+          crack = (f & WX_CRACK) != 0;
+        }
         double l = dotv(nw[0], nw[1], nw[2], light_w[0], light_w[1], light_w[2]);
         if (!(l > 0.0)) l = 0.0;
+        if (crack) l = 0.0;
         sc.depth[idx] = tt;
-        sc.mat[idx] = pmat;
+        sc.mat[idx] = mat_here;
         sc.pid[idx] = (int16_t)k;
         sc.lam[idx] = (float)l;
       }
@@ -294,7 +382,7 @@ static void downsample(Scratch& sc, int S, int h, int w, const std::vector<int>&
   }
 }
 
-static void cleanup(Scratch& sc, int h, int w, const std::vector<unsigned char>& keep) {
+static void cleanup(Scratch& sc, int h, int w, const std::vector<unsigned char>& keep, bool lowres) {
   const size_t n = (size_t)h * (size_t)w;
   int16_t* M = sc.M.data();
   int8_t* B = sc.B.data();
@@ -346,8 +434,9 @@ static void cleanup(Scratch& sc, int h, int w, const std::vector<unsigned char>&
         cnt[i] = c;
       }
     for (size_t i = 0; i < n; i++)
-      if (op[i] && cnt[i] == 0 && !keepof(M[i])) M[i] = -1;
+      if (!lowres && op[i] && cnt[i] == 0 && !keepof(M[i])) M[i] = -1;
   }
+  if (lowres) return;   // sin ruido de bandas/material (conserva detalles de 1 px)
   // ruido de bandas: banda distinta de >=3 vecinos del mismo material que coinciden entre sí
   sc.M2.assign(M, M + n);
   sc.B2.assign(B, B + n);
@@ -385,7 +474,8 @@ static void cleanup(Scratch& sc, int h, int w, const std::vector<unsigned char>&
 }
 
 static void render_rgba(const Scratch& sc, int h, int w, const std::vector<uint8_t>& colors, const std::vector<int>& outlines,
-                        OutlineMode mode, const Rgb& global_outline, bool inner, double inner_thr, uint8_t* img) {
+                        OutlineMode mode, const Rgb& global_outline, bool inner, double inner_thr, uint8_t* img,
+                        const std::vector<signed char>* mshift) {
   const size_t n = (size_t)h * (size_t)w;
   const int16_t* M = sc.M.data();
   const int8_t* B = sc.B.data();
@@ -395,7 +485,9 @@ static void render_rgba(const Scratch& sc, int h, int w, const std::vector<uint8
   for (size_t i = 0; i < n; i++) {
     if (M[i] < 0) continue;
     int mc = M[i];
-    int bc = std::min(std::max((int)B[i], 0), 3);
+    int bc = (int)B[i];
+    if (mshift && (size_t)mc < mshift->size()) bc += (*mshift)[(size_t)mc];
+    bc = std::min(std::max(bc, 0), 3);
     const uint8_t* c = &colors[((size_t)mc * 4 + (size_t)bc) * 3];
     img[i * 4 + 0] = c[0]; img[i * 4 + 1] = c[1]; img[i * 4 + 2] = c[2]; img[i * 4 + 3] = 255;
   }
@@ -485,8 +577,14 @@ static void shadow_layer(const Camera& cam, double rx, double rz, int size, cons
 }
 
 // ---------------------------------------------------------------- frame completo
-void Renderer::render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t* rgba, double pitch_deg) const {
+void Renderer::render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t* rgba, double pitch_deg, int shadow_mode) const {
   const Asset& asset = *asset_;
+  Camera cam = camera(azimuth_deg, pitch_deg);
+  const int h = cfg_.size, w = cfg_.size;
+  const bool want_shadow = shadow_mode != 0 && cfg_.shadow;
+  if (shadow_mode == 2) {
+    std::memset(rgba, 0, (size_t)h * (size_t)w * 4);
+  } else {
   asset.skeleton->fk(&pose, sc.fk);
   sc.pw.resize(asset.parts.size());
   for (size_t k = 0; k < asset.parts.size(); k++) {
@@ -494,15 +592,33 @@ void Renderer::render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t
     const BoneXf& b = sc.fk[(size_t)p.bone];
     sc.pw[k].R = mul(b.R, p.R);
     sc.pw[k].t = mulv(b.R, p.t) + b.t;
+    sc.pw[k].gen = pose.scaled;
+    if (pose.scaled) {   // transformación afín (escalas): inversa general y radio de descarte ampliado
+      const M3& L = sc.pw[k].R;
+      const double (*m)[3] = L.m;
+      const double c00 = m[1][1] * m[2][2] - m[1][2] * m[2][1], c01 = m[1][2] * m[2][0] - m[1][0] * m[2][2],
+                   c02 = m[1][0] * m[2][1] - m[1][1] * m[2][0];
+      double det = m[0][0] * c00 + m[0][1] * c01 + m[0][2] * c02;
+      if (std::fabs(det) < 1e-12) det = det < 0 ? -1e-12 : 1e-12;
+      const double id = 1.0 / det;
+      M3 Li;
+      Li.m[0][0] = c00 * id; Li.m[0][1] = (m[0][2] * m[2][1] - m[0][1] * m[2][2]) * id; Li.m[0][2] = (m[0][1] * m[1][2] - m[0][2] * m[1][1]) * id;
+      Li.m[1][0] = c01 * id; Li.m[1][1] = (m[0][0] * m[2][2] - m[0][2] * m[2][0]) * id; Li.m[1][2] = (m[0][2] * m[1][0] - m[0][0] * m[1][2]) * id;
+      Li.m[2][0] = c02 * id; Li.m[2][1] = (m[0][1] * m[2][0] - m[0][0] * m[2][1]) * id; Li.m[2][2] = (m[0][0] * m[1][1] - m[0][1] * m[1][0]) * id;
+      sc.pw[k].Li = Li;
+      double smax = 0.0;
+      for (int c = 0; c < 3; c++) smax = std::fmax(smax, std::sqrt(m[0][c] * m[0][c] + m[1][c] * m[1][c] + m[2][c] * m[2][c]));
+      sc.pw[k].smax = smax;
+    }
   }
-  Camera cam = camera(azimuth_deg, pitch_deg);
   V3 lw = cam.light_world(cfg_.light);
   cast(asset, sc, cam, lw, sc);
-  const int h = cfg_.size, w = cfg_.size;
   downsample(sc, cfg_.ss, h, w, nbands_, keep_, cfg_.coverage);
-  cleanup(sc, h, w, keep_);
-  render_rgba(sc, h, w, colors_, outlines_, cfg_.outline, cfg_.outline_color, cfg_.inner_outline, cfg_.inner_thr, rgba);
-  if (cfg_.shadow) {
+  cleanup(sc, h, w, keep_, cfg_.size <= 16);
+  render_rgba(sc, h, w, colors_, outlines_, cfg_.outline, cfg_.outline_color, cfg_.inner_outline, cfg_.inner_thr, rgba,
+              pose.mshift.empty() ? nullptr : &pose.mshift);
+  }
+  if (want_shadow) {
     std::vector<uint8_t> lay;
     shadow_layer(cam, asset.shadow.rx, asset.shadow.rz, cfg_.size, cfg_.shadow_core, cfg_.shadow_edge, asset.shadow.off, lay);
     for (size_t i = 0; i < (size_t)h * (size_t)w; i++) {

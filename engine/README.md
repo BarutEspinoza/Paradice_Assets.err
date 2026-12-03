@@ -93,6 +93,15 @@ Vectores PRNG (`generator/tests/golden/prng.json` + extendidos), arquetipos, com
 (píxeles, metadatos JSON, `.tres`), determinismo, paleta cerrada, cada clip x 8 direcciones no vacío, JSON y
 API C. `tests/tools/parity_sweep.py` compara Python y C++ sobre configuraciones aleatorias.
 
+## Catálogo de recetas (DSL JSON)
+
+Además de los arquetipos fijos, el motor carga **recetas** y **entradas** en JSON (`catalog/`): objetos paramétricos
+con expresiones, `repeat`/`if`/`mirror`/`extends`, animadores (`sway`, `flicker`, `hinge`, `stages`, `crack`, `shatter`,
+`drive`…), desgaste en el renderizador y soporte 16/32/64 px. Fuentes: `expr`, `recipe`, `animators`, `effects`, `catalog`.
+Guía completa en [`catalog/README.md`](../catalog/README.md); CLI `pixmotor-cli catalog ...`; API C `pm_catalog_*`.
+Los goldens de regresión de las recetas están en `tests/golden_cpp/` (`PM_UPDATE_GOLDEN=1 ./test_golden_cpp` los regenera).
+La referencia Python (`generator/`) está congelada y no cubre el catálogo.
+
 ## Estado de paridad
 
 - Golden: 16 casos (incluye 7 iconos, parámetros extremos y esquemas), **0 píxeles distintos**; JSON y `.tres` idénticos byte a byte; `prng.json` exacto.

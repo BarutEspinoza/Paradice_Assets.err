@@ -1,0 +1,37 @@
+{
+  "id": "tree.broadleaf", "label_es": "Árbol de hoja ancha", "category": "naturaleza/arboles", "tags": ["árbol", "bosque"],
+  "params": [
+    {"id": "height", "label_es": "Altura", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "tronco"},
+    {"id": "trunk_width", "label_es": "Grosor del tronco", "type": "float", "min": 0.6, "max": 1.8, "step": 0.01, "default": 1.0, "group": "tronco"},
+    {"id": "bark", "label_es": "Corteza", "type": "enum", "options": [{"id": "bark", "label_es": "Corteza oscura"}, {"id": "wood", "label_es": "Madera"}], "default": "bark", "group": "tronco"},
+    {"id": "canopy", "label_es": "Copa", "type": "float", "min": 0.6, "max": 1.5, "step": 0.01, "default": 1.0, "group": "copa"},
+    {"id": "lobes", "label_es": "Lóbulos de la copa", "type": "int", "min": 3, "max": 8, "step": 1, "default": 5, "group": "copa"},
+    {"id": "leaf", "label_es": "Hoja", "type": "enum", "options_family": "leaf", "default": "leaf_green", "group": "copa"},
+    {"id": "leaf_shade", "label_es": "Hoja (sombra)", "type": "enum", "options_family": "leaf", "default": "leaf_dark", "group": "copa"},
+    {"id": "wind", "label_es": "Viento", "type": "float", "min": 0, "max": 1.5, "step": 0.01, "default": 0.6, "group": "animación"}
+  ],
+  "vars": {"h": "0.9*height", "c": "canopy", "tw": "trunk_width"},
+  "bones": {
+    "root": {},
+    "trunk": {"parent": "root", "pos": [0, 0, 0]},
+    "trunk2": {"parent": "trunk", "pos": [0, "h*0.35", 0]},
+    "top": {"parent": "trunk2", "pos": [0, "h*0.3", 0]}
+  },
+  "parts": [
+    {"id": "trunk", "bone": "trunk", "shape": "frustum", "from": [0, 0, 0], "to": [0, "h*0.38", 0], "radius": "0.075*tw", "radius2": "0.055*tw", "material": "bark"},
+    {"id": "trunk2", "bone": "trunk2", "shape": "frustum", "from": [0, 0, 0], "to": [0, "h*0.34", 0], "radius": "0.055*tw", "radius2": "0.035*tw", "material": "bark"},
+    {"id": "flare", "bone": "trunk", "shape": "cone", "from": [0, 0, 0], "to": [0, 0.1, 0], "radius": "0.12*tw", "material": "bark"},
+    {"id": "crown", "bone": "top", "shape": "ellipsoid", "pos": [0, "h*0.18", 0], "size": ["0.30*c", "0.26*c", "0.30*c"], "material": "m_0"},
+    {"repeat": "lobes", "as": "i", "bone": "top", "shape": "ellipsoid",
+     "pos": ["sin(i*360/lobes)*0.2*c", "h*0.16+0.05*c*(i%2)", "cos(i*360/lobes)*0.2*c"],
+     "size": ["0.19*c", "0.16*c", "0.19*c"], "material": "m_{i%2}",
+     "jitter": {"pos": 0.02, "size": 0.12}}
+  ],
+  "materials": {"bark": {"ramp": "$bark"}, "m_0": {"ramp": "$leaf"}, "m_1": {"ramp": "$leaf_shade"}},
+  "animations": [
+    {"name": "idle", "animator": "sway", "params": {"amp": "0.8+wind*1.6", "freq": 1, "preset": "gentle"}, "frames": 8, "fps": 6},
+    {"name": "windy", "animator": "sway", "params": {"amp": "2+wind*3", "preset": "gusty"}, "frames": 8, "fps": 8},
+    {"name": "shake", "animator": "shake", "params": {"amp": 6, "cycles": 3, "decay": 3, "shift": 0.01}, "frames": 8, "fps": 14},
+    {"name": "fall", "animator": "fall", "params": {"angle": 85, "bounce": 0.06, "dx": "0.45*h"}, "frames": 10, "fps": 10}
+  ]
+}

@@ -7,6 +7,7 @@
 #include <string>
 #include "../include/pixmotor.h"
 #include "archetypes.hpp"
+#include "catalog.hpp"
 #include "export.hpp"
 #include "options.hpp"
 #include "session.hpp"
@@ -15,6 +16,10 @@ struct pm_model {
   std::shared_ptr<pm::Asset> asset;
   bool has_seed = false;
   uint64_t seed = 0;
+};
+
+struct pm_catalog {
+  pm::Catalog cat;
 };
 
 struct pm_renderer {
@@ -295,6 +300,92 @@ pm_status pm_export_godot_tres(const pm_renderer* r, const char* name, const cha
   PM_BEGIN
   if (!r) return fail(PM_ERR_INVALID_ARG, "renderer nulo");
   return put_text(out, pm::godot_tres(*r->session, name ? name : r->session->name, res_path ? res_path : "res://"));
+  PM_END
+}
+
+
+// ---------------------------------------------------------------- catálogo
+pm_status pm_catalog_create(pm_catalog** out) {
+  PM_BEGIN
+  if (!out) return fail(PM_ERR_INVALID_ARG, "salida nula");
+  *out = new pm_catalog();
+  return PM_OK;
+  PM_END
+}
+void pm_catalog_free(pm_catalog* c) { delete c; }
+pm_status pm_catalog_load_dir(pm_catalog* c, const char* dir) {
+  PM_BEGIN
+  if (!c || !dir) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  c->cat.load_dir(dir);
+  return PM_OK;
+  PM_END
+}
+pm_status pm_catalog_load_json(pm_catalog* c, const char* kind, const char* json, const char* source, const char* dc) {
+  PM_BEGIN
+  if (!c || !kind || !json) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  const std::string k = kind, src = source ? source : "(cadena)", d = dc ? dc : "";
+  if (k == "recipes") c->cat.add_recipes_json(json, src, d);
+  else if (k == "entries") c->cat.add_entries_json(json, src, d);
+  else if (k == "categories") c->cat.set_categories_json(json, src);
+  else return fail(PM_ERR_INVALID_ARG, "kind debe ser recipes, entries o categories");
+  return PM_OK;
+  PM_END
+}
+pm_status pm_catalog_categories(const pm_catalog* c, pm_buffer* out) {
+  PM_BEGIN
+  if (!c) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, c->cat.categories_json().dump(1));
+  PM_END
+}
+pm_status pm_catalog_list_entries(const pm_catalog* c, const char* category, int recursive, pm_buffer* out) {
+  PM_BEGIN
+  if (!c) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, c->cat.list_entries_json(category ? category : "", recursive != 0).dump(1));
+  PM_END
+}
+pm_status pm_catalog_entry_info(const pm_catalog* c, const char* id, pm_buffer* out) {
+  PM_BEGIN
+  if (!c || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  return put_text(out, c->cat.entry_info_json(id).dump(1));
+  PM_END
+}
+pm_status pm_catalog_entry_schema(const pm_catalog* c, const char* id, pm_buffer* out) {
+  PM_BEGIN
+  if (!c || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  return put_text(out, c->cat.entry_schema(id).dump(1));
+  PM_END
+}
+pm_status pm_catalog_entry_animations(const pm_catalog* c, const char* id, pm_buffer* out) {
+  PM_BEGIN
+  if (!c || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  return put_text(out, pm::asset_animations(*c->cat.build(id, pm::Json::object(), false, 0)).dump(1));
+  PM_END
+}
+pm_status pm_catalog_build_model(const pm_catalog* c, const char* id, const char* overrides, int has_seed, uint64_t seed,
+                                 int32_t px, pm_model** out) {
+  PM_BEGIN
+  if (!out) return fail(PM_ERR_INVALID_ARG, "salida nula");
+  *out = nullptr;
+  if (!c || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  pm::Json ov = overrides ? parse_json(overrides, 0, "overrides") : pm::Json::object();
+  std::unique_ptr<pm_model> m(new pm_model());
+  m->has_seed = has_seed != 0;
+  m->seed = seed;
+  m->asset = c->cat.build(id, ov, m->has_seed, seed, px > 0 ? px : 32);
+  *out = m.release();
+  return PM_OK;
+  PM_END
+}
+pm_status pm_catalog_validate(const pm_catalog* c, pm_buffer* out) {
+  PM_BEGIN
+  if (!c) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, c->cat.validate().to_json().dump(1));
+  PM_END
+}
+pm_status pm_model_animations(const pm_model* m, pm_buffer* out) {
+  PM_BEGIN
+  if (!m) return fail(PM_ERR_INVALID_ARG, "modelo nulo");
+  return put_text(out, pm::asset_animations(*m->asset).dump(1));
   PM_END
 }
 

@@ -1,0 +1,21 @@
+{
+  "id": "tool.shovel", "label_es": "Pala", "category": "herramientas", "tags": ["herramienta", "jardinería"],
+  "params": [
+    {"id": "length", "label_es": "Largo del mango", "type": "float", "min": 0.6, "max": 1.5, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "blade", "label_es": "Ancho de la hoja", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "metal", "label_es": "Metal", "type": "enum", "options": [{"id": "iron", "label_es": "Hierro"}, {"id": "metal", "label_es": "Acero"}, {"id": "bronze", "label_es": "Bronce"}, {"id": "gold", "label_es": "Oro"}], "default": "iron", "group": "material"},
+    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}], "default": "wood_light", "group": "material"}
+  ],
+  "vars": {"L": "0.3*length", "B": "0.05*blade"},
+  "icon": {"roll": 38, "yaw": 20},
+  "bones": {"root": {}},
+  "parts": [
+    {"id": "handle", "bone": "root", "shape": "cylinder", "from": [0, "-L*0.7", 0], "to": [0, "L", 0], "radius": 0.02, "material": "wood"},
+    {"id": "grip", "bone": "root", "shape": "box", "pos": [0, "L", 0], "size": [0.05, 0.018, 0.02], "material": "wood"},
+    {"id": "socket", "bone": "root", "shape": "frustum", "from": [0, "-L*0.7", 0], "to": [0, "-L*0.7-0.07", 0], "radius": 0.03, "radius2": 0.026, "material": "metal"},
+    {"id": "blade", "bone": "root", "shape": "box", "pos": [0, "-L*0.7-0.14", 0], "size": ["B", 0.075, 0.012], "round": 0.01, "material": "metal"},
+    {"id": "tip", "bone": "root", "shape": "frustum", "from": [0, "-L*0.7-0.2", 0], "to": [0, "-L*0.7-0.27", 0], "radius": "B*0.95", "radius2": 0.006, "scale": [1, 0.25], "material": "metal"}
+  ],
+  "materials": {"wood": {"ramp": "$wood"}, "metal": {"ramp": "$metal"}},
+  "animations": [{"name": "idle", "animator": "static"}]
+}

@@ -2,6 +2,8 @@
 set(PM_GOLDEN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../generator/tests/golden")
 set(PM_ASSETS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../generator/assets")
 set(PM_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")
+set(PM_CATALOG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../catalog")
+set(PM_GOLDEN_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/golden_cpp")
 
 function(pm_test name)
   add_executable(${name} ${name}.cpp)
@@ -9,7 +11,7 @@ function(pm_test name)
   target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
   target_include_directories(${name} SYSTEM PRIVATE ${CMAKE_SOURCE_DIR}/third_party/stb)
   target_compile_definitions(${name} PRIVATE PM_GOLDEN_DIR="${PM_GOLDEN_DIR}" PM_ASSETS_DIR="${PM_ASSETS_DIR}"
-                             PM_DATA_DIR="${PM_DATA_DIR}")
+                             PM_DATA_DIR="${PM_DATA_DIR}" PM_CATALOG_DIR="${PM_CATALOG_DIR}" PM_GOLDEN_CPP_DIR="${PM_GOLDEN_CPP_DIR}")
   if(MSVC)
     target_compile_options(${name} PRIVATE /W4)
     target_compile_definitions(${name} PRIVATE _CRT_SECURE_NO_WARNINGS)
@@ -32,6 +34,9 @@ pm_test(test_determinism)
 pm_test(test_palette)
 pm_test(test_clips)
 pm_test(test_json)
+pm_test(test_expr)
+pm_test(test_recipe)
+pm_test(test_golden_cpp)
 
 # API C: se compila como C11 puro para verificar que la cabecera es válida en C
 add_executable(test_capi test_capi.c)

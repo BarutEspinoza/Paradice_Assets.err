@@ -1,0 +1,301 @@
+{
+ "id": "tree.palm",
+ "label_es": "Palmera",
+ "category": "naturaleza/arboles",
+ "tags": [
+  "árbol",
+  "palmera",
+  "tropical"
+ ],
+ "params": [
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "tronco"
+  },
+  {
+   "id": "lean",
+   "label_es": "Inclinación",
+   "type": "float",
+   "min": -1,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.4,
+   "group": "tronco"
+  },
+  {
+   "id": "fronds",
+   "label_es": "Hojas",
+   "type": "int",
+   "min": 4,
+   "max": 10,
+   "step": 1,
+   "default": 7,
+   "group": "copa"
+  },
+  {
+   "id": "frond_len",
+   "label_es": "Largo de hoja",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "copa"
+  },
+  {
+   "id": "leaf",
+   "label_es": "Follaje",
+   "type": "enum",
+   "options_family": "leaf",
+   "default": "leaf_green",
+   "group": "copa"
+  },
+  {
+   "id": "coconuts",
+   "label_es": "Cocos",
+   "type": "bool",
+   "default": true,
+   "group": "copa"
+  },
+  {
+   "id": "wind",
+   "label_es": "Viento",
+   "type": "float",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 0.7,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "h": "0.95*height",
+  "L": "0.42*frond_len",
+  "bx": "0.12*lean*h"
+ },
+ "bones": {
+  "root": {},
+  "t1": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "t2": {
+   "parent": "t1",
+   "pos": [
+    "bx*0.5",
+    "h*0.4",
+    0
+   ]
+  },
+  "crown": {
+   "parent": "t2",
+   "pos": [
+    "bx*0.5",
+    "h*0.4",
+    0
+   ]
+  },
+  "frond_{i}": {
+   "repeat": "fronds",
+   "as": "i",
+   "parent": "crown",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    0,
+    "i*360/fronds",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "t1",
+   "bone": "t1",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "bx*0.5",
+    "h*0.4",
+    0
+   ],
+   "radius": 0.055,
+   "radius2": 0.045,
+   "material": "bark"
+  },
+  {
+   "id": "t2",
+   "bone": "t2",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "bx*0.5",
+    "h*0.4",
+    0
+   ],
+   "radius": 0.045,
+   "radius2": 0.038,
+   "material": "bark"
+  },
+  {
+   "id": "knob",
+   "bone": "crown",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.01,
+    0
+   ],
+   "size": [
+    0.05,
+    0.04,
+    0.05
+   ],
+   "material": "leaf"
+  },
+  {
+   "if": "coconuts",
+   "id": "nuts",
+   "bone": "crown",
+   "shape": "ellipsoid",
+   "pos": [
+    0.03,
+    -0.02,
+    0.025
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "material": "nut",
+   "mirror": "xz"
+  },
+  {
+   "repeat": "fronds",
+   "as": "i",
+   "bone": "frond_{i}",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.07*frond_len",
+    "L*0.55"
+   ],
+   "radius": 0.018,
+   "material": "leaf"
+  },
+  {
+   "repeat": "fronds",
+   "as": "i",
+   "bone": "frond_{i}",
+   "shape": "capsule",
+   "from": [
+    0,
+    "0.07*frond_len",
+    "L*0.55"
+   ],
+   "to": [
+    0,
+    "-0.02",
+    "L"
+   ],
+   "radius": 0.016,
+   "material": "leaf2",
+   "size": [
+    0.09,
+    0.014,
+    "L*0.5"
+   ]
+  },
+  {
+   "repeat": "fronds",
+   "as": "i",
+   "bone": "frond_{i}",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.04*frond_len",
+    "L*0.62"
+   ],
+   "size": [
+    0.06,
+    0.012,
+    "L*0.5"
+   ],
+   "material": "leaf"
+  }
+ ],
+ "materials": {
+  "bark": {
+   "ramp": "wood_light"
+  },
+  "leaf": {
+   "ramp": "$leaf"
+  },
+  "leaf2": {
+   "ramp": "leaf_dark"
+  },
+  "nut": {
+   "ramp": "bark"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "preset": "palm",
+    "amp": "1.5+wind*2.5",
+    "bones": [
+     "t2",
+     "crown",
+     "frond_*"
+    ]
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "windy",
+   "animator": "sway",
+   "params": {
+    "preset": "gusty",
+    "amp": "3+wind*3",
+    "power": 1.6,
+    "bones": [
+     "t2",
+     "crown",
+     "frond_*"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ]
+}

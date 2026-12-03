@@ -15,8 +15,28 @@ namespace pm {
 struct Pose {
   std::vector<V3> rot, off;
   std::vector<unsigned char> has_rot, has_off;
+  // Escala por hueso (ejes locales del hueso, acumulativa hacia los hijos) y desplazamiento de rampa por material
+  // (+1 = una banda más clara, -1 = más oscura; mantiene la paleta cerrada). Solo se usan en animadores de recetas.
+  std::vector<V3> sc;
+  std::vector<unsigned char> has_sc;
+  std::vector<signed char> mshift;
+  bool scaled = false;
   Pose() = default;
-  explicit Pose(size_t nbones) : rot(nbones, V3{{0, 0, 0}}), off(nbones, V3{{0, 0, 0}}), has_rot(nbones, 0), has_off(nbones, 0) {}
+  explicit Pose(size_t nbones)
+      : rot(nbones, V3{{0, 0, 0}}), off(nbones, V3{{0, 0, 0}}), has_rot(nbones, 0), has_off(nbones, 0),
+        sc(nbones, V3{{1, 1, 1}}), has_sc(nbones, 0) {}
+  Pose& s(int bone, double x, double y, double z) {
+    V3& v = sc[(size_t)bone];
+    has_sc[(size_t)bone] = 1;
+    scaled = true;
+    v[0] *= x; v[1] *= y; v[2] *= z;
+    return *this;
+  }
+  Pose& shift(int mat, int amount) {
+    if (mshift.size() <= (size_t)mat) mshift.resize((size_t)mat + 1, 0);
+    mshift[(size_t)mat] = (signed char)(mshift[(size_t)mat] + amount);
+    return *this;
+  }
   Pose& r(int bone, double x = 0.0, double y = 0.0, double z = 0.0) {
     V3& v = rot[(size_t)bone];
     has_rot[(size_t)bone] = 1;
@@ -82,6 +102,15 @@ struct Material {
   Rgb outline{{0, 0, 0}};
 };
 
+// Desgaste a nivel de material/renderer (todo opcional; con on=false el render es idéntico al sin desgaste).
+struct Weather {
+  bool on = false;
+  double age = 0, moss = 0, dirt = 0, cracks = 0, damage = 0;
+  uint32_t seed = 0;
+  int moss_mat = -1, dirt_mat = -1;   // índices de materiales añadidos (rampas propias)
+  double scale = 1.0;                 // extensión del objeto (fit) para normalizar alturas
+};
+
 struct ShadowSpec {
   double rx = 0.2, rz = 0.2;
   double off[2] = {0, 0};
@@ -97,7 +126,14 @@ class Asset {
   std::vector<Part> parts;
   double fit = 1.0;
   double icon_roll = 0.0;   // giro de cámara (grados) que aplica el modo icono
+  bool has_anchor_y = false;
+  double anchor_y = 0.84;   // fracción del alto del frame donde cae el origen (si el asset lo define; recetas con encuadre automático)
+  bool has_icon_yaw = false;
+  double icon_yaw = 0.0;    // yaw del modo icono (si el asset lo define; si no, el del preset)
   ShadowSpec shadow;
+  Weather weather;
+  // Assets alternativos por frame para clips "stages" (clave = nombre del clip), construidos de "stage_assets".
+  std::map<std::string, std::vector<std::shared_ptr<Asset>>> stage_assets;
   Json animator;     // {"type": ...}
   std::vector<Rgb> palette() const;   // conjunto de colores (rampas + contornos), sin duplicados, ordenado
 };

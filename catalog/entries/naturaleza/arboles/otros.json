@@ -1,0 +1,6 @@
+[
+  {"id": "pine", "recipe": "tree.conifer", "label_es": "Pino", "params": {"tiers": 4}, "variation": {"height": 0.15, "tiers": 1.2, "width": 0.15}},
+  {"id": "fir_snowy", "recipe": "tree.conifer", "label_es": "Abeto nevado", "params": {"tiers": 5, "snow": true, "leaf": "leaf_dark", "height": 1.2}, "variation": {"height": 0.1, "width": 0.1}},
+  {"id": "palm_tropical", "recipe": "tree.palm", "label_es": "Palmera tropical", "params": {}, "variation": {"height": 0.15, "lean": 0.4, "fronds": 1.5}},
+  {"id": "palm_short", "recipe": "tree.palm", "label_es": "Palmera baja", "params": {"height": 0.7, "lean": -0.5, "frond_len": 1.2, "coconuts": false}, "variation": {"lean": 0.3}}
+]

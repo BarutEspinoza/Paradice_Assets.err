@@ -1,0 +1,25 @@
+{
+  "id": "vehicle.boat", "label_es": "Bote de remos", "category": "vehiculos", "tags": ["vehículo", "barco", "agua"],
+  "params": [
+    {"id": "length", "label_es": "Eslora", "type": "float", "min": 0.7, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}], "default": "wood", "group": "material"},
+    {"id": "sail", "label_es": "Vela", "type": "bool", "default": false, "group": "forma"},
+    {"id": "sail_color", "label_es": "Color de la vela", "type": "enum", "options_family": "cloth", "default": "cloth_linen", "group": "forma"},
+    {"id": "swell", "label_es": "Oleaje", "type": "float", "min": 0, "max": 2, "step": 0.01, "default": 1.0, "group": "animación"}
+  ],
+  "vars": {"L": "0.34*length"},
+  "bones": {"root": {}, "hull": {"parent": "root", "pos": [0, 0.04, 0]}, "mast": {"parent": "hull", "pos": [0, 0.06, "L*0.2"]}},
+  "parts": [
+    {"id": "hull", "bone": "hull", "shape": "ellipsoid", "pos": [0, 0.01, 0], "size": [0.12, 0.07, "L"], "material": "wood"},
+    {"id": "inside", "bone": "hull", "shape": "ellipsoid", "pos": [0, 0.05, 0], "size": [0.095, 0.035, "L*0.86"], "material": "dark"},
+    {"id": "bench", "bone": "hull", "shape": "box", "pos": [0, 0.07, "-L*0.15"], "size": [0.1, 0.008, 0.02], "material": "wood2"},
+    {"id": "mast", "if": "sail", "bone": "mast", "shape": "cylinder", "from": [0, 0, 0], "to": [0, 0.3, 0], "radius": 0.008, "material": "wood2"},
+    {"id": "sail", "if": "sail", "bone": "mast", "shape": "box", "pos": [0, 0.17, -0.03], "size": [0.003, 0.11, 0.09], "material": "cloth"}
+  ],
+  "materials": {"wood": {"ramp": "$wood"}, "dark": {"ramp": "bark"}, "wood2": {"ramp": "wood_light"}, "cloth": {"ramp": "$sail_color"}},
+  "shadow": {"rx": 0.1, "rz": 0.3},
+  "animations": [
+    {"name": "idle", "animator": "bob", "params": {"bones": ["hull"], "amp": "0.012*swell", "roll": "3*swell", "pitch": "2*swell", "freq": 1}, "frames": 8, "fps": 6},
+    {"name": "sail_sway", "animator": "sway", "if": "sail", "params": {"bones": ["mast"], "amp": 4, "preset": "gentle"}, "frames": 8, "fps": 6}
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  {"id": "bush_green", "recipe": "plant.bush", "label_es": "Arbusto verde", "params": {}, "variation": {"size": 0.2, "blobs": 1.5}},
+  {"id": "bush_berries", "recipe": "plant.bush", "label_es": "Arbusto con bayas", "params": {"berries": true, "leaf": "leaf_dark"}, "variation": {"size": 0.15, "berry_color": 0.4}},
+  {"id": "flower_red", "recipe": "plant.flower", "label_es": "Flor roja", "params": {}, "variation": {"height": 0.2, "petals": 1.5}},
+  {"id": "flower_blue", "recipe": "plant.flower", "label_es": "Flor azul", "params": {"petal_color": "cloth_blue", "petals": 5}, "variation": {"height": 0.2}},
+  {"id": "wheat", "recipe": "plant.crop", "label_es": "Trigo", "params": {}, "variation": {"stalks": 1.5}},
+  {"id": "tomato", "recipe": "plant.crop", "label_es": "Tomatera", "params": {"ripe": "cloth_red", "stalks": 4}, "variation": {}}
+]

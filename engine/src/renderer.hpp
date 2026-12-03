@@ -62,8 +62,9 @@ struct Scratch {
   std::vector<int8_t> B2;
   std::vector<double> D2;
   std::vector<BoneXf> fk;
-  struct PartW { M3 R; V3 t; };
+  struct PartW { M3 R; V3 t; M3 Li; bool gen = false; double smax = 1.0; };   // gen: transformación afín (hay escalas)
   std::vector<PartW> pw;
+  std::vector<uint8_t> aux;   // buffer auxiliar (efectos)
 };
 
 class Renderer {
@@ -74,7 +75,8 @@ class Renderer {
   // pitch_deg = NaN usa la elevación de la configuración.
   Camera camera(double azimuth_deg, double pitch_deg = kNaN) const;
   // Escribe size*size*4 bytes RGBA.
-  void render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t* rgba, double pitch_deg = kNaN) const;
+  // shadow_mode: 1 = objeto + sombra según la configuración; 0 = solo objeto; 2 = solo la sombra.
+  void render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t* rgba, double pitch_deg = kNaN, int shadow_mode = 1) const;
   // Conjunto cerrado de RGBA permitidos en la salida (prueba de paleta cerrada).
   std::vector<uint32_t> allowed_colors() const;
 
@@ -87,6 +89,8 @@ class Renderer {
   std::vector<int> outlines_;       // nmat*3, -1 = sin contorno
 };
 
+// Semiextensión conservadora de una parte (orientada con Rw) a lo largo de la dirección unitaria d.
+double part_extent(const Part& p, const M3& Rw, const V3& d);
 RenderConfig resolve_config(const Asset& asset, const RenderConfig& cfg);
 
 }  // namespace pm

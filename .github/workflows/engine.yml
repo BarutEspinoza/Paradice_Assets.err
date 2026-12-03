@@ -9,12 +9,14 @@ on:
       - "engine/**"
       - "generator/tests/golden/**"
       - "generator/assets/**"
+      - "catalog/**"
       - ".github/workflows/engine.yml"
   pull_request:
     paths:
       - "engine/**"
       - "generator/tests/golden/**"
       - "generator/assets/**"
+      - "catalog/**"
       - ".github/workflows/engine.yml"
   workflow_dispatch:
 
@@ -60,6 +62,12 @@ jobs:
           [ -f build/Release/pixmotor-cli.exe ] && CLI=build/Release/pixmotor-cli.exe
           "$CLI" render humanoid --preset paradice --seed 3 --out out-ci
           "$CLI" bench humanoid --count 2
+      - name: Validar el catálogo (recetas y entradas a 16/32/64 px)
+        shell: bash
+        run: |
+          CLI=build/pixmotor-cli
+          [ -f build/Release/pixmotor-cli.exe ] && CLI=build/Release/pixmotor-cli.exe
+          "$CLI" catalog validate --catalog catalog
 
   wasm:
     name: wasm-emscripten

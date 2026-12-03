@@ -80,6 +80,7 @@ class Session {
   std::shared_ptr<Asset> asset;
   std::unique_ptr<Renderer> renderer;
   std::unique_ptr<Animator> animator;
+  std::map<std::string, std::vector<std::unique_ptr<Renderer>>> stage_renderers;
   Preset preset;
   std::string view;
   std::vector<Direction> dirs;
@@ -98,7 +99,12 @@ class Session {
   void render_frame(size_t clip_i, int frame, size_t dir_i, Scratch& sc, uint8_t* rgba) const;
   void render_phase(size_t clip_i, double phase, double azimuth_deg, double elevation_deg, Scratch& sc, uint8_t* rgba) const;
   FrameSet render_all(int jobs) const;
+  // Render de un frame de un clip (maneja stages y shatter). frame < 0: usa 'phase'.
+  void draw(const Clip& c, int frame, double phase, double az, double elev, Scratch& sc, uint8_t* rgba) const;
 };
+
+// Lista de animaciones de un asset (JSON: name, animator/kind, frames, fps, loop), sin crear renderer.
+Json asset_animations(const Asset& asset);
 
 // Arquetipo (+ semilla opcional + parámetros extra) -> asset
 std::shared_ptr<Asset> asset_from_archetype(const std::string& name, bool has_seed, uint64_t seed, const Json& extra_params);

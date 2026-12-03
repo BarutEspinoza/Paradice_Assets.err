@@ -1,0 +1,5 @@
+[
+  {"id": "oak", "recipe": "tree.broadleaf", "label_es": "Roble", "tags": ["roble"], "params": {}, "variation": {"height": 0.15, "canopy": 0.15, "lobes": 1.5, "trunk_width": 0.15}},
+  {"id": "oak_old_mossy", "recipe": "tree.broadleaf", "label_es": "Roble viejo con musgo", "params": {"height": 1.15, "trunk_width": 1.5, "canopy": 1.25, "lobes": 7, "bark": "bark", "leaf": "leaf_dark", "leaf_shade": "leaf_dark", "moss": 0.6, "age": 0.4}, "variation": {"height": 0.1, "canopy": 0.1}},
+  {"id": "autumn_tree", "recipe": "tree.broadleaf", "label_es": "Árbol de otoño", "params": {"leaf": "leaf_autumn", "leaf_shade": "leaf_autumn", "canopy": 1.1}, "variation": {"height": 0.15, "canopy": 0.2, "lobes": 1.5}}
+]

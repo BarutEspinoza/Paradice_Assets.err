@@ -1,0 +1,235 @@
+{
+ "id": "tree.conifer",
+ "label_es": "Conífera",
+ "category": "naturaleza/arboles",
+ "tags": [
+  "árbol",
+  "pino",
+  "abeto"
+ ],
+ "params": [
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.7,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "tronco"
+  },
+  {
+   "id": "bark",
+   "label_es": "Corteza",
+   "type": "enum",
+   "options": [
+    {
+     "id": "bark",
+     "label_es": "Corteza oscura"
+    },
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    }
+   ],
+   "default": "bark",
+   "group": "tronco"
+  },
+  {
+   "id": "tiers",
+   "label_es": "Pisos",
+   "type": "int",
+   "min": 2,
+   "max": 7,
+   "step": 1,
+   "default": 4,
+   "group": "copa"
+  },
+  {
+   "id": "width",
+   "label_es": "Anchura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "copa"
+  },
+  {
+   "id": "leaf",
+   "label_es": "Follaje",
+   "type": "enum",
+   "options_family": "leaf",
+   "default": "leaf_green",
+   "group": "copa"
+  },
+  {
+   "id": "snow",
+   "label_es": "Nieve",
+   "type": "bool",
+   "default": false,
+   "group": "copa"
+  },
+  {
+   "id": "wind",
+   "label_es": "Viento",
+   "type": "float",
+   "min": 0,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 0.5,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "h": "0.95*height",
+  "w": "width"
+ },
+ "bones": {
+  "root": {},
+  "trunk": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "mid": {
+   "parent": "trunk",
+   "pos": [
+    0,
+    "h*0.3",
+    0
+   ]
+  },
+  "top": {
+   "parent": "mid",
+   "pos": [
+    0,
+    "h*0.3",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "trunk",
+   "bone": "trunk",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "h*0.34",
+    0
+   ],
+   "radius": 0.06,
+   "radius2": 0.045,
+   "material": "bark"
+  },
+  {
+   "repeat": "tiers",
+   "as": "i",
+   "bone": "mid",
+   "shape": "frustum",
+   "from": [
+    0,
+    "h*(0.5*i/tiers)",
+    0
+   ],
+   "to": [
+    0,
+    "h*(0.5*i/tiers+0.24)",
+    0
+   ],
+   "radius": "w*0.36*(1-0.8*i/tiers)",
+   "radius2": "w*0.36*(1-0.8*i/tiers)*0.25",
+   "material": "m_{i%2}"
+  },
+  {
+   "if": "snow",
+   "repeat": "tiers",
+   "as": "i",
+   "bone": "mid",
+   "shape": "frustum",
+   "from": [
+    0,
+    "h*(0.5*i/tiers+0.12)",
+    0
+   ],
+   "to": [
+    0,
+    "h*(0.5*i/tiers+0.24)+0.003",
+    0
+   ],
+   "radius": "w*0.36*(1-0.8*i/tiers)*0.62",
+   "radius2": "w*0.36*(1-0.8*i/tiers)*0.3",
+   "material": "snow"
+  }
+ ],
+ "materials": {
+  "bark": {
+   "ramp": "$bark"
+  },
+  "m_0": {
+   "ramp": "$leaf"
+  },
+  "m_1": {
+   "ramp": "leaf_green"
+  },
+  "snow": {
+   "ramp": [
+    "#8ea0bc",
+    "#c4d2e6",
+    "#f2f8ff"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "amp": "0.5+wind*1.2",
+    "preset": "gentle",
+    "bones": [
+     "mid",
+     "top"
+    ]
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "windy",
+   "animator": "sway",
+   "params": {
+    "amp": "1.8+wind*2.5",
+    "preset": "gusty",
+    "bones": [
+     "mid",
+     "top"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  },
+  {
+   "name": "shake",
+   "animator": "shake",
+   "params": {
+    "amp": 5,
+    "bones": [
+     "mid",
+     "top"
+    ]
+   },
+   "frames": 8,
+   "fps": 14
+  }
+ ]
+}

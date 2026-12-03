@@ -11,7 +11,7 @@ mkdir -p "$DIST"
 EXPORTS='["_pmw_version","_pmw_error","_pmw_schema","_pmw_sample","_pmw_ramp","_pmw_open","_pmw_frame_w","_pmw_frame_h","_pmw_info","_pmw_frame","_pmw_phase","_pmw_clip_dir","_pmw_out_size","_pmw_out_data","_pmw_sheet_png","_pmw_encode_png","_pmw_metadata","_pmw_tres","_malloc","_free"]'
 em++ -O3 -std=c++17 -fexceptions -ffp-contract=off \
   -I "$ENG/include" -I "$ENG/src" -I "$ENG/third_party/stb" \
-  "$ENG"/src/{mathx,json,palette,archetypes,asset,primitives,renderer,anim,session,options,export,png,capi}.cpp \
+  "$ENG"/src/{mathx,json,palette,archetypes,asset,primitives,renderer,anim,session,options,export,png,expr,recipe,animators,effects,catalog,capi}.cpp \
   "$HERE/wasm/bindings.cpp" \
   -sMODULARIZE=1 -sEXPORT_NAME=createPixmotor -sSINGLE_FILE=1 -sALLOW_MEMORY_GROWTH=1 \
   -sENVIRONMENT=web,node -sNO_EXIT_RUNTIME=1 -sFILESYSTEM=0 \

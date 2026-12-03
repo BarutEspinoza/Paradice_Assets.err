@@ -60,6 +60,7 @@ typedef enum pm_status {
 
 typedef struct pm_model pm_model;       /* asset cargado (esqueleto, partes, materiales) */
 typedef struct pm_renderer pm_renderer; /* asset + vista + direcciones + clips */
+typedef struct pm_catalog pm_catalog;   /* catálogo de recetas + entradas (datos JSON) */
 
 typedef struct pm_buffer {
   uint8_t* data; /* propiedad del motor; liberar con pm_buffer_free */
@@ -141,6 +142,33 @@ PM_API pm_status pm_encode_png(const uint8_t* rgba, int32_t width, int32_t heigh
 /* name = nombre base de los archivos (NULL: nombre del asset). */
 PM_API pm_status pm_export_metadata_json(const pm_renderer* r, const char* name, pm_buffer* out);
 PM_API pm_status pm_export_godot_tres(const pm_renderer* r, const char* name, const char* res_path, pm_buffer* out);
+
+/* ---- catálogo de recetas (hito 4a) ----
+ * Recetas y entradas son JSON (ver catalog/README.md). Un pm_catalog es de solo lectura tras cargarse (no usar
+ * concurrentemente mientras se carga). Las listas/esquemas se devuelven como JSON UTF-8 en pm_buffer. */
+PM_API pm_status pm_catalog_create(pm_catalog** out);
+PM_API void pm_catalog_free(pm_catalog* c);
+/* Carga <dir>/categories.json, los .json de <dir>/recipes y <dir>/entries (recursivo) (no disponible en WASM sin sistema de archivos). */
+PM_API pm_status pm_catalog_load_dir(pm_catalog* c, const char* dir);
+/* kind = "recipes" (objeto o lista), "entries" (lista) o "categories". source = nombre para los mensajes de error;
+ * default_category (puede ser NULL) se aplica a recetas/entradas sin 'category'. */
+PM_API pm_status pm_catalog_load_json(pm_catalog* c, const char* kind, const char* json, const char* source,
+                                      const char* default_category);
+PM_API pm_status pm_catalog_categories(const pm_catalog* c, pm_buffer* out);   /* árbol {path,label_es,count,children} */
+/* category NULL o "" = todo; recursive != 0 incluye subcategorías. Lista de {id,label_es,recipe,category,tags}. */
+PM_API pm_status pm_catalog_list_entries(const pm_catalog* c, const char* category, int recursive, pm_buffer* out);
+PM_API pm_status pm_catalog_entry_info(const pm_catalog* c, const char* entry_id, pm_buffer* out);
+/* Esquema de parámetros de la entrada (formato de pm_archetype_schema, con el preset como valor por defecto). */
+PM_API pm_status pm_catalog_entry_schema(const pm_catalog* c, const char* entry_id, pm_buffer* out);
+PM_API pm_status pm_catalog_entry_animations(const pm_catalog* c, const char* entry_id, pm_buffer* out);
+/* Construye el modelo: preset de la entrada + variación sembrada (si has_seed) + overrides_json (puede ser NULL).
+ * px = tamaño del frame de destino (variable 'px' de las recetas; 0 = 32). */
+PM_API pm_status pm_catalog_build_model(const pm_catalog* c, const char* entry_id, const char* overrides_json, int has_seed,
+                                        uint64_t seed, int32_t px, pm_model** out);
+/* Valida todo el catálogo (construye y renderiza cada entrada a 16/32/64 px) -> informe JSON. */
+PM_API pm_status pm_catalog_validate(const pm_catalog* c, pm_buffer* report_json);
+/* Animaciones de un modelo (JSON: name, kind, frames, fps, loop, effect). */
+PM_API pm_status pm_model_animations(const pm_model* m, pm_buffer* out);
 
 #ifdef __cplusplus
 }

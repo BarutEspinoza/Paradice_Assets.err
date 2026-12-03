@@ -5,6 +5,7 @@
 #include <cstdlib>
 #include <cstring>
 #include "archetypes.hpp"
+#include "effects.hpp"
 #ifdef PIXMOTOR_THREADS
 #include <thread>
 #endif
@@ -72,6 +73,23 @@ std::vector<Direction> make_directions(int n) {
   return out;
 }
 
+Json asset_animations(const Asset& asset) {
+  std::unique_ptr<Animator> an = make_animator(asset, 1.0);
+  std::map<std::string, int> none;
+  Json out = Json::array();
+  for (const Clip& c : an->clips(none)) {
+    Json o = Json::object();
+    o.set("name", c.name);
+    o.set("kind", c.kind);
+    o.set("frames", c.frames);
+    o.set("fps", c.fps_int ? Json((int64_t)c.fps) : Json(c.fps));
+    o.set("loop", c.loop);
+    o.set("effect", c.shatter ? "shatter" : (!c.stage_key.empty() ? "stages" : ""));
+    out.push(o);
+  }
+  return out;
+}
+
 std::shared_ptr<Asset> asset_from_archetype(const std::string& name, bool has_seed, uint64_t seed, const Json& extra) {
   Json params = has_seed ? archetype_sample(name, seed) : Json::object();
   if (extra.is_object())
@@ -98,6 +116,7 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   cfg.fill = o.fill != 0 ? o.fill : preset.fill;
   for (int i = 0; i < 4; i++) { cfg.shadow_core[i] = preset.shadow_core[i]; cfg.shadow_edge[i] = preset.shadow_edge[i]; }
   cfg.yaw_offset = o.has_yaw ? o.yaw_offset : preset.yaw_offset;
+  if (!o.has_yaw && preset.fit_bounds && asset->has_icon_yaw) cfg.yaw_offset = asset->icon_yaw;
   cfg.fit_bounds = preset.fit_bounds;
   if (o.has_roll) { cfg.has_roll = true; cfg.roll = o.roll; }
   if (o.has_ppu && o.ppu != 0) { cfg.has_ppu = true; cfg.ppu = o.ppu; }
@@ -150,6 +169,36 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   dirs = make_directions(ndirs);
   mirrored = o.mirror;
   name = asset->name;
+  // renderers alternativos de los clips por etapas (mismo encuadre que el principal)
+  for (const Clip& c : clips) {
+    if (c.stage_key.empty() || stage_renderers.count(c.stage_key)) continue;
+    auto it = asset->stage_assets.find(c.stage_key);
+    if (it == asset->stage_assets.end() || (int)it->second.size() != c.frames)
+      throw Error(E_ASSET, "clip '" + c.name + "': faltan los assets de etapas");
+    RenderConfig rc = renderer->config();
+    rc.has_ppu = true;
+    rc.has_anchor = true;
+    std::vector<std::unique_ptr<Renderer>> v;
+    for (const auto& sa : it->second) v.emplace_back(new Renderer(sa, rc));
+    stage_renderers[c.stage_key] = std::move(v);
+  }
+}
+
+void Session::draw(const Clip& c, int frame, double phase, double az, double elev, Scratch& sc, uint8_t* rgba) const {
+  if (c.shatter) {
+    const double u = frame >= 0 ? (c.frames > 1 ? (double)frame / (double)(c.frames - 1) : 0.0) : phase;
+    render_shatter(*renderer, Pose(asset->skeleton->size()), *c.shatter, u, az, elev, sc, rgba);
+    return;
+  }
+  if (!c.stage_key.empty()) {
+    int f = frame >= 0 ? frame : (int)std::floor(phase * c.frames);
+    f = std::min(std::max(f, 0), c.frames - 1);
+    const auto& r = stage_renderers.at(c.stage_key)[(size_t)f];
+    r->render(Pose(r->asset().skeleton->size()), az, sc, rgba, elev);
+    return;
+  }
+  const Pose p = frame >= 0 ? c.pose_at_frame(frame) : c.pose_at_phase(py_mod1(phase));
+  renderer->render(p, az, sc, rgba, elev);
 }
 
 int Session::find_clip(const std::string& n) const {
@@ -161,12 +210,12 @@ void Session::render_frame(size_t ci, int frame, size_t di, Scratch& sc, uint8_t
   if (ci >= order.size() || di >= dirs.size()) throw Error(E_ARG, "índice de clip o dirección fuera de rango");
   const Clip& c = clip(ci);
   if (frame < 0 || frame >= c.frames) throw Error(E_ARG, "frame fuera de rango");
-  renderer->render(c.pose_at_frame(frame), dirs[di].azimuth, sc, rgba);
+  draw(c, frame, 0.0, dirs[di].azimuth, kNaN, sc, rgba);
 }
 
 void Session::render_phase(size_t ci, double phase, double az, double elev, Scratch& sc, uint8_t* rgba) const {
   if (ci >= order.size()) throw Error(E_NOTFOUND, "clip fuera de rango");
-  renderer->render(clip(ci).pose_at_phase(py_mod1(phase)), az, sc, rgba, elev);
+  draw(clip(ci), -1, py_mod1(phase), az, elev, sc, rgba);
 }
 
 static void mirror_hflip(const std::vector<uint8_t>& src, int size, std::vector<uint8_t>& dst) {
@@ -217,7 +266,7 @@ FrameSet Session::render_all(int jobs) const {
         for (int f = 0; f < c.frames; f++) {
           std::vector<uint8_t>& out = fs.data[tk.ci][tk.di][(size_t)f];
           out.resize(bytes);
-          renderer->render(c.pose_at_frame(f), dirs[tk.di].azimuth, sc, out.data());
+          draw(c, f, 0.0, dirs[tk.di].azimuth, kNaN, sc, out.data());
         }
       }
     } catch (...) {

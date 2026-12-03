@@ -1,0 +1,26 @@
+{
+  "id": "light.candle", "label_es": "Vela", "category": "iluminacion", "tags": ["luz", "vela", "fuego"],
+  "params": [
+    {"id": "height", "label_es": "Altura de la vela", "type": "float", "min": 0.4, "max": 1.8, "step": 0.01, "default": 1.0, "group": "forma"},
+    {"id": "holder", "label_es": "Candelero", "type": "bool", "default": true, "group": "forma"},
+    {"id": "wax", "label_es": "Cera", "type": "enum", "options": [{"id": "cloth_linen", "label_es": "Blanca"}, {"id": "cloth_red", "label_es": "Roja"}, {"id": "cloth_ochre", "label_es": "Amarilla"}], "default": "cloth_linen", "group": "color"},
+    {"id": "flame_size", "label_es": "Tamaño de la llama", "type": "float", "min": 0.5, "max": 2, "step": 0.01, "default": 1.0, "group": "llama"}
+  ],
+  "vars": {"h": "0.12*height", "f": "flame_size"},
+  "fit": 0.5,
+  "bones": {"root": {}, "flame": {"parent": "root", "pos": [0, "h+0.04", 0]}},
+  "parts": [
+    {"id": "dish", "if": "holder", "bone": "root", "shape": "cylinder", "from": [0, 0, 0], "to": [0, 0.012, 0], "radius": 0.075, "material": "brass"},
+    {"id": "rim", "if": "holder", "bone": "root", "shape": "frustum", "from": [0, 0.012, 0], "to": [0, 0.03, 0], "radius": 0.03, "radius2": 0.04, "material": "brass"},
+    {"id": "wax", "bone": "root", "shape": "cylinder", "from": [0, 0.012, 0], "to": [0, "h+0.03", 0], "radius": 0.032, "material": "wax"},
+    {"id": "wick", "bone": "flame", "shape": "capsule", "from": [0, -0.012, 0], "to": [0, 0.0, 0], "radius": 0.005, "material": "ink"},
+    {"id": "flame_outer", "bone": "flame", "shape": "ellipsoid", "pos": [0, "0.04*f", 0], "size": ["0.026*f", "0.05*f", "0.026*f"], "material": "flame"},
+    {"id": "flame_core", "bone": "flame", "shape": "ellipsoid", "pos": [0, "0.025*f", 0.012], "size": ["0.014*f", "0.028*f", "0.014*f"], "material": "flame_core"}
+  ],
+  "materials": {"brass": {"ramp": "bronze"}, "wax": {"ramp": "$wax"}, "ink": {"ramp": "ink"},
+    "flame": {"ramp": ["#c0402a", "#e8802e", "#f6b43c", "#ffe27a"], "keep": true, "outline": "#7a2a1a"},
+    "flame_core": {"ramp": ["#f6b43c", "#ffe27a", "#fff2b8", "#fffbe0"], "keep": true, "outline": false}},
+  "animations": [
+    {"name": "idle", "animator": "flicker", "params": {"bones": ["flame"], "amp": 0.2, "lean": 5, "shift": ["flame", "flame_core"]}, "frames": 8, "fps": 10}
+  ]
+}
