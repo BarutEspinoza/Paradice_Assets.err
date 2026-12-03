@@ -32,7 +32,7 @@ que sea cerrada a la paleta y (a 32 px) que no toque el borde del frame. Los err
 (p. ej. `catalog/recipes/x.json:parts[3].size[1]: variable desconocida 'hh' (disponibles: ...)`).
 
 API C (`engine/include/pixmotor.h`): `pm_catalog_create/free/load_dir/load_json/categories/list_entries/entry_info/
-entry_schema/entry_animations/build_model/validate` y `pm_model_animations`. `pm_catalog_build_model(c, id, overrides,
+entry_schema/entry_params/entry_animations/build_model/validate` y `pm_model_animations`. `pm_catalog_build_model(c, id, overrides,
 has_seed, seed, px, &model)` devuelve un `pm_model` normal que se renderiza con `pm_renderer_create`.
 
 ## Receta: campos
@@ -240,3 +240,10 @@ Todo sprite debe poder generarse a 16, 32 y 64 px (`--size`, o `px` en `pm_catal
 
 El diseño separa receta, entrada y encuadre (`fit`, `anchor_y`) y no asume nada sobre el suelo, de modo que
 un futuro sistema de tiles puede consumir `entry_info`/`build_model` tal cual. No hay código de tiles en esta fase.
+
+## Paquete JSON (web y escritorio)
+
+Para cargar el catálogo sin sistema de archivos (WebAssembly) y sin pasar rutas al motor (app de escritorio), la carpeta se
+empaqueta como `{format:1, categories, recipes:[{source, category, data}], entries:[…]}` (`category` = carpeta del archivo
+dentro de `recipes/` o `entries/`) y se carga con `pm_catalog_load_json`. `creator/tools/bundle_catalog.js` lo genera para la
+web (`creator/dist/catalog-data.js`, lo hace `creator/build.sh`) y `desktop/src/catalog_bundle.cpp` lo lee de disco.

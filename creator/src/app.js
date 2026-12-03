@@ -1,5 +1,6 @@
 // © 2026 Byleem Codex.
-// Creador de personajes: la interfaz se genera a partir de pm_archetype_schema (nada de listas de sliders fijas).
+// Pixmotor Studio (pestaña Personajes + utilidades compartidas): la interfaz se genera a partir de pm_archetype_schema
+// (nada de listas de sliders fijas). Los módulos catalog.js / export.js / studio.js reutilizan `window.PX`.
 // Todo corre en local: motor WASM embebido, sin red, sin analítica.
 'use strict';
 (function () {
@@ -20,6 +21,7 @@
   const BGS = [['checker', 'Ajedrez'], ['grass', 'Hierba'], ['dark', 'Oscuro']];
   const LS_CHARS = 'paradice-creator:v1:personajes';
   const LS_PREFS = 'paradice-creator:v1:vista';
+  const DESK = !!(window.PXBridge && window.PXBridge.native);
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function clipLabel(name) {
@@ -119,6 +121,8 @@
 
   // ------------------------------------------------------------------ controles generados del esquema
   const controls = {}; // id -> {set(v), root}
+  // Contexto de un conjunto de controles: prefijo de ids, registro y qué hacer al cambiar un valor.
+  const creatorCtx = { prefix: 'c', controls, apply(id, v, final) { state.params[id] = v; markDirty(); if (final) commit(); } };
   const decimals = (step) => { const s = String(step); const i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; };
   const nice = (g) => g.charAt(0).toUpperCase() + g.slice(1).replace(/_/g, ' ');
   let uid = 0;
@@ -147,19 +151,17 @@
     for (const i of container.querySelectorAll('input')) i.checked = String(i.value) === String(value);
   }
 
-  function makeControl(p) {
+  function makeControl(p, ctx = creatorCtx) {
     const root = el('div', { class: 'ctl' });
     const head = el('div', { class: 'head' });
-    const labId = 'c-' + p.id;
+    const labId = ctx.prefix + '-' + p.id;
     const name = el('span', { class: 'name', id: labId + '-l', text: p.label_es });
     const reset = el('button', { type: 'button', class: 'reset', title: 'Restablecer este valor', 'aria-label': 'Restablecer ' + p.label_es, text: '↺' });
     head.append(name, reset); root.append(head);
     let setter;
     const apply = (v, final) => {
-      state.params[p.id] = v;
       root.classList.toggle('changed', v !== p.default);
-      markDirty();
-      if (final) commit();
+      ctx.apply(p.id, v, final);
     };
     if (p.type === 'float' || p.type === 'int') {
       const dec = p.type === 'int' ? 0 : decimals(p.step);
@@ -184,13 +186,13 @@
         const ramp = E.ramp(o.id);
         return { value: o.id, label: o.label_es, title: o.label_es, swatch: ramp ? ramp.split(',') : null };
       });
-      radioGroup(box, 'p-' + p.id, items, p.default, (v) => apply(v, true));
+      radioGroup(box, ctx.prefix + '-p-' + p.id, items, p.default, (v) => apply(v, true));
       root.append(box);
       setter = (v) => { setRadio(box, v); root.classList.toggle('changed', v !== p.default); };
       if (p.options.length > 5) root.classList.add('wide');
     }
     reset.addEventListener('click', () => { setter(p.default); apply(p.default, true); });
-    controls[p.id] = { set: setter, root };
+    ctx.controls[p.id] = { set: setter, root };
     return root;
   }
 
@@ -335,13 +337,13 @@
     if (info) buildCompass(); needDraw = true;
   }
 
-  function bgCanvas(w, h, size) {
-    const key = prefs.bg + '|' + w + 'x' + h + '|' + size;
+  function bgCanvas(w, h, size, kind = prefs.bg) {
+    const key = kind + '|' + w + 'x' + h + '|' + size;
     let c = bgCache.get(key); if (c) return c;
     c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d');
-    if (prefs.bg === 'dark') { g.fillStyle = '#16181d'; g.fillRect(0, 0, w, h); }
-    else if (prefs.bg === 'checker') {
+    if (kind === 'dark') { g.fillStyle = '#16181d'; g.fillRect(0, 0, w, h); }
+    else if (kind === 'checker') {
       const cell = Math.max(2, size / 8);
       for (let y = 0; y < h; y += cell) for (let x = 0; x < w; x += cell) {
         g.fillStyle = (((x / cell) + (y / cell)) & 1) ? '#2c3038' : '#23262d'; g.fillRect(x, y, cell, cell);
@@ -413,8 +415,10 @@
     $('readout').textContent = `${clipLabel(clip.name)} · fotograma ${f + 1}/${clip.frames} · ${clip.fps} fps · ${dirName} · ${info.w}px · ${stats.lastMs.toFixed(1)} ms`;
   }
   function loop(now) {
-    if (dirty) rebuild();
-    if (info) draw(now);
+    if (PX.activeView === 'chars') {
+      if (dirty) rebuild();
+      if (info) draw(now);
+    }
     requestAnimationFrame(loop);
   }
 
@@ -449,7 +453,22 @@
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('downloads').then((d) => { hostDl = d; }).catch(() => {});
   }
+  function blobToBase64(blob) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => res(String(r.result).split(',')[1] || '');
+      r.onerror = () => rej(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
   async function download(blob, filename) {
+    if (DESK) { // escritorio: cuadro de diálogo nativo "Guardar como"
+      try {
+        const r = await PXBridge.call('save_file', filename, await blobToBase64(blob));
+        if (r.path) toast('Guardado: ' + r.path);
+      } catch (e) { toast(e.message || 'No se pudo guardar el archivo.', true); }
+      return;
+    }
     if (hostDl) {
       try { await hostDl.save({ filename, data: blob }); }
       catch (e) { toast('La descarga se canceló o no está permitida aquí.', true); }
@@ -478,7 +497,8 @@
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').putImageData(im, 0, 0);
     return c.toDataURL('image/png');
   }
-  const readChars = () => { try { return JSON.parse(localStorage.getItem(LS_CHARS)) || []; } catch (e) { return []; } };
+  let charsCache = []; // escritorio: personajes leídos de la carpeta del usuario
+  const readChars = () => { if (DESK) return charsCache; try { return JSON.parse(localStorage.getItem(LS_CHARS)) || []; } catch (e) { return []; } };
   function writeChars(l) { try { localStorage.setItem(LS_CHARS, JSON.stringify(l)); return true; } catch (e) { toast('No se pudo guardar (almacenamiento lleno o bloqueado).', true); return false; } }
   function renderSaved() {
     const list = readChars(), ul = $('savedList'); ul.textContent = '';
@@ -487,14 +507,26 @@
       const arch = (ARCHS.find((a) => a[0] === c.archetype) || [0, c.archetype])[1];
       const img = el('img', { alt: 'Miniatura de ' + c.name, width: 64, height: 64, src: c.thumb || '' });
       const load = el('button', { type: 'button', text: 'Cargar', onclick: () => { loadCharacter(c, c.name); toast('Cargado: ' + c.name); } });
-      const del = el('button', { type: 'button', text: 'Borrar', 'aria-label': 'Borrar ' + c.name, onclick: () => { writeChars(readChars().filter((x) => x.id !== c.id)); renderSaved(); } });
+      const del = el('button', { type: 'button', text: 'Borrar', 'aria-label': 'Borrar ' + c.name, onclick: () => removeChar(c.id) });
       ul.append(el('li', null, img, el('div', { class: 'meta' }, el('b', { text: c.name }), el('span', { text: arch + (c.seed != null ? ' · semilla ' + c.seed : '') })), el('div', { class: 'btns' }, load, del)));
     }
   }
-  function saveLocal() {
+  async function removeChar(id) {
+    if (DESK) {
+      try { await PXBridge.call('chars_delete', id); charsCache = charsCache.filter((x) => x.id !== id); } catch (e) { toast(e.message, true); }
+      renderSaved(); return;
+    }
+    writeChars(readChars().filter((x) => x.id !== id)); renderSaved();
+  }
+  async function saveLocal() {
     const name = ($('charName').value || '').trim() || 'Mi personaje';
+    const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, archetype: state.archetype, params: state.params, seed: state.seed, thumb: thumbDataUrl(), ts: Date.now() };
+    if (DESK) {
+      try { const r = await PXBridge.call('chars_save', item); charsCache.unshift(item); renderSaved(); toast('Guardado en ' + r.path); } catch (e) { toast(e.message || 'No se pudo guardar.', true); }
+      return;
+    }
     const list = readChars();
-    list.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, archetype: state.archetype, params: state.params, seed: state.seed, thumb: thumbDataUrl(), ts: Date.now() });
+    list.unshift(item);
     if (writeChars(list.slice(0, 60))) { renderSaved(); toast('Guardado en este navegador: ' + name); }
   }
 
@@ -629,7 +661,16 @@
   }
 
   async function main() {
-    try { await initEngine(); } catch (e) { $('readout').textContent = 'No se pudo cargar el motor: ' + e; throw e; }
+    try { await initEngine(); await PXBridge.init(); } catch (e) { $('readout').textContent = 'No se pudo cargar el motor: ' + e; throw e; }
+    // los módulos (catalog.js, export.js, studio.js) se registran al cargar; esperar a que estén todos los scripts
+    if (document.readyState !== 'complete') await new Promise((r) => window.addEventListener('load', r, { once: true }));
+    if (DESK) {
+      document.getElementById('footEnv').textContent = 'nativo + WebAssembly';
+      $('btnSaveLocal').textContent = 'Guardar en mi carpeta';
+      $('savedHint').textContent = 'Los personajes se guardan como archivos .json en tu carpeta de documentos (botón «Abrir carpeta»). No se envía nada a ningún sitio.';
+      $('btnOpenChars').addEventListener('click', () => PXBridge.call('open_folder', 'chars').catch((e) => toast(e.message, true)));
+      try { charsCache = (await PXBridge.call('chars_list')).items || []; } catch (e) { toast(e.message, true); }
+    }
     // arquetipos
     radioGroup($('archetypes'), 'arch', ARCHS.map(([v, l]) => ({ value: v, label: l })), state.archetype, (v) => setArchetype(v));
     state.params = defaultsOf(state.archetype);
@@ -641,7 +682,13 @@
     $('seed').addEventListener('change', () => { if ($('seed').value !== '') rollSeed($('seed').value); });
     $('btnSaveLocal').addEventListener('click', saveLocal);
     $('btnDownloadJson').addEventListener('click', () => download(new Blob([charJson()], { type: 'application/json' }), safeName($('charName').value, state.archetype) + '.json'));
-    $('btnUploadJson').addEventListener('click', () => $('fileJson').click());
+    $('btnUploadJson').addEventListener('click', async () => {
+      if (!DESK) { $('fileJson').click(); return; }
+      try {
+        const r = await PXBridge.call('open_text', 'Cargar personaje (JSON)');
+        if (r.path) { loadCharacter(JSON.parse(r.text), r.name.replace(/\.json$/i, '')); toast('Personaje cargado: ' + r.name); }
+      } catch (err) { toast(err.message || 'JSON no válido', true); }
+    });
     $('fileJson').addEventListener('change', async (e) => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
       try { loadCharacter(JSON.parse(await f.text()), f.name.replace(/\.json$/i, '')); toast('Personaje cargado: ' + f.name); } catch (err) { toast(err.message || 'JSON no válido', true); }
@@ -650,6 +697,15 @@
     buildArchetypeUI(); syncSeed(); commit(); renderSaved();
     window.__creator = { state, stats, live, prefs, setParam: (id, v) => { state.params[id] = v; syncControls(); markDirty(); }, markDirty, get info() { return info; }, engine: E, rollSeed, setArchetype, undo, redo };
     requestAnimationFrame(loop);
+    for (const mod of window.PXModules) { try { await mod(PX); } catch (e) { console.error(e); toast('Error al iniciar un módulo: ' + e.message, true); } }
   }
+
+  // Utilidades compartidas con los demás módulos de la interfaz (catálogo, exportación, estudio).
+  const PX = window.PX = {
+    $, el, toast, radioGroup, setRadio, makeControl, clipLabel, safeName, download, makeZip, nice, E, DESK,
+    DIR_ES, DIR_ARROW, COMPASS, GRID_POS, VIEWS, CLIP_ES, reducedMotion,
+    activeView: 'chars', markCharsDirty() { markDirty(); },
+    bgCanvas, normalizeParams: normalize,
+  };
   main();
 })();

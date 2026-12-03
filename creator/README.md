@@ -1,4 +1,4 @@
-# Creador de personajes (hito 3a)
+# Pixmotor Studio · interfaz web (creador de personajes hito 3a + catálogo y exportación hito 6a)
 
 © 2026 Byleem Codex.
 
@@ -6,6 +6,11 @@ Editor web para configurar un personaje "como en un videojuego": mueves sliders 
 cabeza...) y lo ves al instante, animado. Usa el motor `pixmotor` (C++17) compilado a WebAssembly. Todo corre en
 el navegador: **sin servidor, sin CDNs, sin fuentes externas, sin analítica ni telemetría** (la prueba de interfaz
 comprueba que no hay peticiones a otros orígenes).
+
+> Desde el hito 6a esta interfaz tiene cuatro pestañas (Personajes, **Catálogo**, **Exportar**, Tiles) y también es la
+> interfaz de la app de escritorio (`desktop/`, ver `desktop/README.md`). En el navegador el catálogo va incrustado
+> (`dist/catalog-data.js`) y la exportación por lotes descarga un `.zip`; con el puente nativo (`bridge.js`) se escribe
+> directamente en una carpeta. Archivos nuevos: `bridge.js`, `catalog.js`, `export.js`, `studio.js`, `tools/bundle_catalog.js`.
 
 ## Uso rápido
 
@@ -42,7 +47,9 @@ NODE_PATH=$(npm root -g) node creator/tests/ui_test.js    # Playwright + Chromiu
   peticiones externas, que los sliders salen del esquema, que mover un slider cambia los píxeles, deshacer/rehacer,
   cambio de arquetipo, guardado local, JSON descargado, `.zip` con 3 archivos (y CRC correcto), PNG de fotograma,
   `prefers-reduced-motion`, y guarda capturas en `creator/screens/` (1440x900 y 390x844, `deviceScaleFactor` 1).
-  También imprime los ms por cambio de parámetro.
+  También imprime los ms por cambio de parámetro. Cubre además la pestaña Catálogo (árbol, búsqueda, miniaturas perezosas con ~1000
+  entradas, selección, sliders, variantes, semilla, tamaños 16/32/64, marcar y exportar un lote en `.zip`) y guarda capturas de las
+  pestañas nuevas en `desktop/screens/`.
 
 ## Arquitectura
 
@@ -50,7 +57,8 @@ NODE_PATH=$(npm root -g) node creator/tests/ui_test.js    # Playwright + Chromiu
 |---|---|
 | `wasm/bindings.cpp` | Capa fina sobre la API C (`pixmotor.h`): dos "ranuras" modelo+renderer (0 = vista previa, 1 = exportación), clips/direcciones en JSON, un fotograma, un clip entero, hoja PNG, metadatos, `.tres`, colores de rampa. No cambia el comportamiento del motor. |
 | `build.sh` | emcc/em++ -> `dist/pixmotor.js` + copia de `src/` |
-| `src/index.html`, `styles.css`, `app.js` | La aplicación (sin dependencias, sin framework) |
+| `src/index.html`, `styles.css`, `app.js` | La aplicación (sin dependencias, sin framework): pestaña Personajes y utilidades compartidas (`window.PX`) |
+| `src/catalog.js`, `export.js`, `studio.js`, `bridge.js` | Pestañas Catálogo y Exportar, pestañas principales/Tiles/autoprueba, y puente con la app de escritorio |
 | `tests/` | Pruebas de Node y Playwright, servidor estático |
 | `screens/` | Capturas generadas por la prueba |
 

@@ -37,6 +37,12 @@ jobs:
         run: creator/build.sh
       - name: Prueba de Node (WASM vs CLI nativa)
         run: node creator/tests/node_test.js
-      - name: La app de dist/ coincide con src/
+      - name: Prueba de interfaz (Playwright, incluye la pestaña Catálogo)
         run: |
-          for f in index.html app.js styles.css; do cmp creator/src/$f creator/dist/$f; done
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node creator/tests/ui_test.js
+      - name: La app de dist/ coincide con src/ (y el catálogo empaquetado está al día)
+        run: |
+          for f in creator/src/*; do cmp "$f" "creator/dist/$(basename "$f")"; done
+          git diff --exit-code -- creator/dist/catalog-data.js

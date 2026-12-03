@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Creador de personajes · Paradice</title>
+<title>Pixmotor Studio · Paradice</title>
 <!-- © 2026 Byleem Codex. Todo se ejecuta en local: sin red, sin analítica. -->
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,7 +12,18 @@
 <a class="skip" href="#params">Saltar a los parámetros</a>
 
 <header class="top">
-  <h1>Creador de personajes <span class="tag">Paradice</span></h1>
+  <h1>Pixmotor Studio <span class="tag">Paradice</span></h1>
+  <div class="mtabs" role="tablist" aria-label="Módulos" id="mainTabs">
+    <button type="button" role="tab" id="mtChars" aria-controls="view-chars" aria-selected="true">Personajes</button>
+    <button type="button" role="tab" id="mtCat" aria-controls="view-cat" aria-selected="false" tabindex="-1">Catálogo</button>
+    <button type="button" role="tab" id="mtExport" aria-controls="view-export" aria-selected="false" tabindex="-1">Exportar</button>
+    <button type="button" role="tab" id="mtTiles" aria-controls="view-tiles" aria-selected="false" tabindex="-1">Tiles</button>
+  </div>
+  <span id="envBadge" class="envbadge" hidden></span>
+</header>
+
+<div id="view-chars" role="tabpanel" aria-labelledby="mtChars" tabindex="-1">
+<div class="subbar">
   <div id="archetypes" class="seg seg-lg" role="radiogroup" aria-label="Tipo de personaje"></div>
   <div class="actions" role="toolbar" aria-label="Acciones globales">
     <button type="button" id="btnUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>↶<span class="tx"> Deshacer</span></button>
@@ -24,7 +35,7 @@
       <input id="seed" type="number" min="0" max="4294967295" step="1" inputmode="numeric" value="" placeholder="—">
     </span>
   </div>
-</header>
+</div>
 
 <main>
   <section id="preview" aria-label="Vista previa">
@@ -75,7 +86,7 @@
     <div class="tabs" role="tablist" aria-label="Secciones">
       <button type="button" role="tab" id="tabEdit" aria-controls="params" aria-selected="true">Editar</button>
       <button type="button" role="tab" id="tabSave" aria-controls="saved" aria-selected="false" tabindex="-1">Mis personajes</button>
-      <button type="button" role="tab" id="tabExport" aria-controls="export" aria-selected="false" tabindex="-1">Exportar</button>
+      <button type="button" role="tab" id="tabExport" aria-controls="export" aria-selected="false" tabindex="-1">Archivos</button>
     </div>
 
     <div id="params" role="tabpanel" aria-labelledby="tabEdit" tabindex="-1"></div>
@@ -88,11 +99,12 @@
         </div>
         <div class="row">
           <button type="button" id="btnSaveLocal" class="primary">Guardar en este navegador</button>
+          <button type="button" id="btnOpenChars" class="desk-only">Abrir carpeta</button>
           <button type="button" id="btnDownloadJson">Descargar JSON</button>
           <button type="button" id="btnUploadJson">Cargar JSON…</button>
           <input type="file" id="fileJson" accept="application/json,.json" hidden>
         </div>
-        <p class="hint">Los personajes guardados se quedan solo en este navegador (almacenamiento local). No se envía nada a ningún sitio.</p>
+        <p class="hint" id="savedHint">Los personajes guardados se quedan solo en este navegador (almacenamiento local). No se envía nada a ningún sitio.</p>
       </div>
       <ul id="savedList" class="savedlist" aria-label="Personajes guardados"></ul>
       <p id="savedEmpty" class="hint">Todavía no hay personajes guardados.</p>
@@ -135,12 +147,159 @@
     </div>
   </section>
 </main>
+</div>
 
-<footer class="foot">© 2026 Byleem Codex. · Motor pixmotor en WebAssembly · Sin red ni analítica.</footer>
+<div id="view-cat" role="tabpanel" aria-labelledby="mtCat" tabindex="-1" hidden>
+  <div class="cat-layout">
+    <nav class="cat-tree" aria-label="Categorías del catálogo">
+      <div class="cat-tree-head">
+        <label for="catSearch" class="vh">Buscar en el catálogo</label>
+        <input id="catSearch" type="search" placeholder="Buscar (nombre, etiqueta, id)…" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="catTree" class="tree" role="tree" aria-label="Categorías"></div>
+      <div id="catSource" class="catsource hint"></div>
+      <div class="row small desk-only">
+        <button type="button" id="btnCatFolder" title="Usar otra carpeta de catálogo (recetas y entradas JSON)">Carpeta del catálogo…</button>
+        <button type="button" id="btnCatReload" title="Volver a leer la carpeta del catálogo">Recargar</button>
+      </div>
+    </nav>
+    <section class="cat-browser" aria-label="Entradas">
+      <div class="cat-toolbar">
+        <div class="field inline"><span class="lbl" id="lblCatSize">Tamaño</span><div id="catSize" class="seg" role="radiogroup" aria-labelledby="lblCatSize"></div></div>
+        <span id="catCount" class="hint" role="status" aria-live="polite"></span>
+        <span class="grow"></span>
+        <span id="catMarked" class="hint"></span>
+        <button type="button" id="btnCatMarkAll" title="Marcar todas las entradas visibles para exportarlas">Marcar visibles</button>
+        <button type="button" id="btnCatMarkNone" title="Quitar todas las marcas" disabled>Quitar marcas</button>
+      </div>
+      <ul id="catGrid" class="thumbs" aria-label="Entradas del catálogo"></ul>
+      <p id="catEmpty" class="hint" hidden>No hay entradas que coincidan.</p>
+    </section>
+    <section class="cat-detail" aria-label="Detalle de la entrada">
+      <div id="catNone" class="empty">Elige una entrada del catálogo para verla y ajustarla.</div>
+      <div id="catDetail" hidden>
+        <h2 id="catTitle" class="dtitle"></h2>
+        <p id="catMeta" class="hint"></p>
+        <div class="stage"><canvas id="catStage" role="img" aria-label="Vista previa animada de la entrada"></canvas></div>
+        <p id="catReadout" class="readout"></p>
+        <div class="vgrid cat-vgrid">
+          <div class="field"><label for="catAnim">Animación</label><select id="catAnim"></select></div>
+          <div class="field"><span class="lbl" id="lblCatDir">Dirección</span><div id="catCompass" class="compass" role="group" aria-labelledby="lblCatDir"></div></div>
+          <div class="field">
+            <label for="catSeed">Semilla (variación)</label>
+            <div class="row nowrap">
+              <input id="catSeed" type="number" min="0" max="4294967295" step="1" inputmode="numeric" placeholder="preset">
+              <button type="button" id="btnCatRandom" class="primary" title="Variante con semilla aleatoria">Aleatorio</button>
+              <button type="button" id="btnCatReset" title="Volver al preset de la entrada (sin semilla ni cambios)">Preset</button>
+            </div>
+          </div>
+          <div class="field toggles">
+            <label class="switch"><input type="checkbox" id="catPause"><span class="track"></span><span>Pausa</span></label>
+            <label class="switch"><input type="checkbox" id="catBg"><span class="track"></span><span>Fondo de hierba</span></label>
+          </div>
+        </div>
+        <div id="catParams" class="catparams"></div>
+        <div class="variants-head">
+          <h3>Variantes</h3>
+          <div class="row small"><button type="button" id="btnVarPrev" aria-label="Variantes anteriores">‹</button><button type="button" id="btnVarNext" aria-label="Más variantes">Otras 12 ›</button></div>
+        </div>
+        <ul id="catVariants" class="vgridthumbs" aria-label="Variantes por semilla"></ul>
+        <div class="row">
+          <button type="button" id="btnCatToExport" class="primary" title="Ir a la pestaña Exportar con esta entrada">Exportar esta entrada…</button>
+          <button type="button" id="btnCatMark">Marcar para exportar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="view-export" role="tabpanel" aria-labelledby="mtExport" tabindex="-1" hidden>
+  <div class="exp-layout">
+    <div class="exp-form">
+      <section class="card" id="xDestCard">
+        <h2 class="ctitle">Destino</h2>
+        <div class="desk-only">
+          <div class="field">
+            <label for="xOutDir">Carpeta de salida (dentro de tu proyecto de Godot)</label>
+            <div class="row nowrap"><input id="xOutDir" type="text" readonly placeholder="Elige una carpeta…" aria-describedby="xOutHint"><button type="button" id="btnXPick" class="primary">Elegir carpeta…</button></div>
+          </div>
+          <p id="xOutHint" class="hint">Elige, por ejemplo, la carpeta <code>sprites/generado</code> de tu proyecto. Se crean subcarpetas por tamaño y categoría.</p>
+        </div>
+        <p class="web-only hint">En el navegador no se puede escribir en una carpeta: la exportación se descarga como un único <b>.zip</b> con la misma estructura. La app de escritorio escribe directamente en tu proyecto.</p>
+        <div class="field">
+          <label for="xRes">Prefijo de rutas <code>res://</code> en los .tres</label>
+          <input id="xRes" type="text" value="res://sprites/generado/" autocomplete="off" spellcheck="false" aria-describedby="xResHint">
+          <p id="xResHint" class="hint">Debe coincidir con la ruta de la carpeta de salida dentro del proyecto. Ejemplo: carpeta <code>…/MiJuego/sprites/generado</code> → <code>res://sprites/generado/</code>.</p>
+        </div>
+      </section>
+      <section class="card">
+        <h2 class="ctitle">Qué exportar</h2>
+        <div id="xWhat" class="radiolist" role="radiogroup" aria-label="Qué exportar">
+          <label class="rl"><input type="radio" name="xwhat" value="current" checked><span><b>Entrada actual</b> <span id="xCurrent" class="hint"></span></span></label>
+          <label class="rl"><input type="radio" name="xwhat" value="marked"><span><b>Entradas marcadas</b> <span id="xMarked" class="hint"></span></span></label>
+          <label class="rl"><input type="radio" name="xwhat" value="category"><span><b>Categoría completa</b>
+            <select id="xCat" aria-label="Categoría"></select></span></label>
+          <label class="rl"><input type="radio" name="xwhat" value="all"><span><b>Todo el catálogo</b> <span id="xAll" class="hint"></span></span></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2 class="ctitle">Opciones</h2>
+        <div class="xgrid">
+          <fieldset class="field"><legend>Tamaños de fotograma</legend>
+            <div id="xSizes" class="checks row"></div></fieldset>
+          <div class="field"><span class="lbl" id="lblXDirs">Direcciones</span><div id="xDirs" class="seg" role="radiogroup" aria-labelledby="lblXDirs"></div></div>
+          <div class="field"><span class="lbl" id="lblXView">Vista</span><div id="xView" class="seg" role="radiogroup" aria-labelledby="lblXView"></div></div>
+          <div class="field"><label for="xVariants">Variantes por entrada</label><input id="xVariants" type="number" min="0" max="64" step="1" value="0" inputmode="numeric" aria-describedby="xVarHint"><p id="xVarHint" class="hint">0 = solo la entrada base. N añade N semillas (1…N).</p></div>
+          <label class="switch"><input type="checkbox" id="xIcon"><span class="track"></span><span>Incluir también un icono (1 dirección, sin sombra)</span></label>
+        </div>
+      </section>
+    </div>
+    <aside class="exp-run" aria-label="Resumen y ejecución">
+      <section class="card">
+        <h2 class="ctitle">Resumen</h2>
+        <p id="xSummary" class="xsummary" role="status" aria-live="polite"></p>
+        <div class="row">
+          <button type="button" id="btnXRun" class="primary">Exportar</button>
+          <button type="button" id="btnXCancel" hidden>Cancelar</button>
+          <button type="button" id="btnXOpen" class="desk-only" hidden>Abrir carpeta de salida</button>
+        </div>
+        <div id="xProgressWrap" hidden>
+          <progress id="xProgress" max="100" value="0" aria-label="Progreso de la exportación"></progress>
+          <p id="xProgressText" class="hint" role="status"></p>
+        </div>
+        <p id="xResult" class="xresult" role="status" aria-live="polite"></p>
+        <ul id="xErrors" class="xerrors" hidden></ul>
+      </section>
+      <section class="card">
+        <h2 class="ctitle">Cómo encaja con Godot</h2>
+        <ul class="hint tight">
+          <li>Cada objeto genera una hoja de sprites <code>&lt;id&gt;_sheet.png</code> (filas = animación × dirección, columnas = fotogramas), un <code>.json</code> de metadatos y un <code>.tres</code> (<code>SpriteFrames</code>) listo para <code>AnimatedSprite2D</code>.</li>
+          <li>Estructura: <code>&lt;salida&gt;/&lt;N&gt;px/&lt;categoría&gt;/&lt;id&gt;/</code> y un <code>index.json</code> con todo lo exportado.</li>
+          <li>Las animaciones se llaman <code>&lt;clip&gt;_&lt;dirección&gt;</code> (por ejemplo <code>idle_down</code>).</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div id="view-tiles" role="tabpanel" aria-labelledby="mtTiles" tabindex="-1" hidden>
+  <div class="empty big" id="tilesHost" data-tiles-hook="1">
+    <h2>Tiles</h2>
+    <p>Próximamente.</p>
+    <p class="hint">Aquí irá el editor de tiles del motor de tiles (en desarrollo).</p>
+  </div>
+</div>
+
+<footer class="foot">© 2026 Byleem Codex. · Pixmotor Studio · Motor pixmotor <span id="footEnv">en WebAssembly</span> · Sin red ni analítica.</footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <noscript><p class="hint">Esta herramienta necesita JavaScript.</p></noscript>
+<script src="bridge.js"></script>
+<script src="catalog-data.js"></script>
 <script src="pixmotor.js"></script>
 <script src="app.js"></script>
+<script src="catalog.js"></script>
+<script src="export.js"></script>
+<script src="studio.js"></script>
 </body>
 </html>
