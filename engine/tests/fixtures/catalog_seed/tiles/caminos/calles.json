@@ -1,0 +1,13 @@
+[
+ {"id":"road.asphalt","label_es":"Asfalto","tags":["calle","moderno"],
+  "params":[{"id":"marks","label_es":"Marca vial","type":"enum","options":[{"id":"none","label_es":"Sin marca"},{"id":"center","label_es":"Línea central"},{"id":"dashed","label_es":"Discontinua"},{"id":"double","label_es":"Doble amarilla"},{"id":"edges","label_es":"Bordes"},{"id":"crosswalk","label_es":"Paso de cebra"}],"default":"none"},
+            {"id":"dir","label_es":"Dirección","type":"enum","options":[{"id":"h","label_es":"Horizontal"},{"id":"v","label_es":"Vertical"}],"default":"h"}],
+  "gen":{"type":"road","marks":"$marks","dir":"$dir"}},
+ {"id":"road.asphalt_dashed","label_es":"Asfalto con línea discontinua","extends":"road.asphalt",
+  "params":[{"id":"marks","label_es":"Marca vial","type":"enum","options":[{"id":"none","label_es":"Sin marca"},{"id":"center","label_es":"Línea central"},{"id":"dashed","label_es":"Discontinua"},{"id":"double","label_es":"Doble amarilla"},{"id":"edges","label_es":"Bordes"},{"id":"crosswalk","label_es":"Paso de cebra"}],"default":"dashed"}]},
+ {"id":"road.crosswalk","label_es":"Paso de cebra","extends":"road.asphalt",
+  "params":[{"id":"marks","label_es":"Marca vial","type":"enum","options":[{"id":"none","label_es":"Sin marca"},{"id":"center","label_es":"Línea central"},{"id":"dashed","label_es":"Discontinua"},{"id":"double","label_es":"Doble amarilla"},{"id":"edges","label_es":"Bordes"},{"id":"crosswalk","label_es":"Paso de cebra"}],"default":"crosswalk"}]},
+ {"id":"road.paved","label_es":"Calzada de adoquines","tags":["calle","aldea"],
+  "params":[{"id":"ramp","label_es":"Piedra","type":"enum","options_ramps":["cobble","flag","sandstone"],"default":"cobble"}],
+  "gen":{"type":"bricks","ramp":"$ramp","rows":6,"cols":3,"bond":"running","mortar":0.05,"gap_ramp":"mortar","tone_var":0.25}}
+]

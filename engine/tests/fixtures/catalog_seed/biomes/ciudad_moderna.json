@@ -1,0 +1,76 @@
+{
+ "id": "ciudad_moderna",
+ "label_es": "Ciudad moderna",
+ "tags": [
+  "moderno",
+  "urbano"
+ ],
+ "description": "Calles de asfalto, aceras y edificios de hormigón.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.concrete"
+  },
+  "floor_alt": {
+   "recipe": "floor.grass",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "concrete",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "recipe": "floor.checker"
+  },
+  "path": {
+   "recipe": "road.asphalt_dashed",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "concrete",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "concrete",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.modern",
+   "height": 2,
+   "rubble": "rubble.brick",
+   "features": {
+    "door": "door_iron",
+    "window": "window_square",
+    "window2": "window_barred",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.boulder",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "vehiculos",
+   "mobiliario",
+   "iluminacion"
+  ],
+  "tags": [
+   "urbano",
+   "moderno"
+  ],
+  "density": 0.1
+ }
+}
