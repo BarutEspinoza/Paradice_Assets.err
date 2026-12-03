@@ -1,0 +1,91 @@
+{
+ "id": "pueblo_medieval",
+ "label_es": "Pueblo medieval",
+ "tags": [
+  "medieval",
+  "ciudad",
+  "exterior"
+ ],
+ "description": "Calles empedradas, casas de entramado y plaza de piedra.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.grass"
+  },
+  "floor_alt": {
+   "entry": "t_road_dirt_path",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "grass",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_tavern_flag"
+  },
+  "path": {
+   "entry": "t_road_cobble_irregular",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "wall_stone",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "foam",
+    "trim2_ramp": "sand",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "edge": {
+   "entry": "t_road_cobble_std",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "cobble",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.timber_frame",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "door_wood",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.boulder",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "mobiliario",
+   "iluminacion",
+   "contenedores",
+   "vehiculos",
+   "decoracion"
+  ],
+  "tags": [
+   "medieval",
+   "ciudad",
+   "madera",
+   "aldea"
+  ],
+  "density": 0.12
+ }
+}

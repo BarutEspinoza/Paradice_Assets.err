@@ -1,0 +1,23 @@
+[
+ {"id": "t_pair_agua_somera_arena", "label_es": "Aguas someras sobre arena", "pair": ["t_liq_aguas_someras", "t_flo_arena_playa"], "style": "shore", "tags": ["transición", "playa", "agua"], "trim_ramp": "sand", "trim2_ramp": "foam"},
+ {"id": "t_pair_mar_arena", "label_es": "Mar sobre arena", "pair": ["t_liq_mar", "t_flo_arena_playa"], "style": "shore", "tags": ["transición", "mar", "playa"], "trim_ramp": "sand", "trim2_ramp": "foam"},
+ {"id": "t_pair_mar_tropical_arena_blanca", "label_es": "Mar tropical sobre arena blanca", "pair": ["t_liq_mar_tropical", "t_flo_arena_blanca"], "style": "shore", "tags": ["transición", "mar", "tropical"], "trim_ramp": "sand", "trim2_ramp": "foam"},
+ {"id": "t_pair_mar_arena_negra", "label_es": "Mar sobre arena negra", "pair": ["t_liq_mar", "t_flo_arena_negra"], "style": "shore", "tags": ["transición", "mar", "volcán"], "trim_ramp": "gravel", "trim2_ramp": "foam"},
+ {"id": "t_pair_lago_pasto", "label_es": "Lago sobre pasto", "pair": ["t_liq_lago", "t_flo_pasto_medio"], "style": "shore", "tags": ["transición", "lago", "hierba"], "trim_ramp": "grass", "trim2_ramp": "foam"},
+ {"id": "t_pair_estanque_pasto_oscuro", "label_es": "Estanque sobre pasto oscuro", "pair": ["t_liq_estanque_oscuro", "t_flo_pasto_oscuro"], "style": "shore", "tags": ["transición", "estanque", "bosque"], "trim_ramp": "grass_dark", "trim2_ramp": "foam"},
+ {"id": "t_pair_rio_tierra", "label_es": "Río sobre tierra", "pair": ["t_liq_rio", "t_flo_tierra_comun"], "style": "shore", "tags": ["transición", "río", "tierra"], "trim_ramp": "earth", "trim2_ramp": "foam"},
+ {"id": "t_pair_arroyo_grava", "label_es": "Arroyo sobre grava", "pair": ["t_liq_arroyo", "t_flo_grava_media"], "style": "shore", "tags": ["transición", "arroyo", "grava"], "trim_ramp": "gravel", "trim2_ramp": "foam"},
+ {"id": "t_pair_agua_pantano_barro", "label_es": "Agua de pantano sobre barro", "pair": ["t_liq_agua_pantano", "t_flo_barro_profundo"], "style": "shore", "tags": ["transición", "pantano", "barro"], "trim_ramp": "mud", "trim2_ramp": "foam"},
+ {"id": "t_pair_agua_toxica_tierra", "label_es": "Agua tóxica sobre tierra", "pair": ["t_liq_agua_toxica", "t_flo_tierra_seca"], "style": "dark", "tags": ["transición", "tóxica", "peligro"], "trim_ramp": "earth"},
+ {"id": "t_pair_agua_glacial_nieve", "label_es": "Agua glacial sobre nieve", "pair": ["t_liq_agua_glacial", "t_flo_nieve_fresca"], "style": "shore", "tags": ["transición", "frío", "nieve"], "trim_ramp": "snow", "trim2_ramp": "foam"},
+ {"id": "t_pair_lago_profundo_somera", "label_es": "Agua profunda sobre aguas someras", "pair": ["t_liq_lago_profundo", "t_liq_aguas_someras"], "style": "shadow", "tags": ["transición", "agua", "profundidad"], "trim2_ramp": "shadow"},
+ {"id": "t_pair_hielo_agua", "label_es": "Hielo sobre agua", "pair": ["t_liq_hielo_sobre_agua", "t_liq_lago"], "style": "rim", "tags": ["transición", "hielo", "lago"], "trim_ramp": "ice", "trim2_ramp": "shadow"},
+ {"id": "t_pair_lava_basalto", "label_es": "Lava sobre basalto", "pair": ["t_liq_lava_calma", "t_flo_roca_basalto"], "style": "dark", "tags": ["transición", "lava", "volcán"], "trim_ramp": "lava_crust"},
+ {"id": "t_pair_lava_viva_obsidiana", "label_es": "Lava viva sobre obsidiana", "pair": ["t_liq_lava_viva", "t_flo_roca_obsidiana"], "style": "rim", "tags": ["transición", "lava", "volcán"], "trim_ramp": "lava_crust", "trim2_ramp": "shadow"},
+ {"id": "t_pair_lava_tierra_volcanica", "label_es": "Lava sobre tierra volcánica", "pair": ["t_liq_lava_calma", "t_flo_tierra_volcanica"], "style": "dark", "tags": ["transición", "lava", "volcán"], "trim_ramp": "lava_crust"},
+ {"id": "t_pair_magma_ceniza", "label_es": "Magma enfriándose sobre ceniza", "pair": ["t_liq_magma_enfriandose", "t_flo_ceniza"], "style": "dark", "tags": ["transición", "magma", "ceniza"], "trim_ramp": "lava_crust"},
+ {"id": "t_pair_arenas_movedizas_arena", "label_es": "Arenas movedizas sobre arena", "pair": ["t_liq_arenas_movedizas", "t_flo_arena_desierto"], "style": "shadow", "tags": ["transición", "arenas movedizas", "peligro"], "trim2_ramp": "sandstone"},
+ {"id": "t_pair_cieno_pantano", "label_es": "Cieno sobre suelo de pantano", "pair": ["t_liq_cieno_burbujeante", "t_flo_suelo_pantano"], "style": "dark", "tags": ["transición", "pantano", "cieno"], "trim_ramp": "bog"},
+ {"id": "t_pair_aceite_losas", "label_es": "Aceite sobre losas", "pair": ["t_liq_aceite", "t_flo_losa_gris_corte"], "style": "dark", "tags": ["transición", "aceite", "industrial"], "trim_ramp": "shadow"},
+ {"id": "t_pair_agua_magica_cristal", "label_es": "Agua mágica sobre cristal", "pair": ["t_liq_agua_magica", "t_flo_cristal_azul"], "style": "rim", "tags": ["transición", "mágica", "cristal"], "trim_ramp": "foam", "trim2_ramp": "shadow"}
+]

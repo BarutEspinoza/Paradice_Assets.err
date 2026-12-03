@@ -1,0 +1,98 @@
+{
+ "id": "playa",
+ "label_es": "Playa",
+ "tags": [
+  "costero",
+  "arena",
+  "exterior"
+ ],
+ "description": "Arena clara, paseo de tablas, chozas de madera y oleaje.",
+ "tiles": {
+  "floor": {
+   "entry": "t_road_sand_path"
+  },
+  "floor_alt": {
+   "entry": "t_road_sand_dunes",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "sand",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_planks_pale"
+  },
+  "path": {
+   "entry": "t_road_planks_path_h",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "wood",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "foam",
+    "trim2_ramp": "sand",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.boards",
+   "height": 2,
+   "rubble": "rubble.sand",
+   "features": {
+    "door": "door_wood",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.sandstone",
+   "rubble": "rubble.sand"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "decoracion",
+   "vehiculos",
+   "consumibles"
+  ],
+  "tags": [
+   "playa",
+   "costero",
+   "arena",
+   "mar"
+  ],
+  "density": 0.08
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.12
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.06
+   },
+   "rubble": 0.5
+  },
+  "gastado": {
+   "weathering": {
+    "moss": 0.0
+   }
+  }
+ }
+}

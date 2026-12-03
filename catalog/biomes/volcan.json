@@ -1,0 +1,97 @@
+{
+ "id": "volcan",
+ "label_es": "Volcán",
+ "tags": [
+  "fuego",
+  "roca",
+  "subterráneo"
+ ],
+ "description": "Escoria negra, coladas de lava y rocas volcánicas.",
+ "tiles": {
+  "floor": {
+   "entry": "t_rock_scoria"
+  },
+  "floor_alt": {
+   "entry": "t_rock_obsidian",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "wall_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_dungeon_dark"
+  },
+  "path": {
+   "entry": "t_road_roman_basalt",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "slate",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.lava",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "lava_crust",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.cave",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "door_wood",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "entry": "t_rock_boulder_dark",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "iluminacion",
+   "herramientas"
+  ],
+  "tags": [
+   "volcán",
+   "lava",
+   "roca",
+   "fuego"
+  ],
+  "density": 0.07
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.12
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.06
+   },
+   "rubble": 0.5
+  },
+  "gastado": {
+   "weathering": {
+    "moss": 0.0
+   }
+  }
+ }
+}

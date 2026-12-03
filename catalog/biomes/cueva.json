@@ -11,7 +11,7 @@
    "recipe": "floor.cave"
   },
   "floor_alt": {
-   "recipe": "floor.gravel",
+   "entry": "t_rock_dirt_s0",
    "autotile": {
     "style": "dark",
     "trim_ramp": "wall_dark",

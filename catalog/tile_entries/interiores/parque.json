@@ -1,0 +1,11 @@
+[
+ {"id":"t_int_parquet_herring_light","label_es":"Parqué en espiga claro","recipe":"intx.parquet","tags":["parqué","salón","claro"],"params":{"pattern":"herringbone","ramp":"wood_light","n":4},"variation":{"tone_var":[0.2,0.4]}},
+ {"id":"t_int_parquet_herring_dark","label_es":"Parqué en espiga oscuro","recipe":"intx.parquet","tags":["parqué","salón","oscuro"],"params":{"pattern":"herringbone","ramp":"wood","n":4,"gap_ramp":"bark"}},
+ {"id":"t_int_parquet_herring_big","label_es":"Parqué en espiga grande","recipe":"intx.parquet","tags":["parqué","palacio"],"params":{"pattern":"herringbone","ramp":"wood_light","n":3}},
+ {"id":"t_int_parquet_basket_light","label_es":"Parqué de cestería claro","recipe":"intx.parquet","tags":["parqué","cestería"],"params":{"pattern":"basket","ramp":"wood_light","n":4}},
+ {"id":"t_int_parquet_basket_dark","label_es":"Parqué de cestería oscuro","recipe":"intx.parquet","tags":["parqué","cestería","oscuro"],"params":{"pattern":"basket","ramp":"wood","n":4,"gap_ramp":"bark"}},
+ {"id":"t_int_parquet_basket_big","label_es":"Parqué de cestería ancho","recipe":"intx.parquet","tags":["parqué","cestería","palacio"],"params":{"pattern":"basket","ramp":"wood_light","n":3,"tone_var":0.4}},
+ {"id":"t_int_parquet_worn","label_es":"Parqué gastado","recipe":"intx.parquet","tags":["parqué","gastado"],"params":{"pattern":"herringbone","ramp":"wood_light","n":4,"dirt":0.4}},
+ {"id":"t_int_parquet_cracked","label_es":"Parqué dañado","recipe":"intx.parquet","tags":["parqué","ruinas"],"params":{"pattern":"basket","ramp":"wood","n":4,"cracks":0.8,"dirt":0.3}},
+ {"id":"t_int_parquet_mansion","label_es":"Parqué de mansión","recipe":"intx.parquet","tags":["parqué","mansión","lujo"],"params":{"pattern":"herringbone","ramp":"bronze","n":4,"gap_ramp":"wood","tone_var":0.25}}
+]

@@ -1,0 +1,108 @@
+{
+ "id": "palacio",
+ "label_es": "Palacio",
+ "tags": [
+  "lujo",
+  "interior",
+  "mármol"
+ ],
+ "description": "Salones de mármol y parqué, alfombras reales y jardín con fuentes.",
+ "tiles": {
+  "floor": {
+   "entry": "t_int_marble_big"
+  },
+  "floor_alt": {
+   "recipe": "floor.grass",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "marble",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_parquet_mansion"
+  },
+  "path": {
+   "entry": "t_int_rug_castle_runner",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "gold",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "marble",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "edge": {
+   "entry": "t_int_marble_black",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "marble_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.marble",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "arch_open",
+    "window": "window_stained",
+    "window2": "window_stained",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.boulder",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "mobiliario",
+   "iluminacion",
+   "decoracion",
+   "contenedores"
+  ],
+  "tags": [
+   "palacio",
+   "lujo",
+   "oro",
+   "mármol",
+   "medieval"
+  ],
+  "density": 0.12
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.25
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.1,
+    "cracks": 0.4,
+    "damage": 0.08,
+    "age": 0.5,
+    "dirt": 0.35
+   },
+   "rubble": 0.45
+  }
+ }
+}

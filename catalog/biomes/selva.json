@@ -1,0 +1,84 @@
+{
+ "id": "selva",
+ "label_es": "Selva",
+ "tags": [
+  "tropical",
+  "bosque",
+  "exterior"
+ ],
+ "description": "Suelo oscuro de humus, barro, charcas verdes y chozas de troncos.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.grass",
+   "params": {
+    "ramp": "grass_dark",
+    "tufts": 22
+   }
+  },
+  "floor_alt": {
+   "recipe": "floor.mud",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "grass_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_planks_dark"
+  },
+  "path": {
+   "entry": "t_road_dirt_humus",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "grass_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_swamp",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "water_swamp",
+    "trim2_ramp": "grass_dark",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.logs",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "door_wood",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "entry": "t_rock_boulder_mossy",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "iluminacion",
+   "decoracion"
+  ],
+  "tags": [
+   "selva",
+   "tropical",
+   "hierbas",
+   "bosque",
+   "hongos"
+  ],
+  "density": 0.16
+ }
+}

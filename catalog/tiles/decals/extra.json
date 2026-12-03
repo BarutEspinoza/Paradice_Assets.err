@@ -1,0 +1,11 @@
+[
+ {"id":"decal.scatter","label_es":"Dispersión de piezas","category":"decals","kind":"rock","tags":["calcomanía","suelo"],
+  "params":[{"id":"count","label_es":"Cantidad","type":"int","min":2,"max":16,"default":6,"group":"forma"},
+            {"id":"size","label_es":"Tamaño","type":"float","min":0.04,"max":0.2,"default":0.08,"group":"forma"}],
+  "gen":{"type":"rubble","ramp":"stone","count":"count","size":"size"}},
+ {"id":"decal.cracks_x","label_es":"Grietas ajustables","extends":"decal.cracks","tags":["grietas"]},
+ {"id":"decal.puddle_x","label_es":"Charco ajustable","extends":"decal.puddle","tags":["charco"]},
+ {"id":"decal.leaves_x","label_es":"Hojas ajustables","extends":"decal.leaves","tags":["hojas"]},
+ {"id":"decal.stain_x","label_es":"Mancha ajustable","extends":"decal.stain","tags":["mancha"]},
+ {"id":"decal.prints_x","label_es":"Huellas ajustables","extends":"decal.footprints","tags":["huellas"]}
+]

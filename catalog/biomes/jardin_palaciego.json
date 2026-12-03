@@ -1,0 +1,80 @@
+{
+ "id": "jardin_palaciego",
+ "label_es": "Jardín de palacio",
+ "tags": [
+  "lujo",
+  "jardín",
+  "exterior"
+ ],
+ "description": "Senderos de grava clara, setos y fuentes junto a muros de mármol.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.grass_flowers"
+  },
+  "floor_alt": {
+   "entry": "t_road_gravel_pale",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "grass",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_marble_big"
+  },
+  "path": {
+   "entry": "t_road_roman_pale",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "cream",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "cream",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.hedge",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "gate",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.boulder",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "decoracion",
+   "iluminacion",
+   "mobiliario"
+  ],
+  "tags": [
+   "jardín",
+   "lujo",
+   "flores",
+   "palacio"
+  ],
+  "density": 0.12
+ }
+}

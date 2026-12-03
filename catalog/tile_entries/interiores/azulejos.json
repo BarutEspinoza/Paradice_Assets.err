@@ -1,0 +1,20 @@
+[
+ {"id":"t_int_kitchen_checker","label_es":"Azulejo de cocina ajedrezado","recipe":"intx.tiles","tags":["azulejo","cocina"],"params":{"pattern":"checker","ramp":"cream","ramp2":"slate","n":2}},
+ {"id":"t_int_kitchen_terracotta","label_es":"Azulejo de terracota","recipe":"intx.tiles","tags":["azulejo","cocina","rústico"],"params":{"pattern":"plain","ramp":"brick_brown","ramp2":"brick_brown","n":3,"gap_ramp":"mortar","tone_var":0.2}},
+ {"id":"t_int_kitchen_red_checker","label_es":"Cocina roja y crema","recipe":"intx.tiles","tags":["azulejo","cocina"],"params":{"pattern":"checker","ramp":"cream","ramp2":"brick","n":2,"gap_ramp":"mortar"}},
+ {"id":"t_int_bath_white","label_es":"Azulejo blanco de baño","recipe":"intx.tiles","tags":["azulejo","baño"],"params":{"pattern":"plain","ramp":"paint_white","ramp2":"paint_white","n":3,"gap_ramp":"concrete","grout":0.05}},
+ {"id":"t_int_bath_blue","label_es":"Azulejo azul de baño","recipe":"intx.tiles","tags":["azulejo","baño"],"params":{"pattern":"plain","ramp":"ice","ramp2":"ice","n":3,"gap_ramp":"water","grout":0.05}},
+ {"id":"t_int_bath_green","label_es":"Azulejo verde","recipe":"intx.tiles","tags":["azulejo","baño"],"params":{"pattern":"plain","ramp":"grass_dark","ramp2":"grass","n":3,"gap_ramp":"slate","grout":0.05}},
+ {"id":"t_int_bath_offset","label_es":"Azulejo desfasado","recipe":"intx.tiles","tags":["azulejo","baño"],"params":{"pattern":"offset","ramp":"cream","ramp2":"cream","n":3,"gap_ramp":"flag"}},
+ {"id":"t_int_tile_checker_bw","label_es":"Suelo de damero blanco y negro","recipe":"intx.tiles","tags":["azulejo","tienda","damero"],"params":{"pattern":"checker","ramp":"paint_white","ramp2":"slate","n":2,"tone2":0.5,"gap_ramp":"slate"}},
+ {"id":"t_int_tile_checker_red","label_es":"Damero rojo y blanco","recipe":"intx.tiles","tags":["azulejo","tienda","damero"],"params":{"pattern":"checker","ramp":"paint_white","ramp2":"brick","n":2,"gap_ramp":"mortar"}},
+ {"id":"t_int_tile_checker_blue","label_es":"Damero azul y crema","recipe":"intx.tiles","tags":["azulejo","damero"],"params":{"pattern":"checker","ramp":"cream","ramp2":"carpet_blue","n":2}},
+ {"id":"t_int_shop_offset_dark","label_es":"Suelo de tienda de baldosas oscuras","recipe":"intx.tiles","tags":["tienda","baldosa"],"params":{"pattern":"offset","ramp":"slate","ramp2":"slate","n":3,"gap_ramp":"wall_dark"}},
+ {"id":"t_int_shop_cream","label_es":"Suelo de tienda crema","recipe":"intx.tiles","tags":["tienda","baldosa","claro"],"params":{"pattern":"plain","ramp":"cream","ramp2":"cream","n":2,"gap_ramp":"sandstone","grout":0.04}},
+ {"id":"t_int_office_grey","label_es":"Baldosa de oficina","recipe":"intx.tiles","tags":["oficina","baldosa"],"params":{"pattern":"plain","ramp":"concrete","ramp2":"concrete","n":4,"gap_ramp":"slate","grout":0.03}},
+ {"id":"t_int_office_checker","label_es":"Baldosa de oficina ajedrezada","recipe":"intx.tiles","tags":["oficina","baldosa"],"params":{"pattern":"checker","ramp":"concrete","ramp2":"slate","n":4,"tone2":0.8,"gap_ramp":"slate","grout":0.02}},
+ {"id":"t_int_lab_white","label_es":"Suelo de laboratorio blanco","recipe":"intx.tiles","tags":["laboratorio","limpio"],"params":{"pattern":"plain","ramp":"paint_white","ramp2":"paint_white","n":3,"gap_ramp":"concrete","grout":0.04}},
+ {"id":"t_int_lab_steel","label_es":"Suelo de laboratorio de acero","recipe":"intx.tiles","tags":["laboratorio","metal"],"params":{"pattern":"plain","ramp":"metal","ramp2":"iron","n":2,"gap_ramp":"shadow","grout":0.05,"bevel":0.2}},
+ {"id":"t_int_lab_green","label_es":"Suelo de laboratorio verde","recipe":"intx.tiles","tags":["laboratorio","clínica"],"params":{"pattern":"plain","ramp":"carpet_green","ramp2":"carpet_green","n":4,"gap_ramp":"slate","grout":0.03}},
+ {"id":"t_int_lab_stained","label_es":"Suelo de laboratorio manchado","recipe":"intx.tiles","tags":["laboratorio","sucio"],"params":{"pattern":"plain","ramp":"paint_white","ramp2":"paint_white","n":4,"gap_ramp":"concrete","dirt":0.35,"cracks":0.2}}
+]

@@ -1,0 +1,12 @@
+[
+ {"id":"t_elev_bridge_madera_h","label_es":"Puente de madera (horizontal)","recipe":"bridge.wood","tags":["madera","puente","agua"],"params":{"dir":"h"}},
+ {"id":"t_elev_bridge_madera_v","label_es":"Puente de madera (vertical)","recipe":"bridge.wood","tags":["madera","puente","agua"],"params":{"dir":"v"}},
+ {"id":"t_elev_bridge_piedra_h","label_es":"Puente de piedra (horizontal)","recipe":"bridge.stone","tags":["piedra","puente","agua"],"params":{"dir":"h"}},
+ {"id":"t_elev_bridge_piedra_v","label_es":"Puente de piedra (vertical)","recipe":"bridge.stone","tags":["piedra","puente","agua"],"params":{"dir":"v"}},
+ {"id":"t_elev_bridge_cuerda_h","label_es":"Puente de cuerda (horizontal)","recipe":"bridge.wood","tags":["cuerda","colgante","puente","agua"],"params":{"dir":"h","width":0.5},"gen":{"ramp":"hay","rail_ramp":"hay","planks":6}},
+ {"id":"t_elev_bridge_cuerda_v","label_es":"Puente de cuerda (vertical)","recipe":"bridge.wood","tags":["cuerda","colgante","puente","agua"],"params":{"dir":"v","width":0.5},"gen":{"ramp":"hay","rail_ramp":"hay","planks":6}},
+ {"id":"t_elev_bridge_romano_h","label_es":"Puente de arco romano (horizontal)","recipe":"bridge.stone","tags":["arco romano","piedra","puente","agua"],"params":{"dir":"h","width":0.9},"gen":{"ramp":"cream","rail_ramp":"flag"}},
+ {"id":"t_elev_bridge_romano_v","label_es":"Puente de arco romano (vertical)","recipe":"bridge.stone","tags":["arco romano","piedra","puente","agua"],"params":{"dir":"v","width":0.9},"gen":{"ramp":"cream","rail_ramp":"flag"}},
+ {"id":"t_elev_bridge_madera_rota_h_ruinas","label_es":"Puente de madera roto (en ruinas)","recipe":"bridge.wood","tags":["madera","roto","puente","agua"],"params":{"dir":"h","age":0.7,"cracks":0.7,"damage":0.5,"moss":0.15}},
+ {"id":"t_elev_bridge_piedra_musgo_h_musgoso","label_es":"Puente de piedra con musgo (con musgo)","recipe":"bridge.stone","tags":["piedra","puente","agua"],"params":{"dir":"h","moss":0.4,"age":0.3}}
+]

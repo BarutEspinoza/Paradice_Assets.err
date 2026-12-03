@@ -1,0 +1,99 @@
+{
+ "id": "templo_antiguo",
+ "label_es": "Templo antiguo",
+ "tags": [
+  "antiguo",
+  "piedra",
+  "arenisca"
+ ],
+ "description": "Calzada de losas claras, patio de arena y muros de templo.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.sand"
+  },
+  "floor_alt": {
+   "entry": "t_road_gravel_pale",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "sand",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_temple_sandstone"
+  },
+  "path": {
+   "entry": "t_road_roman_pale",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "sandstone",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "foam",
+    "trim2_ramp": "sand",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.temple",
+   "height": 2,
+   "rubble": "rubble.sand",
+   "features": {
+    "door": "arch_open",
+    "window": "window_arched",
+    "window2": "window_arched",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.sandstone",
+   "rubble": "rubble.sand"
+  }
+ },
+ "props": {
+  "categories": [
+   "decoracion",
+   "iluminacion",
+   "naturaleza",
+   "contenedores"
+  ],
+  "tags": [
+   "templo",
+   "antiguo",
+   "ruinas",
+   "piedra"
+  ],
+  "density": 0.08
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.12
+   }
+  },
+  "gastado": {
+   "weathering": {
+    "moss": 0.0
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "cracks": 0.9,
+    "moss": 0.06
+   },
+   "rubble": 0.55
+  }
+ }
+}

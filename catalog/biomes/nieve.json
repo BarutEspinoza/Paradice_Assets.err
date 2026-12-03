@@ -24,7 +24,7 @@
    "recipe": "floor.planks"
   },
   "path": {
-   "recipe": "floor.dirt_road",
+   "entry": "t_road_snow_packed",
    "autotile": {
     "style": "grass",
     "trim_ramp": "snow",

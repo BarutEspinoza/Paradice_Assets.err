@@ -1,0 +1,23 @@
+[
+ {"id": "t_pair_empedrado_tierra", "label_es": "Empedrado sobre tierra", "pair": ["t_flo_adoquin_comun", "t_flo_tierra_comun"], "style": "curb", "tags": ["transición", "empedrado", "camino"], "trim_ramp": "cobble"},
+ {"id": "t_pair_empedrado_pasto", "label_es": "Empedrado sobre pasto", "pair": ["t_flo_adoquin_comun", "t_flo_pasto_medio"], "style": "curb", "tags": ["transición", "empedrado", "hierba"], "trim_ramp": "cobble"},
+ {"id": "t_pair_adoquin_regular_pisada", "label_es": "Adoquín regular sobre tierra pisada", "pair": ["t_flo_adoquin_regular", "t_flo_tierra_pisada"], "style": "curb", "tags": ["transición", "adoquín", "plaza"], "trim_ramp": "flag"},
+ {"id": "t_pair_losas_pasto", "label_es": "Losas sobre pasto", "pair": ["t_flo_losa_gris_corte", "t_flo_pasto_medio"], "style": "curb", "tags": ["transición", "losas", "hierba"], "trim_ramp": "flag"},
+ {"id": "t_pair_losas_oscuras_pasto", "label_es": "Losas de pizarra sobre pasto", "pair": ["t_flo_losa_pizarra_cuadrada", "t_flo_pasto_oscuro"], "style": "curb", "tags": ["transición", "losas", "hierba"], "trim_ramp": "wall_stone"},
+ {"id": "t_pair_pasto_losas", "label_es": "Pasto sobre losas", "pair": ["t_flo_pasto_medio", "t_flo_losa_gris_corte"], "style": "grass", "tags": ["transición", "losas", "hierba", "ruinas"], "trim_ramp": "grass"},
+ {"id": "t_pair_pasto_empedrado", "label_es": "Pasto sobre empedrado", "pair": ["t_flo_pasto_corto", "t_flo_adoquin_comun"], "style": "grass", "tags": ["transición", "empedrado", "hierba", "ruinas"], "trim_ramp": "grass"},
+ {"id": "t_pair_ladrillo_pasto", "label_es": "Ladrillo sobre pasto", "pair": ["t_flo_ladrillo_soga", "t_flo_pasto_medio"], "style": "curb", "tags": ["transición", "ladrillo", "hierba"], "trim_ramp": "brick_brown"},
+ {"id": "t_pair_ladrillo_rojo_tierra", "label_es": "Ladrillo rojo sobre tierra", "pair": ["t_flo_ladrillo_rojo", "t_flo_tierra_comun"], "style": "curb", "tags": ["transición", "ladrillo", "tierra"], "trim_ramp": "brick"},
+ {"id": "t_pair_tablas_pasto", "label_es": "Tablas sobre pasto", "pair": ["t_flo_tablas_claras", "t_flo_pasto_medio"], "style": "curb", "tags": ["transición", "madera", "hierba"], "trim_ramp": "wood"},
+ {"id": "t_pair_tablas_tierra", "label_es": "Tablas sobre tierra", "pair": ["t_flo_tablas_oscuras", "t_flo_tierra_comun"], "style": "curb", "tags": ["transición", "madera", "tierra"], "trim_ramp": "bark"},
+ {"id": "t_pair_tablas_agua", "label_es": "Muelle de tablas sobre agua", "pair": ["t_flo_tablas_muelle", "t_liq_lago"], "style": "rim", "tags": ["transición", "muelle", "agua"], "trim_ramp": "wood", "trim2_ramp": "shadow"},
+ {"id": "t_pair_marmol_pasto", "label_es": "Mármol sobre pasto", "pair": ["t_flo_marmol_blanco", "t_flo_pasto_corto"], "style": "curb", "tags": ["transición", "mármol", "jardín"], "trim_ramp": "marble"},
+ {"id": "t_pair_marmol_losas", "label_es": "Mármol sobre losas", "pair": ["t_flo_marmol_blanco", "t_flo_losa_gris_corte"], "style": "rim", "tags": ["transición", "mármol", "palacio"], "trim_ramp": "marble", "trim2_ramp": "shadow"},
+ {"id": "t_pair_terracota_arena", "label_es": "Terracota sobre arena", "pair": ["t_flo_terracota_cuadrada", "t_flo_arena_playa"], "style": "curb", "tags": ["transición", "terracota", "arena"], "trim_ramp": "sandstone"},
+ {"id": "t_pair_hormigon_pasto", "label_es": "Hormigón sobre pasto", "pair": ["t_flo_fabrica_hormigon", "t_flo_pasto_medio"], "style": "curb", "tags": ["transición", "fábrica", "hierba"], "trim_ramp": "concrete"},
+ {"id": "t_pair_templo_arena", "label_es": "Piso de templo sobre arena", "pair": ["t_flo_templo_antiguo_losas", "t_flo_arena_desierto"], "style": "rim", "tags": ["transición", "templo", "desierto"], "trim_ramp": "sandstone", "trim2_ramp": "shadow"},
+ {"id": "t_pair_cripta_cueva", "label_es": "Losas de cripta sobre cueva", "pair": ["t_flo_losa_cripta", "t_flo_cueva_roca"], "style": "dark", "tags": ["transición", "cripta", "cueva"], "trim_ramp": "wall_dark"},
+ {"id": "t_pair_cueva_cripta_sombra", "label_es": "Roca de cueva sobre losas oscuras", "pair": ["t_flo_cueva_roca", "t_flo_losa_cripta"], "style": "shadow", "tags": ["transición", "cueva", "mazmorra"], "trim2_ramp": "shadow"},
+ {"id": "t_pair_arada_pasto", "label_es": "Tierra arada sobre pasto", "pair": ["t_farm_arada_h", "t_flo_pasto_medio"], "style": "grass", "tags": ["transición", "cultivo", "granja"], "trim_ramp": "earth"},
+ {"id": "t_pair_arada_humeda_tierra", "label_es": "Tierra arada húmeda sobre tierra", "pair": ["t_farm_arada_humeda", "t_flo_tierra_comun"], "style": "shadow", "tags": ["transición", "cultivo", "granja"], "trim2_ramp": "shadow"}
+]

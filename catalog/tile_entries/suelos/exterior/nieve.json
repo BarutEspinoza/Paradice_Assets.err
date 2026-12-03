@@ -1,0 +1,19 @@
+[
+ {"id": "t_flo_nieve_fresca", "label_es": "Nieve fresca", "recipe": "floor.snow_x", "tags": ["nieve", "invierno", "virgen"], "params": {"drifts": 0.3, "sparkle": 0.6}, "variation": {"drifts": [0.2, 0.45]}},
+ {"id": "t_flo_nieve_ventisca", "label_es": "Nieve ventisca", "recipe": "floor.snow_x", "tags": ["nieve", "invierno", "viento"], "params": {"drifts": 1.0, "sparkle": 0.3}},
+ {"id": "t_flo_nieve_profunda", "label_es": "Nieve profunda", "recipe": "floor.snow_x", "tags": ["nieve", "invierno", "profunda"], "params": {"drifts": 0.8, "sparkle": 0.9}, "gen": {"ramp": ["#8aa2c0", "#aabfd6", "#c8d8e8", "#e2ecf6", "#fafcff"]}},
+ {"id": "t_flo_nieve_azul", "label_es": "Nieve azulada", "recipe": "floor.snow_x", "tags": ["nieve", "invierno", "noche"], "params": {"drifts": 0.6, "sparkle": 0.5}, "gen": {"ramp": ["#4a5e8c", "#6a82ae", "#8ea6c8", "#b4c8e0", "#dce8f6"]}},
+ {"id": "t_flo_nieve_sucia", "label_es": "Nieve sucia", "recipe": "floor.snow_x", "tags": ["nieve", "invierno", "ciudad", "derretida"], "params": {"drifts": 0.7, "sparkle": 0.1}, "gen": {"ramp": ["#58606c", "#78808c", "#9aa0aa", "#bcc0c8", "#dcdee4"]}},
+ {"id": "t_flo_nieve_pisada", "label_es": "Nieve pisada", "recipe": "floor.dirt_x", "tags": ["nieve", "pisada", "camino"], "params": {"ruts": 0.55, "pebbles": 0, "mottle": 0.15}, "gen": {"ramp": ["#8aa2c0", "#aabfd6", "#c8d8e8", "#e2ecf6", "#fafcff"]}},
+ {"id": "t_flo_nieve_barro", "label_es": "Nieve con barro", "recipe": "floor.dirt_x", "tags": ["nieve", "barro", "deshielo"], "params": {"wet": 0.45, "pebbles": 0, "mottle": 0.45}, "gen": {"ramp": ["#58606c", "#78808c", "#9aa0aa", "#bcc0c8", "#dcdee4"]}},
+ {"id": "t_flo_nieve_hojarasca", "label_es": "Nieve con hojas", "recipe": "floor.dirt_x", "tags": ["nieve", "hojas"], "params": {"litter": 9, "pebbles": 0}, "gen": {"ramp": ["#8aa2c0", "#aabfd6", "#c8d8e8", "#e2ecf6", "#fafcff"], "litter_ramp": "leaf_autumn"}},
+ {"id": "t_flo_nieve_piedras", "label_es": "Nieve con piedras", "recipe": "floor.dirt_x", "tags": ["nieve", "piedras"], "params": {"pebbles": 8, "mottle": 0.3}, "gen": {"ramp": "snow", "pebble_ramp": "gravel"}},
+ {"id": "t_flo_escarcha", "label_es": "Escarcha", "recipe": "floor.snow_x", "tags": ["escarcha", "hielo"], "params": {"drifts": 0.2, "sparkle": 1.0}, "gen": {"ramp": ["#3a6a5a", "#5c8c7c", "#86b2a4", "#b4d6cc", "#e0f2ee"]}},
+ {"id": "t_flo_hielo_liso", "label_es": "Hielo liso", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "resbaladizo"], "params": {"fissures": 0.15, "sheen": 0.8}},
+ {"id": "t_flo_hielo_agrietado", "label_es": "Hielo agrietado", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "grietas"], "params": {"fissures": 1.0, "sheen": 0.4}, "variation": {"fissures": [0.8, 1.0]}},
+ {"id": "t_flo_hielo_glaciar", "label_es": "Hielo de glaciar", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "glaciar"], "params": {"fissures": 0.7, "sheen": 0.6}, "gen": {"ramp": ["#2a5a8a", "#3e7cb0", "#5ea0d0", "#8cc4e8", "#c4e6f8"]}},
+ {"id": "t_flo_hielo_verde", "label_es": "Hielo verdoso", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "glaciar"], "params": {"fissures": 0.5, "sheen": 0.5}, "gen": {"ramp": ["#2a5a60", "#3e8084", "#5ea4a4", "#8cc8c4", "#c4ece6"]}},
+ {"id": "t_flo_hielo_negro", "label_es": "Hielo negro", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "lago"], "params": {"fissures": 0.4, "sheen": 0.7}, "gen": {"ramp": ["#1a2a3a", "#2a4258", "#3e5e7c", "#5e84a4", "#98bad4"]}},
+ {"id": "t_flo_hielo_nevado", "label_es": "Hielo con nieve", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "lago"], "params": {"fissures": 0.3, "sheen": 0.2}, "gen": {"ramp": ["#4a5e8c", "#6a82ae", "#8ea6c8", "#b4c8e0", "#dce8f6"]}},
+ {"id": "t_flo_hielo_cueva", "label_es": "Hielo de cueva", "recipe": "liquid.ice_x", "tags": ["hielo", "invierno", "cueva"], "params": {"fissures": 0.85, "sheen": 0.9}, "gen": {"ramp": ["#1c2c5a", "#2c4a8e", "#4a74c4", "#7aa8ec", "#bce0ff"]}}
+]

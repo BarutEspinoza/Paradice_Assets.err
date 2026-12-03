@@ -1,6 +1,0 @@
-[
- {"id":"escalera.piedra_sube","label_es":"Escalera de piedra (sube)","recipe":"stairs.stone","tags":["escalera","piedra"],"params":{"dir":"up","face":"n"}},
- {"id":"escalera.madera_baja","label_es":"Escalera de madera (baja)","recipe":"stairs.wood","tags":["escalera","madera"],"params":{"dir":"down","face":"s"}},
- {"id":"puente.madera","label_es":"Puente de madera","recipe":"bridge.wood","tags":["puente","madera","agua"]},
- {"id":"puente.piedra","label_es":"Puente de piedra","recipe":"bridge.stone","tags":["puente","piedra","agua"]}
-]

@@ -1,0 +1,99 @@
+{
+ "id": "ciudad_industrial",
+ "label_es": "Ciudad industrial",
+ "tags": [
+  "moderno",
+  "industrial",
+  "urbano"
+ ],
+ "description": "Hormigón, chapas de acero, calles de asfalto gastado y naves.",
+ "tiles": {
+  "floor": {
+   "entry": "t_urb_lot_concrete"
+  },
+  "floor_alt": {
+   "entry": "t_urb_lot_gravel",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "concrete",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_urb_ind_steel_plate"
+  },
+  "path": {
+   "entry": "t_urb_road_center_h",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "concrete",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_swamp",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "concrete",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.corrugated",
+   "height": 2,
+   "rubble": "rubble.brick",
+   "features": {
+    "door": "door_iron",
+    "window": "window_barred",
+    "window2": "window_barred",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.boulder",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "vehiculos",
+   "herramientas",
+   "contenedores",
+   "decoracion",
+   "iluminacion"
+  ],
+  "tags": [
+   "industrial",
+   "moderno",
+   "urbano",
+   "metal"
+  ],
+  "density": 0.1
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.12
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.06
+   },
+   "rubble": 0.5
+  },
+  "gastado": {
+   "weathering": {
+    "moss": 0.0
+   }
+  }
+ }
+}

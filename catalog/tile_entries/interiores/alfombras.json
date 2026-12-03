@@ -1,0 +1,18 @@
+[
+ {"id":"t_int_rug_persian_blue","label_es":"Alfombra persa azul","recipe":"intx.carpet","tags":["alfombra","persa"],"params":{"pattern":"diamond","ramp":"carpet_blue","ramp2":"cream","n":2,"weave":0.25}},
+ {"id":"t_int_rug_persian_red","label_es":"Alfombra persa roja","recipe":"intx.carpet","tags":["alfombra","persa"],"params":{"pattern":"diamond","ramp":"carpet_red","ramp2":"gold","n":2,"weave":0.25}},
+ {"id":"t_int_rug_persian_mixed","label_es":"Alfombra persa bicolor","recipe":"intx.carpet","tags":["alfombra","persa"],"params":{"pattern":"diamond","ramp":"carpet_red","ramp2":"carpet_blue","n":3,"weave":0.2}},
+ {"id":"t_int_rug_castle_runner","label_es":"Alfombra roja de castillo","recipe":"intx.carpet","tags":["alfombra","castillo","lujo"],"params":{"pattern":"stripes","ramp":"carpet_red","ramp2":"gold","n":2,"weave":0.25}},
+ {"id":"t_int_rug_castle_border","label_es":"Alfombra de castillo con greca","recipe":"intx.carpet","tags":["alfombra","castillo"],"params":{"pattern":"border","ramp":"carpet_red","ramp2":"gold","n":2,"weave":0.2}},
+ {"id":"t_int_rug_royal_blue","label_es":"Alfombra real azul","recipe":"intx.carpet","tags":["alfombra","palacio","lujo"],"params":{"pattern":"stripes","ramp":"carpet_blue","ramp2":"gold","n":2,"weave":0.2}},
+ {"id":"t_int_rug_green_stripes","label_es":"Alfombra verde de rayas","recipe":"intx.carpet","tags":["alfombra","casa"],"params":{"pattern":"stripes","ramp":"carpet_green","ramp2":"cream","n":2,"weave":0.2}},
+ {"id":"t_int_rug_checker_red","label_es":"Alfombra de cuadros rojos","recipe":"intx.carpet","tags":["alfombra","casa"],"params":{"pattern":"checker","ramp":"carpet_red","ramp2":"cream","n":2,"weave":0.1}},
+ {"id":"t_int_rug_plain_red","label_es":"Alfombra lisa roja","recipe":"intx.carpet","tags":["alfombra","lisa"],"params":{"pattern":"plain","ramp":"carpet_red","weave":0.3,"n":2}},
+ {"id":"t_int_rug_plain_grey","label_es":"Moqueta gris de oficina","recipe":"intx.carpet","tags":["alfombra","oficina","moqueta"],"params":{"pattern":"plain","ramp":"slate","weave":0.3,"n":2}},
+ {"id":"t_int_rug_plain_blue","label_es":"Moqueta azul","recipe":"intx.carpet","tags":["alfombra","oficina","moqueta"],"params":{"pattern":"plain","ramp":"carpet_blue","weave":0.3}},
+ {"id":"t_int_rug_fur_brown","label_es":"Alfombra de piel de oso","recipe":"intx.carpet","tags":["alfombra","pieles","rústico"],"params":{"pattern":"plain","ramp":"fur_brown","weave":0.35,"n":2}},
+ {"id":"t_int_rug_fur_white","label_es":"Alfombra de piel blanca","recipe":"intx.carpet","tags":["alfombra","pieles","invierno"],"params":{"pattern":"plain","ramp":"fur_cream","weave":0.35,"n":2}},
+ {"id":"t_int_rug_fur_grey","label_es":"Alfombra de piel de lobo","recipe":"intx.carpet","tags":["alfombra","pieles"],"params":{"pattern":"plain","ramp":"fur_grey","weave":0.35,"n":2}},
+ {"id":"t_int_rug_hay_mat","label_es":"Esterilla de paja","recipe":"intx.carpet","tags":["alfombra","paja","granja"],"params":{"pattern":"stripes","ramp":"hay","ramp2":"sandstone","n":3,"weave":0.2}},
+ {"id":"t_int_rug_worn_red","label_es":"Alfombra roja raída","recipe":"intx.carpet","tags":["alfombra","gastado"],"params":{"pattern":"border","ramp":"carpet_red","ramp2":"bronze","n":2,"weave":0.25,"dirt":0.5}}
+]

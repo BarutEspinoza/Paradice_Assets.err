@@ -1,0 +1,98 @@
+{
+ "id": "laboratorio_fabrica",
+ "label_es": "Laboratorio y fábrica",
+ "tags": [
+  "moderno",
+  "interior",
+  "industrial"
+ ],
+ "description": "Suelos de laboratorio, planchas de acero, paneles y líquido tóxico.",
+ "tiles": {
+  "floor": {
+   "entry": "t_int_lab_white"
+  },
+  "floor_alt": {
+   "entry": "t_int_lab_steel",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "metal",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_lab_green"
+  },
+  "path": {
+   "entry": "t_urb_ind_steel_plate",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "iron",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_swamp",
+   "autotile": {
+    "style": "curb",
+    "trim_ramp": "metal",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.panels",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "door_iron",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.cave",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "mobiliario",
+   "iluminacion",
+   "herramientas",
+   "contenedores"
+  ],
+  "tags": [
+   "laboratorio",
+   "moderno",
+   "industrial",
+   "metal"
+  ],
+  "density": 0.1
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.12
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.06
+   },
+   "rubble": 0.5
+  },
+  "gastado": {
+   "weathering": {
+    "moss": 0.0
+   }
+  }
+ }
+}

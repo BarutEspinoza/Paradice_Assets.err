@@ -22,20 +22,17 @@
    "over": "floor"
   },
   "floor_in": {
-   "recipe": "floor.flagstone_dark"
+   "entry": "t_int_dungeon_slabs"
   },
   "path": {
-   "recipe": "floor.bricks",
+   "entry": "t_int_dungeon_cracked",
    "autotile": {
     "style": "dark",
     "trim_ramp": "shadow",
     "trim2_ramp": "shadow",
     "noise": 0.06
    },
-   "over": "floor",
-   "params": {
-    "ramp": "brick_brown"
-   }
+   "over": "floor"
   },
   "water": {
    "recipe": "liquid.water_deep",

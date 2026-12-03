@@ -11,17 +11,14 @@
    "recipe": "floor.sand"
   },
   "floor_alt": {
-   "recipe": "floor.dirt",
+   "entry": "t_road_dirt_red_dry",
    "autotile": {
     "style": "grass",
     "trim_ramp": "sand",
     "trim2_ramp": "shadow",
     "noise": 0.06
    },
-   "over": "floor",
-   "params": {
-    "ramp": "sandstone"
-   }
+   "over": "floor"
   },
   "floor_in": {
    "recipe": "floor.flagstone",
@@ -30,17 +27,14 @@
    }
   },
   "path": {
-   "recipe": "floor.cobble",
+   "entry": "t_road_cobble_sandstone",
    "autotile": {
     "style": "curb",
     "trim_ramp": "sandstone",
     "trim2_ramp": "shadow",
     "noise": 0.06
    },
-   "over": "floor",
-   "params": {
-    "ramp": "sandstone"
-   }
+   "over": "floor"
   },
   "water": {
    "recipe": "liquid.water",

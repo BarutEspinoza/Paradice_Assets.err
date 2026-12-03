@@ -1,0 +1,6 @@
+[
+ {"id":"floor.farmland_x","label_es":"Campo ajustable","extends":"floor.farmland","tags":["cultivo","granja"],
+  "params":[{"id":"clods","label_es":"Terrones","type":"float","min":0,"max":1,"default":0.3,"group":"aspecto"},
+            {"id":"plants","label_es":"Plantas por fila","type":"int","min":2,"max":8,"default":4,"group":"forma"}],
+  "gen":{"clods":"clods","plants":"plants"}}
+]

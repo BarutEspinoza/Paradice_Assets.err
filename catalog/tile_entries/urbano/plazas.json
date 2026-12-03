@@ -1,0 +1,12 @@
+[
+ {"id":"t_urb_plaza_cobble_flag","label_es":"Plaza adoquinada clara","recipe":"urx.cobble","tags":["plaza","adoquín"],"params":{"ramp":"flag","cells":4,"jitter":0.2,"gap_ramp":"mortar"}},
+ {"id":"t_urb_plaza_cobble_dark","label_es":"Plaza adoquinada oscura","recipe":"urx.cobble","tags":["plaza","adoquín","oscuro"],"params":{"ramp":"wall_stone","cells":4,"jitter":0.25,"gap_ramp":"wall_dark"}},
+ {"id":"t_urb_plaza_bricks_cream","label_es":"Plaza de ladrillo claro","recipe":"urx.bricks","tags":["plaza","ladrillo"],"params":{"ramp":"cream","bond":"running","rows":6,"cols":2,"gap_ramp":"sandstone"}},
+ {"id":"t_urb_plaza_bricks_red","label_es":"Plaza de ladrillo rojo","recipe":"urx.bricks","tags":["plaza","ladrillo"],"params":{"ramp":"brick","bond":"stack","rows":4,"cols":4}},
+ {"id":"t_urb_plaza_bricks_flemish","label_es":"Plaza de ladrillo flamenco","recipe":"urx.bricks","tags":["plaza","ladrillo"],"params":{"ramp":"brick_brown","bond":"flemish","rows":5,"cols":2}},
+ {"id":"t_urb_plaza_slabs_cream","label_es":"Plaza de losas grandes","recipe":"urx.slabs","tags":["plaza","losa"],"params":{"ramp":"cream","cells":2,"jitter":0.1,"gap_ramp":"sandstone"}},
+ {"id":"t_urb_plaza_checker","label_es":"Plaza ajedrezada","recipe":"urx.tiles","tags":["plaza","baldosa"],"params":{"n":2,"ramp":"cream","ramp2":"flag","pattern":"checker","gap_ramp":"mortar"}},
+ {"id":"t_urb_plaza_offset","label_es":"Plaza de baldosas desfasadas","recipe":"urx.tiles","tags":["plaza","baldosa"],"params":{"n":3,"ramp":"concrete","ramp2":"concrete","pattern":"offset","gap_ramp":"slate","grout":0.05}},
+ {"id":"t_urb_plaza_diamond","label_es":"Plaza de baldosas bicolor","recipe":"urx.tiles","tags":["plaza","baldosa"],"params":{"n":3,"ramp":"cream","ramp2":"brick_brown","pattern":"checker","gap_ramp":"mortar"}},
+ {"id":"t_urb_plaza_marble","label_es":"Plaza de mármol","recipe":"urx.tiles","tags":["plaza","mármol","lujo"],"params":{"n":2,"ramp":"marble","ramp2":"marble_dark","pattern":"checker","gap_ramp":"marble_dark","grout":0.03}}
+]

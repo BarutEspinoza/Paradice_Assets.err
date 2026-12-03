@@ -1,0 +1,11 @@
+[
+ {"id": "t_flo_adoquin_comun", "label_es": "Adoquín común", "recipe": "floor.cobble_x", "tags": ["adoquín", "calle"], "params": {"cells": 5, "jitter": 0.4, "dome": 0.5}, "variation": {"cells": [4, 6]}, "gen": {"ramp": "cobble"}},
+ {"id": "t_flo_adoquin_comun_gastado", "label_es": "Adoquín común gastado", "recipe": "floor.cobble_x", "tags": ["adoquín", "calle", "gastado"], "params": {"cells": 5, "jitter": 0.4, "dome": 0.5, "age": 0.5, "cracks": 0.12}, "variation": {"cells": [4, 6]}, "gen": {"ramp": "cobble"}},
+ {"id": "t_flo_adoquin_comun_musgo", "label_es": "Adoquín común con musgo", "recipe": "floor.cobble_x", "tags": ["adoquín", "calle", "musgo"], "params": {"cells": 5, "jitter": 0.4, "dome": 0.5, "dirt": 0.15}, "variation": {"cells": [4, 6]}, "gen": {"ramp": "cobble", "gap_ramp": ["#142a18", "#22401e", "#365c28", "#527c36", "#78a04a"]}},
+ {"id": "t_flo_adoquin_comun_ruinas", "label_es": "Adoquín común en ruinas", "recipe": "floor.cobble_x", "tags": ["adoquín", "calle", "ruinas"], "params": {"cells": 5, "jitter": 0.4, "dome": 0.5, "cracks": 0.65, "dirt": 0.4}, "variation": {"cells": [4, 6]}, "gen": {"ramp": "cobble"}},
+ {"id": "t_flo_adoquin_regular", "label_es": "Adoquín regular", "recipe": "floor.cobble_x", "tags": ["adoquín", "calle"], "params": {"cells": 6, "jitter": 0.0, "dome": 0.4, "mortar": 0.06}, "gen": {"ramp": "flag"}},
+ {"id": "t_flo_adoquin_granito", "label_es": "Adoquín de granito", "recipe": "floor.cobble_x", "tags": ["adoquín", "granito"], "params": {"cells": 6, "jitter": 0.25}, "gen": {"ramp": "wall_stone"}},
+ {"id": "t_flo_empedrado_rio", "label_es": "Empedrado de río", "recipe": "floor.cobble_x", "tags": ["empedrado", "río"], "params": {"cells": 7, "jitter": 1.0, "dome": 0.9, "mortar": 0.04}, "variation": {"dome": [0.7, 1.0]}, "gen": {"ramp": "gravel"}},
+ {"id": "t_flo_empedrado_rustico", "label_es": "Empedrado rústico", "recipe": "floor.cobble_x", "tags": ["empedrado", "aldea"], "params": {"cells": 4, "jitter": 0.9, "dome": 0.5, "mortar": 0.06}, "gen": {"ramp": "cobble"}},
+ {"id": "t_flo_empedrado_rustico_musgo", "label_es": "Empedrado rústico con musgo", "recipe": "floor.cobble_x", "tags": ["empedrado", "aldea", "musgo"], "params": {"cells": 4, "jitter": 0.9, "dome": 0.5, "mortar": 0.06, "dirt": 0.15}, "gen": {"ramp": "cobble", "gap_ramp": ["#142a18", "#22401e", "#365c28", "#527c36", "#78a04a"]}}
+]

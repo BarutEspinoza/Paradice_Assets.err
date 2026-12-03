@@ -1,0 +1,98 @@
+{
+ "id": "tundra",
+ "label_es": "Tundra",
+ "tags": [
+  "frío",
+  "nieve",
+  "exterior"
+ ],
+ "description": "Nieve profunda, senda pisada, hielo y bloques de nieve.",
+ "tiles": {
+  "floor": {
+   "entry": "t_road_snow_deep"
+  },
+  "floor_alt": {
+   "entry": "t_road_snow_ice_path",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "snow",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_planks_pale"
+  },
+  "path": {
+   "entry": "t_road_dirt_pebbly",
+   "autotile": {
+    "style": "grass",
+    "trim_ramp": "snow",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.ice",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "foam",
+    "trim2_ramp": "snow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.snow_block",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "door_wood",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "entry": "t_rock_boulder_ice",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "naturaleza",
+   "iluminacion",
+   "herramientas",
+   "mobiliario"
+  ],
+  "tags": [
+   "tundra",
+   "nieve",
+   "invierno",
+   "hielo"
+  ],
+  "density": 0.08
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.12
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.06
+   },
+   "rubble": 0.5
+  },
+  "gastado": {
+   "weathering": {
+    "moss": 0.0
+   }
+  }
+ }
+}

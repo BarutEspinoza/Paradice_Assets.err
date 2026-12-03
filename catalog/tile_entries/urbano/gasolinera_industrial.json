@@ -1,0 +1,10 @@
+[
+ {"id":"t_urb_lot_concrete","label_es":"Hormigón de gasolinera","recipe":"urx.flat","tags":["gasolinera","hormigón"],"params":{"ramp":"concrete","speckle":0.5}},
+ {"id":"t_urb_lot_concrete_slabs","label_es":"Losas de hormigón con juntas","recipe":"urx.tiles","tags":["gasolinera","hormigón","estacionamiento"],"params":{"n":2,"ramp":"concrete","ramp2":"concrete","grout":0.07,"gap_ramp":"slate","tone_var":0.2,"speckle":0.5}},
+ {"id":"t_urb_lot_concrete_stained","label_es":"Hormigón manchado de aceite","recipe":"urx.tiles","tags":["gasolinera","manchas"],"params":{"n":2,"ramp":"concrete","ramp2":"slate","pattern":"offset","grout":0.05,"gap_ramp":"slate","dirt":0.5,"tone2":0.9}},
+ {"id":"t_urb_lot_asphalt_flat","label_es":"Asfalto de estacionamiento","recipe":"urx.flat","tags":["estacionamiento","asfalto"],"params":{"ramp":"asphalt","speckle":0.6}},
+ {"id":"t_urb_lot_gravel","label_es":"Estacionamiento de gravilla","recipe":"urx.gravel","tags":["estacionamiento","grava"],"params":{"ramp":"gravel","cells":6,"gap_ramp":"gravel","mortar":0.03}},
+ {"id":"t_urb_lot_checker_gas","label_es":"Piso de gasolinera ajedrezado","recipe":"urx.tiles","tags":["gasolinera","baldosa"],"params":{"n":4,"ramp":"concrete","ramp2":"slate","pattern":"checker","gap_ramp":"slate","grout":0.03}},
+ {"id":"t_urb_ind_steel_plate","label_es":"Plancha de acero","recipe":"urx.tiles","tags":["industrial","metal"],"params":{"n":2,"ramp":"iron","ramp2":"metal","gap_ramp":"shadow","grout":0.04,"bevel":0.25,"tone2":0.3}},
+ {"id":"t_urb_ind_concrete_rough","label_es":"Hormigón industrial rugoso","recipe":"urx.flat","tags":["industrial","hormigón"],"params":{"ramp":"concrete","speckle":0.8,"tone":0.4}}
+]

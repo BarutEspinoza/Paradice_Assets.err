@@ -22,10 +22,10 @@
    "over": "floor"
   },
   "floor_in": {
-   "recipe": "floor.planks"
+   "entry": "t_int_planks_h"
   },
   "path": {
-   "recipe": "floor.dirt_road",
+   "entry": "t_road_dirt_cart_ruts",
    "autotile": {
     "style": "grass",
     "trim_ramp": "grass",

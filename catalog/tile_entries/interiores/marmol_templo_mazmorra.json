@@ -1,0 +1,21 @@
+[
+ {"id":"t_int_marble_white","label_es":"Mármol blanco","recipe":"intx.marble","tags":["mármol","palacio","lujo"],"params":{"ramp":"marble","veins":2,"n":2}},
+ {"id":"t_int_marble_black","label_es":"Mármol negro","recipe":"intx.marble","tags":["mármol","palacio","oscuro"],"params":{"ramp":"marble_dark","veins":3,"n":2,"gap_ramp":"marble"}},
+ {"id":"t_int_marble_gold_vein","label_es":"Mármol con vetas doradas","recipe":"intx.marble","tags":["mármol","palacio","lujo"],"params":{"ramp":"marble_dark","veins":3,"n":2,"gap_ramp":"gold","grout":0.02}},
+ {"id":"t_int_marble_big","label_es":"Mármol en grandes losas","recipe":"intx.marble","tags":["mármol","templo"],"params":{"ramp":"marble","veins":3,"n":1,"vein_width":0.4}},
+ {"id":"t_int_marble_cracked","label_es":"Mármol agrietado","recipe":"intx.marble","tags":["mármol","ruinas"],"params":{"ramp":"marble","veins":2,"n":2,"cracks":0.8,"dirt":0.3}},
+ {"id":"t_int_temple_sandstone","label_es":"Losas de templo de arenisca","recipe":"intx.slabs","tags":["templo","arenisca"],"params":{"ramp":"sandstone","cells":3,"jitter":0.2,"gap_ramp":"earth","mortar":0.06}},
+ {"id":"t_int_temple_cream","label_es":"Losas de templo crema","recipe":"intx.slabs","tags":["templo","claro"],"params":{"ramp":"cream","cells":3,"jitter":0.15,"gap_ramp":"sandstone"}},
+ {"id":"t_int_temple_slate","label_es":"Losas de templo oscuras","recipe":"intx.slabs","tags":["templo","oscuro"],"params":{"ramp":"slate","cells":3,"jitter":0.2,"gap_ramp":"wall_dark"}},
+ {"id":"t_int_temple_worn","label_es":"Losas de templo gastadas","recipe":"intx.slabs","tags":["templo","gastado"],"params":{"ramp":"cream","cells":3,"jitter":0.3,"gap_ramp":"sandstone","dirt":0.4,"cracks":0.4}},
+ {"id":"t_int_dungeon_slabs","label_es":"Losas de mazmorra","recipe":"intx.slabs","tags":["mazmorra","piedra"],"params":{"ramp":"wall_stone","cells":3,"jitter":0.5,"gap_ramp":"wall_dark"}},
+ {"id":"t_int_dungeon_dark","label_es":"Mazmorra oscura","recipe":"intx.cave","tags":["mazmorra","oscuro"],"params":{"ramp":"cave_rock","cells":3,"jitter":0.6,"gap_ramp":"shadow"}},
+ {"id":"t_int_dungeon_cracked","label_es":"Mazmorra agrietada","recipe":"intx.slabs","tags":["mazmorra","grietas"],"params":{"ramp":"slate","cells":3,"jitter":0.5,"gap_ramp":"wall_dark","cracks":0.8}},
+ {"id":"t_int_cell_bricks","label_es":"Suelo de celda de ladrillo","recipe":"intx.bricks","tags":["celda","ladrillo"],"params":{"ramp":"brick_brown","gap_ramp":"mortar","rows":5,"cols":2,"dirt":0.4}},
+ {"id":"t_int_cell_stone_dirty","label_es":"Celda sucia","recipe":"intx.slabs","tags":["celda","sucio"],"params":{"ramp":"wall_stone","cells":2,"jitter":0.4,"gap_ramp":"wall_dark","dirt":0.6}},
+ {"id":"t_int_cell_straw","label_es":"Celda con paja","recipe":"intx.carpet","tags":["celda","paja"],"params":{"pattern":"stripes","ramp":"hay","ramp2":"earth","n":3,"weave":0.25}},
+ {"id":"t_int_tavern_flag","label_es":"Piso de piedra de taberna","recipe":"intx.slabs","tags":["taberna","piedra"],"params":{"ramp":"flag","cells":3,"jitter":0.7,"gap_ramp":"mortar","dirt":0.35}},
+ {"id":"t_int_cellar_cave","label_es":"Sótano de roca","recipe":"intx.cave","tags":["sótano","roca"],"params":{"ramp":"slate","cells":3,"jitter":0.6,"gap_ramp":"wall_dark"}},
+ {"id":"t_int_concrete_plain","label_es":"Suelo de hormigón liso","recipe":"intx.flat","tags":["hormigón","industrial"],"params":{"ramp":"concrete","speckle":0.5}},
+ {"id":"t_int_concrete_stained","label_es":"Hormigón manchado","recipe":"intx.flat","tags":["hormigón","sucio"],"params":{"ramp":"concrete","speckle":0.7,"dirt":0.6}}
+]

@@ -1,0 +1,94 @@
+{
+ "id": "puerto",
+ "label_es": "Puerto y muelle",
+ "tags": [
+  "costero",
+  "madera",
+  "exterior"
+ ],
+ "description": "Muelles de tablas mojadas sobre adoquín oscuro, almacenes y mar.",
+ "tiles": {
+  "floor": {
+   "entry": "t_road_cobble_std"
+  },
+  "floor_alt": {
+   "entry": "t_road_gravel_slate",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "wall_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_planks_tavern"
+  },
+  "path": {
+   "entry": "t_road_planks_path_wet",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "bark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_deep",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "foam",
+    "trim2_ramp": "slate",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.brick",
+   "height": 2,
+   "rubble": "rubble.brick",
+   "features": {
+    "door": "door_wood",
+    "window": "window_square",
+    "window2": "window_square",
+    "torch": "torch",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.boulder",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "vehiculos",
+   "contenedores",
+   "herramientas",
+   "iluminacion",
+   "decoracion"
+  ],
+  "tags": [
+   "puerto",
+   "barco",
+   "mar",
+   "madera"
+  ],
+  "density": 0.1
+ },
+ "states": {
+  "musgoso": {
+   "weathering": {
+    "moss": 0.4
+   }
+  },
+  "ruinas": {
+   "weathering": {
+    "moss": 0.2
+   },
+   "rubble": 0.45
+  }
+ }
+}

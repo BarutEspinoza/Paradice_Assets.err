@@ -1,0 +1,21 @@
+[
+ {"id":"t_int_planks_h","label_es":"Duela horizontal","recipe":"intx.planks","tags":["duela","casa"],"params":{"dir":"h","boards":4},"variation":{"segments":[1,3]}},
+ {"id":"t_int_planks_v","label_es":"Duela vertical","recipe":"intx.planks","tags":["duela","casa"],"params":{"dir":"v","boards":4},"variation":{"segments":[1,3]}},
+ {"id":"t_int_planks_wide","label_es":"Tablones anchos","recipe":"intx.planks","tags":["duela","rústico"],"params":{"boards":3,"segments":2,"nails":0.6}},
+ {"id":"t_int_planks_narrow","label_es":"Duela estrecha","recipe":"intx.planks","tags":["duela","fina"],"params":{"boards":6,"segments":2,"nails":0.1}},
+ {"id":"t_int_planks_dark","label_es":"Duela oscura","recipe":"intx.planks","tags":["duela","oscuro"],"params":{"ramp":"wood","gap_ramp":"bark","boards":4}},
+ {"id":"t_int_planks_pale","label_es":"Duela clara de cabaña","recipe":"intx.planks","tags":["duela","cabaña","claro"],"params":{"ramp":"hay","gap_ramp":"wood_light","boards":4,"nails":0.5}},
+ {"id":"t_int_planks_worn","label_es":"Duela gastada","recipe":"intx.planks","tags":["duela","gastado"],"params":{"boards":4,"dirt":0.5,"age":0.4}},
+ {"id":"t_int_planks_tavern","label_es":"Piso de taberna","recipe":"intx.planks","tags":["duela","taberna"],"params":{"ramp":"wood","gap_ramp":"bark","boards":4,"segments":3,"nails":0.8,"dirt":0.45}},
+ {"id":"t_int_planks_barn","label_es":"Piso de granero","recipe":"intx.planks","tags":["duela","granero"],"params":{"ramp":"wood","gap_ramp":"bark","boards":3,"segments":2,"dirt":0.3,"nails":0.7}},
+ {"id":"t_int_planks_burnt","label_es":"Duela quemada","recipe":"intx.planks","tags":["duela","quemado"],"params":{"ramp":"bark","gap_ramp":"shadow","boards":4,"dirt":0.8,"cracks":0.5}},
+ {"id":"t_int_planks_rotten","label_es":"Duela podrida","recipe":"intx.planks","tags":["duela","ruinas"],"params":{"ramp":"wood","gap_ramp":"bark","boards":4,"cracks":0.9,"dirt":0.4}},
+ {"id":"t_int_deck_ship","label_es":"Cubierta de barco","recipe":"intx.planks","tags":["cubierta","barco","madera"],"params":{"ramp":"wood_light","gap_ramp":"wood","boards":5,"segments":3,"nails":0.6,"dir":"h"}},
+ {"id":"t_int_deck_ship_dark","label_es":"Cubierta de barco oscura","recipe":"intx.planks","tags":["cubierta","barco","oscuro"],"params":{"ramp":"wood","gap_ramp":"bark","boards":5,"segments":3,"nails":0.7}},
+ {"id":"t_int_deck_ship_wet","label_es":"Cubierta mojada","recipe":"intx.planks","tags":["cubierta","barco","mojado"],"params":{"ramp":"wood","gap_ramp":"bark","boards":5,"segments":3,"nails":0.5,"dirt":0.35}},
+ {"id":"t_int_deck_ship_v","label_es":"Cubierta en vertical","recipe":"intx.planks","tags":["cubierta","barco"],"params":{"ramp":"wood_light","gap_ramp":"wood","boards":5,"segments":3,"dir":"v"}},
+ {"id":"t_int_tatami_std","label_es":"Tatami","recipe":"intx.tatami","tags":["tatami","oriental"],"params":{"mats":2}},
+ {"id":"t_int_tatami_single","label_es":"Tatami grande","recipe":"intx.tatami","tags":["tatami","oriental"],"params":{"mats":1}},
+ {"id":"t_int_tatami_blue","label_es":"Tatami con borde azul","recipe":"intx.tatami","tags":["tatami","oriental"],"params":{"mats":2,"border_ramp":"carpet_blue"}},
+ {"id":"t_int_tatami_dark","label_es":"Tatami antiguo","recipe":"intx.tatami","tags":["tatami","oriental","gastado"],"params":{"mats":2,"ramp":"sandstone","border_ramp":"bark","dirt":0.3}}
+]

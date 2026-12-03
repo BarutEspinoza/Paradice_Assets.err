@@ -1,5 +1,0 @@
-[
- {"id":"ornamento.ventana_arco_castillo","label_es":"Ventana en arco de castillo","recipe":"wall.castle","tags":["ventana","arco","castillo"],"feature":"window_arched"},
- {"id":"ornamento.puerta_madera_casa","label_es":"Puerta de madera de casa","recipe":"wall.brick","tags":["puerta","casa"],"feature":"door_wood"},
- {"id":"ornamento.arco_abierto_empalizada","label_es":"Entrada en arco de empalizada","recipe":"wall.palisade","tags":["arco","entrada"],"feature":"arch_open"}
-]

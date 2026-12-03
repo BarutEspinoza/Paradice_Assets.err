@@ -21,10 +21,10 @@
    "over": "floor"
   },
   "floor_in": {
-   "recipe": "floor.planks_dark"
+   "entry": "t_int_planks_rotten"
   },
   "path": {
-   "recipe": "floor.mud",
+   "entry": "t_road_planks_path_rotten",
    "autotile": {
     "style": "grass",
     "trim_ramp": "grass_swamp",

@@ -1,0 +1,79 @@
+{
+ "id": "catacumbas",
+ "label_es": "Catacumbas",
+ "tags": [
+  "subterráneo",
+  "oscuro",
+  "piedra"
+ ],
+ "description": "Pasillos de piedra agrietada, celdas de ladrillo y aguas estancadas.",
+ "tiles": {
+  "floor": {
+   "entry": "t_int_dungeon_dark"
+  },
+  "floor_alt": {
+   "entry": "t_int_dungeon_slabs",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "wall_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_cell_bricks"
+  },
+  "path": {
+   "entry": "t_int_cell_stone_dirty",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "slate",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_swamp",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "water_swamp",
+    "trim2_ramp": "slate",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.dungeon",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "door_iron",
+    "window": "window_barred",
+    "window2": "window_barred",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "recipe": "rock.cave",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "decoracion",
+   "iluminacion",
+   "contenedores"
+  ],
+  "tags": [
+   "catacumbas",
+   "cementerio",
+   "oscuro",
+   "piedra"
+  ],
+  "density": 0.08
+ }
+}

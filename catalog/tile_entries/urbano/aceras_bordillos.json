@@ -1,0 +1,14 @@
+[
+ {"id":"t_urb_sidewalk_plain","label_es":"Acera de losas","recipe":"urx.sidewalk","tags":["acera","ciudad"],"variation":{"slabs":[2,3]}},
+ {"id":"t_urb_sidewalk_kerb_n","label_es":"Acera con bordillo norte","recipe":"urx.sidewalk","tags":["acera","bordillo"],"params":{"kerb":"n"}},
+ {"id":"t_urb_sidewalk_kerb_s","label_es":"Acera con bordillo sur","recipe":"urx.sidewalk","tags":["acera","bordillo"],"params":{"kerb":"s"}},
+ {"id":"t_urb_sidewalk_kerb_e","label_es":"Acera con bordillo este","recipe":"urx.sidewalk","tags":["acera","bordillo"],"params":{"kerb":"e"}},
+ {"id":"t_urb_sidewalk_kerb_w","label_es":"Acera con bordillo oeste","recipe":"urx.sidewalk","tags":["acera","bordillo"],"params":{"kerb":"w"}},
+ {"id":"t_urb_sidewalk_cracked","label_es":"Acera agrietada","recipe":"urx.sidewalk","tags":["acera","grietas"],"params":{"slabs":3,"cracks":0.7}},
+ {"id":"t_urb_sidewalk_dirty","label_es":"Acera sucia","recipe":"urx.sidewalk","tags":["acera","gastado"],"params":{"cracks":0.4,"dirt":0.45}},
+ {"id":"t_urb_sidewalk_cream","label_es":"Acera de losas claras","recipe":"urx.sidewalk","tags":["acera","claro"],"params":{"ramp":"cream","slabs":2,"gap_ramp":"sandstone"}},
+ {"id":"t_urb_sidewalk_flag","label_es":"Acera de piedra","recipe":"urx.sidewalk","tags":["acera","piedra"],"params":{"ramp":"flag","slabs":3,"gap_ramp":"mortar"}},
+ {"id":"t_urb_sidewalk_big","label_es":"Acera de losas grandes","recipe":"urx.sidewalk","tags":["acera","moderno"],"params":{"slabs":1,"tone_var":0.1}},
+ {"id":"t_urb_sidewalk_small","label_es":"Acera de baldosín","recipe":"urx.sidewalk","tags":["acera","antiguo"],"params":{"slabs":4,"cracks":0.2}},
+ {"id":"t_urb_sidewalk_kerb_s_cream","label_es":"Bordillo claro sur","recipe":"urx.sidewalk","tags":["bordillo","claro"],"params":{"kerb":"s","ramp":"cream","gap_ramp":"sandstone"}}
+]

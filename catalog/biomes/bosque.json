@@ -28,7 +28,7 @@
    "recipe": "floor.forest_floor"
   },
   "path": {
-   "recipe": "floor.dirt_road",
+   "entry": "t_road_leaves_green",
    "autotile": {
     "style": "grass",
     "trim_ramp": "grass_dark",

@@ -1,0 +1,8 @@
+[
+ {"id":"t_urb_grate_fine","label_es":"Rejilla de desagüe fina","recipe":"urx.tiles","tags":["rejilla","desagüe","metal"],"params":{"n":4,"ramp":"iron","ramp2":"iron","gap_ramp":"shadow","grout":0.12,"bevel":0.05,"tone_var":0.1}},
+ {"id":"t_urb_grate_offset","label_es":"Rejilla desfasada","recipe":"urx.tiles","tags":["rejilla","desagüe","metal"],"params":{"n":3,"ramp":"metal","ramp2":"iron","gap_ramp":"shadow","grout":0.1,"pattern":"offset"}},
+ {"id":"t_urb_grate_diamond","label_es":"Rejilla de barrotes","recipe":"urx.tiles","tags":["rejilla","metal","alcantarilla"],"params":{"n":3,"ramp":"iron","ramp2":"metal","gap_ramp":"shadow","grout":0.08,"pattern":"offset"}},
+ {"id":"t_urb_grate_rusty","label_es":"Rejilla oxidada","recipe":"urx.tiles","tags":["rejilla","metal","oxidado"],"params":{"n":4,"ramp":"bronze","ramp2":"brick_brown","gap_ramp":"shadow","grout":0.1,"pattern":"checker","tone2":0.8}},
+ {"id":"t_urb_drain_plate","label_es":"Placa de alcantarilla","recipe":"urx.tiles","tags":["alcantarilla","metal","calle"],"params":{"n":1,"ramp":"iron","ramp2":"iron","gap_ramp":"shadow","grout":0.12,"bevel":0.3}},
+ {"id":"t_urb_grate_checker","label_es":"Rejilla de cuadros","recipe":"urx.tiles","tags":["rejilla","metal"],"params":{"n":4,"ramp":"concrete","ramp2":"concrete","gap_ramp":"slate","grout":0.1,"pattern":"checker","tone2":0.8}}
+]

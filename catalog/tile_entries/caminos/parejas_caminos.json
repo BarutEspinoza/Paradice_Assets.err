@@ -1,0 +1,10 @@
+[
+ {"id":"t_road_pair_dirt_grass","label_es":"Sendero de tierra sobre hierba","pair":["t_road_dirt_path","floor.grass"],"style":"grass","tags":["transición","sendero"],"trim_ramp":"grass"},
+ {"id":"t_road_pair_ruts_grass","label_es":"Surcos sobre hierba","pair":["t_road_dirt_cart_ruts","floor.grass"],"style":"grass","tags":["transición","carreta"],"trim_ramp":"grass"},
+ {"id":"t_road_pair_cobble_grass","label_es":"Empedrado con borde de hierba","pair":["t_road_cobble_std","floor.grass"],"style":"curb","tags":["transición","empedrado"],"trim_ramp":"cobble"},
+ {"id":"t_road_pair_roman_grass","label_es":"Calzada romana con borde","pair":["t_road_roman_slabs","floor.grass"],"style":"curb","tags":["transición","calzada"],"trim_ramp":"wall_stone"},
+ {"id":"t_road_pair_gravel_grass","label_es":"Gravilla sobre hierba","pair":["t_road_gravel_coarse","floor.grass"],"style":"grass","tags":["transición","grava"],"trim_ramp":"grass"},
+ {"id":"t_road_pair_sand_grass","label_es":"Camino de arena sobre hierba seca","pair":["t_road_sand_path","floor.grass_dry"],"style":"grass","tags":["transición","arena"],"trim_ramp":"grass_dry"},
+ {"id":"t_road_pair_snow_dirt","label_es":"Nieve pisada sobre tierra","pair":["t_road_snow_packed","floor.dirt"],"style":"shadow","tags":["transición","nieve"],"trim_ramp":"snow"},
+ {"id":"t_road_pair_planks_water","label_es":"Pasarela sobre agua","pair":["t_road_planks_path_h","liquid.water"],"style":"rim","tags":["transición","pasarela"],"trim_ramp":"wood"}
+]

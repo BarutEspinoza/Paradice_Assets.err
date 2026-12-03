@@ -1,0 +1,90 @@
+{
+ "id": "mina_profunda",
+ "label_es": "Mina profunda",
+ "tags": [
+  "subterráneo",
+  "roca",
+  "madera"
+ ],
+ "description": "Roca desnuda, vetas de mena, entibado de madera y vías.",
+ "tiles": {
+  "floor": {
+   "recipe": "floor.cave"
+  },
+  "floor_alt": {
+   "entry": "t_rock_dirt_s0",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "wall_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "floor_in": {
+   "entry": "t_int_planks_dark"
+  },
+  "path": {
+   "entry": "t_road_planks_path_dark",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "shadow",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "water": {
+   "recipe": "liquid.water_deep",
+   "autotile": {
+    "style": "shore",
+    "trim_ramp": "water",
+    "trim2_ramp": "slate",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "edge": {
+   "entry": "t_rock_ore_gold",
+   "autotile": {
+    "style": "dark",
+    "trim_ramp": "wall_dark",
+    "trim2_ramp": "shadow",
+    "noise": 0.06
+   },
+   "over": "floor"
+  },
+  "wall": {
+   "recipe": "wall.mine_shored",
+   "height": 2,
+   "rubble": "rubble.stone",
+   "features": {
+    "door": "arch_open",
+    "window": "window_barred",
+    "window2": "window_barred",
+    "torch": "torch_lit",
+    "banner": "banner",
+    "pillar": "pillar"
+   }
+  },
+  "rock": {
+   "entry": "t_rock_boulder_cave",
+   "rubble": "rubble.stone"
+  }
+ },
+ "props": {
+  "categories": [
+   "herramientas",
+   "iluminacion",
+   "contenedores",
+   "naturaleza"
+  ],
+  "tags": [
+   "mina",
+   "roca",
+   "madera",
+   "mena"
+  ],
+  "density": 0.1
+ }
+}

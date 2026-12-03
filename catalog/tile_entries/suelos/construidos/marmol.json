@@ -1,0 +1,12 @@
+[
+ {"id": "t_flo_marmol_blanco", "label_es": "Mármol blanco", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "palacio"], "params": {"veins": 2, "n": 2}, "variation": {"veins": [1, 3]}, "gen": {"ramp": "marble"}},
+ {"id": "t_flo_marmol_blanco_gastado", "label_es": "Mármol blanco gastado", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "palacio", "gastado"], "params": {"veins": 2, "n": 2, "age": 0.5, "cracks": 0.12}, "variation": {"veins": [1, 3]}, "gen": {"ramp": "marble"}},
+ {"id": "t_flo_marmol_blanco_ruinas", "label_es": "Mármol blanco en ruinas", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "palacio", "ruinas"], "params": {"veins": 2, "n": 2, "cracks": 0.65, "dirt": 0.4}, "variation": {"veins": [1, 3]}, "gen": {"ramp": "marble"}},
+ {"id": "t_flo_marmol_vetado_grueso", "label_es": "Mármol de vetas gruesas", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "vetas"], "params": {"veins": 2, "n": 2, "vein_width": 0.09, "warp": 5}, "gen": {"ramp": "marble"}},
+ {"id": "t_flo_marmol_oscuro", "label_es": "Mármol oscuro", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "noche"], "params": {"veins": 3, "n": 2}, "gen": {"ramp": "marble_dark"}},
+ {"id": "t_flo_marmol_negro", "label_es": "Mármol negro", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "lujo", "negro"], "params": {"veins": 2, "n": 2}, "gen": {"ramp": ["#0e0c12", "#1c1a24", "#2c2a38", "#403e50", "#585668"], "gap_ramp": "marble_dark"}},
+ {"id": "t_flo_marmol_rosa", "label_es": "Mármol rosa", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "rosa"], "params": {"veins": 3, "n": 2}, "gen": {"ramp": ["#7a5a68", "#9a7a88", "#b898a6", "#d4b8c4", "#ecd8e0"]}},
+ {"id": "t_flo_marmol_verde", "label_es": "Mármol verde", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "verde"], "params": {"veins": 3, "n": 2}, "gen": {"ramp": ["#2a4a40", "#3e6a5c", "#58887a", "#80aa9a", "#b0ccc0"]}},
+ {"id": "t_flo_marmol_crema", "label_es": "Mármol crema", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "crema"], "params": {"veins": 2, "n": 3}, "gen": {"ramp": ["#7a6a48", "#a08e62", "#c4b27c", "#e0cf9c", "#f4e8bc"]}},
+ {"id": "t_flo_marmol_junta_oro", "label_es": "Mármol con junta dorada", "recipe": "floor.marble_x", "tags": ["mármol", "lujo", "oro", "palacio"], "params": {"veins": 2, "n": 2}, "gen": {"ramp": "marble", "gap_ramp": "gold"}}
+]

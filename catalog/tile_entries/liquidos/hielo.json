@@ -1,0 +1,5 @@
+[
+ {"id": "t_liq_hielo_sobre_agua", "label_es": "Hielo sobre agua", "recipe": "liquid.ice_x", "tags": ["hielo", "frío", "líquido", "lago", "helado"], "params": {"fissures": 0.8, "sheen": 0.6}, "gen": {"ramp": ["#1d3f6e", "#3a7ac0", "#8fbad6", "#b5d8ea", "#dcf0fa"]}},
+ {"id": "t_liq_hielo_fino_agua", "label_es": "Hielo fino sobre agua", "recipe": "liquid.ice_x", "tags": ["hielo", "frío", "líquido", "lago", "fino"], "params": {"fissures": 1.0, "sheen": 0.9}, "gen": {"ramp": ["#2a6a8a", "#3e90b0", "#62b4cc", "#94d4e0", "#c8f0f6"]}},
+ {"id": "t_liq_hielo_agua_oscura", "label_es": "Hielo sobre agua oscura", "recipe": "liquid.ice_x", "tags": ["hielo", "frío", "líquido", "lago", "noche"], "params": {"fissures": 0.7, "sheen": 0.5}, "gen": {"ramp": ["#1a2a3a", "#2a4258", "#3e5e7c", "#5e84a4", "#98bad4"]}}
+]

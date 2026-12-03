@@ -22,10 +22,10 @@
    "over": "floor"
   },
   "floor_in": {
-   "recipe": "floor.planks_dark"
+   "entry": "t_int_planks_dark"
   },
   "path": {
-   "recipe": "floor.planks_dark",
+   "entry": "t_road_planks_path_dark",
    "autotile": {
     "style": "dark",
     "trim_ramp": "shadow",

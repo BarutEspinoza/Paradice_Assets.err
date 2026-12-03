@@ -23,20 +23,17 @@
    "over": "floor"
   },
   "floor_in": {
-   "recipe": "floor.flagstone"
+   "entry": "t_int_temple_cream"
   },
   "path": {
-   "recipe": "floor.cobble",
+   "entry": "t_road_roman_slabs",
    "autotile": {
     "style": "curb",
     "trim_ramp": "wall_stone",
     "trim2_ramp": "shadow",
     "noise": 0.06
    },
-   "over": "floor",
-   "params": {
-    "ramp": "flag"
-   }
+   "over": "floor"
   },
   "water": {
    "recipe": "liquid.water",

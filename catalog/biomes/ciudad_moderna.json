@@ -8,7 +8,7 @@
  "description": "Calles de asfalto, aceras y edificios de hormigón.",
  "tiles": {
   "floor": {
-   "recipe": "floor.concrete"
+   "entry": "t_urb_sidewalk_plain"
   },
   "floor_alt": {
    "recipe": "floor.grass",
@@ -21,10 +21,10 @@
    "over": "floor"
   },
   "floor_in": {
-   "recipe": "floor.checker"
+   "entry": "t_int_office_checker"
   },
   "path": {
-   "recipe": "road.asphalt_dashed",
+   "entry": "t_urb_road_center_h",
    "autotile": {
     "style": "curb",
     "trim_ramp": "concrete",
