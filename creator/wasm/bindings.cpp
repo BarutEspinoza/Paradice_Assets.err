@@ -1,7 +1,8 @@
 // © 2026 Byleem Codex.
 // Capa fina sobre la API C de pixmotor para JavaScript (Emscripten). No cambia el comportamiento del motor:
-// agrupa modelo + renderer en "ranuras" (0 = vista previa, 1 = exportación) y deja los resultados en
-// memorias internas que JS copia de inmediato. Las cadenas devueltas son válidas hasta la siguiente llamada.
+// agrupa modelo + renderer en "ranuras"  y deja los resultados en
+// memorias internas que JS copia de inmediato. Ranuras: 0 = vista previa, 1 = exportación, 2 = vista del catálogo,
+// 3 = miniaturas/variantes del catálogo. Las cadenas devueltas son válidas hasta la siguiente llamada.
 #include <emscripten.h>
 #include <cmath>
 #include <string>
@@ -17,12 +18,14 @@ struct Slot {
   std::vector<uint8_t> frames;  // todos los frames de un clip
   int w = 0, h = 0;
 };
-Slot g_slots[2];
+constexpr int kSlots = 4;
+Slot g_slots[kSlots];
+pm_catalog* g_cat = nullptr;
 std::string g_str;
 pm_buffer g_out = {nullptr, 0};
 std::string g_err;
 
-Slot* slot(int s) { return (s >= 0 && s < 2) ? &g_slots[s] : nullptr; }
+Slot* slot(int s) { return (s >= 0 && s < kSlots) ? &g_slots[s] : nullptr; }
 int fail(const char* what) {
   const char* e = pm_last_error();
   g_err = std::string(what) + (e && *e ? std::string(": ") + e : "");
@@ -70,12 +73,8 @@ EMSCRIPTEN_KEEPALIVE const char* pmw_ramp(const char* id) {
   return g_str.c_str();
 }
 
-// Crea (o reemplaza) modelo + renderer de la ranura. 0 = ok.
-EMSCRIPTEN_KEEPALIVE int pmw_open(int s, const char* arch, const char* params_json, const char* opts_json) {
-  Slot* sl = slot(s);
-  if (!sl) { g_err = "ranura inválida"; return -1; }
-  pm_model* m = nullptr;
-  if (pm_model_from_archetype(arch, 0, 0, params_json, &m) != PM_OK) return fail("modelo");
+// Instala modelo + renderer en la ranura (toma la propiedad del modelo). 0 = ok.
+static int install(Slot* sl, pm_model* m, const char* opts_json) {
   pm_renderer* r = nullptr;
   if (pm_renderer_create(m, opts_json, &r) != PM_OK) { pm_model_free(m); return fail("renderer"); }
   if (sl->rend) pm_renderer_free(sl->rend);
@@ -87,6 +86,69 @@ EMSCRIPTEN_KEEPALIVE int pmw_open(int s, const char* arch, const char* params_js
   sl->w = w; sl->h = h;
   sl->frame.assign((size_t)w * h * 4, 0);
   return 0;
+}
+
+// Crea (o reemplaza) modelo + renderer de la ranura. 0 = ok.
+EMSCRIPTEN_KEEPALIVE int pmw_open(int s, const char* arch, const char* params_json, const char* opts_json) {
+  Slot* sl = slot(s);
+  if (!sl) { g_err = "ranura inválida"; return -1; }
+  pm_model* m = nullptr;
+  if (pm_model_from_archetype(arch, 0, 0, params_json, &m) != PM_OK) return fail("modelo");
+  return install(sl, m, opts_json);
+}
+
+// ---- catálogo (los JSON de recetas/entradas/categorías los carga JS; no hay sistema de archivos) ----
+EMSCRIPTEN_KEEPALIVE int pmw_cat_reset(void) {
+  if (g_cat) pm_catalog_free(g_cat);
+  g_cat = nullptr;
+  if (pm_catalog_create(&g_cat) != PM_OK) return fail("catálogo");
+  return 0;
+}
+// kind = "recipes" | "entries" | "categories". default_category puede ser "".
+EMSCRIPTEN_KEEPALIVE int pmw_cat_load(const char* kind, const char* json, const char* source, const char* default_category) {
+  if (!g_cat) { g_err = "catálogo no creado"; return -1; }
+  if (pm_catalog_load_json(g_cat, kind, json, source, default_category) != PM_OK) return fail("carga del catálogo");
+  return 0;
+}
+static const char* cat_text(pm_status st, pm_buffer& b, const char* what) {
+  if (st != PM_OK) { fail(what); return ""; }
+  keep(b);
+  pm_buffer_free(&b);
+  return g_str.c_str();
+}
+EMSCRIPTEN_KEEPALIVE const char* pmw_cat_categories(void) {
+  pm_buffer b = {nullptr, 0};
+  return g_cat ? cat_text(pm_catalog_categories(g_cat, &b), b, "categorías") : "";
+}
+EMSCRIPTEN_KEEPALIVE const char* pmw_cat_list(const char* category, int recursive) {
+  pm_buffer b = {nullptr, 0};
+  return g_cat ? cat_text(pm_catalog_list_entries(g_cat, category, recursive, &b), b, "lista") : "";
+}
+EMSCRIPTEN_KEEPALIVE const char* pmw_cat_info(const char* id) {
+  pm_buffer b = {nullptr, 0};
+  return g_cat ? cat_text(pm_catalog_entry_info(g_cat, id, &b), b, "entrada") : "";
+}
+EMSCRIPTEN_KEEPALIVE const char* pmw_cat_schema(const char* id) {
+  pm_buffer b = {nullptr, 0};
+  return g_cat ? cat_text(pm_catalog_entry_schema(g_cat, id, &b), b, "esquema") : "";
+}
+EMSCRIPTEN_KEEPALIVE const char* pmw_cat_params(const char* id, const char* overrides, int has_seed, double seed) {
+  pm_buffer b = {nullptr, 0};
+  return g_cat ? cat_text(pm_catalog_entry_params(g_cat, id, overrides, has_seed, (uint64_t)seed, &b), b, "parámetros") : "";
+}
+EMSCRIPTEN_KEEPALIVE const char* pmw_cat_validate(void) {
+  pm_buffer b = {nullptr, 0};
+  return g_cat ? cat_text(pm_catalog_validate(g_cat, &b), b, "validación") : "";
+}
+// Modelo de una entrada (preset + semilla + overrides, px = tamaño de frame) + renderer en la ranura. 0 = ok.
+EMSCRIPTEN_KEEPALIVE int pmw_cat_open(int s, const char* id, const char* overrides, int has_seed, double seed, int px,
+                                      const char* opts_json) {
+  Slot* sl = slot(s);
+  if (!sl) { g_err = "ranura inválida"; return -1; }
+  if (!g_cat) { g_err = "catálogo no cargado"; return -1; }
+  pm_model* m = nullptr;
+  if (pm_catalog_build_model(g_cat, id, overrides, has_seed, (uint64_t)seed, px, &m) != PM_OK) return fail("modelo del catálogo");
+  return install(sl, m, opts_json);
 }
 
 EMSCRIPTEN_KEEPALIVE int pmw_frame_w(int s) { return slot(s) ? g_slots[s].w : 0; }

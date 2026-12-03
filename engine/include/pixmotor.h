@@ -165,6 +165,10 @@ PM_API pm_status pm_catalog_entry_animations(const pm_catalog* c, const char* en
  * px = tamaño del frame de destino (variable 'px' de las recetas; 0 = 32). */
 PM_API pm_status pm_catalog_build_model(const pm_catalog* c, const char* entry_id, const char* overrides_json, int has_seed,
                                         uint64_t seed, int32_t px, pm_model** out);
+/* Parámetros resueltos de la entrada (JSON {id: valor}): preset + variación sembrada (si has_seed) + overrides_json
+ * (puede ser NULL). Son los valores con los que pm_catalog_build_model construiría el modelo. */
+PM_API pm_status pm_catalog_entry_params(const pm_catalog* c, const char* entry_id, const char* overrides_json, int has_seed,
+                                         uint64_t seed, pm_buffer* out);
 /* Valida todo el catálogo (construye y renderiza cada entrada a 16/32/64 px) -> informe JSON. */
 PM_API pm_status pm_catalog_validate(const pm_catalog* c, pm_buffer* report_json);
 /* Animaciones de un modelo (JSON: name, kind, frames, fps, loop, effect). */

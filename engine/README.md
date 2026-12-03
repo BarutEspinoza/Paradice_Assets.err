@@ -48,6 +48,7 @@ liberados con `pm_buffer_free`. Un `pm_renderer` no admite llamadas concurrentes
 JSON, metadatos con `pm_export_metadata_json` y Godot con `pm_export_godot_tres`. Opciones del renderer en
 JSON (ver cabecera): `preset`, `view`, `dirs`, `size`, `fill`, `ppu`, `anchor`, `ss`, `outline`, `shadow`,
 `yaw_offset`, `roll`, `light`, `anims`, `frames`, `transition_frames`, `mirror`, `jobs`.
+Catálogo: `pm_catalog_*` (ver `catalog/README.md`); `pm_catalog_entry_params` devuelve los parámetros resueltos de una entrada (preset + semilla + cambios).
 Esquema de parámetros: `pm_archetype_schema("humanoid", &buf)` devuelve el JSON de sliders (idéntico al de
 `python -m generator schema humanoid`); los parámetros se pasan como JSON a `pm_model_from_archetype` y se recortan al
 rango. Preset `icon` (`"preset":"icon"`, o `--icon` en la CLI): objeto al ~85 % del frame, sin sombra, 1 dirección;

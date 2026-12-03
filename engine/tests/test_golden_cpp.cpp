@@ -79,6 +79,16 @@ int main() {
   { std::string s((const char*)b.data, b.size); CHECK(s.find("desgaste") != std::string::npos); }
   pm_buffer_free(&b);
   CHECK_OK(pm_catalog_entry_animations(c, "oak", &b)); pm_buffer_free(&b);
+  // parámetros resueltos: preset + semilla + cambios manuales (los cambios mandan)
+  {
+    pm_buffer p0 = {nullptr, 0}, p1 = {nullptr, 0};
+    CHECK_OK(pm_catalog_entry_params(c, "oak", nullptr, 1, 3, &p0));
+    CHECK_OK(pm_catalog_entry_params(c, "oak", "{\"moss\":0.5}", 1, 3, &p1));
+    Json j0, j1; std::string err;
+    CHECK(Json::parse((const char*)p0.data, p0.size, j0, err) && Json::parse((const char*)p1.data, p1.size, j1, err));
+    CHECK(j1.get_num("moss", -1) == 0.5 && j0.has("moss"));
+    pm_buffer_free(&p0); pm_buffer_free(&p1);
+  }
   pm_model* m = nullptr;
   CHECK_OK(pm_catalog_build_model(c, "oak", "{\"moss\":0.5}", 1, 3, 32, &m));
   CHECK(m != nullptr);

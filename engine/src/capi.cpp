@@ -376,6 +376,14 @@ pm_status pm_catalog_build_model(const pm_catalog* c, const char* id, const char
   return PM_OK;
   PM_END
 }
+pm_status pm_catalog_entry_params(const pm_catalog* c, const char* id, const char* overrides, int has_seed, uint64_t seed,
+                                  pm_buffer* out) {
+  PM_BEGIN
+  if (!c || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  pm::Json ov = overrides ? parse_json(overrides, 0, "overrides") : pm::Json::object();
+  return put_text(out, c->cat.entry_params(id, ov, has_seed != 0, seed).dump(1));
+  PM_END
+}
 pm_status pm_catalog_validate(const pm_catalog* c, pm_buffer* out) {
   PM_BEGIN
   if (!c) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
