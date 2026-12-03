@@ -69,6 +69,72 @@ Image tile_sheet(const std::vector<Image>& tiles, int cols, int scale, int pad) 
   return sheet;
 }
 
+// ---------------------------------------------------------------- texto pequeño (fuente 3x5)
+namespace {
+struct Glyph { char c; const char* rows; };   // 5 filas de 3 bits: "010101111101101"
+const Glyph kGlyphs[] = {
+  {'A', "010101111101101"}, {'B', "110101110101110"}, {'C', "011100100100011"}, {'D', "110101101101110"}, {'E', "111100110100111"},
+  {'F', "111100110100100"}, {'G', "011100101101011"}, {'H', "101101111101101"}, {'I', "111010010010111"}, {'J', "001001001101010"},
+  {'K', "101101110101101"}, {'L', "100100100100111"}, {'M', "101111111101101"}, {'N', "110101101101101"}, {'O', "010101101101010"},
+  {'P', "110101110100100"}, {'Q', "010101101011001"}, {'R', "110101110101101"}, {'S', "011100010001110"}, {'T', "111010010010010"},
+  {'U', "101101101101111"}, {'V', "101101101101010"}, {'W', "101101111111101"}, {'X', "101101010101101"}, {'Y', "101101010010010"},
+  {'Z', "111001010100111"}, {'0', "111101101101111"}, {'1', "010110010010111"}, {'2', "110001010100111"}, {'3', "110001010001110"},
+  {'4', "101101111001001"}, {'5', "111100110001110"}, {'6', "011100111101111"}, {'7', "111001010010010"}, {'8', "111101111101111"},
+  {'9', "111101111001110"}, {'.', "000000000000010"}, {'_', "000000000000111"}, {'-', "000000111000000"}, {'/', "001001010100100"},
+  {':', "000010000010000"}, {'+', "000010111010000"}, {'@', "010101111100011"}, {'(', "010100100100010"}, {')', "010001001001010"},
+  {',', "000000000010100"}, {'?', "110001010000010"}, {'#', "101111101111101"}, {'%', "101001010100101"}, {'=', "000111000111000"},
+};
+const char* glyph_rows(char c) {
+  for (const Glyph& g : kGlyphs) if (g.c == c) return g.rows;
+  return nullptr;
+}
+}  // namespace
+
+std::string text_fold(const std::string& s) {
+  std::string o;
+  for (size_t i = 0; i < s.size(); i++) {
+    const unsigned char c = (unsigned char)s[i];
+    if (c < 0x80) { o += (char)(c >= 'a' && c <= 'z' ? c - 32 : c); continue; }
+    if (c == 0xC3 && i + 1 < s.size()) {
+      const unsigned char d = (unsigned char)s[++i];
+      char r = '?';
+      if ((d >= 0x80 && d <= 0x85) || (d >= 0xA0 && d <= 0xA5)) r = 'A';
+      else if (d == 0x87 || d == 0xA7) r = 'C';
+      else if ((d >= 0x88 && d <= 0x8B) || (d >= 0xA8 && d <= 0xAB)) r = 'E';
+      else if ((d >= 0x8C && d <= 0x8F) || (d >= 0xAC && d <= 0xAF)) r = 'I';
+      else if (d == 0x91 || d == 0xB1) r = 'N';
+      else if ((d >= 0x92 && d <= 0x96) || (d >= 0xB2 && d <= 0xB6)) r = 'O';
+      else if ((d >= 0x99 && d <= 0x9C) || (d >= 0xB9 && d <= 0xBC)) r = 'U';
+      o += r;
+      continue;
+    }
+    // otros caracteres multibyte: se omiten sus bytes de continuación
+    if (c >= 0xC0) { while (i + 1 < s.size() && ((unsigned char)s[i + 1] & 0xC0) == 0x80) i++; o += '?'; }
+  }
+  return o;
+}
+int text_width(const std::string& text, int scale) { return (int)text.size() * 4 * scale; }
+void draw_text(Image& im, int x0, int y0, const std::string& text, int scale, const Rgb& color) {
+  const std::string t = text_fold(text);
+  int x = x0;
+  for (char ch : t) {
+    const char* rows = glyph_rows(ch);
+    if (rows)
+      for (int r = 0; r < 5; r++)
+        for (int c = 0; c < 3; c++) {
+          if (rows[r * 3 + c] != '1') continue;
+          for (int dy = 0; dy < scale; dy++)
+            for (int dx = 0; dx < scale; dx++) {
+              const int X = x + c * scale + dx, Y = y0 + r * scale + dy;
+              if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue;
+              uint8_t* p = &im.rgba[((size_t)Y * (size_t)im.w + (size_t)X) * 4];
+              p[0] = (uint8_t)color.v[0]; p[1] = (uint8_t)color.v[1]; p[2] = (uint8_t)color.v[2]; p[3] = 255;
+            }
+        }
+    x += 4 * scale;
+  }
+}
+
 // ---------------------------------------------------------------- GIF
 namespace {
 struct BitW {

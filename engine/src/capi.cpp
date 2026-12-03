@@ -451,8 +451,9 @@ pm_status pm_tiles_load_json(pm_tiles* t, const char* kind, const char* json, co
   if (!t || !kind || !json) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
   const std::string k = kind, src = source ? source : "(cadena)";
   if (k == "recipes") t->cat.add_recipes_json(json, src, dc ? dc : "");
+  else if (k == "entries") t->cat.add_entries_json(json, src, dc ? dc : "", false);
   else if (k == "biomes") t->cat.add_biomes_json(json, src);
-  else return fail(PM_ERR_INVALID_ARG, "kind debe ser recipes o biomes");
+  else return fail(PM_ERR_INVALID_ARG, "kind debe ser recipes, entries o biomes");
   return PM_OK;
   PM_END
 }
@@ -556,6 +557,78 @@ pm_status pm_tiles_wall(const pm_tiles* t, const char* id, const char* overrides
   for (const auto& kv : w.features) fe.push(kv.first);
   m.set("features", fe);
   m.set("palette", palette_json(w.palette));
+  return meta ? put_text(meta, m.dump(1)) : PM_OK;
+  PM_END
+}
+pm_status pm_tiles_entries_categories(const pm_tiles* t, pm_buffer* out) {
+  PM_BEGIN
+  if (!t) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, t->cat.entries_categories_json().dump(1));
+  PM_END
+}
+pm_status pm_tiles_entries_list(const pm_tiles* t, const char* category, int recursive, pm_buffer* out) {
+  PM_BEGIN
+  if (!t) return fail(PM_ERR_INVALID_ARG, "catálogo nulo");
+  return put_text(out, t->cat.entries_list_json(category ? category : "", recursive != 0).dump(1));
+  PM_END
+}
+pm_status pm_tiles_entries_info(const pm_tiles* t, const char* id, pm_buffer* out) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  return put_text(out, t->cat.entry_info(id).dump(1));
+  PM_END
+}
+pm_status pm_tiles_entries_schema(const pm_tiles* t, const char* id, pm_buffer* out) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  return put_text(out, t->cat.entry_schema(id).dump(1));
+  PM_END
+}
+pm_status pm_tiles_entries_params(const pm_tiles* t, const char* id, const char* overrides, int has_seed, uint64_t seed, pm_buffer* out) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  pm::Json ov = overrides ? parse_json(overrides, 0, "overrides") : pm::Json::object();
+  return put_text(out, t->cat.entry_params(id, ov, has_seed != 0, seed).dump(1));
+  PM_END
+}
+pm_status pm_tiles_entries_render(const pm_tiles* t, const char* id, const char* overrides, uint64_t seed, int32_t px, pm_buffer* meta,
+                                  pm_buffer* png) {
+  PM_BEGIN
+  if (!t || !id) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
+  if (check_px(px) != PM_OK) return PM_ERR_INVALID_ARG;
+  pm::Json ov = overrides ? parse_json(overrides, 0, "overrides") : pm::Json::object();
+  const pm::EntryBuild b = t->cat.entry_build(id, ov, seed, px);
+  pm::Json m = pm::Json::object();
+  m.set("id", id); m.set("type", b.type); m.set("kind", t->cat.entry(id).kind); m.set("tile_size", px);
+  int frames = 1;
+  double fps = 6;
+  pm::Image img;
+  if (b.type == "tile") { frames = (int)b.tile.frames.size(); fps = b.tile.fps; img = hstrip(b.tile.frames); }
+  else if (b.type == "wall" || b.type == "feature") {
+    img = pm::wall_sheet(b.wall);
+    m.set("height", b.height); m.set("caps", (int)b.wall.caps.cells.size()); m.set("faces", (int)b.wall.face.size());
+    if (!b.feature.empty()) m.set("feature", b.feature);
+    pm::Json fe = pm::Json::array();
+    for (const auto& kv : b.wall.features) fe.push(kv.first);
+    m.set("features", fe);
+  } else if (b.type == "pair") {
+    img = b.autoset.atlas; frames = b.autoset.frames; fps = b.autoset.fps;
+    m.set("mode", b.autoset.spec.mode); m.set("columns", b.autoset.cols); m.set("rows", b.autoset.rows);
+    pm::Json cells = pm::Json::array();
+    for (const pm::AutoCell& c : b.autoset.cells) {
+      pm::Json o = pm::Json::object();
+      o.set("mask", c.mask); o.set("atlas", pm::Json::vec3(c.ax, c.ay, 0));
+      cells.push(o);
+    }
+    m.set("cells", cells);
+  } else if (b.type == "rails") {
+    img = b.rails.atlas;
+    m.set("pieces", (int)b.rails.pieces.size()); m.set("mask_bits", "N=1,E=2,S=4,W=8; atlas 4x4, índice = máscara");
+  }
+  m.set("frames", frames); m.set("fps", fps);
+  m.set("palette", palette_json(b.palette));
+  if (b.params.is_object()) m.set("params", b.params);
+  if (png) { const pm_status st = put_image_png(png, img); if (st != PM_OK) return st; }
   return meta ? put_text(meta, m.dump(1)) : PM_OK;
   PM_END
 }

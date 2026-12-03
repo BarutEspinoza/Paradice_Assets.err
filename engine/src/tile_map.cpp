@@ -306,124 +306,169 @@ std::string check_autoset_edges(const AutoSet& a) {
 // ---------------------------------------------------------------- validación global
 Json TileCatalog::validate(int* errors_out) const {
   const auto t0 = std::chrono::steady_clock::now();
+  entries_prepare();   // resuelve las recetas: después el catálogo solo se lee y las tareas pueden ir en paralelo
   Json issues = Json::array();
   int errors = 0, builds = 0, warnings = 0;
-  auto issue = [&](const std::string& where, const std::string& msg, bool warn = false) {
+  auto add = [&](const std::string& where, const std::string& msg, bool warn = false) {
     Json j = Json::object();
     j.set("where", where); j.set("message", msg); j.set("severity", warn ? "warning" : "error");
     issues.push(j);
     if (warn) warnings++; else errors++;
   };
   static const int sizes[3] = {16, 32, 64};
-  int nrecipes = 0;
-  for (const std::string& id : recipe_order) {
-    nrecipes++;
+  struct Iss { std::string where, msg; };
+  struct Res { std::vector<Iss> v; int builds = 0; };
+
+  // ---- recetas (una tarea por receta)
+  std::vector<std::string> rids;
+  for (const std::string& id : recipe_order) rids.push_back(id);
+  std::vector<Res> rres(rids.size());
+  parallel_for(rids.size(), jobs, [&](size_t k) {
+    const std::string& id = rids[k];
+    Res& R_ = rres[k];
+    auto issue = [&](const std::string& w, const std::string& m) { R_.v.push_back({w, m}); };
     const TileRecipe* R = nullptr;
-    try { R = &recipe(id); } catch (const Error& e) { issue(id, e.what()); continue; }
-    if (R->kind == "feature") continue;
+    try { R = &recipe(id); } catch (const Error& e) { issue(R_.v.empty() ? recipes.at(id).source + ":" + id : id, e.what()); return; }
+    if (R->kind == "feature") return;
+    const std::string base = R->source + ":" + id;
     for (int px : sizes) {
       try {
         const TileOut a = render(id, Json::object(), 1, px);
-        builds++;
-        if (a.frames.empty()) { issue(id, "sin frames"); continue; }
+        R_.builds++;
+        if (a.frames.empty()) { issue(base + "@" + std::to_string(px), "sin frames"); continue; }
         std::string e = check_palette(a.frames, a.palette);
-        if (!e.empty()) issue(id + "@" + std::to_string(px), e);
-        // no vacío
+        if (!e.empty()) issue(base + "@" + std::to_string(px), e);
         bool any = false;
         for (size_t i = 0; i < a.frames[0].rgba.size(); i += 4) any = any || a.frames[0].rgba[i + 3] != 0;
-        if (!any) issue(id + "@" + std::to_string(px), "tile vacío");
+        if (!any) issue(base + "@" + std::to_string(px), "tile vacío");
+        bool seam = false;
         if (!R->overlay) {
           // continuidad: el campo desplazado = desplazamiento cíclico del campo (periodicidad exacta, sin costura)
           const int dx = px / 2 + 1, dy = px / 3;
           const TileOut b = render(id, Json::object(), 1, px, dx, dy);
-          builds++;
-          for (size_t f = 0; f < a.frames.size(); f++)
-            for (int y = 0; y < px; y++)
+          R_.builds++;
+          for (size_t f = 0; f < a.frames.size() && !seam; f++)
+            for (int y = 0; y < px && !seam; y++)
               for (int x = 0; x < px; x++) {
                 const uint8_t* s = &b.frames[f].rgba[((size_t)y * (size_t)px + (size_t)x) * 4];
                 const uint8_t* o = &a.frames[f].rgba[((size_t)((y + dy) % px) * (size_t)px + (size_t)((x + dx) % px)) * 4];
-                if (std::memcmp(s, o, 4) != 0) { issue(id + "@" + std::to_string(px), "no es continuo (costura al desplazar)"); goto next_size; }
+                if (std::memcmp(s, o, 4) != 0) { seam = true; break; }
               }
+          if (seam) issue(base + "@" + std::to_string(px), "no es continuo (costura al desplazar)");
         }
+        if (seam) continue;
         if (a.frames.size() > 1) {
           const TileOut loop = render(id, Json::object(), 1, px, 0, 0, 1.0);
-          builds++;
+          R_.builds++;
           for (size_t f = 0; f < a.frames.size(); f++)
-            if (loop.frames[f].rgba != a.frames[f].rgba) { issue(id + "@" + std::to_string(px), "la animación no cierra el bucle en el tiempo"); break; }
+            if (loop.frames[f].rgba != a.frames[f].rgba) { issue(base + "@" + std::to_string(px), "la animación no cierra el bucle en el tiempo"); break; }
         }
         // con desgaste fuerte también debe construirse y mantener la paleta
-        {
-          Json ov = Json::object();
-          for (const char* k : {"age", "moss", "dirt", "cracks", "damage"}) ov.set(k, 1.0);
-          const TileOut w = render(id, ov, 3, px);
-          builds++;
-          std::string e2 = check_palette(w.frames, w.palette);
-          if (!e2.empty()) issue(id + "@" + std::to_string(px) + "+desgaste", e2);
-        }
+        Json ov = Json::object();
+        for (const char* k : {"age", "moss", "dirt", "cracks", "damage"}) ov.set(k, 1.0);
+        const TileOut w = render(id, ov, 3, px);
+        R_.builds++;
+        std::string e2 = check_palette(w.frames, w.palette);
+        if (!e2.empty()) issue(base + "@" + std::to_string(px) + "+desgaste", e2);
       } catch (const Error& e) {
-        issue(id + "@" + std::to_string(px), e.what());
+        issue(base + "@" + std::to_string(px), e.what());
       }
-    next_size:;
     }
     if (R->kind == "wall") {
       for (int px : sizes)
         for (int h = 1; h <= 3; h++) {
+          const std::string w = base + "@" + std::to_string(px) + " h" + std::to_string(h);
           try {
-            const WallPieces w = build_wall(*this, id, Json::object(), 1, px, h);
-            builds++;
-            if (w.caps.cells.size() != 47) issue(id, "la tapa no tiene 47 piezas");
-            if ((int)w.face.size() != 9 * h) issue(id, "frentes incompletos");
-            if (w.features.size() != wall_feature_names().size()) issue(id, "faltan ornamentos");
+            const WallPieces wp = build_wall(*this, id, Json::object(), 1, px, h);
+            R_.builds++;
+            if (wp.caps.cells.size() != 47) issue(w, "la tapa no tiene 47 piezas");
+            if ((int)wp.face.size() != 9 * h) issue(w, "frentes incompletos");
+            if (wp.features.size() != wall_feature_names().size()) issue(w, "faltan ornamentos");
             std::vector<Image> all;
-            for (const auto& kv : w.face) all.push_back(kv.second);
-            for (const auto& kv : w.features) for (const Image& im : kv.second) all.push_back(im);
-            all.push_back(w.shadow);
-            for (const AutoCell& c : w.caps.cells) all.push_back(c.frames[0]);
-            std::string e = check_palette(all, w.palette);
-            if (!e.empty()) issue(id + "@" + std::to_string(px) + " h" + std::to_string(h), e);
-            e = check_autoset_edges(w.caps);
-            if (!e.empty()) issue(id + "@" + std::to_string(px) + " h" + std::to_string(h) + ".tapa", e);
+            for (const auto& kv : wp.face) all.push_back(kv.second);
+            for (const auto& kv : wp.features) for (const Image& im : kv.second) all.push_back(im);
+            all.push_back(wp.shadow);
+            for (const AutoCell& c : wp.caps.cells) all.push_back(c.frames[0]);
+            std::string e = check_palette(all, wp.palette);
+            if (!e.empty()) issue(w, e);
+            e = check_autoset_edges(wp.caps);
+            if (!e.empty()) issue(w + ".tapa", e);
           } catch (const Error& er) {
-            issue(id + "@" + std::to_string(px) + " h" + std::to_string(h), er.what());
+            issue(w, er.what());
           }
         }
     }
-  }
-  int nbiomes = 0;
-  for (const std::string& bid : biome_order) {
-    nbiomes++;
-    for (const char* st : {"nuevo", "gastado", "musgoso", "ruinas"})
+    if (R->kind == "rails") {
       for (int px : sizes) {
-        const std::string w = bid + "/" + st + "@" + std::to_string(px);
+        const std::string w = base + "@" + std::to_string(px) + " vías";
         try {
-          const TilePack p = build_pack(bid, st, px, 1);
-          builds++;
-          std::vector<Image> all;
-          for (const auto& s : p.sources) all.push_back(s.atlas);
-          std::string e = check_palette(all, p.palette);
+          const RailSet rs = build_rails(*this, id, Json::object(), 1, px);
+          R_.builds++;
+          if (rs.pieces.size() != 16) issue(w, "la vía no tiene 16 piezas");
+          std::string e = check_palette(rs.pieces, rs.palette);
           if (!e.empty()) issue(w, e);
-          for (const auto& kv : p.autos) {
-            e = check_autoset_edges(kv.second);
-            if (!e.empty()) issue(w + "." + kv.first, e);
-          }
-          const std::string tres = godot_tileset_tres(p.ts_sources, p.terrains, "res://tiles/", px, true);
-          const std::vector<TresTile> parsed = parse_godot_tileset_tres(tres);
-          size_t expect = 0;
-          for (const auto& s : p.ts_sources) expect += s.tiles.size();
-          if (parsed.size() != expect) issue(w, "el .tres no contiene todos los tiles");
-          for (const TresTile& t : parsed)
-            if (t.terrain >= 0 && t.bits.size() != 8 && t.bits.size() != 4) issue(w, "tile con terreno y bits de emparejamiento incompletos");
-          if (px == 16 || std::string(st) == "ruinas") {
-            const Image m = preview_map(p, 1);
-            if (m.w != 24 * px || m.h != 16 * px) issue(w, "mapa de ejemplo con tamaño inesperado");
-          }
+          e = check_rails_edges(rs);
+          if (!e.empty()) issue(w, e);
         } catch (const Error& er) {
           issue(w, er.what());
         }
       }
+    }
+  });
+  for (const Res& r : rres) {
+    builds += r.builds;
+    for (const Iss& i : r.v) add(i.where, i.msg);
   }
+
+  // ---- biomas (una tarea por bioma, estado y tamaño)
+  struct BT { std::string b, st; int px; };
+  std::vector<BT> bts;
+  for (const std::string& bid : biome_order)
+    for (const char* st : {"nuevo", "gastado", "musgoso", "ruinas"})
+      for (int px : sizes) bts.push_back({bid, st, px});
+  std::vector<Res> bres(bts.size());
+  parallel_for(bts.size(), jobs, [&](size_t k) {
+    const BT& t = bts[k];
+    Res& R_ = bres[k];
+    const std::string w = biome(t.b).source + ":" + t.b + "/" + t.st + "@" + std::to_string(t.px);
+    auto issue = [&](const std::string& ww, const std::string& m) { R_.v.push_back({ww, m}); };
+    try {
+      const TilePack p = build_pack(t.b, t.st, t.px, 1);
+      R_.builds++;
+      std::vector<Image> all;
+      for (const auto& s : p.sources) all.push_back(s.atlas);
+      std::string e = check_palette(all, p.palette);
+      if (!e.empty()) issue(w, e);
+      for (const auto& kv : p.autos) {
+        e = check_autoset_edges(kv.second);
+        if (!e.empty()) issue(w + "." + kv.first, e);
+      }
+      const std::string tres = godot_tileset_tres(p.ts_sources, p.terrains, "res://tiles/", t.px, true);
+      const std::vector<TresTile> parsed = parse_godot_tileset_tres(tres);
+      size_t expect = 0;
+      for (const auto& s : p.ts_sources) expect += s.tiles.size();
+      if (parsed.size() != expect) issue(w, "el .tres no contiene todos los tiles");
+      for (const TresTile& tt : parsed)
+        if (tt.terrain >= 0 && tt.bits.size() != 8 && tt.bits.size() != 4) issue(w, "tile con terreno y bits de emparejamiento incompletos");
+      if (t.px == 16 || t.st == std::string("ruinas")) {
+        const Image m = preview_map(p, 1);
+        if (m.w != 24 * t.px || m.h != 16 * t.px) issue(w, "mapa de ejemplo con tamaño inesperado");
+      }
+    } catch (const Error& er) {
+      issue(w, er.what());
+    }
+  });
+  for (const Res& r : bres) {
+    builds += r.builds;
+    for (const Iss& i : r.v) add(i.where, i.msg);
+  }
+
+  // ---- entradas de tile
+  validate_entries(issues, errors, warnings, builds);
+
   Json rep = Json::object();
-  rep.set("recipes", nrecipes); rep.set("biomes", nbiomes); rep.set("builds", builds); rep.set("errors", errors); rep.set("warnings", warnings);
+  rep.set("recipes", (int)recipe_order.size()); rep.set("entries", (int)entry_order.size()); rep.set("biomes", (int)biome_order.size());
+  rep.set("builds", builds); rep.set("errors", errors); rep.set("warnings", warnings);
   rep.set("seconds", std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
   rep.set("issues", issues);
   if (errors_out) *errors_out = errors;

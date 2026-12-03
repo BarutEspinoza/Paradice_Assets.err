@@ -107,13 +107,14 @@ void TileCatalog::add_recipes_json(const std::string& text, const std::string& s
     tr.body = r;
     recipes[id] = tr;
     recipe_order.push_back(id);
+    entries_ready = false;
   }
 }
 
 void TileCatalog::load_dir(const std::string& root) {
   const fs::path base(root);
   if (!fs::is_directory(base)) throw Error(E_IO, "no es un directorio: " + root);
-  auto scan = [&](const char* sub, bool tiles) {
+  auto scan = [&](const char* sub, int what) {   // 0 biomas, 1 recetas, 2 entradas de tile
     const fs::path dir = base / sub;
     if (!fs::is_directory(dir)) return;
     std::vector<fs::path> files;
@@ -124,12 +125,14 @@ void TileCatalog::load_dir(const std::string& root) {
       const std::string rel = slashes(fs::relative(f, base).string());
       std::string cat = slashes(fs::relative(f.parent_path(), dir).string());
       if (cat == ".") cat = "";
-      if (tiles) add_recipes_json(read_text(f.string()), rel, cat);
+      if (what == 1) add_recipes_json(read_text(f.string()), rel, cat);
+      else if (what == 2) add_entries_json(read_text(f.string()), rel, cat, true);
       else add_biomes_json(read_text(f.string()), rel);
     }
   };
-  scan("tiles", true);
-  scan("biomes", false);
+  scan("tiles", 1);
+  scan("tile_entries", 2);
+  scan("biomes", 0);
 }
 
 const TileRecipe& TileCatalog::recipe(const std::string& id) const {
@@ -158,6 +161,7 @@ const TileRecipe& TileCatalog::recipe(const std::string& id) const {
   R.body = body;
   R.label_es = body.get_str("label_es", id);
   R.kind = body.has("wall") ? "wall" : body.get_str("kind", "tile");
+  if (!body.has("wall") && !body.has("kind") && body.has("gen") && body.get("gen").is_object() && body.get("gen").get_str("type", "") == "rails") R.kind = "rails";
   R.tags.clear();
   if (body.has("tags")) for (const Json& t : body.get("tags").items()) R.tags.push_back(t.str());
   if (body.has("category")) R.category = body.get("category").str();

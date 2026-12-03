@@ -4,6 +4,10 @@
 #include <cmath>
 #include <functional>
 #include "tiles.hpp"
+#ifdef PIXMOTOR_THREADS
+#include <atomic>
+#include <thread>
+#endif
 
 namespace pm {
 
@@ -76,5 +80,31 @@ Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSe
 Image resolve_field(const Field& f, const RampSet& rs, int ox, int oy, double dither);
 void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, int px, int ox, int oy, int moss_r, int dirt_r, int hole_r,
                    bool keep_alpha, int wall_rows = 0);
+
+// Reparte f(i) para i en [0,n) entre 'jobs' hilos (0 = automático; sin hilos en WASM). f no debe tocar estado compartido.
+template <class F>
+void parallel_for(size_t n, int jobs, F f) {
+#ifdef PIXMOTOR_THREADS
+  if (jobs <= 0) jobs = (int)std::max(1u, std::min(8u, std::thread::hardware_concurrency()));
+  jobs = (int)std::max<size_t>(1, std::min<size_t>((size_t)jobs, n));
+  if (jobs > 1) {
+    std::atomic<size_t> next(0);
+    std::vector<std::thread> th;
+    for (int t = 0; t < jobs; t++)
+      th.emplace_back([&]() {
+        for (;;) {
+          const size_t i = next.fetch_add(1);
+          if (i >= n) break;
+          f(i);
+        }
+      });
+    for (auto& t : th) t.join();
+    return;
+  }
+#else
+  (void)jobs;
+#endif
+  for (size_t i = 0; i < n; i++) f(i);
+}
 
 }  // namespace pm

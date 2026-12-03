@@ -149,11 +149,34 @@ struct PackBuilder {
   std::string where(const std::string& role) const { return bio.source + ":" + bio.id + ".tiles." + role; }
   bool has_role(const std::string& r) const { return bio.body.has("tiles") && tiles().has(r); }
 
+  // Origen de un rol: receta + parámetros (de una entrada de tile 'entry' con su variación sembrada, o de 'recipe')
+  struct Src { std::string recipe; Json params = Json::object(), explicit_params = Json::object(); };
+  Src source(const std::string& role) const {
+    const Json& e = tiles().get(role);
+    Src s;
+    if (e.has("entry")) {
+      if (e.has("recipe")) throw Error(E_ASSET, where(role) + ": use 'entry' o 'recipe', no ambos");
+      const std::string eid = e.get("entry").str();
+      cat.entries_prepare();
+      if (!cat.has_entry(eid)) throw Error(E_ASSET, where(role) + ".entry: entrada de tile desconocida '" + eid + "'");
+      const TileEntry& en = cat.entry(eid);
+      if (cat.entry_errors.count(eid)) throw Error(E_ASSET, where(role) + ".entry: " + cat.entry_errors.at(eid));
+      if (en.type != "tile" && en.type != "wall") throw Error(E_ASSET, where(role) + ".entry: '" + eid + "' es de tipo " + en.type + " (se esperaba una textura o un muro)");
+      s.recipe = en.eff_recipe;
+      s.params = cat.entry_raw_params(eid, role_seed(role));
+    } else {
+      s.recipe = e.get_str("recipe", "");
+    }
+    if (e.has("params"))
+      for (const auto& m : e.get("params").members()) { s.params.set(m.first, m.second); s.explicit_params.set(m.first, m.second); }
+    return s;
+  }
+
   Json overrides(const std::string& role) const {
     const Json& e = tiles().get(role);
-    Json ov = e.has("params") ? e.get("params") : Json::object();
-    const std::string rid = e.get_str("recipe", "");
-    const TileRecipe& R = cat.recipe(rid);
+    const Src src = source(role);
+    Json ov = src.params;
+    const TileRecipe& R = cat.recipe(src.recipe);
     double m[5];
     const Json* g = R.body.find("gen");
     default_wx(g ? g->get_str("type", "") : "", m);
@@ -161,7 +184,10 @@ struct PackBuilder {
     const Json* wx = e.find("wx");
     for (int i = 0; i < 5; i++) {
       if (wx && wx->has(ch[i])) m[i] = wx->get_num(ch[i], m[i]);
-      if (st.weathering.has(ch[i]) && m[i] > 0 && !ov.has(ch[i])) ov.set(ch[i], std::min(1.0, st.weathering.get_num(ch[i], 0) * m[i]));
+      if (st.weathering.has(ch[i]) && m[i] > 0 && !src.explicit_params.has(ch[i])) {
+        const double base = ov.has(ch[i]) ? ov.get_num(ch[i], 0) : 0;   // el desgaste propio de la entrada se suma al del estado
+        ov.set(ch[i], std::min(1.0, base + st.weathering.get_num(ch[i], 0) * m[i]));
+      }
     }
     return ov;
   }
@@ -169,9 +195,8 @@ struct PackBuilder {
   const TileOut& tile(const std::string& role) {
     auto it = cache.find(role);
     if (it != cache.end()) return it->second;
-    const Json& e = tiles().get(role);
-    const std::string rid = e.get_str("recipe", "");
-    if (rid.empty()) throw Error(E_ASSET, where(role) + ": falta 'recipe'");
+    const std::string rid = source(role).recipe;
+    if (rid.empty()) throw Error(E_ASSET, where(role) + ": falta 'recipe' (o 'entry')");
     if (!cat.has_recipe(rid)) throw Error(E_ASSET, where(role) + ".recipe: receta de tile desconocida '" + rid + "'");
     TileOut o;
     try { o = cat.render(rid, overrides(role), role_seed(role), px); }
@@ -289,7 +314,7 @@ TilePack TileCatalog::build_pack(const std::string& biome_id, const std::string&
   // ---- rocas rompibles
   if (B.has_role("rock")) {
     const Json& e = T.get("rock");
-    const std::string rid = e.get_str("recipe", "");
+    const std::string rid = B.source("rock").recipe;
     if (!has_recipe(rid)) throw Error(E_ASSET, B.where("rock") + ".recipe: receta desconocida '" + rid + "'");
     std::string rub = e.get_str("rubble", "");
     if (!rub.empty() && !has_recipe(rub)) throw Error(E_ASSET, B.where("rock") + ".rubble: receta desconocida '" + rub + "'");
@@ -393,10 +418,12 @@ TilePack TileCatalog::build_pack(const std::string& biome_id, const std::string&
   // ---- muro
   if (B.has_role("wall")) {
     const Json& e = T.get("wall");
-    const std::string rid = e.get_str("recipe", "");
+    const std::string rid = B.source("wall").recipe;
     if (!has_recipe(rid)) throw Error(E_ASSET, B.where("wall") + ".recipe: receta de muro desconocida '" + rid + "'");
     const TileRecipe& R = recipe(rid);
-    int H = (int)e.get_num("height", R.body.has("wall") ? R.body.get("wall").get_num("height", 2) : 2);
+    double dh = R.body.has("wall") ? R.body.get("wall").get_num("height", 2) : 2;
+    if (e.has("entry") && entry(e.get("entry").str()).height > 0) dh = entry(e.get("entry").str()).height;
+    int H = (int)e.get_num("height", dh);
     try { P.wall = build_wall(*this, rid, B.overrides("wall"), B.role_seed("wall"), px, H); }
     catch (const Error& er) { throw Error(er.code, B.where("wall") + ": " + er.what()); }
     P.has_wall = true;

@@ -183,7 +183,7 @@ PM_API pm_status pm_tiles_create(pm_tiles** out);
 PM_API void pm_tiles_free(pm_tiles* t);
 /* Carga las carpetas tiles y biomes de <dir> (dir = carpeta catalog/). */
 PM_API pm_status pm_tiles_load_dir(pm_tiles* t, const char* dir);
-/* kind = "recipes" (tiles, muros, rocas) o "biomes". */
+/* kind = "recipes" (tiles, muros, rocas), "entries" (entradas de tile, hito 5b) o "biomes". */
 PM_API pm_status pm_tiles_load_json(pm_tiles* t, const char* kind, const char* json, const char* source, const char* default_category);
 PM_API pm_status pm_tiles_list(const pm_tiles* t, const char* category, pm_buffer* out);   /* [{id,label_es,kind,category,tags,...}] */
 PM_API pm_status pm_tiles_biomes(const pm_tiles* t, pm_buffer* out);                       /* [{id,label_es,roles,states,props,...}] */
@@ -200,6 +200,23 @@ PM_API pm_status pm_tiles_autotile(const pm_tiles* t, const char* a_id, const ch
 /* Piezas de un muro 3/4 (tapas, frentes, ornamentos): hoja PNG + metadatos. height 1..3 (0 = la de la receta). */
 PM_API pm_status pm_tiles_wall(const pm_tiles* t, const char* wall_id, const char* overrides_json, uint64_t seed, int32_t px, int32_t height,
                                pm_buffer* meta_json, pm_buffer* sheet_png);
+/* ---- entradas de tile (hito 5b) ----
+ * Presets con nombre (carpeta catalog/tile_entries, una subcarpeta por categoría): una receta de tile o de muro con parámetros y variación sembrada,
+ * un ornamento de muro (ventana, puerta, arco...) o una pareja de autotile. Mismas convenciones que pm_catalog_*. */
+PM_API pm_status pm_tiles_entries_categories(const pm_tiles* t, pm_buffer* out);   /* [{path,count}] */
+/* category NULL o "" = todo; recursive != 0 incluye subcategorías. Lista de {id,label_es,recipe,kind,type,category,tags,...}. */
+PM_API pm_status pm_tiles_entries_list(const pm_tiles* t, const char* category, int recursive, pm_buffer* out);
+PM_API pm_status pm_tiles_entries_info(const pm_tiles* t, const char* entry_id, pm_buffer* out);
+/* Esquema de parámetros de la entrada (formato de pm_tiles_schema con los valores de la entrada como defecto y su variación). */
+PM_API pm_status pm_tiles_entries_schema(const pm_tiles* t, const char* entry_id, pm_buffer* out);
+/* Parámetros resueltos (JSON {id: valor}): preset + variación sembrada (si has_seed) + overrides_json (puede ser NULL). */
+PM_API pm_status pm_tiles_entries_params(const pm_tiles* t, const char* entry_id, const char* overrides_json, int has_seed, uint64_t seed,
+                                         pm_buffer* out);
+/* Construye la entrada a px (16, 32 o 64). png: tile = tira horizontal de frames; muro/ornamento = hoja de piezas; pareja = atlas
+ * de autotile; vía = atlas 4x4. meta_json: {id,type,kind,tile_size,frames,fps,palette,params,...} (png y meta pueden ser NULL). */
+PM_API pm_status pm_tiles_entries_render(const pm_tiles* t, const char* entry_id, const char* overrides_json, uint64_t seed, int32_t px,
+                                         pm_buffer* meta_json, pm_buffer* png);
+
 /* Paquete de un bioma. state = nuevo|gastado|musgoso|ruinas. */
 PM_API pm_status pm_tiles_build_pack(const pm_tiles* t, const char* biome_id, const char* state, uint64_t seed, int32_t px, pm_tile_pack** out);
 PM_API void pm_tile_pack_free(pm_tile_pack* p);

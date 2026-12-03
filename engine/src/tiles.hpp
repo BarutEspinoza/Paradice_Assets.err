@@ -208,6 +208,50 @@ struct Biome {
   std::vector<BiomeState> states;
 };
 
+// ---------------------------------------------------------------- entradas de tile (hito 5b)
+// Preset con nombre de una receta de tile/muro, un ornamento de muro o una pareja de autotile (catalog/tile_entries/<categoría>/*.json).
+struct TileEntry {
+  std::string id, label_es, category, source;
+  std::string kind;          // etiqueta de clasificación (floor, liquid, wall, feature, pair, roof, cliff...)
+  std::string type;          // qué se construye: tile | wall | feature | pair | rails
+  std::string recipe;        // receta escrita en la entrada ("" en las parejas)
+  std::string eff_recipe;    // receta que se renderiza (la oculta "~id" si la entrada modifica gen/wall/animation)
+  std::vector<std::string> tags;
+  Json params = Json::object();      // valores fijos (incluye age/moss/dirt/cracks/damage)
+  Json variation = Json::object();   // parámetro -> [min,max] | ["a","b"] | [n1,n2,n3]
+  Json overrides = Json::object();   // gen / wall / animation que se fusionan sobre la receta
+  std::string feature;               // ornamento de muro (type = feature)
+  int height = 0;                    // altura del muro (0 = la de la receta)
+  std::vector<std::string> pair;     // [A, B] (entradas o recetas; B puede ser "none")
+  std::string style;                 // estilo de autotile de la pareja
+  Json spec = Json::object();        // ajustes de autotile (mode, inset, noise, trim_ramp, trims...)
+  bool has_seed = false;
+  uint64_t seed = 0;                 // sal fija opcional
+  std::string note;
+};
+
+// Piezas de vía (4 conexiones N=1,E=2,S=4,W=8): 16 imágenes con alfa que encajan entre sí.
+struct RailSet {
+  int px = 16;
+  std::vector<Image> pieces;         // índice = máscara
+  Image atlas;                       // 4x4
+  std::vector<Rgb> palette;
+};
+
+// Resultado de construir una entrada
+struct EntryBuild {
+  std::string type;                  // tile | wall | feature | pair | rails
+  TileOut tile;
+  WallPieces wall;
+  AutoSet autoset;
+  RailSet rails;
+  int height = 0;
+  std::string feature;
+  std::vector<Rgb> palette;
+  Json params;                       // valores resueltos (receta + variación + cambios)
+  bool overlay = false;
+};
+
 struct PackTile {
   std::string name;
   int source = 0, ax = 0, ay = 0;      // en tiles del atlas
@@ -250,12 +294,20 @@ struct TileCatalog {
   std::vector<std::string> recipe_order;
   std::map<std::string, Biome> biomes;
   std::vector<std::string> biome_order;
+  mutable std::map<std::string, TileEntry> entries;
+  std::vector<std::string> entry_order;
+  std::vector<std::pair<std::string, std::string>> load_issues;   // errores de carga de entradas (dónde, mensaje)
+  mutable std::map<std::string, std::string> entry_errors;        // entradas que no se pueden construir (id -> mensaje con archivo:id)
+  mutable bool entries_ready = false;
+  int jobs = 0;                                                   // hilos de la validación (0 = automático; solo nativo)
 
   void load_dir(const std::string& root);      // root/tiles/**.json y root/biomes/*.json
   void add_recipes_json(const std::string& text, const std::string& source, const std::string& default_category = "");
   void add_biomes_json(const std::string& text, const std::string& source);
   const TileRecipe& recipe(const std::string& id) const;
   const Biome& biome(const std::string& id) const;
+  const TileEntry& entry(const std::string& id) const;
+  bool has_entry(const std::string& id) const { return entries.count(id) > 0; }
   bool has_recipe(const std::string& id) const { return recipes.count(id) > 0; }
 
   Json schema(const std::string& id) const;                                   // parámetros (formato de pm_catalog_entry_schema)
@@ -273,6 +325,22 @@ struct TileCatalog {
   // Paquete completo de un bioma en un estado.
   TilePack build_pack(const std::string& biome, const std::string& state, int px, uint64_t seed) const;
   Json validate(int* errors = nullptr) const;   // construye todo a 16/32/64 y estados
+
+  // ---- entradas de tile
+  // collect = true: los errores de estructura de cada entrada se anotan en load_issues y se sigue; false: se lanza el primero.
+  void add_entries_json(const std::string& text, const std::string& source, const std::string& default_category = "", bool collect = false);
+  Json entries_list_json(const std::string& category, bool recursive) const;     // [{id,label_es,recipe,kind,type,category,tags}]
+  Json entries_categories_json() const;                                          // [{path,count}]
+  Json entry_info(const std::string& id) const;
+  Json entry_schema(const std::string& id) const;                                // parámetros de la receta con los valores de la entrada
+  Json entry_params(const std::string& id, const Json& overrides, bool has_seed, uint64_t seed) const;   // preset + variación + cambios
+  Json entry_raw_params(const std::string& id, uint64_t seed) const;             // solo lo declarado (preset + variación), sin completar
+  // Construye la entrada: ox/oy desplazan el origen de muestreo y t_offset el bucle (pruebas de continuidad).
+  EntryBuild entry_build(const std::string& id, const Json& overrides, uint64_t seed, int px, int ox = 0, int oy = 0, double t_offset = 0) const;
+  Image entry_swatch(const EntryBuild& b, int frame = 0) const;                   // 2x2 de tiles / muro con tapa / mini mapa de la pareja
+  Image entries_sheet(const std::string& category, int px, uint64_t seed, int scale, int cols) const;   // hoja de contacto con etiquetas
+  void entries_prepare() const;                                                  // resuelve recetas ocultas y comprueba referencias
+  void validate_entries(Json& issues, int& errors, int& warnings, int& builds) const;
 };
 
 // Utilidades de imagen y exportación
@@ -289,6 +357,13 @@ std::string check_autoset_edges(const AutoSet& a);          // la columna de bor
 std::string check_palette(const std::vector<Image>& imgs, const std::vector<Rgb>& pal);
 std::vector<Image> preview_map_frames(const TilePack& p, uint64_t seed, int mw = 24, int mh = 16);   // animación del agua
 Image wall_sheet(const WallPieces& w);
+// Texto pequeño (fuente 3x5, mayúsculas sin tildes) para hojas etiquetadas
+void draw_text(Image& im, int x, int y, const std::string& text, int scale, const Rgb& color);
+int text_width(const std::string& text, int scale);
+std::string text_fold(const std::string& utf8);   // quita tildes y pasa a mayúsculas ASCII
+// Vías: 16 piezas (máscara de vecinos N=1,E=2,S=4,W=8) de una receta con generador "rails".
+RailSet build_rails(const TileCatalog& cat, const std::string& recipe_id, const Json& overrides, uint64_t seed, int px);
+std::string check_rails_edges(const RailSet& r);
 Image autoset_sheet(const AutoSet& a, int scale);
 
 }  // namespace pm

@@ -65,14 +65,16 @@ void usage() {
       "      catalog validate                                                   (construye y renderiza todo a 16/32/64 px)\n"
       "      catalog export <dir> [--variants N] [--dirs N] [--size PX] [--view V]\n"
       "      (todas aceptan --catalog DIR; por defecto $PIXMOTOR_CATALOG o ./catalog)\n"
-      "  pixmotor-cli tiles list|render|autotile|wall|biome|preview-map|validate|ramps ...   (tiles y biomas; ver catalog/README.md)\n"
+      "  pixmotor-cli tiles list|render|autotile|wall|biome|preview-map|validate|ramps|entries ...   (tiles y biomas; ver catalog/README.md)\n"
       "      tiles render <receta> [--size 16|32|64] [--state nuevo|gastado|musgoso|ruinas] [--seed S] [--param K=V] [--scale N] [--gif] --out F.png\n"
       "      tiles autotile <A> <B|none> [--style grass|curb|shore|dark|shadow|rim] [--trim-ramp R] [--mode blob47|corners16] [--spec JSON]\n"
       "                     [--size N] [--scale N] --out atlas.png [--tres F.tres] [--res-path res://tiles/]\n"
       "      tiles wall <receta> [--height 1..3] [--size N] [--scale N] --out hoja.png\n"
       "      tiles biome <bioma> [--state S] [--size N] [--seed S] --out DIR      (atlas PNG + TileSet .tres + JSON)\n"
       "      tiles preview-map <bioma> [--state S] [--size N] [--seed S] [--scale N] [--gif] --out F.png\n"
-      "      tiles validate                                                  (todo a 16/32/64 px y 4 estados)\n\n"
+      "      tiles entries list [--category C] | info <id> | render <id> [--size N] [--seed S] [--param K=V] [--gif] --out F.png\n"
+      "      tiles entries sheet <categoría|all> [--size 16|32] [--scale N] [--cols N] [--seed S] --out hoja.png   (muestras 2x2 etiquetadas)\n"
+      "      tiles validate [--jobs N]                                       (recetas, entradas y biomas a 16/32/64 px; hilos en nativo)\n\n"
       "Opciones de render/preview/variants:\n"
       "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default|icon  --icon  --roll DEG  --seed S\n"
       "  --anim a,b|all  --frames ANIM=N (repetible)  --param K=V (repetible)  --mirror  --jobs N  --ss N\n"
@@ -657,6 +659,79 @@ Json overrides_from(const Args& a) {
   return ov;
 }
 
+// tiles entries list|info|sheet|render
+int cmd_tile_entries(const Args& a, TileCatalog& cat) {
+  if (a.pos.size() < 2) die("tiles entries espera un subcomando: list, info, sheet, render");
+  const std::string sub = a.pos[1];
+  const std::string arg = a.pos.size() > 2 ? a.pos[2] : "";
+  const int px = has(a, "--size") ? (int)to_long(opt(a, "--size"), "--size") : 16;
+  const uint64_t seed = has(a, "--seed") ? to_seed(opt(a, "--seed")) : 1;
+  const int scale = has(a, "--scale") ? (int)to_long(opt(a, "--scale"), "--scale") : 0;
+  if (!cat.load_issues.empty())
+    std::fprintf(stderr, "aviso: %zu errores de carga en entradas de tile (ejecuta 'tiles validate' para verlos)\n", cat.load_issues.size());
+  if (sub == "list") {
+    const Json l = cat.entries_list_json(opt(a, "--category"), true);
+    for (const Json& e : l.items())
+      std::printf("  %-38s %-8s %-8s %-22s %s%s\n", e.get("id").str().c_str(), e.get("kind").str().c_str(), e.get("type").str().c_str(), e.get("category").str().c_str(),
+                  e.get("label_es").str().c_str(), e.has("error") ? "  [ERROR]" : "");
+    std::printf("%zu entradas\n", l.size());
+    return 0;
+  }
+  if (arg.empty()) die("tiles entries " + sub + " espera un argumento (" + std::string(sub == "sheet" ? "categoría" : "id de entrada") + ")");
+  if (sub == "info") {
+    std::printf("%s\n", cat.entry_info(arg).dump(1).c_str());
+    return 0;
+  }
+  if (sub == "sheet") {
+    if (!has(a, "--out")) die("falta --out");
+    if (px != 16 && px != 32) die("tiles entries sheet admite --size 16 o 32");
+    const double t0 = now();
+    const int sc = scale ? scale : (px == 16 ? 3 : 2);
+    const Image sh = cat.entries_sheet(arg == "all" ? "" : arg, px, seed, sc, has(a, "--cols") ? (int)to_long(opt(a, "--cols"), "--cols") : 0);
+    ensure_dir(dir_of(opt(a, "--out")));
+    write_png_image(opt(a, "--out"), sh);
+    std::printf("hoja de '%s' a %d px (%dx%d) en %.0f ms -> %s\n", arg.c_str(), px, sh.w, sh.h, (now() - t0) * 1000, opt(a, "--out").c_str());
+    return 0;
+  }
+  if (sub == "render") {
+    if (!has(a, "--out")) die("falta --out");
+    Json ov = Json::object();
+    for (const std::string& kv : a.params) {
+      const size_t p = kv.find('=');
+      if (p == std::string::npos) die("--param espera K=V");
+      ov.set(kv.substr(0, p), auto_value(kv.substr(p + 1)));
+    }
+    const double t0 = now();
+    const EntryBuild b = cat.entry_build(arg, ov, seed, px);
+    const int sc = scale ? scale : (px == 16 ? 8 : (px == 32 ? 4 : 2));
+    ensure_dir(dir_of(opt(a, "--out")));
+    if (b.type == "tile") {
+      std::vector<Image> items;
+      items.push_back(cat.entry_swatch(b));
+      Image m;
+      m.w = m.h = px * 3;
+      m.rgba.assign((size_t)m.w * (size_t)m.h * 4, 0);
+      for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++) blit_over(m, b.tile.frames[0], x * px, y * px);
+      items[0] = m;
+      for (const Image& f : b.tile.frames) items.push_back(f);
+      write_png_image(opt(a, "--out"), tile_sheet(items, std::min<int>(4, (int)items.size()), std::max(1, sc / 2), 4));
+      if (flag(a, "--gif") && b.tile.frames.size() > 1) {
+        std::vector<Image> up;
+        for (const Image& f : b.tile.frames) up.push_back(upscale(f, sc));
+        const auto gif = encode_gif(up, std::max(1, (int)std::lround(100.0 / std::max(1.0, b.tile.fps))));
+        write_file(opt(a, "--out") + ".gif", gif.data(), gif.size());
+      }
+    } else if (b.type == "wall" || b.type == "feature") {
+      write_png_image(opt(a, "--out"), upscale(wall_sheet(b.wall), std::max(1, sc / 2)));
+    } else {
+      write_png_image(opt(a, "--out"), tile_sheet({cat.entry_swatch(b)}, 1, std::max(1, sc / 2), 4));
+    }
+    std::printf("%s (%s) a %d px, semilla %llu: %zu colores, %.0f ms -> %s\n", arg.c_str(), b.type.c_str(), px, (unsigned long long)seed, b.palette.size(), (now() - t0) * 1000, opt(a, "--out").c_str());
+    return 0;
+  }
+  die("subcomando de tiles entries desconocido: " + sub);
+}
+
 int cmd_tiles(const Args& a) {
   if (a.pos.empty()) die("tiles espera un subcomando: list, render, autotile, wall, biome, preview-map, validate, ramps");
   const std::string sub = a.pos[0];
@@ -678,11 +753,14 @@ int cmd_tiles(const Args& a) {
     return 0;
   }
   TileCatalog cat = load_tiles(a);
+  if (has(a, "--jobs")) cat.jobs = (int)to_long(opt(a, "--jobs"), "--jobs");
+  if (sub == "entries") return cmd_tile_entries(a, cat);
   if (sub == "list") {
     std::printf("recetas de tile:\n");
     const Json listing = cat.list_json(opt(a, "--category"));
     for (const Json& e : listing.items())
       std::printf("  %-28s %-6s %-22s %s\n", e.get("id").str().c_str(), e.get("kind").str().c_str(), e.get("category").str().c_str(), e.get("label_es").str().c_str());
+    std::printf("entradas de tile: %zu (tiles entries list)\n", cat.entry_order.size());
     std::printf("biomas:\n");
     for (const auto& id : cat.biome_order) std::printf("  %-16s %s\n", id.c_str(), cat.biome(id).label_es.c_str());
     return 0;
@@ -690,8 +768,8 @@ int cmd_tiles(const Args& a) {
   if (sub == "validate") {
     int errors = 0;
     const Json rep = cat.validate(&errors);
-    std::printf("tiles validate: %lld recetas, %lld biomas, %lld construcciones en %.1fs: %d errores, %lld avisos\n", (long long)rep.get("recipes").as_int(),
-                (long long)rep.get("biomes").as_int(), (long long)rep.get("builds").as_int(), rep.get("seconds").num(), errors, (long long)rep.get("warnings").as_int());
+    std::printf("tiles validate: %lld recetas, %lld entradas, %lld biomas, %lld construcciones en %.1fs: %d errores, %lld avisos\n", (long long)rep.get("recipes").as_int(),
+                (long long)rep.get("entries").as_int(), (long long)rep.get("biomes").as_int(), (long long)rep.get("builds").as_int(), rep.get("seconds").num(), errors, (long long)rep.get("warnings").as_int());
     const Json issues = rep.get("issues");
     for (const Json& i : issues.items())
       std::printf("  [%s] %s: %s\n", i.get("severity").str().c_str(), i.get("where").str().c_str(), i.get("message").str().c_str());
