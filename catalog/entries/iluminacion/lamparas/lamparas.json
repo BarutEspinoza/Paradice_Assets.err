@@ -1,0 +1,96 @@
+[
+ {
+  "id": "lit_oil_clay",
+  "recipe": "light.oil_lamp",
+  "label_es": "Lámpara de aceite de barro",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "flame_size": 0.15
+  }
+ },
+ {
+  "id": "lit_oil_hurricane",
+  "recipe": "light.oil_lamp",
+  "label_es": "Quinqué de cristal",
+  "tags": [],
+  "params": {
+   "style": "hurricane",
+   "metal": "iron",
+   "flame_size": 1.2
+  },
+  "variation": {
+   "flame_size": 0.15
+  }
+ },
+ {
+  "id": "lit_oil_brass",
+  "recipe": "light.oil_lamp",
+  "label_es": "Lámpara de latón",
+  "tags": [],
+  "params": {
+   "style": "brass",
+   "metal": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_oil_hurricane_out",
+  "recipe": "light.oil_lamp",
+  "label_es": "Quinqué apagado",
+  "tags": [],
+  "params": {
+   "style": "hurricane",
+   "lit": false,
+   "age": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_modern_floor",
+  "recipe": "light.lamp_modern",
+  "label_es": "Lámpara de pie",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "shade": 0.3
+  }
+ },
+ {
+  "id": "lit_modern_table",
+  "recipe": "light.lamp_modern",
+  "label_es": "Lámpara de mesa",
+  "tags": [],
+  "params": {
+   "style": "table",
+   "shade": "cloth_ochre",
+   "metal": "gold"
+  },
+  "variation": {
+   "shade": 0.3
+  }
+ },
+ {
+  "id": "lit_modern_desk",
+  "recipe": "light.lamp_modern",
+  "label_es": "Flexo de escritorio",
+  "tags": [],
+  "params": {
+   "style": "desk",
+   "shade": "cloth_green",
+   "metal": "iron"
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_modern_floor_off",
+  "recipe": "light.lamp_modern",
+  "label_es": "Lámpara de pie apagada",
+  "tags": [],
+  "params": {
+   "lit": false
+  },
+  "variation": {}
+ }
+]

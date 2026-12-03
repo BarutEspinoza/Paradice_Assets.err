@@ -1,0 +1,466 @@
+{
+ "id": "weapon.warhead",
+ "label_es": "Martillo y hacha de guerra",
+ "category": "armas/cuerpo_a_cuerpo",
+ "tags": [
+  "arma"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del mango",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "head",
+   "label_es": "Tamaño de la cabeza",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "warhammer",
+   "group": "forma",
+   "options": [
+    {
+     "id": "warhammer",
+     "label_es": "Martillo de guerra"
+    },
+    {
+     "id": "maul",
+     "label_es": "Mazo pesado"
+    },
+    {
+     "id": "battleaxe",
+     "label_es": "Hacha de batalla"
+    },
+    {
+     "id": "doubleaxe",
+     "label_es": "Hacha doble"
+    },
+    {
+     "id": "hatchet",
+     "label_es": "Hachuela"
+    }
+   ]
+  },
+  {
+   "id": "mat",
+   "label_es": "Cabeza",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "stone",
+     "label_es": "Obsidiana"
+    },
+    {
+     "id": "glass",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Arcano"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "label_es": "Agarre",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Verde azulado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Herrajes",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "Ls": "0.32*length",
+  "HS": "0.05*head"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls",
+    0
+   ],
+   "to": [
+    0,
+    "Ls",
+    0
+   ],
+   "radius": 0.021,
+   "material": "woodm",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls",
+    0
+   ],
+   "to": [
+    0,
+    "-Ls*0.3",
+    0
+   ],
+   "radius": 0.026,
+   "material": "wrap",
+   "bone": "it"
+  },
+  {
+   "id": "headb",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    "HS*1.7",
+    "HS*1.3",
+    "HS*1.3"
+   ],
+   "material": "hm",
+   "if": "kind!='maul'",
+   "bone": "it"
+  },
+  {
+   "id": "faceb",
+   "shape": "box",
+   "pos": [
+    "HS*1.1",
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    0.02,
+    "HS*1.7",
+    "HS*1.5"
+   ],
+   "material": "trim",
+   "if": "kind=='warhammer'",
+   "bone": "it"
+  },
+  {
+   "id": "beak",
+   "shape": "cone",
+   "from": [
+    -0.05,
+    "Ls-0.03",
+    0
+   ],
+   "to": [
+    "-HS*2.8",
+    "Ls-0.06",
+    0
+   ],
+   "radius": "HS*0.5",
+   "material": "hm",
+   "if": "kind=='warhammer'",
+   "bone": "it"
+  },
+  {
+   "id": "topsp",
+   "shape": "cone",
+   "from": [
+    0,
+    "Ls+0.02",
+    0
+   ],
+   "to": [
+    0,
+    "Ls+0.11",
+    0
+   ],
+   "radius": 0.02,
+   "material": "hm",
+   "if": "kind=='warhammer'",
+   "bone": "it"
+  },
+  {
+   "id": "mauls",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    "HS*3.2",
+    "HS*2.2",
+    "HS*2.2"
+   ],
+   "material": "hm",
+   "if": "kind=='maul'",
+   "bone": "it"
+  },
+  {
+   "id": "maulband",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    "HS*3.4",
+    "HS*0.5",
+    "HS*2.3"
+   ],
+   "material": "trim",
+   "if": "kind=='maul'",
+   "bone": "it"
+  },
+  {
+   "id": "axeblade",
+   "shape": "box",
+   "pos": [
+    "HS*1.1",
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    "HS*1.3",
+    "HS*3.4",
+    0.014
+   ],
+   "material": "hm",
+   "if": "kind!='warhammer'&&kind!='maul'",
+   "bone": "it"
+  },
+  {
+   "id": "axeb2",
+   "shape": "box",
+   "pos": [
+    "-HS*1.1",
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    "HS*1.3",
+    "HS*3.4",
+    0.014
+   ],
+   "material": "hm",
+   "if": "kind=='doubleaxe'",
+   "bone": "it"
+  },
+  {
+   "id": "axecore",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls-0.03",
+    0
+   ],
+   "size": [
+    "HS*1.0",
+    "HS*2.0",
+    0.04
+   ],
+   "material": "trim",
+   "if": "kind!='warhammer'&&kind!='maul'",
+   "bone": "it"
+  },
+  {
+   "id": "axetop",
+   "shape": "cone",
+   "from": [
+    0,
+    "Ls",
+    0
+   ],
+   "to": [
+    0,
+    "Ls+0.08",
+    0
+   ],
+   "radius": 0.018,
+   "material": "hm",
+   "if": "kind=='battleaxe'||kind=='doubleaxe'",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$mat"
+  },
+  "wrap": {
+   "ramp": "$wrap"
+  },
+  "trim": {
+   "ramp": "$trim"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

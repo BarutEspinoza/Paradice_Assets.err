@@ -1,0 +1,98 @@
+[
+ {
+  "id": "cnt_sack_grain",
+  "recipe": "container.sack",
+  "label_es": "Saco de grano",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "fill": 0.15
+  }
+ },
+ {
+  "id": "cnt_sack_flour",
+  "recipe": "container.sack",
+  "label_es": "Saco de harina",
+  "tags": [],
+  "params": {
+   "cloth": "white",
+   "fill": 1.15
+  },
+  "variation": {
+   "fill": 0.1
+  }
+ },
+ {
+  "id": "cnt_sack_potatoes",
+  "recipe": "container.sack",
+  "label_es": "Saco abierto de patatas",
+  "tags": [],
+  "params": {
+   "kind": "open",
+   "items": "pants_brown",
+   "cloth": "cloth_linen"
+  },
+  "variation": {
+   "fill": 0.1
+  }
+ },
+ {
+  "id": "cnt_sack_coins",
+  "recipe": "container.sack",
+  "label_es": "Saco abierto de monedas",
+  "tags": [],
+  "params": {
+   "kind": "open",
+   "items": "gold",
+   "fill": 0.7
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_sack_pile",
+  "recipe": "container.sack",
+  "label_es": "Pila de sacos",
+  "tags": [],
+  "params": {
+   "pile": 3,
+   "fill": 1.0
+  },
+  "variation": {
+   "pile": 1
+  }
+ },
+ {
+  "id": "cnt_pouch_leather",
+  "recipe": "container.pouch",
+  "label_es": "Bolsa de cuero",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2
+  }
+ },
+ {
+  "id": "cnt_pouch_coins",
+  "recipe": "container.pouch",
+  "label_es": "Bolsa de monedas",
+  "tags": [],
+  "params": {
+   "coins": true,
+   "cloth": "cloth_red",
+   "size": 1.1
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_pouch_strap",
+  "recipe": "container.pouch",
+  "label_es": "Zurrón con correa",
+  "tags": [],
+  "params": {
+   "strap": true,
+   "size": 1.3,
+   "cloth": "cloth_green"
+  },
+  "variation": {}
+ }
+]

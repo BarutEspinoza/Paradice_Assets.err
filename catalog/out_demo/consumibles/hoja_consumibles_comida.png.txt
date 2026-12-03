@@ -1,0 +1,52 @@
+0	con_bread_loaf	Hogaza de pan
+1	con_bread_baguette	Baguette
+2	con_bread_roll	Panecillo
+3	con_bread_slice	Rebanada de pan
+4	con_bread_rye	Pan de centeno
+5	con_cheese_wheel	Rueda de queso
+6	con_cheese_wedge	Cuña de queso
+7	con_cheese_block	Bloque de queso crema
+8	con_cheese_aged	Queso curado
+9	con_meat_drumstick	Muslo asado
+10	con_meat_steak	Filete
+11	con_meat_ham	Jamón curado
+12	con_meat_sausage	Salchichas
+13	con_fish_trout	Trucha
+14	con_fish_salmon	Salmón
+15	con_fish_blue	Pez azul
+16	con_fish_silver	Sardina plateada
+17	con_fish_roast	Pescado asado
+18	con_fruit_apple	Manzana roja
+19	con_fruit_greenapple	Manzana verde
+20	con_fruit_pear	Pera
+21	con_fruit_orange	Naranja
+22	con_fruit_lemon	Limón
+23	con_fruit_cherries	Cerezas
+24	con_fruit_banana	Plátano
+25	con_fruit_grapes	Racimo de uvas
+26	con_fruit_greengrapes	Uvas verdes
+27	con_veg_carrot	Zanahoria
+28	con_veg_tomato	Tomate
+29	con_veg_potato	Patata
+30	con_veg_eggplant	Berenjena
+31	con_veg_corn	Mazorca de maíz
+32	con_veg_pumpkin	Calabaza
+33	con_veg_cabbage	Repollo
+34	con_mush_amanita	Seta roja moteada
+35	con_mush_brown	Seta parda
+36	con_mush_parasol	Seta parasol
+37	con_mush_violet	Seta violeta
+38	con_cake_simple	Pastel de vainilla
+39	con_cake_choco	Pastel de chocolate
+40	con_cake_birthday	Pastel de cumpleaños
+41	con_cake_wedding	Pastel de boda
+42	con_cake_caramel	Tarta de caramelo
+43	con_pie_cherry	Tarta de cereza
+44	con_pie_apple	Tarta de manzana
+45	con_pie_berry	Tarta de arándanos
+46	con_pie_pumpkin	Tarta de calabaza
+47	con_bowl_soup	Sopa de verduras
+48	con_bowl_stew	Estofado de carne
+49	con_bowl_porridge	Gachas
+50	con_bowl_tomato	Sopa de tomate
+51	con_bowl_salad	Ensalada

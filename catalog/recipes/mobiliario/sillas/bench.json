@@ -1,0 +1,393 @@
+{
+ "id": "furniture.bench",
+ "label_es": "Banco",
+ "tags": [
+  "banco",
+  "asiento"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "plank",
+     "label_es": "De tablones"
+    },
+    {
+     "id": "log",
+     "label_es": "De tronco"
+    },
+    {
+     "id": "pew",
+     "label_es": "Banco de iglesia"
+    },
+    {
+     "id": "park",
+     "label_es": "De parque"
+    }
+   ],
+   "default": "plank",
+   "group": "forma"
+  },
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "min": 0.6,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "L": "0.25*length",
+  "sh": "style=='pew' ? 0.1 : 0.11"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "p_seat",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh",
+    0
+   ],
+   "size": [
+    "L",
+    0.02,
+    0.085
+   ],
+   "if": "style=='plank'"
+  },
+  {
+   "id": "p_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L-0.04",
+    "sh*0.5",
+    0
+   ],
+   "size": [
+    0.016,
+    "sh*0.5",
+    0.07
+   ],
+   "mirror": "x",
+   "if": "style=='plank'"
+  },
+  {
+   "id": "p_brace",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh*0.4",
+    0
+   ],
+   "size": [
+    "L-0.05",
+    0.012,
+    0.012
+   ],
+   "if": "style=='plank'"
+  },
+  {
+   "id": "l_log",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "bark",
+   "from": [
+    "-L",
+    "sh*0.9",
+    0
+   ],
+   "to": [
+    "L",
+    "sh*0.9",
+    0
+   ],
+   "radius": 0.075,
+   "if": "style=='log'"
+  },
+  {
+   "id": "l_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    "-L",
+    "sh*0.9",
+    -0.01
+   ],
+   "to": [
+    "L",
+    "sh*0.9+0.02",
+    0.0
+   ],
+   "radius": 0.062,
+   "if": "style=='log' && px>=32"
+  },
+  {
+   "id": "l_stub",
+   "bone": "root",
+   "shape": "box",
+   "material": "bark",
+   "pos": [
+    "L*0.75",
+    "sh*0.3",
+    0
+   ],
+   "size": [
+    0.04,
+    "sh*0.3",
+    0.05
+   ],
+   "mirror": "x",
+   "if": "style=='log'"
+  },
+  {
+   "id": "w_seat",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh",
+    0.01
+   ],
+   "size": [
+    "L",
+    0.018,
+    0.1
+   ],
+   "if": "style=='pew'"
+  },
+  {
+   "id": "w_end",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L+0.01",
+    "sh*1.5",
+    0
+   ],
+   "size": [
+    0.02,
+    "sh*1.5",
+    0.12
+   ],
+   "mirror": "x",
+   "if": "style=='pew'"
+  },
+  {
+   "id": "w_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh*2.1",
+    -0.1
+   ],
+   "size": [
+    "L",
+    0.1,
+    0.016
+   ],
+   "if": "style=='pew'"
+  },
+  {
+   "id": "w_rail",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "sh*3.2",
+    -0.1
+   ],
+   "size": [
+    "L+0.01",
+    0.016,
+    0.02
+   ],
+   "if": "style=='pew'"
+  },
+  {
+   "id": "k_slat_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh+0.005",
+    "0.045*(k-1)"
+   ],
+   "size": [
+    "L",
+    0.011,
+    0.02
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='park'"
+  },
+  {
+   "id": "k_back_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh+0.07+0.04*k",
+    -0.085
+   ],
+   "size": [
+    "L",
+    0.014,
+    0.01
+   ],
+   "repeat": 2,
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "as": "k",
+   "if": "style=='park'"
+  },
+  {
+   "id": "k_end",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "L-0.01",
+    "sh*0.5",
+    0
+   ],
+   "size": [
+    0.012,
+    "sh*0.5",
+    0.09
+   ],
+   "mirror": "x",
+   "if": "style=='park'"
+  },
+  {
+   "id": "k_arm",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "L-0.01",
+    "sh+0.06",
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.085
+   ],
+   "mirror": "x",
+   "if": "style=='park'"
+  },
+  {
+   "id": "k_backpost",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "L-0.01",
+    "sh+0.08",
+    -0.085
+   ],
+   "size": [
+    0.012,
+    0.08,
+    0.012
+   ],
+   "mirror": "x",
+   "if": "style=='park'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "bark": {
+   "ramp": "bark"
+  },
+  "metal": {
+   "ramp": "$metal"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/sillas"
+}

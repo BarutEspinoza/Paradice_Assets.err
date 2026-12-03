@@ -1,0 +1,84 @@
+[
+ {
+  "id": "dec_flag_red",
+  "recipe": "deco.flag",
+  "label_es": "Bandera roja",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "cloth": 0.3
+  }
+ },
+ {
+  "id": "dec_flag_cross",
+  "recipe": "deco.flag",
+  "label_es": "Bandera de cruz",
+  "tags": [],
+  "params": {
+   "pattern": "cross",
+   "cloth": "cloth_blue",
+   "accent": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_pennant",
+  "recipe": "deco.flag",
+  "label_es": "Banderín triangular",
+  "tags": [],
+  "params": {
+   "style": "pennant",
+   "cloth": "cloth_ochre",
+   "pattern": "stripe",
+   "height": 0.8
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_flag_swallow",
+  "recipe": "deco.flag",
+  "label_es": "Bandera de cola de golondrina",
+  "tags": [],
+  "params": {
+   "style": "swallow",
+   "pattern": "emblem",
+   "cloth": "cloth_green"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_banner_blue",
+  "recipe": "deco.banner",
+  "label_es": "Estandarte azul con emblema",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "cloth": 0.3
+  }
+ },
+ {
+  "id": "dec_banner_war",
+  "recipe": "deco.banner",
+  "label_es": "Estandarte de guerra",
+  "tags": [],
+  "params": {
+   "style": "standard",
+   "cloth": "cloth_red",
+   "pattern": "stripe",
+   "wind": 1.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_tapestry",
+  "recipe": "deco.banner",
+  "label_es": "Tapiz en bastidor",
+  "tags": [],
+  "params": {
+   "style": "tapestry",
+   "cloth": "cloth_purple",
+   "pattern": "diamond"
+  },
+  "variation": {}
+ }
+]

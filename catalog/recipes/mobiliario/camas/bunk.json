@@ -1,0 +1,267 @@
+{
+ "id": "furniture.bunk",
+ "label_es": "Litera",
+ "tags": [
+  "litera",
+  "cama"
+ ],
+ "params": [
+  {
+   "id": "frame",
+   "label_es": "Estructura",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    }
+   ],
+   "default": "wood",
+   "group": "forma"
+  },
+  {
+   "id": "blanket",
+   "label_es": "Manta",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_green",
+   "group": "material"
+  },
+  {
+   "id": "sheet",
+   "label_es": "Sábana",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "w": "0.14",
+  "L": "0.28"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "post",
+   "bone": "root",
+   "shape": "box",
+   "material": "fr",
+   "pos": [
+    "w+0.01",
+    0.24,
+    "L"
+   ],
+   "size": [
+    0.016,
+    0.24,
+    0.016
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "post_h",
+   "bone": "root",
+   "shape": "box",
+   "material": "fr",
+   "pos": [
+    "w+0.01",
+    0.24,
+    "-L"
+   ],
+   "size": [
+    0.016,
+    0.24,
+    0.016
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "rail_low",
+   "bone": "root",
+   "shape": "box",
+   "material": "fr",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    "w",
+    0.016,
+    "L"
+   ]
+  },
+  {
+   "id": "rail_up",
+   "bone": "root",
+   "shape": "box",
+   "material": "fr",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "size": [
+    "w",
+    0.016,
+    "L"
+   ]
+  },
+  {
+   "id": "mat_low",
+   "bone": "root",
+   "shape": "box",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "size": [
+    "w-0.012",
+    0.026,
+    "L-0.012"
+   ]
+  },
+  {
+   "id": "mat_up",
+   "bone": "root",
+   "shape": "box",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.33,
+    0
+   ],
+   "size": [
+    "w-0.012",
+    0.026,
+    "L-0.012"
+   ]
+  },
+  {
+   "id": "blanket_low",
+   "bone": "root",
+   "shape": "box",
+   "material": "blanket",
+   "pos": [
+    0,
+    0.15,
+    "L*0.2"
+   ],
+   "size": [
+    "w-0.004",
+    0.022,
+    "L*0.65"
+   ]
+  },
+  {
+   "id": "blanket_up",
+   "bone": "root",
+   "shape": "box",
+   "material": "blanket",
+   "pos": [
+    0,
+    0.35,
+    "L*0.2"
+   ],
+   "size": [
+    "w-0.004",
+    0.022,
+    "L*0.65"
+   ]
+  },
+  {
+   "id": "pillow_low",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.17,
+    "-L+0.07"
+   ],
+   "size": [
+    "w*0.7",
+    0.02,
+    0.05
+   ]
+  },
+  {
+   "id": "pillow_up",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.37,
+    "-L+0.07"
+   ],
+   "size": [
+    "w*0.7",
+    0.02,
+    0.05
+   ]
+  },
+  {
+   "id": "guard",
+   "bone": "root",
+   "shape": "box",
+   "material": "fr",
+   "pos": [
+    "w+0.002",
+    0.38,
+    0
+   ],
+   "size": [
+    0.008,
+    0.04,
+    "L*0.8"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "rung_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "fr",
+   "pos": [
+    "w+0.014",
+    "0.06+0.1*k",
+    "L*0.55"
+   ],
+   "size": [
+    0.008,
+    0.012,
+    0.04
+   ],
+   "repeat": 3,
+   "as": "k"
+  }
+ ],
+ "materials": {
+  "fr": {
+   "ramp": "$frame"
+  },
+  "blanket": {
+   "ramp": "$blanket"
+  },
+  "sheet": {
+   "ramp": "$sheet"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/camas"
+}

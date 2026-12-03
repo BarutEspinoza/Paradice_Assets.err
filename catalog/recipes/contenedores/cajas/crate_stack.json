@@ -1,0 +1,253 @@
+{
+ "id": "container.crate_stack",
+ "label_es": "Pila de cajas",
+ "tags": [
+  "cajas",
+  "pila"
+ ],
+ "params": [
+  {
+   "id": "layout",
+   "label_es": "Disposición",
+   "type": "enum",
+   "options": [
+    {
+     "id": "tower",
+     "label_es": "Torre"
+    },
+    {
+     "id": "pyramid",
+     "label_es": "Pirámide"
+    },
+    {
+     "id": "row",
+     "label_es": "Hilera"
+    }
+   ],
+   "default": "tower",
+   "group": "forma"
+  },
+  {
+   "id": "count",
+   "label_es": "Cajas",
+   "type": "int",
+   "min": 2,
+   "max": 4,
+   "step": 1,
+   "default": 3,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood_light",
+   "group": "material"
+  },
+  {
+   "id": "tilt",
+   "label_es": "Desorden",
+   "type": "float",
+   "min": 0,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "t_box_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "0.01*tilt*(k%2-0.5)",
+    "0.09+0.18*k",
+    "0.01*tilt*(k%2)"
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "repeat": "count",
+   "as": "k",
+   "if": "layout=='tower'",
+   "jitter": {
+    "rot": 6,
+    "pos": 0.01
+   },
+   "round": 0.005
+  },
+  {
+   "id": "t_band_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "0.01*tilt*(k%2-0.5)",
+    "0.09+0.18*k",
+    "0.01*tilt*(k%2)+0.092"
+   ],
+   "size": [
+    0.07,
+    0.02,
+    0.004
+   ],
+   "repeat": "count",
+   "as": "k",
+   "if": "layout=='tower'"
+  },
+  {
+   "id": "p_bot_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "-0.1+0.2*k",
+    0.09,
+    0
+   ],
+   "size": [
+    0.092,
+    0.09,
+    0.09
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "layout=='pyramid'",
+   "jitter": {
+    "rot": 5,
+    "pos": 0.008
+   },
+   "round": 0.005
+  },
+  {
+   "id": "p_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.27,
+    0
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.09
+   ],
+   "rot": [
+    0,
+    "tilt*8",
+    0
+   ],
+   "if": "layout=='pyramid'",
+   "round": 0.005
+  },
+  {
+   "id": "p_band_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "-0.1+0.2*k",
+    0.09,
+    0.093
+   ],
+   "size": [
+    0.07,
+    0.02,
+    0.004
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "layout=='pyramid'"
+  },
+  {
+   "id": "r_box_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "(k-(count-1)/2)*0.2",
+    0.09,
+    "0.02*tilt*(k%2)"
+   ],
+   "size": [
+    0.092,
+    0.09,
+    0.09
+   ],
+   "repeat": "count",
+   "as": "k",
+   "if": "layout=='row'",
+   "jitter": {
+    "rot": 8
+   },
+   "round": 0.005
+  },
+  {
+   "id": "r_band_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "(k-(count-1)/2)*0.2",
+    0.09,
+    "0.02*tilt*(k%2)+0.093"
+   ],
+   "size": [
+    0.07,
+    0.02,
+    0.004
+   ],
+   "repeat": "count",
+   "as": "k",
+   "if": "layout=='row'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "bark"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 2,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  }
+ ],
+ "category": "contenedores/cajas"
+}

@@ -1,0 +1,447 @@
+{
+ "id": "deco.scarecrow",
+ "label_es": "Espantapájaros",
+ "tags": [
+  "espantapájaros",
+  "granja",
+  "decoración"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "classic",
+     "label_es": "Clásico con sombrero"
+    },
+    {
+     "id": "pumpkin",
+     "label_es": "Cabeza de calabaza"
+    },
+    {
+     "id": "ragged",
+     "label_es": "Andrajoso"
+    }
+   ],
+   "default": "classic",
+   "group": "forma"
+  },
+  {
+   "id": "shirt",
+   "label_es": "Camisa",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "patch",
+   "label_es": "Parche",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "crow",
+   "label_es": "Con cuervo",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "arms": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.38,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.5,
+    0
+   ],
+   "radius": 0.018
+  },
+  {
+   "id": "arms",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    -0.2,
+    0.38,
+    0
+   ],
+   "to": [
+    0.2,
+    0.38,
+    0
+   ],
+   "radius": 0.016
+  },
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "shirtm",
+   "pos": [
+    0,
+    0.32,
+    0
+   ],
+   "size": [
+    0.075,
+    0.12,
+    0.055
+   ]
+  },
+  {
+   "id": "belly",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "straw",
+   "pos": [
+    0,
+    0.22,
+    0.0
+   ],
+   "size": [
+    0.065,
+    0.06,
+    0.05
+   ]
+  },
+  {
+   "id": "sleeve",
+   "bone": "arms",
+   "shape": "capsule",
+   "material": "shirtm",
+   "from": [
+    0.07,
+    0,
+    0
+   ],
+   "to": [
+    0.2,
+    -0.01,
+    0
+   ],
+   "radius": 0.03,
+   "mirror": "x"
+  },
+  {
+   "id": "hand",
+   "bone": "arms",
+   "shape": "ellipsoid",
+   "material": "straw",
+   "pos": [
+    0.215,
+    -0.01,
+    0
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.025
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "patch_r",
+   "bone": "root",
+   "shape": "box",
+   "material": "patchm",
+   "pos": [
+    0.03,
+    0.33,
+    0.054
+   ],
+   "size": [
+    0.02,
+    0.025,
+    0.004
+   ],
+   "if": "style!='pumpkin'"
+  },
+  {
+   "id": "head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "sack",
+   "pos": [
+    0,
+    0.47,
+    0
+   ],
+   "size": [
+    0.055,
+    0.055,
+    0.055
+   ],
+   "if": "style!='pumpkin'"
+  },
+  {
+   "id": "p_head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "orange",
+   "pos": [
+    0,
+    0.47,
+    0
+   ],
+   "size": [
+    0.07,
+    0.06,
+    0.07
+   ],
+   "if": "style=='pumpkin'"
+  },
+  {
+   "id": "p_eye",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0.025,
+    0.48,
+    0.065
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.006
+   ],
+   "mirror": "x",
+   "if": "style=='pumpkin'"
+  },
+  {
+   "id": "p_mouth",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0,
+    0.45,
+    0.068
+   ],
+   "size": [
+    0.03,
+    0.008,
+    0.006
+   ],
+   "if": "style=='pumpkin'"
+  },
+  {
+   "id": "eye",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0.02,
+    0.48,
+    0.052
+   ],
+   "size": [
+    0.008,
+    0.008,
+    0.006
+   ],
+   "mirror": "x",
+   "if": "style!='pumpkin'"
+  },
+  {
+   "id": "hat",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "hatc",
+   "from": [
+    0,
+    0.505,
+    0
+   ],
+   "to": [
+    0,
+    0.54,
+    0
+   ],
+   "radius": 0.05,
+   "if": "style=='classic'"
+  },
+  {
+   "id": "hat_brim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "hatc",
+   "from": [
+    0,
+    0.5,
+    0
+   ],
+   "to": [
+    0,
+    0.51,
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='classic'"
+  },
+  {
+   "id": "hat_r",
+   "bone": "root",
+   "shape": "cone",
+   "material": "hatc",
+   "from": [
+    0,
+    0.51,
+    0
+   ],
+   "to": [
+    0,
+    0.6,
+    -0.02
+   ],
+   "radius": 0.05,
+   "if": "style=='ragged'"
+  },
+  {
+   "id": "straw_a",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "straw",
+   "from": [
+    0.04,
+    0.2,
+    0.0
+   ],
+   "to": [
+    0.09,
+    0.14,
+    0.02
+   ],
+   "radius": 0.01,
+   "mirror": "x"
+  },
+  {
+   "id": "crow_b",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0.2,
+    0.43,
+    0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "if": "crow"
+  },
+  {
+   "id": "crow_h",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0.2,
+    0.46,
+    0.04
+   ],
+   "size": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "if": "crow"
+  },
+  {
+   "id": "crow_beak",
+   "bone": "root",
+   "shape": "cone",
+   "material": "gold",
+   "from": [
+    0.2,
+    0.46,
+    0.055
+   ],
+   "to": [
+    0.2,
+    0.455,
+    0.085
+   ],
+   "radius": 0.008,
+   "if": "crow"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "wood"
+  },
+  "shirtm": {
+   "ramp": "$shirt"
+  },
+  "patchm": {
+   "ramp": "$patch"
+  },
+  "straw": {
+   "ramp": [
+    "#8a6a2a",
+    "#b48e3c",
+    "#d4b05a",
+    "#ecd387"
+   ]
+  },
+  "sack": {
+   "ramp": "cloth_linen"
+  },
+  "orange": {
+   "ramp": "cloth_ochre"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "hatc": {
+   "ramp": "leather"
+  },
+  "gold": {
+   "ramp": "gold"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "arms"
+    ],
+    "amp": 5,
+    "preset": "gusty"
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/jardin"
+}

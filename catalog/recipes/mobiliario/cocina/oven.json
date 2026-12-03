@@ -1,0 +1,468 @@
+{
+ "id": "kitchen.oven",
+ "label_es": "Horno",
+ "tags": [
+  "horno",
+  "cocina",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "dome",
+     "label_es": "Horno de ladrillo"
+    },
+    {
+     "id": "beehive",
+     "label_es": "Horno de barro"
+    },
+    {
+     "id": "stone",
+     "label_es": "Horno de piedra con leña"
+    }
+   ],
+   "default": "dome",
+   "group": "forma"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendido",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "fire": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.1,
+    0.1
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "d_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "brick",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.15,
+    0.08,
+    0.13
+   ],
+   "if": "style=='dome'"
+  },
+  {
+   "id": "d_dome",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "brick",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.14,
+    0.1,
+    0.12
+   ],
+   "if": "style=='dome'"
+  },
+  {
+   "id": "d_chim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "brick",
+   "from": [
+    0.0,
+    0.24,
+    -0.05
+   ],
+   "to": [
+    0.0,
+    0.42,
+    -0.05
+   ],
+   "radius": 0.03,
+   "if": "style=='dome'"
+  },
+  {
+   "id": "d_mouth",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.15,
+    0.1
+   ],
+   "size": [
+    0.06,
+    0.045,
+    0.04
+   ],
+   "if": "style=='dome'"
+  },
+  {
+   "id": "b_dome",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "clay",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.15,
+    0.17,
+    0.15
+   ],
+   "if": "style=='beehive'"
+  },
+  {
+   "id": "b_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "clay",
+   "pos": [
+    0,
+    0.27,
+    0
+   ],
+   "size": [
+    0.07,
+    0.06,
+    0.07
+   ],
+   "if": "style=='beehive'"
+  },
+  {
+   "id": "b_mouth",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.07,
+    0.14
+   ],
+   "size": [
+    0.05,
+    0.045,
+    0.04
+   ],
+   "if": "style=='beehive'"
+  },
+  {
+   "id": "b_step",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.01,
+    0.16
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.05
+   ],
+   "if": "style=='beehive'"
+  },
+  {
+   "id": "s_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.17,
+    0.12,
+    0.13
+   ],
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_arch",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.1,
+    0.13
+   ],
+   "size": [
+    0.07,
+    0.06,
+    0.02
+   ],
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_arch_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0,
+    0.16,
+    0.13
+   ],
+   "size": [
+    0.07,
+    0.04,
+    0.02
+   ],
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone2",
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "size": [
+    0.18,
+    0.012,
+    0.14
+   ],
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_chim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone2",
+   "from": [
+    0.1,
+    0.25,
+    -0.06
+   ],
+   "to": [
+    0.1,
+    0.45,
+    -0.06
+   ],
+   "radius": 0.035,
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_log_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    "-0.2-0.0",
+    "0.02+0.04*k",
+    "0.06"
+   ],
+   "to": [
+    "-0.12",
+    "0.02+0.04*k",
+    "0.06"
+   ],
+   "radius": 0.02,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='stone'",
+   "mirror": "x"
+  },
+  {
+   "id": "g1_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    0.14,
+    0.14
+   ],
+   "size": [
+    0.048,
+    0.048,
+    0.012
+   ],
+   "if": "lit && style=='dome'"
+  },
+  {
+   "id": "g1_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    0.13040000000000002,
+    0.14400000000000002
+   ],
+   "size": [
+    0.026399999999999996,
+    0.0288,
+    0.01
+   ],
+   "if": "lit && style=='dome'"
+  },
+  {
+   "id": "g2_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    0.07,
+    0.18
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.012
+   ],
+   "if": "lit && style=='beehive'"
+  },
+  {
+   "id": "g2_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    0.062000000000000006,
+    0.184
+   ],
+   "size": [
+    0.022,
+    0.024,
+    0.01
+   ],
+   "if": "lit && style=='beehive'"
+  },
+  {
+   "id": "g3_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    0.1,
+    0.15
+   ],
+   "size": [
+    0.048,
+    0.048,
+    0.012
+   ],
+   "if": "lit && style=='stone'"
+  },
+  {
+   "id": "g3_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    0.09040000000000001,
+    0.154
+   ],
+   "size": [
+    0.026399999999999996,
+    0.0288,
+    0.01
+   ],
+   "if": "lit && style=='stone'"
+  }
+ ],
+ "materials": {
+  "brick": {
+   "ramp": [
+    "#5a2a24",
+    "#84402f",
+    "#a95a3e",
+    "#c97a55"
+   ]
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "clay": {
+   "ramp": [
+    "#7a3a24",
+    "#a85434",
+    "#cc7448",
+    "#e6966a"
+   ]
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "stone2": {
+   "ramp": "stone"
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "fire"
+    ],
+    "amp": 0.1,
+    "lean": 2,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "mobiliario/cocina"
+}

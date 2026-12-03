@@ -1,0 +1,143 @@
+[
+ {
+  "id": "mob_armchair_red",
+  "recipe": "furniture.armchair",
+  "label_es": "Sillón rojo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.1,
+   "cloth": 0.4
+  }
+ },
+ {
+  "id": "mob_armchair_wing",
+  "recipe": "furniture.armchair",
+  "label_es": "Sillón orejero",
+  "tags": [],
+  "params": {
+   "back_height": 1.7,
+   "cloth": "cloth_blue",
+   "width": 1.0
+  },
+  "variation": {
+   "cloth": 0.3
+  }
+ },
+ {
+  "id": "mob_armchair_leather",
+  "recipe": "furniture.armchair",
+  "label_es": "Sillón de cuero",
+  "tags": [],
+  "params": {
+   "cloth": "cloth_ochre",
+   "wood": "wood",
+   "seat_height": 0.75
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_loveseat",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá de dos plazas",
+  "tags": [],
+  "params": {
+   "seats": 2,
+   "cloth": "cloth_purple",
+   "width": 0.9
+  },
+  "variation": {
+   "cloth": 0.4
+  }
+ },
+ {
+  "id": "mob_sofa_green",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá verde",
+  "tags": [],
+  "params": {
+   "cloth": "cloth_green",
+   "wood": "wood_light"
+  },
+  "variation": {
+   "seats": 0.0
+  }
+ },
+ {
+  "id": "mob_sofa_big",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá de tres plazas",
+  "tags": [],
+  "params": {
+   "seats": 3,
+   "cloth": "cloth_ochre"
+  },
+  "variation": {
+   "cloth": 0.5
+  }
+ },
+ {
+  "id": "mob_sofa_chesterfield",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá chesterfield",
+  "tags": [],
+  "params": {
+   "seats": 3,
+   "cloth": "cloth_ochre",
+   "back_height": 1.0,
+   "seat_height": 0.8,
+   "wood": "wood"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_sofa_worn",
+  "recipe": "furniture.sofa",
+  "label_es": "Sofá raído",
+  "tags": [],
+  "params": {
+   "seats": 2,
+   "cloth": "cloth_teal",
+   "age": 0.8,
+   "dirt": 0.4,
+   "damage": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_pouf_round",
+  "recipe": "furniture.ottoman",
+  "label_es": "Puf redondo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "cloth": 0.4
+  }
+ },
+ {
+  "id": "mob_ottoman_box",
+  "recipe": "furniture.ottoman",
+  "label_es": "Otomana cuadrada",
+  "tags": [],
+  "params": {
+   "style": "box",
+   "cloth": "cloth_red"
+  },
+  "variation": {
+   "cloth": 0.4
+  }
+ },
+ {
+  "id": "mob_bench_tufted",
+  "recipe": "furniture.ottoman",
+  "label_es": "Banqueta acolchada",
+  "tags": [],
+  "params": {
+   "style": "tufted",
+   "cloth": "cloth_green"
+  },
+  "variation": {
+   "cloth": 0.4
+  }
+ }
+]

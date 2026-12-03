@@ -1,0 +1,344 @@
+{
+ "id": "container.jar_glass",
+ "label_es": "Frasco de cristal",
+ "tags": [
+  "frasco",
+  "tarro",
+  "rompible"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Tipo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "jam",
+     "label_es": "Tarro de conserva"
+    },
+    {
+     "id": "pickle",
+     "label_es": "Frasco alto"
+    },
+    {
+     "id": "apothecary",
+     "label_es": "Frasco de botica"
+    }
+   ],
+   "default": "jam",
+   "group": "forma"
+  },
+  {
+   "id": "content",
+   "label_es": "Contenido",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Mermelada"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Encurtidos"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Moras"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Miel"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Poción"
+    }
+   ],
+   "default": "cloth_red",
+   "group": "contenido"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "j_c",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "content",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.066,
+   "if": "style=='jam'"
+  },
+  {
+   "id": "j_g",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.13,
+    0
+   ],
+   "radius": 0.062,
+   "if": "style=='jam'"
+  },
+  {
+   "id": "j_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "lid",
+   "from": [
+    0,
+    0.13,
+    0
+   ],
+   "to": [
+    0,
+    0.15,
+    0
+   ],
+   "radius": 0.068,
+   "if": "style=='jam'"
+  },
+  {
+   "id": "j_lab",
+   "bone": "root",
+   "shape": "box",
+   "material": "paper",
+   "pos": [
+    0,
+    0.07,
+    0.06
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.006
+   ],
+   "if": "style=='jam'"
+  },
+  {
+   "id": "p_c",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "content",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.18,
+    0
+   ],
+   "radius": 0.046,
+   "if": "style=='pickle'"
+  },
+  {
+   "id": "p_g",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    0,
+    0.18,
+    0
+   ],
+   "to": [
+    0,
+    0.22,
+    0
+   ],
+   "radius": 0.044,
+   "if": "style=='pickle'"
+  },
+  {
+   "id": "p_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "lid",
+   "from": [
+    0,
+    0.22,
+    0
+   ],
+   "to": [
+    0,
+    0.24,
+    0
+   ],
+   "radius": 0.048,
+   "if": "style=='pickle'"
+  },
+  {
+   "id": "p_lab",
+   "bone": "root",
+   "shape": "box",
+   "material": "paper",
+   "pos": [
+    0,
+    0.1,
+    0.044
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.006
+   ],
+   "if": "style=='pickle'"
+  },
+  {
+   "id": "a_g",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "glass",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.085,
+    0.075,
+    0.085
+   ],
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "a_c",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "content",
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "size": [
+    0.07,
+    0.062,
+    0.07
+   ],
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "a_neck",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    0,
+    0.13,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.03,
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "a_cork",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cork",
+   "from": [
+    0,
+    0.2,
+    0
+   ],
+   "to": [
+    0,
+    0.24,
+    0
+   ],
+   "radius": 0.026,
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "a_lab",
+   "bone": "root",
+   "shape": "box",
+   "material": "paper",
+   "pos": [
+    0,
+    0.07,
+    0.08
+   ],
+   "size": [
+    0.04,
+    0.03,
+    0.006
+   ],
+   "if": "style=='apothecary'"
+  }
+ ],
+ "materials": {
+  "glass": {
+   "ramp": "glass"
+  },
+  "content": {
+   "ramp": "$content"
+  },
+  "lid": {
+   "ramp": "bronze"
+  },
+  "paper": {
+   "ramp": [
+    "#b8a47c",
+    "#d8c89c",
+    "#eee0b8",
+    "#fbf4d8"
+   ]
+  },
+  "cork": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 3,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  },
+  {
+   "name": "break",
+   "animator": "shatter",
+   "params": {
+    "chunks": 9,
+    "debris": 16
+   },
+   "frames": 10,
+   "fps": 12
+  }
+ ],
+ "category": "contenedores/vasijas"
+}

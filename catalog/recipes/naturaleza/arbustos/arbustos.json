@@ -1,0 +1,1617 @@
+[
+ {
+  "id": "plant.bush",
+  "label_es": "Arbusto",
+  "tags": [
+   "arbusto",
+   "planta"
+  ],
+  "params": [
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "blobs",
+    "label_es": "Masas",
+    "type": "int",
+    "min": 3,
+    "max": 9,
+    "step": 1,
+    "default": 5,
+    "group": "forma"
+   },
+   {
+    "id": "flat",
+    "label_es": "Achatado",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "leaf",
+    "label_es": "Hoja",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_green",
+    "group": "color"
+   },
+   {
+    "id": "leaf_shade",
+    "label_es": "Hoja (sombra)",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_dark",
+    "group": "color"
+   },
+   {
+    "id": "berries",
+    "label_es": "Bayas",
+    "type": "bool",
+    "default": false,
+    "group": "fruto"
+   },
+   {
+    "id": "berry_color",
+    "label_es": "Color de bayas",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "cloth_red",
+    "group": "fruto"
+   },
+   {
+    "id": "blooms",
+    "label_es": "Florecido",
+    "type": "bool",
+    "default": false,
+    "group": "fruto"
+   },
+   {
+    "id": "bloom_color",
+    "label_es": "Color de flor",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "cloth_linen",
+    "group": "fruto"
+   },
+   {
+    "id": "thorns",
+    "label_es": "Espinoso",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "snow",
+    "label_es": "Nieve",
+    "type": "bool",
+    "default": false,
+    "group": "estado"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.6,
+    "group": "animación"
+   }
+  ],
+  "vars": {
+   "s": "0.2*size"
+  },
+  "bones": {
+   "root": {},
+   "b": {
+    "parent": "root",
+    "pos": [
+     0,
+     "s*0.5",
+     0
+    ]
+   }
+  },
+  "parts": [
+   {
+    "id": "core",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "s*0.3*flat",
+     0
+    ],
+    "size": [
+     "s*1.0",
+     "s*0.8*flat",
+     "s*1.0"
+    ],
+    "material": "m_0"
+   },
+   {
+    "repeat": "blobs",
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*360/blobs)*s*0.85",
+     "s*flat*(0.05+0.25*(i%2))",
+     "cos(i*360/blobs)*s*0.85"
+    ],
+    "size": [
+     "s*0.62",
+     "s*0.5*flat",
+     "s*0.62"
+    ],
+    "material": "m_{i%2}",
+    "jitter": {
+     "pos": "s*0.1",
+     "size": 0.15
+    }
+   },
+   {
+    "if": "berries",
+    "repeat": 6,
+    "as": "k",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(k*60+20)*s*1.0",
+     "s*flat*(0.3+0.25*(k%2))",
+     "cos(k*60+20)*s*1.0"
+    ],
+    "size": [
+     "s*0.27",
+     "s*0.27",
+     "s*0.27"
+    ],
+    "material": "berry",
+    "jitter": {
+     "pos": "s*0.15"
+    }
+   },
+   {
+    "if": "blooms",
+    "repeat": 7,
+    "as": "k",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(k*51+10)*s*0.95",
+     "s*flat*(0.35+0.3*(k%3)/2)",
+     "cos(k*51+10)*s*0.95"
+    ],
+    "size": [
+     "s*0.34",
+     "s*0.2",
+     "s*0.34"
+    ],
+    "material": "bloom",
+    "jitter": {
+     "pos": "s*0.15"
+    }
+   },
+   {
+    "if": "thorns",
+    "repeat": 8,
+    "as": "k",
+    "bone": "b",
+    "shape": "cone",
+    "from": [
+     "sin(k*45)*s*0.9",
+     "s*flat*0.4",
+     "cos(k*45)*s*0.9"
+    ],
+    "to": [
+     "sin(k*45)*s*1.6",
+     "s*flat*(0.55+0.3*(k%2))",
+     "cos(k*45)*s*1.6"
+    ],
+    "radius": "s*0.1",
+    "material": "thorn"
+   },
+   {
+    "if": "snow",
+    "id": "snowc",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "s*0.3*flat+s*0.55*flat",
+     0
+    ],
+    "size": [
+     "s*0.75",
+     "s*0.2",
+     "s*0.75"
+    ],
+    "material": "snowm"
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$leaf"
+   },
+   "m_1": {
+    "ramp": "$leaf_shade"
+   },
+   "berry": {
+    "ramp": "$berry_color"
+   },
+   "bloom": {
+    "ramp": "$bloom_color"
+   },
+   "thorn": {
+    "ramp": [
+     "#3a2a1c",
+     "#5e4630",
+     "#8a6c48",
+     "#b99a6c"
+    ]
+   },
+   "snowm": {
+    "ramp": [
+     "#8ea0bc",
+     "#c4d2e6",
+     "#f2f8ff"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "grass",
+     "amp": "1+wind*2"
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "windy",
+    "animator": "sway",
+    "params": {
+     "preset": "gusty",
+     "amp": "3+wind*3"
+    },
+    "frames": 8,
+    "fps": 8
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 5,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.01
+    },
+    "frames": 8,
+    "fps": 14
+   }
+  ]
+ },
+ {
+  "id": "plant.hedge",
+  "label_es": "Seto",
+  "tags": [
+   "seto",
+   "jardín"
+  ],
+  "params": [
+   {
+    "id": "length",
+    "label_es": "Largo",
+    "type": "float",
+    "min": 0.6,
+    "max": 2.0,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "trimmed",
+    "label_es": "Podado",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "leaf",
+    "label_es": "Hoja",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_green",
+    "group": "color"
+   },
+   {
+    "id": "leaf_shade",
+    "label_es": "Hoja (sombra)",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_dark",
+    "group": "color"
+   },
+   {
+    "id": "blooms",
+    "label_es": "Florecido",
+    "type": "bool",
+    "default": false,
+    "group": "fruto"
+   },
+   {
+    "id": "bloom_color",
+    "label_es": "Flor",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "cloth_red",
+    "group": "fruto"
+   },
+   {
+    "id": "snow",
+    "label_es": "Nieve",
+    "type": "bool",
+    "default": false,
+    "group": "estado"
+   },
+   {
+    "id": "gap",
+    "label_es": "Hueco / puerta",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.4,
+    "group": "animación"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "b": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "trimmed&&!gap",
+    "id": "box",
+    "bone": "b",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.09*height",
+     0
+    ],
+    "size": [
+     "0.17*length",
+     "0.09*height",
+     0.075
+    ],
+    "material": "m_0"
+   },
+   {
+    "if": "trimmed&&gap",
+    "id": "boxl",
+    "bone": "b",
+    "shape": "box",
+    "pos": [
+     "-0.13*length",
+     "0.09*height",
+     0
+    ],
+    "size": [
+     "0.05*length",
+     "0.09*height",
+     0.075
+    ],
+    "material": "m_0",
+    "mirror": "x"
+   },
+   {
+    "if": "trimmed&&gap",
+    "id": "arch",
+    "bone": "b",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.15*height",
+     0
+    ],
+    "size": [
+     "0.09*length",
+     "0.03*height",
+     0.07
+    ],
+    "material": "m_1"
+   },
+   {
+    "if": "!trimmed",
+    "repeat": "floor(length*4)+2",
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "(i-(floor(length*4)+1)/2)*0.1*length*1.3",
+     "0.09*height+0.02*(i%2)",
+     "0.015*(i%2)"
+    ],
+    "size": [
+     "0.1",
+     "0.1*height",
+     "0.085"
+    ],
+    "material": "m_{i%2}",
+    "jitter": {
+     "pos": 0.012,
+     "size": 0.1
+    }
+   },
+   {
+    "if": "trimmed",
+    "id": "top",
+    "bone": "b",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.18*height",
+     0
+    ],
+    "size": [
+     "0.16*length",
+     "0.008",
+     0.065
+    ],
+    "material": "m_1"
+   },
+   {
+    "if": "blooms",
+    "repeat": 8,
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "(i-3.5)*0.04*length",
+     "0.09*height+0.05*((i*3)%3)*height",
+     "0.08*(i%2*2-1)*0.75"
+    ],
+    "size": [
+     0.022,
+     0.022,
+     0.02
+    ],
+    "material": "bloom"
+   },
+   {
+    "if": "snow",
+    "id": "snowt",
+    "bone": "b",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.19*height",
+     0
+    ],
+    "size": [
+     "0.16*length",
+     "0.014",
+     0.06
+    ],
+    "material": "snowm"
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$leaf"
+   },
+   "m_1": {
+    "ramp": "$leaf_shade"
+   },
+   "bloom": {
+    "ramp": "$bloom_color"
+   },
+   "snowm": {
+    "ramp": [
+     "#8ea0bc",
+     "#c4d2e6",
+     "#f2f8ff"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "grass",
+     "amp": "0.5+wind*1.0"
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 3,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.01
+    },
+    "frames": 8,
+    "fps": 14
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 16,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ],
+  "fit": 0.85
+ },
+ {
+  "id": "plant.topiary",
+  "label_es": "Topiaria",
+  "tags": [
+   "topiaria",
+   "jardín"
+  ],
+  "params": [
+   {
+    "id": "shape",
+    "label_es": "Forma",
+    "type": "enum",
+    "options": [
+     {
+      "id": "ball",
+      "label_es": "Bola"
+     },
+     {
+      "id": "cone",
+      "label_es": "Cono"
+     },
+     {
+      "id": "tiers",
+      "label_es": "Pisos"
+     },
+     {
+      "id": "cube",
+      "label_es": "Cubo"
+     },
+     {
+      "id": "duck",
+      "label_es": "Ave"
+     }
+    ],
+    "default": "ball",
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "leaf",
+    "label_es": "Hoja",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_green",
+    "group": "color"
+   },
+   {
+    "id": "leaf_shade",
+    "label_es": "Hoja (sombra)",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_dark",
+    "group": "color"
+   },
+   {
+    "id": "pot",
+    "label_es": "Maceta",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "blooms",
+    "label_es": "Florecido",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "b": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "pot",
+    "id": "pot",
+    "bone": "b",
+    "shape": "frustum",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     "0.09*size",
+     0
+    ],
+    "radius": "0.07*size",
+    "radius2": "0.09*size",
+    "material": "clay"
+   },
+   {
+    "if": "pot",
+    "id": "rim",
+    "bone": "b",
+    "shape": "cylinder",
+    "from": [
+     0,
+     "0.09*size",
+     0
+    ],
+    "to": [
+     0,
+     "0.105*size",
+     0
+    ],
+    "radius": "0.1*size",
+    "material": "clay"
+   },
+   {
+    "id": "trunk",
+    "bone": "b",
+    "shape": "cylinder",
+    "from": [
+     0,
+     "0.1*size",
+     0
+    ],
+    "to": [
+     0,
+     "0.2*size",
+     0
+    ],
+    "radius": 0.02,
+    "material": "bark"
+   },
+   {
+    "if": "shape=='ball'",
+    "id": "ball",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.3*size",
+     0
+    ],
+    "size": [
+     "0.14*size",
+     "0.14*size",
+     "0.14*size"
+    ],
+    "material": "m_0"
+   },
+   {
+    "if": "shape=='cone'",
+    "id": "cone",
+    "bone": "b",
+    "shape": "cone",
+    "from": [
+     0,
+     "0.13*size",
+     0
+    ],
+    "to": [
+     0,
+     "0.52*size",
+     0
+    ],
+    "radius": "0.14*size",
+    "material": "m_0"
+   },
+   {
+    "if": "shape=='tiers'",
+    "repeat": 3,
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "(0.2+0.12*i)*size",
+     0
+    ],
+    "size": [
+     "(0.14-0.035*i)*size",
+     "0.06*size",
+     "(0.14-0.035*i)*size"
+    ],
+    "material": "m_{i%2}"
+   },
+   {
+    "if": "shape=='cube'",
+    "id": "cube",
+    "bone": "b",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.3*size",
+     0
+    ],
+    "size": [
+     "0.12*size",
+     "0.12*size",
+     "0.12*size"
+    ],
+    "rot": [
+     0,
+     30,
+     0
+    ],
+    "material": "m_0"
+   },
+   {
+    "if": "shape=='duck'",
+    "id": "body",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.26*size",
+     0
+    ],
+    "size": [
+     "0.15*size",
+     "0.1*size",
+     "0.1*size"
+    ],
+    "material": "m_0"
+   },
+   {
+    "if": "shape=='duck'",
+    "id": "neck",
+    "bone": "b",
+    "shape": "capsule",
+    "from": [
+     "0.08*size",
+     "0.28*size",
+     0
+    ],
+    "to": [
+     "0.13*size",
+     "0.42*size",
+     0
+    ],
+    "radius": "0.04*size",
+    "material": "m_1"
+   },
+   {
+    "if": "shape=='duck'",
+    "id": "head",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "0.15*size",
+     "0.44*size",
+     0
+    ],
+    "size": [
+     "0.06*size",
+     "0.05*size",
+     "0.05*size"
+    ],
+    "material": "m_0"
+   },
+   {
+    "if": "shape=='duck'",
+    "id": "tail",
+    "bone": "b",
+    "shape": "cone",
+    "from": [
+     "-0.1*size",
+     "0.27*size",
+     0
+    ],
+    "to": [
+     "-0.2*size",
+     "0.36*size",
+     0
+    ],
+    "radius": "0.04*size",
+    "material": "m_1"
+   },
+   {
+    "if": "blooms",
+    "repeat": 4,
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*90+20)*0.12*size",
+     "(0.28+0.03*(i%2))*size",
+     "cos(i*90+20)*0.12*size"
+    ],
+    "size": [
+     0.025,
+     0.025,
+     0.025
+    ],
+    "material": "bloom"
+   }
+  ],
+  "materials": {
+   "clay": {
+    "ramp": "leather"
+   },
+   "bark": {
+    "ramp": "bark"
+   },
+   "m_0": {
+    "ramp": "$leaf"
+   },
+   "m_1": {
+    "ramp": "$leaf_shade"
+   },
+   "bloom": {
+    "ramp": "cloth_red"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "gentle",
+     "amp": "0.4"
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 3,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.01
+    },
+    "frames": 8,
+    "fps": 14
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 16,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "plant.bramble",
+  "label_es": "Zarza / espinos",
+  "tags": [
+   "zarza",
+   "espinoso",
+   "arbusto"
+  ],
+  "params": [
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "canes",
+    "label_es": "Tallos",
+    "type": "int",
+    "min": 4,
+    "max": 10,
+    "step": 1,
+    "default": 7,
+    "group": "forma"
+   },
+   {
+    "id": "berries",
+    "label_es": "Moras",
+    "type": "bool",
+    "default": false,
+    "group": "fruto"
+   },
+   {
+    "id": "berry_color",
+    "label_es": "Fruto",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_purple",
+      "label_es": "Mora"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Frambuesa"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Arándano"
+     }
+    ],
+    "default": "cloth_purple",
+    "group": "fruto"
+   },
+   {
+    "id": "leaf",
+    "label_es": "Hoja",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Verde oscuro"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Naranja otoño"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "pig_pale",
+      "label_es": "Rosa pálido"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Verde azulado"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Verde musgo"
+     }
+    ],
+    "default": "leaf_dark",
+    "group": "color"
+   },
+   {
+    "id": "dry",
+    "label_es": "Seca",
+    "type": "bool",
+    "default": false,
+    "group": "estado"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.5,
+    "group": "animación"
+   }
+  ],
+  "vars": {
+   "s": "size*0.9"
+  },
+  "bones": {
+   "root": {},
+   "b": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "canes",
+    "as": "i",
+    "bone": "b",
+    "shape": "capsule",
+    "from": [
+     "sin(i*360/canes)*0.03*s",
+     "0",
+     "cos(i*360/canes)*0.03*s"
+    ],
+    "to": [
+     "sin(i*360/canes+25)*0.28*s",
+     "0.13*s*(1+(i%3)*0.5)+0.02",
+     "cos(i*360/canes+25)*0.28*s"
+    ],
+    "radius": 0.014,
+    "material": "cane"
+   },
+   {
+    "repeat": "canes",
+    "as": "i",
+    "bone": "b",
+    "shape": "capsule",
+    "from": [
+     "sin(i*360/canes+25)*0.28*s",
+     "0.13*s*(1+(i%3)*0.5)+0.02",
+     "cos(i*360/canes+25)*0.28*s"
+    ],
+    "to": [
+     "sin(i*360/canes+55)*0.4*s",
+     "0.02",
+     "cos(i*360/canes+55)*0.4*s"
+    ],
+    "radius": 0.011,
+    "material": "cane"
+   },
+   {
+    "if": "!dry",
+    "repeat": "canes",
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*360/canes+25)*0.26*s",
+     "0.13*s*(1+(i%3)*0.5)+0.03",
+     "cos(i*360/canes+25)*0.26*s"
+    ],
+    "size": [
+     "0.07*s",
+     "0.04*s",
+     "0.07*s"
+    ],
+    "material": "leaf",
+    "jitter": {
+     "pos": 0.02
+    }
+   },
+   {
+    "if": "!dry",
+    "repeat": "canes",
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*360/canes+45)*0.34*s",
+     "0.06*s",
+     "cos(i*360/canes+45)*0.34*s"
+    ],
+    "size": [
+     "0.06*s",
+     "0.035*s",
+     "0.06*s"
+    ],
+    "material": "leaf2"
+   },
+   {
+    "if": "berries",
+    "repeat": 6,
+    "as": "i",
+    "bone": "b",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*60+10)*0.3*s",
+     "0.1*s+0.02*(i%3)",
+     "cos(i*60+10)*0.3*s"
+    ],
+    "size": [
+     0.026,
+     0.026,
+     0.026
+    ],
+    "material": "berry"
+   },
+   {
+    "repeat": "canes",
+    "as": "i",
+    "bone": "b",
+    "shape": "cone",
+    "from": [
+     "sin(i*360/canes+10)*0.15*s",
+     "0.07*s",
+     "cos(i*360/canes+10)*0.15*s"
+    ],
+    "to": [
+     "sin(i*360/canes+10)*0.2*s",
+     "0.12*s",
+     "cos(i*360/canes+10)*0.2*s"
+    ],
+    "radius": 0.01,
+    "material": "cane"
+   }
+  ],
+  "materials": {
+   "cane": {
+    "ramp": [
+     "#3a2a1c",
+     "#5e4630",
+     "#8a6c48",
+     "#b99a6c"
+    ]
+   },
+   "leaf": {
+    "ramp": "$leaf"
+   },
+   "leaf2": {
+    "ramp": "leaf_green"
+   },
+   "berry": {
+    "ramp": "$berry_color"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "grass",
+     "amp": "0.8+wind*1.5"
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 4,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.01
+    },
+    "frames": 8,
+    "fps": 14
+   }
+  ]
+ }
+]

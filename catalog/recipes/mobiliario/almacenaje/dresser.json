@@ -1,0 +1,342 @@
+{
+ "id": "furniture.dresser",
+ "label_es": "Cómoda",
+ "tags": [
+  "cómoda",
+  "aparador"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "drawers",
+     "label_es": "Cómoda de cajones"
+    },
+    {
+     "id": "sideboard",
+     "label_es": "Aparador con puertas"
+    },
+    {
+     "id": "tallboy",
+     "label_es": "Cajonera alta"
+    }
+   ],
+   "default": "drawers",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "bronze",
+   "group": "material"
+  },
+  {
+   "id": "rows",
+   "label_es": "Cajones",
+   "type": "int",
+   "min": 2,
+   "max": 5,
+   "step": 1,
+   "default": 3,
+   "group": "forma"
+  },
+  {
+   "id": "mirror_on",
+   "label_es": "Con espejo",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "w": "style=='tallboy' ? 0.1 : (style=='sideboard' ? 0.26 : 0.17)",
+  "d": "0.09",
+  "H": "style=='tallboy' ? 0.38 : (style=='sideboard' ? 0.18 : 0.2)",
+  "n": "style=='tallboy' ? rows+2 : rows"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "H*0.5+0.015",
+    0
+   ],
+   "size": [
+    "w",
+    "H*0.5",
+    "d"
+   ]
+  },
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H+0.03",
+    0.004
+   ],
+   "size": [
+    "w+0.012",
+    0.012,
+    "d+0.012"
+   ]
+  },
+  {
+   "id": "plinth",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.015,
+    0.004
+   ],
+   "size": [
+    "w-0.008",
+    0.015,
+    "d"
+   ]
+  },
+  {
+   "id": "front_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "0",
+    "0.03+(H-0.01)*(2*k+1)/(2*n)",
+    "d+0.004"
+   ],
+   "size": [
+    "w-0.014",
+    "(H-0.01)/(2*n)-0.004",
+    0.004
+   ],
+   "repeat": "n",
+   "as": "k",
+   "if": "style!='sideboard'"
+  },
+  {
+   "id": "gap_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    "0.03+(H-0.01)*k/n",
+    "d+0.0065"
+   ],
+   "size": [
+    "w-0.01",
+    0.0025,
+    0.0025
+   ],
+   "repeat": "n+1",
+   "as": "k",
+   "if": "style!='sideboard'"
+  },
+  {
+   "id": "gap_v",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    "H*0.5+0.015",
+    "d+0.0065"
+   ],
+   "size": [
+    0.0025,
+    "H*0.43",
+    0.0025
+   ],
+   "if": "style=='sideboard'"
+  },
+  {
+   "id": "knob_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "-w*0.3",
+    "0.03+(H-0.01)*(2*k+1)/(2*n)",
+    "d+0.012"
+   ],
+   "size": [
+    0.014,
+    0.012,
+    0.008
+   ],
+   "repeat": "n",
+   "as": "k",
+   "if": "style!='sideboard'"
+  },
+  {
+   "id": "knob2_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "w*0.3",
+    "0.03+(H-0.01)*(2*k+1)/(2*n)",
+    "d+0.012"
+   ],
+   "size": [
+    0.014,
+    0.012,
+    0.008
+   ],
+   "repeat": "n",
+   "as": "k",
+   "if": "style=='drawers'"
+  },
+  {
+   "id": "door_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "w*0.5*(2*k-1)",
+    "H*0.5+0.015",
+    "d+0.004"
+   ],
+   "size": [
+    "w*0.5-0.01",
+    "H*0.42",
+    0.004
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='sideboard'"
+  },
+  {
+   "id": "door_knob_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "w*0.08*(2*k-1)",
+    "H*0.5+0.015",
+    "d+0.012"
+   ],
+   "size": [
+    0.012,
+    0.016,
+    0.008
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='sideboard'"
+  },
+  {
+   "id": "mirror",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    "H+0.17",
+    "-d+0.01"
+   ],
+   "size": [
+    "w*0.7",
+    0.12,
+    0.006
+   ],
+   "if": "style=='sideboard' && mirror_on"
+  },
+  {
+   "id": "mirror_f",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H+0.17",
+    "-d+0.004"
+   ],
+   "size": [
+    "w*0.7+0.012",
+    0.132,
+    0.004
+   ],
+   "if": "style=='sideboard' && mirror_on"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "ink": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/almacenaje"
+}

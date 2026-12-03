@@ -1,0 +1,330 @@
+{
+ "id": "workshop.spinning_wheel",
+ "label_es": "Rueca",
+ "tags": [
+  "rueca",
+  "hilar",
+  "oficio"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wheel",
+     "label_es": "Rueca de rueda"
+    },
+    {
+     "id": "great",
+     "label_es": "Rueca grande de mano"
+    }
+   ],
+   "default": "wheel",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "speed",
+   "label_es": "Velocidad",
+   "type": "float",
+   "min": 0.3,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "R": "0.17"
+ },
+ "bones": {
+  "root": {},
+  "wheel": {
+   "parent": "root",
+   "pos": [
+    0.1,
+    0.3,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.24,
+    0.02,
+    0.04
+   ]
+  },
+  {
+   "id": "leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood2",
+   "from": [
+    0.2,
+    0.0,
+    0.05
+   ],
+   "to": [
+    0.16,
+    0.12,
+    0.02
+   ],
+   "radius": 0.016,
+   "mirror": "xz"
+  },
+  {
+   "id": "post_w",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.24,
+    0
+   ],
+   "size": [
+    0.012,
+    0.12,
+    0.012
+   ]
+  },
+  {
+   "id": "post_a",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    -0.14,
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.08,
+    0.03
+   ]
+  },
+  {
+   "id": "bobbin",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    -0.14,
+    0.28,
+    -0.04
+   ],
+   "to": [
+    -0.14,
+    0.28,
+    0.05
+   ],
+   "radius": 0.022
+  },
+  {
+   "id": "wool",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "cloth",
+   "pos": [
+    -0.2,
+    0.28,
+    0.0
+   ],
+   "size": [
+    0.05,
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "id": "treadle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood2",
+   "from": [
+    -0.2,
+    0.02,
+    0.0
+   ],
+   "to": [
+    0.18,
+    0.02,
+    0.0
+   ],
+   "radius": 0.014
+  },
+  {
+   "id": "axle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.1,
+    0.3,
+    -0.04
+   ],
+   "to": [
+    0.1,
+    0.3,
+    0.05
+   ],
+   "radius": 0.01
+  },
+  {
+   "id": "r_spoke_{k}",
+   "bone": "wheel",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0.011,
+    "R",
+    0.008
+   ],
+   "rot": [
+    0,
+    0,
+    "k*60+7"
+   ],
+   "repeat": 3,
+   "as": "k"
+  },
+  {
+   "id": "r_rim_{k}",
+   "bone": "wheel",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "R*sin(k*30)",
+    "R*cos(k*30)",
+    0.0
+   ],
+   "size": [
+    "R*0.28",
+    0.014,
+    0.012
+   ],
+   "rot": [
+    0,
+    0,
+    "-k*30"
+   ],
+   "repeat": 12,
+   "as": "k"
+  },
+  {
+   "id": "r_hub",
+   "bone": "wheel",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    -0.016
+   ],
+   "to": [
+    0,
+    0,
+    0.016
+   ],
+   "radius": 0.02
+  },
+  {
+   "id": "cord",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0.1,
+    "0.3+R",
+    0.0
+   ],
+   "to": [
+    -0.14,
+    0.3,
+    0.0
+   ],
+   "radius": 0.003
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "metal": {
+   "ramp": "iron"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  },
+  "cloth": {
+   "ramp": "cloth_linen"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "spin",
+   "animator": "spin",
+   "params": {
+    "bones": [
+     "wheel"
+    ],
+    "axis": "z",
+    "degrees": "360*speed"
+   },
+   "frames": 12,
+   "fps": 12
+  }
+ ],
+ "category": "mobiliario/taller"
+}

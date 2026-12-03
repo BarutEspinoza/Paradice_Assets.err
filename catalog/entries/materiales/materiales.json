@@ -1,0 +1,1046 @@
+[
+ {
+  "id": "mat_log_oak",
+  "recipe": "mat.log",
+  "label_es": "Tronco de roble",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "len": 0.1,
+   "th": 0.08
+  }
+ },
+ {
+  "id": "mat_log_pine",
+  "recipe": "mat.log",
+  "label_es": "Tronco de pino",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "barkm": "wood",
+   "len": 1.3
+  },
+  "variation": {
+   "len": 0.1,
+   "th": 0.08
+  }
+ },
+ {
+  "id": "mat_log_birch",
+  "recipe": "mat.log",
+  "label_es": "Tronco de abedul",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "barkm": "fur_white",
+   "birch": true,
+   "woodm": "cloth_linen"
+  },
+  "variation": {
+   "len": 0.1,
+   "th": 0.08
+  }
+ },
+ {
+  "id": "mat_log_cherry",
+  "recipe": "mat.log",
+  "label_es": "Tronco de cerezo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "barkm": "leather",
+   "woodm": "bronze",
+   "th": 0.8
+  },
+  "variation": {
+   "len": 0.1,
+   "th": 0.08
+  }
+ },
+ {
+  "id": "mat_log_branch",
+  "recipe": "mat.log",
+  "label_es": "Tronco con rama",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "branch": true,
+   "len": 0.8,
+   "th": 0.7
+  },
+  "variation": {
+   "len": 0.1,
+   "th": 0.08
+  }
+ },
+ {
+  "id": "mat_woodpile_pile",
+  "recipe": "mat.woodpile",
+  "label_es": "Pila de leña",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "n": 0.6
+  }
+ },
+ {
+  "id": "mat_woodpile_bundle",
+  "recipe": "mat.woodpile",
+  "label_es": "Haz de leña atado",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 4,
+   "tied": true,
+   "barkm": "wood"
+  },
+  "variation": {
+   "n": 0.6
+  }
+ },
+ {
+  "id": "mat_woodpile_birch",
+  "recipe": "mat.woodpile",
+  "label_es": "Troncos de abedul",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 3,
+   "barkm": "fur_white"
+  },
+  "variation": {
+   "n": 0.6
+  }
+ },
+ {
+  "id": "mat_planks_one",
+  "recipe": "mat.planks",
+  "label_es": "Tabla de madera",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 1
+  },
+  "variation": {
+   "len": 0.1
+  }
+ },
+ {
+  "id": "mat_planks_stack",
+  "recipe": "mat.planks",
+  "label_es": "Pila de tablas",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 5
+  },
+  "variation": {
+   "len": 0.1
+  }
+ },
+ {
+  "id": "mat_planks_dark",
+  "recipe": "mat.planks",
+  "label_es": "Tablones oscuros",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 3,
+   "woodm": "wood",
+   "wide": 1.4
+  },
+  "variation": {
+   "len": 0.1
+  }
+ },
+ {
+  "id": "mat_planks_nailed",
+  "recipe": "mat.planks",
+  "label_es": "Tablas clavadas",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 2,
+   "nails": true,
+   "len": 1.2
+  },
+  "variation": {
+   "len": 0.1
+  }
+ },
+ {
+  "id": "mat_planks_pale",
+  "recipe": "mat.planks",
+  "label_es": "Tabla de abedul",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 1,
+   "woodm": "cloth_linen",
+   "wide": 0.7
+  },
+  "variation": {
+   "len": 0.1
+  }
+ },
+ {
+  "id": "mat_stone_rock",
+  "recipe": "mat.stone",
+  "label_es": "Roca",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mat_stone_brick",
+  "recipe": "mat.stone",
+  "label_es": "Ladrillo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "brick",
+   "rk": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_stone_slab",
+  "recipe": "mat.stone",
+  "label_es": "Losa de piedra",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "slab",
+   "rk": "fur_grey"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_stone_marble",
+  "recipe": "mat.stone",
+  "label_es": "Bloque de mármol",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "slab",
+   "rk": "fur_white"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_stone_pebbles",
+  "recipe": "mat.stone",
+  "label_es": "Guijarros",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "pebbles"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_stone_flint",
+  "recipe": "mat.stone",
+  "label_es": "Pedernal",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "flint",
+   "rk": "ink"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_stone_clay",
+  "recipe": "mat.stone",
+  "label_es": "Terrón de arcilla",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "chunk",
+   "rk": "dirt"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_copper",
+  "recipe": "mat.ingot",
+  "label_es": "Lingote de cobre",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "mt": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_iron",
+  "recipe": "mat.ingot",
+  "label_es": "Lingote de hierro",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_gold",
+  "recipe": "mat.ingot",
+  "label_es": "Lingote de oro",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "mt": "gold"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_steel",
+  "recipe": "mat.ingot",
+  "label_es": "Lingote de acero",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "mt": "metal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_silver",
+  "recipe": "mat.ingot",
+  "label_es": "Lingote de plata",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "mt": "fur_grey"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_mithril",
+  "recipe": "mat.ingot",
+  "label_es": "Lingote de mitrilo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "mt": "cloth_teal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ingot_goldstack",
+  "recipe": "mat.ingot",
+  "label_es": "Pila de lingotes de oro",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "mt": "gold",
+   "n": 3
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_ruby",
+  "recipe": "mat.gem",
+  "label_es": "Rubí",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_sapphire",
+  "recipe": "mat.gem",
+  "label_es": "Zafiro",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "cloth_blue",
+   "cut": "emerald"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_emerald",
+  "recipe": "mat.gem",
+  "label_es": "Esmeralda",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "cloth_green",
+   "cut": "emerald"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_amethyst",
+  "recipe": "mat.gem",
+  "label_es": "Amatista",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "cloth_purple",
+   "cut": "shard"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_topaz",
+  "recipe": "mat.gem",
+  "label_es": "Topacio",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "cloth_ochre",
+   "cut": "pear"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_diamond",
+  "recipe": "mat.gem",
+  "label_es": "Diamante",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "glass"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_aqua",
+  "recipe": "mat.gem",
+  "label_es": "Aguamarina",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "cloth_teal",
+   "cut": "cabochon"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_gem_opal",
+  "recipe": "mat.gem",
+  "label_es": "Ópalo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "gm": "glass",
+   "cut": "cabochon"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_ore_copper",
+  "recipe": "mat.ore",
+  "label_es": "Mena de cobre",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "veins": 1
+  }
+ },
+ {
+  "id": "mat_ore_iron",
+  "recipe": "mat.ore",
+  "label_es": "Mena de hierro",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "ore": "iron",
+   "veins": 3
+  },
+  "variation": {
+   "veins": 1
+  }
+ },
+ {
+  "id": "mat_ore_gold",
+  "recipe": "mat.ore",
+  "label_es": "Pepitas de oro",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "ore": "gold",
+   "veins": 5
+  },
+  "variation": {
+   "veins": 1
+  }
+ },
+ {
+  "id": "mat_ore_silver",
+  "recipe": "mat.ore",
+  "label_es": "Mena de plata",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "ore": "fur_grey"
+  },
+  "variation": {
+   "veins": 1
+  }
+ },
+ {
+  "id": "mat_ore_mithril",
+  "recipe": "mat.ore",
+  "label_es": "Mena de mitrilo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "ore": "cloth_teal",
+   "rk": "ink"
+  },
+  "variation": {
+   "veins": 1
+  }
+ },
+ {
+  "id": "mat_coal_coal",
+  "recipe": "mat.coal",
+  "label_es": "Carbón",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "n": 0.4
+  }
+ },
+ {
+  "id": "mat_coal_lump",
+  "recipe": "mat.coal",
+  "label_es": "Trozo de carbón",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 1
+  },
+  "variation": {
+   "n": 0.4
+  }
+ },
+ {
+  "id": "mat_coal_graphite",
+  "recipe": "mat.coal",
+  "label_es": "Grafito",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cm": "pants_grey",
+   "n": 3
+  },
+  "variation": {
+   "n": 0.4
+  }
+ },
+ {
+  "id": "mat_coal_peat",
+  "recipe": "mat.coal",
+  "label_es": "Turba",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cm": "dirt",
+   "n": 4
+  },
+  "variation": {
+   "n": 0.4
+  }
+ },
+ {
+  "id": "mat_cloth_red",
+  "recipe": "mat.cloth",
+  "label_es": "Rollo de tela roja",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mat_cloth_blue",
+  "recipe": "mat.cloth",
+  "label_es": "Rollo de tela azul",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "clm": "cloth_blue"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_cloth_linen",
+  "recipe": "mat.cloth",
+  "label_es": "Rollo de lino",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "clm": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_cloth_stack",
+  "recipe": "mat.cloth",
+  "label_es": "Telas dobladas",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "stack",
+   "clm": "cloth_green",
+   "cm2": "cloth_ochre"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_cloth_silk",
+  "recipe": "mat.cloth",
+  "label_es": "Rollo de seda púrpura",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "clm": "cloth_purple",
+   "cm2": "gold"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_cloth_yarn",
+  "recipe": "mat.cloth",
+  "label_es": "Ovillo de hilo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "ball",
+   "clm": "cloth_teal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_cloth_yarnred",
+  "recipe": "mat.cloth",
+  "label_es": "Ovillo rojo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "ball",
+   "clm": "cloth_red",
+   "cm2": "cloth_ochre"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_hide_leather",
+  "recipe": "mat.hide",
+  "label_es": "Cuero curtido",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "mat_hide_brown",
+  "recipe": "mat.hide",
+  "label_es": "Piel de oso",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "hd": "fur_brown",
+   "s": 1.2
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "mat_hide_fox",
+  "recipe": "mat.hide",
+  "label_es": "Piel de zorro",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "hd": "fur_orange",
+   "s": 0.8
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "mat_hide_cow",
+  "recipe": "mat.hide",
+  "label_es": "Piel moteada",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "hd": "fur_cream",
+   "spots": true,
+   "hd2": "fur_black"
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "mat_hide_wolf",
+  "recipe": "mat.hide",
+  "label_es": "Piel de lobo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "hd": "fur_white",
+   "s": 1.1,
+   "folded": true
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "mat_rope_hemp",
+  "recipe": "mat.rope",
+  "label_es": "Rollo de cuerda",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mat_rope_sisal",
+  "recipe": "mat.rope",
+  "label_es": "Cuerda de sisal",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "rm": "wood_light",
+   "turns": 2,
+   "tied": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_rope_thong",
+  "recipe": "mat.rope",
+  "label_es": "Correa de cuero",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "rm": "leather",
+   "turns": 1
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_rope_red",
+  "recipe": "mat.rope",
+  "label_es": "Cuerda roja",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "rm": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_nails_iron",
+  "recipe": "mat.nails",
+  "label_es": "Puñado de clavos",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "n": 1.5
+  }
+ },
+ {
+  "id": "mat_nails_bronze",
+  "recipe": "mat.nails",
+  "label_es": "Clavos de bronce",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "nm": "bronze",
+   "n": 6
+  },
+  "variation": {
+   "n": 1.5
+  }
+ },
+ {
+  "id": "mat_nails_few",
+  "recipe": "mat.nails",
+  "label_es": "Clavos sueltos",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "n": 3
+  },
+  "variation": {
+   "n": 1.5
+  }
+ },
+ {
+  "id": "mat_wool_white",
+  "recipe": "mat.wool",
+  "label_es": "Copo de lana",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "fluff": 1
+  }
+ },
+ {
+  "id": "mat_wool_raw",
+  "recipe": "mat.wool",
+  "label_es": "Lana cruda",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "wl": "fur_cream",
+   "fluff": 4
+  },
+  "variation": {
+   "fluff": 1
+  }
+ },
+ {
+  "id": "mat_wool_grey",
+  "recipe": "mat.wool",
+  "label_es": "Lana gris",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "wl": "fur_grey"
+  },
+  "variation": {
+   "fluff": 1
+  }
+ },
+ {
+  "id": "mat_wool_red",
+  "recipe": "mat.wool",
+  "label_es": "Lana teñida",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "wl": "cloth_red",
+   "fluff": 5
+  },
+  "variation": {
+   "fluff": 1
+  }
+ },
+ {
+  "id": "mat_feather_blue",
+  "recipe": "mat.feather",
+  "label_es": "Pluma azul",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "mat_feather_red",
+  "recipe": "mat.feather",
+  "label_es": "Pluma de fénix",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "fm": "feather_red",
+   "len": 1.3
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "mat_feather_white",
+  "recipe": "mat.feather",
+  "label_es": "Pluma blanca",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "fm": "fur_white"
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "mat_feather_black",
+  "recipe": "mat.feather",
+  "label_es": "Pluma de cuervo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "fm": "fur_black",
+   "len": 0.9
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "mat_feather_gold",
+  "recipe": "mat.feather",
+  "label_es": "Pluma dorada",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "fm": "beak",
+   "len": 1.2
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "mat_bone_bone",
+  "recipe": "mat.bone",
+  "label_es": "Hueso",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "bn": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_bone_skull",
+  "recipe": "mat.bone",
+  "label_es": "Calavera",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "skull",
+   "bn": "fur_cream"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_bone_fang",
+  "recipe": "mat.bone",
+  "label_es": "Colmillo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "fang",
+   "bn": "fur_white"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_bone_ribs",
+  "recipe": "mat.bone",
+  "label_es": "Costillas",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "kind": "ribs"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_bone_old",
+  "recipe": "mat.bone",
+  "label_es": "Hueso viejo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "age": 0.6,
+   "dirt": 0.4,
+   "cracks": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "mat_crystal_amethyst",
+  "recipe": "mat.crystal",
+  "label_es": "Cristales de amatista",
+  "category": "materiales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "mat_crystal_quartz",
+  "recipe": "mat.crystal",
+  "label_es": "Cuarzo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cr": "glass"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "mat_crystal_ice",
+  "recipe": "mat.crystal",
+  "label_es": "Cristal de hielo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cr": "cloth_teal",
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "mat_crystal_ruby",
+  "recipe": "mat.crystal",
+  "label_es": "Cristal rojo",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cr": "cloth_red",
+   "n": 3
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "mat_crystal_emerald",
+  "recipe": "mat.crystal",
+  "label_es": "Cristal verde",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cr": "cloth_green",
+   "n": 4,
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "mat_crystal_single",
+  "recipe": "mat.crystal",
+  "label_es": "Cristal solitario",
+  "category": "materiales",
+  "tags": [],
+  "params": {
+   "cr": "cloth_blue",
+   "n": 1,
+   "size": 1.3
+  },
+  "variation": {
+   "size": 0.08
+  }
+ }
+]

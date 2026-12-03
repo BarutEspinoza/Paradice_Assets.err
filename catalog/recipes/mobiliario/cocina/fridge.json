@@ -1,0 +1,308 @@
+{
+ "id": "kitchen.fridge",
+ "label_es": "Nevera",
+ "tags": [
+  "nevera",
+  "frigorífico"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Tipo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "modern",
+     "label_es": "Frigorífico moderno"
+    },
+    {
+     "id": "icebox",
+     "label_es": "Nevera de hielo"
+    }
+   ],
+   "default": "modern",
+   "group": "forma"
+  },
+  {
+   "id": "paint",
+   "label_es": "Color",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "m_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    "0.28",
+    0
+   ],
+   "size": [
+    0.11,
+    "0.28",
+    0.1
+   ],
+   "round": 0.01,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_seam",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    "0.36",
+    0.102
+   ],
+   "size": [
+    0.11,
+    0.004,
+    0.002
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_h1",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.08,
+    "0.46",
+    0.108
+   ],
+   "size": [
+    0.008,
+    0.05,
+    0.008
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_h2",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.08,
+    "0.25",
+    0.108
+   ],
+   "size": [
+    0.008,
+    0.05,
+    0.008
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.008,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.008,
+    0.09
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "i_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.2",
+    0
+   ],
+   "size": [
+    0.11,
+    "0.2",
+    0.09
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_door1",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.3",
+    0.092
+   ],
+   "size": [
+    0.09,
+    0.08,
+    0.004
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_door2",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.11",
+    0.092
+   ],
+   "size": [
+    0.09,
+    0.08,
+    0.004
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_latch",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.06,
+    "0.3",
+    0.1
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.006
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_latch2",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.06,
+    "0.11",
+    0.1
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.006
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_hinge",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    -0.1,
+    "0.3",
+    0.1
+   ],
+   "size": [
+    0.008,
+    0.02,
+    0.006
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.405",
+    0
+   ],
+   "size": [
+    0.115,
+    0.008,
+    0.095
+   ],
+   "if": "style=='icebox'"
+  },
+  {
+   "id": "i_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.015,
+    0.08
+   ],
+   "size": [
+    0.012,
+    0.015,
+    0.012
+   ],
+   "mirror": "xz",
+   "if": "style=='icebox'"
+  }
+ ],
+ "materials": {
+  "paint": {
+   "ramp": "$paint"
+  },
+  "dark": {
+   "ramp": "ink"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/cocina"
+}

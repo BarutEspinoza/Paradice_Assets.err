@@ -1,0 +1,147 @@
+[
+ {
+  "id": "nat_bouquet_mixed",
+  "recipe": "flower.bouquet",
+  "label_es": "Ramillete mixto",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "heads": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_bouquet_roses",
+  "recipe": "flower.bouquet",
+  "label_es": "Ramillete de rosas",
+  "tags": [],
+  "params": {
+   "color_a": "cloth_red",
+   "color_b": "pig_pink",
+   "heads": 7
+  },
+  "variation": {
+   "heads": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_bouquet_wild",
+  "recipe": "flower.bouquet",
+  "label_es": "Mata de flores silvestres",
+  "tags": [],
+  "params": {
+   "form": "tuft",
+   "color_a": "cloth_purple",
+   "color_b": "cloth_ochre",
+   "heads": 8
+  },
+  "variation": {
+   "heads": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_bouquet_pot",
+  "recipe": "flower.bouquet",
+  "label_es": "Maceta de flores",
+  "tags": [],
+  "params": {
+   "form": "pot",
+   "color_a": "cloth_ochre",
+   "color_b": "cloth_linen",
+   "heads": 5
+  },
+  "variation": {
+   "heads": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_bouquet_white_blue",
+  "recipe": "flower.bouquet",
+  "label_es": "Ramillete blanco y azul",
+  "tags": [],
+  "params": {
+   "color_a": "cloth_linen",
+   "color_b": "cloth_blue",
+   "heads": 6
+  },
+  "variation": {
+   "heads": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_flowerbed_red_yellow",
+  "recipe": "flower.bed",
+  "label_es": "Macizo rojo y amarillo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "nat_flowerbed_long",
+  "recipe": "flower.bed",
+  "label_es": "Macizo largo morado",
+  "tags": [],
+  "params": {
+   "length": 1.6,
+   "rows": 2,
+   "color_a": "cloth_purple",
+   "color_b": "cloth_linen"
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "nat_flowerbed_wide",
+  "recipe": "flower.bed",
+  "label_es": "Parterre ancho",
+  "tags": [],
+  "params": {
+   "rows": 3,
+   "color_a": "pig_pink",
+   "color_b": "cloth_red",
+   "length": 1.2
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "nat_flowerbed_plain",
+  "recipe": "flower.bed",
+  "label_es": "Macizo sin borde",
+  "tags": [],
+  "params": {
+   "border": false,
+   "rows": 1,
+   "color_a": "cloth_blue",
+   "color_b": "cloth_ochre"
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "nat_flowerbed_old",
+  "recipe": "flower.bed",
+  "label_es": "Macizo abandonado",
+  "tags": [],
+  "params": {
+   "age": 0.8,
+   "dirt": 0.4,
+   "moss": 0.4,
+   "cracks": 0.4,
+   "color_a": "cloth_linen",
+   "color_b": "cloth_linen"
+  },
+  "variation": {
+   "length": 0.1
+  }
+ }
+]

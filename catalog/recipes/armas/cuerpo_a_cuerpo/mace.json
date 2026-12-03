@@ -1,0 +1,631 @@
+{
+ "id": "weapon.mace",
+ "label_es": "Maza",
+ "category": "armas/cuerpo_a_cuerpo",
+ "tags": [
+  "arma",
+  "maza"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del mango",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "head",
+   "label_es": "Tamaño de la cabeza",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "flanged",
+   "group": "forma",
+   "options": [
+    {
+     "id": "flanged",
+     "label_es": "Maza de aletas"
+    },
+    {
+     "id": "morning",
+     "label_es": "Lucero del alba"
+    },
+    {
+     "id": "club",
+     "label_es": "Garrote"
+    }
+   ]
+  },
+  {
+   "id": "mat",
+   "label_es": "Cabeza",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "stone",
+     "label_es": "Obsidiana"
+    },
+    {
+     "id": "glass",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Arcano"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "label_es": "Agarre",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Verde azulado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Herrajes",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "Ls": "0.3*length",
+  "HR": "0.05*head"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls",
+    0
+   ],
+   "to": [
+    0,
+    "Ls*0.7",
+    0
+   ],
+   "radius": 0.022,
+   "material": "woodm",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls",
+    0
+   ],
+   "to": [
+    0,
+    "-Ls*0.4",
+    0
+   ],
+   "radius": 0.027,
+   "material": "wrap",
+   "bone": "it"
+  },
+  {
+   "id": "pommel",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-Ls-0.01",
+    0
+   ],
+   "size": [
+    0.034,
+    0.03,
+    0.034
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "ball",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Ls*0.7+HR*0.8",
+    0
+   ],
+   "size": [
+    "HR",
+    "HR",
+    "HR"
+   ],
+   "material": "hm",
+   "if": "kind=='morning'||kind=='flanged'",
+   "bone": "it"
+  },
+  {
+   "id": "club",
+   "shape": "frustum",
+   "from": [
+    0,
+    "-Ls*0.2",
+    0
+   ],
+   "to": [
+    0,
+    "Ls*0.95",
+    0
+   ],
+   "radius": 0.025,
+   "radius2": "HR*1.0",
+   "material": "woodm",
+   "if": "kind=='club'",
+   "bone": "it"
+  },
+  {
+   "id": "clubtop",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Ls*0.95",
+    0
+   ],
+   "size": [
+    "HR",
+    "HR*0.5",
+    "HR"
+   ],
+   "material": "woodm",
+   "if": "kind=='club'",
+   "bone": "it"
+  },
+  {
+   "id": "spike0",
+   "shape": "cone",
+   "from": [
+    "0.800*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.000*HR*0.8"
+   ],
+   "to": [
+    "1.600*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.000*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike1",
+   "shape": "cone",
+   "from": [
+    "0.566*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.566*HR*0.8"
+   ],
+   "to": [
+    "1.131*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "1.131*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike2",
+   "shape": "cone",
+   "from": [
+    "0.000*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.800*HR*0.8"
+   ],
+   "to": [
+    "0.000*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "1.600*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike3",
+   "shape": "cone",
+   "from": [
+    "-0.566*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.566*HR*0.8"
+   ],
+   "to": [
+    "-1.131*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "1.131*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike4",
+   "shape": "cone",
+   "from": [
+    "-0.800*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.000*HR*0.8"
+   ],
+   "to": [
+    "-1.600*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "0.000*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike5",
+   "shape": "cone",
+   "from": [
+    "-0.566*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "-0.566*HR*0.8"
+   ],
+   "to": [
+    "-1.131*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "-1.131*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike6",
+   "shape": "cone",
+   "from": [
+    "-0.000*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "-0.800*HR*0.8"
+   ],
+   "to": [
+    "-0.000*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "-1.600*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "spike7",
+   "shape": "cone",
+   "from": [
+    "0.566*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "-0.566*HR*0.8"
+   ],
+   "to": [
+    "1.131*HR*0.8",
+    "Ls*0.7+HR*0.8",
+    "-1.131*HR*0.8"
+   ],
+   "radius": "HR*0.4",
+   "material": "trim",
+   "if": "kind=='morning'",
+   "bone": "it"
+  },
+  {
+   "id": "fl0",
+   "shape": "box",
+   "pos": [
+    "0.700*HR",
+    "Ls*0.7+HR*0.8",
+    "0.000*HR"
+   ],
+   "size": [
+    "HR*0.5",
+    "HR*1.5",
+    "HR*0.5"
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='flanged'",
+   "bone": "it"
+  },
+  {
+   "id": "fl1",
+   "shape": "box",
+   "pos": [
+    "0.350*HR",
+    "Ls*0.7+HR*0.8",
+    "0.606*HR"
+   ],
+   "size": [
+    "HR*0.5",
+    "HR*1.5",
+    "HR*0.5"
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    -60,
+    0
+   ],
+   "if": "kind=='flanged'",
+   "bone": "it"
+  },
+  {
+   "id": "fl2",
+   "shape": "box",
+   "pos": [
+    "-0.350*HR",
+    "Ls*0.7+HR*0.8",
+    "0.606*HR"
+   ],
+   "size": [
+    "HR*0.5",
+    "HR*1.5",
+    "HR*0.5"
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    -120,
+    0
+   ],
+   "if": "kind=='flanged'",
+   "bone": "it"
+  },
+  {
+   "id": "fl3",
+   "shape": "box",
+   "pos": [
+    "-0.700*HR",
+    "Ls*0.7+HR*0.8",
+    "0.000*HR"
+   ],
+   "size": [
+    "HR*0.5",
+    "HR*1.5",
+    "HR*0.5"
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "if": "kind=='flanged'",
+   "bone": "it"
+  },
+  {
+   "id": "fl4",
+   "shape": "box",
+   "pos": [
+    "-0.350*HR",
+    "Ls*0.7+HR*0.8",
+    "-0.606*HR"
+   ],
+   "size": [
+    "HR*0.5",
+    "HR*1.5",
+    "HR*0.5"
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    -240,
+    0
+   ],
+   "if": "kind=='flanged'",
+   "bone": "it"
+  },
+  {
+   "id": "fl5",
+   "shape": "box",
+   "pos": [
+    "0.350*HR",
+    "Ls*0.7+HR*0.8",
+    "-0.606*HR"
+   ],
+   "size": [
+    "HR*0.5",
+    "HR*1.5",
+    "HR*0.5"
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    -300,
+    0
+   ],
+   "if": "kind=='flanged'",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$mat"
+  },
+  "wrap": {
+   "ramp": "$wrap"
+  },
+  "trim": {
+   "ramp": "$trim"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

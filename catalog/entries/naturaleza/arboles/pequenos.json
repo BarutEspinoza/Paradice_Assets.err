@@ -1,0 +1,337 @@
+[
+ {
+  "id": "nat_seedling",
+  "recipe": "tree.sapling",
+  "label_es": "Plántula",
+  "tags": [
+   "plántula"
+  ],
+  "params": {
+   "growth": 0.08
+  },
+  "variation": {
+   "growth": 0.04
+  }
+ },
+ {
+  "id": "nat_sapling",
+  "recipe": "tree.sapling",
+  "label_es": "Árbol joven",
+  "tags": [
+   "joven"
+  ],
+  "params": {
+   "growth": 0.4
+  },
+  "variation": {
+   "growth": 0.08
+  }
+ },
+ {
+  "id": "nat_young_tree",
+  "recipe": "tree.sapling",
+  "label_es": "Arbolito",
+  "tags": [
+   "joven"
+  ],
+  "params": {
+   "growth": 0.8
+  },
+  "variation": {
+   "growth": 0.08
+  }
+ },
+ {
+  "id": "nat_sapling_conifer",
+  "recipe": "tree.sapling",
+  "label_es": "Abetito",
+  "tags": [
+   "joven",
+   "conífera"
+  ],
+  "params": {
+   "growth": 0.6,
+   "kind": "conifer"
+  },
+  "variation": {
+   "growth": 0.08
+  }
+ },
+ {
+  "id": "nat_stump",
+  "recipe": "tree.stump",
+  "label_es": "Tocón",
+  "tags": [
+   "tocón"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_stump_big",
+  "recipe": "tree.stump",
+  "label_es": "Tocón grande",
+  "tags": [
+   "tocón"
+  ],
+  "params": {
+   "height": 1.2,
+   "width": 1.5,
+   "roots": 5
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_stump_mossy",
+  "recipe": "tree.stump",
+  "label_es": "Tocón con musgo",
+  "tags": [
+   "tocón",
+   "musgo"
+  ],
+  "params": {
+   "moss": 0.5,
+   "age": 0.3,
+   "dirt": 0.2
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_stump_hollow",
+  "recipe": "tree.stump",
+  "label_es": "Tocón hueco",
+  "tags": [
+   "tocón",
+   "hueco"
+  ],
+  "params": {
+   "hollow": true,
+   "width": 1.3,
+   "height": 1.3
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_stump_sprout",
+  "recipe": "tree.stump",
+  "label_es": "Tocón con brote",
+  "tags": [
+   "tocón",
+   "brote"
+  ],
+  "params": {
+   "shoot": true
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_stump_mushroom",
+  "recipe": "tree.stump",
+  "label_es": "Tocón con hongos",
+  "tags": [
+   "tocón",
+   "hongos"
+  ],
+  "params": {
+   "mushroom": true,
+   "moss": 0.3
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_stump_old",
+  "recipe": "tree.stump",
+  "label_es": "Tocón podrido",
+  "tags": [
+   "tocón",
+   "viejo"
+  ],
+  "params": {
+   "age": 0.9,
+   "cracks": 0.7,
+   "damage": 0.5,
+   "moss": 0.4,
+   "dirt": 0.3,
+   "cut": "fur_cream"
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "roots": 1.0
+  }
+ },
+ {
+  "id": "nat_log",
+  "recipe": "tree.log",
+  "label_es": "Tronco caído",
+  "tags": [
+   "tronco"
+  ],
+  "params": {},
+  "variation": {
+   "length": 0.15,
+   "thick": 0.1
+  }
+ },
+ {
+  "id": "nat_log_long",
+  "recipe": "tree.log",
+  "label_es": "Tronco largo",
+  "tags": [
+   "tronco"
+  ],
+  "params": {
+   "length": 1.7,
+   "thick": 1.2,
+   "stubs": 2
+  },
+  "variation": {
+   "length": 0.15,
+   "thick": 0.1
+  }
+ },
+ {
+  "id": "nat_log_hollow",
+  "recipe": "tree.log",
+  "label_es": "Tronco hueco",
+  "tags": [
+   "tronco",
+   "hueco"
+  ],
+  "params": {
+   "hollow": true,
+   "thick": 1.5,
+   "length": 1.1
+  },
+  "variation": {
+   "length": 0.15,
+   "thick": 0.1
+  }
+ },
+ {
+  "id": "nat_log_mossy",
+  "recipe": "tree.log",
+  "label_es": "Tronco con musgo",
+  "tags": [
+   "tronco",
+   "musgo"
+  ],
+  "params": {
+   "moss": 0.5,
+   "age": 0.4,
+   "dirt": 0.2,
+   "stubs": 2
+  },
+  "variation": {
+   "length": 0.15,
+   "thick": 0.1
+  }
+ },
+ {
+  "id": "nat_log_rotten",
+  "recipe": "tree.log",
+  "label_es": "Tronco podrido",
+  "tags": [
+   "tronco",
+   "viejo"
+  ],
+  "params": {
+   "age": 0.9,
+   "cracks": 0.7,
+   "damage": 0.5,
+   "moss": 0.3
+  },
+  "variation": {
+   "length": 0.15,
+   "thick": 0.1
+  }
+ },
+ {
+  "id": "nat_log_burnt",
+  "recipe": "tree.log",
+  "label_es": "Tronco quemado",
+  "tags": [
+   "tronco",
+   "quemado"
+  ],
+  "params": {
+   "bark": "fur_black",
+   "cut": "wood",
+   "dirt": 0.5
+  },
+  "variation": {
+   "length": 0.15,
+   "thick": 0.1
+  }
+ },
+ {
+  "id": "nat_branches",
+  "recipe": "tree.branches",
+  "label_es": "Ramas caídas",
+  "tags": [
+   "ramas"
+  ],
+  "params": {},
+  "variation": {
+   "sticks": 1.5,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_firewood",
+  "recipe": "tree.branches",
+  "label_es": "Leña",
+  "tags": [
+   "leña"
+  ],
+  "params": {
+   "sticks": 10,
+   "spread": 0.55,
+   "wood": "wood"
+  },
+  "variation": {
+   "sticks": 1.5,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_branches_leafy",
+  "recipe": "tree.branches",
+  "label_es": "Rama con hojas",
+  "tags": [
+   "ramas"
+  ],
+  "params": {
+   "leaves": true,
+   "sticks": 4
+  },
+  "variation": {
+   "sticks": 1.5,
+   "spread": 0.15
+  }
+ }
+]

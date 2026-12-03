@@ -1,0 +1,368 @@
+{
+ "id": "obj.book",
+ "label_es": "Libro",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "w",
+   "label_es": "Ancho",
+   "type": "float",
+   "default": 0.24,
+   "group": "forma",
+   "min": 0.18,
+   "max": 0.34,
+   "step": 0.01
+  },
+  {
+   "id": "d",
+   "label_es": "Alto",
+   "type": "float",
+   "default": 0.3,
+   "group": "forma",
+   "min": 0.2,
+   "max": 0.34,
+   "step": 0.01
+  },
+  {
+   "id": "th",
+   "label_es": "Grosor",
+   "type": "float",
+   "default": 0.07,
+   "group": "forma",
+   "min": 0.03,
+   "max": 0.14,
+   "step": 0.01
+  },
+  {
+   "id": "open",
+   "label_es": "Abierto",
+   "type": "float",
+   "default": 0,
+   "group": "forma",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "bands",
+   "label_es": "Nervios en el lomo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "clasp",
+   "label_es": "Cierre",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "jewel",
+   "label_es": "Gema",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "cv",
+   "label_es": "Cubierta",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "wood",
+     "label_es": "Marrón oscuro"
+    }
+   ]
+  },
+  {
+   "id": "tr",
+   "label_es": "Adornos",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "cloth_teal",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "cover": {
+   "parent": "root",
+   "pos": [
+    "-w*0.5",
+    "0.024+th",
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    "open*165"
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -25
+ },
+ "parts": [
+  {
+   "id": "back",
+   "shape": "box",
+   "pos": [
+    0,
+    0.012,
+    0
+   ],
+   "size": [
+    "w",
+    "0.024",
+    "d"
+   ],
+   "material": "cv"
+  },
+  {
+   "id": "pages",
+   "shape": "box",
+   "pos": [
+    0.005,
+    "0.024+th*0.5",
+    0
+   ],
+   "size": [
+    "w-0.02",
+    "th",
+    "d-0.014"
+   ],
+   "material": "pg"
+  },
+  {
+   "id": "spine",
+   "shape": "box",
+   "pos": [
+    "-w*0.5+0.012",
+    "0.012+th*0.5+0.012",
+    0
+   ],
+   "size": [
+    0.024,
+    "th+0.048",
+    "d"
+   ],
+   "material": "cv"
+  },
+  {
+   "id": "bandA",
+   "shape": "box",
+   "pos": [
+    "-w*0.5+0.014",
+    "0.024+th*0.5+0.012",
+    "d*0.3"
+   ],
+   "size": [
+    0.03,
+    "th+0.056",
+    0.016
+   ],
+   "material": "tr",
+   "if": "bands"
+  },
+  {
+   "id": "bandB",
+   "shape": "box",
+   "pos": [
+    "-w*0.5+0.014",
+    "0.024+th*0.5+0.012",
+    "-d*0.3"
+   ],
+   "size": [
+    0.03,
+    "th+0.056",
+    0.016
+   ],
+   "material": "tr",
+   "if": "bands"
+  },
+  {
+   "id": "front",
+   "shape": "box",
+   "pos": [
+    "w*0.5",
+    0.012,
+    0
+   ],
+   "size": [
+    "w",
+    "0.024",
+    "d"
+   ],
+   "material": "cv",
+   "bone": "cover"
+  },
+  {
+   "id": "clasp",
+   "shape": "box",
+   "pos": [
+    "w*0.95",
+    "0.0",
+    0
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.04
+   ],
+   "material": "tr",
+   "bone": "cover",
+   "if": "clasp"
+  },
+  {
+   "id": "title",
+   "shape": "box",
+   "pos": [
+    "w*0.5+0.0",
+    "0.027",
+    0
+   ],
+   "size": [
+    "w*0.45",
+    0.006,
+    "d*0.18"
+   ],
+   "material": "tr",
+   "bone": "cover",
+   "if": "px>=32"
+  },
+  {
+   "id": "jewel",
+   "shape": "ellipsoid",
+   "pos": [
+    "w*0.5",
+    "0.03",
+    0
+   ],
+   "size": [
+    0.03,
+    0.015,
+    0.03
+   ],
+   "material": "gm",
+   "bone": "cover",
+   "if": "jewel"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "cv": {
+   "ramp": "$cv"
+  },
+  "tr": {
+   "ramp": "$tr"
+  },
+  "pg": {
+   "ramp": "cloth_linen"
+  },
+  "gm": {
+   "ramp": "$gm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "open",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "cover"
+    ],
+    "axis": "z",
+    "angle": -160
+   }
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "nat_crop_wheat",
+  "recipe": "crop.grain",
+  "label_es": "Trigo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_barley",
+  "recipe": "crop.grain",
+  "label_es": "Cebada",
+  "tags": [],
+  "params": {
+   "grain": "fur_cream",
+   "height": 0.85
+  },
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_rye",
+  "recipe": "crop.grain",
+  "label_es": "Centeno",
+  "tags": [],
+  "params": {
+   "grain": "leaf_autumn",
+   "height": 1.2,
+   "stalks": 11
+  },
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_oats",
+  "recipe": "crop.grain",
+  "label_es": "Avena",
+  "tags": [],
+  "params": {
+   "grain": "hair_blond",
+   "height": 0.9
+  },
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_rice",
+  "recipe": "crop.grain",
+  "label_es": "Arroz",
+  "tags": [],
+  "params": {
+   "paddy": true,
+   "grain": "cloth_green",
+   "height": 0.8
+  },
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_wheat_young",
+  "recipe": "crop.grain",
+  "label_es": "Trigo joven",
+  "tags": [],
+  "params": {
+   "growth": 0.3
+  },
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_wheat_sprout",
+  "recipe": "crop.grain",
+  "label_es": "Brotes de trigo",
+  "tags": [],
+  "params": {
+   "growth": 0.08,
+   "stalks": 7
+  },
+  "variation": {
+   "stalks": 2,
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_crop_corn",
+  "recipe": "crop.corn",
+  "label_es": "Maíz",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "plants": 1
+  }
+ },
+ {
+  "id": "nat_crop_corn_white",
+  "recipe": "crop.corn",
+  "label_es": "Maíz blanco",
+  "tags": [],
+  "params": {
+   "cob": "cloth_linen",
+   "plants": 3
+  },
+  "variation": {
+   "plants": 1
+  }
+ },
+ {
+  "id": "nat_crop_corn_purple",
+  "recipe": "crop.corn",
+  "label_es": "Maíz morado",
+  "tags": [],
+  "params": {
+   "cob": "cloth_purple",
+   "plants": 1
+  },
+  "variation": {
+   "plants": 1
+  }
+ },
+ {
+  "id": "nat_crop_corn_young",
+  "recipe": "crop.corn",
+  "label_es": "Maíz joven",
+  "tags": [],
+  "params": {
+   "growth": 0.35
+  },
+  "variation": {
+   "plants": 1
+  }
+ }
+]

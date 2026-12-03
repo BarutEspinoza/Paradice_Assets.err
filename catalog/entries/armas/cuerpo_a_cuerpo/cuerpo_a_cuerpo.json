@@ -1,0 +1,596 @@
+[
+ {
+  "id": "arm_sword_shortsword",
+  "recipe": "weapon.sword",
+  "label_es": "Espada corta",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 0.62,
+   "bwid": 1.0
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_longsword",
+  "recipe": "weapon.sword",
+  "label_es": "Espada larga",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.0,
+   "guard": "curved",
+   "jewel": true
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_claymore",
+  "recipe": "weapon.sword",
+  "label_es": "Mandoble",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.5,
+   "bwid": 1.25,
+   "hilt": 1.6,
+   "guardw": 1.7,
+   "mat": "metal",
+   "trim": "iron",
+   "wrap": "cloth_red"
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_rapier",
+  "recipe": "weapon.sword",
+  "label_es": "Estoque",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.35,
+   "bwid": 0.4,
+   "guard": "basket",
+   "fuller": false,
+   "trim": "gold",
+   "wrap": "cloth_blue"
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_scimitar",
+  "recipe": "weapon.sword",
+  "label_es": "Cimitarra",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.0,
+   "bwid": 1.5,
+   "curve": 1.1,
+   "guard": "curved",
+   "guardw": 0.8,
+   "trim": "gold",
+   "wrap": "cloth_red",
+   "fuller": false
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_katana",
+  "recipe": "weapon.sword",
+  "label_es": "Katana",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.25,
+   "bwid": 0.75,
+   "curve": 0.4,
+   "guard": "disc",
+   "hilt": 1.4,
+   "trim": "iron",
+   "wrap": "cloth_blue",
+   "fuller": false
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_gladius",
+  "recipe": "weapon.sword",
+  "label_es": "Gladius",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 0.6,
+   "bwid": 1.5,
+   "guard": "none",
+   "mat": "bronze",
+   "trim": "bronze",
+   "fuller": false
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_cutlass",
+  "recipe": "weapon.sword",
+  "label_es": "Sable de abordaje",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 0.85,
+   "bwid": 1.3,
+   "curve": 0.7,
+   "guard": "basket",
+   "trim": "bronze",
+   "mat": "iron"
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_sunsword",
+  "recipe": "weapon.sword",
+  "label_es": "Espada solar",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.1,
+   "mat": "gold",
+   "trim": "gold",
+   "guard": "curved",
+   "guardw": 1.5,
+   "jewel": true,
+   "wrap": "cloth_red"
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_crystalsword",
+  "recipe": "weapon.sword",
+  "label_es": "Espada de cristal",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.15,
+   "mat": "glass",
+   "trim": "gold",
+   "jewel": true,
+   "guard": "curved",
+   "wrap": "cloth_teal"
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_runeblade",
+  "recipe": "weapon.sword",
+  "label_es": "Hoja rúnica",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.3,
+   "bwid": 1.2,
+   "mat": "cloth_purple",
+   "trim": "iron",
+   "guard": "bar",
+   "guardw": 1.3,
+   "jewel": true,
+   "wrap": "cloth_purple"
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_sword_oldsword",
+  "recipe": "weapon.sword",
+  "label_es": "Espada vieja oxidada",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 0.9,
+   "mat": "iron",
+   "age": 0.7,
+   "dirt": 0.4,
+   "damage": 0.4,
+   "cracks": 0.3
+  },
+  "variation": {
+   "blen": 0.06,
+   "bwid": 0.08
+  }
+ },
+ {
+  "id": "arm_dagger_dagger",
+  "recipe": "weapon.dagger",
+  "label_es": "Daga",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "blen": 0.08
+  }
+ },
+ {
+  "id": "arm_dagger_dirk",
+  "recipe": "weapon.dagger",
+  "label_es": "Daga de caza",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.2,
+   "bwid": 1.2,
+   "mat": "iron",
+   "wrap": "cloth_red"
+  },
+  "variation": {
+   "blen": 0.08
+  }
+ },
+ {
+  "id": "arm_dagger_stiletto",
+  "recipe": "weapon.dagger",
+  "label_es": "Estilete",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "blen": 1.3,
+   "bwid": 0.35,
+   "gwid": 0.5,
+   "trim": "gold"
+  },
+  "variation": {
+   "blen": 0.08
+  }
+ },
+ {
+  "id": "arm_dagger_kris",
+  "recipe": "weapon.dagger",
+  "label_es": "Kris ondulado",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "curve": 1.0,
+   "bwid": 1.2,
+   "mat": "iron",
+   "wrap": "cloth_purple",
+   "trim": "bronze"
+  },
+  "variation": {
+   "blen": 0.08
+  }
+ },
+ {
+  "id": "arm_dagger_knife",
+  "recipe": "weapon.dagger",
+  "label_es": "Cuchillo arrojadizo",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "ring": true,
+   "gwid": 0,
+   "bwid": 1.3,
+   "blen": 0.9
+  },
+  "variation": {
+   "blen": 0.08
+  }
+ },
+ {
+  "id": "arm_dagger_jeweled",
+  "recipe": "weapon.dagger",
+  "label_es": "Daga con joya",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "mat": "gold",
+   "trim": "gold",
+   "jewel": true,
+   "wrap": "cloth_red"
+  },
+  "variation": {
+   "blen": 0.08
+  }
+ },
+ {
+  "id": "arm_spear_iron",
+  "recipe": "weapon.spear",
+  "label_es": "Lanza de hierro",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.08,
+   "hw": 0.1
+  }
+ },
+ {
+  "id": "arm_spear_bronze",
+  "recipe": "weapon.spear",
+  "label_es": "Lanza de bronce",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "mat": "bronze",
+   "hw": 1.3,
+   "length": 0.9
+  },
+  "variation": {
+   "length": 0.08,
+   "hw": 0.1
+  }
+ },
+ {
+  "id": "arm_spear_javelin",
+  "recipe": "weapon.spear",
+  "label_es": "Jabalina",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "javelin",
+   "length": 0.75,
+   "mat": "stone",
+   "wood": "wood"
+  },
+  "variation": {
+   "length": 0.08,
+   "hw": 0.1
+  }
+ },
+ {
+  "id": "arm_spear_trident",
+  "recipe": "weapon.spear",
+  "label_es": "Tridente",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "trident",
+   "mat": "bronze",
+   "length": 1.1
+  },
+  "variation": {
+   "length": 0.08,
+   "hw": 0.1
+  }
+ },
+ {
+  "id": "arm_spear_pennon",
+  "recipe": "weapon.spear",
+  "label_es": "Lanza con banderín",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "flag": true,
+   "mat": "metal",
+   "length": 1.2
+  },
+  "variation": {
+   "length": 0.08,
+   "hw": 0.1
+  }
+ },
+ {
+  "id": "arm_polearm_halberd",
+  "recipe": "weapon.polearm",
+  "label_es": "Alabarda",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.08
+  }
+ },
+ {
+  "id": "arm_polearm_pike",
+  "recipe": "weapon.polearm",
+  "label_es": "Pica",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "pike",
+   "length": 1.15,
+   "wood": "wood"
+  },
+  "variation": {
+   "length": 0.08
+  }
+ },
+ {
+  "id": "arm_polearm_glaive",
+  "recipe": "weapon.polearm",
+  "label_es": "Guja",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "glaive",
+   "mat": "metal",
+   "length": 1.1
+  },
+  "variation": {
+   "length": 0.08
+  }
+ },
+ {
+  "id": "arm_polearm_goldhalberd",
+  "recipe": "weapon.polearm",
+  "label_es": "Alabarda ceremonial",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "mat": "gold",
+   "wood": "wood",
+   "flagc": "cloth_blue"
+  },
+  "variation": {
+   "length": 0.08
+  }
+ },
+ {
+  "id": "arm_mace_flanged",
+  "recipe": "weapon.mace",
+  "label_es": "Maza de aletas",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.08,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "arm_mace_morning",
+  "recipe": "weapon.mace",
+  "label_es": "Lucero del alba",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "morning",
+   "mat": "metal",
+   "head": 1.2
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "arm_mace_club",
+  "recipe": "weapon.mace",
+  "label_es": "Garrote con púas",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "club",
+   "wood": "wood",
+   "head": 1.1,
+   "length": 0.8
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "arm_mace_gold",
+  "recipe": "weapon.mace",
+  "label_es": "Maza de oro",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "mat": "gold",
+   "trim": "gold",
+   "wrap": "cloth_red"
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "arm_war_warhammer",
+  "recipe": "weapon.warhead",
+  "label_es": "Martillo de guerra",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.08,
+   "head": 0.08
+  }
+ },
+ {
+  "id": "arm_war_maul",
+  "recipe": "weapon.warhead",
+  "label_es": "Mazo de guerra",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "maul",
+   "length": 1.2,
+   "mat": "stone",
+   "wood": "wood"
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.08
+  }
+ },
+ {
+  "id": "arm_war_battleaxe",
+  "recipe": "weapon.warhead",
+  "label_es": "Hacha de batalla",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "battleaxe",
+   "mat": "metal",
+   "head": 1.2
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.08
+  }
+ },
+ {
+  "id": "arm_war_doubleaxe",
+  "recipe": "weapon.warhead",
+  "label_es": "Hacha doble",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "doubleaxe",
+   "mat": "iron",
+   "wrap": "cloth_red",
+   "length": 1.25
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.08
+  }
+ },
+ {
+  "id": "arm_war_hatchet",
+  "recipe": "weapon.warhead",
+  "label_es": "Hachuela",
+  "category": "armas/cuerpo_a_cuerpo",
+  "tags": [],
+  "params": {
+   "kind": "hatchet",
+   "length": 0.55,
+   "head": 0.9,
+   "mat": "bronze"
+  },
+  "variation": {
+   "length": 0.08,
+   "head": 0.08
+  }
+ }
+]

@@ -1,0 +1,60 @@
+0	veh_rowboat	Bote de remos
+1	veh_rowboat_old	Bote viejo sin remos
+2	veh_raft_logs	Balsa de troncos
+3	veh_raft_planks	Balsa de tablones con carga
+4	veh_raft_sail	Balsa de bambú con vela
+5	veh_canoe_birch	Canoa de corteza
+6	veh_dugout	Piragua de tronco
+7	veh_kayak	Kayak
+8	veh_sailboat	Velero de dos velas
+9	veh_sailboat_small	Velero pequeño
+10	veh_sailboat_race	Velero con espinaker
+11	veh_longship	Drakkar vikingo
+12	veh_galleon	Galeón
+13	veh_sloop	Balandro
+14	veh_magic_pumpkin	Carroza de calabaza
+15	veh_magic_shell	Carroza de concha
+16	veh_magic_ice	Trineo de hielo mágico
+17	veh_carpet	Alfombra voladora
+18	veh_carpet_rider	Alfombra voladora con jinete
+19	veh_wheelbarrow	Carretilla vacía
+20	veh_wheelbarrow_dirt	Carretilla con tierra
+21	veh_wheelbarrow_stones	Carretilla de hierro con piedras
+22	veh_wheelbarrow_logs	Carretilla con leña
+23	veh_handcart	Carretón de mano
+24	veh_cart_hay	Carreta con heno
+25	veh_cart_crates	Carreta con cajas
+26	veh_wagon_plain	Carro de granja
+27	veh_wagon_covered	Carromato con toldo
+28	veh_wagon_hay	Carro de heno
+29	veh_wagon_barrels	Carro de barriles
+30	veh_carriage_noble	Carruaje noble
+31	veh_carriage_stage	Diligencia
+32	veh_hearse	Coche fúnebre
+33	veh_minecart_empty	Vagoneta vacía
+34	veh_minecart_gold	Vagoneta con oro
+35	veh_minecart_coal	Vagoneta de carbón
+36	veh_minecart_rusty	Vagoneta oxidada
+37	veh_sled_kids	Trineo infantil
+38	veh_sled_cargo	Trineo de carga
+39	veh_sled_dog	Trineo de perros
+40	veh_bicycle	Bicicleta
+41	veh_bicycle_basket	Bicicleta de reparto con cesta
+42	veh_motorbike	Motocicleta
+43	veh_scooter	Scooter
+44	veh_chopper	Chopper
+45	veh_car_compact	Utilitario
+46	veh_car_sedan	Berlina
+47	veh_car_sports	Deportivo
+48	veh_van	Furgoneta
+49	veh_taxi	Taxi
+50	veh_car_wreck	Coche abandonado
+51	veh_pickup	Camioneta
+52	veh_pickup_crates	Camioneta con cajas
+53	veh_pickup_logs	Camioneta con troncos
+54	veh_tractor	Tractor
+55	veh_tractor_old	Tractor antiguo
+56	veh_tractor_trailer	Tractor con remolque
+57	veh_minibus	Microbús
+58	veh_schoolbus	Autobús escolar
+59	veh_citybus	Autobús urbano

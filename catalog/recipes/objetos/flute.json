@@ -1,0 +1,595 @@
+{
+ "id": "obj.flute",
+ "label_es": "Instrumento de viento",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "flute",
+   "group": "forma",
+   "options": [
+    {
+     "id": "flute",
+     "label_es": "Flauta"
+    },
+    {
+     "id": "pan",
+     "label_es": "Flauta de Pan"
+    }
+   ]
+  },
+  {
+   "id": "len",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "holes",
+   "label_es": "Agujeros",
+   "type": "int",
+   "default": 6,
+   "group": "forma",
+   "min": 3,
+   "max": 6
+  },
+  {
+   "id": "fm",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood_light",
+     "label_es": "Madera"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Hueso"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  },
+  {
+   "id": "fm2",
+   "label_es": "Anillos",
+   "type": "enum",
+   "default": "bronze",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.3*len",
+  "r": "0.022"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 35,
+  "yaw": 15
+ },
+ "parts": [
+  {
+   "id": "tube",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "L",
+    0
+   ],
+   "radius": "r",
+   "material": "fm",
+   "if": "kind=='flute'",
+   "bone": "it"
+  },
+  {
+   "id": "mouth",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "L-0.03",
+    0
+   ],
+   "to": [
+    0,
+    "L",
+    0
+   ],
+   "radius": "r*1.25",
+   "material": "fm2",
+   "if": "kind=='flute'",
+   "bone": "it"
+  },
+  {
+   "id": "endc",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "-L+0.03",
+    0
+   ],
+   "radius": "r*1.25",
+   "material": "fm2",
+   "if": "kind=='flute'",
+   "bone": "it"
+  },
+  {
+   "id": "h0",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.7+0*L*0.2",
+    0.02
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='flute'&&holes>0",
+   "bone": "it"
+  },
+  {
+   "id": "h1",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.7+1*L*0.2",
+    0.02
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='flute'&&holes>1",
+   "bone": "it"
+  },
+  {
+   "id": "h2",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.7+2*L*0.2",
+    0.02
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='flute'&&holes>2",
+   "bone": "it"
+  },
+  {
+   "id": "h3",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.7+3*L*0.2",
+    0.02
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='flute'&&holes>3",
+   "bone": "it"
+  },
+  {
+   "id": "h4",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.7+4*L*0.2",
+    0.02
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='flute'&&holes>4",
+   "bone": "it"
+  },
+  {
+   "id": "h5",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.7+5*L*0.2",
+    0.02
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='flute'&&holes>5",
+   "bone": "it"
+  },
+  {
+   "id": "pt0",
+   "shape": "cylinder",
+   "from": [
+    -0.09,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -0.09,
+    0.318,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po0",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.09,
+    0.318,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pt1",
+   "shape": "cylinder",
+   "from": [
+    -0.06,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -0.06,
+    0.28500000000000003,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po1",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.06,
+    0.28500000000000003,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pt2",
+   "shape": "cylinder",
+   "from": [
+    -0.03,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -0.03,
+    0.252,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.03,
+    0.252,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pt3",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.219,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.219,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pt4",
+   "shape": "cylinder",
+   "from": [
+    0.03,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.03,
+    0.186,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po4",
+   "shape": "ellipsoid",
+   "pos": [
+    0.03,
+    0.186,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pt5",
+   "shape": "cylinder",
+   "from": [
+    0.06,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.06,
+    0.153,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po5",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06,
+    0.153,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pt6",
+   "shape": "cylinder",
+   "from": [
+    0.09,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0.09,
+    0.12,
+    0.0
+   ],
+   "radius": 0.016,
+   "material": "fm",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "po6",
+   "shape": "ellipsoid",
+   "pos": [
+    0.09,
+    0.12,
+    0.0
+   ],
+   "size": [
+    0.013,
+    0.006,
+    0.013
+   ],
+   "material": "hole",
+   "if": "kind=='pan'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "pband",
+   "shape": "box",
+   "pos": [
+    0,
+    0.08,
+    0.0
+   ],
+   "size": [
+    0.22,
+    0.025,
+    0.026
+   ],
+   "material": "fm2",
+   "if": "kind=='pan'",
+   "bone": "it"
+  },
+  {
+   "id": "pband2",
+   "shape": "box",
+   "pos": [
+    0,
+    0.18,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.02,
+    0.026
+   ],
+   "material": "fm2",
+   "if": "kind=='pan'",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fm": {
+   "ramp": "$fm"
+  },
+  "fm2": {
+   "ramp": "$fm2"
+  },
+  "hole": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

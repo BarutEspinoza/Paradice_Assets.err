@@ -1,0 +1,280 @@
+{
+ "id": "container.cauldron",
+ "label_es": "Caldero",
+ "tags": [
+  "caldero",
+  "olla",
+  "contenedor"
+ ],
+ "params": [
+  {
+   "id": "content",
+   "label_es": "Contenido",
+   "type": "enum",
+   "options": [
+    {
+     "id": "ink",
+     "label_es": "Vacío"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Poción verde"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Poción morada"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Estofado"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Agua"
+    }
+   ],
+   "default": "ink",
+   "group": "contenido"
+  },
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "handle",
+   "label_es": "Con asa",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "fire",
+   "label_es": "Con leña",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "s": "size"
+ },
+ "bones": {
+  "root": {},
+  "brew": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    0,
+    "0.12*s",
+    0
+   ],
+   "size": [
+    "0.14*s",
+    "0.115*s",
+    "0.14*s"
+   ]
+  },
+  {
+   "id": "rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.22*s",
+    0
+   ],
+   "radius": "0.125*s"
+  },
+  {
+   "id": "brew",
+   "bone": "brew",
+   "shape": "cylinder",
+   "material": "brew",
+   "from": [
+    0,
+    "0.205*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.23*s",
+    0
+   ],
+   "radius": "0.115*s"
+  },
+  {
+   "id": "bubble_{k}",
+   "bone": "brew",
+   "shape": "ellipsoid",
+   "material": "bub",
+   "pos": [
+    "0.05*s*cos(k*140)",
+    "0.24*s",
+    "0.05*s*sin(k*140)"
+   ],
+   "size": [
+    "0.02*s",
+    "0.014*s",
+    "0.02*s"
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "content!='ink'"
+  },
+  {
+   "id": "leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    "0.1*s",
+    0,
+    "0.08*s"
+   ],
+   "to": [
+    "0.075*s",
+    "0.06*s",
+    "0.06*s"
+   ],
+   "radius": "0.016*s",
+   "mirror": "xz"
+  },
+  {
+   "id": "h_l",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    "-0.13*s",
+    "0.2*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.36*s",
+    0
+   ],
+   "radius": "0.01*s",
+   "if": "handle"
+  },
+  {
+   "id": "h_r",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    "0.13*s",
+    "0.2*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.36*s",
+    0
+   ],
+   "radius": "0.01*s",
+   "if": "handle"
+  },
+  {
+   "id": "log",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    "-0.12*s",
+    0.02,
+    "0.12*s"
+   ],
+   "to": [
+    "0.12*s",
+    0.03,
+    "0.1*s"
+   ],
+   "radius": 0.022,
+   "if": "fire"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "brew": {
+   "ramp": "$content"
+  },
+  "bub": {
+   "ramp": "cloth_linen"
+  },
+  "wood": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "bubble",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "brew"
+    ],
+    "amp": 0.06,
+    "freq": 2
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "contenedores/vasijas"
+}

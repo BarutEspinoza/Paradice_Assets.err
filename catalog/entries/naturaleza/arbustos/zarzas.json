@@ -1,0 +1,102 @@
+[
+ {
+  "id": "nat_bramble",
+  "recipe": "plant.bramble",
+  "label_es": "Zarza",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ },
+ {
+  "id": "nat_bramble_berries",
+  "recipe": "plant.bramble",
+  "label_es": "Zarza con moras",
+  "tags": [],
+  "params": {
+   "berries": true
+  },
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ },
+ {
+  "id": "nat_bramble_raspberry",
+  "recipe": "plant.bramble",
+  "label_es": "Frambuesos",
+  "tags": [],
+  "params": {
+   "berries": true,
+   "berry_color": "cloth_red",
+   "leaf": "leaf_green"
+  },
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ },
+ {
+  "id": "nat_bramble_blueberry",
+  "recipe": "plant.bramble",
+  "label_es": "Mata de arándanos",
+  "tags": [],
+  "params": {
+   "berries": true,
+   "berry_color": "cloth_blue",
+   "size": 0.8,
+   "canes": 6
+  },
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ },
+ {
+  "id": "nat_bramble_dry",
+  "recipe": "plant.bramble",
+  "label_es": "Zarza seca",
+  "tags": [],
+  "params": {
+   "dry": true,
+   "age": 0.6,
+   "canes": 9,
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ },
+ {
+  "id": "nat_bramble_big",
+  "recipe": "plant.bramble",
+  "label_es": "Zarzal grande",
+  "tags": [],
+  "params": {
+   "size": 1.5,
+   "canes": 10,
+   "berries": true
+  },
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ },
+ {
+  "id": "nat_bramble_small",
+  "recipe": "plant.bramble",
+  "label_es": "Zarza pequeña",
+  "tags": [],
+  "params": {
+   "size": 0.6,
+   "canes": 5
+  },
+  "variation": {
+   "size": 0.15,
+   "canes": 1.5
+  }
+ }
+]

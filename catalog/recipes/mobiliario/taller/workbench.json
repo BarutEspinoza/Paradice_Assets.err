@@ -1,0 +1,447 @@
+{
+ "id": "workshop.workbench",
+ "label_es": "Banco de trabajo",
+ "tags": [
+  "banco",
+  "taller",
+  "oficio"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "carpenter",
+     "label_es": "Banco de carpintero"
+    },
+    {
+     "id": "butcher",
+     "label_es": "Tajo de carnicero"
+    },
+    {
+     "id": "tailor",
+     "label_es": "Mesa de sastre"
+    }
+   ],
+   "default": "carpenter",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "c_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.22,
+    0
+   ],
+   "size": [
+    0.22,
+    0.025,
+    0.1
+   ],
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0.2,
+    0.1,
+    0.08
+   ],
+   "size": [
+    0.02,
+    0.1,
+    0.02
+   ],
+   "mirror": "xz",
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_rail",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.1,
+    0.08
+   ],
+   "size": [
+    0.2,
+    0.012,
+    0.012
+   ],
+   "mirror": "z",
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_vise",
+   "bone": "root",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0.2,
+    0.25,
+    0.11
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_screw",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0.2,
+    0.25,
+    0.14
+   ],
+   "to": [
+    0.2,
+    0.25,
+    0.22
+   ],
+   "radius": 0.008,
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_bar",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0.17,
+    0.25,
+    0.22
+   ],
+   "to": [
+    0.23,
+    0.25,
+    0.22
+   ],
+   "radius": 0.007,
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_plank",
+   "bone": "root",
+   "shape": "box",
+   "material": "plank",
+   "pos": [
+    -0.08,
+    0.255,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.04
+   ],
+   "rot": [
+    0,
+    8,
+    0
+   ],
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_saw",
+   "bone": "root",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0.1,
+    0.253,
+    -0.03
+   ],
+   "size": [
+    0.07,
+    0.012,
+    0.01
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "c_saw_h",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0.17,
+    0.26,
+    -0.045
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.012
+   ],
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "if": "style=='carpenter'"
+  },
+  {
+   "id": "b_block",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.22,
+    0
+   ],
+   "radius": 0.13,
+   "if": "style=='butcher'"
+  },
+  {
+   "id": "b_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.22,
+    0
+   ],
+   "to": [
+    0,
+    0.23,
+    0
+   ],
+   "radius": 0.125,
+   "if": "style=='butcher'"
+  },
+  {
+   "id": "b_cleaver",
+   "bone": "root",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0.0,
+    0.28,
+    0.0
+   ],
+   "size": [
+    0.04,
+    0.03,
+    0.006
+   ],
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "if": "style=='butcher'"
+  },
+  {
+   "id": "b_handle",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    -0.07,
+    0.31,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.008,
+    0.008
+   ],
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "if": "style=='butcher'"
+  },
+  {
+   "id": "t_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.22,
+    0
+   ],
+   "size": [
+    0.22,
+    0.012,
+    0.12
+   ],
+   "if": "style=='tailor'"
+  },
+  {
+   "id": "t_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0.2,
+    0.1,
+    0.1
+   ],
+   "size": [
+    0.012,
+    0.1,
+    0.012
+   ],
+   "mirror": "xz",
+   "if": "style=='tailor'"
+  },
+  {
+   "id": "t_cloth",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    -0.05,
+    0.236,
+    0.0
+   ],
+   "size": [
+    0.13,
+    0.01,
+    0.09
+   ],
+   "if": "style=='tailor'"
+  },
+  {
+   "id": "t_cloth2",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth2",
+   "pos": [
+    0.12,
+    0.24,
+    0.0
+   ],
+   "size": [
+    0.05,
+    0.012,
+    0.07
+   ],
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "if": "style=='tailor'"
+  },
+  {
+   "id": "t_shears",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0.0,
+    0.25,
+    0.07
+   ],
+   "to": [
+    0.09,
+    0.25,
+    0.08
+   ],
+   "radius": 0.008,
+   "if": "style=='tailor'"
+  },
+  {
+   "id": "t_spool",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cloth2",
+   "from": [
+    0.19,
+    0.232,
+    -0.07
+   ],
+   "to": [
+    0.19,
+    0.26,
+    -0.07
+   ],
+   "radius": 0.015,
+   "if": "style=='tailor'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "plank": {
+   "ramp": "wood_light"
+  },
+  "cloth": {
+   "ramp": "cloth_blue"
+  },
+  "cloth2": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/taller"
+}

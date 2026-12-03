@@ -2,7 +2,7 @@
 set(PM_GOLDEN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../generator/tests/golden")
 set(PM_ASSETS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../generator/assets")
 set(PM_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")
-set(PM_CATALOG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../catalog")
+set(PM_CATALOG_DIR "${CMAKE_CURRENT_SOURCE_DIR}/fixtures/catalog_seed")  # copia fija del catálogo semilla (hito 4a): el catálogo vivo cambia con la autoría
 set(PM_GOLDEN_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/golden_cpp")
 
 function(pm_test name)

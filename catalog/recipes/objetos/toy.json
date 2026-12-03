@@ -1,0 +1,774 @@
+{
+ "id": "obj.toy",
+ "label_es": "Juguete",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Juguete",
+   "type": "enum",
+   "default": "teddy",
+   "group": "forma",
+   "options": [
+    {
+     "id": "teddy",
+     "label_es": "Oso de peluche"
+    },
+    {
+     "id": "blocks",
+     "label_es": "Bloques"
+    },
+    {
+     "id": "ball",
+     "label_es": "Pelota"
+    },
+    {
+     "id": "duck",
+     "label_es": "Patito"
+    },
+    {
+     "id": "top",
+     "label_es": "Peonza"
+    }
+   ]
+  },
+  {
+   "id": "fm",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "fur_brown",
+   "group": "material",
+   "options": [
+    {
+     "id": "fur_brown",
+     "label_es": "Marrón"
+    },
+    {
+     "id": "fur_cream",
+     "label_es": "Crema"
+    },
+    {
+     "id": "fur_orange",
+     "label_es": "Naranja"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Blanco"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "label_es": "Color 1",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Amarillo"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "label_es": "Color 2",
+   "type": "enum",
+   "default": "cloth_blue",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "label_es": "Color 3",
+   "type": "enum",
+   "default": "cloth_ochre",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Amarillo"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Violeta"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "spin": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -15
+ },
+ "parts": [
+  {
+   "id": "tb",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.1,
+    0.11,
+    0.085
+   ],
+   "material": "fm",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "th",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.24,
+    0.0
+   ],
+   "size": [
+    0.08,
+    0.075,
+    0.07
+   ],
+   "material": "fm",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "tm",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.225,
+    0.06
+   ],
+   "size": [
+    0.035,
+    0.028,
+    0.025
+   ],
+   "material": "fm2",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "tn",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.23,
+    0.085
+   ],
+   "size": [
+    0.014,
+    0.01,
+    0.01
+   ],
+   "material": "hole",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "te1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.065,
+    0.3,
+    0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "material": "fm",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "te2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.065,
+    0.3,
+    0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.02
+   ],
+   "material": "fm",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "ta1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.11,
+    0.12,
+    0.02
+   ],
+   "size": [
+    0.035,
+    0.06,
+    0.04
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -20
+   ],
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "ta2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.11,
+    0.12,
+    0.02
+   ],
+   "size": [
+    0.035,
+    0.06,
+    0.04
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "tl1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06,
+    0.02,
+    0.04
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "tl2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.06,
+    0.02,
+    0.04
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "te1i",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "material": "hole",
+   "if": "false"
+  },
+  {
+   "id": "eyeA",
+   "shape": "ellipsoid",
+   "pos": [
+    0.03,
+    0.255,
+    0.065
+   ],
+   "size": [
+    0.01,
+    0.012,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='teddy'&&px>=32"
+  },
+  {
+   "id": "eyeB",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.03,
+    0.255,
+    0.065
+   ],
+   "size": [
+    0.01,
+    0.012,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='teddy'&&px>=32"
+  },
+  {
+   "id": "bow",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.18,
+    0.07
+   ],
+   "size": [
+    0.05,
+    0.02,
+    0.02
+   ],
+   "material": "bowc",
+   "if": "kind=='teddy'"
+  },
+  {
+   "id": "blk1",
+   "shape": "box",
+   "pos": [
+    -0.07,
+    0.05,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "material": "c1",
+   "rot": [
+    0,
+    10,
+    0
+   ],
+   "if": "kind=='blocks'"
+  },
+  {
+   "id": "blk2",
+   "shape": "box",
+   "pos": [
+    0.07,
+    0.05,
+    0.02
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "material": "c2",
+   "rot": [
+    0,
+    -8,
+    0
+   ],
+   "if": "kind=='blocks'"
+  },
+  {
+   "id": "blk3",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.15,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "material": "c3",
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "if": "kind=='blocks'"
+  },
+  {
+   "id": "l1",
+   "shape": "box",
+   "pos": [
+    -0.07,
+    0.05,
+    0.052
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.004
+   ],
+   "material": "white",
+   "if": "kind=='blocks'&&px>=32"
+  },
+  {
+   "id": "l2",
+   "shape": "box",
+   "pos": [
+    0.07,
+    0.05,
+    0.072
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.004
+   ],
+   "material": "white",
+   "if": "kind=='blocks'&&px>=32"
+  },
+  {
+   "id": "ball",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "material": "c1",
+   "if": "kind=='ball'"
+  },
+  {
+   "id": "bst",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0.0
+   ],
+   "size": [
+    0.103,
+    0.025,
+    0.103
+   ],
+   "material": "white",
+   "if": "kind=='ball'"
+  },
+  {
+   "id": "bst2",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.103,
+    0.103
+   ],
+   "material": "c3",
+   "if": "kind=='ball'"
+  },
+  {
+   "id": "db",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.12,
+    0.07,
+    0.08
+   ],
+   "material": "c3",
+   "if": "kind=='duck'"
+  },
+  {
+   "id": "dh",
+   "shape": "ellipsoid",
+   "pos": [
+    0.07,
+    0.17,
+    0
+   ],
+   "size": [
+    0.055,
+    0.055,
+    0.05
+   ],
+   "material": "c3",
+   "if": "kind=='duck'"
+  },
+  {
+   "id": "dbk",
+   "shape": "ellipsoid",
+   "pos": [
+    0.12,
+    0.16,
+    0
+   ],
+   "size": [
+    0.04,
+    0.015,
+    0.03
+   ],
+   "material": "c1",
+   "if": "kind=='duck'"
+  },
+  {
+   "id": "dt",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.12,
+    0.1,
+    0
+   ],
+   "size": [
+    0.04,
+    0.03,
+    0.03
+   ],
+   "material": "c3",
+   "if": "kind=='duck'"
+  },
+  {
+   "id": "de",
+   "shape": "ellipsoid",
+   "pos": [
+    0.09,
+    0.19,
+    0.04
+   ],
+   "size": [
+    0.01,
+    0.01,
+    0.008
+   ],
+   "material": "hole",
+   "if": "kind=='duck'&&px>=32"
+  },
+  {
+   "id": "topb",
+   "shape": "cone",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.001,
+   "material": "c2",
+   "if": "false"
+  },
+  {
+   "id": "topc",
+   "shape": "frustum",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.005,
+   "radius2": 0.1,
+   "material": "c1",
+   "bone": "spin",
+   "if": "kind=='top'"
+  },
+  {
+   "id": "topd",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.15,
+    0
+   ],
+   "radius": 0.1,
+   "material": "c3",
+   "bone": "spin",
+   "if": "kind=='top'"
+  },
+  {
+   "id": "tops",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.15,
+    0
+   ],
+   "to": [
+    0,
+    0.25,
+    0
+   ],
+   "radius": 0.02,
+   "material": "wood_light",
+   "bone": "spin",
+   "if": "kind=='top'"
+  },
+  {
+   "id": "topb2",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.1,
+    0.0
+   ],
+   "to": [
+    0,
+    0.115,
+    0.0
+   ],
+   "radius": 0.103,
+   "material": "white",
+   "bone": "spin",
+   "if": "kind=='top'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fm": {
+   "ramp": "$fm"
+  },
+  "fm2": {
+   "ramp": "fur_cream"
+  },
+  "c1": {
+   "ramp": "$c1"
+  },
+  "c2": {
+   "ramp": "$c2"
+  },
+  "c3": {
+   "ramp": "$c3"
+  },
+  "hole": {
+   "ramp": "ink"
+  },
+  "bowc": {
+   "ramp": "cloth_red"
+  },
+  "white": {
+   "ramp": "white"
+  },
+  "wood_light": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "spin",
+   "animator": "spin",
+   "params": {
+    "bones": [
+     "spin"
+    ],
+    "axis": "y",
+    "degrees": 360
+   }
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+0	mat_log_oak	Tronco de roble
+1	mat_log_pine	Tronco de pino
+2	mat_log_birch	Tronco de abedul
+3	mat_log_cherry	Tronco de cerezo
+4	mat_log_branch	Tronco con rama
+5	mat_woodpile_pile	Pila de leña
+6	mat_woodpile_bundle	Haz de leña atado
+7	mat_woodpile_birch	Troncos de abedul
+8	mat_planks_one	Tabla de madera
+9	mat_planks_stack	Pila de tablas
+10	mat_planks_dark	Tablones oscuros
+11	mat_planks_nailed	Tablas clavadas
+12	mat_planks_pale	Tabla de abedul
+13	mat_stone_rock	Roca
+14	mat_stone_brick	Ladrillo
+15	mat_stone_slab	Losa de piedra
+16	mat_stone_marble	Bloque de mármol
+17	mat_stone_pebbles	Guijarros
+18	mat_stone_flint	Pedernal
+19	mat_stone_clay	Terrón de arcilla
+20	mat_ingot_copper	Lingote de cobre
+21	mat_ingot_iron	Lingote de hierro
+22	mat_ingot_gold	Lingote de oro
+23	mat_ingot_steel	Lingote de acero
+24	mat_ingot_silver	Lingote de plata
+25	mat_ingot_mithril	Lingote de mitrilo
+26	mat_ingot_goldstack	Pila de lingotes de oro
+27	mat_gem_ruby	Rubí
+28	mat_gem_sapphire	Zafiro
+29	mat_gem_emerald	Esmeralda
+30	mat_gem_amethyst	Amatista
+31	mat_gem_topaz	Topacio
+32	mat_gem_diamond	Diamante
+33	mat_gem_aqua	Aguamarina
+34	mat_gem_opal	Ópalo
+35	mat_ore_copper	Mena de cobre
+36	mat_ore_iron	Mena de hierro
+37	mat_ore_gold	Pepitas de oro
+38	mat_ore_silver	Mena de plata
+39	mat_ore_mithril	Mena de mitrilo
+40	mat_coal_coal	Carbón
+41	mat_coal_lump	Trozo de carbón
+42	mat_coal_graphite	Grafito
+43	mat_coal_peat	Turba
+44	mat_cloth_red	Rollo de tela roja
+45	mat_cloth_blue	Rollo de tela azul
+46	mat_cloth_linen	Rollo de lino
+47	mat_cloth_stack	Telas dobladas
+48	mat_cloth_silk	Rollo de seda púrpura
+49	mat_cloth_yarn	Ovillo de hilo
+50	mat_cloth_yarnred	Ovillo rojo
+51	mat_hide_leather	Cuero curtido
+52	mat_hide_brown	Piel de oso
+53	mat_hide_fox	Piel de zorro
+54	mat_hide_cow	Piel moteada
+55	mat_hide_wolf	Piel de lobo
+56	mat_rope_hemp	Rollo de cuerda
+57	mat_rope_sisal	Cuerda de sisal
+58	mat_rope_thong	Correa de cuero
+59	mat_rope_red	Cuerda roja
+60	mat_nails_iron	Puñado de clavos
+61	mat_nails_bronze	Clavos de bronce
+62	mat_nails_few	Clavos sueltos
+63	mat_wool_white	Copo de lana
+64	mat_wool_raw	Lana cruda
+65	mat_wool_grey	Lana gris
+66	mat_wool_red	Lana teñida
+67	mat_feather_blue	Pluma azul
+68	mat_feather_red	Pluma de fénix
+69	mat_feather_white	Pluma blanca
+70	mat_feather_black	Pluma de cuervo
+71	mat_feather_gold	Pluma dorada
+72	mat_bone_bone	Hueso
+73	mat_bone_skull	Calavera
+74	mat_bone_fang	Colmillo
+75	mat_bone_ribs	Costillas
+76	mat_bone_old	Hueso viejo
+77	mat_crystal_amethyst	Cristales de amatista
+78	mat_crystal_quartz	Cuarzo
+79	mat_crystal_ice	Cristal de hielo
+80	mat_crystal_ruby	Cristal rojo
+81	mat_crystal_emerald	Cristal verde
+82	mat_crystal_single	Cristal solitario

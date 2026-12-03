@@ -1,0 +1,90 @@
+[
+ {
+  "id": "nat_succulent_echeveria",
+  "recipe": "desert.succulent",
+  "label_es": "Echeveria",
+  "tags": [],
+  "params": {
+   "leaves": 12,
+   "up": 0.2,
+   "point": 0.2,
+   "tone": "cloth_teal",
+   "size": 0.8
+  },
+  "variation": {
+   "leaves": 2,
+   "size": 0.15,
+   "up": 0.1
+  }
+ },
+ {
+  "id": "nat_agave",
+  "recipe": "desert.succulent",
+  "label_es": "Agave",
+  "tags": [],
+  "params": {
+   "leaves": 12,
+   "up": 0.7,
+   "point": 0.9,
+   "size": 1.0,
+   "tone": "cloth_teal"
+  },
+  "variation": {
+   "leaves": 2,
+   "size": 0.15,
+   "up": 0.1
+  }
+ },
+ {
+  "id": "nat_agave_flowering",
+  "recipe": "desert.succulent",
+  "label_es": "Agave florecido",
+  "tags": [],
+  "params": {
+   "leaves": 12,
+   "up": 0.6,
+   "point": 0.9,
+   "size": 0.9,
+   "spike": true
+  },
+  "variation": {
+   "leaves": 2,
+   "size": 0.15,
+   "up": 0.1
+  }
+ },
+ {
+  "id": "nat_aloe",
+  "recipe": "desert.succulent",
+  "label_es": "Aloe",
+  "tags": [],
+  "params": {
+   "leaves": 9,
+   "up": 0.9,
+   "point": 0.7,
+   "tone": "leaf_green"
+  },
+  "variation": {
+   "leaves": 2,
+   "size": 0.15,
+   "up": 0.1
+  }
+ },
+ {
+  "id": "nat_succulent_pink",
+  "recipe": "desert.succulent",
+  "label_es": "Suculenta rosada",
+  "tags": [],
+  "params": {
+   "leaves": 10,
+   "up": 0.1,
+   "tone": "pig_pink",
+   "size": 0.8
+  },
+  "variation": {
+   "leaves": 2,
+   "size": 0.15,
+   "up": 0.1
+  }
+ }
+]

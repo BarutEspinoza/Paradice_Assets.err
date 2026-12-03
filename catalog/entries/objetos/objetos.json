@@ -1,0 +1,836 @@
+[
+ {
+  "id": "obj_key_iron",
+  "recipe": "obj.key",
+  "label_es": "Llave de hierro",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "obj_key_gold",
+  "recipe": "obj.key",
+  "label_es": "Llave dorada",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "km": "gold",
+   "bow": "trefoil",
+   "teeth": 3
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "obj_key_dungeon",
+  "recipe": "obj.key",
+  "label_es": "Llave de mazmorra",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "s": 1.4,
+   "bow": "square",
+   "teeth": 3,
+   "km": "iron"
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "obj_key_magic",
+  "recipe": "obj.key",
+  "label_es": "Llave mágica",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "km": "metal",
+   "bow": "trefoil",
+   "jewel": true,
+   "gm": "cloth_teal"
+  },
+  "variation": {
+   "s": 0.08
+  }
+ },
+ {
+  "id": "obj_coin_gold",
+  "recipe": "obj.coin",
+  "label_es": "Moneda de oro",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "n": 1
+  }
+ },
+ {
+  "id": "obj_coin_silver",
+  "recipe": "obj.coin",
+  "label_es": "Moneda de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cm": "metal",
+   "cm2": "fur_grey"
+  },
+  "variation": {
+   "n": 1
+  }
+ },
+ {
+  "id": "obj_coin_copper",
+  "recipe": "obj.coin",
+  "label_es": "Moneda de cobre",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cm": "bronze",
+   "cm2": "bronze"
+  },
+  "variation": {
+   "n": 1
+  }
+ },
+ {
+  "id": "obj_coin_stack",
+  "recipe": "obj.coin",
+  "label_es": "Pila de monedas de oro",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "stack",
+   "n": 5
+  },
+  "variation": {
+   "n": 1
+  }
+ },
+ {
+  "id": "obj_coin_silverstack",
+  "recipe": "obj.coin",
+  "label_es": "Monedas de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "stack",
+   "n": 3,
+   "cm": "metal",
+   "cm2": "fur_grey"
+  },
+  "variation": {
+   "n": 1
+  }
+ },
+ {
+  "id": "obj_pouch_small",
+  "recipe": "obj.pouch",
+  "label_es": "Bolsa de cuero",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "s": 0.06
+  }
+ },
+ {
+  "id": "obj_pouch_big",
+  "recipe": "obj.pouch",
+  "label_es": "Bolsa grande de monedas",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "s": 1.35,
+   "pm": "cloth_ochre",
+   "spill": true
+  },
+  "variation": {
+   "s": 0.06
+  }
+ },
+ {
+  "id": "obj_pouch_purse",
+  "recipe": "obj.pouch",
+  "label_es": "Monedero rojo",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "s": 0.8,
+   "pm": "cloth_red",
+   "tm": "gold"
+  },
+  "variation": {
+   "s": 0.06
+  }
+ },
+ {
+  "id": "obj_pouch_royal",
+  "recipe": "obj.pouch",
+  "label_es": "Bolsa del tesoro",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "s": 1.2,
+   "pm": "gold",
+   "tm": "cloth_red",
+   "spill": true,
+   "full": true
+  },
+  "variation": {
+   "s": 0.06
+  }
+ },
+ {
+  "id": "obj_book_tome",
+  "recipe": "obj.book",
+  "label_es": "Tomo de cuero",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "clasp": true
+  },
+  "variation": {
+   "th": 0.01,
+   "w": 0.01
+  }
+ },
+ {
+  "id": "obj_book_blue",
+  "recipe": "obj.book",
+  "label_es": "Grimorio azul",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cv": "cloth_blue",
+   "th": 0.1,
+   "bands": true
+  },
+  "variation": {
+   "th": 0.01,
+   "w": 0.01
+  }
+ },
+ {
+  "id": "obj_book_ledger",
+  "recipe": "obj.book",
+  "label_es": "Libro de cuentas verde",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cv": "cloth_green",
+   "tr": "bronze",
+   "th": 0.05,
+   "bands": false,
+   "w": 0.2,
+   "d": 0.27
+  },
+  "variation": {
+   "th": 0.01,
+   "w": 0.01
+  }
+ },
+ {
+  "id": "obj_book_spell",
+  "recipe": "obj.book",
+  "label_es": "Libro de hechizos",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cv": "cloth_purple",
+   "jewel": true,
+   "clasp": true,
+   "th": 0.11,
+   "w": 0.27
+  },
+  "variation": {
+   "th": 0.01,
+   "w": 0.01
+  }
+ },
+ {
+  "id": "obj_book_open",
+  "recipe": "obj.book",
+  "label_es": "Libro abierto",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "open": 0.82,
+   "cv": "cloth_red",
+   "th": 0.06
+  },
+  "variation": {
+   "th": 0.01,
+   "w": 0.01
+  }
+ },
+ {
+  "id": "obj_paper_scroll",
+  "recipe": "obj.paper",
+  "label_es": "Pergamino",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "obj_paper_sealed",
+  "recipe": "obj.paper",
+  "label_es": "Pergamino sellado",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "ribbon": true,
+   "rods": true,
+   "pp": "fur_cream"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_paper_map",
+  "recipe": "obj.paper",
+  "label_es": "Mapa del tesoro",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "map",
+   "pp": "fur_cream"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_paper_letter",
+  "recipe": "obj.paper",
+  "label_es": "Carta lacrada",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "letter",
+   "pp": "white",
+   "sl": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_paper_note",
+  "recipe": "obj.paper",
+  "label_es": "Nota manuscrita",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "note",
+   "pp": "white"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_lute_lute",
+  "recipe": "obj.lute",
+  "label_es": "Laúd",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "s": 0.06
+  }
+ },
+ {
+  "id": "obj_lute_mandolin",
+  "recipe": "obj.lute",
+  "label_es": "Mandolina",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "mandolin",
+   "wd": "bronze",
+   "top": "cloth_linen",
+   "s": 0.9
+  },
+  "variation": {
+   "s": 0.06
+  }
+ },
+ {
+  "id": "obj_flute_wood",
+  "recipe": "obj.flute",
+  "label_es": "Flauta de madera",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "len": 0.05
+  }
+ },
+ {
+  "id": "obj_flute_silver",
+  "recipe": "obj.flute",
+  "label_es": "Flauta de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "fm": "metal",
+   "fm2": "gold",
+   "len": 1.1
+  },
+  "variation": {
+   "len": 0.05
+  }
+ },
+ {
+  "id": "obj_flute_bone",
+  "recipe": "obj.flute",
+  "label_es": "Flauta de hueso",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "fm": "cloth_linen",
+   "holes": 4,
+   "len": 0.8
+  },
+  "variation": {
+   "len": 0.05
+  }
+ },
+ {
+  "id": "obj_flute_pan",
+  "recipe": "obj.flute",
+  "label_es": "Flauta de Pan",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "pan"
+  },
+  "variation": {
+   "len": 0.05
+  }
+ },
+ {
+  "id": "obj_drum_war",
+  "recipe": "obj.drum",
+  "label_es": "Tambor de guerra",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "h": 1.5,
+   "r": 1.3,
+   "sh": "wood",
+   "hp": "iron"
+  },
+  "variation": {
+   "h": 0.06
+  }
+ },
+ {
+  "id": "obj_drum_snare",
+  "recipe": "obj.drum",
+  "label_es": "Tambor redoblante",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "h": 0.6,
+   "sh": "cloth_red",
+   "hp": "bronze",
+   "sk": "white",
+   "rp": "cloth_linen"
+  },
+  "variation": {
+   "h": 0.06
+  }
+ },
+ {
+  "id": "obj_drum_small",
+  "recipe": "obj.drum",
+  "label_es": "Tamborcillo",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "h": 0.9,
+   "r": 0.8,
+   "sh": "leather",
+   "sticks": false
+  },
+  "variation": {
+   "h": 0.06
+  }
+ },
+ {
+  "id": "obj_ring_ruby",
+  "recipe": "obj.ring",
+  "label_es": "Anillo de rubí",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "obj_ring_emerald",
+  "recipe": "obj.ring",
+  "label_es": "Anillo de esmeralda",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "jm": "metal",
+   "gm": "cloth_green"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_ring_signet",
+  "recipe": "obj.ring",
+  "label_es": "Anillo de sello",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "stone": "signet"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_ring_band",
+  "recipe": "obj.ring",
+  "label_es": "Alianza de oro",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "stone": "none"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_ring_pearl",
+  "recipe": "obj.ring",
+  "label_es": "Anillo de perla",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "stone": "pearl",
+   "jm": "metal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_amulet_ruby",
+  "recipe": "obj.amulet",
+  "label_es": "Amuleto de rubí",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "obj_amulet_medal",
+  "recipe": "obj.amulet",
+  "label_es": "Medallón dorado",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "pend": "medal",
+   "gm": "cloth_blue"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_amulet_cross",
+  "recipe": "obj.amulet",
+  "label_es": "Cruz de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "pend": "cross",
+   "cm2": "metal",
+   "gm": "cloth_teal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_amulet_moon",
+  "recipe": "obj.amulet",
+  "label_es": "Colgante lunar",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "pend": "moon",
+   "cm2": "metal",
+   "gm": "cloth_blue"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_crown_gold",
+  "recipe": "obj.crown",
+  "label_es": "Corona de oro",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "pts": 1
+  }
+ },
+ {
+  "id": "obj_crown_circlet",
+  "recipe": "obj.crown",
+  "label_es": "Diadema de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cm": "metal",
+   "pts": 3,
+   "ph": 0.04,
+   "bh": 0.04,
+   "gm": "cloth_blue"
+  },
+  "variation": {
+   "pts": 1
+  }
+ },
+ {
+  "id": "obj_crown_king",
+  "recipe": "obj.crown",
+  "label_es": "Corona real",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "arches": true,
+   "pts": 4,
+   "bh": 0.08,
+   "gm": "cloth_red"
+  },
+  "variation": {
+   "pts": 1
+  }
+ },
+ {
+  "id": "obj_crown_spiked",
+  "recipe": "obj.crown",
+  "label_es": "Corona de picos",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "pts": 12,
+   "ph": 0.12,
+   "jewels": false,
+   "cm": "bronze"
+  },
+  "variation": {
+   "pts": 1
+  }
+ },
+ {
+  "id": "obj_dial_watch",
+  "recipe": "obj.dial",
+  "label_es": "Reloj de bolsillo",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "obj_dial_silver",
+  "recipe": "obj.dial",
+  "label_es": "Reloj de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "cs": "metal",
+   "fc": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_dial_compass",
+  "recipe": "obj.dial",
+  "label_es": "Brújula",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "compass",
+   "cs": "bronze",
+   "fc": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_light_candlestick",
+  "recipe": "obj.handlight",
+  "label_es": "Candelero de latón",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "can": 0.1
+  }
+ },
+ {
+  "id": "obj_light_chamber",
+  "recipe": "obj.handlight",
+  "label_es": "Palmatoria",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "chamber",
+   "lm": "metal",
+   "can": 0.6
+  },
+  "variation": {
+   "can": 0.1
+  }
+ },
+ {
+  "id": "obj_light_lantern",
+  "recipe": "obj.handlight",
+  "label_es": "Farol de hierro",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "lantern",
+   "lm": "iron"
+  },
+  "variation": {
+   "can": 0.1
+  }
+ },
+ {
+  "id": "obj_light_goldstick",
+  "recipe": "obj.handlight",
+  "label_es": "Candelero dorado",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "lm": "gold",
+   "can": 1.2,
+   "wx": "cloth_red"
+  },
+  "variation": {
+   "can": 0.1
+  }
+ },
+ {
+  "id": "obj_toy_teddy",
+  "recipe": "obj.toy",
+  "label_es": "Oso de peluche",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "obj_toy_blocks",
+  "recipe": "obj.toy",
+  "label_es": "Bloques de madera",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "blocks"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_toy_ball",
+  "recipe": "obj.toy",
+  "label_es": "Pelota",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "ball",
+   "c1": "cloth_red",
+   "c3": "cloth_blue"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_toy_duck",
+  "recipe": "obj.toy",
+  "label_es": "Patito de goma",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "duck",
+   "c3": "cloth_ochre",
+   "c1": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_toy_top",
+  "recipe": "obj.toy",
+  "label_es": "Peonza",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "top",
+   "c1": "cloth_red",
+   "c3": "cloth_blue"
+  },
+  "variation": {}
+ },
+ {
+  "id": "obj_trophy_gold",
+  "recipe": "obj.trophy",
+  "label_es": "Copa de campeón",
+  "category": "objetos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "h": 0.05
+  }
+ },
+ {
+  "id": "obj_trophy_silver",
+  "recipe": "obj.trophy",
+  "label_es": "Copa de plata",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "tm": "metal",
+   "h": 0.85
+  },
+  "variation": {
+   "h": 0.05
+  }
+ },
+ {
+  "id": "obj_trophy_bronze",
+  "recipe": "obj.trophy",
+  "label_es": "Trofeo de bronce",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "tm": "bronze",
+   "handles": false,
+   "h": 1.15
+  },
+  "variation": {
+   "h": 0.05
+  }
+ },
+ {
+  "id": "obj_trophy_star",
+  "recipe": "obj.trophy",
+  "label_es": "Estrella de honor",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "star"
+  },
+  "variation": {
+   "h": 0.05
+  }
+ },
+ {
+  "id": "obj_trophy_medal",
+  "recipe": "obj.trophy",
+  "label_es": "Medalla",
+  "category": "objetos",
+  "tags": [],
+  "params": {
+   "kind": "medal",
+   "tm": "gold"
+  },
+  "variation": {
+   "h": 0.05
+  }
+ }
+]

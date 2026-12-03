@@ -1,0 +1,527 @@
+{
+ "id": "furniture.shelf",
+ "label_es": "Estantería",
+ "tags": [
+  "estante",
+  "librería"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "bookcase",
+     "label_es": "Librería"
+    },
+    {
+     "id": "ladder",
+     "label_es": "Estante escalera"
+    },
+    {
+     "id": "winerack",
+     "label_es": "Botellero"
+    },
+    {
+     "id": "display",
+     "label_es": "Estante de objetos"
+    }
+   ],
+   "default": "bookcase",
+   "group": "forma"
+  },
+  {
+   "id": "tiers",
+   "label_es": "Baldas",
+   "type": "int",
+   "min": 2,
+   "max": 6,
+   "step": 1,
+   "default": 4,
+   "group": "forma"
+  },
+  {
+   "id": "width",
+   "label_es": "Anchura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "items",
+   "label_es": "Con contenido",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "w": "0.2*width",
+  "H": "0.12+0.06*tiers",
+  "d": "style=='ladder' ? 0.1 : 0.08"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "side",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "w",
+    "H*0.5",
+    0
+   ],
+   "size": [
+    0.014,
+    "H*0.5",
+    "d"
+   ],
+   "mirror": "x",
+   "if": "style!='ladder' && style!='winerack'"
+  },
+  {
+   "id": "back",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H*0.5",
+    "-d+0.006"
+   ],
+   "size": [
+    "w",
+    "H*0.5",
+    0.008
+   ],
+   "if": "style=='bookcase' || style=='display'"
+  },
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "H+0.01",
+    0
+   ],
+   "size": [
+    "w+0.02",
+    0.012,
+    "d+0.01"
+   ],
+   "if": "style=='bookcase' || style=='display'"
+  },
+  {
+   "id": "board_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.02+(H-0.02)*k/(tiers-1)",
+    0
+   ],
+   "size": [
+    "w",
+    "0.009",
+    "d"
+   ],
+   "repeat": "tiers",
+   "as": "k",
+   "if": "style=='bookcase' || style=='display'"
+  },
+  {
+   "id": "book_a_{j}",
+   "bone": "root",
+   "shape": "box",
+   "material": "b1",
+   "pos": [
+    "-w+0.04+0.045*j",
+    "0.02+(H-0.02)*k/(tiers-1)+0.04",
+    0.0
+   ],
+   "size": [
+    0.016,
+    0.034,
+    "d*0.7"
+   ],
+   "repeat": "floor(2*w/0.045)-1",
+   "as": "j",
+   "let": {
+    "k": "1"
+   },
+   "if": "style=='bookcase' && items"
+  },
+  {
+   "id": "book_b_{j}",
+   "bone": "root",
+   "shape": "box",
+   "material": "b2",
+   "pos": [
+    "-w+0.06+0.045*j",
+    "0.02+(H-0.02)*k/(tiers-1)+0.04",
+    0.0
+   ],
+   "size": [
+    0.014,
+    0.032,
+    "d*0.7"
+   ],
+   "repeat": "floor(2*w/0.045)-2",
+   "as": "j",
+   "let": {
+    "k": "2"
+   },
+   "if": "style=='bookcase' && items && tiers>=3"
+  },
+  {
+   "id": "book_c_{j}",
+   "bone": "root",
+   "shape": "box",
+   "material": "b3",
+   "pos": [
+    "-w+0.05+0.045*j",
+    "0.02+(H-0.02)*k/(tiers-1)+0.04",
+    0.0
+   ],
+   "size": [
+    0.016,
+    0.034,
+    "d*0.7"
+   ],
+   "repeat": "floor(2*w/0.045)-2",
+   "as": "j",
+   "let": {
+    "k": "3"
+   },
+   "if": "style=='bookcase' && items && tiers>=4"
+  },
+  {
+   "id": "d_vase_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "b1",
+   "from": [
+    "-w*0.5",
+    "0.02+(H-0.02)*k/(tiers-1)+0.006",
+    0
+   ],
+   "to": [
+    "-w*0.5",
+    "0.02+(H-0.02)*k/(tiers-1)+0.07",
+    0
+   ],
+   "radius": 0.026,
+   "repeat": "tiers-1",
+   "as": "k",
+   "let": {},
+   "if": "style=='display' && items"
+  },
+  {
+   "id": "d_ball_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "b2",
+   "pos": [
+    "w*0.4",
+    "0.02+(H-0.02)*k/(tiers-1)+0.03",
+    0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "repeat": "tiers-1",
+   "as": "k",
+   "if": "style=='display' && items"
+  },
+  {
+   "id": "l_post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "w",
+    "H*0.5",
+    "-0.01+0.1*0"
+   ],
+   "size": [
+    0.012,
+    "H*0.5",
+    0.012
+   ],
+   "mirror": "x",
+   "rot": [
+    -10,
+    0,
+    0
+   ],
+   "if": "style=='ladder'"
+  },
+  {
+   "id": "l_post_f",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "w",
+    "H*0.45",
+    "0.1"
+   ],
+   "size": [
+    0.012,
+    "H*0.45",
+    0.012
+   ],
+   "mirror": "x",
+   "rot": [
+    10,
+    0,
+    0
+   ],
+   "if": "style=='ladder'"
+  },
+  {
+   "id": "l_step_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.04+(H*0.85)*k/(tiers-1)",
+    "0.04-0.05*k/(tiers-1)"
+   ],
+   "size": [
+    "w",
+    "0.008",
+    "0.1-0.04*k/(tiers-1)"
+   ],
+   "repeat": "tiers",
+   "as": "k",
+   "if": "style=='ladder'"
+  },
+  {
+   "id": "l_pot_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "b1",
+   "from": [
+    "-w*0.4",
+    "0.04+(H*0.85)*k/(tiers-1)+0.016",
+    "0.04-0.05*k/(tiers-1)"
+   ],
+   "to": [
+    "-w*0.4",
+    "0.04+(H*0.85)*k/(tiers-1)+0.06",
+    "0.04-0.05*k/(tiers-1)"
+   ],
+   "radius": 0.024,
+   "repeat": "tiers",
+   "as": "k",
+   "if": "style=='ladder' && items"
+  },
+  {
+   "id": "l_leaf_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    "-w*0.4",
+    "0.04+(H*0.85)*k/(tiers-1)+0.075",
+    "0.04-0.05*k/(tiers-1)"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "repeat": "tiers",
+   "as": "k",
+   "if": "style=='ladder' && items"
+  },
+  {
+   "id": "w_frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "w",
+    "H*0.5",
+    0
+   ],
+   "size": [
+    0.014,
+    "H*0.5",
+    "d"
+   ],
+   "mirror": "x",
+   "if": "style=='winerack'"
+  },
+  {
+   "id": "w_bar_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.03+(H-0.04)*k/(tiers-1)",
+    0
+   ],
+   "size": [
+    "w",
+    0.008,
+    "d"
+   ],
+   "repeat": "tiers",
+   "as": "k",
+   "if": "style=='winerack'"
+  },
+  {
+   "id": "w_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H*0.5",
+    "-d+0.006"
+   ],
+   "size": [
+    "w",
+    "H*0.5",
+    0.006
+   ],
+   "if": "style=='winerack'"
+  },
+  {
+   "id": "w_bottle_{j}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "b1",
+   "from": [
+    "-w+0.04+0.052*j",
+    "0.03+(H-0.04)*(k+0.5)/(tiers-1)",
+    "-d+0.02"
+   ],
+   "to": [
+    "-w+0.04+0.052*j",
+    "0.03+(H-0.04)*(k+0.5)/(tiers-1)",
+    "d"
+   ],
+   "radius": 0.02,
+   "repeat": "floor(2*w/0.052)",
+   "as": "j",
+   "let": {
+    "k": "0"
+   },
+   "if": "style=='winerack' && items"
+  },
+  {
+   "id": "w_bottle2_{j}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "b2",
+   "from": [
+    "-w+0.066+0.052*j",
+    "0.03+(H-0.04)*(k+0.5)/(tiers-1)",
+    "-d+0.02"
+   ],
+   "to": [
+    "-w+0.066+0.052*j",
+    "0.03+(H-0.04)*(k+0.5)/(tiers-1)",
+    "d"
+   ],
+   "radius": 0.02,
+   "repeat": "floor(2*w/0.052)-1",
+   "as": "j",
+   "let": {
+    "k": "1"
+   },
+   "if": "style=='winerack' && items && tiers>=3"
+  },
+  {
+   "id": "w_cap_{j}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cork",
+   "from": [
+    "-w+0.04+0.052*j",
+    "0.03+(H-0.04)*(k+0.5)/(tiers-1)",
+    "d"
+   ],
+   "to": [
+    "-w+0.04+0.052*j",
+    "0.03+(H-0.04)*(k+0.5)/(tiers-1)",
+    "d+0.004"
+   ],
+   "radius": 0.015,
+   "repeat": "floor(2*w/0.052)",
+   "as": "j",
+   "let": {
+    "k": "0"
+   },
+   "if": "style=='winerack' && items"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "b1": {
+   "ramp": "cloth_red"
+  },
+  "b2": {
+   "ramp": "cloth_blue"
+  },
+  "b3": {
+   "ramp": "cloth_green"
+  },
+  "leaf": {
+   "ramp": "leaf_green"
+  },
+  "cork": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/almacenaje"
+}

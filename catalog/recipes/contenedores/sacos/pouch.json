@@ -1,0 +1,203 @@
+{
+ "id": "container.pouch",
+ "label_es": "Bolsa de cuero",
+ "tags": [
+  "bolsa",
+  "saco",
+  "monedas"
+ ],
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Cuero",
+   "type": "enum",
+   "options": [
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    }
+   ],
+   "default": "leather",
+   "group": "material"
+  },
+  {
+   "id": "coins",
+   "label_es": "Con monedas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "strap",
+   "label_es": "Con correa",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "cloth",
+   "pos": [
+    0,
+    "0.06*size",
+    0
+   ],
+   "size": [
+    "0.07*size",
+    "0.06*size",
+    "0.06*size"
+   ]
+  },
+  {
+   "id": "neck",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "cloth",
+   "from": [
+    0,
+    "0.1*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.14*size",
+    0
+   ],
+   "radius": "0.04*size",
+   "radius2": "0.022*size"
+  },
+  {
+   "id": "cord",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    0,
+    "0.125*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.14*size",
+    0
+   ],
+   "radius": "0.028*size+0.004"
+  },
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "cloth",
+   "from": [
+    0,
+    "0.14*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.19*size",
+    0
+   ],
+   "radius": "0.024*size",
+   "radius2": "0.05*size"
+  },
+  {
+   "id": "tassel",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    "0.03*size",
+    "0.12*size",
+    0.04
+   ],
+   "to": [
+    "0.06*size",
+    "0.05*size",
+    0.055
+   ],
+   "radius": 0.01
+  },
+  {
+   "id": "coin_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    "0.02*size*(k-1)",
+    "0.2*size",
+    "0.01*(k%2)"
+   ],
+   "size": [
+    0.018,
+    0.01,
+    0.018
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "coins"
+  },
+  {
+   "id": "strap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "cloth",
+   "from": [
+    "-0.06*size",
+    "0.1*size",
+    0
+   ],
+   "to": [
+    "-0.06*size",
+    "0.28*size",
+    0
+   ],
+   "radius": 0.008,
+   "if": "strap"
+  }
+ ],
+ "materials": {
+  "cloth": {
+   "ramp": "$cloth"
+  },
+  "gold": {
+   "ramp": "gold"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "contenedores/sacos"
+}

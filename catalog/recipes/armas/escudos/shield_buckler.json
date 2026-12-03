@@ -1,0 +1,422 @@
+{
+ "id": "weapon.shield_buckler",
+ "label_es": "Rodela",
+ "category": "armas/escudos",
+ "tags": [
+  "escudo"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "spike",
+   "label_es": "Pincho",
+   "type": "float",
+   "default": 0,
+   "group": "forma",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "paint",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero liso"
+    },
+    {
+     "id": "iron",
+     "label_es": "Acero"
+    }
+   ]
+  },
+  {
+   "id": "paint2",
+   "label_es": "Emblema",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  },
+  {
+   "id": "emblem",
+   "label_es": "Diseño",
+   "type": "enum",
+   "default": "cross",
+   "group": "forma",
+   "options": [
+    {
+     "id": "plain",
+     "label_es": "Liso"
+    },
+    {
+     "id": "cross",
+     "label_es": "Cruz"
+    },
+    {
+     "id": "band",
+     "label_es": "Banda"
+    },
+    {
+     "id": "chevron",
+     "label_es": "Cheurón"
+    },
+    {
+     "id": "circle",
+     "label_es": "Círculo"
+    },
+    {
+     "id": "halves",
+     "label_es": "Mitades"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Borde",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "R": "0.13*size"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -15,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "rim",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    -0.015
+   ],
+   "to": [
+    0,
+    0,
+    0.018
+   ],
+   "radius": "R",
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "face",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0.0
+   ],
+   "to": [
+    0,
+    0,
+    0.024
+   ],
+   "radius": "R*0.82",
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "boss",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0,
+    0.026
+   ],
+   "size": [
+    "R*0.4",
+    "R*0.4",
+    0.04
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "sp",
+   "shape": "cone",
+   "from": [
+    0,
+    0,
+    0.05
+   ],
+   "to": [
+    0,
+    0,
+    "0.05+0.07*spike"
+   ],
+   "radius": 0.018,
+   "material": "trim",
+   "if": "spike>0",
+   "bone": "it"
+  },
+  {
+   "id": "em_v",
+   "shape": "box",
+   "pos": [
+    0,
+    0,
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.22",
+    "R*1.3*0.95",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='cross'",
+   "bone": "it"
+  },
+  {
+   "id": "em_h",
+   "shape": "box",
+   "pos": [
+    0,
+    "0+R*1.3*0.12",
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.9",
+    "R*1.3*0.2",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='cross'",
+   "bone": "it"
+  },
+  {
+   "id": "em_b",
+   "shape": "box",
+   "pos": [
+    0,
+    0,
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.28",
+    "R*1.3*0.95",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='band'",
+   "bone": "it"
+  },
+  {
+   "id": "em_c1",
+   "shape": "box",
+   "pos": [
+    "0+R*1.3*0.22",
+    "0-R*1.3*0.15",
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.2",
+    "R*1.3*0.55",
+    0.01
+   ],
+   "material": "paint2",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "if": "emblem=='chevron'",
+   "bone": "it"
+  },
+  {
+   "id": "em_c2",
+   "shape": "box",
+   "pos": [
+    "0-R*1.3*0.22",
+    "0-R*1.3*0.15",
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.2",
+    "R*1.3*0.55",
+    0.01
+   ],
+   "material": "paint2",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "if": "emblem=='chevron'",
+   "bone": "it"
+  },
+  {
+   "id": "em_o",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0,
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.3",
+    "R*1.3*0.3",
+    0.012
+   ],
+   "material": "paint2",
+   "if": "emblem=='circle'",
+   "bone": "it"
+  },
+  {
+   "id": "em_hv",
+   "shape": "box",
+   "pos": [
+    "0+R*1.3*0.25",
+    0,
+    0.027
+   ],
+   "size": [
+    "R*1.3*0.5",
+    "R*1.3*0.95",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='halves'",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "paint": {
+   "ramp": "$paint"
+  },
+  "paint2": {
+   "ramp": "$paint2"
+  },
+  "trim": {
+   "ramp": "$trim"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

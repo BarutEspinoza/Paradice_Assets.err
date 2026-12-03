@@ -1,0 +1,305 @@
+{
+ "id": "tool.hoe",
+ "label_es": "Azada",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del mango",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "blade",
+   "label_es": "Ancho de la pala",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01
+  },
+  {
+   "id": "angle",
+   "label_es": "Ángulo",
+   "type": "float",
+   "default": 80,
+   "group": "forma",
+   "min": 50,
+   "max": 110,
+   "step": 1
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.3*length",
+  "B": "0.06*blade"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "L",
+    0
+   ],
+   "radius": 0.02,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "neck",
+   "shape": "box",
+   "pos": [
+    0.03,
+    "L-0.02",
+    0
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.025
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "blade",
+   "shape": "box",
+   "pos": [
+    "0.07+B*0.5",
+    "L-0.08",
+    0
+   ],
+   "size": [
+    "B",
+    0.1,
+    0.014
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "(angle-90)*0.4"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "edge",
+   "shape": "box",
+   "pos": [
+    "0.07+B*0.5",
+    "L-0.14",
+    0
+   ],
+   "size": [
+    "B*1.1",
+    0.022,
+    0.012
+   ],
+   "material": "hm",
+   "if": "tier!='wood'&&tier!='stone'",
+   "bone": "it"
+  },
+  {
+   "id": "lash",
+   "shape": "box",
+   "pos": [
+    0.01,
+    "L-0.03",
+    0
+   ],
+   "size": [
+    0.06,
+    0.03,
+    0.04
+   ],
+   "material": "bind",
+   "if": "tier=='wood'||tier=='stone'",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "-L+0.1",
+    0
+   ],
+   "radius": 0.024,
+   "material": "bind",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "L+0.03",
+    0
+   ],
+   "size": [
+    0.025,
+    0.037500000000000006,
+    0.025
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

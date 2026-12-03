@@ -1,0 +1,361 @@
+{
+ "id": "light.lantern",
+ "label_es": "Farol",
+ "tags": [
+  "luz",
+  "farol",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "box",
+     "label_es": "Cuadrado"
+    },
+    {
+     "id": "round",
+     "label_es": "Redondo"
+    }
+   ],
+   "default": "box",
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.8,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "glow",
+   "label_es": "Brillo de la llama",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "llama"
+  },
+  {
+   "id": "hanging",
+   "label_es": "Con asa",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  }
+ ],
+ "vars": {
+  "H": "0.2*height"
+ },
+ "bones": {
+  "root": {},
+  "flame": {
+   "parent": "root",
+   "pos": [
+    0,
+    "H*0.5",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.012,
+    0
+   ],
+   "size": [
+    0.07,
+    0.012,
+    0.07
+   ],
+   "if": "style=='box'"
+  },
+  {
+   "id": "posts",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.062,
+    "H*0.5+0.012",
+    0.062
+   ],
+   "size": [
+    0.008,
+    "H*0.5",
+    0.008
+   ],
+   "mirror": "xz",
+   "if": "style=='box'"
+  },
+  {
+   "id": "glass_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    "H*0.5+0.012",
+    -0.058
+   ],
+   "size": [
+    0.054,
+    "H*0.45",
+    0.004
+   ],
+   "if": "style=='box'"
+  },
+  {
+   "id": "base_r",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.03,
+    0
+   ],
+   "radius": 0.075,
+   "if": "style=='round'"
+  },
+  {
+   "id": "glass_r",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    "H+0.01",
+    0
+   ],
+   "radius": 0.062,
+   "if": "style=='round' && !lit"
+  },
+  {
+   "id": "glass_rl",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "warm",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    "H+0.01",
+    0
+   ],
+   "radius": 0.062,
+   "if": "style=='round' && lit"
+  },
+  {
+   "id": "bars_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.065,
+    0.03,
+    0
+   ],
+   "to": [
+    0.065,
+    "H+0.01",
+    0
+   ],
+   "radius": 0.007,
+   "if": "style=='round' && px>=32",
+   "repeat": 4,
+   "as": "k",
+   "rot": [
+    0,
+    "k*45",
+    0
+   ]
+  },
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "H+0.02",
+    0
+   ],
+   "to": [
+    0,
+    "H+0.07",
+    0
+   ],
+   "radius": 0.09,
+   "radius2": 0.03
+  },
+  {
+   "id": "ring",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    "H+0.07",
+    0
+   ],
+   "to": [
+    0,
+    "H+0.12",
+    0
+   ],
+   "radius": 0.01,
+   "if": "hanging"
+  },
+  {
+   "id": "flame_o",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "0+0.04*glow",
+    0
+   ],
+   "size": [
+    "0.026*glow",
+    "0.05*glow",
+    "0.026*glow"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    "0+0.025*glow",
+    "0.012*glow"
+   ],
+   "size": [
+    "0.014*glow",
+    "0.028*glow",
+    "0.014*glow"
+   ],
+   "if": "lit"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "warm": {
+   "ramp": [
+    "#b8923a",
+    "#d8b45a",
+    "#f0d27e",
+    "#fff0b4"
+   ]
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "flame"
+    ],
+    "amp": 0.14,
+    "lean": 3,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "fit": 0.5,
+ "category": "iluminacion/faroles"
+}

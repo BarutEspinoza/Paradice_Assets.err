@@ -1,0 +1,285 @@
+{
+ "id": "light.candle",
+ "label_es": "Vela",
+ "tags": [
+  "luz",
+  "vela",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "height",
+   "label_es": "Altura de la vela",
+   "type": "float",
+   "min": 0.3,
+   "max": 2.2,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "holder",
+   "label_es": "Platillo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "drips",
+   "label_es": "Gotas de cera",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "wax",
+   "label_es": "Cera",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "flame_size",
+   "label_es": "Tamaño de la llama",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "llama"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  }
+ ],
+ "vars": {
+  "h": "0.12*height",
+  "f": "flame_size"
+ },
+ "bones": {
+  "root": {},
+  "flame": {
+   "parent": "root",
+   "pos": [
+    0,
+    "h+0.04",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "dish",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "brass",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.012,
+    0
+   ],
+   "radius": 0.075,
+   "if": "holder"
+  },
+  {
+   "id": "rim",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "brass",
+   "from": [
+    0,
+    0.012,
+    0
+   ],
+   "to": [
+    0,
+    0.03,
+    0
+   ],
+   "radius": 0.03,
+   "radius2": 0.04,
+   "if": "holder"
+  },
+  {
+   "id": "wax",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wax",
+   "from": [
+    0,
+    0.012,
+    0
+   ],
+   "to": [
+    0,
+    "h+0.03",
+    0
+   ],
+   "radius": 0.032
+  },
+  {
+   "id": "drip_a",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wax",
+   "pos": [
+    0.03,
+    "h*0.7",
+    0.012
+   ],
+   "size": [
+    0.012,
+    "h*0.45",
+    0.012
+   ],
+   "if": "drips"
+  },
+  {
+   "id": "drip_b",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wax",
+   "pos": [
+    -0.012,
+    "h*0.8",
+    0.03
+   ],
+   "size": [
+    0.011,
+    "h*0.3",
+    0.011
+   ],
+   "if": "drips"
+  },
+  {
+   "id": "pool",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wax",
+   "pos": [
+    0,
+    "h+0.03",
+    0
+   ],
+   "size": [
+    0.034,
+    0.008,
+    0.034
+   ],
+   "if": "drips"
+  },
+  {
+   "id": "wick",
+   "bone": "flame",
+   "shape": "capsule",
+   "material": "ink",
+   "from": [
+    0,
+    -0.012,
+    0
+   ],
+   "to": [
+    0,
+    0,
+    0
+   ],
+   "radius": 0.005
+  },
+  {
+   "id": "flame_o",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "0+0.04*f",
+    0
+   ],
+   "size": [
+    "0.026*f",
+    "0.05*f",
+    "0.026*f"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    "0+0.025*f",
+    "0.012*f"
+   ],
+   "size": [
+    "0.014*f",
+    "0.028*f",
+    "0.014*f"
+   ],
+   "if": "lit"
+  }
+ ],
+ "materials": {
+  "brass": {
+   "ramp": "bronze"
+  },
+  "wax": {
+   "ramp": "$wax"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "flame"
+    ],
+    "amp": 0.2,
+    "lean": 5,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 10
+  }
+ ],
+ "fit": 0.5,
+ "category": "iluminacion/velas"
+}

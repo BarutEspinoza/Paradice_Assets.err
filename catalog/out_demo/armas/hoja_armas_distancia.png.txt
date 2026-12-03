@@ -1,0 +1,19 @@
+0	arm_bow_short	Arco corto
+1	arm_bow_long	Arco largo
+2	arm_bow_recurve	Arco recurvo
+3	arm_bow_drawn	Arco tensado
+4	arm_bow_elven	Arco élfico claro
+5	arm_crossbow_wood	Ballesta de madera
+6	arm_crossbow_iron	Ballesta de hierro
+7	arm_crossbow_small	Ballesta de mano
+8	arm_arrow_wood	Flecha
+9	arm_arrow_fire	Flecha incendiaria
+10	arm_arrow_bolt	Virote
+11	arm_arrow_bundle	Haz de flechas
+12	arm_arrow_gold	Flecha dorada
+13	arm_boomerang_wood	Bumerán
+14	arm_boomerang_big	Bumerán grande
+15	arm_sling	Honda de cuero
+16	arm_shuriken_four	Shuriken de cuatro puntas
+17	arm_shuriken_eight	Estrella ninja de ocho puntas
+18	arm_shuriken_gold	Estrella dorada

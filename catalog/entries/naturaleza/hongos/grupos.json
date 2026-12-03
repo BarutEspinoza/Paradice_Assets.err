@@ -1,0 +1,58 @@
+[
+ {
+  "id": "nat_mushroom_cluster",
+  "recipe": "fungi.cluster",
+  "label_es": "Grupo de setas pardas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "count": 1.5,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_cluster_red",
+  "recipe": "fungi.cluster",
+  "label_es": "Grupo de setas rojas",
+  "tags": [],
+  "params": {
+   "cap": "cloth_red",
+   "cap2": "cloth_ochre",
+   "spots": true,
+   "count": 5
+  },
+  "variation": {
+   "count": 1.5,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_cluster_pale",
+  "recipe": "fungi.cluster",
+  "label_es": "Setas pálidas",
+  "tags": [],
+  "params": {
+   "cap": "cloth_linen",
+   "cap2": "fur_cream",
+   "count": 6,
+   "size": 0.8
+  },
+  "variation": {
+   "count": 1.5,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_cluster_glow",
+  "recipe": "fungi.cluster_glow",
+  "label_es": "Grupo de setas luminosas",
+  "tags": [],
+  "params": {
+   "count": 5
+  },
+  "variation": {
+   "count": 1.5,
+   "size": 0.15
+  }
+ }
+]

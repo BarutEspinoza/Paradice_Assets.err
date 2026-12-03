@@ -1,0 +1,196 @@
+[
+ {
+  "id": "cnt_vase_bulb",
+  "recipe": "container.vase",
+  "label_es": "Jarrón bulboso",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "glaze": 0.3
+  }
+ },
+ {
+  "id": "cnt_vase_tall",
+  "recipe": "container.vase",
+  "label_es": "Jarrón esbelto azul",
+  "tags": [],
+  "params": {
+   "style": "tall",
+   "glaze": "cloth_blue",
+   "accent": "white",
+   "height": 1.3
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "cnt_urn",
+  "recipe": "container.vase",
+  "label_es": "Urna con tapa",
+  "tags": [],
+  "params": {
+   "style": "urn",
+   "glaze": "stone",
+   "accent": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_pot_wide",
+  "recipe": "container.vase",
+  "label_es": "Tinaja ancha",
+  "tags": [],
+  "params": {
+   "style": "pot",
+   "glaze": "cloth_ochre",
+   "accent": "leather",
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "cnt_bowl",
+  "recipe": "container.vase",
+  "label_es": "Cuenco de barro",
+  "tags": [],
+  "params": {
+   "style": "bowl",
+   "band": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_vase_cracked",
+  "recipe": "container.vase",
+  "label_es": "Jarrón agrietado",
+  "tags": [],
+  "params": {
+   "cracks": 0.7,
+   "damage": 0.4,
+   "age": 0.5,
+   "dirt": 0.3
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "cnt_jug",
+  "recipe": "container.jug",
+  "label_es": "Jarra con asa",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15
+  }
+ },
+ {
+  "id": "cnt_amphora",
+  "recipe": "container.jug",
+  "label_es": "Ánfora",
+  "tags": [],
+  "params": {
+   "style": "amphora",
+   "height": 1.3
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "cnt_flask",
+  "recipe": "container.jug",
+  "label_es": "Cantimplora de barro",
+  "tags": [],
+  "params": {
+   "style": "flask",
+   "glaze": "cloth_ochre"
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_pitcher",
+  "recipe": "container.jug",
+  "label_es": "Aguamanil",
+  "tags": [],
+  "params": {
+   "style": "pitcher",
+   "glaze": "white",
+   "height": 1.1
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_cauldron_empty",
+  "recipe": "container.cauldron",
+  "label_es": "Caldero vacío",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "cnt_cauldron_green",
+  "recipe": "container.cauldron",
+  "label_es": "Caldero de poción verde",
+  "tags": [],
+  "params": {
+   "content": "cloth_green",
+   "fire": true
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_cauldron_stew",
+  "recipe": "container.cauldron",
+  "label_es": "Marmita de estofado",
+  "tags": [],
+  "params": {
+   "content": "cloth_ochre",
+   "size": 0.8,
+   "metal": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_jar_jam",
+  "recipe": "container.jar_glass",
+  "label_es": "Tarro de mermelada",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "content": 0.4
+  }
+ },
+ {
+  "id": "cnt_jar_pickle",
+  "recipe": "container.jar_glass",
+  "label_es": "Frasco de encurtidos",
+  "tags": [],
+  "params": {
+   "style": "pickle",
+   "content": "cloth_green"
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_jar_potion",
+  "recipe": "container.jar_glass",
+  "label_es": "Frasco de botica",
+  "tags": [],
+  "params": {
+   "style": "apothecary",
+   "content": "cloth_teal"
+  },
+  "variation": {
+   "content": 0.4
+  }
+ }
+]

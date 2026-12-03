@@ -1,0 +1,74 @@
+0	dec_grave_slab	Lápida redondeada
+1	dec_grave_cross	Cruz de piedra
+2	dec_grave_celtic	Cruz celta
+3	dec_grave_wood	Cruz de madera
+4	dec_grave_obelisk	Obelisco funerario
+5	dec_grave_angel	Ángel doliente
+6	dec_coffin	Ataúd de madera
+7	dec_coffin_open	Ataúd con la tapa corrida
+8	dec_sarcophagus	Sarcófago de piedra
+9	dec_crypt_tomb	Tumba de cripta con vela
+10	dec_flag_red	Bandera roja
+11	dec_flag_cross	Bandera de cruz
+12	dec_pennant	Banderín triangular
+13	dec_flag_swallow	Bandera de cola de golondrina
+14	dec_banner_blue	Estandarte azul con emblema
+15	dec_banner_war	Estandarte de guerra
+16	dec_tapestry	Tapiz en bastidor
+17	dec_planter_leafy	Maceta con follaje
+18	dec_planter_flowers	Maceta de flores
+19	dec_planter_cactus	Maceta con cactus
+20	dec_planter_sapling	Arbolito en maceta
+21	dec_planter_herbs	Jardinera de hierbas
+22	dec_planter_bamboo	Bambú en maceta blanca
+23	dec_planter_window	Jardinera de ventana con flores
+24	dec_rug_red	Alfombra roja con borde
+25	dec_rug_diamond	Alfombra de rombos
+26	dec_rug_round	Alfombra redonda
+27	dec_rug_runner	Alfombra de pasillo
+28	dec_rug_worn	Alfombra raída
+29	dec_easel	Caballete con paisaje
+30	dec_portrait	Retrato apoyado en el suelo
+31	dec_mirror	Espejo de pie
+32	dec_wall_painting	Cuadro en muro de piedra
+33	dec_clock_grandfather	Reloj de pie
+34	dec_clock_mantel	Reloj de sobremesa
+35	dec_well_roofed	Pozo con tejadillo
+36	dec_well_simple	Brocal con cubo
+37	dec_well_wishing	Pozo de los deseos
+38	dec_scarecrow	Espantapájaros
+39	dec_scarecrow_pumpkin	Espantapájaros de calabaza
+40	dec_scarecrow_ragged	Espantapájaros andrajoso
+41	dec_swing_plank	Columpio de tabla
+42	dec_swing_tire	Columpio de neumático
+43	dec_swing_bench	Columpio de banco
+44	dec_fence_picket	Valla de estacas
+45	dec_fence_rail	Valla de travesaños
+46	dec_wall_stone	Muro bajo de piedra
+47	dec_fence_iron	Verja de hierro
+48	dec_fence_wicker	Cercado de mimbre
+49	dec_fence_rope	Soga y postes
+50	dec_clock_tower	Reloj de torre
+51	dec_clock_sundial	Reloj de sol
+52	dec_statue_knight	Estatua de caballero
+53	dec_statue_angel	Ángel de mármol
+54	dec_statue_bust	Busto sobre columna
+55	dec_statue_hero	Héroe de bronce
+56	dec_column_broken	Columna rota
+57	dec_obelisk	Obelisco
+58	dec_fountain_tiered	Fuente de tres pilas
+59	dec_fountain_basin	Pila con surtidor
+60	dec_birdbath	Bebedero de aves
+61	dec_fountain_dry	Fuente seca en ruinas
+62	dec_signpost	Poste con flechas
+63	dec_shop_sign	Cartel colgante de tienda
+64	dec_notice_board	Tablón de anuncios
+65	dec_tavern_sign	Cartel de taberna
+66	dec_mailbox_rural	Buzón rural
+67	dec_mailbox_pillar	Buzón de columna
+68	dec_mailbox_flag	Buzón de pared con correo
+69	dec_lamp_victorian	Farola victoriana
+70	dec_lamp_modern	Farola moderna
+71	dec_lamp_garden	Farol de jardín
+72	dec_lamp_post	Poste con farol colgante
+73	dec_lamp_off	Farola apagada y vieja

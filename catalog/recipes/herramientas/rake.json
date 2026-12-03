@@ -1,0 +1,302 @@
+{
+ "id": "tool.rake",
+ "label_es": "Rastrillo",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del mango",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "tines",
+   "label_es": "Púas",
+   "type": "int",
+   "default": 7,
+   "group": "forma",
+   "min": 4,
+   "max": 10
+  },
+  {
+   "id": "span",
+   "label_es": "Ancho del cabezal",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.3*length",
+  "S": "0.09*span"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "L",
+    0
+   ],
+   "radius": 0.02,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "bar",
+   "shape": "box",
+   "pos": [
+    0,
+    "-L-0.0",
+    0
+   ],
+   "size": [
+    "S*2.2",
+    0.03,
+    0.03
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "tine",
+   "shape": "box",
+   "pos": [
+    "-S+2*S*i/(tines-1)",
+    "-L-0.06",
+    0
+   ],
+   "size": [
+    0.014,
+    0.09,
+    0.014
+   ],
+   "material": "hm",
+   "repeat": "tines",
+   "as": "i",
+   "bone": "it"
+  },
+  {
+   "id": "brace",
+   "shape": "box",
+   "pos": [
+    0,
+    "-L+0.1",
+    0
+   ],
+   "size": [
+    0.05,
+    0.02,
+    0.02
+   ],
+   "material": "wood",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "braceL",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L+0.12",
+    0
+   ],
+   "to": [
+    "-S",
+    "-L",
+    0
+   ],
+   "radius": 0.012,
+   "material": "wood",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "braceR",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L+0.12",
+    0
+   ],
+   "to": [
+    "S",
+    "-L",
+    0
+   ],
+   "radius": 0.012,
+   "material": "wood",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "L+0.03",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

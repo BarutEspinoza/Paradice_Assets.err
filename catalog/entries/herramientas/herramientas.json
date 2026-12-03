@@ -1,6 +1,999 @@
 [
-  {"id": "pickaxe_iron", "recipe": "tool.pickaxe", "label_es": "Pico de hierro", "params": {}, "variation": {"length": 0.15, "head": 0.15}},
-  {"id": "pickaxe_gold", "recipe": "tool.pickaxe", "label_es": "Pico de oro", "params": {"metal": "gold", "wood": "wood_light"}, "variation": {"length": 0.1}},
-  {"id": "shovel_iron", "recipe": "tool.shovel", "label_es": "Pala de hierro", "params": {}, "variation": {"length": 0.15, "blade": 0.15}},
-  {"id": "shovel_steel", "recipe": "tool.shovel", "label_es": "Pala de acero", "params": {"metal": "metal", "wood": "wood", "blade": 1.2}, "variation": {"length": 0.1}}
+ {
+  "id": "item_pickaxe_wood",
+  "recipe": "tool.pickaxe",
+  "label_es": "Pico de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood",
+   "wood": "wood_light"
+  },
+  "variation": {
+   "length": 0.12,
+   "head": 0.12
+  }
+ },
+ {
+  "id": "item_pickaxe_stone",
+  "recipe": "tool.pickaxe",
+  "label_es": "Pico de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone"
+  },
+  "variation": {
+   "length": 0.12,
+   "head": 0.12
+  }
+ },
+ {
+  "id": "item_pickaxe_bronze",
+  "recipe": "tool.pickaxe",
+  "label_es": "Pico de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze"
+  },
+  "variation": {
+   "length": 0.12,
+   "head": 0.12
+  }
+ },
+ {
+  "id": "pickaxe_iron",
+  "recipe": "tool.pickaxe",
+  "label_es": "Pico de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.12,
+   "head": 0.12
+  }
+ },
+ {
+  "id": "pickaxe_gold",
+  "recipe": "tool.pickaxe",
+  "label_es": "Pico de oro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold"
+  },
+  "variation": {
+   "length": 0.12,
+   "head": 0.12
+  }
+ },
+ {
+  "id": "item_pickaxe_magic",
+  "recipe": "tool.pickaxe",
+  "label_es": "Pico mágico",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple"
+  },
+  "variation": {
+   "length": 0.12,
+   "head": 0.12
+  }
+ },
+ {
+  "id": "item_shovel_wood",
+  "recipe": "tool.shovel",
+  "label_es": "Pala de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood",
+   "blade": 1.0,
+   "point": 0.2
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "item_shovel_stone",
+  "recipe": "tool.shovel",
+  "label_es": "Pala de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone",
+   "blade": 1.15,
+   "point": 0.3
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "item_shovel_bronze",
+  "recipe": "tool.shovel",
+  "label_es": "Pala de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "point": 0.9
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "shovel_iron",
+  "recipe": "tool.shovel",
+  "label_es": "Pala de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "shovel_steel",
+  "recipe": "tool.shovel",
+  "label_es": "Pala de acero",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "metal",
+   "wood": "wood",
+   "blade": 1.2
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "item_shovel_gold",
+  "recipe": "tool.shovel",
+  "label_es": "Pala de oro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "point": 0.5
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "item_shovel_magic",
+  "recipe": "tool.shovel",
+  "label_es": "Pala mágica",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple",
+   "point": 0.8
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12,
+   "point": 0.1
+  }
+ },
+ {
+  "id": "item_hoe_wood",
+  "recipe": "tool.hoe",
+  "label_es": "Azada de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_hoe_stone",
+  "recipe": "tool.hoe",
+  "label_es": "Azada de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_hoe_iron",
+  "recipe": "tool.hoe",
+  "label_es": "Azada de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_hoe_gold",
+  "recipe": "tool.hoe",
+  "label_es": "Azada de oro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_hoe_magic",
+  "recipe": "tool.hoe",
+  "label_es": "Azada mágica",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_axe_wood",
+  "recipe": "tool.axe",
+  "label_es": "Hacha de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_axe_stone",
+  "recipe": "tool.axe",
+  "label_es": "Hacha de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_axe_bronze",
+  "recipe": "tool.axe",
+  "label_es": "Hacha de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze"
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_axe_iron",
+  "recipe": "tool.axe",
+  "label_es": "Hacha de leñador de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_axe_gold",
+  "recipe": "tool.axe",
+  "label_es": "Hacha de oro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "double": true
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_axe_magic",
+  "recipe": "tool.axe",
+  "label_es": "Hacha mágica",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple",
+   "double": true
+  },
+  "variation": {
+   "length": 0.1,
+   "blade": 0.12
+  }
+ },
+ {
+  "id": "item_hammer_claw",
+  "recipe": "tool.hammer",
+  "label_es": "Martillo de carpintero",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron",
+   "kind": "claw"
+  },
+  "variation": {
+   "length": 0.1,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "item_hammer_mallet",
+  "recipe": "tool.hammer",
+  "label_es": "Mazo de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood",
+   "kind": "mallet"
+  },
+  "variation": {
+   "length": 0.1,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "item_hammer_maul",
+  "recipe": "tool.hammer",
+  "label_es": "Maza de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone",
+   "kind": "maul",
+   "head": 1.15
+  },
+  "variation": {
+   "length": 0.1,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "item_hammer_sledge",
+  "recipe": "tool.hammer",
+  "label_es": "Almádena de acero",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "metal",
+   "kind": "sledge"
+  },
+  "variation": {
+   "length": 0.1,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "item_hammer_gold",
+  "recipe": "tool.hammer",
+  "label_es": "Martillo de oro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "kind": "claw"
+  },
+  "variation": {
+   "length": 0.1,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "item_hammer_magic",
+  "recipe": "tool.hammer",
+  "label_es": "Martillo mágico",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple",
+   "kind": "sledge"
+  },
+  "variation": {
+   "length": 0.1,
+   "head": 0.1
+  }
+ },
+ {
+  "id": "item_saw_hand",
+  "recipe": "tool.saw",
+  "label_es": "Sierra de mano",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "metal"
+  },
+  "variation": {
+   "blade": 0.1,
+   "teeth": 1
+  }
+ },
+ {
+  "id": "item_saw_bronze",
+  "recipe": "tool.saw",
+  "label_es": "Sierra de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "blade": 0.8,
+   "teeth": 8
+  },
+  "variation": {
+   "blade": 0.1,
+   "teeth": 1
+  }
+ },
+ {
+  "id": "item_saw_big",
+  "recipe": "tool.saw",
+  "label_es": "Serrucho largo",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron",
+   "blade": 1.4,
+   "teeth": 15
+  },
+  "variation": {
+   "blade": 0.1,
+   "teeth": 1
+  }
+ },
+ {
+  "id": "item_sickle_bronze",
+  "recipe": "tool.sickle",
+  "label_es": "Hoz de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze"
+  },
+  "variation": {
+   "curve": 0.1
+  }
+ },
+ {
+  "id": "item_sickle_iron",
+  "recipe": "tool.sickle",
+  "label_es": "Hoz de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "curve": 0.1
+  }
+ },
+ {
+  "id": "item_sickle_stone",
+  "recipe": "tool.sickle",
+  "label_es": "Hoz de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone",
+   "curve": 0.8
+  },
+  "variation": {
+   "curve": 0.1
+  }
+ },
+ {
+  "id": "item_scythe_iron",
+  "recipe": "tool.scythe",
+  "label_es": "Guadaña de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_scythe_old",
+  "recipe": "tool.scythe",
+  "label_es": "Guadaña vieja",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "wood": "wood",
+   "curve": 1.1,
+   "age": 0.6,
+   "dirt": 0.3,
+   "cracks": 0.3
+  },
+  "variation": {
+   "length": 0.08
+  }
+ },
+ {
+  "id": "item_rake_wood",
+  "recipe": "tool.rake",
+  "label_es": "Rastrillo de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood",
+   "tines": 6,
+   "wood": "wood_light"
+  },
+  "variation": {
+   "tines": 1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_rake_iron",
+  "recipe": "tool.rake",
+  "label_es": "Rastrillo de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "tines": 1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_rake_leaf",
+  "recipe": "tool.rake",
+  "label_es": "Rastrillo ancho de jardín",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "metal",
+   "tines": 10,
+   "span": 1.4,
+   "length": 0.85
+  },
+  "variation": {
+   "tines": 1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_rake_bronze",
+  "recipe": "tool.rake",
+  "label_es": "Rastrillo de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "tines": 5
+  },
+  "variation": {
+   "tines": 1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_wateringcan_iron",
+  "recipe": "tool.watering_can",
+  "label_es": "Regadera de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.1,
+   "spout": 0.15
+  }
+ },
+ {
+  "id": "item_wateringcan_wood",
+  "recipe": "tool.watering_can",
+  "label_es": "Regadera de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "wood"
+  },
+  "variation": {
+   "size": 0.1,
+   "spout": 0.15
+  }
+ },
+ {
+  "id": "item_wateringcan_bronze",
+  "recipe": "tool.watering_can",
+  "label_es": "Regadera de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "size": 1.1,
+   "spout": 1.2
+  },
+  "variation": {
+   "size": 0.1,
+   "spout": 0.15
+  }
+ },
+ {
+  "id": "item_wateringcan_gold",
+  "recipe": "tool.watering_can",
+  "label_es": "Regadera dorada",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "size": 0.85
+  },
+  "variation": {
+   "size": 0.1,
+   "spout": 0.15
+  }
+ },
+ {
+  "id": "item_rod_wood",
+  "recipe": "tool.fishing_rod",
+  "label_es": "Caña de pescar de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.08,
+   "bend": 0.2
+  }
+ },
+ {
+  "id": "item_rod_bamboo",
+  "recipe": "tool.fishing_rod",
+  "label_es": "Caña de bambú larga",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "length": 1.35,
+   "bend": 0.8,
+   "wood": "wood_light"
+  },
+  "variation": {
+   "length": 0.08,
+   "bend": 0.2
+  }
+ },
+ {
+  "id": "item_rod_steel",
+  "recipe": "tool.fishing_rod",
+  "label_es": "Caña de acero",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "metal",
+   "wood": "wood",
+   "bend": 0.15
+  },
+  "variation": {
+   "length": 0.08,
+   "bend": 0.2
+  }
+ },
+ {
+  "id": "item_rod_gold",
+  "recipe": "tool.fishing_rod",
+  "label_es": "Caña dorada",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "bend": 0.5
+  },
+  "variation": {
+   "length": 0.08,
+   "bend": 0.2
+  }
+ },
+ {
+  "id": "item_rod_magic",
+  "recipe": "tool.fishing_rod",
+  "label_es": "Caña encantada",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple",
+   "bend": 0.9
+  },
+  "variation": {
+   "length": 0.08,
+   "bend": 0.2
+  }
+ },
+ {
+  "id": "item_net_wood",
+  "recipe": "tool.net",
+  "label_es": "Red de mano",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1,
+   "hoop": 0.1
+  }
+ },
+ {
+  "id": "item_net_big",
+  "recipe": "tool.net",
+  "label_es": "Red grande de captura",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron",
+   "hoop": 1.35,
+   "length": 1.2
+  },
+  "variation": {
+   "hoop": 0.05
+  }
+ },
+ {
+  "id": "item_bucket_wood",
+  "recipe": "tool.bucket",
+  "label_es": "Cubeta de madera",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_bucket_iron",
+  "recipe": "tool.bucket",
+  "label_es": "Cubeta de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_bucket_water",
+  "recipe": "tool.bucket",
+  "label_es": "Cubeta con agua",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "fill": "water"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_bucket_milk",
+  "recipe": "tool.bucket",
+  "label_es": "Cubeta de leche",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "fill": "milk",
+   "tier": "bronze"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_bucket_gold",
+  "recipe": "tool.bucket",
+  "label_es": "Cubeta dorada",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "size": 0.85
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_shears_steel",
+  "recipe": "tool.shears",
+  "label_es": "Tijeras de podar",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "blade": 0.1
+  }
+ },
+ {
+  "id": "item_shears_iron",
+  "recipe": "tool.shears",
+  "label_es": "Tijeras de hierro",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron",
+   "blade": 1.2,
+   "wood": "wood"
+  },
+  "variation": {
+   "blade": 0.1
+  }
+ },
+ {
+  "id": "item_shears_gold",
+  "recipe": "tool.shears",
+  "label_es": "Tijeras doradas",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "gold",
+   "blade": 0.9
+  },
+  "variation": {
+   "blade": 0.1
+  }
+ },
+ {
+  "id": "item_chisel_steel",
+  "recipe": "tool.chisel",
+  "label_es": "Cincel de acero",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "item_chisel_stone",
+  "recipe": "tool.chisel",
+  "label_es": "Cincel de piedra",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "stone",
+   "width": 0.8
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "item_chisel_wide",
+  "recipe": "tool.chisel",
+  "label_es": "Escoplo ancho",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron",
+   "width": 1.5,
+   "wood": "wood"
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "item_wrench_steel",
+  "recipe": "tool.wrench",
+  "label_es": "Llave inglesa",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "jaw": 0.1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_wrench_iron",
+  "recipe": "tool.wrench",
+  "label_es": "Llave de hierro vieja",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "iron",
+   "jaw": 1.3,
+   "age": 0.5,
+   "dirt": 0.3
+  },
+  "variation": {
+   "jaw": 0.1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_wrench_bronze",
+  "recipe": "tool.wrench",
+  "label_es": "Llave ajustable de cobre",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "length": 0.85
+  },
+  "variation": {
+   "jaw": 0.1,
+   "length": 0.1
+  }
+ },
+ {
+  "id": "item_flashlight_iron",
+  "recipe": "tool.flashlight",
+  "label_es": "Linterna de mano",
+  "category": "herramientas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_flashlight_bronze",
+  "recipe": "tool.flashlight",
+  "label_es": "Linterna de latón",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "bronze",
+   "size": 1.15
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "item_flashlight_magic",
+  "recipe": "tool.flashlight",
+  "label_es": "Linterna mágica",
+  "category": "herramientas",
+  "tags": [],
+  "params": {
+   "tier": "cloth_purple"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ }
 ]

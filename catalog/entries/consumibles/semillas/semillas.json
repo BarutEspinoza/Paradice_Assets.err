@@ -1,0 +1,101 @@
+[
+ {
+  "id": "con_seeds_wheat",
+  "recipe": "seed.bag",
+  "label_es": "Semillas de trigo",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_seeds_tomato",
+  "recipe": "seed.bag",
+  "label_es": "Semillas de tomate",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {
+   "seedm": "cloth_red",
+   "tagm": "white"
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_seeds_eggplant",
+  "recipe": "seed.bag",
+  "label_es": "Semillas de berenjena",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {
+   "seedm": "cloth_purple",
+   "sackm": "leather"
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_seeds_greens",
+  "recipe": "seed.bag",
+  "label_es": "Semillas de verduras",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {
+   "seedm": "leaf_green",
+   "sackm": "cloth_ochre"
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_seeds_pumpkin",
+  "recipe": "seed.bag",
+  "label_es": "Semillas de calabaza",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {
+   "seedm": "leaf_autumn",
+   "tagm": "cloth_red",
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_seeds_flower",
+  "recipe": "seed.bag",
+  "label_es": "Semillas de flores",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {
+   "seedm": "white",
+   "tagm": "cloth_blue",
+   "size": 0.85
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_seeds_magic",
+  "recipe": "seed.bag",
+  "label_es": "Semillas mágicas",
+  "category": "consumibles/semillas",
+  "tags": [],
+  "params": {
+   "seedm": "cloth_teal",
+   "sackm": "leather",
+   "tagm": "cloth_blue",
+   "spill": false
+  },
+  "variation": {
+   "size": 0.06
+  }
+ }
+]

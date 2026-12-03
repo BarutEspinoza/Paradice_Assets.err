@@ -1,0 +1,290 @@
+{
+ "id": "furniture.stool",
+ "label_es": "Taburete",
+ "tags": [
+  "taburete",
+  "asiento"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "round",
+     "label_es": "Redondo de tres patas"
+    },
+    {
+     "id": "square",
+     "label_es": "Cuadrado"
+    },
+    {
+     "id": "bar",
+     "label_es": "De barra alto"
+    },
+    {
+     "id": "stump",
+     "label_es": "Tocón"
+    }
+   ],
+   "default": "round",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Cojín",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "cushion",
+   "label_es": "Cojín",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "sh": "style=='bar' ? 0.3*height : (style=='stump' ? 0.12*height : 0.17*height)"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "r_seat",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    "sh",
+    0
+   ],
+   "to": [
+    0,
+    "sh+0.03",
+    0
+   ],
+   "radius": 0.11,
+   "if": "style=='round' || style=='bar'"
+  },
+  {
+   "id": "r_leg_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "0.09*cos(k*120+30)",
+    0,
+    "0.09*sin(k*120+30)"
+   ],
+   "to": [
+    "0.06*cos(k*120+30)",
+    "sh",
+    "0.06*sin(k*120+30)"
+   ],
+   "radius": 0.018,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='round' || style=='bar'"
+  },
+  {
+   "id": "b_ring",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    "sh*0.4",
+    0
+   ],
+   "to": [
+    0,
+    "sh*0.4+0.012",
+    0
+   ],
+   "radius": 0.088,
+   "if": "style=='bar'"
+  },
+  {
+   "id": "s_seat",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh+0.015",
+    0
+   ],
+   "size": [
+    0.11,
+    0.018,
+    0.11
+   ],
+   "if": "style=='square'"
+  },
+  {
+   "id": "s_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.09,
+    "sh*0.5",
+    0.09
+   ],
+   "size": [
+    0.018,
+    "sh*0.5",
+    0.018
+   ],
+   "mirror": "xz",
+   "if": "style=='square'"
+  },
+  {
+   "id": "s_rail",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "sh*0.6",
+    0.09
+   ],
+   "size": [
+    0.09,
+    0.012,
+    0.012
+   ],
+   "mirror": "z",
+   "if": "style=='square'"
+  },
+  {
+   "id": "t_log",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "bark",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "sh+0.02",
+    0
+   ],
+   "radius": 0.12,
+   "if": "style=='stump'"
+  },
+  {
+   "id": "t_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    "sh+0.02",
+    0
+   ],
+   "to": [
+    0,
+    "sh+0.03",
+    0
+   ],
+   "radius": 0.116,
+   "if": "style=='stump'"
+  },
+  {
+   "id": "cush",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cloth",
+   "from": [
+    0,
+    "sh+0.03",
+    0
+   ],
+   "to": [
+    0,
+    "sh+0.055",
+    0
+   ],
+   "radius": 0.1,
+   "if": "cushion && style!='square' && style!='stump'"
+  },
+  {
+   "id": "cush_s",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "sh+0.04",
+    0
+   ],
+   "size": [
+    0.1,
+    0.02,
+    0.1
+   ],
+   "if": "cushion && style=='square'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "bark": {
+   "ramp": "bark"
+  },
+  "cloth": {
+   "ramp": "$cloth"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/sillas"
+}

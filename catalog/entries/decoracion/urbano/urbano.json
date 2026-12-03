@@ -1,0 +1,263 @@
+[
+ {
+  "id": "dec_clock_tower",
+  "recipe": "deco.clock",
+  "label_es": "Reloj de torre",
+  "tags": [],
+  "params": {
+   "style": "tower"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_clock_sundial",
+  "recipe": "deco.clock",
+  "label_es": "Reloj de sol",
+  "tags": [],
+  "params": {
+   "style": "sundial",
+   "face_m": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_statue_knight",
+  "recipe": "deco.statue",
+  "label_es": "Estatua de caballero",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "dec_statue_angel",
+  "recipe": "deco.statue",
+  "label_es": "Ángel de mármol",
+  "tags": [],
+  "params": {
+   "style": "angel",
+   "mat": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_statue_bust",
+  "recipe": "deco.statue",
+  "label_es": "Busto sobre columna",
+  "tags": [],
+  "params": {
+   "style": "bust",
+   "mat": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_statue_hero",
+  "recipe": "deco.statue",
+  "label_es": "Héroe de bronce",
+  "tags": [],
+  "params": {
+   "style": "hero",
+   "mat": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_column_broken",
+  "recipe": "deco.statue",
+  "label_es": "Columna rota",
+  "tags": [],
+  "params": {
+   "style": "column",
+   "age": 0.5,
+   "moss": 0.12
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_obelisk",
+  "recipe": "deco.statue",
+  "label_es": "Obelisco",
+  "tags": [],
+  "params": {
+   "style": "obelisk",
+   "mat": "stone"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_fountain_tiered",
+  "recipe": "deco.fountain",
+  "label_es": "Fuente de tres pilas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "tiers": 0.0
+  }
+ },
+ {
+  "id": "dec_fountain_basin",
+  "recipe": "deco.fountain",
+  "label_es": "Pila con surtidor",
+  "tags": [],
+  "params": {
+   "style": "basin",
+   "mat": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_birdbath",
+  "recipe": "deco.fountain",
+  "label_es": "Bebedero de aves",
+  "tags": [],
+  "params": {
+   "style": "birdbath"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_fountain_dry",
+  "recipe": "deco.fountain",
+  "label_es": "Fuente seca en ruinas",
+  "tags": [],
+  "params": {
+   "water": false,
+   "age": 0.6,
+   "moss": 0.05,
+   "cracks": 0.5,
+   "damage": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_signpost",
+  "recipe": "deco.sign",
+  "label_es": "Poste con flechas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "arrows": 1
+  }
+ },
+ {
+  "id": "dec_shop_sign",
+  "recipe": "deco.sign",
+  "label_es": "Cartel colgante de tienda",
+  "tags": [],
+  "params": {
+   "style": "hanging",
+   "paper": "cloth_blue"
+  },
+  "variation": {
+   "paper": 0.5
+  }
+ },
+ {
+  "id": "dec_notice_board",
+  "recipe": "deco.sign",
+  "label_es": "Tablón de anuncios",
+  "tags": [],
+  "params": {
+   "style": "board"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_tavern_sign",
+  "recipe": "deco.sign",
+  "label_es": "Cartel de taberna",
+  "tags": [],
+  "params": {
+   "style": "tavern",
+   "paper": "cloth_ochre"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_mailbox_rural",
+  "recipe": "deco.mailbox",
+  "label_es": "Buzón rural",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "dec_mailbox_pillar",
+  "recipe": "deco.mailbox",
+  "label_es": "Buzón de columna",
+  "tags": [],
+  "params": {
+   "style": "pillar",
+   "paint": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_mailbox_flag",
+  "recipe": "deco.mailbox",
+  "label_es": "Buzón de pared con correo",
+  "tags": [],
+  "params": {
+   "style": "wall",
+   "flag_up": true,
+   "paint": "cloth_green"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_lamp_victorian",
+  "recipe": "deco.streetlamp",
+  "label_es": "Farola victoriana",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "dec_lamp_modern",
+  "recipe": "deco.streetlamp",
+  "label_es": "Farola moderna",
+  "tags": [],
+  "params": {
+   "style": "modern",
+   "metal": "metal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_lamp_garden",
+  "recipe": "deco.streetlamp",
+  "label_es": "Farol de jardín",
+  "tags": [],
+  "params": {
+   "style": "garden",
+   "metal": "bronze"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_lamp_post",
+  "recipe": "deco.streetlamp",
+  "label_es": "Poste con farol colgante",
+  "tags": [],
+  "params": {
+   "style": "lantern_post"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_lamp_off",
+  "recipe": "deco.streetlamp",
+  "label_es": "Farola apagada y vieja",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "age": 0.6,
+   "dirt": 0.3
+  },
+  "variation": {}
+ }
+]

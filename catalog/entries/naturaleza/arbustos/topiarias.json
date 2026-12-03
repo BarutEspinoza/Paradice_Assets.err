@@ -1,0 +1,111 @@
+[
+ {
+  "id": "nat_topiary_ball",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria esférica",
+  "tags": [],
+  "params": {
+   "shape": "ball"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_cone",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria cónica",
+  "tags": [],
+  "params": {
+   "shape": "cone",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_tiers",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria en pisos",
+  "tags": [],
+  "params": {
+   "shape": "tiers"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_cube",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria cúbica",
+  "tags": [],
+  "params": {
+   "shape": "cube",
+   "pot": false
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_duck",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria en forma de ave",
+  "tags": [],
+  "params": {
+   "shape": "duck",
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_ball_nopot",
+  "recipe": "plant.topiary",
+  "label_es": "Bola de seto sin maceta",
+  "tags": [],
+  "params": {
+   "shape": "ball",
+   "pot": false,
+   "size": 1.2,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_flowering",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria florida",
+  "tags": [],
+  "params": {
+   "shape": "ball",
+   "blooms": true,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "nat_topiary_old",
+  "recipe": "plant.topiary",
+  "label_es": "Topiaria abandonada",
+  "tags": [],
+  "params": {
+   "shape": "cone",
+   "age": 0.7,
+   "moss": 0.5,
+   "cracks": 0.4,
+   "leaf": "leaf_autumn",
+   "leaf_shade": "moss"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ }
+]

@@ -1,0 +1,498 @@
+{
+ "id": "potion.flask",
+ "label_es": "Poción",
+ "category": "consumibles/pociones",
+ "tags": [
+  "poción",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "shape",
+   "label_es": "Frasco",
+   "type": "enum",
+   "default": "round",
+   "group": "forma",
+   "options": [
+    {
+     "id": "round",
+     "label_es": "Redondo"
+    },
+    {
+     "id": "tall",
+     "label_es": "Alto"
+    },
+    {
+     "id": "square",
+     "label_es": "Cuadrado"
+    },
+    {
+     "id": "cone",
+     "label_es": "Cónico"
+    },
+    {
+     "id": "vial",
+     "label_es": "Ampolla"
+    }
+   ]
+  },
+  {
+   "id": "liq",
+   "label_es": "Líquido",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Violeta"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ámbar"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Naranja"
+    },
+    {
+     "id": "glass",
+     "label_es": "Transparente"
+    },
+    {
+     "id": "gold",
+     "label_es": "Dorado"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Lechoso"
+    }
+   ]
+  },
+  {
+   "id": "cork",
+   "label_es": "Tapón",
+   "type": "enum",
+   "default": "cork",
+   "group": "forma",
+   "options": [
+    {
+     "id": "cork",
+     "label_es": "Corcho"
+    },
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "wax",
+     "label_es": "Lacre"
+    }
+   ]
+  },
+  {
+   "id": "sparkle",
+   "label_es": "Destellos",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "wax",
+   "label_es": "Lacre",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Violeta"
+    },
+    {
+     "id": "gold",
+     "label_es": "Dorado"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "nb": "shape=='round'?0.17:shape=='tall'?0.24:shape=='square'?0.15:shape=='cone'?0.19:0.19",
+  "nt": "shape=='round'?0.26:shape=='tall'?0.34:shape=='square'?0.23:shape=='cone'?0.3:0.27",
+  "nr": "shape=='round'?0.036:shape=='tall'?0.03:shape=='square'?0.04:shape=='cone'?0.035:0.026",
+  "bw": "shape=='round'?0.1:shape=='tall'?0.065:shape=='square'?0.085:shape=='cone'?0.1:0.045",
+  "bh": "shape=='round'?0.12:shape=='tall'?0.17:shape=='square'?0.12:shape=='cone'?0.1:0.15"
+ },
+ "bones": {
+  "root": {},
+  "liq": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "round",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.1,
+    0.095,
+    0.1
+   ],
+   "material": "liqm",
+   "bone": "liq",
+   "if": "shape=='round'"
+  },
+  {
+   "id": "tall",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "size": [
+    0.065,
+    0.13,
+    0.065
+   ],
+   "material": "liqm",
+   "bone": "liq",
+   "if": "shape=='tall'"
+  },
+  {
+   "id": "sq",
+   "shape": "box",
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "size": [
+    0.17,
+    0.16,
+    0.17
+   ],
+   "material": "liqm",
+   "round": 0.03,
+   "bone": "liq",
+   "if": "shape=='square'"
+  },
+  {
+   "id": "cone",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.12,
+   "radius2": 0.04,
+   "material": "liqm",
+   "bone": "liq",
+   "if": "shape=='cone'"
+  },
+  {
+   "id": "vialb",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.045,
+   "material": "liqm",
+   "bone": "liq",
+   "if": "shape=='vial'"
+  },
+  {
+   "id": "vialc",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.04,
+    0
+   ],
+   "size": [
+    0.045,
+    0.04,
+    0.045
+   ],
+   "material": "liqm",
+   "bone": "liq",
+   "if": "shape=='vial'"
+  },
+  {
+   "id": "neck",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "nb",
+    "0"
+   ],
+   "to": [
+    0,
+    "nt",
+    0
+   ],
+   "radius": "nr",
+   "material": "glass"
+  },
+  {
+   "id": "lip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "nt-0.012",
+    0
+   ],
+   "to": [
+    0,
+    "nt+0.012",
+    0
+   ],
+   "radius": "nr*1.3",
+   "material": "glass"
+  },
+  {
+   "id": "cork",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "nt",
+    0
+   ],
+   "to": [
+    0,
+    "nt+0.05",
+    0
+   ],
+   "radius": "nr*0.85",
+   "material": "corkm",
+   "if": "cork!='wax'"
+  },
+  {
+   "id": "wax",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "nt-0.005",
+    0
+   ],
+   "to": [
+    0,
+    "nt+0.045",
+    0
+   ],
+   "radius": "nr*1.25",
+   "material": "waxm",
+   "if": "cork=='wax'"
+  },
+  {
+   "id": "hl",
+   "shape": "ellipsoid",
+   "pos": [
+    "-bw*0.55",
+    "bh",
+    "bw*0.75"
+   ],
+   "size": [
+    0.018,
+    0.04,
+    0.012
+   ],
+   "material": "white",
+   "if": "px>=32&&shape!='cone'"
+  },
+  {
+   "id": "foot",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.018,
+    0
+   ],
+   "radius": "bw*0.75",
+   "material": "glass",
+   "if": "shape=='round'||shape=='tall'"
+  },
+  {
+   "id": "sp1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.09,
+    "nt+0.07",
+    0.03
+   ],
+   "size": [
+    0.014,
+    0.014,
+    0.014
+   ],
+   "material": "white",
+   "if": "sparkle",
+   "bone": "gem"
+  },
+  {
+   "id": "sp2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.08,
+    "nt+0.12",
+    0
+   ],
+   "size": [
+    0.011,
+    0.011,
+    0.011
+   ],
+   "material": "liqm",
+   "if": "sparkle",
+   "bone": "gem"
+  },
+  {
+   "id": "sp3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.02,
+    "nt+0.17",
+    -0.04
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.012
+   ],
+   "material": "white",
+   "if": "sparkle",
+   "bone": "gem"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$liq"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "liqm": {
+   "ramp": "$liq"
+  },
+  "corkm": {
+   "ramp": "wood_light"
+  },
+  "waxm": {
+   "ramp": "$wax"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "slosh",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "liq"
+    ],
+    "amp": 0.01,
+    "freq": 1
+   }
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.1,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+[
+ {
+  "id": "nat_dead_tree",
+  "recipe": "tree.dead",
+  "label_es": "Árbol muerto",
+  "tags": [
+   "muerto"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_dead_tall",
+  "recipe": "tree.dead",
+  "label_es": "Árbol muerto alto",
+  "tags": [
+   "muerto"
+  ],
+  "params": {
+   "height": 1.5,
+   "branches": 4,
+   "trunk_width": 0.8
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_dead_twisted",
+  "recipe": "tree.dead",
+  "label_es": "Árbol muerto retorcido",
+  "tags": [
+   "muerto"
+  ],
+  "params": {
+   "twist": 1.0,
+   "branches": 7,
+   "height": 1.1
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_dead_snow",
+  "recipe": "tree.dead",
+  "label_es": "Árbol muerto nevado",
+  "tags": [
+   "muerto",
+   "nieve"
+  ],
+  "params": {
+   "snow": true,
+   "branches": 6
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_dead_hollow",
+  "recipe": "tree.dead",
+  "label_es": "Árbol muerto hueco",
+  "tags": [
+   "muerto",
+   "hueco"
+  ],
+  "params": {
+   "hollow": true,
+   "trunk_width": 1.5,
+   "branches": 3,
+   "age": 0.4,
+   "moss": 0.2
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_dead_old",
+  "recipe": "tree.dead",
+  "label_es": "Árbol muerto en ruinas",
+  "tags": [
+   "muerto",
+   "ruina"
+  ],
+  "params": {
+   "age": 0.8,
+   "cracks": 0.6,
+   "damage": 0.4,
+   "branches": 3,
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_burnt_tree",
+  "recipe": "tree.burnt",
+  "label_es": "Árbol quemado",
+  "tags": [
+   "quemado"
+  ],
+  "params": {
+   "embers": false
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_burnt_embers",
+  "recipe": "tree.burnt",
+  "label_es": "Árbol quemado con brasas",
+  "tags": [
+   "quemado",
+   "brasas"
+  ],
+  "params": {
+   "embers": true
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_burnt_small",
+  "recipe": "tree.burnt",
+  "label_es": "Tocón de árbol quemado",
+  "tags": [
+   "quemado"
+  ],
+  "params": {
+   "height": 0.6,
+   "branches": 3,
+   "trunk_width": 1.3,
+   "embers": true
+  },
+  "variation": {
+   "height": 0.12,
+   "twist": 0.3,
+   "branches": 1.2
+  }
+ }
+]

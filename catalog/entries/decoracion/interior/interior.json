@@ -1,0 +1,218 @@
+[
+ {
+  "id": "dec_planter_leafy",
+  "recipe": "deco.planter",
+  "label_es": "Maceta con follaje",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "leaf": 0.3
+  }
+ },
+ {
+  "id": "dec_planter_flowers",
+  "recipe": "deco.planter",
+  "label_es": "Maceta de flores",
+  "tags": [],
+  "params": {
+   "plant": "flower",
+   "bloom": "cloth_red",
+   "pot": "tall",
+   "pottery": "cloth_ochre"
+  },
+  "variation": {
+   "bloom": 0.6
+  }
+ },
+ {
+  "id": "dec_planter_cactus",
+  "recipe": "deco.planter",
+  "label_es": "Maceta con cactus",
+  "tags": [],
+  "params": {
+   "plant": "cactus",
+   "pot": "bowl",
+   "pottery": "cloth_ochre",
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "dec_planter_sapling",
+  "recipe": "deco.planter",
+  "label_es": "Arbolito en maceta",
+  "tags": [],
+  "params": {
+   "plant": "sapling",
+   "pot": "round",
+   "pottery": "stone"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "dec_planter_herbs",
+  "recipe": "deco.planter",
+  "label_es": "Jardinera de hierbas",
+  "tags": [],
+  "params": {
+   "plant": "herb",
+   "pot": "box"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_planter_bamboo",
+  "recipe": "deco.planter",
+  "label_es": "Bambú en maceta blanca",
+  "tags": [],
+  "params": {
+   "plant": "bamboo",
+   "pot": "tall",
+   "pottery": "white"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_planter_window",
+  "recipe": "deco.planter",
+  "label_es": "Jardinera de ventana con flores",
+  "tags": [],
+  "params": {
+   "plant": "flower",
+   "pot": "box",
+   "bloom": "cloth_purple",
+   "pottery": "cloth_blue"
+  },
+  "variation": {
+   "bloom": 0.6
+  }
+ },
+ {
+  "id": "dec_rug_red",
+  "recipe": "deco.rug",
+  "label_es": "Alfombra roja con borde",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "main": 0.3
+  }
+ },
+ {
+  "id": "dec_rug_diamond",
+  "recipe": "deco.rug",
+  "label_es": "Alfombra de rombos",
+  "tags": [],
+  "params": {
+   "pattern": "diamond",
+   "main": "cloth_blue",
+   "accent": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_rug_round",
+  "recipe": "deco.rug",
+  "label_es": "Alfombra redonda",
+  "tags": [],
+  "params": {
+   "shape": "round",
+   "pattern": "medallion",
+   "main": "cloth_green"
+  },
+  "variation": {
+   "main": 0.3
+  }
+ },
+ {
+  "id": "dec_rug_runner",
+  "recipe": "deco.rug",
+  "label_es": "Alfombra de pasillo",
+  "tags": [],
+  "params": {
+   "shape": "runner",
+   "pattern": "stripes",
+   "main": "cloth_purple"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_rug_worn",
+  "recipe": "deco.rug",
+  "label_es": "Alfombra raída",
+  "tags": [],
+  "params": {
+   "pattern": "medallion",
+   "age": 0.8,
+   "dirt": 0.4,
+   "damage": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_easel",
+  "recipe": "deco.painting",
+  "label_es": "Caballete con paisaje",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "scene": 0.5
+  }
+ },
+ {
+  "id": "dec_portrait",
+  "recipe": "deco.painting",
+  "label_es": "Retrato apoyado en el suelo",
+  "tags": [],
+  "params": {
+   "style": "frame",
+   "scene": "cloth_purple"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_mirror",
+  "recipe": "deco.painting",
+  "label_es": "Espejo de pie",
+  "tags": [],
+  "params": {
+   "style": "mirror",
+   "frame_m": "gold"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_wall_painting",
+  "recipe": "deco.painting",
+  "label_es": "Cuadro en muro de piedra",
+  "tags": [],
+  "params": {
+   "style": "wall",
+   "scene": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_clock_grandfather",
+  "recipe": "deco.clock",
+  "label_es": "Reloj de pie",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "dec_clock_mantel",
+  "recipe": "deco.clock",
+  "label_es": "Reloj de sobremesa",
+  "tags": [],
+  "params": {
+   "style": "mantel",
+   "wood": "wood_light"
+  },
+  "variation": {}
+ }
+]

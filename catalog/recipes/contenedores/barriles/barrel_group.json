@@ -1,0 +1,670 @@
+{
+ "id": "container.barrel_group",
+ "label_es": "Grupo de barriles",
+ "tags": [
+  "barriles",
+  "grupo"
+ ],
+ "params": [
+  {
+   "id": "layout",
+   "label_es": "Disposición",
+   "type": "enum",
+   "options": [
+    {
+     "id": "trio",
+     "label_es": "Trío en el suelo"
+    },
+    {
+     "id": "stack",
+     "label_es": "Apilados con uno tumbado"
+    }
+   ],
+   "default": "trio",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "ta_lo",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    -0.12,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.14,
+    0.0
+   ],
+   "radius": 0.085,
+   "radius2": 0.105,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "ta_hi",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    -0.12,
+    0.14,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.28,
+    0.0
+   ],
+   "radius": 0.105,
+   "radius2": 0.085,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "ta_ha",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    -0.12,
+    0.04,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.062,
+    0.0
+   ],
+   "radius": 0.093,
+   "radius2": 0.097,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "ta_hb",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    -0.12,
+    0.22,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.24,
+    0.0
+   ],
+   "radius": 0.097,
+   "radius2": 0.093,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "ta_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    -0.12,
+    0.275,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.285,
+    0.0
+   ],
+   "radius": 0.085,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tb_lo",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0.12,
+    0.0,
+    0.02
+   ],
+   "to": [
+    0.12,
+    0.14,
+    0.02
+   ],
+   "radius": 0.085,
+   "radius2": 0.105,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tb_hi",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0.12,
+    0.14,
+    0.02
+   ],
+   "to": [
+    0.12,
+    0.28,
+    0.02
+   ],
+   "radius": 0.105,
+   "radius2": 0.085,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tb_ha",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.12,
+    0.04,
+    0.02
+   ],
+   "to": [
+    0.12,
+    0.062,
+    0.02
+   ],
+   "radius": 0.093,
+   "radius2": 0.097,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tb_hb",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.12,
+    0.22,
+    0.02
+   ],
+   "to": [
+    0.12,
+    0.24,
+    0.02
+   ],
+   "radius": 0.097,
+   "radius2": 0.093,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tb_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0.12,
+    0.275,
+    0.02
+   ],
+   "to": [
+    0.12,
+    0.285,
+    0.02
+   ],
+   "radius": 0.085,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tc_lo",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "to": [
+    0.0,
+    0.14,
+    0.2
+   ],
+   "radius": 0.085,
+   "radius2": 0.105,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tc_hi",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0.0,
+    0.14,
+    0.2
+   ],
+   "to": [
+    0.0,
+    0.28,
+    0.2
+   ],
+   "radius": 0.105,
+   "radius2": 0.085,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tc_ha",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.0,
+    0.04,
+    0.2
+   ],
+   "to": [
+    0.0,
+    0.062,
+    0.2
+   ],
+   "radius": 0.093,
+   "radius2": 0.097,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tc_hb",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.0,
+    0.22,
+    0.2
+   ],
+   "to": [
+    0.0,
+    0.24,
+    0.2
+   ],
+   "radius": 0.097,
+   "radius2": 0.093,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "tc_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0.0,
+    0.275,
+    0.2
+   ],
+   "to": [
+    0.0,
+    0.285,
+    0.2
+   ],
+   "radius": 0.085,
+   "if": "layout=='trio'"
+  },
+  {
+   "id": "sa_lo",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    -0.11,
+    0.0,
+    0
+   ],
+   "to": [
+    -0.11,
+    0.14,
+    0
+   ],
+   "radius": 0.085,
+   "radius2": 0.105,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sa_hi",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    -0.11,
+    0.14,
+    0
+   ],
+   "to": [
+    -0.11,
+    0.28,
+    0
+   ],
+   "radius": 0.105,
+   "radius2": 0.085,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sa_ha",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    -0.11,
+    0.04,
+    0
+   ],
+   "to": [
+    -0.11,
+    0.062,
+    0
+   ],
+   "radius": 0.093,
+   "radius2": 0.097,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sa_hb",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    -0.11,
+    0.22,
+    0
+   ],
+   "to": [
+    -0.11,
+    0.24,
+    0
+   ],
+   "radius": 0.097,
+   "radius2": 0.093,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sa_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    -0.11,
+    0.275,
+    0
+   ],
+   "to": [
+    -0.11,
+    0.285,
+    0
+   ],
+   "radius": 0.085,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sb_lo",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0.11,
+    0.0,
+    0
+   ],
+   "to": [
+    0.11,
+    0.14,
+    0
+   ],
+   "radius": 0.085,
+   "radius2": 0.105,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sb_hi",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0.11,
+    0.14,
+    0
+   ],
+   "to": [
+    0.11,
+    0.28,
+    0
+   ],
+   "radius": 0.105,
+   "radius2": 0.085,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sb_ha",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.11,
+    0.04,
+    0
+   ],
+   "to": [
+    0.11,
+    0.062,
+    0
+   ],
+   "radius": 0.093,
+   "radius2": 0.097,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sb_hb",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.11,
+    0.22,
+    0
+   ],
+   "to": [
+    0.11,
+    0.24,
+    0
+   ],
+   "radius": 0.097,
+   "radius2": 0.093,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sb_lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0.11,
+    0.275,
+    0
+   ],
+   "to": [
+    0.11,
+    0.285,
+    0
+   ],
+   "radius": 0.085,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sl_a",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    -0.2,
+    0.37,
+    0
+   ],
+   "to": [
+    0,
+    0.37,
+    0
+   ],
+   "radius": 0.085,
+   "radius2": 0.105,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sl_b",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    0.37,
+    0
+   ],
+   "to": [
+    0.2,
+    0.37,
+    0
+   ],
+   "radius": 0.105,
+   "radius2": 0.085,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sl_h1",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    -0.15,
+    0.37,
+    0
+   ],
+   "to": [
+    -0.12,
+    0.37,
+    0
+   ],
+   "radius": 0.097,
+   "radius2": 0.1,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sl_h2",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0.12,
+    0.37,
+    0
+   ],
+   "to": [
+    0.15,
+    0.37,
+    0
+   ],
+   "radius": 0.1,
+   "radius2": 0.097,
+   "if": "layout=='stack'"
+  },
+  {
+   "id": "sl_cap",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0.2,
+    0.37,
+    0
+   ],
+   "to": [
+    0.205,
+    0.37,
+    0
+   ],
+   "radius": 0.085,
+   "if": "layout=='stack'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "metal": {
+   "ramp": "$metal"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 2,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  }
+ ],
+ "category": "contenedores/barriles"
+}

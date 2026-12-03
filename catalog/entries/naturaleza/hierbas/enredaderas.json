@@ -1,0 +1,85 @@
+[
+ {
+  "id": "nat_creeper",
+  "recipe": "herb.creeper",
+  "label_es": "Cubresuelos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "tendrils": 1.5
+  }
+ },
+ {
+  "id": "nat_ivy_ground",
+  "recipe": "herb.creeper",
+  "label_es": "Hiedra rastrera",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_dark",
+   "tendrils": 7
+  },
+  "variation": {
+   "size": 0.15,
+   "tendrils": 1.5
+  }
+ },
+ {
+  "id": "nat_creeper_flowers",
+  "recipe": "herb.creeper",
+  "label_es": "Enredadera florecida",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "flower_color": "cloth_purple"
+  },
+  "variation": {
+   "size": 0.15,
+   "tendrils": 1.5
+  }
+ },
+ {
+  "id": "nat_vine_trellis",
+  "recipe": "herb.creeper",
+  "label_es": "Enredadera en espaldera",
+  "tags": [],
+  "params": {
+   "trellis": true
+  },
+  "variation": {
+   "size": 0.15,
+   "tendrils": 1.5
+  }
+ },
+ {
+  "id": "nat_vine_trellis_flowers",
+  "recipe": "herb.creeper",
+  "label_es": "Espaldera con flores",
+  "tags": [],
+  "params": {
+   "trellis": true,
+   "blooms": true,
+   "flower_color": "pig_pink",
+   "tendrils": 6
+  },
+  "variation": {
+   "size": 0.15,
+   "tendrils": 1.5
+  }
+ },
+ {
+  "id": "nat_vine_trellis_autumn",
+  "recipe": "herb.creeper",
+  "label_es": "Espaldera de otoño",
+  "tags": [],
+  "params": {
+   "trellis": true,
+   "leaf": "leaf_autumn",
+   "age": 0.3
+  },
+  "variation": {
+   "size": 0.15,
+   "tendrils": 1.5
+  }
+ }
+]

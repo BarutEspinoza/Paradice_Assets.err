@@ -1,0 +1,729 @@
+{
+ "id": "weapon.shield_heater",
+ "label_es": "Escudo heráldico",
+ "category": "armas/escudos",
+ "tags": [
+  "escudo"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "paint",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero liso"
+    },
+    {
+     "id": "iron",
+     "label_es": "Acero"
+    }
+   ]
+  },
+  {
+   "id": "paint2",
+   "label_es": "Emblema",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  },
+  {
+   "id": "emblem",
+   "label_es": "Diseño",
+   "type": "enum",
+   "default": "cross",
+   "group": "forma",
+   "options": [
+    {
+     "id": "plain",
+     "label_es": "Liso"
+    },
+    {
+     "id": "cross",
+     "label_es": "Cruz"
+    },
+    {
+     "id": "band",
+     "label_es": "Banda"
+    },
+    {
+     "id": "chevron",
+     "label_es": "Cheurón"
+    },
+    {
+     "id": "circle",
+     "label_es": "Círculo"
+    },
+    {
+     "id": "halves",
+     "label_es": "Mitades"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Borde",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "W": "0.16*size",
+  "H": "0.2*size"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -15,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "rim0",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.0417",
+    0
+   ],
+   "size": [
+    "W*2*1.000",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim1",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.1250",
+    0
+   ],
+   "size": [
+    "W*2*1.000",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim2",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.2083",
+    0
+   ],
+   "size": [
+    "W*2*1.000",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim3",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.2917",
+    0
+   ],
+   "size": [
+    "W*2*1.000",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim4",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.3750",
+    0
+   ],
+   "size": [
+    "W*2*1.000",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim5",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.4583",
+    0
+   ],
+   "size": [
+    "W*2*0.981",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim6",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.5417",
+    0
+   ],
+   "size": [
+    "W*2*0.920",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim7",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.6250",
+    0
+   ],
+   "size": [
+    "W*2*0.830",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim8",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.7083",
+    0
+   ],
+   "size": [
+    "W*2*0.713",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim9",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.7917",
+    0
+   ],
+   "size": [
+    "W*2*0.569",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim10",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.8750",
+    0
+   ],
+   "size": [
+    "W*2*0.394",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "rim11",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.9583",
+    0
+   ],
+   "size": [
+    "W*2*0.170",
+    "2*H/12*1.12",
+    0.036
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "face0",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.0417",
+    0.003
+   ],
+   "size": [
+    "W*2*0.840",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face1",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.1250",
+    0.003
+   ],
+   "size": [
+    "W*2*0.840",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face2",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.2083",
+    0.003
+   ],
+   "size": [
+    "W*2*0.840",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face3",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.2917",
+    0.003
+   ],
+   "size": [
+    "W*2*0.840",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face4",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.3750",
+    0.003
+   ],
+   "size": [
+    "W*2*0.840",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face5",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.4583",
+    0.003
+   ],
+   "size": [
+    "W*2*0.824",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face6",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.5417",
+    0.003
+   ],
+   "size": [
+    "W*2*0.773",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face7",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.6250",
+    0.003
+   ],
+   "size": [
+    "W*2*0.697",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face8",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.7083",
+    0.003
+   ],
+   "size": [
+    "W*2*0.599",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face9",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.7917",
+    0.003
+   ],
+   "size": [
+    "W*2*0.478",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face10",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.8750",
+    0.003
+   ],
+   "size": [
+    "W*2*0.331",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "face11",
+   "shape": "box",
+   "pos": [
+    0,
+    "H-2*H*0.9583",
+    0.003
+   ],
+   "size": [
+    "W*2*0.142",
+    "2*H/12*1.12",
+    0.044
+   ],
+   "material": "paint",
+   "bone": "it"
+  },
+  {
+   "id": "em_v",
+   "shape": "box",
+   "pos": [
+    0,
+    "-H*0.12",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.22",
+    "H*0.95*0.95",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='cross'",
+   "bone": "it"
+  },
+  {
+   "id": "em_h",
+   "shape": "box",
+   "pos": [
+    0,
+    "-H*0.12+H*0.95*0.12",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.9",
+    "H*0.95*0.2",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='cross'",
+   "bone": "it"
+  },
+  {
+   "id": "em_b",
+   "shape": "box",
+   "pos": [
+    0,
+    "-H*0.12",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.28",
+    "H*0.95*0.95",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='band'",
+   "bone": "it"
+  },
+  {
+   "id": "em_c1",
+   "shape": "box",
+   "pos": [
+    "0+W*1.3*0.22",
+    "-H*0.12-H*0.95*0.15",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.2",
+    "H*0.95*0.55",
+    0.01
+   ],
+   "material": "paint2",
+   "rot": [
+    0,
+    0,
+    30
+   ],
+   "if": "emblem=='chevron'",
+   "bone": "it"
+  },
+  {
+   "id": "em_c2",
+   "shape": "box",
+   "pos": [
+    "0-W*1.3*0.22",
+    "-H*0.12-H*0.95*0.15",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.2",
+    "H*0.95*0.55",
+    0.01
+   ],
+   "material": "paint2",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "if": "emblem=='chevron'",
+   "bone": "it"
+  },
+  {
+   "id": "em_o",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-H*0.12",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.3",
+    "W*1.3*0.3",
+    0.012
+   ],
+   "material": "paint2",
+   "if": "emblem=='circle'",
+   "bone": "it"
+  },
+  {
+   "id": "em_hv",
+   "shape": "box",
+   "pos": [
+    "0+W*1.3*0.25",
+    "-H*0.12",
+    0.03
+   ],
+   "size": [
+    "W*1.3*0.5",
+    "H*0.95*0.95",
+    0.01
+   ],
+   "material": "paint2",
+   "if": "emblem=='halves'",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "paint": {
+   "ramp": "$paint"
+  },
+  "paint2": {
+   "ramp": "$paint2"
+  },
+  "trim": {
+   "ramp": "$trim"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

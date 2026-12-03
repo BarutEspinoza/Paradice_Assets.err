@@ -1,0 +1,384 @@
+{
+ "id": "container.crate",
+ "label_es": "Caja de madera",
+ "tags": [
+  "caja",
+  "contenedor",
+  "rompible"
+ ],
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.8,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood_light",
+   "group": "material"
+  },
+  {
+   "id": "bands",
+   "label_es": "Marcos",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "open",
+   "label_es": "Abierta",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "contents",
+   "label_es": "Contenido",
+   "type": "enum",
+   "options": [
+    {
+     "id": "none",
+     "label_es": "Vacía"
+    },
+    {
+     "id": "apples",
+     "label_es": "Manzanas"
+    },
+    {
+     "id": "straw",
+     "label_es": "Paja"
+    },
+    {
+     "id": "bottles",
+     "label_es": "Botellas"
+    }
+   ],
+   "default": "none",
+   "group": "contenido"
+  }
+ ],
+ "vars": {
+  "s": "0.12*size"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "s",
+    0
+   ],
+   "size": [
+    "s",
+    "s",
+    "s"
+   ],
+   "round": 0.006,
+   "if": "!open"
+  },
+  {
+   "id": "body_open",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "s*0.85",
+    0
+   ],
+   "size": [
+    "s",
+    "s*0.85",
+    "s"
+   ],
+   "round": 0.006,
+   "if": "open"
+  },
+  {
+   "id": "inside",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    "s*1.69",
+    0
+   ],
+   "size": [
+    "s*0.88",
+    0.004,
+    "s*0.88"
+   ],
+   "if": "open"
+  },
+  {
+   "id": "frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "band",
+   "pos": [
+    "s*0.9",
+    "s",
+    "s*0.9"
+   ],
+   "size": [
+    "s*0.14",
+    "s+0.004",
+    "s*0.14"
+   ],
+   "mirror": "xz"
+  },
+  {
+   "id": "band_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "band",
+   "pos": [
+    0,
+    "s*1.84",
+    "s*0+0"
+   ],
+   "size": [
+    "s+0.004",
+    "s*0.16",
+    "s+0.004"
+   ],
+   "if": "!open"
+  },
+  {
+   "id": "band_bot",
+   "bone": "root",
+   "shape": "box",
+   "material": "band",
+   "pos": [
+    0,
+    "s*0.16",
+    0
+   ],
+   "size": [
+    "s+0.004",
+    "s*0.16",
+    "s+0.004"
+   ]
+  },
+  {
+   "id": "rim_open",
+   "bone": "root",
+   "shape": "box",
+   "material": "band",
+   "pos": [
+    0,
+    "s*1.72",
+    "s*0.96"
+   ],
+   "size": [
+    "s+0.004",
+    "s*0.1",
+    "s*0.07"
+   ],
+   "mirror": "z",
+   "if": "open"
+  },
+  {
+   "id": "rim_open2",
+   "bone": "root",
+   "shape": "box",
+   "material": "band",
+   "pos": [
+    "s*0.96",
+    "s*1.72",
+    0
+   ],
+   "size": [
+    "s*0.07",
+    "s*0.1",
+    "s"
+   ],
+   "mirror": "x",
+   "if": "open"
+  },
+  {
+   "id": "brace",
+   "bone": "root",
+   "shape": "box",
+   "material": "band",
+   "pos": [
+    0,
+    "s",
+    "s+0.002"
+   ],
+   "size": [
+    "s*0.8",
+    "s*0.1",
+    0.006
+   ],
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "if": "!open"
+  },
+  {
+   "id": "apple_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "apple",
+   "pos": [
+    "(k%3-1)*s*0.5",
+    "s*1.75+0.02*(k%2)",
+    "(floor(k/3)-0.5)*s*0.8"
+   ],
+   "size": [
+    "s*0.3",
+    "s*0.3",
+    "s*0.3"
+   ],
+   "repeat": 6,
+   "as": "k",
+   "if": "open && contents=='apples'",
+   "jitter": {
+    "pos": 0.01
+   }
+  },
+  {
+   "id": "straw",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "straw",
+   "pos": [
+    0,
+    "s*1.78",
+    0
+   ],
+   "size": [
+    "s*0.85",
+    "s*0.14",
+    "s*0.85"
+   ],
+   "if": "open && contents=='straw'"
+  },
+  {
+   "id": "bottle_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "bottle",
+   "from": [
+    "(k-1)*s*0.5",
+    "s*1.0",
+    "(k%2-0.5)*s*0.7"
+   ],
+   "to": [
+    "(k-1)*s*0.5",
+    "s*2.2",
+    "(k%2-0.5)*s*0.7"
+   ],
+   "radius": "max(0.014,s*0.17)",
+   "repeat": 3,
+   "as": "k",
+   "if": "open && contents=='bottles'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "band": {
+   "ramp": "$bands"
+  },
+  "dark": {
+   "ramp": "bark"
+  },
+  "apple": {
+   "ramp": "cloth_red"
+  },
+  "straw": {
+   "ramp": [
+    "#8a6a2a",
+    "#b48e3c",
+    "#d4b05a",
+    "#ecd387"
+   ]
+  },
+  "bottle": {
+   "ramp": "cloth_green"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 3,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  },
+  {
+   "name": "cracking",
+   "animator": "crack",
+   "params": {
+    "max": 1
+   },
+   "frames": 4,
+   "fps": 4
+  },
+  {
+   "name": "break",
+   "animator": "shatter",
+   "params": {
+    "chunks": 9,
+    "debris": 16
+   },
+   "frames": 10,
+   "fps": 12
+  }
+ ],
+ "category": "contenedores/cajas"
+}

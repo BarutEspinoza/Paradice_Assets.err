@@ -1,0 +1,40 @@
+{
+ "id": "furniture.sofa",
+ "extends": "furniture.armchair",
+ "label_es": "Sofá",
+ "tags": [
+  "sofá"
+ ],
+ "params": [
+  {
+   "id": "seats",
+   "default": 2
+  },
+  {
+   "id": "width",
+   "default": 1.0
+  }
+ ],
+ "parts": [
+  {
+   "id": "cushion",
+   "repeat": "seats",
+   "as": "k",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    "-w+(2*k+1)*w/seats",
+    "sh+0.05",
+    0.015
+   ],
+   "size": [
+    "w/seats-0.006",
+    0.024,
+    "d-0.04"
+   ],
+   "round": 0.01,
+   "material": "cloth2"
+  }
+ ],
+ "category": "mobiliario/sofas"
+}

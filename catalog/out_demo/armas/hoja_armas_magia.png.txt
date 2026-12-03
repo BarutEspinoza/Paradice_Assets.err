@@ -1,0 +1,10 @@
+0	arm_staff_orb	Bastón de orbe
+1	arm_staff_moon	Bastón de luna
+2	arm_staff_crystal	Bastón de cristales
+3	arm_staff_druid	Bastón del druida
+4	arm_staff_fire	Bastón de fuego
+5	arm_staff_necro	Bastón de calavera
+6	arm_wand_crystal	Varita de cristal
+7	arm_wand_star	Varita de estrella
+8	arm_wand_pearl	Varita de perla
+9	arm_wand_spike	Varita de ébano

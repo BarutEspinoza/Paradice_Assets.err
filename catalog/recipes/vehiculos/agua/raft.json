@@ -1,0 +1,280 @@
+{
+ "id": "vehicle.raft",
+ "label_es": "Balsa",
+ "tags": [
+  "vehículo",
+  "balsa",
+  "agua"
+ ],
+ "params": [
+  {
+   "id": "logs",
+   "label_es": "Troncos",
+   "type": "int",
+   "min": 3,
+   "max": 8,
+   "step": 1,
+   "default": 5,
+   "group": "forma"
+  },
+  {
+   "id": "mat",
+   "label_es": "Material",
+   "type": "enum",
+   "options": [
+    {
+     "id": "bark",
+     "label_es": "Troncos"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Tablones"
+    },
+    {
+     "id": "leaf_green",
+     "label_es": "Bambú"
+    }
+   ],
+   "default": "bark",
+   "group": "material"
+  },
+  {
+   "id": "mast",
+   "label_es": "Con mástil y vela",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "crate",
+   "label_es": "Con carga",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "sail",
+   "label_es": "Vela",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "L": "0.28"
+ },
+ "bones": {
+  "root": {},
+  "deck": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.01,
+    0
+   ]
+  },
+  "mast": {
+   "parent": "deck",
+   "pos": [
+    0,
+    0.06,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "log_{k}",
+   "bone": "deck",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    "-0.1+0.2*k/(logs-1)*1.0+0.0",
+    "0.03",
+    "-L"
+   ],
+   "to": [
+    "-0.1+0.2*k/(logs-1)*1.0",
+    "0.03",
+    "L"
+   ],
+   "radius": 0.03,
+   "repeat": "logs",
+   "as": "k",
+   "jitter": {
+    "pos": 0.004
+   }
+  },
+  {
+   "id": "tie",
+   "bone": "deck",
+   "shape": "cylinder",
+   "material": "rope",
+   "from": [
+    -0.12,
+    0.06,
+    "L*0.5"
+   ],
+   "to": [
+    0.12,
+    0.06,
+    "L*0.5"
+   ],
+   "radius": 0.012
+  },
+  {
+   "id": "tie2",
+   "bone": "deck",
+   "shape": "cylinder",
+   "material": "rope",
+   "from": [
+    -0.12,
+    0.06,
+    "-L*0.5"
+   ],
+   "to": [
+    0.12,
+    0.06,
+    "-L*0.5"
+   ],
+   "radius": 0.012
+  },
+  {
+   "id": "plank",
+   "bone": "deck",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.075,
+    0
+   ],
+   "size": [
+    0.1,
+    0.008,
+    "L*0.6"
+   ],
+   "if": "mat!='wood_light'"
+  },
+  {
+   "id": "mast_p",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0.07,
+    "L*0.4"
+   ],
+   "to": [
+    0,
+    0.45,
+    "L*0.4"
+   ],
+   "radius": 0.012,
+   "if": "mast"
+  },
+  {
+   "id": "sail_b",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail",
+   "pos": [
+    0,
+    0.3,
+    "L*0.4-0.02"
+   ],
+   "size": [
+    0.003,
+    0.11,
+    0.1
+   ],
+   "if": "mast"
+  },
+  {
+   "id": "crate_b",
+   "bone": "deck",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.04,
+    0.12,
+    "-L*0.4"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "if": "crate"
+  },
+  {
+   "id": "barrel",
+   "bone": "deck",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    -0.05,
+    0.12,
+    "-L*0.3"
+   ],
+   "size": [
+    0.04,
+    0.05,
+    0.04
+   ],
+   "if": "crate"
+  }
+ ],
+ "materials": {
+  "mat": {
+   "ramp": "$mat"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "sail": {
+   "ramp": "$sail"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "deck"
+    ],
+    "amp": 0.012,
+    "roll": 3,
+    "pitch": 2,
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "sail_sway",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "mast"
+    ],
+    "amp": 4,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "vehiculos/agua"
+}

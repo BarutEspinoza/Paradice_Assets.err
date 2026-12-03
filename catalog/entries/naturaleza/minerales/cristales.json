@@ -1,0 +1,185 @@
+[
+ {
+  "id": "nat_crystal_blue",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristales azules",
+  "tags": [],
+  "params": {
+   "color": "cloth_blue"
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_red",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristales rojos",
+  "tags": [],
+  "params": {
+   "color": "cloth_red",
+   "count": 4
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_green",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristales verdes",
+  "tags": [],
+  "params": {
+   "color": "cloth_teal",
+   "count": 6,
+   "height": 1.3
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_purple",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristales violetas",
+  "tags": [],
+  "params": {
+   "color": "cloth_purple",
+   "count": 7,
+   "height": 1.5,
+   "lean": 1.0
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_clear",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristales de cuarzo",
+  "tags": [],
+  "params": {
+   "color": "glass",
+   "count": 5,
+   "fat": 1.3
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_single",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristal solitario",
+  "tags": [],
+  "params": {
+   "count": 1,
+   "height": 1.7,
+   "fat": 1.4,
+   "color": "cloth_blue"
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_yellow",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristales amarillos",
+  "tags": [],
+  "params": {
+   "color": "cloth_ochre",
+   "count": 6,
+   "height": 0.8
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_floating",
+  "recipe": "crystal.cluster",
+  "label_es": "Cristal flotante",
+  "tags": [],
+  "params": {
+   "float": true,
+   "count": 1,
+   "height": 1.4,
+   "base": false,
+   "color": "glass"
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_crystal_big",
+  "recipe": "crystal.cluster",
+  "label_es": "Gran formación de cristal",
+  "tags": [],
+  "params": {
+   "count": 9,
+   "height": 1.5,
+   "fat": 1.3,
+   "lean": 1.0,
+   "color": "cloth_purple"
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_geode_purple",
+  "recipe": "crystal.geode",
+  "label_es": "Geoda de amatista",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_geode_blue",
+  "recipe": "crystal.geode",
+  "label_es": "Geoda azul",
+  "tags": [],
+  "params": {
+   "color": "cloth_blue",
+   "stone": "wood_light"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_geode_closed",
+  "recipe": "crystal.geode",
+  "label_es": "Geoda cerrada",
+  "tags": [],
+  "params": {
+   "open": false,
+   "color": "cloth_teal"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ }
+]

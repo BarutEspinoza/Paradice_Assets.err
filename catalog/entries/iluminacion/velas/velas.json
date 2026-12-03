@@ -1,0 +1,168 @@
+[
+ {
+  "id": "lit_candle_white",
+  "recipe": "light.candle",
+  "label_es": "Vela blanca",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.3,
+   "flame_size": 0.15
+  }
+ },
+ {
+  "id": "lit_candle_red_short",
+  "recipe": "light.candle",
+  "label_es": "Vela roja corta sin platillo",
+  "tags": [],
+  "params": {
+   "wax": "cloth_red",
+   "height": 0.5,
+   "holder": false
+  },
+  "variation": {
+   "flame_size": 0.15,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "lit_candle_tall_melted",
+  "recipe": "light.candle",
+  "label_es": "Vela alta derretida",
+  "tags": [],
+  "params": {
+   "wax": "cloth_ochre",
+   "height": 1.8,
+   "drips": true
+  },
+  "variation": {
+   "height": 0.2,
+   "flame_size": 0.1
+  }
+ },
+ {
+  "id": "lit_candle_stub",
+  "recipe": "light.candle",
+  "label_es": "Cabo de vela",
+  "tags": [],
+  "params": {
+   "height": 0.35,
+   "drips": true,
+   "flame_size": 0.8,
+   "age": 0.4,
+   "dirt": 0.3
+  },
+  "variation": {
+   "flame_size": 0.1
+  }
+ },
+ {
+  "id": "lit_candle_out",
+  "recipe": "light.candle",
+  "label_es": "Vela apagada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "drips": true
+  },
+  "variation": {
+   "height": 0.2
+  }
+ },
+ {
+  "id": "lit_candelabra_gold",
+  "recipe": "light.candelabra",
+  "label_es": "Candelabro de tres brazos",
+  "tags": [],
+  "params": {
+   "metal": "gold",
+   "candles": 3
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "lit_candelabra_iron5",
+  "recipe": "light.candelabra",
+  "label_es": "Candelabro de hierro de cinco",
+  "tags": [],
+  "params": {
+   "metal": "iron",
+   "candles": 5,
+   "height": 1.3,
+   "age": 0.3
+  },
+  "variation": {
+   "candles": 0.0,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "lit_candelabra_ring",
+  "recipe": "light.candelabra",
+  "label_es": "Corona de velas",
+  "tags": [],
+  "params": {
+   "layout": "ring",
+   "candles": 6,
+   "metal": "metal",
+   "height": 0.7
+  },
+  "variation": {
+   "candles": 1.0
+  }
+ },
+ {
+  "id": "lit_candelabra_out",
+  "recipe": "light.candelabra",
+  "label_es": "Candelabro apagado",
+  "tags": [],
+  "params": {
+   "metal": "gold",
+   "lit": false,
+   "candles": 3,
+   "age": 0.5,
+   "dirt": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_bottle_green",
+  "recipe": "light.bottle_candle",
+  "label_es": "Vela en botella verde",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "glass": 0.3,
+   "height": 0.2
+  }
+ },
+ {
+  "id": "lit_bottle_amber",
+  "recipe": "light.bottle_candle",
+  "label_es": "Vela en botella ámbar",
+  "tags": [],
+  "params": {
+   "glass": "leather",
+   "wax": "cloth_ochre",
+   "height": 0.7
+  },
+  "variation": {
+   "height": 0.2
+  }
+ },
+ {
+  "id": "lit_bottle_blue",
+  "recipe": "light.bottle_candle",
+  "label_es": "Vela en botella turquesa",
+  "tags": [],
+  "params": {
+   "glass": "cloth_teal",
+   "wax": "cloth_red",
+   "height": 1.4,
+   "drips": false
+  },
+  "variation": {}
+ }
+]

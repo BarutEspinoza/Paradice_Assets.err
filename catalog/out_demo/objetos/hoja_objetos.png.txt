@@ -1,0 +1,62 @@
+0	obj_key_iron	Llave de hierro
+1	obj_key_gold	Llave dorada
+2	obj_key_dungeon	Llave de mazmorra
+3	obj_key_magic	Llave mágica
+4	obj_coin_gold	Moneda de oro
+5	obj_coin_silver	Moneda de plata
+6	obj_coin_copper	Moneda de cobre
+7	obj_coin_stack	Pila de monedas de oro
+8	obj_coin_silverstack	Monedas de plata
+9	obj_pouch_small	Bolsa de cuero
+10	obj_pouch_big	Bolsa grande de monedas
+11	obj_pouch_purse	Monedero rojo
+12	obj_pouch_royal	Bolsa del tesoro
+13	obj_book_tome	Tomo de cuero
+14	obj_book_blue	Grimorio azul
+15	obj_book_ledger	Libro de cuentas verde
+16	obj_book_spell	Libro de hechizos
+17	obj_book_open	Libro abierto
+18	obj_paper_scroll	Pergamino
+19	obj_paper_sealed	Pergamino sellado
+20	obj_paper_map	Mapa del tesoro
+21	obj_paper_letter	Carta lacrada
+22	obj_paper_note	Nota manuscrita
+23	obj_lute_lute	Laúd
+24	obj_lute_mandolin	Mandolina
+25	obj_flute_wood	Flauta de madera
+26	obj_flute_silver	Flauta de plata
+27	obj_flute_bone	Flauta de hueso
+28	obj_flute_pan	Flauta de Pan
+29	obj_drum_war	Tambor de guerra
+30	obj_drum_snare	Tambor redoblante
+31	obj_drum_small	Tamborcillo
+32	obj_ring_ruby	Anillo de rubí
+33	obj_ring_emerald	Anillo de esmeralda
+34	obj_ring_signet	Anillo de sello
+35	obj_ring_band	Alianza de oro
+36	obj_ring_pearl	Anillo de perla
+37	obj_amulet_ruby	Amuleto de rubí
+38	obj_amulet_medal	Medallón dorado
+39	obj_amulet_cross	Cruz de plata
+40	obj_amulet_moon	Colgante lunar
+41	obj_crown_gold	Corona de oro
+42	obj_crown_circlet	Diadema de plata
+43	obj_crown_king	Corona real
+44	obj_crown_spiked	Corona de picos
+45	obj_dial_watch	Reloj de bolsillo
+46	obj_dial_silver	Reloj de plata
+47	obj_dial_compass	Brújula
+48	obj_light_candlestick	Candelero de latón
+49	obj_light_chamber	Palmatoria
+50	obj_light_lantern	Farol de hierro
+51	obj_light_goldstick	Candelero dorado
+52	obj_toy_teddy	Oso de peluche
+53	obj_toy_blocks	Bloques de madera
+54	obj_toy_ball	Pelota
+55	obj_toy_duck	Patito de goma
+56	obj_toy_top	Peonza
+57	obj_trophy_gold	Copa de campeón
+58	obj_trophy_silver	Copa de plata
+59	obj_trophy_bronze	Trofeo de bronce
+60	obj_trophy_star	Estrella de honor
+61	obj_trophy_medal	Medalla

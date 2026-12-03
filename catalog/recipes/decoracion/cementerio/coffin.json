@@ -1,0 +1,350 @@
+{
+ "id": "deco.coffin",
+ "label_es": "Ataúd y sarcófago",
+ "tags": [
+  "ataúd",
+  "sarcófago",
+  "cripta"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "coffin",
+     "label_es": "Ataúd de madera"
+    },
+    {
+     "id": "sarcophagus",
+     "label_es": "Sarcófago de piedra"
+    },
+    {
+     "id": "crypt",
+     "label_es": "Tumba de cripta"
+    }
+   ],
+   "default": "coffin",
+   "group": "forma"
+  },
+  {
+   "id": "ajar",
+   "label_es": "Tapa desplazada",
+   "type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0,
+   "group": "estado"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "c_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "size": [
+    0.08,
+    0.06,
+    0.2
+   ],
+   "if": "style=='coffin'"
+  },
+  {
+   "id": "c_lid",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.125,
+    "0.2*ajar*0.8"
+   ],
+   "size": [
+    0.085,
+    0.012,
+    0.2
+   ],
+   "rot": [
+    0,
+    "ajar*20",
+    0
+   ],
+   "if": "style=='coffin'"
+  },
+  {
+   "id": "c_cross",
+   "bone": "root",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    0.14,
+    "0.2*ajar*0.8"
+   ],
+   "size": [
+    0.012,
+    0.003,
+    0.1
+   ],
+   "rot": [
+    0,
+    "ajar*20",
+    0
+   ],
+   "if": "style=='coffin'"
+  },
+  {
+   "id": "c_cross2",
+   "bone": "root",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    0.14,
+    "0.2*ajar*0.8+0.05"
+   ],
+   "size": [
+    0.04,
+    0.003,
+    0.012
+   ],
+   "rot": [
+    0,
+    "ajar*20",
+    0
+   ],
+   "if": "style=='coffin'"
+  },
+  {
+   "id": "s_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.1,
+    0.08,
+    0.22
+   ],
+   "if": "style=='sarcophagus'"
+  },
+  {
+   "id": "s_lid",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone2",
+   "pos": [
+    0,
+    0.17,
+    "0.22*ajar*0.6"
+   ],
+   "size": [
+    0.105,
+    0.02,
+    0.225
+   ],
+   "rot": [
+    0,
+    "ajar*14",
+    0
+   ],
+   "if": "style=='sarcophagus'"
+  },
+  {
+   "id": "s_figure",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "stone",
+   "pos": [
+    0,
+    0.2,
+    "0.22*ajar*0.6"
+   ],
+   "size": [
+    0.05,
+    0.015,
+    0.16
+   ],
+   "rot": [
+    0,
+    "ajar*14",
+    0
+   ],
+   "if": "style=='sarcophagus'"
+  },
+  {
+   "id": "s_head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "stone2",
+   "pos": [
+    0,
+    0.21,
+    "0.22*ajar*0.6-0.13"
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.03
+   ],
+   "if": "style=='sarcophagus' && ajar<0.01"
+  },
+  {
+   "id": "t_slab",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.04,
+    0
+   ],
+   "size": [
+    0.12,
+    0.04,
+    0.22
+   ],
+   "if": "style=='crypt'"
+  },
+  {
+   "id": "t_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone2",
+   "pos": [
+    0,
+    0.1,
+    "0.22*ajar*0.6"
+   ],
+   "size": [
+    0.1,
+    0.02,
+    0.2
+   ],
+   "rot": [
+    0,
+    "ajar*10",
+    0
+   ],
+   "if": "style=='crypt'"
+  },
+  {
+   "id": "t_cr1",
+   "bone": "root",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0,
+    0.125,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.004,
+    0.12
+   ],
+   "if": "style=='crypt'"
+  },
+  {
+   "id": "t_cr2",
+   "bone": "root",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0,
+    0.125,
+    -0.06
+   ],
+   "size": [
+    0.05,
+    0.004,
+    0.012
+   ],
+   "if": "style=='crypt'"
+  },
+  {
+   "id": "t_candle",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cloth_linen",
+   "from": [
+    0.1,
+    0.05,
+    -0.18
+   ],
+   "to": [
+    0.1,
+    0.1,
+    -0.18
+   ],
+   "radius": 0.012,
+   "if": "style=='crypt'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "stone2": {
+   "ramp": "stone"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "cloth_linen": {
+   "ramp": "cloth_linen"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "decoracion/cementerio"
+}

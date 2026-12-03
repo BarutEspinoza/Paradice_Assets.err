@@ -1,0 +1,627 @@
+{
+ "id": "workshop.alchemy_table",
+ "label_es": "Mesa de alquimia",
+ "tags": [
+  "alquimia",
+  "poción",
+  "mesa"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "alchemy",
+     "label_es": "Mesa de alquimia"
+    },
+    {
+     "id": "apothecary",
+     "label_es": "Botica con morteros"
+    },
+    {
+     "id": "distill",
+     "label_es": "Destilador"
+    }
+   ],
+   "default": "alchemy",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "liquid",
+   "label_es": "Líquido",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Morado"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ],
+   "default": "cloth_green",
+   "group": "contenido"
+  },
+  {
+   "id": "lit",
+   "label_es": "Mechero encendido",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "fire": {
+   "parent": "root",
+   "pos": [
+    -0.1,
+    0.24,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.22,
+    0
+   ],
+   "size": [
+    0.2,
+    0.014,
+    0.1
+   ]
+  },
+  {
+   "id": "leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.18,
+    0.11,
+    0.08
+   ],
+   "size": [
+    0.014,
+    0.11,
+    0.014
+   ],
+   "mirror": "xz"
+  },
+  {
+   "id": "shelf",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.18,
+    0.008,
+    0.09
+   ]
+  },
+  {
+   "id": "flask_a",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    -0.1,
+    0.234,
+    0.0
+   ],
+   "to": [
+    -0.1,
+    0.255,
+    0.0
+   ],
+   "radius": 0.055,
+   "if": "style!='apothecary'"
+  },
+  {
+   "id": "flask_a2",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "liq",
+   "pos": [
+    -0.1,
+    0.275,
+    0.0
+   ],
+   "size": [
+    0.055,
+    0.05,
+    0.055
+   ],
+   "if": "style!='apothecary'"
+  },
+  {
+   "id": "flask_neck",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    -0.1,
+    0.3,
+    0.0
+   ],
+   "to": [
+    -0.1,
+    0.38,
+    0.0
+   ],
+   "radius": 0.018,
+   "if": "style!='apothecary'"
+  },
+  {
+   "id": "flask_cork",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    -0.1,
+    0.38,
+    0.0
+   ],
+   "to": [
+    -0.1,
+    0.4,
+    0.0
+   ],
+   "radius": 0.016,
+   "if": "style=='alchemy'"
+  },
+  {
+   "id": "tube",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "glass",
+   "from": [
+    -0.1,
+    0.38,
+    0.0
+   ],
+   "to": [
+    0.05,
+    0.37,
+    0.0
+   ],
+   "radius": 0.01,
+   "if": "style=='distill'"
+  },
+  {
+   "id": "flask_b",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "liq2",
+   "pos": [
+    0.1,
+    0.265,
+    0.02
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "if": "style=='distill'"
+  },
+  {
+   "id": "flask_b_neck",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    0.1,
+    0.29,
+    0.02
+   ],
+   "to": [
+    0.1,
+    0.37,
+    0.02
+   ],
+   "radius": 0.014,
+   "if": "style=='distill'"
+  },
+  {
+   "id": "burner",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    -0.1,
+    0.234,
+    0.0
+   ],
+   "to": [
+    -0.1,
+    0.246,
+    0.0
+   ],
+   "radius": 0.05,
+   "if": "style=='alchemy' || style=='distill'"
+  },
+  {
+   "id": "flask_c",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "liq2",
+   "pos": [
+    0.06,
+    0.27,
+    0.04
+   ],
+   "size": [
+    0.03,
+    0.036,
+    0.03
+   ],
+   "if": "style=='alchemy'"
+  },
+  {
+   "id": "flask_c_neck",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    0.06,
+    0.3,
+    0.04
+   ],
+   "to": [
+    0.06,
+    0.34,
+    0.04
+   ],
+   "radius": 0.012,
+   "if": "style=='alchemy'"
+  },
+  {
+   "id": "book",
+   "bone": "root",
+   "shape": "box",
+   "material": "book",
+   "pos": [
+    0.15,
+    0.24,
+    -0.03
+   ],
+   "size": [
+    0.04,
+    0.012,
+    0.03
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ]
+  },
+  {
+   "id": "book2",
+   "bone": "root",
+   "shape": "box",
+   "material": "paper",
+   "pos": [
+    0.15,
+    0.255,
+    -0.03
+   ],
+   "size": [
+    0.036,
+    0.008,
+    0.028
+   ],
+   "rot": [
+    0,
+    5,
+    0
+   ]
+  },
+  {
+   "id": "mortar",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone",
+   "from": [
+    -0.15,
+    0.234,
+    0.04
+   ],
+   "to": [
+    -0.15,
+    0.27,
+    0.04
+   ],
+   "radius": 0.03,
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "mortar_in",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    -0.15,
+    0.27,
+    0.04
+   ],
+   "size": [
+    0.025,
+    0.004,
+    0.025
+   ],
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "pestle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "stone",
+   "from": [
+    -0.15,
+    0.27,
+    0.04
+   ],
+   "to": [
+    -0.12,
+    0.34,
+    0.02
+   ],
+   "radius": 0.009,
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "jar_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glass",
+   "from": [
+    "-0.04+0.07*k",
+    0.234,
+    "0.0"
+   ],
+   "to": [
+    "-0.04+0.07*k",
+    0.3,
+    "0.0"
+   ],
+   "radius": 0.025,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "jar_c_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "liq",
+   "pos": [
+    "-0.04+0.07*k",
+    0.255,
+    "0.0"
+   ],
+   "size": [
+    0.022,
+    0.03,
+    0.022
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "jar_lid_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    "-0.04+0.07*k",
+    0.3,
+    "0.0"
+   ],
+   "to": [
+    "-0.04+0.07*k",
+    0.31,
+    "0.0"
+   ],
+   "radius": 0.026,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='apothecary'"
+  },
+  {
+   "id": "skull",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "white",
+   "pos": [
+    0.15,
+    0.285,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.028,
+    0.03
+   ],
+   "if": "style=='alchemy'"
+  },
+  {
+   "id": "bottle_s_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "liq2",
+   "pos": [
+    "-0.12+0.08*k",
+    0.1,
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.03,
+    0.025
+   ],
+   "repeat": 4,
+   "as": "k"
+  },
+  {
+   "id": "bf_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    -0.1,
+    0.25,
+    0.0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "if": "lit && style!='apothecary'"
+  },
+  {
+   "id": "bf_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    -0.1,
+    0.245,
+    0.01
+   ],
+   "size": [
+    0.011,
+    0.02,
+    0.011
+   ],
+   "if": "lit && style!='apothecary'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "liq": {
+   "ramp": "$liquid"
+  },
+  "liq2": {
+   "ramp": "cloth_ochre"
+  },
+  "metal": {
+   "ramp": "iron"
+  },
+  "book": {
+   "ramp": "cloth_purple"
+  },
+  "paper": {
+   "ramp": [
+    "#b8a47c",
+    "#d8c89c",
+    "#eee0b8",
+    "#fbf4d8"
+   ]
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "white": {
+   "ramp": "white"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "fire"
+    ],
+    "amp": 0.1,
+    "lean": 2,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "mobiliario/taller"
+}

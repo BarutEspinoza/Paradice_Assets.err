@@ -1,0 +1,199 @@
+[
+ {
+  "id": "mob_bed_single",
+  "recipe": "furniture.bed",
+  "label_es": "Cama sencilla",
+  "tags": [],
+  "params": {
+   "width": 0.75
+  },
+  "variation": {
+   "blanket": 0.5,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_bed_double",
+  "recipe": "furniture.bed",
+  "label_es": "Cama de matrimonio",
+  "tags": [],
+  "params": {
+   "width": 1.5,
+   "blanket": "cloth_red",
+   "wood": "wood_light"
+  },
+  "variation": {
+   "blanket": 0.5
+  }
+ },
+ {
+  "id": "mob_bed_poster",
+  "recipe": "furniture.bed",
+  "label_es": "Cama con postes y dosel",
+  "tags": [],
+  "params": {
+   "style": "poster",
+   "width": 1.3,
+   "blanket": "cloth_purple"
+  },
+  "variation": {
+   "blanket": 0.4
+  }
+ },
+ {
+  "id": "mob_bed_canopy",
+  "recipe": "furniture.bed",
+  "label_es": "Cama con cortinas",
+  "tags": [],
+  "params": {
+   "style": "canopy",
+   "width": 1.4,
+   "blanket": "cloth_red",
+   "wood": "wood"
+  },
+  "variation": {
+   "blanket": 0.3
+  }
+ },
+ {
+  "id": "mob_bed_carved",
+  "recipe": "furniture.bed",
+  "label_es": "Cama de cabecero tallado",
+  "tags": [],
+  "params": {
+   "style": "carved",
+   "width": 1.1,
+   "blanket": "cloth_green"
+  },
+  "variation": {
+   "blanket": 0.4
+  }
+ },
+ {
+  "id": "mob_bed_unmade",
+  "recipe": "furniture.bed",
+  "label_es": "Cama deshecha",
+  "tags": [],
+  "params": {
+   "made": false,
+   "width": 0.9,
+   "age": 0.4,
+   "dirt": 0.2
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "mob_bunk_wood",
+  "recipe": "furniture.bunk",
+  "label_es": "Litera de madera",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "blanket": 0.5
+  }
+ },
+ {
+  "id": "mob_bunk_iron",
+  "recipe": "furniture.bunk",
+  "label_es": "Litera de hierro",
+  "tags": [],
+  "params": {
+   "frame": "iron",
+   "blanket": "cloth_blue"
+  },
+  "variation": {
+   "blanket": 0.5
+  }
+ },
+ {
+  "id": "mob_cot_canvas",
+  "recipe": "furniture.cot",
+  "label_es": "Catre de lona",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "canvas_c": 0.3
+  }
+ },
+ {
+  "id": "mob_cot_hospital",
+  "recipe": "furniture.cot",
+  "label_es": "Camilla de hierro",
+  "tags": [],
+  "params": {
+   "style": "hospital"
+  },
+  "variation": {
+   "blanket": 0.4
+  }
+ },
+ {
+  "id": "mob_hammock",
+  "recipe": "furniture.cot",
+  "label_es": "Hamaca",
+  "tags": [],
+  "params": {
+   "style": "hammock",
+   "blanket": "cloth_red"
+  },
+  "variation": {
+   "blanket": 0.4
+  }
+ },
+ {
+  "id": "mob_crib",
+  "recipe": "furniture.crib",
+  "label_es": "Cuna de barrotes",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_cradle",
+  "recipe": "furniture.crib",
+  "label_es": "Moisés de balancín",
+  "tags": [],
+  "params": {
+   "style": "cradle",
+   "wood": "wood"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_straw_bed",
+  "recipe": "furniture.straw_bed",
+  "label_es": "Jergón de paja",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "blanket": 0.5
+  }
+ },
+ {
+  "id": "mob_bedroll",
+  "recipe": "furniture.straw_bed",
+  "label_es": "Saco de dormir enrollado",
+  "tags": [],
+  "params": {
+   "style": "bedroll",
+   "blanket": "cloth_green"
+  },
+  "variation": {
+   "blanket": 0.5
+  }
+ },
+ {
+  "id": "mob_hay_pile",
+  "recipe": "furniture.straw_bed",
+  "label_es": "Cama de heno",
+  "tags": [],
+  "params": {
+   "style": "pile"
+  },
+  "variation": {}
+ }
+]

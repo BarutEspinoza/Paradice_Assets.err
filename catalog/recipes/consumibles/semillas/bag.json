@@ -1,0 +1,345 @@
+{
+ "id": "seed.bag",
+ "label_es": "Bolsa de semillas",
+ "category": "consumibles/semillas",
+ "tags": [
+  "semilla",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "seedm",
+   "label_es": "Semillas",
+   "type": "enum",
+   "default": "cloth_ochre",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Trigo"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Tomate"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Berenjena"
+    },
+    {
+     "id": "leaf_green",
+     "label_es": "Verduras"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Calabaza"
+    },
+    {
+     "id": "white",
+     "label_es": "Flores"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Mágicas"
+    }
+   ]
+  },
+  {
+   "id": "sackm",
+   "label_es": "Saco",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Arpillera"
+    }
+   ]
+  },
+  {
+   "id": "tagm",
+   "label_es": "Etiqueta",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  },
+  {
+   "id": "spill",
+   "label_es": "Semillas sueltas",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "sack",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "size": [
+    "0.11*size",
+    0.095,
+    "0.095*size"
+   ],
+   "material": "sackm"
+  },
+  {
+   "id": "belly",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0.03
+   ],
+   "size": [
+    "0.1*size",
+    0.08,
+    "0.08*size"
+   ],
+   "material": "sackm"
+  },
+  {
+   "id": "neck",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.15,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": "0.045*size",
+   "material": "sackm"
+  },
+  {
+   "id": "ruff",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.215",
+    0
+   ],
+   "size": [
+    "0.075*size",
+    0.04,
+    "0.075*size"
+   ],
+   "material": "sackm"
+  },
+  {
+   "id": "tie",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.185,
+    0
+   ],
+   "radius": "0.05*size",
+   "material": "bind"
+  },
+  {
+   "id": "tag",
+   "shape": "box",
+   "pos": [
+    0,
+    0.1,
+    "0.085*size"
+   ],
+   "size": [
+    "0.075*size",
+    "0.07",
+    0.012
+   ],
+   "material": "tagm"
+  },
+  {
+   "id": "emblem",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    "0.092*size"
+   ],
+   "size": [
+    "0.025*size",
+    0.025,
+    0.008
+   ],
+   "material": "seedm",
+   "if": "px>=32"
+  },
+  {
+   "id": "s1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.14,
+    0.012,
+    0.04
+   ],
+   "size": [
+    0.018,
+    0.012,
+    0.012
+   ],
+   "material": "seedm",
+   "if": "spill"
+  },
+  {
+   "id": "s2",
+   "shape": "ellipsoid",
+   "pos": [
+    0.17,
+    0.012,
+    -0.03
+   ],
+   "size": [
+    0.018,
+    0.012,
+    0.012
+   ],
+   "material": "seedm",
+   "if": "spill"
+  },
+  {
+   "id": "s3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.12,
+    0.012,
+    -0.06
+   ],
+   "size": [
+    0.018,
+    0.012,
+    0.012
+   ],
+   "material": "seedm",
+   "if": "spill"
+  },
+  {
+   "id": "s4",
+   "shape": "ellipsoid",
+   "pos": [
+    0.2,
+    0.012,
+    0.02
+   ],
+   "size": [
+    0.018,
+    0.012,
+    0.012
+   ],
+   "material": "seedm",
+   "if": "spill"
+  },
+  {
+   "id": "topseed",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.235,
+    0
+   ],
+   "size": [
+    "0.05*size",
+    0.016,
+    "0.05*size"
+   ],
+   "material": "seedm"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "sackm": {
+   "ramp": "$sackm"
+  },
+  "seedm": {
+   "ramp": "$seedm"
+  },
+  "tagm": {
+   "ramp": "$tagm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

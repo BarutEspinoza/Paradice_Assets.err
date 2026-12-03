@@ -1,0 +1,21 @@
+0	mob_chair_wood	Silla de madera
+1	mob_chair_cushion	Silla con cojín
+2	mob_chair_highback	Silla de respaldo alto
+3	mob_chair_wide	Silla ancha de taberna
+4	mob_chair_old	Silla vieja astillada
+5	mob_chair_branch	Silla de ramas
+6	mob_chair_stump	Silla de tocón
+7	mob_chair_folding	Silla plegable de campaña
+8	mob_stool_round	Taburete de tres patas
+9	mob_stool_square	Taburete cuadrado
+10	mob_stool_bar	Taburete de barra
+11	mob_stool_stump	Tocón para sentarse
+12	mob_stool_milking	Banquillo de ordeño
+13	mob_bench_plank	Banco de tablones
+14	mob_bench_log	Banco de tronco
+15	mob_bench_pew	Banco de iglesia
+16	mob_bench_park	Banco de parque
+17	mob_throne_king	Trono real
+18	mob_throne_chief	Trono de jefe de clan
+19	mob_throne_stone	Trono de piedra
+20	mob_throne_gold	Trono dorado

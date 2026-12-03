@@ -1,0 +1,328 @@
+{
+ "id": "deco.rug",
+ "label_es": "Alfombra",
+ "tags": [
+  "alfombra",
+  "suelo",
+  "decoración"
+ ],
+ "params": [
+  {
+   "id": "shape",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "rect",
+     "label_es": "Rectangular"
+    },
+    {
+     "id": "round",
+     "label_es": "Redonda"
+    },
+    {
+     "id": "runner",
+     "label_es": "Pasillera"
+    }
+   ],
+   "default": "rect",
+   "group": "forma"
+  },
+  {
+   "id": "main",
+   "label_es": "Color principal",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "accent",
+   "label_es": "Color del borde",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_ochre",
+   "group": "material"
+  },
+  {
+   "id": "pattern",
+   "label_es": "Dibujo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "border",
+     "label_es": "Solo borde"
+    },
+    {
+     "id": "diamond",
+     "label_es": "Rombos"
+    },
+    {
+     "id": "stripes",
+     "label_es": "Rayas"
+    },
+    {
+     "id": "medallion",
+     "label_es": "Medallón"
+    }
+   ],
+   "default": "border",
+   "group": "forma"
+  },
+  {
+   "id": "fringe",
+   "label_es": "Flecos",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "rw": "shape=='runner' ? 0.1 : 0.22",
+  "rl": "shape=='runner' ? 0.34 : 0.3"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "r_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    0.006,
+    0
+   ],
+   "size": [
+    "rw",
+    "0.006",
+    "rl"
+   ],
+   "if": "shape!='round'"
+  },
+  {
+   "id": "r_in",
+   "bone": "root",
+   "shape": "box",
+   "material": "main",
+   "pos": [
+    0,
+    0.0095,
+    0
+   ],
+   "size": [
+    "rw-0.025",
+    "0.005",
+    "rl-0.025"
+   ],
+   "if": "shape!='round'"
+  },
+  {
+   "id": "o_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.012,
+    0
+   ],
+   "radius": 0.2,
+   "if": "shape=='round'"
+  },
+  {
+   "id": "o_in",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "main",
+   "from": [
+    0,
+    0.012,
+    0
+   ],
+   "to": [
+    0,
+    0.017,
+    0
+   ],
+   "radius": 0.17,
+   "if": "shape=='round'"
+  },
+  {
+   "id": "p_diamond",
+   "bone": "root",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    0.0145,
+    0
+   ],
+   "size": [
+    "rw*0.5",
+    "0.003",
+    "rl*0.5"
+   ],
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "if": "pattern=='diamond' && shape!='round'"
+  },
+  {
+   "id": "p_diamond2",
+   "bone": "root",
+   "shape": "box",
+   "material": "main",
+   "pos": [
+    0,
+    0.0175,
+    0
+   ],
+   "size": [
+    "rw*0.28",
+    "0.003",
+    "rl*0.28"
+   ],
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "if": "pattern=='diamond' && shape!='round'"
+  },
+  {
+   "id": "p_stripe_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    0.0145,
+    "rl*(k-1)*0.55"
+   ],
+   "size": [
+    "rw-0.04",
+    "0.003",
+    0.016
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "pattern=='stripes' && shape!='round'"
+  },
+  {
+   "id": "p_med",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "accent",
+   "pos": [
+    0,
+    0.0145,
+    0
+   ],
+   "size": [
+    "rw*0.55",
+    0.003,
+    "rl*0.5"
+   ],
+   "if": "pattern=='medallion' && shape!='round'"
+  },
+  {
+   "id": "p_med2",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "main",
+   "pos": [
+    0,
+    0.0175,
+    0
+   ],
+   "size": [
+    "rw*0.3",
+    0.003,
+    "rl*0.28"
+   ],
+   "if": "pattern=='medallion' && shape!='round'"
+  },
+  {
+   "id": "o_ring",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    0.017,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": 0.1,
+   "if": "shape=='round' && pattern!='border'"
+  },
+  {
+   "id": "o_ring2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "main",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0,
+    0.023,
+    0
+   ],
+   "radius": 0.06,
+   "if": "shape=='round' && pattern!='border'"
+  },
+  {
+   "id": "fr_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "accent",
+   "from": [
+    "rw*(k/4-1)*1.0",
+    "0.005",
+    "rl+0.015"
+   ],
+   "to": [
+    "rw*(k/4-1)*1.0",
+    0.005,
+    "rl+0.04"
+   ],
+   "radius": 0.004,
+   "repeat": 9,
+   "mirror": "z",
+   "as": "k",
+   "if": "fringe && shape!='round'"
+  }
+ ],
+ "materials": {
+  "main": {
+   "ramp": "$main"
+  },
+  "accent": {
+   "ramp": "$accent"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "decoracion/interior"
+}

@@ -1,0 +1,295 @@
+{
+ "id": "obj.coin",
+ "label_es": "Moneda",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Presentación",
+   "type": "enum",
+   "default": "single",
+   "group": "forma",
+   "options": [
+    {
+     "id": "single",
+     "label_es": "Moneda"
+    },
+    {
+     "id": "stack",
+     "label_es": "Pila de monedas"
+    }
+   ]
+  },
+  {
+   "id": "n",
+   "label_es": "Monedas",
+   "type": "int",
+   "default": 5,
+   "group": "forma",
+   "min": 1,
+   "max": 6
+  },
+  {
+   "id": "cm",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  },
+  {
+   "id": "cm2",
+   "label_es": "Relieve",
+   "type": "enum",
+   "default": "beak",
+   "group": "material",
+   "options": [
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "fur_grey",
+     "label_es": "Plata"
+    },
+    {
+     "id": "beak",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "c",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    -0.012
+   ],
+   "to": [
+    0,
+    0.12,
+    0.012
+   ],
+   "radius": 0.11,
+   "material": "cm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='single'"
+  },
+  {
+   "id": "cin",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    0.01
+   ],
+   "to": [
+    0,
+    0.12,
+    0.018
+   ],
+   "radius": 0.08,
+   "material": "cm2",
+   "if": "kind=='single'"
+  },
+  {
+   "id": "emb",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    0.017
+   ],
+   "to": [
+    0,
+    0.12,
+    0.022
+   ],
+   "radius": 0.04,
+   "material": "cm",
+   "if": "kind=='single'&&px>=32"
+  },
+  {
+   "id": "s0",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    0.014,
+    0
+   ],
+   "to": [
+    0,
+    0.03,
+    0
+   ],
+   "radius": 0.1,
+   "material": "cm",
+   "if": "kind=='stack'&&n>0"
+  },
+  {
+   "id": "s1",
+   "shape": "cylinder",
+   "from": [
+    0.04,
+    0.036,
+    0.03
+   ],
+   "to": [
+    0.04,
+    0.052,
+    0.03
+   ],
+   "radius": 0.1,
+   "material": "cm2",
+   "if": "kind=='stack'&&n>1"
+  },
+  {
+   "id": "s2",
+   "shape": "cylinder",
+   "from": [
+    -0.04,
+    0.057999999999999996,
+    0.04
+   ],
+   "to": [
+    -0.04,
+    0.074,
+    0.04
+   ],
+   "radius": 0.1,
+   "material": "cm",
+   "if": "kind=='stack'&&n>2"
+  },
+  {
+   "id": "s3",
+   "shape": "cylinder",
+   "from": [
+    0.05,
+    0.08,
+    -0.04
+   ],
+   "to": [
+    0.05,
+    0.096,
+    -0.04
+   ],
+   "radius": 0.1,
+   "material": "cm2",
+   "if": "kind=='stack'&&n>3"
+  },
+  {
+   "id": "s4",
+   "shape": "cylinder",
+   "from": [
+    -0.05,
+    0.102,
+    -0.03
+   ],
+   "to": [
+    -0.05,
+    0.118,
+    -0.03
+   ],
+   "radius": 0.1,
+   "material": "cm",
+   "if": "kind=='stack'&&n>4"
+  },
+  {
+   "id": "s5",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    0.12399999999999999,
+    0.0
+   ],
+   "to": [
+    0.0,
+    0.13999999999999999,
+    0.0
+   ],
+   "radius": 0.1,
+   "material": "cm2",
+   "if": "kind=='stack'&&n>5"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "cm": {
+   "ramp": "$cm"
+  },
+  "cm2": {
+   "ramp": "$cm2"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "spin",
+   "animator": "spin",
+   "params": {
+    "bones": [
+     "root"
+    ],
+    "axis": "y",
+    "degrees": 360
+   }
+  }
+ ]
+}

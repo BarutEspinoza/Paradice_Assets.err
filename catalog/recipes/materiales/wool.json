@@ -1,0 +1,230 @@
+{
+ "id": "mat.wool",
+ "label_es": "Lana",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "fluff",
+   "label_es": "Esponjosidad",
+   "type": "int",
+   "default": 6,
+   "group": "forma",
+   "min": 1,
+   "max": 6
+  },
+  {
+   "id": "wl",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "fur_white",
+   "group": "material",
+   "options": [
+    {
+     "id": "fur_white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "fur_cream",
+     "label_es": "Cruda"
+    },
+    {
+     "id": "fur_grey",
+     "label_es": "Gris"
+    },
+    {
+     "id": "fur_black",
+     "label_es": "Negra"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Teñida roja"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Teñida azul"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "w0",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.09,
+    0.081,
+    0.09
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>-3"
+  },
+  {
+   "id": "w1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.08,
+    0.08,
+    0.03
+   ],
+   "size": [
+    0.07,
+    0.06300000000000001,
+    0.07
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>-2"
+  },
+  {
+   "id": "w2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.08,
+    0.08,
+    0.02
+   ],
+   "size": [
+    0.07,
+    0.06300000000000001,
+    0.07
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>-1"
+  },
+  {
+   "id": "w3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.02,
+    0.07,
+    0.08
+   ],
+   "size": [
+    0.065,
+    0.0585,
+    0.065
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>0"
+  },
+  {
+   "id": "w4",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.02,
+    0.15,
+    -0.01
+   ],
+   "size": [
+    0.06,
+    0.054,
+    0.06
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>1"
+  },
+  {
+   "id": "w5",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    0.06,
+    -0.08
+   ],
+   "size": [
+    0.06,
+    0.054,
+    0.06
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>2"
+  },
+  {
+   "id": "w6",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.07,
+    0.06,
+    -0.07
+   ],
+   "size": [
+    0.055,
+    0.0495,
+    0.055
+   ],
+   "material": "wl",
+   "jitter": {
+    "pos": 0.01
+   },
+   "if": "fluff>3"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "wl": {
+   "ramp": "$wl"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

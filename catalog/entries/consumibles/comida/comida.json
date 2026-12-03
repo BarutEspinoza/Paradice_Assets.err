@@ -1,0 +1,668 @@
+[
+ {
+  "id": "con_bread_loaf",
+  "recipe": "food.bread",
+  "label_es": "Hogaza de pan",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "con_bread_baguette",
+  "recipe": "food.bread",
+  "label_es": "Baguette",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "baguette"
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "con_bread_roll",
+  "recipe": "food.bread",
+  "label_es": "Panecillo",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "roll"
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "con_bread_slice",
+  "recipe": "food.bread",
+  "label_es": "Rebanada de pan",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "slice"
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "con_bread_rye",
+  "recipe": "food.bread",
+  "label_es": "Pan de centeno",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "crust": "bronze",
+   "len": 1.2,
+   "h": 1.2
+  },
+  "variation": {
+   "len": 0.08
+  }
+ },
+ {
+  "id": "con_cheese_wheel",
+  "recipe": "food.cheese",
+  "label_es": "Rueda de queso",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "th": 0.08
+  }
+ },
+ {
+  "id": "con_cheese_wedge",
+  "recipe": "food.cheese",
+  "label_es": "Cuña de queso",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "wedge"
+  },
+  "variation": {
+   "th": 0.08
+  }
+ },
+ {
+  "id": "con_cheese_block",
+  "recipe": "food.cheese",
+  "label_es": "Bloque de queso crema",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "block",
+   "chm": "fur_cream"
+  },
+  "variation": {
+   "th": 0.08
+  }
+ },
+ {
+  "id": "con_cheese_aged",
+  "recipe": "food.cheese",
+  "label_es": "Queso curado",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "chm": "leaf_autumn",
+   "th": 1.4
+  },
+  "variation": {
+   "th": 0.08
+  }
+ },
+ {
+  "id": "con_meat_drumstick",
+  "recipe": "food.meat",
+  "label_es": "Muslo asado",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "con_meat_steak",
+  "recipe": "food.meat",
+  "label_es": "Filete",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "steak",
+   "meatm": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_meat_ham",
+  "recipe": "food.meat",
+  "label_es": "Jamón curado",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "ham",
+   "meatm": "pig_pink"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_meat_sausage",
+  "recipe": "food.meat",
+  "label_es": "Salchichas",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "sausage",
+   "meatm": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_fish_trout",
+  "recipe": "food.fish",
+  "label_es": "Trucha",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "spots": true,
+   "fishm": "leaf_dark"
+  },
+  "variation": {
+   "len": 0.06
+  }
+ },
+ {
+  "id": "con_fish_salmon",
+  "recipe": "food.fish",
+  "label_es": "Salmón",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "fishm": "fur_orange",
+   "len": 1.2
+  },
+  "variation": {
+   "len": 0.06
+  }
+ },
+ {
+  "id": "con_fish_blue",
+  "recipe": "food.fish",
+  "label_es": "Pez azul",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "len": 0.8
+  },
+  "variation": {
+   "len": 0.06
+  }
+ },
+ {
+  "id": "con_fish_silver",
+  "recipe": "food.fish",
+  "label_es": "Sardina plateada",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "fishm": "fur_grey",
+   "len": 0.65
+  },
+  "variation": {
+   "len": 0.06
+  }
+ },
+ {
+  "id": "con_fish_roast",
+  "recipe": "food.fish",
+  "label_es": "Pescado asado",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "fishm": "wood",
+   "bellym": "cloth_linen"
+  },
+  "variation": {
+   "len": 0.06
+  }
+ },
+ {
+  "id": "con_fruit_apple",
+  "recipe": "food.fruit",
+  "label_es": "Manzana roja",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_greenapple",
+  "recipe": "food.fruit",
+  "label_es": "Manzana verde",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "fm": "leaf_green"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_pear",
+  "recipe": "food.fruit",
+  "label_es": "Pera",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "pear",
+   "fm": "cloth_green"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_orange",
+  "recipe": "food.fruit",
+  "label_es": "Naranja",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "orange",
+   "fm": "leaf_autumn"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_lemon",
+  "recipe": "food.fruit",
+  "label_es": "Limón",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "lemon",
+   "fm": "cloth_ochre"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_cherries",
+  "recipe": "food.fruit",
+  "label_es": "Cerezas",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "cherries"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_banana",
+  "recipe": "food.fruit",
+  "label_es": "Plátano",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "banana",
+   "fm": "cloth_ochre"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_grapes",
+  "recipe": "food.fruit",
+  "label_es": "Racimo de uvas",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "grapes",
+   "fm": "cloth_purple"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_fruit_greengrapes",
+  "recipe": "food.fruit",
+  "label_es": "Uvas verdes",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "grapes",
+   "fm": "cloth_green"
+  },
+  "variation": {
+   "kind": 0
+  }
+ },
+ {
+  "id": "con_veg_carrot",
+  "recipe": "food.veg",
+  "label_es": "Zanahoria",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "con_veg_tomato",
+  "recipe": "food.veg",
+  "label_es": "Tomate",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "tomato"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_veg_potato",
+  "recipe": "food.veg",
+  "label_es": "Patata",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "potato"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_veg_eggplant",
+  "recipe": "food.veg",
+  "label_es": "Berenjena",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "eggplant"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_veg_corn",
+  "recipe": "food.veg",
+  "label_es": "Mazorca de maíz",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "corn"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_veg_pumpkin",
+  "recipe": "food.veg",
+  "label_es": "Calabaza",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "pumpkin"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_veg_cabbage",
+  "recipe": "food.veg",
+  "label_es": "Repollo",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "cabbage"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_mush_amanita",
+  "recipe": "food.mushroom",
+  "label_es": "Seta roja moteada",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "tall": 0.1
+  }
+ },
+ {
+  "id": "con_mush_brown",
+  "recipe": "food.mushroom",
+  "label_es": "Seta parda",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "capc": "leather",
+   "spots": false
+  },
+  "variation": {
+   "tall": 0.1
+  }
+ },
+ {
+  "id": "con_mush_parasol",
+  "recipe": "food.mushroom",
+  "label_es": "Seta parasol",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "tall": 1,
+   "capc": "cloth_ochre",
+   "spots": false
+  },
+  "variation": {
+   "tall": 0.1
+  }
+ },
+ {
+  "id": "con_mush_violet",
+  "recipe": "food.mushroom",
+  "label_es": "Seta violeta",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "capc": "cloth_purple",
+   "tall": 0.4
+  },
+  "variation": {
+   "tall": 0.1
+  }
+ },
+ {
+  "id": "con_cake_simple",
+  "recipe": "food.cake",
+  "label_es": "Pastel de vainilla",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "tiers": 0
+  }
+ },
+ {
+  "id": "con_cake_choco",
+  "recipe": "food.cake",
+  "label_es": "Pastel de chocolate",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "frostm": "hair_brown",
+   "cakem": "wood",
+   "topper": "cherry"
+  },
+  "variation": {
+   "tiers": 0
+  }
+ },
+ {
+  "id": "con_cake_birthday",
+  "recipe": "food.cake",
+  "label_es": "Pastel de cumpleaños",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "tiers": 2,
+   "topper": "candle",
+   "frostm": "cloth_red"
+  },
+  "variation": {
+   "tiers": 0
+  }
+ },
+ {
+  "id": "con_cake_wedding",
+  "recipe": "food.cake",
+  "label_es": "Pastel de boda",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "tiers": 3,
+   "frostm": "white",
+   "topper": "none"
+  },
+  "variation": {
+   "tiers": 0
+  }
+ },
+ {
+  "id": "con_cake_caramel",
+  "recipe": "food.cake",
+  "label_es": "Tarta de caramelo",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "frostm": "leaf_autumn",
+   "tiers": 1
+  },
+  "variation": {
+   "tiers": 0
+  }
+ },
+ {
+  "id": "con_pie_cherry",
+  "recipe": "food.pie",
+  "label_es": "Tarta de cereza",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "con_pie_apple",
+  "recipe": "food.pie",
+  "label_es": "Tarta de manzana",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "kind": "closed",
+   "fillm": "leaf_autumn"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_pie_berry",
+  "recipe": "food.pie",
+  "label_es": "Tarta de arándanos",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "fillm": "cloth_purple",
+   "kind": "open"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_pie_pumpkin",
+  "recipe": "food.pie",
+  "label_es": "Tarta de calabaza",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "fillm": "cloth_ochre",
+   "kind": "open"
+  },
+  "variation": {}
+ },
+ {
+  "id": "con_bowl_soup",
+  "recipe": "food.bowl",
+  "label_es": "Sopa de verduras",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_bowl_stew",
+  "recipe": "food.bowl",
+  "label_es": "Estofado de carne",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "contm": "fur_brown",
+   "bowlm": "wood"
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_bowl_porridge",
+  "recipe": "food.bowl",
+  "label_es": "Gachas",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "contm": "cloth_linen",
+   "bowlm": "wood",
+   "spoon": false
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_bowl_tomato",
+  "recipe": "food.bowl",
+  "label_es": "Sopa de tomate",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "contm": "cloth_red",
+   "bowlm": "white"
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_bowl_salad",
+  "recipe": "food.bowl",
+  "label_es": "Ensalada",
+  "category": "consumibles/comida",
+  "tags": [],
+  "params": {
+   "contm": "leaf_green",
+   "bowlm": "wood",
+   "salad": true,
+   "steam": false
+  },
+  "variation": {
+   "size": 0.028
+  }
+ }
+]

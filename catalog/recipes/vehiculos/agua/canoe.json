@@ -1,0 +1,333 @@
+{
+ "id": "vehicle.canoe",
+ "label_es": "Canoa y kayak",
+ "tags": [
+  "vehículo",
+  "canoa",
+  "agua"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "birch",
+     "label_es": "Canoa de corteza"
+    },
+    {
+     "id": "dugout",
+     "label_es": "Piragua de tronco"
+    },
+    {
+     "id": "kayak",
+     "label_es": "Kayak"
+    }
+   ],
+   "default": "birch",
+   "group": "forma"
+  },
+  {
+   "id": "paint",
+   "label_es": "Color",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "paddle",
+   "label_es": "Con remo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "swell",
+   "label_es": "Oleaje",
+   "type": "float",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "hull": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  "paddle": {
+   "parent": "hull",
+   "pos": [
+    0.02,
+    0.0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "hullm",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.1,
+    0.055,
+    0.4
+   ],
+   "if": "style!='kayak'"
+  },
+  {
+   "id": "k_hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "paint",
+   "pos": [
+    0,
+    0.035,
+    0
+   ],
+   "size": [
+    0.075,
+    0.045,
+    0.44
+   ],
+   "if": "style=='kayak'"
+  },
+  {
+   "id": "k_deck",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "paint2",
+   "pos": [
+    0,
+    0.06,
+    0.0
+   ],
+   "size": [
+    0.05,
+    0.015,
+    0.4
+   ],
+   "if": "style=='kayak'"
+  },
+  {
+   "id": "k_hole",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0,
+    0.07,
+    -0.02
+   ],
+   "size": [
+    0.035,
+    0.01,
+    0.07
+   ],
+   "if": "style=='kayak'"
+  },
+  {
+   "id": "inside",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "dark",
+   "pos": [
+    0,
+    0.055,
+    0
+   ],
+   "size": [
+    0.078,
+    0.035,
+    0.36
+   ],
+   "if": "style!='kayak'"
+  },
+  {
+   "id": "thwart_{k}",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.075,
+    "0.15*(k-0.5)*2"
+   ],
+   "size": [
+    0.065,
+    0.008,
+    0.012
+   ],
+   "repeat": 2,
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "as": "k",
+   "if": "style=='birch'"
+  },
+  {
+   "id": "tip_f",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "hullm",
+   "from": [
+    0,
+    0.05,
+    0.4
+   ],
+   "to": [
+    0,
+    0.09,
+    0.52
+   ],
+   "radius": 0.03,
+   "if": "style=='birch'"
+  },
+  {
+   "id": "tip_b",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "hullm",
+   "from": [
+    0,
+    0.05,
+    -0.4
+   ],
+   "to": [
+    0,
+    0.09,
+    -0.52
+   ],
+   "radius": 0.03,
+   "if": "style=='birch'"
+  },
+  {
+   "id": "ribs_{k}",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.075,
+    "0.1*(k-2)"
+   ],
+   "size": [
+    0.066,
+    0.006,
+    0.008
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "style=='dugout' && px>=32"
+  },
+  {
+   "id": "paddle_s",
+   "bone": "paddle",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.0,
+    0.12,
+    0.0
+   ],
+   "to": [
+    0.14,
+    0.01,
+    0.1
+   ],
+   "radius": 0.008,
+   "if": "paddle"
+  },
+  {
+   "id": "paddle_b",
+   "bone": "paddle",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.15,
+    0.0,
+    0.11
+   ],
+   "size": [
+    0.025,
+    0.006,
+    0.05
+   ],
+   "rot": [
+    0,
+    -35,
+    0
+   ],
+   "if": "paddle"
+  }
+ ],
+ "materials": {
+  "hullm": {
+   "ramp": "wood_light"
+  },
+  "paint": {
+   "ramp": "$paint"
+  },
+  "paint2": {
+   "ramp": "$paint"
+  },
+  "dark": {
+   "ramp": "bark"
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "ink": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "hull"
+    ],
+    "amp": "0.01*swell",
+    "roll": "4*swell",
+    "pitch": "2*swell",
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "paddle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "paddle"
+    ],
+    "amp": 14,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "vehiculos/agua"
+}

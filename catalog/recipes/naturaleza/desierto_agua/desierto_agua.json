@@ -1,0 +1,1929 @@
+[
+ {
+  "id": "desert.cactus_column",
+  "label_es": "Cactus columnar",
+  "tags": [
+   "cactus",
+   "desierto"
+  ],
+  "params": [
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "arms",
+    "label_es": "Brazos",
+    "type": "int",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 2,
+    "group": "forma"
+   },
+   {
+    "id": "arm_h",
+    "label_es": "Altura de brazos",
+    "type": "float",
+    "min": 0.3,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.55,
+    "group": "forma"
+   },
+   {
+    "id": "flower",
+    "label_es": "Flor",
+    "type": "bool",
+    "default": false,
+    "group": "color"
+   },
+   {
+    "id": "flower_color",
+    "label_es": "Flor",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "pig_pink",
+    "group": "color"
+   },
+   {
+    "id": "spines",
+    "label_es": "Espinas",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.2,
+    "group": "animación"
+   }
+  ],
+  "vars": {
+   "h": "height*0.9"
+  },
+  "bones": {
+   "root": {},
+   "c": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "id": "main",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     0,
+     0.04,
+     0
+    ],
+    "to": [
+     0,
+     "h*0.85",
+     0
+    ],
+    "radius": 0.065,
+    "material": "cactus"
+   },
+   {
+    "repeat": "arms",
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "(i%2*2-1)*0.06",
+     "h*arm_h*(0.8+0.15*i)",
+     0
+    ],
+    "to": [
+     "(i%2*2-1)*0.17",
+     "h*arm_h*(0.8+0.15*i)",
+     0
+    ],
+    "radius": 0.04,
+    "material": "cactus"
+   },
+   {
+    "repeat": "arms",
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "(i%2*2-1)*0.17",
+     "h*arm_h*(0.8+0.15*i)",
+     0
+    ],
+    "to": [
+     "(i%2*2-1)*0.18",
+     "h*arm_h*(0.8+0.15*i)+h*(0.2+0.06*i)",
+     0
+    ],
+    "radius": 0.04,
+    "material": "cactus"
+   },
+   {
+    "if": "px>=32",
+    "repeat": 3,
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "(i-1)*0.032",
+     "0.08",
+     "0.05"
+    ],
+    "to": [
+     "(i-1)*0.03",
+     "h*0.8",
+     "0.05"
+    ],
+    "radius": 0.006,
+    "material": "rib"
+   },
+   {
+    "if": "spines",
+    "repeat": 6,
+    "as": "i",
+    "bone": "c",
+    "shape": "cone",
+    "from": [
+     "sin(i*60)*0.065",
+     "h*(0.15+0.12*i)",
+     "cos(i*60)*0.065"
+    ],
+    "to": [
+     "sin(i*60)*0.095",
+     "h*(0.15+0.12*i)+0.012",
+     "cos(i*60)*0.095"
+    ],
+    "radius": 0.008,
+    "material": "spine"
+   },
+   {
+    "if": "flower",
+    "id": "fl",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "h*0.87+0.02",
+     0
+    ],
+    "size": [
+     0.04,
+     0.025,
+     0.04
+    ],
+    "material": "fl"
+   }
+  ],
+  "materials": {
+   "cactus": {
+    "ramp": [
+     "#1f3d2c",
+     "#2f6a40",
+     "#4a9456",
+     "#86c070"
+    ]
+   },
+   "rib": {
+    "ramp": "leaf_dark"
+   },
+   "spine": {
+    "ramp": [
+     "#8a7a5a",
+     "#b8a880",
+     "#e0d4a8",
+     "#fff4d0"
+    ]
+   },
+   "fl": {
+    "ramp": "$flower_color"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "gentle",
+     "amp": "0.3+wind*0.5",
+     "bones": [
+      "c"
+     ]
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 3,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.006,
+     "bones": [
+      "c"
+     ]
+    },
+    "frames": 8,
+    "fps": 14
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 14,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "desert.cactus_barrel",
+  "label_es": "Cactus de barril",
+  "tags": [
+   "cactus",
+   "desierto",
+   "barril"
+  ],
+  "params": [
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "ribs",
+    "label_es": "Costillas",
+    "type": "int",
+    "min": 6,
+    "max": 12,
+    "step": 1,
+    "default": 8,
+    "group": "forma"
+   },
+   {
+    "id": "flower",
+    "label_es": "Flores en la corona",
+    "type": "bool",
+    "default": true,
+    "group": "color"
+   },
+   {
+    "id": "flower_color",
+    "label_es": "Flor",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "cloth_ochre",
+    "group": "color"
+   },
+   {
+    "id": "tall",
+    "label_es": "Alargado",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "c": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "id": "body",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.12*size*tall",
+     0
+    ],
+    "size": [
+     "0.13*size",
+     "0.13*size*tall",
+     "0.13*size"
+    ],
+    "material": "cactus"
+   },
+   {
+    "repeat": "ribs",
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "sin(i*360/ribs)*0.125*size",
+     "0.04*size",
+     "cos(i*360/ribs)*0.125*size"
+    ],
+    "to": [
+     "sin(i*360/ribs)*0.05*size",
+     "0.25*size*tall",
+     "cos(i*360/ribs)*0.05*size"
+    ],
+    "radius": "0.012*size",
+    "material": "rib"
+   },
+   {
+    "repeat": "ribs",
+    "as": "i",
+    "bone": "c",
+    "shape": "cone",
+    "from": [
+     "sin(i*360/ribs)*0.125*size",
+     "0.12*size*tall",
+     "cos(i*360/ribs)*0.125*size"
+    ],
+    "to": [
+     "sin(i*360/ribs)*0.16*size",
+     "0.13*size*tall",
+     "cos(i*360/ribs)*0.16*size"
+    ],
+    "radius": 0.012,
+    "material": "spine"
+   },
+   {
+    "if": "flower",
+    "repeat": 3,
+    "as": "i",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*120)*0.03*size",
+     "0.25*size*tall+0.01",
+     "cos(i*120)*0.03*size"
+    ],
+    "size": [
+     0.025,
+     0.02,
+     0.025
+    ],
+    "material": "fl"
+   }
+  ],
+  "materials": {
+   "cactus": {
+    "ramp": [
+     "#1f3d2c",
+     "#2f6a40",
+     "#4a9456",
+     "#86c070"
+    ]
+   },
+   "rib": {
+    "ramp": "leaf_dark"
+   },
+   "spine": {
+    "ramp": [
+     "#8a7a5a",
+     "#b8a880",
+     "#e0d4a8",
+     "#fff4d0"
+    ]
+   },
+   "fl": {
+    "ramp": "$flower_color"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 2,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.006,
+     "bones": [
+      "c"
+     ]
+    },
+    "frames": 8,
+    "fps": 14
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 14,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "desert.cactus_pear",
+  "label_es": "Nopal (chumbera)",
+  "tags": [
+   "cactus",
+   "nopal",
+   "desierto"
+  ],
+  "params": [
+   {
+    "id": "pads",
+    "label_es": "Palas",
+    "type": "int",
+    "min": 3,
+    "max": 8,
+    "step": 1,
+    "default": 5,
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "fruit",
+    "label_es": "Tunas",
+    "type": "bool",
+    "default": true,
+    "group": "color"
+   },
+   {
+    "id": "fruit_color",
+    "label_es": "Fruto",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "hair_red",
+    "group": "color"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.2,
+    "group": "animación"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "c": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "id": "p0",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.1*size",
+     0
+    ],
+    "size": [
+     "0.09*size",
+     "0.11*size",
+     0.025
+    ],
+    "rot": [
+     0,
+     20,
+     0
+    ],
+    "material": "cactus"
+   },
+   {
+    "repeat": "pads-1",
+    "as": "i",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*140+40)*0.12*size*(0.5+0.25*i)",
+     "0.2*size+0.06*size*(i%3)",
+     "cos(i*140+40)*0.05*size"
+    ],
+    "size": [
+     "0.075*size",
+     "0.09*size",
+     0.022
+    ],
+    "rot": [
+     0,
+     "i*55",
+     "(i%2*2-1)*25"
+    ],
+    "material": "cactus"
+   },
+   {
+    "if": "fruit",
+    "repeat": 4,
+    "as": "i",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*95+10)*0.12*size*(0.5+0.2*i)",
+     "0.3*size+0.05*size*(i%2)",
+     "0.05"
+    ],
+    "size": [
+     0.022,
+     0.03,
+     0.022
+    ],
+    "material": "fr"
+   },
+   {
+    "if": "px>=32",
+    "repeat": 5,
+    "as": "i",
+    "bone": "c",
+    "shape": "cone",
+    "from": [
+     "sin(i*140+40)*0.1*size",
+     "0.2*size+0.05*(i%3)",
+     0.03
+    ],
+    "to": [
+     "sin(i*140+40)*0.1*size",
+     "0.2*size+0.05*(i%3)+0.015",
+     0.045
+    ],
+    "radius": 0.006,
+    "material": "spine"
+   }
+  ],
+  "materials": {
+   "cactus": {
+    "ramp": [
+     "#2a4a2a",
+     "#41703a",
+     "#6a9a4c",
+     "#a0c878"
+    ]
+   },
+   "spine": {
+    "ramp": [
+     "#8a7a5a",
+     "#b8a880",
+     "#e0d4a8",
+     "#fff4d0"
+    ]
+   },
+   "fr": {
+    "ramp": "$fruit_color"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "gentle",
+     "amp": "0.3+wind*0.5",
+     "bones": [
+      "c"
+     ]
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 14,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "desert.succulent",
+  "label_es": "Suculenta / agave",
+  "tags": [
+   "suculenta",
+   "agave",
+   "desierto"
+  ],
+  "params": [
+   {
+    "id": "leaves",
+    "label_es": "Hojas",
+    "type": "int",
+    "min": 6,
+    "max": 16,
+    "step": 1,
+    "default": 10,
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "point",
+    "label_es": "Puntiagudo",
+    "type": "float",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.5,
+    "group": "forma"
+   },
+   {
+    "id": "up",
+    "label_es": "Verticalidad",
+    "type": "float",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.4,
+    "group": "forma"
+   },
+   {
+    "id": "tone",
+    "label_es": "Color",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_teal",
+      "label_es": "Azulada"
+     },
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "cloth_green",
+      "label_es": "Verde claro"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosada"
+     }
+    ],
+    "default": "cloth_teal",
+    "group": "color"
+   },
+   {
+    "id": "spike",
+    "label_es": "Tallo florido",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "flower_color",
+    "label_es": "Flor",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "cloth_ochre",
+    "group": "color"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.2,
+    "group": "animación"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "r": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "leaves",
+    "as": "i",
+    "bone": "r",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*137.5)*0.09*size*(1-up*0.5)*(0.6+0.4*(i%2))",
+     "0.04+0.07*up*size*(i%3)/2",
+     "cos(i*137.5)*0.09*size*(1-up*0.5)*(0.6+0.4*(i%2))"
+    ],
+    "rot": [
+     "cos(i*137.5)*(20+55*up)",
+     0,
+     "-sin(i*137.5)*(20+55*up)"
+    ],
+    "size": [
+     "0.04*size*(1-0.4*point)",
+     "0.015+0.03*up",
+     "0.09*size"
+    ],
+    "material": "m_{i%2}"
+   },
+   {
+    "id": "heart",
+    "bone": "r",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0.04,
+     0
+    ],
+    "size": [
+     "0.04*size",
+     0.04,
+     "0.04*size"
+    ],
+    "material": "m_1"
+   },
+   {
+    "if": "spike",
+    "id": "stalk",
+    "bone": "r",
+    "shape": "capsule",
+    "from": [
+     0,
+     0.04,
+     0
+    ],
+    "to": [
+     0,
+     "0.3*size",
+     0
+    ],
+    "radius": 0.012,
+    "material": "m_1"
+   },
+   {
+    "if": "spike",
+    "repeat": 4,
+    "as": "i",
+    "bone": "r",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*120)*0.025",
+     "0.22*size+0.03*i",
+     "cos(i*120)*0.025"
+    ],
+    "size": [
+     0.03,
+     0.025,
+     0.03
+    ],
+    "material": "fl"
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$tone"
+   },
+   "m_1": {
+    "ramp": "leaf_green"
+   },
+   "fl": {
+    "ramp": "$flower_color"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "gentle",
+     "amp": "0.3+wind*0.6",
+     "bones": [
+      "r"
+     ]
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 14,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ],
+  "fit": 0.59
+ },
+ {
+  "id": "water.lilypad",
+  "label_es": "Nenúfar",
+  "tags": [
+   "nenúfar",
+   "agua",
+   "acuática"
+  ],
+  "params": [
+   {
+    "id": "pads",
+    "label_es": "Hojas",
+    "type": "int",
+    "min": 1,
+    "max": 5,
+    "step": 1,
+    "default": 3,
+    "group": "forma"
+   },
+   {
+    "id": "flower",
+    "label_es": "Flor",
+    "type": "bool",
+    "default": true,
+    "group": "color"
+   },
+   {
+    "id": "flower_color",
+    "label_es": "Flor",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_blue",
+      "label_es": "Azul"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "hair_red",
+      "label_es": "Rojo cálido"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "pig_pink",
+    "group": "color"
+   },
+   {
+    "id": "water",
+    "label_es": "Agua",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.3,
+    "group": "animación"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "w": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "water",
+    "id": "water",
+    "bone": "root",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0.0,
+     0
+    ],
+    "size": [
+     0.2,
+     0.012,
+     0.2
+    ],
+    "material": "water"
+   },
+   {
+    "repeat": "pads",
+    "as": "i",
+    "bone": "w",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*140+30)*0.08*(i>0?1:0)",
+     0.015,
+     "cos(i*140+30)*0.08*(i>0?1:0)"
+    ],
+    "size": [
+     "0.075-0.01*(i%2)",
+     0.008,
+     "0.07-0.01*(i%2)"
+    ],
+    "material": "pad{i%2}"
+   },
+   {
+    "repeat": "pads",
+    "as": "i",
+    "bone": "w",
+    "shape": "box",
+    "pos": [
+     "sin(i*140+30)*0.08*(i>0?1:0)+0.03",
+     0.021,
+     "cos(i*140+30)*0.08*(i>0?1:0)"
+    ],
+    "size": [
+     0.035,
+     0.004,
+     0.006
+    ],
+    "rot": [
+     0,
+     "i*30",
+     0
+    ],
+    "material": "water"
+   },
+   {
+    "if": "flower",
+    "repeat": 5,
+    "as": "i",
+    "bone": "w",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*72)*0.022",
+     0.04,
+     "cos(i*72)*0.022"
+    ],
+    "rot": [
+     "cos(i*72)*30",
+     0,
+     "-sin(i*72)*30"
+    ],
+    "size": [
+     0.015,
+     0.035,
+     0.015
+    ],
+    "material": "fl"
+   },
+   {
+    "if": "flower",
+    "id": "c",
+    "bone": "w",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0.035,
+     0
+    ],
+    "size": [
+     0.012,
+     0.012,
+     0.012
+    ],
+    "material": "gold"
+   }
+  ],
+  "materials": {
+   "pad0": {
+    "ramp": "leaf_green"
+   },
+   "pad1": {
+    "ramp": "cloth_green"
+   },
+   "fl": {
+    "ramp": "$flower_color"
+   },
+   "water": {
+    "ramp": [
+     "#2a5a6a",
+     "#3f7f8a",
+     "#63a3a8",
+     "#9ccbc4"
+    ]
+   },
+   "gold": {
+    "ramp": "gold"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "bob",
+    "params": {
+     "bones": [
+      "w"
+     ],
+     "amp": 0.006,
+     "freq": 1,
+     "roll": 3,
+     "pitch": 2
+    },
+    "frames": 8,
+    "fps": 4
+   }
+  ],
+  "fit": 1.2
+ },
+ {
+  "id": "water.kelp",
+  "label_es": "Algas / kelp",
+  "tags": [
+   "alga",
+   "kelp",
+   "acuática"
+  ],
+  "params": [
+   {
+    "id": "strands",
+    "label_es": "Hebras",
+    "type": "int",
+    "min": 3,
+    "max": 9,
+    "step": 1,
+    "default": 6,
+    "group": "forma"
+   },
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "tone",
+    "label_es": "Color",
+    "type": "enum",
+    "options": [
+     {
+      "id": "leaf_green",
+      "label_es": "Verde"
+     },
+     {
+      "id": "leaf_dark",
+      "label_es": "Oscuro"
+     },
+     {
+      "id": "moss",
+      "label_es": "Musgo"
+     },
+     {
+      "id": "leaf_autumn",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     }
+    ],
+    "default": "leaf_green",
+    "group": "color"
+   },
+   {
+    "id": "water",
+    "label_es": "Agua",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.8,
+    "group": "animación"
+   }
+  ],
+  "vars": {
+   "H": "0.45*height"
+  },
+  "bones": {
+   "root": {},
+   "s_{i}": {
+    "repeat": "strands",
+    "as": "i",
+    "parent": "root",
+    "pos": [
+     "sin(i*137)*0.07",
+     "0",
+     "cos(i*137)*0.07"
+    ]
+   },
+   "u_{i}": {
+    "repeat": "strands",
+    "as": "i",
+    "parent": "s_{i}",
+    "pos": [
+     0,
+     "H*(0.35+0.08*(i%3))",
+     0
+    ]
+   }
+  },
+  "parts": [
+   {
+    "if": "water",
+    "id": "water",
+    "bone": "root",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     0.15,
+     0.01,
+     0.15
+    ],
+    "material": "water"
+   },
+   {
+    "repeat": "strands",
+    "as": "i",
+    "bone": "s_{i}",
+    "shape": "capsule",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     "H*(0.35+0.08*(i%3))",
+     0
+    ],
+    "radius": 0.015,
+    "material": "m_{i%2}"
+   },
+   {
+    "repeat": "strands",
+    "as": "i",
+    "bone": "u_{i}",
+    "shape": "capsule",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     "0.03*(i%2*2-1)",
+     "H*(0.3+0.1*(i%2))",
+     0
+    ],
+    "radius": 0.013,
+    "material": "m_{(i+1)%2}"
+   },
+   {
+    "repeat": "strands",
+    "as": "i",
+    "bone": "u_{i}",
+    "shape": "ellipsoid",
+    "pos": [
+     "0.03*(i%2*2-1)+0.03",
+     "H*(0.2+0.05*(i%3))",
+     0
+    ],
+    "size": [
+     0.045,
+     0.02,
+     0.02
+    ],
+    "rot": [
+     0,
+     0,
+     "(i%2*2-1)*-30"
+    ],
+    "material": "m_{i%2}"
+   },
+   {
+    "repeat": "strands",
+    "as": "i",
+    "bone": "s_{i}",
+    "shape": "ellipsoid",
+    "pos": [
+     "0.035",
+     "H*0.15",
+     0
+    ],
+    "size": [
+     0.04,
+     0.016,
+     0.02
+    ],
+    "rot": [
+     0,
+     0,
+     30
+    ],
+    "material": "m_{(i+1)%2}"
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$tone"
+   },
+   "m_1": {
+    "ramp": [
+     "#2a3a1a",
+     "#4a6a22",
+     "#7a9a30",
+     "#b0c050"
+    ]
+   },
+   "water": {
+    "ramp": [
+     "#2a5a6a",
+     "#3f7f8a",
+     "#63a3a8",
+     "#9ccbc4"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "grass",
+     "amp": "3+wind*4",
+     "bones": [
+      "s_*",
+      "u_*"
+     ],
+     "power": 1.4,
+     "freq": 1
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "current",
+    "animator": "sway",
+    "params": {
+     "preset": "gusty",
+     "amp": "6+wind*4",
+     "bones": [
+      "s_*",
+      "u_*"
+     ]
+    },
+    "frames": 8,
+    "fps": 8
+   }
+  ],
+  "fit": 0.6
+ },
+ {
+  "id": "water.coral_branch",
+  "label_es": "Coral ramificado",
+  "tags": [
+   "coral",
+   "acuática"
+  ],
+  "params": [
+   {
+    "id": "arms",
+    "label_es": "Ramas",
+    "type": "int",
+    "min": 3,
+    "max": 8,
+    "step": 1,
+    "default": 5,
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "color",
+    "label_es": "Color",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     }
+    ],
+    "default": "fur_orange",
+    "group": "color"
+   },
+   {
+    "id": "sand",
+    "label_es": "Base de arena",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "c": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "sand",
+    "id": "sand",
+    "bone": "root",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     0.15,
+     0.015,
+     0.15
+    ],
+    "material": "sandm"
+   },
+   {
+    "repeat": "arms",
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "sin(i*360/arms)*0.03*size",
+     0.01,
+     "cos(i*360/arms)*0.03*size"
+    ],
+    "to": [
+     "sin(i*360/arms)*0.09*size",
+     "(0.12+0.06*(i%3))*size",
+     "cos(i*360/arms)*0.09*size"
+    ],
+    "radius": 0.02,
+    "material": "coral"
+   },
+   {
+    "repeat": "arms",
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "sin(i*360/arms)*0.065*size",
+     "(0.07+0.03*(i%3))*size",
+     "cos(i*360/arms)*0.065*size"
+    ],
+    "to": [
+     "sin(i*360/arms+40)*0.13*size",
+     "(0.16+0.06*(i%3))*size",
+     "cos(i*360/arms+40)*0.13*size"
+    ],
+    "radius": 0.014,
+    "material": "coral2"
+   },
+   {
+    "repeat": "arms",
+    "as": "i",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*360/arms)*0.09*size",
+     "(0.13+0.06*(i%3))*size+0.015",
+     "cos(i*360/arms)*0.09*size"
+    ],
+    "size": [
+     0.025,
+     0.02,
+     0.025
+    ],
+    "material": "coral2"
+   }
+  ],
+  "materials": {
+   "coral": {
+    "ramp": "$color"
+   },
+   "coral2": {
+    "ramp": "$color"
+   },
+   "sandm": {
+    "ramp": "cloth_linen"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "gentle",
+     "amp": "0.6",
+     "bones": [
+      "c"
+     ]
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 14,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ],
+  "fit": 0.78
+ },
+ {
+  "id": "water.coral_dome",
+  "label_es": "Coral cerebro / tubo / abanico",
+  "tags": [
+   "coral",
+   "acuática"
+  ],
+  "params": [
+   {
+    "id": "kind",
+    "label_es": "Tipo",
+    "type": "enum",
+    "options": [
+     {
+      "id": "brain",
+      "label_es": "Cerebro"
+     },
+     {
+      "id": "tube",
+      "label_es": "Tubos"
+     },
+     {
+      "id": "fan",
+      "label_es": "Abanico"
+     }
+    ],
+    "default": "brain",
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "color",
+    "label_es": "Color",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_teal",
+      "label_es": "Turquesa"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     }
+    ],
+    "default": "pig_pink",
+    "group": "color"
+   },
+   {
+    "id": "sand",
+    "label_es": "Base de arena",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "c": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "sand",
+    "id": "sand",
+    "bone": "root",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     0.15,
+     0.015,
+     0.15
+    ],
+    "material": "sandm"
+   },
+   {
+    "if": "kind=='brain'",
+    "id": "dome",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.06*size",
+     0
+    ],
+    "size": [
+     "0.11*size",
+     "0.08*size",
+     "0.1*size"
+    ],
+    "material": "coral"
+   },
+   {
+    "if": "kind=='brain'&&px>=32",
+    "repeat": 5,
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     "(i-2)*0.04*size",
+     "0.05*size",
+     "0.09*size"
+    ],
+    "to": [
+     "(i-2)*0.03*size",
+     "0.12*size",
+     "0.01*size"
+    ],
+    "radius": 0.006,
+    "material": "ridge"
+   },
+   {
+    "if": "kind=='tube'",
+    "repeat": 6,
+    "as": "i",
+    "bone": "c",
+    "shape": "cylinder",
+    "from": [
+     "sin(i*137)*0.06*size",
+     0.0,
+     "cos(i*137)*0.06*size"
+    ],
+    "to": [
+     "sin(i*137)*0.06*size",
+     "(0.1+0.045*(i%4))*size",
+     "cos(i*137)*0.06*size"
+    ],
+    "radius": 0.02,
+    "material": "coral"
+   },
+   {
+    "if": "kind=='tube'",
+    "repeat": 6,
+    "as": "i",
+    "bone": "c",
+    "shape": "cylinder",
+    "from": [
+     "sin(i*137)*0.06*size",
+     "(0.1+0.045*(i%4))*size",
+     "cos(i*137)*0.06*size"
+    ],
+    "to": [
+     "sin(i*137)*0.06*size",
+     "(0.1+0.045*(i%4))*size+0.01",
+     "cos(i*137)*0.06*size"
+    ],
+    "radius": 0.014,
+    "material": "ridge"
+   },
+   {
+    "if": "kind=='fan'",
+    "id": "fanb",
+    "bone": "c",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.13*size",
+     0
+    ],
+    "size": [
+     "0.13*size",
+     "0.12*size",
+     0.014
+    ],
+    "material": "coral"
+   },
+   {
+    "if": "kind=='fan'",
+    "repeat": 4,
+    "as": "i",
+    "bone": "c",
+    "shape": "capsule",
+    "from": [
+     0,
+     0.02,
+     0
+    ],
+    "to": [
+     "(i-1.5)*0.06*size",
+     "0.2*size",
+     0
+    ],
+    "radius": 0.008,
+    "material": "ridge"
+   }
+  ],
+  "materials": {
+   "coral": {
+    "ramp": "$color"
+   },
+   "ridge": {
+    "ramp": "cloth_linen"
+   },
+   "sandm": {
+    "ramp": "cloth_linen"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 14,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ],
+  "fit": 0.78
+ }
+]

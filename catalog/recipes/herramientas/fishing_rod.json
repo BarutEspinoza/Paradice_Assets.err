@@ -1,0 +1,338 @@
+{
+ "id": "tool.fishing_rod",
+ "label_es": "Caña de pescar",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.8,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "bend",
+   "label_es": "Curvatura",
+   "type": "float",
+   "default": 0.4,
+   "group": "forma",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "wood",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.38*length"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 30,
+  "yaw": 15
+ },
+ "parts": [
+  {
+   "id": "butt",
+   "shape": "capsule",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "-L*0.35",
+    0
+   ],
+   "radius": 0.03,
+   "material": "bind",
+   "bone": "it"
+  },
+  {
+   "id": "rod",
+   "shape": "capsule",
+   "from": [
+    0,
+    "-L*0.35",
+    0
+   ],
+   "to": [
+    "0.02*bend*L",
+    "L*0.5",
+    0
+   ],
+   "radius": 0.017,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "tip",
+   "shape": "capsule",
+   "from": [
+    "0.02*bend*L",
+    "L*0.5",
+    0
+   ],
+   "to": [
+    "0.12*bend*L+0.0",
+    "L*0.95",
+    0
+   ],
+   "radius": 0.01,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "reelarm",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L*0.4",
+    0
+   ],
+   "to": [
+    0,
+    "-L*0.4",
+    0.05
+   ],
+   "radius": 0.012,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "reel",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L*0.4",
+    0.05
+   ],
+   "to": [
+    0,
+    "-L*0.4",
+    0.075
+   ],
+   "radius": 0.04,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "reelhub",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L*0.4",
+    0.075
+   ],
+   "to": [
+    0,
+    "-L*0.4",
+    0.085
+   ],
+   "radius": 0.016,
+   "material": "gold",
+   "bone": "it"
+  },
+  {
+   "id": "line",
+   "shape": "cylinder",
+   "from": [
+    "0.12*bend*L",
+    "L*0.95",
+    0
+   ],
+   "to": [
+    "0.12*bend*L+0.02",
+    "L*0.2",
+    0.02
+   ],
+   "radius": 0.005,
+   "material": "cord",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "bobber",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.12*bend*L+0.02",
+    "L*0.2",
+    0.02
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.03
+   ],
+   "material": "ruby",
+   "bone": "it"
+  },
+  {
+   "id": "bobtop",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.12*bend*L+0.02",
+    "L*0.2+0.035",
+    0.02
+   ],
+   "size": [
+    0.02,
+    0.015,
+    0.02
+   ],
+   "material": "white",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "L*0.95",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

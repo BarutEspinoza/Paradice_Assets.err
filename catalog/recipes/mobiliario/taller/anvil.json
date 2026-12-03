@@ -1,0 +1,307 @@
+{
+ "id": "workshop.anvil",
+ "label_es": "Yunque",
+ "tags": [
+  "yunque",
+  "herrero"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "smith",
+     "label_es": "Yunque de herrero"
+    },
+    {
+     "id": "jeweler",
+     "label_es": "Yunque pequeño de bancada"
+    },
+    {
+     "id": "double",
+     "label_es": "Yunque de doble cuerno"
+    }
+   ],
+   "default": "smith",
+   "group": "forma"
+  },
+  {
+   "id": "stump",
+   "label_es": "Sobre tocón",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "tools",
+   "label_es": "Con herramientas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "s": "style=='jeweler' ? 0.55 : 1.0",
+  "sy": "stump ? (style=='jeweler' ? 0.1 : 0.16) : 0.0"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "stump",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "bark",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "sy",
+    0
+   ],
+   "radius": 0.15,
+   "if": "stump"
+  },
+  {
+   "id": "stump_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    "sy",
+    0
+   ],
+   "to": [
+    0,
+    "sy+0.008",
+    0
+   ],
+   "radius": 0.145,
+   "if": "stump"
+  },
+  {
+   "id": "foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    "sy+0.02",
+    0
+   ],
+   "size": [
+    "0.08*s",
+    "0.02*s",
+    "0.045*s"
+   ]
+  },
+  {
+   "id": "waist",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    "sy+0.07*s",
+    0
+   ],
+   "size": [
+    "0.05*s",
+    "0.04*s",
+    "0.035*s"
+   ]
+  },
+  {
+   "id": "face",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal2",
+   "pos": [
+    0,
+    "sy+0.12*s",
+    0
+   ],
+   "size": [
+    "0.1*s",
+    "0.025*s",
+    "0.05*s"
+   ]
+  },
+  {
+   "id": "horn",
+   "bone": "root",
+   "shape": "cone",
+   "material": "metal",
+   "from": [
+    "0.1*s",
+    "sy+0.12*s",
+    0
+   ],
+   "to": [
+    "0.22*s",
+    "sy+0.11*s",
+    0
+   ],
+   "radius": "0.04*s",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "style!='jeweler'"
+  },
+  {
+   "id": "horn2",
+   "bone": "root",
+   "shape": "cone",
+   "material": "metal",
+   "from": [
+    "-0.1*s",
+    "sy+0.12*s",
+    0
+   ],
+   "to": [
+    "-0.2*s",
+    "sy+0.11*s",
+    0
+   ],
+   "radius": "0.04*s",
+   "if": "style=='double'"
+  },
+  {
+   "id": "hardy",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    "-0.05*s",
+    "sy+0.146*s",
+    0
+   ],
+   "size": [
+    0.012,
+    0.004,
+    0.012
+   ],
+   "if": "style!='jeweler'"
+  },
+  {
+   "id": "hammer_h",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.04,
+    "sy+0.15*s",
+    0.02
+   ],
+   "size": [
+    0.05,
+    0.008,
+    0.008
+   ],
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "if": "tools"
+  },
+  {
+   "id": "hammer_t",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.01,
+    "sy+0.16*s",
+    0.0
+   ],
+   "size": [
+    0.014,
+    0.018,
+    0.018
+   ],
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "if": "tools"
+  },
+  {
+   "id": "tong",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    -0.08,
+    "sy+0.15*s",
+    0.03
+   ],
+   "to": [
+    -0.2,
+    "sy+0.15*s",
+    0.07
+   ],
+   "radius": 0.007,
+   "if": "tools"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "metal2": {
+   "ramp": "iron"
+  },
+  "bark": {
+   "ramp": "bark"
+  },
+  "wood": {
+   "ramp": "wood_light"
+  },
+  "ink": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/taller"
+}

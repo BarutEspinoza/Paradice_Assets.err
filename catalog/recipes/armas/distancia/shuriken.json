@@ -1,0 +1,290 @@
+{
+ "id": "weapon.shuriken",
+ "label_es": "Shuriken",
+ "category": "armas/distancia",
+ "tags": [
+  "arma"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "points",
+   "label_es": "Puntas",
+   "type": "int",
+   "default": 4,
+   "group": "forma",
+   "min": 4,
+   "max": 8
+  },
+  {
+   "id": "mat",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "stone",
+     "label_es": "Obsidiana"
+    },
+    {
+     "id": "glass",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Arcano"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 0
+ },
+ "parts": [
+  {
+   "id": "hub",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    -0.012
+   ],
+   "to": [
+    0,
+    0,
+    0.012
+   ],
+   "radius": 0.032,
+   "material": "hm"
+  },
+  {
+   "id": "hole",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0.011
+   ],
+   "to": [
+    0,
+    0,
+    0.014
+   ],
+   "radius": 0.014,
+   "material": "dark"
+  },
+  {
+   "id": "pt0",
+   "shape": "cone",
+   "from": [
+    "0.030",
+    "0.000",
+    0
+   ],
+   "to": [
+    "0.200*size",
+    "0.000*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "true"
+  },
+  {
+   "id": "pt1",
+   "shape": "cone",
+   "from": [
+    "0.021",
+    "0.021",
+    0
+   ],
+   "to": [
+    "0.141*size",
+    "0.141*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "points>=8"
+  },
+  {
+   "id": "pt2",
+   "shape": "cone",
+   "from": [
+    "0.000",
+    "0.030",
+    0
+   ],
+   "to": [
+    "0.000*size",
+    "0.200*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "true"
+  },
+  {
+   "id": "pt3",
+   "shape": "cone",
+   "from": [
+    "-0.021",
+    "0.021",
+    0
+   ],
+   "to": [
+    "-0.141*size",
+    "0.141*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "points>=8"
+  },
+  {
+   "id": "pt4",
+   "shape": "cone",
+   "from": [
+    "-0.030",
+    "0.000",
+    0
+   ],
+   "to": [
+    "-0.200*size",
+    "0.000*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "true"
+  },
+  {
+   "id": "pt5",
+   "shape": "cone",
+   "from": [
+    "-0.021",
+    "-0.021",
+    0
+   ],
+   "to": [
+    "-0.141*size",
+    "-0.141*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "points>=8"
+  },
+  {
+   "id": "pt6",
+   "shape": "cone",
+   "from": [
+    "-0.000",
+    "-0.030",
+    0
+   ],
+   "to": [
+    "-0.000*size",
+    "-0.200*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "true"
+  },
+  {
+   "id": "pt7",
+   "shape": "cone",
+   "from": [
+    "0.021",
+    "-0.021",
+    0
+   ],
+   "to": [
+    "0.141*size",
+    "-0.141*size",
+    0
+   ],
+   "radius": 0.03,
+   "material": "hm",
+   "if": "points>=8"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$mat"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "spin",
+   "animator": "spin",
+   "params": {
+    "bones": [
+     "root"
+    ],
+    "axis": "z",
+    "degrees": 360
+   }
+  }
+ ]
+}

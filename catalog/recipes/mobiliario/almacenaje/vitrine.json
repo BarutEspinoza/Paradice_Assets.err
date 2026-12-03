@@ -1,0 +1,357 @@
+{
+ "id": "furniture.vitrine",
+ "label_es": "Vitrina",
+ "tags": [
+  "vitrina",
+  "expositor"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cabinet",
+     "label_es": "Vitrina alta"
+    },
+    {
+     "id": "case",
+     "label_es": "Vitrina mostrador"
+    },
+    {
+     "id": "curio",
+     "label_es": "Vitrina de rincón con patas"
+    }
+   ],
+   "default": "cabinet",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "items",
+   "label_es": "Con objetos",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "width",
+   "label_es": "Anchura",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "w": "0.13*width",
+  "d": "style=='case' ? 0.09 : 0.08",
+  "H": "style=='curio' ? 0.3 : 0.4"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "w",
+    "H*0.5",
+    "d"
+   ],
+   "size": [
+    0.012,
+    "H*0.5",
+    0.012
+   ],
+   "mirror": "xz",
+   "if": "style!='case'"
+  },
+  {
+   "id": "back",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H*0.5",
+    "-d"
+   ],
+   "size": [
+    "w",
+    "H*0.5",
+    0.008
+   ],
+   "if": "style!='case'"
+  },
+  {
+   "id": "side_glass",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    "w",
+    "H*0.5+0.02",
+    0.0
+   ],
+   "size": [
+    0.004,
+    "H*0.45",
+    "d"
+   ],
+   "mirror": "x",
+   "if": "style!='case'"
+  },
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    "w+0.01",
+    0.05,
+    "d+0.01"
+   ],
+   "if": "style!='case'"
+  },
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "H+0.01",
+    0
+   ],
+   "size": [
+    "w+0.015",
+    0.012,
+    "d+0.015"
+   ],
+   "if": "style!='case'"
+  },
+  {
+   "id": "shelf_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    "0.1+(H-0.1)*k/3",
+    0
+   ],
+   "size": [
+    "w",
+    0.006,
+    "d"
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "obj_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "o1",
+   "pos": [
+    "w*0.5*(k%2*2-1)",
+    "0.1+(H-0.1)*(floor(k/2)+1)/3+0.03",
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.032,
+    0.03
+   ],
+   "repeat": 4,
+   "as": "k",
+   "if": "style!='case' && items"
+  },
+  {
+   "id": "obj2_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "o2",
+   "from": [
+    "w*0.05",
+    "0.1+(H-0.1)*(k+1)/3+0.004",
+    0
+   ],
+   "to": [
+    "w*0.05",
+    "0.1+(H-0.1)*(k+1)/3+0.06",
+    0
+   ],
+   "radius": 0.016,
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='cabinet' && items"
+  },
+  {
+   "id": "c_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    "w*1.6",
+    0.07,
+    "d"
+   ],
+   "if": "style=='case'"
+  },
+  {
+   "id": "c_glass",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    0.16,
+    0
+   ],
+   "size": [
+    "w*1.6-0.01",
+    0.032,
+    "d-0.008"
+   ],
+   "if": "style=='case'"
+  },
+  {
+   "id": "c_frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    "w*1.6+0.006",
+    0.006,
+    "d+0.006"
+   ],
+   "if": "style=='case'"
+  },
+  {
+   "id": "c_floor",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    0.142,
+    0
+   ],
+   "size": [
+    "w*1.6-0.012",
+    0.004,
+    "d-0.01"
+   ],
+   "if": "style=='case'"
+  },
+  {
+   "id": "c_obj_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "o1",
+   "pos": [
+    "w*0.6*(k-1)*1.2",
+    0.17,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='case' && items"
+  },
+  {
+   "id": "c_leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "w*0.5",
+    "0.0",
+    "d*0.7"
+   ],
+   "to": [
+    "w*0.45",
+    "0.07",
+    "d*0.6"
+   ],
+   "radius": 0.014,
+   "mirror": "xz",
+   "if": "style=='curio'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "cloth": {
+   "ramp": "cloth_red"
+  },
+  "o1": {
+   "ramp": "gold"
+  },
+  "o2": {
+   "ramp": "cloth_blue"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/almacenaje"
+}

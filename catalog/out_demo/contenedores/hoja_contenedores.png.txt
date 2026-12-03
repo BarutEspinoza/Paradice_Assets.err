@@ -1,0 +1,64 @@
+0	cnt_barrel_wood	Barril
+1	cnt_barrel_tall	Barril alto y estrecho
+2	cnt_barrel_squat	Barril bajo y ancho
+3	cnt_barrel_old	Barril viejo con musgo
+4	cnt_barrel_water	Barril de agua abierto
+5	cnt_barrel_apples	Barril de manzanas
+6	cnt_barrel_tap	Barril de vino con grifo
+7	cnt_keg_wine	Tonel de vino en caballete
+8	cnt_keg_small	Barrilete
+9	cnt_keg_huge	Gran tonel de bodega
+10	cnt_barrels_trio	Trío de barriles
+11	cnt_barrels_stack	Barriles apilados
+12	cnt_bucket_wood	Cubo de madera
+13	cnt_bucket_water	Cubo con agua
+14	cnt_pail_milk	Lechera con leche
+15	cnt_bucket_rusty	Cubo de metal oxidado
+16	cnt_crate_wood	Caja de madera
+17	cnt_crate_old	Caja vieja y musgosa
+18	cnt_crate_reinforced	Caja reforzada con hierro
+19	cnt_crate_apples	Cajón de manzanas
+20	cnt_crate_straw	Cajón con paja
+21	cnt_crate_bottles	Cajón de botellas
+22	cnt_crate_damaged	Caja dañada
+23	cnt_crates_tower	Torre de cajas
+24	cnt_crates_pyramid	Pirámide de cajas
+25	cnt_crates_row	Hilera de cajas
+26	cnt_basket_round	Cesta redonda con asa
+27	cnt_basket_apples	Cesta de manzanas
+28	cnt_basket_hamper	Cesta de mimbre con tapa
+29	cnt_basket_creel	Cesta de pescador con peces
+30	cnt_basket_eggs	Cesta de huevos
+31	cnt_chest_wood	Cofre de madera
+32	cnt_chest_gold	Cofre con herrajes dorados
+33	cnt_chest_iron	Cofre reforzado de hierro
+34	cnt_chest_pirate	Cofre pirata abombado
+35	cnt_chest_treasure	Cofre del tesoro rebosante
+36	cnt_coffer_small	Arqueta pequeña
+37	cnt_trunk_big	Baúl grande de viaje
+38	cnt_chest_old	Cofre viejo y musgoso
+39	cnt_chest_open	Cofre abierto y vacío
+40	cnt_sack_grain	Saco de grano
+41	cnt_sack_flour	Saco de harina
+42	cnt_sack_potatoes	Saco abierto de patatas
+43	cnt_sack_coins	Saco abierto de monedas
+44	cnt_sack_pile	Pila de sacos
+45	cnt_pouch_leather	Bolsa de cuero
+46	cnt_pouch_coins	Bolsa de monedas
+47	cnt_pouch_strap	Zurrón con correa
+48	cnt_vase_bulb	Jarrón bulboso
+49	cnt_vase_tall	Jarrón esbelto azul
+50	cnt_urn	Urna con tapa
+51	cnt_pot_wide	Tinaja ancha
+52	cnt_bowl	Cuenco de barro
+53	cnt_vase_cracked	Jarrón agrietado
+54	cnt_jug	Jarra con asa
+55	cnt_amphora	Ánfora
+56	cnt_flask	Cantimplora de barro
+57	cnt_pitcher	Aguamanil
+58	cnt_cauldron_empty	Caldero vacío
+59	cnt_cauldron_green	Caldero de poción verde
+60	cnt_cauldron_stew	Marmita de estofado
+61	cnt_jar_jam	Tarro de mermelada
+62	cnt_jar_pickle	Frasco de encurtidos
+63	cnt_jar_potion	Frasco de botica

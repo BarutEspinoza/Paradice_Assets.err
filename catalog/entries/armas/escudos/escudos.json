@@ -1,0 +1,225 @@
+[
+ {
+  "id": "arm_shield_round_viking",
+  "recipe": "weapon.shield_round",
+  "label_es": "Escudo vikingo",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_ochre",
+   "emblem": "halves",
+   "paint2": "cloth_red"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_round_round",
+  "recipe": "weapon.shield_round",
+  "label_es": "Escudo redondo de hierro",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "iron",
+   "emblem": "plain",
+   "trim": "bronze"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_round_sun",
+  "recipe": "weapon.shield_round",
+  "label_es": "Escudo solar",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_blue",
+   "emblem": "circle",
+   "paint2": "gold",
+   "trim": "gold",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_buckler_plain",
+  "recipe": "weapon.shield_buckler",
+  "label_es": "Rodela de madera",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "leather",
+   "trim": "wood_light",
+   "emblem": "plain"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "arm_shield_buckler_spike",
+  "recipe": "weapon.shield_buckler",
+  "label_es": "Rodela con pincho",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "iron",
+   "spike": 1,
+   "emblem": "plain",
+   "trim": "bronze"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "arm_shield_buckler_painted",
+  "recipe": "weapon.shield_buckler",
+  "label_es": "Rodela pintada",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_teal",
+   "emblem": "circle",
+   "paint2": "gold"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "arm_shield_kite_knight",
+  "recipe": "weapon.shield_kite",
+  "label_es": "Escudo de cometa",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_blue",
+   "emblem": "cross",
+   "paint2": "white"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_kite_lion",
+  "recipe": "weapon.shield_kite",
+  "label_es": "Escudo de caballero rojo",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_red",
+   "emblem": "chevron",
+   "paint2": "gold",
+   "trim": "gold"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_kite_old",
+  "recipe": "weapon.shield_kite",
+  "label_es": "Escudo de cometa gastado",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_green",
+   "emblem": "band",
+   "age": 0.7,
+   "damage": 0.5,
+   "cracks": 0.4,
+   "dirt": 0.3
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_heater_blue",
+  "recipe": "weapon.shield_heater",
+  "label_es": "Escudo heráldico azul",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_blue",
+   "emblem": "halves",
+   "paint2": "white"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_heater_green",
+  "recipe": "weapon.shield_heater",
+  "label_es": "Escudo heráldico verde",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_green",
+   "emblem": "band",
+   "paint2": "gold",
+   "trim": "gold"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_tower_wood",
+  "recipe": "weapon.shield_tower",
+  "label_es": "Escudo torre de madera",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "leather",
+   "emblem": "cross",
+   "trim": "iron",
+   "paint2": "cloth_ochre"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_tower_guard",
+  "recipe": "weapon.shield_tower",
+  "label_es": "Escudo de guardia",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "cloth_red",
+   "emblem": "band",
+   "paint2": "gold",
+   "trim": "gold"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shield_tower_old",
+  "recipe": "weapon.shield_tower",
+  "label_es": "Escudo torre en ruinas",
+  "category": "armas/escudos",
+  "tags": [],
+  "params": {
+   "paint": "iron",
+   "emblem": "plain",
+   "age": 0.8,
+   "damage": 0.6,
+   "cracks": 0.6,
+   "dirt": 0.5
+  },
+  "variation": {
+   "size": 0.08
+  }
+ }
+]

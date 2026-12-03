@@ -1,0 +1,81 @@
+[
+ {
+  "id": "nat_herb_mint",
+  "recipe": "herb.rosette",
+  "label_es": "Menta",
+  "tags": [],
+  "params": {
+   "upright": 0.5
+  },
+  "variation": {
+   "leaves": 1.5,
+   "size": 0.15,
+   "upright": 0.15
+  }
+ },
+ {
+  "id": "nat_herb_basil",
+  "recipe": "herb.rosette",
+  "label_es": "Albahaca",
+  "tags": [],
+  "params": {
+   "upright": 0.3,
+   "leaf": "cloth_green",
+   "size": 0.8
+  },
+  "variation": {
+   "leaves": 1.5,
+   "size": 0.15,
+   "upright": 0.15
+  }
+ },
+ {
+  "id": "nat_herb_clover",
+  "recipe": "herb.rosette",
+  "label_es": "Trébol",
+  "tags": [],
+  "params": {
+   "upright": 0.0,
+   "size": 1.0,
+   "leaves": 6,
+   "leaf": "leaf_green"
+  },
+  "variation": {
+   "leaves": 1.5,
+   "size": 0.15,
+   "upright": 0.15
+  }
+ },
+ {
+  "id": "nat_herb_flowering",
+  "recipe": "herb.rosette",
+  "label_es": "Hierba florecida",
+  "tags": [],
+  "params": {
+   "flowers": true,
+   "upright": 0.4
+  },
+  "variation": {
+   "leaves": 1.5,
+   "size": 0.15,
+   "upright": 0.15
+  }
+ },
+ {
+  "id": "nat_herb_weed",
+  "recipe": "herb.rosette",
+  "label_es": "Maleza",
+  "tags": [],
+  "params": {
+   "upright": 0.7,
+   "leaves": 10,
+   "leaf": "leaf_dark",
+   "age": 0.2
+  },
+  "variation": {
+   "leaves": 1.5,
+   "size": 0.15,
+   "upright": 0.15
+  }
+ }
+]

@@ -1,0 +1,96 @@
+[
+ {
+  "id": "nat_crop_sugarcane",
+  "recipe": "crop.cane",
+  "label_es": "Caña de azúcar",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "canes": 1.5,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_sugarcane_purple",
+  "recipe": "crop.cane",
+  "label_es": "Caña morada",
+  "tags": [],
+  "params": {
+   "cane": "cloth_purple",
+   "height": 1.2
+  },
+  "variation": {
+   "canes": 1.5,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_bamboo_crop",
+  "recipe": "crop.cane",
+  "label_es": "Carrizo",
+  "tags": [],
+  "params": {
+   "cane": "cloth_ochre",
+   "canes": 8,
+   "height": 1.3
+  },
+  "variation": {
+   "canes": 1.5,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_plot_tilled",
+  "recipe": "crop.plot",
+  "label_es": "Bancal labrado",
+  "tags": [],
+  "params": {
+   "growth": 0.0
+  },
+  "variation": {}
+ },
+ {
+  "id": "nat_crop_plot_sprouts",
+  "recipe": "crop.plot",
+  "label_es": "Bancal con brotes",
+  "tags": [],
+  "params": {
+   "growth": 0.5
+  },
+  "variation": {}
+ },
+ {
+  "id": "nat_crop_plot_full",
+  "recipe": "crop.plot",
+  "label_es": "Bancal crecido",
+  "tags": [],
+  "params": {
+   "growth": 1.0,
+   "rows": 3
+  },
+  "variation": {}
+ },
+ {
+  "id": "nat_crop_plot_fenced",
+  "recipe": "crop.plot",
+  "label_es": "Bancal con valla",
+  "tags": [],
+  "params": {
+   "growth": 0.7,
+   "fence": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "nat_crop_sunflower",
+  "recipe": "flower.sunflower",
+  "label_es": "Girasol de cultivo",
+  "tags": [],
+  "params": {
+   "height": 1.0
+  },
+  "variation": {
+   "height": 0.12
+  }
+ }
+]

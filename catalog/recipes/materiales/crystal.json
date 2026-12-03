@@ -1,0 +1,330 @@
+{
+ "id": "mat.crystal",
+ "label_es": "Racimo de cristales",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "n",
+   "label_es": "Cristales",
+   "type": "int",
+   "default": 5,
+   "group": "forma",
+   "min": 1,
+   "max": 5
+  },
+  {
+   "id": "cr",
+   "label_es": "Cristal",
+   "type": "enum",
+   "default": "cloth_purple",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Esmeralda"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Amatista"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Topacio"
+    },
+    {
+     "id": "glass",
+     "label_es": "Diamante"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Aguamarina"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "cb0",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.28*size*0.6",
+    0
+   ],
+   "radius": 0.06,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>0"
+  },
+  {
+   "id": "ct0",
+   "shape": "cone",
+   "from": [
+    0,
+    "0.28*size*0.6",
+    0
+   ],
+   "to": [
+    0.0,
+    "0.28*size",
+    0
+   ],
+   "radius": 0.06,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>0"
+  },
+  {
+   "id": "cb1",
+   "shape": "cylinder",
+   "from": [
+    0.07,
+    0,
+    0.03
+   ],
+   "to": [
+    0.07,
+    "0.2*size*0.6",
+    0.03
+   ],
+   "radius": 0.045,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>1"
+  },
+  {
+   "id": "ct1",
+   "shape": "cone",
+   "from": [
+    0.07,
+    "0.2*size*0.6",
+    0.03
+   ],
+   "to": [
+    0.10600000000000001,
+    "0.2*size",
+    0.03
+   ],
+   "radius": 0.045,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>1"
+  },
+  {
+   "id": "cb2",
+   "shape": "cylinder",
+   "from": [
+    -0.07,
+    0,
+    0.02
+   ],
+   "to": [
+    -0.07,
+    "0.17*size*0.6",
+    0.02
+   ],
+   "radius": 0.04,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>2"
+  },
+  {
+   "id": "ct2",
+   "shape": "cone",
+   "from": [
+    -0.07,
+    "0.17*size*0.6",
+    0.02
+   ],
+   "to": [
+    -0.11200000000000002,
+    "0.17*size",
+    0.02
+   ],
+   "radius": 0.04,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>2"
+  },
+  {
+   "id": "cb3",
+   "shape": "cylinder",
+   "from": [
+    0.02,
+    0,
+    -0.07
+   ],
+   "to": [
+    0.02,
+    "0.13*size*0.6",
+    -0.07
+   ],
+   "radius": 0.035,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>3"
+  },
+  {
+   "id": "ct3",
+   "shape": "cone",
+   "from": [
+    0.02,
+    "0.13*size*0.6",
+    -0.07
+   ],
+   "to": [
+    0.038000000000000006,
+    "0.13*size",
+    -0.07
+   ],
+   "radius": 0.035,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>3"
+  },
+  {
+   "id": "cb4",
+   "shape": "cylinder",
+   "from": [
+    -0.04,
+    0,
+    0.07
+   ],
+   "to": [
+    -0.04,
+    "0.12*size*0.6",
+    0.07
+   ],
+   "radius": 0.03,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>4"
+  },
+  {
+   "id": "ct4",
+   "shape": "cone",
+   "from": [
+    -0.04,
+    "0.12*size*0.6",
+    0.07
+   ],
+   "to": [
+    -0.064,
+    "0.12*size",
+    0.07
+   ],
+   "radius": 0.03,
+   "material": "cr",
+   "bone": "gem",
+   "if": "n>4"
+  },
+  {
+   "id": "base",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.01,
+    0
+   ],
+   "size": [
+    0.15,
+    0.03,
+    0.12
+   ],
+   "material": "rkb"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$cr"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "cr": {
+   "ramp": "$cr"
+  },
+  "rkb": {
+   "ramp": "stone"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

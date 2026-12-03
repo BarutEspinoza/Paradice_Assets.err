@@ -1,0 +1,369 @@
+{
+ "id": "mat.stone",
+ "label_es": "Piedra",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Forma",
+   "type": "enum",
+   "default": "chunk",
+   "group": "forma",
+   "options": [
+    {
+     "id": "chunk",
+     "label_es": "Roca"
+    },
+    {
+     "id": "brick",
+     "label_es": "Ladrillo"
+    },
+    {
+     "id": "slab",
+     "label_es": "Losa"
+    },
+    {
+     "id": "pebbles",
+     "label_es": "Guijarros"
+    },
+    {
+     "id": "flint",
+     "label_es": "Pedernal"
+    }
+   ]
+  },
+  {
+   "id": "rk",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "stone",
+   "group": "material",
+   "options": [
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Arcilla"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Mármol"
+    },
+    {
+     "id": "ink",
+     "label_es": "Obsidiana"
+    },
+    {
+     "id": "dirt",
+     "label_es": "Tierra"
+    },
+    {
+     "id": "fur_grey",
+     "label_es": "Granito"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "c1",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.13,
+    0.09,
+    0.11
+   ],
+   "material": "rk",
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "if": "kind=='chunk'"
+  },
+  {
+   "id": "c2",
+   "shape": "ellipsoid",
+   "pos": [
+    0.07,
+    0.05,
+    0.04
+   ],
+   "size": [
+    0.08,
+    0.06,
+    0.07
+   ],
+   "material": "rk2",
+   "if": "kind=='chunk'"
+  },
+  {
+   "id": "c3",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.07,
+    0.045,
+    -0.05
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.06
+   ],
+   "material": "rk",
+   "if": "kind=='chunk'"
+  },
+  {
+   "id": "cv",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    0.14,
+    0.05
+   ],
+   "size": [
+    0.04,
+    0.012,
+    0.03
+   ],
+   "material": "rk2",
+   "if": "kind=='chunk'&&px>=32"
+  },
+  {
+   "id": "brick",
+   "shape": "box",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    0.24,
+    0.1,
+    0.12
+   ],
+   "material": "rk",
+   "round": 0.012,
+   "if": "kind=='brick'"
+  },
+  {
+   "id": "bh",
+   "shape": "box",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.2,
+    0.01,
+    0.09
+   ],
+   "material": "rk2",
+   "if": "kind=='brick'&&px>=32"
+  },
+  {
+   "id": "slab",
+   "shape": "box",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.3,
+    0.06,
+    0.2
+   ],
+   "material": "rk",
+   "round": 0.01,
+   "if": "kind=='slab'"
+  },
+  {
+   "id": "slab2",
+   "shape": "box",
+   "pos": [
+    0,
+    0.07,
+    0.0
+   ],
+   "size": [
+    0.28,
+    0.02,
+    0.18
+   ],
+   "material": "rk2",
+   "if": "kind=='slab'"
+  },
+  {
+   "id": "p1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.03,
+    0.0
+   ],
+   "size": [
+    0.05,
+    0.03,
+    0.05
+   ],
+   "material": "rk",
+   "if": "kind=='pebbles'"
+  },
+  {
+   "id": "p2",
+   "shape": "ellipsoid",
+   "pos": [
+    0.08,
+    0.025,
+    0.05
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.04
+   ],
+   "material": "rk2",
+   "if": "kind=='pebbles'"
+  },
+  {
+   "id": "p3",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.07,
+    0.03,
+    0.04
+   ],
+   "size": [
+    0.045,
+    0.03,
+    0.04
+   ],
+   "material": "rk",
+   "if": "kind=='pebbles'"
+  },
+  {
+   "id": "p4",
+   "shape": "ellipsoid",
+   "pos": [
+    0.02,
+    0.025,
+    -0.08
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.04
+   ],
+   "material": "rk2",
+   "if": "kind=='pebbles'"
+  },
+  {
+   "id": "p5",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.06,
+    0.02,
+    -0.06
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.03
+   ],
+   "material": "rk",
+   "if": "kind=='pebbles'"
+  },
+  {
+   "id": "shard",
+   "shape": "cone",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0.02,
+    0.2,
+    0
+   ],
+   "radius": 0.07,
+   "material": "rk",
+   "if": "kind=='flint'"
+  },
+  {
+   "id": "shard2",
+   "shape": "cone",
+   "from": [
+    0.07,
+    0.0,
+    0.02
+   ],
+   "to": [
+    0.1,
+    0.1,
+    0.02
+   ],
+   "radius": 0.045,
+   "material": "rk2",
+   "if": "kind=='flint'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "rk": {
+   "ramp": "$rk"
+  },
+  "rk2": {
+   "ramp": "$rk"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

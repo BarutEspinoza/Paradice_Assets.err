@@ -1,0 +1,379 @@
+{
+ "id": "light.lamp_modern",
+ "label_es": "Lámpara moderna",
+ "tags": [
+  "luz",
+  "lámpara",
+  "moderna"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "floor",
+     "label_es": "De pie"
+    },
+    {
+     "id": "table",
+     "label_es": "De mesa"
+    },
+    {
+     "id": "desk",
+     "label_es": "Flexo"
+    }
+   ],
+   "default": "floor",
+   "group": "forma"
+  },
+  {
+   "id": "shade",
+   "label_es": "Pantalla",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "metal",
+   "group": "material"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "bulb": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "f_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0,
+    "0.42*height",
+    0
+   ],
+   "radius": 0.011,
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_shade",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "shade",
+   "from": [
+    0,
+    "0.42*height-0.01",
+    0
+   ],
+   "to": [
+    0,
+    "0.42*height+0.1",
+    0
+   ],
+   "radius": 0.1,
+   "radius2": 0.065,
+   "if": "style=='floor'"
+  },
+  {
+   "id": "t_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.025,
+    0
+   ],
+   "radius": 0.06,
+   "if": "style=='table'"
+  },
+  {
+   "id": "t_vase",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.045,
+    0.06,
+    0.045
+   ],
+   "if": "style=='table'"
+  },
+  {
+   "id": "t_shade",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "shade",
+   "from": [
+    0,
+    0.12,
+    0
+   ],
+   "to": [
+    0,
+    0.22,
+    0
+   ],
+   "radius": 0.095,
+   "radius2": 0.06,
+   "if": "style=='table'"
+  },
+  {
+   "id": "d_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": 0.06,
+   "if": "style=='desk'"
+  },
+  {
+   "id": "d_arm1",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    -0.08,
+    0.17,
+    0
+   ],
+   "radius": 0.01,
+   "if": "style=='desk'"
+  },
+  {
+   "id": "d_arm2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    -0.08,
+    0.17,
+    0
+   ],
+   "to": [
+    0.03,
+    0.26,
+    0
+   ],
+   "radius": 0.01,
+   "if": "style=='desk'"
+  },
+  {
+   "id": "d_shade",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "shade",
+   "from": [
+    0.03,
+    0.26,
+    0
+   ],
+   "to": [
+    0.1,
+    0.2,
+    0
+   ],
+   "radius": 0.03,
+   "radius2": 0.075,
+   "if": "style=='desk'"
+  },
+  {
+   "id": "glow_f",
+   "bone": "bulb",
+   "shape": "cylinder",
+   "material": "flame_core",
+   "from": [
+    0,
+    "0.42*height+0.095",
+    0
+   ],
+   "to": [
+    0,
+    "0.42*height+0.1",
+    0
+   ],
+   "radius": 0.062,
+   "if": "lit && style=='floor'"
+  },
+  {
+   "id": "glow_t",
+   "bone": "bulb",
+   "shape": "cylinder",
+   "material": "flame_core",
+   "from": [
+    0,
+    0.215,
+    0
+   ],
+   "to": [
+    0,
+    0.222,
+    0
+   ],
+   "radius": 0.057,
+   "if": "lit && style=='table'"
+  },
+  {
+   "id": "glow_d",
+   "bone": "bulb",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0.085,
+    0.2,
+    0
+   ],
+   "size": [
+    0.045,
+    0.015,
+    0.045
+   ],
+   "if": "lit && style=='desk'"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "shade": {
+   "ramp": "$shade"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "bulb"
+    ],
+    "amp": 0.02,
+    "lean": 0.5,
+    "shift": [
+     "flame_core",
+     "shade"
+    ],
+    "shift_thr": 0.5
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "iluminacion/lamparas"
+}

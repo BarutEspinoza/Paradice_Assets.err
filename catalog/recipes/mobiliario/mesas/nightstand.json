@@ -1,0 +1,450 @@
+{
+ "id": "furniture.nightstand",
+ "label_es": "Mesita de noche",
+ "tags": [
+  "mesita",
+  "noche"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "drawer",
+     "label_es": "Con cajón"
+    },
+    {
+     "id": "cabinet",
+     "label_es": "Con puerta"
+    },
+    {
+     "id": "tripod",
+     "label_es": "Velador de tres patas"
+    }
+   ],
+   "default": "drawer",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "candle",
+   "label_es": "Con vela",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "bronze",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "th": "style=='tripod' ? 0.215 : 0.217"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "d_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.1",
+    0
+   ],
+   "size": [
+    0.09,
+    "0.1",
+    0.08
+   ],
+   "if": "style=='drawer'"
+  },
+  {
+   "id": "d_front",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.15",
+    0.082
+   ],
+   "size": [
+    0.075,
+    0.035,
+    0.004
+   ],
+   "if": "style=='drawer'"
+  },
+  {
+   "id": "d_front2",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.07",
+    0.082
+   ],
+   "size": [
+    0.075,
+    0.035,
+    0.004
+   ],
+   "if": "style=='drawer'"
+  },
+  {
+   "id": "d_knob",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    0,
+    "0.15",
+    0.09
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "if": "style=='drawer'"
+  },
+  {
+   "id": "d_knob2",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    0,
+    "0.07",
+    0.09
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "if": "style=='drawer'"
+  },
+  {
+   "id": "c_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.11",
+    0
+   ],
+   "size": [
+    0.095,
+    "0.11",
+    0.08
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.11",
+    0.082
+   ],
+   "size": [
+    0.075,
+    0.085,
+    0.004
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_gap",
+   "bone": "root",
+   "shape": "box",
+   "material": "dk",
+   "pos": [
+    0,
+    "0.11",
+    0.0845
+   ],
+   "size": [
+    0.077,
+    0.087,
+    0.002
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_door2",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "0.11",
+    0.0865
+   ],
+   "size": [
+    0.068,
+    0.078,
+    0.002
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_knob",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    0.05,
+    "0.11",
+    0.09
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.08,
+    0.015,
+    0.065
+   ],
+   "size": [
+    0.014,
+    0.015,
+    0.014
+   ],
+   "mirror": "xz",
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "t_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    "0.19",
+    0
+   ],
+   "to": [
+    0,
+    "0.205",
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='tripod'"
+  },
+  {
+   "id": "t_leg_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "0.08*cos(k*120)",
+    0,
+    "0.08*sin(k*120)"
+   ],
+   "to": [
+    "0.04*cos(k*120)",
+    "0.19",
+    "0.04*sin(k*120)"
+   ],
+   "radius": 0.014,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='tripod'"
+  },
+  {
+   "id": "t_shelf",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.07,
+    0
+   ],
+   "to": [
+    0,
+    0.08,
+    0
+   ],
+   "radius": 0.06,
+   "if": "style=='tripod'"
+  },
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.205",
+    0
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.09
+   ],
+   "if": "style!='tripod'"
+  },
+  {
+   "id": "dish",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    "th",
+    0
+   ],
+   "to": [
+    0,
+    "th+0.012",
+    0
+   ],
+   "radius": 0.04,
+   "if": "candle"
+  },
+  {
+   "id": "wax",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wax",
+   "from": [
+    0,
+    "th+0.012",
+    0
+   ],
+   "to": [
+    0,
+    "th+0.08",
+    0
+   ],
+   "radius": 0.02,
+   "if": "candle"
+  },
+  {
+   "id": "fl",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "th+0.095",
+    0
+   ],
+   "size": [
+    0.014,
+    0.022,
+    0.014
+   ],
+   "if": "candle"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "dk": {
+   "ramp": "ink"
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "wax": {
+   "ramp": "cloth_linen"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/mesas"
+}

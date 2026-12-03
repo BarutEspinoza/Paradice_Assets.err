@@ -1,0 +1,740 @@
+{
+ "id": "deco.statue",
+ "label_es": "Estatua",
+ "tags": [
+  "estatua",
+  "monumento",
+  "decoración"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estatua",
+   "type": "enum",
+   "options": [
+    {
+     "id": "knight",
+     "label_es": "Caballero"
+    },
+    {
+     "id": "angel",
+     "label_es": "Ángel con alas"
+    },
+    {
+     "id": "bust",
+     "label_es": "Busto sobre columna"
+    },
+    {
+     "id": "column",
+     "label_es": "Columna rota"
+    },
+    {
+     "id": "obelisk",
+     "label_es": "Obelisco"
+    },
+    {
+     "id": "hero",
+     "label_es": "Héroe con espada"
+    }
+   ],
+   "default": "knight",
+   "group": "forma"
+  },
+  {
+   "id": "mat",
+   "label_es": "Material",
+   "type": "enum",
+   "options": [
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Mármol"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    }
+   ],
+   "default": "stone",
+   "group": "material"
+  },
+  {
+   "id": "pedestal",
+   "label_es": "Con pedestal",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "py": "pedestal ? 0.11 : 0.0"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "ped",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    0.1,
+    0.05,
+    0.1
+   ],
+   "if": "pedestal && style!=\"column\" && style!=\"obelisk\""
+  },
+  {
+   "id": "ped_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    0,
+    0.105,
+    0
+   ],
+   "size": [
+    0.11,
+    0.012,
+    0.11
+   ],
+   "if": "pedestal && style!=\"column\" && style!=\"obelisk\""
+  },
+  {
+   "id": "k_legs",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    "py",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.1",
+    0
+   ],
+   "radius": 0.045,
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_body",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    "py+0.1",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.2",
+    0
+   ],
+   "radius": 0.055,
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    "py+0.24",
+    0
+   ],
+   "size": [
+    0.035,
+    0.04,
+    0.035
+   ],
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_plume",
+   "bone": "root",
+   "shape": "cone",
+   "material": "mat2",
+   "from": [
+    0,
+    "py+0.26",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.32",
+    -0.02
+   ],
+   "radius": 0.02,
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_arm",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "mat",
+   "from": [
+    0.06,
+    "py+0.18",
+    0
+   ],
+   "to": [
+    0.08,
+    "py+0.08",
+    0.04
+   ],
+   "radius": 0.018,
+   "mirror": "x",
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_shield",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    -0.09,
+    "py+0.12",
+    0.05
+   ],
+   "size": [
+    0.012,
+    0.05,
+    0.035
+   ],
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_sword",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "mat2",
+   "from": [
+    0.08,
+    "py+0.06",
+    0.04
+   ],
+   "to": [
+    0.08,
+    "py+0.3",
+    0.04
+   ],
+   "radius": 0.008,
+   "if": "style=='knight'"
+  },
+  {
+   "id": "k_guard",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    0.08,
+    "py+0.12",
+    0.04
+   ],
+   "size": [
+    0.03,
+    0.006,
+    0.008
+   ],
+   "if": "style=='knight'"
+  },
+  {
+   "id": "a_body",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    "py",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.2",
+    0
+   ],
+   "radius": 0.045,
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    "py+0.24",
+    0
+   ],
+   "size": [
+    0.035,
+    0.04,
+    0.035
+   ],
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_wing",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat2",
+   "pos": [
+    0.08,
+    "py+0.18",
+    -0.05
+   ],
+   "size": [
+    0.015,
+    0.12,
+    0.06
+   ],
+   "mirror": "x",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_wing2",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat2",
+   "pos": [
+    0.12,
+    "py+0.26",
+    -0.05
+   ],
+   "size": [
+    0.012,
+    0.07,
+    0.05
+   ],
+   "mirror": "x",
+   "rot": [
+    0,
+    0,
+    -35
+   ],
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_arm",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "mat",
+   "from": [
+    0.05,
+    "py+0.17",
+    0
+   ],
+   "to": [
+    0.06,
+    "py+0.1",
+    0.05
+   ],
+   "radius": 0.014,
+   "mirror": "x",
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_halo",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    0,
+    "py+0.3",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.306",
+    0
+   ],
+   "radius": 0.035,
+   "if": "style=='angel'"
+  },
+  {
+   "id": "b_col",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat2",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.25,
+    0
+   ],
+   "radius": 0.055,
+   "if": "style=='bust'"
+  },
+  {
+   "id": "b_cap",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat2",
+   "from": [
+    0,
+    0.25,
+    0
+   ],
+   "to": [
+    0,
+    0.27,
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='bust'"
+  },
+  {
+   "id": "b_head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    0.33,
+    0
+   ],
+   "size": [
+    0.04,
+    0.05,
+    0.04
+   ],
+   "if": "style=='bust'"
+  },
+  {
+   "id": "b_shoulder",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    0.28,
+    0
+   ],
+   "size": [
+    0.07,
+    0.025,
+    0.04
+   ],
+   "if": "style=='bust'"
+  },
+  {
+   "id": "c_col",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    "0.32+0.1*0",
+    0
+   ],
+   "radius": 0.065,
+   "if": "style=='column'"
+  },
+  {
+   "id": "c_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat2",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.04,
+    0
+   ],
+   "radius": 0.09,
+   "if": "style=='column'"
+  },
+  {
+   "id": "c_broken",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0.0,
+    0.33,
+    0
+   ],
+   "size": [
+    0.06,
+    0.03,
+    0.06
+   ],
+   "if": "style=='column'"
+  },
+  {
+   "id": "c_rubble",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0.1,
+    0.02,
+    0.07
+   ],
+   "size": [
+    0.035,
+    0.025,
+    0.03
+   ],
+   "if": "style=='column'"
+  },
+  {
+   "id": "c_drum",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0.12,
+    0.03,
+    -0.02
+   ],
+   "to": [
+    0.2,
+    0.03,
+    0.0
+   ],
+   "radius": 0.04,
+   "if": "style=='column'"
+  },
+  {
+   "id": "o_obe",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "mat",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.5,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.03,
+   "if": "style=='obelisk'"
+  },
+  {
+   "id": "o_tip",
+   "bone": "root",
+   "shape": "cone",
+   "material": "mat2",
+   "from": [
+    0,
+    0.5,
+    0
+   ],
+   "to": [
+    0,
+    0.58,
+    0
+   ],
+   "radius": 0.03,
+   "if": "style=='obelisk'"
+  },
+  {
+   "id": "o_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.1,
+    0.02,
+    0.1
+   ],
+   "if": "style=='obelisk'"
+  },
+  {
+   "id": "h_legs",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    "py",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.1",
+    0
+   ],
+   "radius": 0.04,
+   "if": "style=='hero'"
+  },
+  {
+   "id": "h_body",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    "py+0.1",
+    0
+   ],
+   "to": [
+    0,
+    "py+0.2",
+    0
+   ],
+   "radius": 0.05,
+   "if": "style=='hero'"
+  },
+  {
+   "id": "h_head",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    "py+0.24",
+    0
+   ],
+   "size": [
+    0.033,
+    0.038,
+    0.033
+   ],
+   "if": "style=='hero'"
+  },
+  {
+   "id": "h_arm",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "mat",
+   "from": [
+    0.05,
+    "py+0.19",
+    0
+   ],
+   "to": [
+    0.08,
+    "py+0.28",
+    0.0
+   ],
+   "radius": 0.016,
+   "if": "style=='hero'"
+  },
+  {
+   "id": "h_sword",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "mat2",
+   "from": [
+    0.08,
+    "py+0.28",
+    0
+   ],
+   "to": [
+    0.08,
+    "py+0.42",
+    0.0
+   ],
+   "radius": 0.008,
+   "if": "style=='hero'"
+  },
+  {
+   "id": "h_cape",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "cape",
+   "from": [
+    0,
+    "py+0.2",
+    -0.05
+   ],
+   "to": [
+    0.0,
+    "py+0.04",
+    -0.08
+   ],
+   "radius": 0.03,
+   "if": "style=='hero'"
+  },
+  {
+   "id": "h_arm2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "mat",
+   "from": [
+    -0.05,
+    "py+0.19",
+    0
+   ],
+   "to": [
+    -0.06,
+    "py+0.1",
+    0.0
+   ],
+   "radius": 0.016,
+   "if": "style=='hero'"
+  }
+ ],
+ "materials": {
+  "mat": {
+   "ramp": "$mat"
+  },
+  "mat2": {
+   "ramp": "$mat"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "cape": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "decoracion/urbano"
+}

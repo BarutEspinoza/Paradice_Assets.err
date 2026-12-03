@@ -1,0 +1,501 @@
+{
+ "id": "food.cake",
+ "label_es": "Pastel",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "tiers",
+   "label_es": "Pisos",
+   "type": "int",
+   "default": 1,
+   "group": "forma",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "id": "topper",
+   "label_es": "Adorno",
+   "type": "enum",
+   "default": "cherry",
+   "group": "forma",
+   "options": [
+    {
+     "id": "cherry",
+     "label_es": "Cereza"
+    },
+    {
+     "id": "candle",
+     "label_es": "Velas"
+    },
+    {
+     "id": "none",
+     "label_es": "Nada"
+    }
+   ]
+  },
+  {
+   "id": "frostm",
+   "label_es": "Cobertura",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Nata"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Fresa"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Caramelo"
+    },
+    {
+     "id": "hair_brown",
+     "label_es": "Chocolate"
+    }
+   ]
+  },
+  {
+   "id": "cakem",
+   "label_es": "Bizcocho",
+   "type": "enum",
+   "default": "cloth_ochre",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Vainilla"
+    },
+    {
+     "id": "wood",
+     "label_es": "Chocolate"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Terciopelo"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "cake0",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.065,
+    0
+   ],
+   "radius": 0.15,
+   "material": "cakem",
+   "if": "true"
+  },
+  {
+   "id": "frost0",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.055,
+    0
+   ],
+   "to": [
+    0,
+    0.085,
+    0
+   ],
+   "radius": 0.158,
+   "material": "frostm",
+   "if": "true"
+  },
+  {
+   "id": "frost_c0",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.01,
+    0
+   ],
+   "radius": 0.155,
+   "material": "frostm",
+   "if": "true&&px>=32"
+  },
+  {
+   "id": "cake1",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.08,
+    0
+   ],
+   "to": [
+    0,
+    0.14500000000000002,
+    0
+   ],
+   "radius": 0.10999999999999999,
+   "material": "cakem",
+   "if": "tiers>1"
+  },
+  {
+   "id": "frost1",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.135,
+    0
+   ],
+   "to": [
+    0,
+    0.165,
+    0
+   ],
+   "radius": 0.118,
+   "material": "frostm",
+   "if": "tiers>1"
+  },
+  {
+   "id": "frost_c1",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.08,
+    0
+   ],
+   "to": [
+    0,
+    0.09,
+    0
+   ],
+   "radius": 0.11499999999999999,
+   "material": "frostm",
+   "if": "tiers>1&&px>=32"
+  },
+  {
+   "id": "cake2",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.16,
+    0
+   ],
+   "to": [
+    0,
+    0.225,
+    0
+   ],
+   "radius": 0.06999999999999999,
+   "material": "cakem",
+   "if": "tiers>2"
+  },
+  {
+   "id": "frost2",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.215,
+    0
+   ],
+   "to": [
+    0,
+    0.245,
+    0
+   ],
+   "radius": 0.07799999999999999,
+   "material": "frostm",
+   "if": "tiers>2"
+  },
+  {
+   "id": "frost_c2",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.16,
+    0
+   ],
+   "to": [
+    0,
+    0.17,
+    0
+   ],
+   "radius": 0.075,
+   "material": "frostm",
+   "if": "tiers>2&&px>=32"
+  },
+  {
+   "id": "cherry",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.08*tiers+0.1",
+    0
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "material": "cloth_red",
+   "if": "topper=='cherry'"
+  },
+  {
+   "id": "cdl",
+   "shape": "cylinder",
+   "from": [
+    0.05,
+    "0.08*tiers+0.1",
+    0
+   ],
+   "to": [
+    0.05,
+    "0.08*tiers+0.14",
+    0
+   ],
+   "radius": 0.012,
+   "material": "white",
+   "if": "topper=='candle'"
+  },
+  {
+   "id": "flame",
+   "shape": "ellipsoid",
+   "pos": [
+    0.05,
+    "0.08*tiers+0.16",
+    0
+   ],
+   "size": [
+    0.018,
+    0.035,
+    0.018
+   ],
+   "material": "beak",
+   "if": "topper=='candle'",
+   "bone": "gem"
+  },
+  {
+   "id": "cdl2",
+   "shape": "cylinder",
+   "from": [
+    -0.04,
+    "0.08*tiers+0.1",
+    0.02
+   ],
+   "to": [
+    -0.04,
+    "0.08*tiers+0.14",
+    0.02
+   ],
+   "radius": 0.012,
+   "material": "cloth_blue",
+   "if": "topper=='candle'"
+  },
+  {
+   "id": "flame2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.04,
+    "0.08*tiers+0.16",
+    0.02
+   ],
+   "size": [
+    0.018,
+    0.035,
+    0.018
+   ],
+   "material": "beak",
+   "if": "topper=='candle'",
+   "bone": "gem"
+  },
+  {
+   "id": "drip0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.120",
+    0.1,
+    "0.000"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "topper=='berries'&&tiers==1"
+  },
+  {
+   "id": "drip1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.060",
+    0.1,
+    "0.104"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "topper=='berries'&&tiers==1"
+  },
+  {
+   "id": "drip2",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.060",
+    0.1,
+    "0.104"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "topper=='berries'&&tiers==1"
+  },
+  {
+   "id": "drip3",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.120",
+    0.1,
+    "0.000"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "topper=='berries'&&tiers==1"
+  },
+  {
+   "id": "drip4",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.060",
+    0.1,
+    "-0.104"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "topper=='berries'&&tiers==1"
+  },
+  {
+   "id": "drip5",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.060",
+    0.1,
+    "-0.104"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "topper=='berries'&&tiers==1"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "frostm": {
+   "ramp": "$frostm"
+  },
+  "cakem": {
+   "ramp": "$cakem"
+  },
+  "cloth_red": {
+   "ramp": "cloth_red"
+  },
+  "white": {
+   "ramp": "white"
+  },
+  "beak": {
+   "ramp": "beak"
+  },
+  "cloth_blue": {
+   "ramp": "cloth_blue"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "candle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.03,
+    "lean": 0,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

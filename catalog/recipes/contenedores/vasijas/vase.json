@@ -1,0 +1,573 @@
+{
+ "id": "container.vase",
+ "label_es": "Jarrón",
+ "tags": [
+  "jarrón",
+  "vasija",
+  "rompible"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "bulb",
+     "label_es": "Bulbosa"
+    },
+    {
+     "id": "tall",
+     "label_es": "Esbelta"
+    },
+    {
+     "id": "urn",
+     "label_es": "Urna con tapa"
+    },
+    {
+     "id": "pot",
+     "label_es": "Tinaja ancha"
+    },
+    {
+     "id": "bowl",
+     "label_es": "Cuenco"
+    }
+   ],
+   "default": "bulb",
+   "group": "forma"
+  },
+  {
+   "id": "glaze",
+   "label_es": "Esmalte",
+   "type": "enum",
+   "options": [
+    {
+     "id": "leather",
+     "label_es": "Barro"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ],
+   "default": "leather",
+   "group": "material"
+  },
+  {
+   "id": "accent",
+   "label_es": "Franja",
+   "type": "enum",
+   "options": [
+    {
+     "id": "leather",
+     "label_es": "Barro"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ],
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "band",
+   "label_es": "Con franja",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "h": "height"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "foot",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": 0.05,
+   "if": "style!='bowl'"
+  },
+  {
+   "id": "b_body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "glaze",
+   "pos": [
+    0,
+    "0.1*h",
+    0
+   ],
+   "size": [
+    0.1,
+    "0.1*h",
+    0.1
+   ],
+   "if": "style=='bulb'"
+  },
+  {
+   "id": "b_neck",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glaze",
+   "from": [
+    0,
+    "0.16*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.27*h",
+    0
+   ],
+   "radius": 0.035,
+   "if": "style=='bulb'"
+  },
+  {
+   "id": "b_lip",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "accent",
+   "from": [
+    0,
+    "0.25*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.3*h",
+    0
+   ],
+   "radius": 0.035,
+   "radius2": 0.065,
+   "if": "style=='bulb'"
+  },
+  {
+   "id": "t_body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "glaze",
+   "pos": [
+    0,
+    "0.13*h",
+    0
+   ],
+   "size": [
+    0.065,
+    "0.13*h",
+    0.065
+   ],
+   "if": "style=='tall'"
+  },
+  {
+   "id": "t_neck",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "glaze",
+   "from": [
+    0,
+    "0.22*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.34*h",
+    0
+   ],
+   "radius": 0.025,
+   "if": "style=='tall'"
+  },
+  {
+   "id": "t_lip",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "accent",
+   "from": [
+    0,
+    "0.32*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.36*h",
+    0
+   ],
+   "radius": 0.025,
+   "radius2": 0.05,
+   "if": "style=='tall'"
+  },
+  {
+   "id": "u_body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "glaze",
+   "pos": [
+    0,
+    "0.11*h",
+    0
+   ],
+   "size": [
+    0.12,
+    "0.11*h",
+    0.12
+   ],
+   "if": "style=='urn'"
+  },
+  {
+   "id": "u_shoulder",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "glaze",
+   "from": [
+    0,
+    "0.18*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.23*h",
+    0
+   ],
+   "radius": 0.09,
+   "radius2": 0.05,
+   "if": "style=='urn'"
+  },
+  {
+   "id": "u_lid",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "accent",
+   "from": [
+    0,
+    "0.23*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.27*h",
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.04,
+   "if": "style=='urn'"
+  },
+  {
+   "id": "u_knob",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "accent",
+   "pos": [
+    0,
+    "0.29*h",
+    0
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "if": "style=='urn'"
+  },
+  {
+   "id": "u_handle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "accent",
+   "from": [
+    0.1,
+    "0.18*h",
+    0
+   ],
+   "to": [
+    0.15,
+    "0.13*h",
+    0
+   ],
+   "radius": 0.014,
+   "mirror": "x",
+   "if": "style=='urn'"
+  },
+  {
+   "id": "p_body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "glaze",
+   "pos": [
+    0,
+    "0.075*h",
+    0
+   ],
+   "size": [
+    0.14,
+    "0.075*h",
+    0.14
+   ],
+   "if": "style=='pot'"
+  },
+  {
+   "id": "p_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    "0.14*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.17*h",
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='pot'"
+  },
+  {
+   "id": "p_in",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dark",
+   "from": [
+    0,
+    "0.165*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.175*h",
+    0
+   ],
+   "radius": 0.075,
+   "if": "style=='pot'"
+  },
+  {
+   "id": "w_body",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "glaze",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.1*h",
+    0
+   ],
+   "radius": 0.06,
+   "radius2": 0.12,
+   "if": "style=='bowl'"
+  },
+  {
+   "id": "w_in",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dark",
+   "from": [
+    0,
+    "0.095*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.105*h",
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='bowl'"
+  },
+  {
+   "id": "w_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    "0.09*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.1*h",
+    0
+   ],
+   "radius": 0.125,
+   "if": "style=='bowl'"
+  },
+  {
+   "id": "stripe_b",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    "0.07*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.11*h",
+    0
+   ],
+   "radius": 0.101,
+   "if": "band && style=='bulb'"
+  },
+  {
+   "id": "stripe_t",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    "0.11*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*h",
+    0
+   ],
+   "radius": 0.066,
+   "if": "band && style=='tall'"
+  },
+  {
+   "id": "stripe_u",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "accent",
+   "from": [
+    0,
+    "0.1*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.13*h",
+    0
+   ],
+   "radius": 0.121,
+   "if": "band && style=='urn'"
+  }
+ ],
+ "materials": {
+  "glaze": {
+   "ramp": "$glaze"
+  },
+  "accent": {
+   "ramp": "$accent"
+  },
+  "dark": {
+   "ramp": "bark"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 3,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  },
+  {
+   "name": "cracking",
+   "animator": "crack",
+   "params": {
+    "max": 1
+   },
+   "frames": 4,
+   "fps": 4
+  },
+  {
+   "name": "break",
+   "animator": "shatter",
+   "params": {
+    "chunks": 9,
+    "debris": 16
+   },
+   "frames": 10,
+   "fps": 12
+  }
+ ],
+ "category": "contenedores/vasijas"
+}

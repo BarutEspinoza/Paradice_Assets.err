@@ -1,0 +1,422 @@
+{
+ "id": "container.chest",
+ "label_es": "Cofre",
+ "tags": [
+  "cofre",
+  "contenedor"
+ ],
+ "params": [
+  {
+   "id": "width",
+   "label_es": "Anchura",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "bronze",
+   "group": "material"
+  },
+  {
+   "id": "lid",
+   "label_es": "Tapa",
+   "type": "enum",
+   "options": [
+    {
+     "id": "flat",
+     "label_es": "Plana"
+    },
+    {
+     "id": "domed",
+     "label_es": "Abombada"
+    }
+   ],
+   "default": "flat",
+   "group": "forma"
+  },
+  {
+   "id": "lock",
+   "label_es": "Cerradura",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "feet",
+   "label_es": "Patas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "gold",
+   "label_es": "Tesoro dentro",
+   "type": "bool",
+   "default": false,
+   "group": "contenido"
+  },
+  {
+   "id": "ajar",
+   "label_es": "Apertura (grados)",
+   "type": "float",
+   "min": 0,
+   "max": 110,
+   "step": 1,
+   "default": 0,
+   "group": "contenido"
+  }
+ ],
+ "vars": {
+  "w": "0.17*width",
+  "hb": "0.1*height",
+  "d": "0.12"
+ },
+ "bones": {
+  "root": {},
+  "lid": {
+   "parent": "root",
+   "pos": [
+    0,
+    "hb*2",
+    "-d"
+   ],
+   "rot": [
+    "-ajar",
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "hb",
+    0
+   ],
+   "size": [
+    "w",
+    "hb",
+    "d"
+   ],
+   "round": 0.008
+  },
+  {
+   "id": "bands",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "w*0.62",
+    "hb",
+    0
+   ],
+   "size": [
+    0.014,
+    "hb+0.003",
+    "d+0.003"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "base_band",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.012,
+    0
+   ],
+   "size": [
+    "w+0.003",
+    0.012,
+    "d+0.003"
+   ],
+   "if": "lid=='domed'"
+  },
+  {
+   "id": "lid_f",
+   "bone": "lid",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.025,
+    "d"
+   ],
+   "size": [
+    "w",
+    0.025,
+    "d"
+   ],
+   "round": 0.01,
+   "if": "lid=='flat'"
+  },
+  {
+   "id": "lid_bands",
+   "bone": "lid",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "w*0.62",
+    0.026,
+    "d"
+   ],
+   "size": [
+    0.014,
+    0.028,
+    "d+0.003"
+   ],
+   "mirror": "x",
+   "if": "lid=='flat'"
+  },
+  {
+   "id": "lid_d",
+   "bone": "lid",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.012,
+    "d"
+   ],
+   "size": [
+    "w",
+    0.062,
+    "d"
+   ],
+   "if": "lid=='domed'"
+  },
+  {
+   "id": "lid_dbands",
+   "bone": "lid",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "w*0.6",
+    0.012,
+    "d"
+   ],
+   "size": [
+    0.013,
+    0.066,
+    "d+0.003"
+   ],
+   "mirror": "x",
+   "if": "lid=='domed'"
+  },
+  {
+   "id": "lock",
+   "bone": "root",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    "hb*1.6",
+    "d+0.004"
+   ],
+   "size": [
+    0.02,
+    0.026,
+    0.008
+   ],
+   "if": "lock"
+  },
+  {
+   "id": "hasp",
+   "bone": "lid",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    0.02,
+    "d*2+0.004"
+   ],
+   "size": [
+    0.012,
+    0.03,
+    0.006
+   ],
+   "if": "lock"
+  },
+  {
+   "id": "feet",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "w-0.02",
+    0.01,
+    "d-0.02"
+   ],
+   "size": [
+    0.022,
+    0.012,
+    0.022
+   ],
+   "mirror": "xz",
+   "if": "feet"
+  },
+  {
+   "id": "pile",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0,
+    "hb*2-0.004",
+    0
+   ],
+   "size": [
+    "w*0.85",
+    0.035,
+    "d*0.78"
+   ],
+   "if": "gold"
+  },
+  {
+   "id": "coin_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    "(k-2.5)*w*0.28",
+    "hb*2+0.02+0.01*(k%2)",
+    "(k%3-1)*0.03"
+   ],
+   "size": [
+    0.03,
+    0.016,
+    0.03
+   ],
+   "repeat": 6,
+   "as": "k",
+   "if": "gold"
+  },
+  {
+   "id": "gem",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "ruby",
+   "pos": [
+    0.03,
+    "hb*2+0.04",
+    0.02
+   ],
+   "size": [
+    0.016,
+    0.016,
+    0.016
+   ],
+   "if": "gold"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "open",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "lid"
+    ],
+    "axis": "x",
+    "angle": -105
+   },
+   "frames": 6,
+   "fps": 10
+  },
+  {
+   "name": "close",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "lid"
+    ],
+    "axis": "x",
+    "angle": -105,
+    "reverse": true
+   },
+   "frames": 6,
+   "fps": 10
+  }
+ ],
+ "category": "contenedores/cofres"
+}

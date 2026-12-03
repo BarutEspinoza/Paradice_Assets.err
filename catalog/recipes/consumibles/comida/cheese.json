@@ -1,0 +1,388 @@
+{
+ "id": "food.cheese",
+ "label_es": "Queso",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Forma",
+   "type": "enum",
+   "default": "wheel",
+   "group": "forma",
+   "options": [
+    {
+     "id": "wheel",
+     "label_es": "Rueda"
+    },
+    {
+     "id": "wedge",
+     "label_es": "Cuña"
+    },
+    {
+     "id": "block",
+     "label_es": "Bloque"
+    }
+   ]
+  },
+  {
+   "id": "th",
+   "label_es": "Grosor",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.6,
+   "step": 0.01
+  },
+  {
+   "id": "chm",
+   "label_es": "Pasta",
+   "type": "enum",
+   "default": "cloth_ochre",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Amarillo"
+    },
+    {
+     "id": "fur_cream",
+     "label_es": "Crema"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Curado"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "wheel",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.1*th",
+    0
+   ],
+   "radius": 0.13,
+   "material": "chm",
+   "if": "kind=='wheel'"
+  },
+  {
+   "id": "rind",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.1*th",
+    0
+   ],
+   "radius": 0.133,
+   "material": "rindm",
+   "if": "kind=='wheel'&&false"
+  },
+  {
+   "id": "h1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06,
+    "0.1*th",
+    0.04
+   ],
+   "size": [
+    0.025,
+    0.01,
+    0.025
+   ],
+   "material": "holem",
+   "if": "kind=='wheel'&&px>=32"
+  },
+  {
+   "id": "h2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.05,
+    "0.1*th",
+    -0.03
+   ],
+   "size": [
+    0.02,
+    0.01,
+    0.02
+   ],
+   "material": "holem",
+   "if": "kind=='wheel'&&px>=32"
+  },
+  {
+   "id": "w0",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.062",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.062"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w1",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.188",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.188"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w2",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.312",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.312"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w3",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.438",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.438"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w4",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.562",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.562"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w5",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.688",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.688"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w6",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.812",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.812"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "w7",
+   "shape": "box",
+   "pos": [
+    "-0.13+0.26*0.938",
+    "0.05*th",
+    0
+   ],
+   "size": [
+    0.035750000000000004,
+    "0.1*th",
+    "0.26*0.938"
+   ],
+   "material": "chm",
+   "if": "kind=='wedge'"
+  },
+  {
+   "id": "blk",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.06*th",
+    0
+   ],
+   "size": [
+    0.2,
+    "0.12*th",
+    0.14
+   ],
+   "material": "chm",
+   "if": "kind=='block'"
+  },
+  {
+   "id": "blkrind",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.0",
+    0
+   ],
+   "size": [
+    0.2,
+    0.01,
+    0.14
+   ],
+   "material": "rindm",
+   "if": "kind=='block'"
+  },
+  {
+   "id": "bh1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    "0.12*th",
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.012,
+    0.03
+   ],
+   "material": "holem",
+   "if": "kind=='block'||kind=='wedge'&&false"
+  },
+  {
+   "id": "wh1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    "0.1*th+0.001",
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.012,
+    0.025
+   ],
+   "material": "holem",
+   "if": "kind=='wedge'&&px>=32"
+  },
+  {
+   "id": "hole",
+   "shape": "ellipsoid",
+   "pos": [
+    0.11,
+    "0.06*th",
+    0.07
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.015
+   ],
+   "material": "holem",
+   "if": "kind=='block'&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "chm": {
+   "ramp": "$chm"
+  },
+  "rindm": {
+   "ramp": "bronze"
+  },
+  "holem": {
+   "ramp": "bronze"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

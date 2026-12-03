@@ -1,0 +1,239 @@
+{
+ "id": "furniture.ottoman",
+ "label_es": "Puf",
+ "tags": [
+  "puf",
+  "otomana"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "pouf",
+     "label_es": "Puf redondo"
+    },
+    {
+     "id": "box",
+     "label_es": "Otomana cuadrada"
+    },
+    {
+     "id": "tufted",
+     "label_es": "Banqueta acolchada"
+    }
+   ],
+   "default": "pouf",
+   "group": "forma"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Tela",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_purple",
+   "group": "material"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "h": "height"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "pouf",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "cloth",
+   "pos": [
+    0,
+    "0.1*h",
+    0
+   ],
+   "size": [
+    0.13,
+    "0.1*h",
+    0.13
+   ],
+   "if": "style=='pouf'"
+  },
+  {
+   "id": "pouf_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cloth2",
+   "from": [
+    0,
+    "0.18*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.2*h",
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='pouf'"
+  },
+  {
+   "id": "b_box",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "0.1*h",
+    0
+   ],
+   "size": [
+    0.13,
+    "0.1*h",
+    0.13
+   ],
+   "round": 0.015,
+   "if": "style=='box'"
+  },
+  {
+   "id": "b_pad",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth2",
+   "pos": [
+    0,
+    "0.21*h",
+    0
+   ],
+   "size": [
+    0.115,
+    0.015,
+    0.115
+   ],
+   "round": 0.01,
+   "if": "style=='box'"
+  },
+  {
+   "id": "t_pad",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "0.14*h",
+    0
+   ],
+   "size": [
+    0.2,
+    0.045,
+    0.1
+   ],
+   "round": 0.02,
+   "if": "style=='tufted'"
+  },
+  {
+   "id": "t_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.17,
+    0.05,
+    0.07
+   ],
+   "size": [
+    0.02,
+    0.05,
+    0.02
+   ],
+   "mirror": "xz",
+   "if": "style=='tufted'"
+  },
+  {
+   "id": "t_btn_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    "-0.1+0.1*k",
+    "0.19*h",
+    0
+   ],
+   "size": [
+    0.012,
+    0.008,
+    0.012
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='tufted'"
+  },
+  {
+   "id": "trim",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.03*h",
+    0.131
+   ],
+   "size": [
+    0.13,
+    0.012,
+    0.004
+   ],
+   "if": "style=='box'"
+  }
+ ],
+ "materials": {
+  "cloth": {
+   "ramp": "$cloth"
+  },
+  "cloth2": {
+   "ramp": "$cloth"
+  },
+  "wood": {
+   "ramp": "$wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/sofas"
+}

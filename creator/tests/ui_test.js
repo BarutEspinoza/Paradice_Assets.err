@@ -138,7 +138,7 @@ const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
   await page.locator('#catGrid .thumb').first().click();
   await page.waitForFunction(() => window.__catalog.P.info && window.__catalog.state.selected);
   const selId = await page.evaluate(() => window.__catalog.state.selected);
-  ok(await page.locator('#catDetail').isVisible() && selId.startsWith('oak'), 'seleccionar una entrada abre el detalle: ' + selId);
+  ok(await page.locator('#catDetail').isVisible() && /oak|roble/i.test(selId + ' ' + (await page.textContent('#catDetail'))), 'seleccionar una entrada abre el detalle: ' + selId);
   await page.fill('#catSearch', ''); await page.waitForTimeout(2800);
   await page.evaluate(() => window.__catalog.setSeed(7)); await page.waitForTimeout(500);
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -197,7 +197,8 @@ const median = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
   await page.keyboard.press('Alt+2');
   const bigStats = await page.evaluate(async () => {
     const orig = window.PX_CATALOG, b = JSON.parse(JSON.stringify(orig)), base = b.entries.slice();
-    for (let k = 1; k <= 22; k++) for (const f of base) {
+    const nBase = window.PXCatalog.entries.length, reps = Math.max(0, Math.ceil(1000 / Math.max(1, nBase)) - 1);
+    for (let k = 1; k <= reps; k++) for (const f of base) {
       const copy = JSON.parse(JSON.stringify(f)); copy.source = 'k' + k + '/' + f.source;
       const arr = Array.isArray(copy.data) ? copy.data : [copy.data];
       for (const e of arr) e.id = e.id + '_k' + k;

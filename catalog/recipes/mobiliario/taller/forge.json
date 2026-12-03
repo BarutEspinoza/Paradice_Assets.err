@@ -1,0 +1,429 @@
+{
+ "id": "workshop.forge",
+ "label_es": "Fragua",
+ "tags": [
+  "fragua",
+  "herrero",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "forge",
+     "label_es": "Fragua de herrero"
+    },
+    {
+     "id": "portable",
+     "label_es": "Fragua portátil"
+    }
+   ],
+   "default": "forge",
+   "group": "forma"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "bellows",
+   "label_es": "Con fuelle",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "fy": "style=='forge' ? 0.225 : 0.165"
+ },
+ "bones": {
+  "root": {},
+  "fire": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "f_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.2,
+    0.1,
+    0.15
+   ],
+   "if": "style=='forge'"
+  },
+  {
+   "id": "f_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone2",
+   "pos": [
+    0,
+    0.205,
+    0.0
+   ],
+   "size": [
+    0.19,
+    0.01,
+    0.14
+   ],
+   "if": "style=='forge'"
+  },
+  {
+   "id": "f_wall",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.35,
+    -0.14
+   ],
+   "size": [
+    0.2,
+    0.15,
+    0.03
+   ],
+   "if": "style=='forge'"
+  },
+  {
+   "id": "f_hood",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0.32,
+    0.0
+   ],
+   "to": [
+    0,
+    0.55,
+    -0.1
+   ],
+   "radius": 0.19,
+   "radius2": 0.06,
+   "scale": [
+    1,
+    0.6
+   ],
+   "if": "style=='forge'"
+  },
+  {
+   "id": "f_pipe",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.55,
+    -0.1
+   ],
+   "to": [
+    0,
+    0.7,
+    -0.1
+   ],
+   "radius": 0.05,
+   "if": "style=='forge'"
+  },
+  {
+   "id": "f_coals",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ember",
+   "from": [
+    0,
+    0.205,
+    0.02
+   ],
+   "to": [
+    0,
+    0.225,
+    0.02
+   ],
+   "radius": 0.12,
+   "if": "style=='forge'"
+  },
+  {
+   "id": "bel_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "leather",
+   "pos": [
+    0.26,
+    0.09,
+    -0.02
+   ],
+   "size": [
+    0.05,
+    0.07,
+    0.1
+   ],
+   "if": "style=='forge' && bellows"
+  },
+  {
+   "id": "bel_ridge",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.26,
+    0.09,
+    -0.02
+   ],
+   "size": [
+    0.052,
+    0.012,
+    0.1
+   ],
+   "if": "style=='forge' && bellows"
+  },
+  {
+   "id": "bel_nozzle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.2,
+    0.12,
+    0.0
+   ],
+   "to": [
+    0.13,
+    0.17,
+    0.02
+   ],
+   "radius": 0.014,
+   "if": "style=='forge' && bellows"
+  },
+  {
+   "id": "bel_handle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.26,
+    0.17,
+    0.1
+   ],
+   "to": [
+    0.26,
+    0.3,
+    0.14
+   ],
+   "radius": 0.012,
+   "if": "style=='forge' && bellows"
+  },
+  {
+   "id": "p_legs",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.09,
+    0.05,
+    0.07
+   ],
+   "size": [
+    0.012,
+    0.05,
+    0.012
+   ],
+   "mirror": "xz",
+   "if": "style=='portable'"
+  },
+  {
+   "id": "p_pan",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.12,
+    0.0
+   ],
+   "size": [
+    0.13,
+    0.03,
+    0.1
+   ],
+   "if": "style=='portable'"
+  },
+  {
+   "id": "p_coals",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ember",
+   "from": [
+    0,
+    0.15,
+    0.0
+   ],
+   "to": [
+    0,
+    0.17,
+    0.0
+   ],
+   "radius": 0.09,
+   "scale": [
+    1,
+    0.75
+   ],
+   "if": "style=='portable'"
+  },
+  {
+   "id": "p_blow",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.14,
+    -0.1
+   ],
+   "to": [
+    0,
+    0.2,
+    -0.15
+   ],
+   "radius": 0.022,
+   "if": "style=='portable'"
+  },
+  {
+   "id": "p_crank",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.2,
+    -0.15
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.03
+   ],
+   "if": "style=='portable'"
+  },
+  {
+   "id": "fire_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "fy+0.04",
+    0.02
+   ],
+   "size": [
+    0.05,
+    0.06,
+    0.04
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "fire_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    "fy+0.025",
+    0.025
+   ],
+   "size": [
+    0.03,
+    0.036,
+    0.024
+   ],
+   "if": "lit"
+  }
+ ],
+ "materials": {
+  "stone": {
+   "ramp": "stone"
+  },
+  "stone2": {
+   "ramp": "stone"
+  },
+  "metal": {
+   "ramp": "iron"
+  },
+  "ember": {
+   "ramp": [
+    "#5a1a10",
+    "#8a2c14",
+    "#c4481c",
+    "#f0782c"
+   ]
+  },
+  "leather": {
+   "ramp": "leather"
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "fire"
+    ],
+    "amp": 0.1,
+    "lean": 2,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "mobiliario/taller"
+}

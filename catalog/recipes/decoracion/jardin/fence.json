@@ -1,0 +1,562 @@
+{
+ "id": "deco.fence",
+ "label_es": "Valla y cercado",
+ "tags": [
+  "valla",
+  "cerca",
+  "muro"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "picket",
+     "label_es": "Valla de estacas"
+    },
+    {
+     "id": "rail",
+     "label_es": "Valla de postes y travesaños"
+    },
+    {
+     "id": "stone",
+     "label_es": "Muro bajo de piedra"
+    },
+    {
+     "id": "iron",
+     "label_es": "Verja de hierro"
+    },
+    {
+     "id": "wicker",
+     "label_es": "Cercado de mimbre"
+    },
+    {
+     "id": "rope",
+     "label_es": "Soga y postes"
+    }
+   ],
+   "default": "picket",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood_light",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "L": "0.24*length"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "k_post_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L*(k-1)",
+    0.1,
+    0
+   ],
+   "size": [
+    0.014,
+    0.1,
+    0.014
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='picket'"
+  },
+  {
+   "id": "k_rail_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "0.07+0.08*k",
+    0.0
+   ],
+   "size": [
+    "L+0.01",
+    0.01,
+    0.01
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='picket'"
+  },
+  {
+   "id": "k_slat_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "L*(k-5)/5",
+    0.1,
+    0.016
+   ],
+   "size": [
+    0.018,
+    0.1,
+    0.005
+   ],
+   "repeat": 11,
+   "as": "k",
+   "if": "style=='picket'"
+  },
+  {
+   "id": "k_tip_{k}",
+   "bone": "root",
+   "shape": "cone",
+   "material": "wood2",
+   "from": [
+    "L*(k-5)/5",
+    0.2,
+    0.016
+   ],
+   "to": [
+    "L*(k-5)/5",
+    0.225,
+    0.016
+   ],
+   "radius": 0.018,
+   "repeat": 11,
+   "as": "k",
+   "if": "style=='picket' && px>=32"
+  },
+  {
+   "id": "r_post_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L*(k-1)",
+    0.12,
+    0
+   ],
+   "size": [
+    0.016,
+    0.12,
+    0.016
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='rail'"
+  },
+  {
+   "id": "r_rail_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    "-L",
+    "0.1+0.09*k",
+    0
+   ],
+   "to": [
+    "L",
+    "0.11+0.09*k",
+    0
+   ],
+   "radius": 0.012,
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='rail'"
+  },
+  {
+   "id": "s_wall",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    "L",
+    0.07,
+    0.05
+   ],
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_cap_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "stone2",
+   "pos": [
+    "L*(k-2)/2.5",
+    0.15,
+    0.0
+   ],
+   "size": [
+    0.07,
+    0.022,
+    0.056
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "style=='stone'"
+  },
+  {
+   "id": "s_line",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.07,
+    0.051
+   ],
+   "size": [
+    "L-0.01",
+    0.003,
+    0.002
+   ],
+   "if": "style=='stone' && px>=32"
+  },
+  {
+   "id": "i_post_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "L*(k-1)",
+    0.14,
+    0
+   ],
+   "size": [
+    0.012,
+    0.14,
+    0.012
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_rail_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    "0.06+0.15*k",
+    0
+   ],
+   "size": [
+    "L",
+    0.008,
+    0.008
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_bar_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "L*(k-5)/5",
+    0.12,
+    0
+   ],
+   "size": [
+    0.006,
+    0.12,
+    0.006
+   ],
+   "repeat": 11,
+   "as": "k",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_spike_{k}",
+   "bone": "root",
+   "shape": "cone",
+   "material": "metal",
+   "from": [
+    "L*(k-5)/5",
+    0.24,
+    0
+   ],
+   "to": [
+    "L*(k-5)/5",
+    0.28,
+    0
+   ],
+   "radius": 0.012,
+   "repeat": 11,
+   "as": "k",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_finial_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    "L*(k-1)",
+    0.29,
+    0
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "w_stake_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wick",
+   "from": [
+    "L*(k-5)/5",
+    0,
+    0
+   ],
+   "to": [
+    "L*(k-5)/5",
+    "0.16+0.02*(k%2)",
+    0
+   ],
+   "radius": 0.012,
+   "repeat": 11,
+   "as": "k",
+   "if": "style=='wicker'"
+  },
+  {
+   "id": "w_weave_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wick2",
+   "pos": [
+    0,
+    "0.05+0.045*k",
+    0.0
+   ],
+   "size": [
+    "L",
+    0.012,
+    0.016
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='wicker'"
+  },
+  {
+   "id": "o_post_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L*(k-1)",
+    0.1,
+    0
+   ],
+   "size": [
+    0.016,
+    0.1,
+    0.016
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='rope'"
+  },
+  {
+   "id": "o_rope1",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    -0.0,
+    0.17,
+    0
+   ],
+   "to": [
+    "-L",
+    0.14,
+    0
+   ],
+   "radius": 0.007,
+   "if": "style=='rope'"
+  },
+  {
+   "id": "o_rope2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0.0,
+    0.17,
+    0
+   ],
+   "to": [
+    "L",
+    0.14,
+    0
+   ],
+   "radius": 0.007,
+   "if": "style=='rope'"
+  },
+  {
+   "id": "o_rope3",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    -0.0,
+    0.1,
+    0
+   ],
+   "to": [
+    "-L",
+    0.08,
+    0
+   ],
+   "radius": 0.007,
+   "if": "style=='rope'"
+  },
+  {
+   "id": "o_rope4",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0.0,
+    0.1,
+    0
+   ],
+   "to": [
+    "L",
+    0.08,
+    0
+   ],
+   "radius": 0.007,
+   "if": "style=='rope'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "stone2": {
+   "ramp": "stone"
+  },
+  "dark": {
+   "ramp": [
+    "#2c323c",
+    "#424a58",
+    "#5c6676",
+    "#7a8698"
+   ]
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "wick": {
+   "ramp": [
+    "#6e4a22",
+    "#946632",
+    "#b88646",
+    "#d8a862"
+   ]
+  },
+  "wick2": {
+   "ramp": [
+    "#6e4a22",
+    "#946632",
+    "#b88646",
+    "#d8a862"
+   ]
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "decoracion/jardin"
+}

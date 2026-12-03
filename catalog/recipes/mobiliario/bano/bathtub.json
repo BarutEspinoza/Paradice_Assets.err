@@ -1,0 +1,432 @@
+{
+ "id": "bath.bathtub",
+ "label_es": "Bañera",
+ "tags": [
+  "bañera",
+  "tina",
+  "baño"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wooden",
+     "label_es": "Tina de madera"
+    },
+    {
+     "id": "clawfoot",
+     "label_es": "Bañera con patas"
+    },
+    {
+     "id": "modern",
+     "label_es": "Bañera moderna"
+    }
+   ],
+   "default": "wooden",
+   "group": "forma"
+  },
+  {
+   "id": "water",
+   "label_es": "Con agua",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "foam",
+   "label_es": "Con espuma",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "fy": "style=='wooden' ? 0.185 : (style=='clawfoot' ? 0.235 : 0.222)",
+  "sty": "style=='wooden' ? 1.0 : 2.0"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "w_tub",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.18,
+    0
+   ],
+   "radius": 0.14,
+   "radius2": 0.16,
+   "if": "style=='wooden'"
+  },
+  {
+   "id": "w_hoop",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "iron",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.06,
+    0
+   ],
+   "radius": 0.145,
+   "radius2": 0.147,
+   "if": "style=='wooden'"
+  },
+  {
+   "id": "w_hoop2",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "iron",
+   "from": [
+    0,
+    0.13,
+    0
+   ],
+   "to": [
+    0,
+    0.15,
+    0
+   ],
+   "radius": 0.157,
+   "radius2": 0.158,
+   "if": "style=='wooden'"
+  },
+  {
+   "id": "w_in",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dark",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.18,
+    0
+   ],
+   "radius": 0.15,
+   "if": "style=='wooden'"
+  },
+  {
+   "id": "w_wat",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.16,
+    0
+   ],
+   "to": [
+    0,
+    0.172,
+    0
+   ],
+   "radius": 0.15,
+   "if": "style=='wooden' && water"
+  },
+  {
+   "id": "c_body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "porc",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    0.11,
+    0.1,
+    0.22
+   ],
+   "if": "style=='clawfoot'"
+  },
+  {
+   "id": "c_in",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "dark",
+   "pos": [
+    0,
+    0.215,
+    0
+   ],
+   "size": [
+    0.085,
+    0.03,
+    0.2
+   ],
+   "if": "style=='clawfoot'"
+  },
+  {
+   "id": "c_wat",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "water",
+   "pos": [
+    0,
+    0.225,
+    0
+   ],
+   "size": [
+    0.08,
+    0.014,
+    0.19
+   ],
+   "if": "style=='clawfoot' && water"
+  },
+  {
+   "id": "c_leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    0.07,
+    0.0,
+    0.15
+   ],
+   "to": [
+    0.07,
+    0.07,
+    0.15
+   ],
+   "radius": 0.018,
+   "mirror": "xz",
+   "if": "style=='clawfoot'"
+  },
+  {
+   "id": "c_tap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    0,
+    0.22,
+    -0.2
+   ],
+   "to": [
+    0,
+    0.34,
+    -0.2
+   ],
+   "radius": 0.012,
+   "if": "style=='clawfoot'"
+  },
+  {
+   "id": "c_tap2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    0,
+    0.34,
+    -0.2
+   ],
+   "to": [
+    0,
+    0.33,
+    -0.14
+   ],
+   "radius": 0.01,
+   "if": "style=='clawfoot'"
+  },
+  {
+   "id": "m_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "porc",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.12,
+    0.1,
+    0.24
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_in",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.205,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.008,
+    0.22
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_wat",
+   "bone": "root",
+   "shape": "box",
+   "material": "water",
+   "pos": [
+    0,
+    0.212,
+    0.0
+   ],
+   "size": [
+    0.095,
+    0.004,
+    0.21
+   ],
+   "if": "style=='modern' && water"
+  },
+  {
+   "id": "m_tap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.2,
+    -0.23
+   ],
+   "to": [
+    0,
+    0.3,
+    -0.23
+   ],
+   "radius": 0.012,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_tap2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.3,
+    -0.23
+   ],
+   "to": [
+    0,
+    0.29,
+    -0.18
+   ],
+   "radius": 0.01,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "foam_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "foam",
+   "pos": [
+    "0.06*cos(k*100)",
+    "fy",
+    "0.1*sin(k*100)*(sty)"
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.04
+   ],
+   "repeat": 6,
+   "as": "k",
+   "if": "foam && water",
+   "jitter": {
+    "pos": 0.02
+   }
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": [
+    "#2c323c",
+    "#424a58",
+    "#5c6676",
+    "#7a8698"
+   ]
+  },
+  "water": {
+   "ramp": [
+    "#1e4a7a",
+    "#2e6aa4",
+    "#4a8ec8",
+    "#7ab6e0"
+   ]
+  },
+  "porc": {
+   "ramp": [
+    "#9aa4b4",
+    "#c4ccd8",
+    "#e2e8ee",
+    "#f6f8fb"
+   ]
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "foam": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/bano"
+}

@@ -1,0 +1,344 @@
+{
+ "id": "furniture.crib",
+ "label_es": "Cuna",
+ "tags": [
+  "cuna",
+  "bebé"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Tipo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "crib",
+     "label_es": "Cuna de barrotes"
+    },
+    {
+     "id": "cradle",
+     "label_es": "Moisés de balancín"
+    }
+   ],
+   "default": "crib",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood_light",
+   "group": "material"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Ropa",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "rocking",
+   "label_es": "Balanceo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "cradle": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.05,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "c_base",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.1,
+    0.01,
+    0.17
+   ],
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_post",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.14,
+    0.17
+   ],
+   "size": [
+    0.012,
+    0.14,
+    0.012
+   ],
+   "mirror": "xz",
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_rail",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.008,
+    0.008,
+    0.17
+   ],
+   "mirror": "x",
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_rail_e",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.2,
+    0.17
+   ],
+   "size": [
+    0.1,
+    0.008,
+    0.008
+   ],
+   "mirror": "z",
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_bar_{k}",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "-0.08+0.04*k",
+    0.14,
+    0.17
+   ],
+   "size": [
+    0.006,
+    0.06,
+    0.006
+   ],
+   "mirror": "z",
+   "repeat": 5,
+   "as": "k",
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_bar_s_{k}",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0.1,
+    0.14,
+    "-0.14+0.07*k"
+   ],
+   "size": [
+    0.006,
+    0.06,
+    0.006
+   ],
+   "mirror": "x",
+   "repeat": 5,
+   "as": "k",
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_mat",
+   "bone": "cradle",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.09,
+    0.015,
+    0.16
+   ],
+   "if": "style=='crib'"
+  },
+  {
+   "id": "c_leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.1,
+    0,
+    0.17
+   ],
+   "to": [
+    0.1,
+    0.1,
+    0.17
+   ],
+   "radius": 0.014,
+   "if": "style=='crib'",
+   "mirror": "xz"
+  },
+  {
+   "id": "r_body",
+   "bone": "cradle",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.11,
+    0
+   ],
+   "size": [
+    0.1,
+    0.06,
+    0.17
+   ],
+   "if": "style=='cradle'"
+  },
+  {
+   "id": "r_in",
+   "bone": "cradle",
+   "shape": "ellipsoid",
+   "material": "cloth",
+   "pos": [
+    0,
+    0.15,
+    0.02
+   ],
+   "size": [
+    0.08,
+    0.03,
+    0.15
+   ],
+   "if": "style=='cradle'"
+  },
+  {
+   "id": "r_hood",
+   "bone": "cradle",
+   "shape": "ellipsoid",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.18,
+    -0.1
+   ],
+   "size": [
+    0.095,
+    0.09,
+    0.06
+   ],
+   "if": "style=='cradle'"
+  },
+  {
+   "id": "r_rock",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.07,
+    0.015,
+    0
+   ],
+   "size": [
+    0.012,
+    0.015,
+    0.2
+   ],
+   "mirror": "x",
+   "if": "style=='cradle'"
+  },
+  {
+   "id": "baby",
+   "bone": "cradle",
+   "shape": "ellipsoid",
+   "material": "skin",
+   "pos": [
+    0,
+    0.19,
+    0.03
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.05
+   ],
+   "if": "style=='cradle'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "cloth": {
+   "ramp": "$cloth"
+  },
+  "skin": {
+   "ramp": "skin_1"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "rock",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "cradle"
+    ],
+    "amp": 0.0,
+    "roll": 5,
+    "freq": 1
+   },
+   "frames": 12,
+   "fps": 6
+  }
+ ],
+ "category": "mobiliario/camas"
+}

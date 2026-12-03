@@ -1,0 +1,78 @@
+[
+ {
+  "id": "nat_coral_staghorn",
+  "recipe": "water.coral_branch",
+  "label_es": "Coral cuerno de ciervo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "arms": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_coral_pink",
+  "recipe": "water.coral_branch",
+  "label_es": "Coral rosa",
+  "tags": [],
+  "params": {
+   "color": "pig_pink",
+   "arms": 7
+  },
+  "variation": {
+   "arms": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_coral_purple",
+  "recipe": "water.coral_branch",
+  "label_es": "Coral violeta",
+  "tags": [],
+  "params": {
+   "color": "cloth_purple",
+   "arms": 4,
+   "size": 1.2
+  },
+  "variation": {
+   "arms": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_coral_brain",
+  "recipe": "water.coral_dome",
+  "label_es": "Coral cerebro",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_coral_tube",
+  "recipe": "water.coral_dome",
+  "label_es": "Coral de tubos",
+  "tags": [],
+  "params": {
+   "kind": "tube",
+   "color": "cloth_ochre"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_coral_fan",
+  "recipe": "water.coral_dome",
+  "label_es": "Abanico de mar",
+  "tags": [],
+  "params": {
+   "kind": "fan",
+   "color": "cloth_purple"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ }
+]

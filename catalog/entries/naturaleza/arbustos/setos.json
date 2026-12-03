@@ -1,0 +1,159 @@
+[
+ {
+  "id": "nat_hedge",
+  "recipe": "plant.hedge",
+  "label_es": "Seto podado",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_long",
+  "recipe": "plant.hedge",
+  "label_es": "Seto largo",
+  "tags": [],
+  "params": {
+   "length": 1.8
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_short",
+  "recipe": "plant.hedge",
+  "label_es": "Seto bajo",
+  "tags": [],
+  "params": {
+   "height": 0.6,
+   "length": 0.8
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_tall",
+  "recipe": "plant.hedge",
+  "label_es": "Seto alto",
+  "tags": [],
+  "params": {
+   "height": 1.5
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_wild",
+  "recipe": "plant.hedge",
+  "label_es": "Seto silvestre",
+  "tags": [],
+  "params": {
+   "trimmed": false,
+   "length": 0.9
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_wild_flowers",
+  "recipe": "plant.hedge",
+  "label_es": "Seto silvestre con flores",
+  "tags": [],
+  "params": {
+   "trimmed": false,
+   "blooms": true,
+   "bloom_color": "pig_pink"
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_rose",
+  "recipe": "plant.hedge",
+  "label_es": "Seto de rosas",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "bloom_color": "cloth_red",
+   "height": 0.9
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_gate",
+  "recipe": "plant.hedge",
+  "label_es": "Seto con arco",
+  "tags": [],
+  "params": {
+   "gap": true,
+   "length": 1.4,
+   "height": 1.2
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_snowy",
+  "recipe": "plant.hedge",
+  "label_es": "Seto nevado",
+  "tags": [],
+  "params": {
+   "snow": true,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_autumn",
+  "recipe": "plant.hedge",
+  "label_es": "Seto de otoño",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_autumn",
+   "leaf_shade": "cloth_red",
+   "trimmed": false
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "nat_hedge_old",
+  "recipe": "plant.hedge",
+  "label_es": "Seto descuidado",
+  "tags": [],
+  "params": {
+   "trimmed": false,
+   "leaf": "leaf_dark",
+   "leaf_shade": "moss",
+   "moss": 0.4,
+   "age": 0.4,
+   "length": 1.1
+  },
+  "variation": {
+   "length": 0.1,
+   "height": 0.1
+  }
+ }
+]

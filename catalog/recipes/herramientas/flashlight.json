@@ -1,0 +1,275 @@
+{
+ "id": "tool.flashlight",
+ "label_es": "Linterna de mano",
+ "category": "herramientas",
+ "tags": [
+  "herramienta",
+  "luz"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.3,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "beam",
+   "label_es": "Haz de luz",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "L": "0.2*size"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "lens": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "L*0.4",
+    0
+   ],
+   "radius": 0.05,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L*0.8",
+    0
+   ],
+   "to": [
+    0,
+    "-L*0.1",
+    0
+   ],
+   "radius": 0.054,
+   "material": "bind",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "head",
+   "shape": "frustum",
+   "from": [
+    0,
+    "L*0.4",
+    0
+   ],
+   "to": [
+    0,
+    "L*1.0",
+    0
+   ],
+   "radius": 0.05,
+   "radius2": 0.085,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "lens",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "L*1.0",
+    0
+   ],
+   "to": [
+    0,
+    "L*1.0+0.012",
+    0
+   ],
+   "radius": 0.072,
+   "material": "gem",
+   "bone": "lens"
+  },
+  {
+   "id": "switch",
+   "shape": "box",
+   "pos": [
+    0,
+    "L*0.1",
+    0.052
+   ],
+   "size": [
+    0.02,
+    0.04,
+    0.012
+   ],
+   "material": "ruby",
+   "bone": "it"
+  },
+  {
+   "id": "cap",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L-0.01",
+    0
+   ],
+   "to": [
+    0,
+    "-L",
+    0
+   ],
+   "radius": 0.044,
+   "material": "iron",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "flicker",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "lens"
+    ],
+    "amp": 0.02,
+    "lean": 0,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

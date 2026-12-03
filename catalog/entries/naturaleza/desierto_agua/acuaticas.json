@@ -1,0 +1,66 @@
+[
+ {
+  "id": "nat_lilypad",
+  "recipe": "water.lilypad",
+  "label_es": "Nenúfar",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "pads": 1
+  }
+ },
+ {
+  "id": "nat_lilypad_group",
+  "recipe": "water.lilypad",
+  "label_es": "Nenúfares",
+  "tags": [],
+  "params": {
+   "pads": 5,
+   "flower": false
+  },
+  "variation": {
+   "pads": 1
+  }
+ },
+ {
+  "id": "nat_kelp",
+  "recipe": "water.kelp",
+  "label_es": "Algas verdes",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "strands": 1.5,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_kelp_brown",
+  "recipe": "water.kelp",
+  "label_es": "Kelp pardo",
+  "tags": [],
+  "params": {
+   "tone": "leaf_autumn",
+   "height": 1.4,
+   "strands": 7
+  },
+  "variation": {
+   "strands": 1.5,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_seagrass",
+  "recipe": "water.kelp",
+  "label_es": "Hierba marina",
+  "tags": [],
+  "params": {
+   "tone": "cloth_teal",
+   "height": 0.7,
+   "strands": 8
+  },
+  "variation": {
+   "strands": 1.5,
+   "height": 0.15
+  }
+ }
+]

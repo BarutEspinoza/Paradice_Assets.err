@@ -1,0 +1,400 @@
+{
+ "id": "mat.bone",
+ "label_es": "Hueso",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Pieza",
+   "type": "enum",
+   "default": "bone",
+   "group": "forma",
+   "options": [
+    {
+     "id": "bone",
+     "label_es": "Hueso"
+    },
+    {
+     "id": "skull",
+     "label_es": "Calavera"
+    },
+    {
+     "id": "fang",
+     "label_es": "Colmillo"
+    },
+    {
+     "id": "ribs",
+     "label_es": "Costillas"
+    }
+   ]
+  },
+  {
+   "id": "bn",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Hueso"
+    },
+    {
+     "id": "fur_cream",
+     "label_es": "Antiguo"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Blanqueado"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 15
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "shape": "capsule",
+   "from": [
+    -0.12,
+    0.05,
+    0
+   ],
+   "to": [
+    0.12,
+    0.05,
+    0
+   ],
+   "radius": 0.03,
+   "material": "bn",
+   "if": "kind=='bone'"
+  },
+  {
+   "id": "k1",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.14,
+    0.07,
+    0.025
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "material": "bn",
+   "if": "kind=='bone'"
+  },
+  {
+   "id": "k2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.14,
+    0.07,
+    -0.025
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "material": "bn",
+   "if": "kind=='bone'"
+  },
+  {
+   "id": "k3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.14,
+    0.07,
+    0.025
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "material": "bn",
+   "if": "kind=='bone'"
+  },
+  {
+   "id": "k4",
+   "shape": "ellipsoid",
+   "pos": [
+    0.14,
+    0.07,
+    -0.025
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "material": "bn",
+   "if": "kind=='bone'"
+  },
+  {
+   "id": "skull",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.1,
+    0.09,
+    0.1
+   ],
+   "material": "bn",
+   "if": "kind=='skull'"
+  },
+  {
+   "id": "jaw",
+   "shape": "box",
+   "pos": [
+    0,
+    0.03,
+    0.03
+   ],
+   "size": [
+    0.07,
+    0.04,
+    0.07
+   ],
+   "material": "bn",
+   "if": "kind=='skull'"
+  },
+  {
+   "id": "eyeL",
+   "shape": "ellipsoid",
+   "pos": [
+    0.035,
+    0.11,
+    0.085
+   ],
+   "size": [
+    0.025,
+    0.03,
+    0.015
+   ],
+   "material": "ink",
+   "if": "kind=='skull'"
+  },
+  {
+   "id": "eyeR",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.035,
+    0.11,
+    0.085
+   ],
+   "size": [
+    0.025,
+    0.03,
+    0.015
+   ],
+   "material": "ink",
+   "if": "kind=='skull'"
+  },
+  {
+   "id": "nose",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.075,
+    0.095
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.01
+   ],
+   "material": "ink",
+   "if": "kind=='skull'"
+  },
+  {
+   "id": "fang",
+   "shape": "cone",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.045,
+   "material": "bn",
+   "rot": [
+    0,
+    0,
+    8
+   ],
+   "if": "kind=='fang'"
+  },
+  {
+   "id": "fangb",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.04,
+    0
+   ],
+   "radius": 0.047,
+   "material": "bn2",
+   "if": "kind=='fang'"
+  },
+  {
+   "id": "rib0_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.0+0.1*cos(-30+150*i/6)",
+    "0.040+0.1*sin(-30+150*i/6)",
+    0
+   ],
+   "to": [
+    "0.0+0.1*cos(-30+150*(i+1)/6)",
+    "0.040+0.1*sin(-30+150*(i+1)/6)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/6",
+   "material": "bn",
+   "repeat": "6",
+   "as": "i",
+   "if": "kind=='ribs'"
+  },
+  {
+   "id": "rib1_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.0+0.1*cos(-30+150*i/6)",
+    "0.085+0.1*sin(-30+150*i/6)",
+    0
+   ],
+   "to": [
+    "0.0+0.1*cos(-30+150*(i+1)/6)",
+    "0.085+0.1*sin(-30+150*(i+1)/6)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/6",
+   "material": "bn",
+   "repeat": "6",
+   "as": "i",
+   "if": "kind=='ribs'"
+  },
+  {
+   "id": "rib2_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.0+0.1*cos(-30+150*i/6)",
+    "0.130+0.1*sin(-30+150*i/6)",
+    0
+   ],
+   "to": [
+    "0.0+0.1*cos(-30+150*(i+1)/6)",
+    "0.130+0.1*sin(-30+150*(i+1)/6)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/6",
+   "material": "bn",
+   "repeat": "6",
+   "as": "i",
+   "if": "kind=='ribs'"
+  },
+  {
+   "id": "rib3_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.0+0.1*cos(-30+150*i/6)",
+    "0.175+0.1*sin(-30+150*i/6)",
+    0
+   ],
+   "to": [
+    "0.0+0.1*cos(-30+150*(i+1)/6)",
+    "0.175+0.1*sin(-30+150*(i+1)/6)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/6",
+   "material": "bn",
+   "repeat": "6",
+   "as": "i",
+   "if": "kind=='ribs'"
+  },
+  {
+   "id": "spine",
+   "shape": "capsule",
+   "from": [
+    -0.1,
+    0.0,
+    0.0
+   ],
+   "to": [
+    -0.1,
+    0.2,
+    0.0
+   ],
+   "radius": 0.015,
+   "material": "bn",
+   "if": "kind=='ribs'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "bn": {
+   "ramp": "$bn"
+  },
+  "bn2": {
+   "ramp": "fur_cream"
+  },
+  "ink": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

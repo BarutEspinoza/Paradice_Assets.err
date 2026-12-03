@@ -1,0 +1,100 @@
+[
+ {
+  "id": "lit_torch_wall",
+  "recipe": "light.torch_wall",
+  "label_es": "Antorcha de pared sobre piedra",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "flame_size": 0.15
+  }
+ },
+ {
+  "id": "lit_sconce_iron",
+  "recipe": "light.torch_wall",
+  "label_es": "Aplique de hierro con vela",
+  "tags": [],
+  "params": {
+   "style": "sconce",
+   "wallmat": "wood_light",
+   "flame_size": 0.8
+  },
+  "variation": {
+   "flame_size": 0.1
+  }
+ },
+ {
+  "id": "lit_torch_ring",
+  "recipe": "light.torch_wall",
+  "label_es": "Aro de fuego ornamental",
+  "tags": [],
+  "params": {
+   "style": "ring",
+   "metal": "gold",
+   "wallmat": "bark"
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_torch_wall_out",
+  "recipe": "light.torch_wall",
+  "label_es": "Antorcha de pared apagada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "age": 0.5
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_torch_post",
+  "recipe": "light.torch_stand",
+  "label_es": "Antorcha clavada en el suelo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "flame_size": 0.15
+  }
+ },
+ {
+  "id": "lit_torch_tripod",
+  "recipe": "light.torch_stand",
+  "label_es": "Antorcha con trípode",
+  "tags": [],
+  "params": {
+   "base": "tripod",
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "lit_torch_block",
+  "recipe": "light.torch_stand",
+  "label_es": "Antorcha sobre bloque de piedra",
+  "tags": [],
+  "params": {
+   "base": "block",
+   "head": "bowl",
+   "height": 1.3,
+   "metal": "bronze"
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "lit_torch_stand_out",
+  "recipe": "light.torch_stand",
+  "label_es": "Antorcha de pie apagada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "age": 0.4,
+   "dirt": 0.3
+  },
+  "variation": {}
+ }
+]

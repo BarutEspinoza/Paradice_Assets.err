@@ -1,0 +1,272 @@
+[
+ {
+  "id": "con_mug_ale",
+  "recipe": "drink.mug",
+  "label_es": "Jarra de cerveza",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_mug_tankard",
+  "recipe": "drink.mug",
+  "label_es": "Tanque de peltre",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "vessel": "tankard",
+   "vesm": "metal",
+   "lid": true
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_mug_wine",
+  "recipe": "drink.mug",
+  "label_es": "Copa de vino",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "vessel": "goblet",
+   "liqm": "cloth_red",
+   "vesm": "gold"
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_mug_milk",
+  "recipe": "drink.mug",
+  "label_es": "Jarra de leche",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "liqm": "fur_white",
+   "foam": false,
+   "vesm": "bronze"
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_mug_mead",
+  "recipe": "drink.mug",
+  "label_es": "Hidromiel",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "liqm": "leaf_autumn",
+   "vesm": "wood_light"
+  },
+  "variation": {
+   "size": 0.028
+  }
+ },
+ {
+  "id": "con_bottle_wine",
+  "recipe": "drink.bottle",
+  "label_es": "Botella de vino",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "shape": 0.05
+  }
+ },
+ {
+  "id": "con_bottle_white",
+  "recipe": "drink.bottle",
+  "label_es": "Botella de vino blanco",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "glassm": "cloth_green",
+   "foilm": "gold",
+   "shape": "slim"
+  },
+  "variation": {
+   "shape": 0.05
+  }
+ },
+ {
+  "id": "con_bottle_rum",
+  "recipe": "drink.bottle",
+  "label_es": "Botella de ron",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "shape": "squat",
+   "glassm": "leaf_autumn",
+   "foilm": "wood_light",
+   "labelm": "cloth_red"
+  },
+  "variation": {
+   "shape": 0.05
+  }
+ },
+ {
+  "id": "con_bottle_flask",
+  "recipe": "drink.bottle",
+  "label_es": "Petaca",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "shape": "flask",
+   "glassm": "iron",
+   "foilm": "gold"
+  },
+  "variation": {
+   "shape": 0.05
+  }
+ },
+ {
+  "id": "con_bottle_clear",
+  "recipe": "drink.bottle",
+  "label_es": "Botella de agua",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "glassm": "glass",
+   "foilm": "white",
+   "shape": "slim"
+  },
+  "variation": {
+   "shape": 0.05
+  }
+ },
+ {
+  "id": "con_bottle_blue",
+  "recipe": "drink.bottle",
+  "label_es": "Botella azul",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "glassm": "cloth_blue",
+   "foilm": "cloth_red",
+   "shape": "squat"
+  },
+  "variation": {
+   "shape": 0.05
+  }
+ },
+ {
+  "id": "con_barrel_ale",
+  "recipe": "drink.barrel",
+  "label_es": "Barril de cerveza",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_barrel_rum",
+  "recipe": "drink.barrel",
+  "label_es": "Barril de ron",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "woodm": "bark",
+   "hoopm": "bronze",
+   "tap": true,
+   "size": 0.85
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_barrel_water",
+  "recipe": "drink.barrel",
+  "label_es": "Barrilete de agua",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "woodm": "wood_light",
+   "tap": false,
+   "size": 0.75
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_barrel_wine",
+  "recipe": "drink.barrel",
+  "label_es": "Tonel de vino",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "size": 1.3,
+   "woodm": "bark",
+   "hoopm": "gold"
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_jug_clay",
+  "recipe": "drink.jug",
+  "label_es": "Cántaro de barro",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_jug_glaze",
+  "recipe": "drink.jug",
+  "label_es": "Jarra esmaltada",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "clay": "cloth_teal",
+   "decom": "white",
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_jug_big",
+  "recipe": "drink.jug",
+  "label_es": "Tinaja grande",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "size": 1.35,
+   "clay": "leather",
+   "decom": "cloth_red",
+   "cork": false
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "con_jug_white",
+  "recipe": "drink.jug",
+  "label_es": "Jarra de leche",
+  "category": "consumibles/bebidas",
+  "tags": [],
+  "params": {
+   "clay": "cloth_linen",
+   "size": 0.85
+  },
+  "variation": {
+   "size": 0.06
+  }
+ }
+]

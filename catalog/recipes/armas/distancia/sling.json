@@ -1,0 +1,168 @@
+{
+ "id": "weapon.sling",
+ "label_es": "Honda",
+ "category": "armas/distancia",
+ "tags": [
+  "arma"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 0
+ },
+ "parts": [
+  {
+   "id": "pouch",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0.055,
+    0.04,
+    0.035
+   ],
+   "material": "bind"
+  },
+  {
+   "id": "stone",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.01,
+    0.012
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "stone"
+  },
+  {
+   "id": "cordl",
+   "shape": "capsule",
+   "from": [
+    0.03,
+    0.01,
+    0
+   ],
+   "to": [
+    "0.1*size",
+    0.2,
+    0
+   ],
+   "radius": 0.01,
+   "material": "cord"
+  },
+  {
+   "id": "cordr",
+   "shape": "capsule",
+   "from": [
+    -0.03,
+    0.01,
+    0
+   ],
+   "to": [
+    "-0.1*size",
+    0.2,
+    0
+   ],
+   "radius": 0.01,
+   "material": "cord"
+  },
+  {
+   "id": "knobl",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.1*size",
+    0.2,
+    0
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "material": "bind"
+  },
+  {
+   "id": "knobr",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.1*size",
+    0.2,
+    0
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "material": "bind"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "stone": {
+   "ramp": "stone"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "swing",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "root"
+    ],
+    "amp": 6,
+    "freq": 2
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+[
+  {"id": "naturaleza", "label_es": "Naturaleza", "children": [
+    {"id": "arboles", "label_es": "Árboles"},
+    {"id": "plantas", "label_es": "Plantas y cultivos"},
+    {"id": "rocas", "label_es": "Rocas"}
+  ]},
+  {"id": "mobiliario", "label_es": "Mobiliario", "children": [
+    {"id": "sillas", "label_es": "Sillas y sofás"},
+    {"id": "mesas", "label_es": "Mesas"}
+  ]},
+  {"id": "iluminacion", "label_es": "Iluminación"},
+  {"id": "herramientas", "label_es": "Herramientas"},
+  {"id": "contenedores", "label_es": "Contenedores"},
+  {"id": "vehiculos", "label_es": "Vehículos"}
+]

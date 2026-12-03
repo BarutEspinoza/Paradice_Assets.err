@@ -1,0 +1,524 @@
+{
+ "id": "furniture.wardrobe",
+ "label_es": "Armario",
+ "tags": [
+  "armario",
+  "ropero"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wardrobe",
+     "label_es": "Armario"
+    },
+    {
+     "id": "armoire",
+     "label_es": "Armario con espejo"
+    },
+    {
+     "id": "locker",
+     "label_es": "Taquilla metálica"
+    }
+   ],
+   "default": "wardrobe",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "bronze",
+   "group": "material"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.3,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "ajar",
+   "label_es": "Apertura",
+   "type": "float",
+   "min": 0,
+   "max": 100,
+   "step": 1,
+   "default": 0,
+   "group": "estado"
+  }
+ ],
+ "vars": {
+  "w": "style=='locker' ? 0.1 : 0.14",
+  "d": "style=='locker' ? 0.09 : 0.1",
+  "H": "0.36*height"
+ },
+ "bones": {
+  "root": {},
+  "door_l": {
+   "parent": "root",
+   "pos": [
+    "-w",
+    0.03,
+    "d"
+   ],
+   "rot": [
+    0,
+    "ajar",
+    0
+   ]
+  },
+  "door_r": {
+   "parent": "root",
+   "pos": [
+    "w",
+    0.03,
+    "d"
+   ],
+   "rot": [
+    0,
+    "-ajar",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "H*0.5+0.03",
+    0
+   ],
+   "size": [
+    "w",
+    "H*0.5",
+    "d"
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.015,
+    0.0
+   ],
+   "size": [
+    "w+0.012",
+    0.015,
+    "d+0.012"
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "cornice",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H+0.045",
+    0.0
+   ],
+   "size": [
+    "w+0.015",
+    0.015,
+    "d+0.015"
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "crown",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wood2",
+   "pos": [
+    0,
+    "H+0.075",
+    0.0
+   ],
+   "size": [
+    "w*0.6",
+    0.025,
+    "d*0.6"
+   ],
+   "if": "style=='wardrobe'"
+  },
+  {
+   "id": "door_l",
+   "bone": "door_l",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "w*0.5-0.002",
+    "H*0.5-0.0",
+    0
+   ],
+   "size": [
+    "w*0.5-0.004",
+    "H*0.45",
+    0.008
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "door_r",
+   "bone": "door_r",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "-w*0.5+0.002",
+    "H*0.5-0.0",
+    0
+   ],
+   "size": [
+    "w*0.5-0.004",
+    "H*0.45",
+    0.008
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "panel_l",
+   "bone": "door_l",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "w*0.5",
+    "H*0.5",
+    0.008
+   ],
+   "size": [
+    "w*0.33",
+    "H*0.33",
+    0.004
+   ],
+   "if": "style=='wardrobe'"
+  },
+  {
+   "id": "panel_r",
+   "bone": "door_r",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "-w*0.5",
+    "H*0.5",
+    0.008
+   ],
+   "size": [
+    "w*0.33",
+    "H*0.33",
+    0.004
+   ],
+   "if": "style=='wardrobe'"
+  },
+  {
+   "id": "mirror_l",
+   "bone": "door_l",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    "w*0.5",
+    "H*0.5",
+    0.008
+   ],
+   "size": [
+    "w*0.33",
+    "H*0.36",
+    0.004
+   ],
+   "if": "style=='armoire'"
+  },
+  {
+   "id": "mirror_r",
+   "bone": "door_r",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    "-w*0.5",
+    "H*0.5",
+    0.008
+   ],
+   "size": [
+    "w*0.33",
+    "H*0.36",
+    0.004
+   ],
+   "if": "style=='armoire'"
+  },
+  {
+   "id": "knob_l",
+   "bone": "door_l",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "w*0.08",
+    "H*0.5",
+    0.016
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "knob_r",
+   "bone": "door_r",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "-w*0.08",
+    "H*0.5",
+    0.016
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "inside",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    "H*0.5+0.03",
+    -0.005
+   ],
+   "size": [
+    "w-0.02",
+    "H*0.45",
+    "d-0.02"
+   ],
+   "if": "style!='locker'"
+  },
+  {
+   "id": "l_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "steel",
+   "pos": [
+    0,
+    "H*0.5+0.02",
+    0
+   ],
+   "size": [
+    "w*0.8",
+    "H*0.5",
+    "d"
+   ],
+   "if": "style=='locker'"
+  },
+  {
+   "id": "l_dl",
+   "bone": "root",
+   "shape": "box",
+   "material": "steel2",
+   "pos": [
+    "w*0.4-0.002",
+    "H*0.5+0.02",
+    "d"
+   ],
+   "size": [
+    "w*0.4-0.004",
+    "H*0.47",
+    0.006
+   ],
+   "if": "style=='locker'"
+  },
+  {
+   "id": "l_dr",
+   "bone": "root",
+   "shape": "box",
+   "material": "steel2",
+   "pos": [
+    "-w*0.4+0.002",
+    "H*0.5+0.02",
+    "d"
+   ],
+   "size": [
+    "w*0.4-0.004",
+    "H*0.47",
+    0.006
+   ],
+   "if": "style=='locker'"
+  },
+  {
+   "id": "l_vent_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    "w*0.4*(2*k-1)",
+    "H*0.85+0.02",
+    "d+0.007"
+   ],
+   "size": [
+    "w*0.25",
+    0.004,
+    0.002
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='locker'"
+  },
+  {
+   "id": "l_vent2_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    "w*0.4*(2*k-1)",
+    "H*0.75+0.02",
+    "d+0.007"
+   ],
+   "size": [
+    "w*0.25",
+    0.004,
+    0.002
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='locker'"
+  },
+  {
+   "id": "l_handle_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    "w*0.08*(2*k-1)",
+    "H*0.5+0.02",
+    "d+0.01"
+   ],
+   "size": [
+    0.006,
+    0.03,
+    0.004
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='locker'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "steel": {
+   "ramp": [
+    "#3a4452",
+    "#56637a",
+    "#7a8ca8",
+    "#a4b6d0"
+   ]
+  },
+  "steel2": {
+   "ramp": "iron"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "open",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "door_l"
+    ],
+    "axis": "y",
+    "angle": -95
+   },
+   "frames": 6,
+   "fps": 10
+  },
+  {
+   "name": "close",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "door_l"
+    ],
+    "axis": "y",
+    "angle": -95,
+    "reverse": true
+   },
+   "frames": 6,
+   "fps": 10
+  }
+ ],
+ "category": "mobiliario/almacenaje"
+}

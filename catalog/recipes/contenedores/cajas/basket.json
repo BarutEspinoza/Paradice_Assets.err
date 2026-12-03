@@ -1,0 +1,439 @@
+{
+ "id": "container.basket",
+ "label_es": "Cesta",
+ "tags": [
+  "cesta",
+  "contenedor"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "round",
+     "label_es": "Redonda con asa"
+    },
+    {
+     "id": "hamper",
+     "label_es": "Cesta con tapa"
+    },
+    {
+     "id": "creel",
+     "label_es": "Cesta de pescador"
+    }
+   ],
+   "default": "round",
+   "group": "forma"
+  },
+  {
+   "id": "contents",
+   "label_es": "Contenido",
+   "type": "enum",
+   "options": [
+    {
+     "id": "none",
+     "label_es": "Vacía"
+    },
+    {
+     "id": "apples",
+     "label_es": "Manzanas"
+    },
+    {
+     "id": "bread",
+     "label_es": "Pan"
+    },
+    {
+     "id": "eggs",
+     "label_es": "Huevos"
+    },
+    {
+     "id": "fish",
+     "label_es": "Pescado"
+    }
+   ],
+   "default": "none",
+   "group": "contenido"
+  },
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "s": "size",
+  "ty": "style=='round' ? 0.14*s : 0.2*s"
+ },
+ "bones": {
+  "root": {},
+  "lid": {
+   "parent": "root",
+   "pos": [
+    0,
+    "0.14*s",
+    "-0.09*s"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "r_body",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wicker",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.13*s",
+    0
+   ],
+   "radius": "0.08*s",
+   "radius2": "0.12*s",
+   "if": "style=='round'"
+  },
+  {
+   "id": "r_band",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wicker2",
+   "from": [
+    0,
+    "0.05*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.065*s",
+    0
+   ],
+   "radius": "0.098*s",
+   "radius2": "0.1*s",
+   "if": "style=='round'"
+  },
+  {
+   "id": "r_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wicker2",
+   "from": [
+    0,
+    "0.125*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.14*s",
+    0
+   ],
+   "radius": "0.122*s",
+   "if": "style=='round'"
+  },
+  {
+   "id": "r_handle_l",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wicker2",
+   "from": [
+    "-0.115*s",
+    "0.13*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.26*s",
+    0
+   ],
+   "radius": 0.011,
+   "if": "style=='round'"
+  },
+  {
+   "id": "r_handle_r",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wicker2",
+   "from": [
+    "0.115*s",
+    "0.13*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.26*s",
+    0
+   ],
+   "radius": 0.011,
+   "if": "style=='round'"
+  },
+  {
+   "id": "h_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wicker",
+   "pos": [
+    0,
+    "0.07*s",
+    0
+   ],
+   "size": [
+    "0.13*s",
+    "0.07*s",
+    "0.09*s"
+   ],
+   "if": "style=='hamper'"
+  },
+  {
+   "id": "h_band",
+   "bone": "root",
+   "shape": "box",
+   "material": "wicker2",
+   "pos": [
+    0,
+    "0.07*s",
+    0
+   ],
+   "size": [
+    "0.133*s",
+    0.008,
+    "0.093*s"
+   ],
+   "if": "style=='hamper'"
+  },
+  {
+   "id": "h_lid",
+   "bone": "lid",
+   "shape": "ellipsoid",
+   "material": "wicker2",
+   "pos": [
+    0,
+    0.0,
+    "0.09*s"
+   ],
+   "size": [
+    "0.135*s",
+    "0.05*s",
+    "0.095*s"
+   ],
+   "if": "style=='hamper'"
+  },
+  {
+   "id": "h_clasp",
+   "bone": "lid",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0,
+    0.0,
+    "0.18*s"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.006
+   ],
+   "if": "style=='hamper'"
+  },
+  {
+   "id": "c_body",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wicker",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "radius": "0.05*s",
+   "radius2": "0.11*s",
+   "if": "style=='creel'"
+  },
+  {
+   "id": "c_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wicker2",
+   "from": [
+    0,
+    "0.195*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.21*s",
+    0
+   ],
+   "radius": "0.112*s",
+   "if": "style=='creel'"
+  },
+  {
+   "id": "c_strap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    "-0.1*s",
+    "0.2*s",
+    0
+   ],
+   "to": [
+    "-0.1*s",
+    "0.34*s",
+    0
+   ],
+   "radius": 0.009,
+   "if": "style=='creel'"
+  },
+  {
+   "id": "c_lid",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wicker2",
+   "pos": [
+    "0.03*s",
+    "0.2*s",
+    0
+   ],
+   "size": [
+    "0.08*s",
+    0.012,
+    "0.1*s"
+   ],
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "if": "style=='creel'"
+  },
+  {
+   "id": "item_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "item",
+   "pos": [
+    "0.06*s*cos(k*120+20)",
+    "ty+0.012*(k%2)",
+    "0.05*s*sin(k*120+20)"
+   ],
+   "size": [
+    0.04,
+    0.035,
+    0.04
+   ],
+   "repeat": 6,
+   "as": "k",
+   "if": "contents!='none' && contents!='fish' && style!='hamper'",
+   "jitter": {
+    "pos": 0.012
+   }
+  },
+  {
+   "id": "fish_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "fishc",
+   "pos": [
+    "0.04*s*(k-1)",
+    "ty+0.02",
+    "0.01*(k-1)"
+   ],
+   "size": [
+    0.1,
+    0.022,
+    0.028
+   ],
+   "rot": [
+    0,
+    "k*20-20",
+    "k*12"
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "contents=='fish'"
+  }
+ ],
+ "materials": {
+  "wicker": {
+   "ramp": [
+    "#6e4a22",
+    "#946632",
+    "#b88646",
+    "#d8a862"
+   ]
+  },
+  "wicker2": {
+   "ramp": "bark"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "item": {
+   "ramp": "cloth_red"
+  },
+  "fishc": {
+   "ramp": [
+    "#3a4452",
+    "#56637a",
+    "#7a8ca8",
+    "#a4b6d0"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "open",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "lid"
+    ],
+    "axis": "x",
+    "angle": -100
+   },
+   "frames": 6,
+   "fps": 10
+  },
+  {
+   "name": "close",
+   "animator": "hinge",
+   "params": {
+    "bones": [
+     "lid"
+    ],
+    "axis": "x",
+    "angle": -100,
+    "reverse": true
+   },
+   "frames": 6,
+   "fps": 10
+  }
+ ],
+ "category": "contenedores/cajas"
+}

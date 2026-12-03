@@ -1,0 +1,675 @@
+{
+ "id": "obj.amulet",
+ "label_es": "Amuleto",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "pend",
+   "label_es": "Colgante",
+   "type": "enum",
+   "default": "gem",
+   "group": "forma",
+   "options": [
+    {
+     "id": "gem",
+     "label_es": "Gema"
+    },
+    {
+     "id": "medal",
+     "label_es": "Medallón"
+    },
+    {
+     "id": "cross",
+     "label_es": "Cruz"
+    },
+    {
+     "id": "moon",
+     "label_es": "Luna"
+    }
+   ]
+  },
+  {
+   "id": "cm2",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Esmeralda"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Amatista"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 0
+ },
+ "parts": [
+  {
+   "id": "chain0",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*1.0000",
+    "(0.16)+(0.14)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.9595",
+    "(0.16)+(0.14)*0.2817",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain1",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.9595",
+    "(0.16)+(0.14)*0.2817",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.8413",
+    "(0.16)+(0.14)*0.5406",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain2",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.8413",
+    "(0.16)+(0.14)*0.5406",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.6549",
+    "(0.16)+(0.14)*0.7557",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain3",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.6549",
+    "(0.16)+(0.14)*0.7557",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.4154",
+    "(0.16)+(0.14)*0.9096",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain4",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.4154",
+    "(0.16)+(0.14)*0.9096",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.1423",
+    "(0.16)+(0.14)*0.9898",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain5",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.1423",
+    "(0.16)+(0.14)*0.9898",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.1423",
+    "(0.16)+(0.14)*0.9898",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain6",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.1423",
+    "(0.16)+(0.14)*0.9898",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.4154",
+    "(0.16)+(0.14)*0.9096",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain7",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.4154",
+    "(0.16)+(0.14)*0.9096",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.6549",
+    "(0.16)+(0.14)*0.7557",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain8",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.6549",
+    "(0.16)+(0.14)*0.7557",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.8413",
+    "(0.16)+(0.14)*0.5406",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain9",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.8413",
+    "(0.16)+(0.14)*0.5406",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.9595",
+    "(0.16)+(0.14)*0.2817",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain10",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.9595",
+    "(0.16)+(0.14)*0.2817",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-1.0000",
+    "(0.16)+(0.14)*0.0000",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain11",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-1.0000",
+    "(0.16)+(0.14)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.9595",
+    "(0.16)+(0.14)*-0.2817",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain12",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.9595",
+    "(0.16)+(0.14)*-0.2817",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.8413",
+    "(0.16)+(0.14)*-0.5406",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain13",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.8413",
+    "(0.16)+(0.14)*-0.5406",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.6549",
+    "(0.16)+(0.14)*-0.7557",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain14",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.6549",
+    "(0.16)+(0.14)*-0.7557",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.4154",
+    "(0.16)+(0.14)*-0.9096",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain15",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.4154",
+    "(0.16)+(0.14)*-0.9096",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*-0.1423",
+    "(0.16)+(0.14)*-0.9898",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain16",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*-0.1423",
+    "(0.16)+(0.14)*-0.9898",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.1423",
+    "(0.16)+(0.14)*-0.9898",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain17",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.1423",
+    "(0.16)+(0.14)*-0.9898",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.4154",
+    "(0.16)+(0.14)*-0.9096",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain18",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.4154",
+    "(0.16)+(0.14)*-0.9096",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.6549",
+    "(0.16)+(0.14)*-0.7557",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain19",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.6549",
+    "(0.16)+(0.14)*-0.7557",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.8413",
+    "(0.16)+(0.14)*-0.5406",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain20",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.8413",
+    "(0.16)+(0.14)*-0.5406",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*0.9595",
+    "(0.16)+(0.14)*-0.2817",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "chain21",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.14)*0.9595",
+    "(0.16)+(0.14)*-0.2817",
+    0
+   ],
+   "to": [
+    "(0)+(0.14)*1.0000",
+    "(0.16)+(0.14)*-0.0000",
+    0
+   ],
+   "radius": 0.009,
+   "material": "cm2"
+  },
+  {
+   "id": "pgem",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.01",
+    0.0
+   ],
+   "size": [
+    0.06,
+    0.07,
+    0.03
+   ],
+   "material": "gm",
+   "bone": "gem",
+   "if": "pend=='gem'"
+  },
+  {
+   "id": "frame",
+   "shape": "box",
+   "pos": [
+    0,
+    0.01,
+    -0.02
+   ],
+   "size": [
+    0.09,
+    0.1,
+    0.02
+   ],
+   "material": "cm2",
+   "if": "pend=='gem'"
+  },
+  {
+   "id": "med",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.0,
+    -0.012
+   ],
+   "to": [
+    0,
+    0.0,
+    0.012
+   ],
+   "radius": 0.075,
+   "material": "cm2",
+   "if": "pend=='medal'"
+  },
+  {
+   "id": "crossv",
+   "shape": "box",
+   "pos": [
+    0,
+    0.0,
+    0
+   ],
+   "size": [
+    0.035,
+    0.16,
+    0.025
+   ],
+   "material": "cm2",
+   "if": "pend=='cross'"
+  },
+  {
+   "id": "crossh",
+   "shape": "box",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.11,
+    0.035,
+    0.025
+   ],
+   "material": "cm2",
+   "if": "pend=='cross'"
+  },
+  {
+   "id": "cgem",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.03,
+    0.014
+   ],
+   "size": [
+    0.018,
+    0.018,
+    0.012
+   ],
+   "material": "gm",
+   "bone": "gem",
+   "if": "pend=='cross'"
+  },
+  {
+   "id": "moong",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "gm",
+   "bone": "gem",
+   "if": "pend=='moon'"
+  },
+  {
+   "id": "moon_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.0+0.075*cos(-45+270*i/10)",
+    "0.0+0.075*sin(-45+270*i/10)",
+    0
+   ],
+   "to": [
+    "0.0+0.075*cos(-45+270*(i+1)/10)",
+    "0.0+0.075*sin(-45+270*(i+1)/10)",
+    0
+   ],
+   "radius": "0.02+(0.02-0.02)*i/10",
+   "material": "cm2",
+   "repeat": "10",
+   "as": "i",
+   "if": "pend=='moon'"
+  },
+  {
+   "id": "medface",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    0,
+    0.0,
+    0.0
+   ],
+   "radius": 0.0,
+   "material": "gm",
+   "if": "false"
+  },
+  {
+   "id": "medg",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.0,
+    0.018
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.012
+   ],
+   "material": "gm",
+   "bone": "gem",
+   "if": "pend=='medal'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$gm"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "cm2": {
+   "ramp": "$cm2"
+  },
+  "gm": {
+   "ramp": "$gm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

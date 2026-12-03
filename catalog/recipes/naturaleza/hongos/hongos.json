@@ -1,0 +1,1498 @@
+[
+ {
+  "id": "fungi.mushroom",
+  "label_es": "Seta",
+  "tags": [
+   "seta",
+   "hongo"
+  ],
+  "params": [
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "shape",
+    "label_es": "Forma del sombrero",
+    "type": "enum",
+    "options": [
+     {
+      "id": "dome",
+      "label_es": "Cúpula"
+     },
+     {
+      "id": "flat",
+      "label_es": "Plano"
+     },
+     {
+      "id": "cone",
+      "label_es": "Cónico"
+     },
+     {
+      "id": "bell",
+      "label_es": "Campana"
+     }
+    ],
+    "default": "dome",
+    "group": "forma"
+   },
+   {
+    "id": "stem_h",
+    "label_es": "Altura del pie",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap_w",
+    "label_es": "Ancho del sombrero",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap",
+    "label_es": "Sombrero",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_grey",
+      "label_es": "Gris"
+     }
+    ],
+    "default": "cloth_red",
+    "group": "color"
+   },
+   {
+    "id": "stem",
+    "label_es": "Pie",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     }
+    ],
+    "default": "cloth_linen",
+    "group": "color"
+   },
+   {
+    "id": "spots",
+    "label_es": "Manchas",
+    "type": "bool",
+    "default": true,
+    "group": "color"
+   },
+   {
+    "id": "skirt",
+    "label_es": "Anillo",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   }
+  ],
+  "vars": {
+   "s": "size"
+  },
+  "bones": {
+   "root": {},
+   "m": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "id": "stem",
+    "bone": "m",
+    "shape": "frustum",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     "0.2*s*stem_h",
+     0
+    ],
+    "radius": "0.035*s",
+    "radius2": "0.028*s",
+    "material": "stem"
+   },
+   {
+    "if": "skirt",
+    "id": "skirt",
+    "bone": "m",
+    "shape": "cylinder",
+    "from": [
+     0,
+     "0.1*s*stem_h",
+     0
+    ],
+    "to": [
+     0,
+     "0.11*s*stem_h",
+     0
+    ],
+    "radius": "0.05*s",
+    "material": "stem"
+   },
+   {
+    "if": "shape=='dome'",
+    "id": "capd",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.2*s*stem_h",
+     0
+    ],
+    "size": [
+     "0.11*s*cap_w",
+     "0.075*s",
+     "0.11*s*cap_w"
+    ],
+    "material": "cap"
+   },
+   {
+    "if": "shape=='flat'",
+    "id": "capf",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.2*s*stem_h",
+     0
+    ],
+    "size": [
+     "0.14*s*cap_w",
+     "0.04*s",
+     "0.14*s*cap_w"
+    ],
+    "material": "cap"
+   },
+   {
+    "if": "shape=='cone'",
+    "id": "capc",
+    "bone": "m",
+    "shape": "cone",
+    "from": [
+     0,
+     "0.18*s*stem_h",
+     0
+    ],
+    "to": [
+     0,
+     "0.36*s*stem_h",
+     0
+    ],
+    "radius": "0.07*s*cap_w",
+    "material": "cap"
+   },
+   {
+    "if": "shape=='bell'",
+    "id": "capb",
+    "bone": "m",
+    "shape": "frustum",
+    "from": [
+     0,
+     "0.15*s*stem_h",
+     0
+    ],
+    "to": [
+     0,
+     "0.27*s*stem_h",
+     0
+    ],
+    "radius": "0.085*s*cap_w",
+    "radius2": "0.03*s*cap_w",
+    "material": "cap"
+   },
+   {
+    "if": "shape=='bell'",
+    "id": "capb2",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.2*s*stem_h",
+     0
+    ],
+    "size": [
+     "0.04*s*cap_w",
+     "0.03*s",
+     "0.04*s*cap_w"
+    ],
+    "material": "cap"
+   },
+   {
+    "if": "spots&&shape=='dome'",
+    "repeat": 4,
+    "as": "i",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*95+20)*0.065*s*cap_w",
+     "0.2*s*stem_h+0.06*s*(1-0.5*(i%2))",
+     "cos(i*95+20)*0.065*s*cap_w"
+    ],
+    "size": [
+     "0.03*s",
+     "0.018*s",
+     "0.03*s"
+    ],
+    "material": "dots"
+   },
+   {
+    "if": "spots&&shape=='flat'",
+    "repeat": 4,
+    "as": "i",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*95+20)*0.08*s*cap_w",
+     "0.2*s*stem_h+0.035*s",
+     "cos(i*95+20)*0.08*s*cap_w"
+    ],
+    "size": [
+     "0.032*s",
+     "0.016*s",
+     "0.032*s"
+    ],
+    "material": "dots"
+   },
+   {
+    "if": "spots&&shape=='cone'",
+    "repeat": 3,
+    "as": "i",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*120+20)*0.05*s*cap_w",
+     "(0.2+0.04*i)*s*stem_h",
+     "cos(i*120+20)*0.05*s*cap_w"
+    ],
+    "size": [
+     "0.02*s",
+     "0.014*s",
+     "0.02*s"
+    ],
+    "material": "dots"
+   }
+  ],
+  "materials": {
+   "stem": {
+    "ramp": "$stem"
+   },
+   "cap": {
+    "ramp": "$cap"
+   },
+   "dots": {
+    "ramp": "cloth_linen"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "sway",
+    "animator": "sway",
+    "params": {
+     "preset": "grass",
+     "amp": 1.0,
+     "bones": [
+      "m"
+     ]
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 3,
+     "shift": 0.01,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   }
+  ],
+  "fit": 0.5
+ },
+ {
+  "extends": "fungi.mushroom",
+  "id": "fungi.mushroom_glow",
+  "label_es": "Seta luminosa",
+  "tags": [
+   "seta",
+   "brillante"
+  ],
+  "params": [
+   {
+    "id": "glow",
+    "label_es": "Luz",
+    "type": "enum",
+    "options": [
+     {
+      "id": "a",
+      "label_es": "Cian"
+     },
+     {
+      "id": "b",
+      "label_es": "Violeta"
+     },
+     {
+      "id": "c",
+      "label_es": "Verde"
+     }
+    ],
+    "default": "a",
+    "group": "color"
+   }
+  ],
+  "materials": {
+   "cap": {
+    "ramp": [
+     "#14506a",
+     "#1f8aa8",
+     "#40d0d8",
+     "#b8fff0"
+    ]
+   },
+   "dots": {
+    "ramp": [
+     "#14506a",
+     "#1f8aa8",
+     "#40d0d8",
+     "#b8fff0"
+    ]
+   },
+   "stem": {
+    "ramp": "cloth_linen"
+   }
+  },
+  "animations": [
+   {
+    "name": "pulse",
+    "animator": "pulse",
+    "params": {
+     "bones": [
+      "m"
+     ],
+     "amp": 0.04,
+     "freq": 1,
+     "squash": 0.3,
+     "shift": [
+      "cap"
+     ],
+     "shift_thr": 0.3
+    },
+    "frames": 8,
+    "fps": 6
+   }
+  ]
+ },
+ {
+  "extends": "fungi.mushroom_glow",
+  "id": "fungi.mushroom_glow_violet",
+  "label_es": "Seta luminosa violeta",
+  "tags": [
+   "seta",
+   "brillante"
+  ],
+  "materials": {
+   "cap": {
+    "ramp": [
+     "#4a1a6a",
+     "#8a30b0",
+     "#d060e8",
+     "#ffc0ff"
+    ]
+   },
+   "dots": {
+    "ramp": [
+     "#4a1a6a",
+     "#8a30b0",
+     "#d060e8",
+     "#ffc0ff"
+    ]
+   }
+  }
+ },
+ {
+  "extends": "fungi.mushroom_glow",
+  "id": "fungi.mushroom_glow_green",
+  "label_es": "Seta luminosa verde",
+  "tags": [
+   "seta",
+   "brillante"
+  ],
+  "materials": {
+   "cap": {
+    "ramp": [
+     "#1a5a2a",
+     "#38a840",
+     "#80e860",
+     "#e8ffa0"
+    ]
+   },
+   "dots": {
+    "ramp": [
+     "#1a5a2a",
+     "#38a840",
+     "#80e860",
+     "#e8ffa0"
+    ]
+   }
+  }
+ },
+ {
+  "id": "fungi.cluster",
+  "label_es": "Grupo de setas",
+  "tags": [
+   "seta",
+   "grupo"
+  ],
+  "params": [
+   {
+    "id": "count",
+    "label_es": "Cantidad",
+    "type": "int",
+    "min": 2,
+    "max": 7,
+    "step": 1,
+    "default": 4,
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap",
+    "label_es": "Sombrero",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_grey",
+      "label_es": "Gris"
+     }
+    ],
+    "default": "leather",
+    "group": "color"
+   },
+   {
+    "id": "cap2",
+    "label_es": "Sombrero 2",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_grey",
+      "label_es": "Gris"
+     }
+    ],
+    "default": "fur_cream",
+    "group": "color"
+   },
+   {
+    "id": "spots",
+    "label_es": "Manchas",
+    "type": "bool",
+    "default": false,
+    "group": "color"
+   }
+  ],
+  "vars": {
+   "s": "size"
+  },
+  "bones": {
+   "root": {},
+   "m": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "count",
+    "as": "i",
+    "bone": "m",
+    "shape": "frustum",
+    "from": [
+     "sin(i*137)*0.08*s",
+     0,
+     "cos(i*137)*0.08*s"
+    ],
+    "to": [
+     "sin(i*137)*0.08*s",
+     "(0.07+0.05*((i*5)%3))*s",
+     "cos(i*137)*0.08*s"
+    ],
+    "radius": "(0.025-0.003*(i%3))*s",
+    "radius2": "0.02*s",
+    "material": "stem"
+   },
+   {
+    "repeat": "count",
+    "as": "i",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*137)*0.08*s",
+     "(0.075+0.05*((i*5)%3))*s",
+     "cos(i*137)*0.08*s"
+    ],
+    "size": [
+     "(0.06+0.015*((i*5)%3))*s",
+     "(0.035+0.008*((i*5)%3))*s",
+     "(0.06+0.015*((i*5)%3))*s"
+    ],
+    "material": "c{i%2}"
+   },
+   {
+    "if": "spots",
+    "repeat": "count",
+    "as": "i",
+    "bone": "m",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*137)*0.08*s+0.012*s",
+     "(0.075+0.05*((i*5)%3))*s+0.03*s",
+     "cos(i*137)*0.08*s"
+    ],
+    "size": [
+     "0.014*s",
+     "0.008*s",
+     "0.014*s"
+    ],
+    "material": "dots"
+   }
+  ],
+  "materials": {
+   "stem": {
+    "ramp": "cloth_linen"
+   },
+   "c0": {
+    "ramp": "$cap"
+   },
+   "c1": {
+    "ramp": "$cap2"
+   },
+   "dots": {
+    "ramp": "cloth_linen"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 3,
+     "shift": 0.01,
+     "cycles": 3,
+     "decay": 4,
+     "bones": [
+      "m"
+     ]
+    },
+    "frames": 6,
+    "fps": 14
+   }
+  ],
+  "fit": 0.5
+ },
+ {
+  "extends": "fungi.cluster",
+  "id": "fungi.cluster_glow",
+  "label_es": "Grupo de setas luminosas",
+  "tags": [
+   "seta",
+   "brillante"
+  ],
+  "materials": {
+   "c0": {
+    "ramp": [
+     "#14506a",
+     "#1f8aa8",
+     "#40d0d8",
+     "#b8fff0"
+    ]
+   },
+   "c1": {
+    "ramp": [
+     "#1a5a2a",
+     "#38a840",
+     "#80e860",
+     "#e8ffa0"
+    ]
+   },
+   "dots": {
+    "ramp": [
+     "#14506a",
+     "#1f8aa8",
+     "#40d0d8",
+     "#b8fff0"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "pulse",
+    "animator": "pulse",
+    "params": {
+     "bones": [
+      "m"
+     ],
+     "amp": 0.04,
+     "freq": 1,
+     "squash": 0.3,
+     "shift": [
+      "c0",
+      "c1"
+     ],
+     "shift_thr": 0.3
+    },
+    "frames": 8,
+    "fps": 6
+   }
+  ]
+ },
+ {
+  "id": "fungi.giant",
+  "label_es": "Seta gigante",
+  "tags": [
+   "seta",
+   "gigante"
+  ],
+  "params": [
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap_w",
+    "label_es": "Ancho del sombrero",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap",
+    "label_es": "Sombrero",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_grey",
+      "label_es": "Gris"
+     }
+    ],
+    "default": "cloth_purple",
+    "group": "color"
+   },
+   {
+    "id": "spots",
+    "label_es": "Manchas",
+    "type": "bool",
+    "default": true,
+    "group": "color"
+   },
+   {
+    "id": "gills",
+    "label_es": "Láminas visibles",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "vines",
+    "label_es": "Con enredadera",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "wind",
+    "label_es": "Viento",
+    "type": "float",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 0.3,
+    "group": "animación"
+   }
+  ],
+  "vars": {
+   "h": "0.9*height"
+  },
+  "bones": {
+   "root": {},
+   "s": {
+    "parent": "root"
+   },
+   "top": {
+    "parent": "s",
+    "pos": [
+     0,
+     "h*0.7",
+     0
+    ]
+   }
+  },
+  "parts": [
+   {
+    "id": "stem",
+    "bone": "s",
+    "shape": "frustum",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     "h*0.72",
+     0
+    ],
+    "radius": 0.07,
+    "radius2": 0.045,
+    "material": "stem"
+   },
+   {
+    "id": "flare",
+    "bone": "s",
+    "shape": "cone",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     0,
+     0.08,
+     0
+    ],
+    "radius": 0.11,
+    "material": "stem"
+   },
+   {
+    "if": "gills",
+    "id": "gill",
+    "bone": "top",
+    "shape": "cylinder",
+    "from": [
+     0,
+     -0.01,
+     0
+    ],
+    "to": [
+     0,
+     0.01,
+     0
+    ],
+    "radius": "0.25*cap_w",
+    "material": "gill"
+   },
+   {
+    "id": "cap",
+    "bone": "top",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "0.06",
+     0
+    ],
+    "size": [
+     "0.3*cap_w",
+     "0.14",
+     "0.3*cap_w"
+    ],
+    "material": "cap"
+   },
+   {
+    "if": "spots",
+    "repeat": 6,
+    "as": "i",
+    "bone": "top",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*60+15)*0.17*cap_w",
+     "0.13+0.05*(1-0.6*(i%2))",
+     "cos(i*60+15)*0.17*cap_w"
+    ],
+    "size": [
+     0.05,
+     0.022,
+     0.05
+    ],
+    "material": "dots"
+   },
+   {
+    "if": "vines",
+    "repeat": 3,
+    "as": "i",
+    "bone": "s",
+    "shape": "capsule",
+    "from": [
+     "sin(i*120)*0.06",
+     0.02,
+     "cos(i*120)*0.06"
+    ],
+    "to": [
+     "sin(i*120+30)*0.05",
+     "h*(0.3+0.12*i)",
+     "cos(i*120+30)*0.05"
+    ],
+    "radius": 0.012,
+    "material": "vine"
+   }
+  ],
+  "materials": {
+   "stem": {
+    "ramp": "cloth_linen"
+   },
+   "cap": {
+    "ramp": "$cap"
+   },
+   "gill": {
+    "ramp": "fur_cream"
+   },
+   "dots": {
+    "ramp": "cloth_linen"
+   },
+   "vine": {
+    "ramp": "leaf_green"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "sway",
+    "params": {
+     "preset": "gentle",
+     "amp": "0.4+wind*1.0",
+     "bones": [
+      "top"
+     ]
+    },
+    "frames": 8,
+    "fps": 6
+   },
+   {
+    "name": "shake",
+    "animator": "shake",
+    "params": {
+     "amp": 3,
+     "cycles": 3,
+     "decay": 3,
+     "shift": 0.01,
+     "bones": [
+      "top"
+     ]
+    },
+    "frames": 8,
+    "fps": 14
+   }
+  ]
+ },
+ {
+  "extends": "fungi.giant",
+  "id": "fungi.giant_glow",
+  "label_es": "Seta gigante luminosa",
+  "tags": [
+   "seta",
+   "gigante",
+   "brillante"
+  ],
+  "materials": {
+   "cap": {
+    "ramp": [
+     "#14506a",
+     "#1f8aa8",
+     "#40d0d8",
+     "#b8fff0"
+    ]
+   },
+   "dots": {
+    "ramp": [
+     "#1a5a2a",
+     "#38a840",
+     "#80e860",
+     "#e8ffa0"
+    ]
+   },
+   "gill": {
+    "ramp": [
+     "#14506a",
+     "#1f8aa8",
+     "#40d0d8",
+     "#b8fff0"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "pulse",
+    "animator": "pulse",
+    "params": {
+     "bones": [
+      "top"
+     ],
+     "amp": 0.03,
+     "freq": 1,
+     "squash": 0.2,
+     "shift": [
+      "cap",
+      "gill",
+      "dots"
+     ],
+     "shift_thr": 0.3
+    },
+    "frames": 8,
+    "fps": 6
+   }
+  ]
+ },
+ {
+  "id": "fungi.bracket",
+  "label_es": "Hongo de repisa",
+  "tags": [
+   "hongo",
+   "repisa"
+  ],
+  "params": [
+   {
+    "id": "shelves",
+    "label_es": "Repisas",
+    "type": "int",
+    "min": 2,
+    "max": 5,
+    "step": 1,
+    "default": 3,
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap",
+    "label_es": "Color",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_grey",
+      "label_es": "Gris"
+     }
+    ],
+    "default": "fur_orange",
+    "group": "color"
+   },
+   {
+    "id": "log",
+    "label_es": "Sobre tronco",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "rings",
+    "label_es": "Con borde claro",
+    "type": "bool",
+    "default": true,
+    "group": "color"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "l": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "log",
+    "id": "log",
+    "bone": "l",
+    "shape": "cylinder",
+    "from": [
+     0,
+     0.01,
+     0
+    ],
+    "to": [
+     0,
+     "0.28*size",
+     0
+    ],
+    "radius": 0.1,
+    "material": "bark"
+   },
+   {
+    "if": "log",
+    "id": "top",
+    "bone": "l",
+    "shape": "cylinder",
+    "from": [
+     0,
+     "0.28*size",
+     0
+    ],
+    "to": [
+     0,
+     "0.28*size+0.012",
+     0
+    ],
+    "radius": 0.085,
+    "material": "cut"
+   },
+   {
+    "repeat": "shelves",
+    "as": "i",
+    "bone": "l",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*110+25)*0.1",
+     "(0.06+0.07*i)*size",
+     "cos(i*110+25)*0.1"
+    ],
+    "rot": [
+     0,
+     "i*110+25",
+     0
+    ],
+    "size": [
+     "0.09*size",
+     "0.022*size",
+     "0.06*size"
+    ],
+    "material": "cap"
+   },
+   {
+    "if": "rings",
+    "repeat": "shelves",
+    "as": "i",
+    "bone": "l",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*110+25)*0.13",
+     "(0.06+0.07*i)*size-0.008",
+     "cos(i*110+25)*0.13"
+    ],
+    "rot": [
+     0,
+     "i*110+25",
+     0
+    ],
+    "size": [
+     "0.07*size",
+     "0.012*size",
+     "0.04*size"
+    ],
+    "material": "rim"
+   }
+  ],
+  "materials": {
+   "bark": {
+    "ramp": "bark"
+   },
+   "cut": {
+    "ramp": "wood_light"
+   },
+   "cap": {
+    "ramp": "$cap"
+   },
+   "rim": {
+    "ramp": "cloth_linen"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 2,
+     "shift": 0.01,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   }
+  ],
+  "fit": 0.5
+ },
+ {
+  "id": "fungi.ring",
+  "label_es": "Corro de hadas",
+  "tags": [
+   "seta",
+   "corro",
+   "hadas"
+  ],
+  "params": [
+   {
+    "id": "count",
+    "label_es": "Setas",
+    "type": "int",
+    "min": 6,
+    "max": 12,
+    "step": 1,
+    "default": 9,
+    "group": "forma"
+   },
+   {
+    "id": "radius",
+    "label_es": "Radio",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.4,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "cap",
+    "label_es": "Sombrero",
+    "type": "enum",
+    "options": [
+     {
+      "id": "cloth_red",
+      "label_es": "Rojo"
+     },
+     {
+      "id": "cloth_ochre",
+      "label_es": "Amarillo"
+     },
+     {
+      "id": "leather",
+      "label_es": "Pardo"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Crema"
+     },
+     {
+      "id": "cloth_purple",
+      "label_es": "Morado"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Blanco"
+     },
+     {
+      "id": "fur_orange",
+      "label_es": "Naranja"
+     },
+     {
+      "id": "pig_pink",
+      "label_es": "Rosa"
+     },
+     {
+      "id": "fur_grey",
+      "label_es": "Gris"
+     }
+    ],
+    "default": "cloth_linen",
+    "group": "color"
+   },
+   {
+    "id": "grass",
+    "label_es": "Con hierba",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "r": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "grass",
+    "id": "mat",
+    "bone": "r",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     0.004,
+     0
+    ],
+    "size": [
+     "0.2*radius",
+     0.01,
+     "0.2*radius"
+    ],
+    "material": "turf"
+   },
+   {
+    "repeat": "count",
+    "as": "i",
+    "bone": "r",
+    "shape": "capsule",
+    "from": [
+     "sin(i*360/count)*0.15*radius",
+     0.0,
+     "cos(i*360/count)*0.15*radius"
+    ],
+    "to": [
+     "sin(i*360/count)*0.15*radius",
+     "0.04+0.015*(i%3)",
+     "cos(i*360/count)*0.15*radius"
+    ],
+    "radius": 0.012,
+    "material": "stem"
+   },
+   {
+    "repeat": "count",
+    "as": "i",
+    "bone": "r",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*360/count)*0.15*radius",
+     "0.05+0.015*(i%3)",
+     "cos(i*360/count)*0.15*radius"
+    ],
+    "size": [
+     "0.03+0.006*(i%3)",
+     "0.02",
+     "0.03+0.006*(i%3)"
+    ],
+    "material": "cap"
+   }
+  ],
+  "materials": {
+   "stem": {
+    "ramp": "cloth_linen"
+   },
+   "cap": {
+    "ramp": "$cap"
+   },
+   "turf": {
+    "ramp": "leaf_dark"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   }
+  ],
+  "fit": 1.1
+ }
+]

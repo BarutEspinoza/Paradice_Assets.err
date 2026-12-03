@@ -1,0 +1,322 @@
+[
+ {
+  "id": "con_potion_health",
+  "recipe": "potion.flask",
+  "label_es": "Poción de vida",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "cloth_red"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_mana",
+  "recipe": "potion.flask",
+  "label_es": "Poción de maná",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "cloth_blue",
+   "shape": "tall"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_stamina",
+  "recipe": "potion.flask",
+  "label_es": "Poción de aguante",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "cloth_green",
+   "shape": "square"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_poison",
+  "recipe": "potion.flask",
+  "label_es": "Poción de veneno",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "cloth_purple",
+   "shape": "cone",
+   "cork": "wax",
+   "wax": "cloth_purple"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_speed",
+  "recipe": "potion.flask",
+  "label_es": "Poción de velocidad",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "cloth_ochre",
+   "shape": "vial"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_antidote",
+  "recipe": "potion.flask",
+  "label_es": "Antídoto",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "cloth_teal",
+   "shape": "round",
+   "cork": "wood"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_fire",
+  "recipe": "potion.flask",
+  "label_es": "Poción de resistencia al fuego",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "leaf_autumn",
+   "shape": "cone",
+   "sparkle": true
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_invisible",
+  "recipe": "potion.flask",
+  "label_es": "Poción de invisibilidad",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "glass",
+   "shape": "tall",
+   "sparkle": true
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_elixir",
+  "recipe": "potion.flask",
+  "label_es": "Elixir dorado",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "gold",
+   "shape": "square",
+   "cork": "wax",
+   "wax": "gold",
+   "sparkle": true
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_potion_milk",
+  "recipe": "potion.flask",
+  "label_es": "Tónico lechoso",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "liq": "fur_white",
+   "shape": "vial"
+  },
+  "variation": {
+   "shape": 0.1
+  }
+ },
+ {
+  "id": "con_med_amber",
+  "recipe": "med.bottle",
+  "label_es": "Frasco de jarabe",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_med_green",
+  "recipe": "med.bottle",
+  "label_es": "Frasco de tintura verde",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "amber": "cloth_green",
+   "capm": "cloth_red",
+   "size": 0.85
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_med_blue",
+  "recipe": "med.bottle",
+  "label_es": "Frasco de calmante",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "amber": "cloth_blue",
+   "capm": "iron",
+   "size": 1.15
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_bandage_roll",
+  "recipe": "med.bandage",
+  "label_es": "Venda enrollada",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_bandage_big",
+  "recipe": "med.bandage",
+  "label_es": "Rollo de vendas",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "size": 1.3,
+   "tail": false
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_bandage_herbal",
+  "recipe": "med.bandage",
+  "label_es": "Venda de hierbas",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "redm": "cloth_green"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_herbs_green",
+  "recipe": "med.herbs",
+  "label_es": "Manojo de hierbas",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "spread": 0.1
+  }
+ },
+ {
+  "id": "con_herbs_lav",
+  "recipe": "med.herbs",
+  "label_es": "Lavanda seca",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "flower": 1,
+   "flomc": "cloth_purple",
+   "spread": 0.8
+  },
+  "variation": {
+   "spread": 0.1
+  }
+ },
+ {
+  "id": "con_herbs_autumn",
+  "recipe": "med.herbs",
+  "label_es": "Hierbas secas",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_autumn",
+   "spread": 1.3
+  },
+  "variation": {
+   "spread": 0.1
+  }
+ },
+ {
+  "id": "con_herbs_camomile",
+  "recipe": "med.herbs",
+  "label_es": "Manzanilla",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "flower": 1,
+   "flomc": "cloth_ochre"
+  },
+  "variation": {
+   "spread": 0.1
+  }
+ },
+ {
+  "id": "con_jar_honey",
+  "recipe": "med.jar",
+  "label_es": "Tarro de miel",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "fillm": "cloth_ochre",
+   "lidm": "cloth_red"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_jar_salve",
+  "recipe": "med.jar",
+  "label_es": "Ungüento curativo",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "con_jar_jam",
+  "recipe": "med.jar",
+  "label_es": "Tarro de mermelada",
+  "category": "consumibles/pociones",
+  "tags": [],
+  "params": {
+   "fillm": "cloth_red",
+   "lidm": "iron",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.08
+  }
+ }
+]

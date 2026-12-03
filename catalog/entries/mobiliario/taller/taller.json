@@ -1,0 +1,198 @@
+[
+ {
+  "id": "mob_anvil_smith",
+  "recipe": "workshop.anvil",
+  "label_es": "Yunque de herrero",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_anvil_tools",
+  "recipe": "workshop.anvil",
+  "label_es": "Yunque con martillo y tenazas",
+  "tags": [],
+  "params": {
+   "tools": true,
+   "metal": "metal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_anvil_small",
+  "recipe": "workshop.anvil",
+  "label_es": "Yunque de bancada",
+  "tags": [],
+  "params": {
+   "style": "jeweler",
+   "metal": "metal"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_anvil_double",
+  "recipe": "workshop.anvil",
+  "label_es": "Yunque de doble cuerno",
+  "tags": [],
+  "params": {
+   "style": "double",
+   "age": 0.5
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_forge_smith",
+  "recipe": "workshop.forge",
+  "label_es": "Fragua de herrero",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_forge_portable",
+  "recipe": "workshop.forge",
+  "label_es": "Fragua portátil",
+  "tags": [],
+  "params": {
+   "style": "portable"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_forge_cold",
+  "recipe": "workshop.forge",
+  "label_es": "Fragua apagada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "dirt": 0.5,
+   "age": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_loom_floor",
+  "recipe": "workshop.loom",
+  "label_es": "Telar de pedales",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "progress": 0.3,
+   "weave": 0.4
+  }
+ },
+ {
+  "id": "mob_loom_vertical",
+  "recipe": "workshop.loom",
+  "label_es": "Telar vertical",
+  "tags": [],
+  "params": {
+   "style": "vertical",
+   "weave": "cloth_blue"
+  },
+  "variation": {
+   "progress": 0.3
+  }
+ },
+ {
+  "id": "mob_spinning_wheel",
+  "recipe": "workshop.spinning_wheel",
+  "label_es": "Rueca",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_alchemy_table",
+  "recipe": "workshop.alchemy_table",
+  "label_es": "Mesa de alquimia",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "liquid": 0.4
+  }
+ },
+ {
+  "id": "mob_apothecary",
+  "recipe": "workshop.alchemy_table",
+  "label_es": "Botica con morteros",
+  "tags": [],
+  "params": {
+   "style": "apothecary",
+   "liquid": "cloth_purple"
+  },
+  "variation": {
+   "liquid": 0.4
+  }
+ },
+ {
+  "id": "mob_distiller",
+  "recipe": "workshop.alchemy_table",
+  "label_es": "Destilador",
+  "tags": [],
+  "params": {
+   "style": "distill",
+   "liquid": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_workbench_carpenter",
+  "recipe": "workshop.workbench",
+  "label_es": "Banco de carpintero",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_butcher_block",
+  "recipe": "workshop.workbench",
+  "label_es": "Tajo de carnicero",
+  "tags": [],
+  "params": {
+   "style": "butcher"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_tailor_table",
+  "recipe": "workshop.workbench",
+  "label_es": "Mesa de sastre",
+  "tags": [],
+  "params": {
+   "style": "tailor"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_counter_shop",
+  "recipe": "workshop.counter",
+  "label_es": "Mostrador de tienda",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_market_stall",
+  "recipe": "workshop.counter",
+  "label_es": "Puesto de mercado con toldo",
+  "tags": [],
+  "params": {
+   "style": "stall"
+  },
+  "variation": {
+   "awn1": 0.4
+  }
+ },
+ {
+  "id": "mob_tavern_bar",
+  "recipe": "workshop.counter",
+  "label_es": "Barra de taberna",
+  "tags": [],
+  "params": {
+   "style": "bar",
+   "length": 1.3
+  },
+  "variation": {}
+ }
+]

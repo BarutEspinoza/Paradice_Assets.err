@@ -1,0 +1,159 @@
+[
+ {
+  "id": "veh_rowboat",
+  "recipe": "vehicle.boat",
+  "label_es": "Bote de remos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.15,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "veh_rowboat_old",
+  "recipe": "vehicle.boat",
+  "label_es": "Bote viejo sin remos",
+  "tags": [],
+  "params": {
+   "oars": false,
+   "age": 0.6,
+   "moss": 0.15,
+   "cracks": 0.4,
+   "damage": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_raft_logs",
+  "recipe": "vehicle.raft",
+  "label_es": "Balsa de troncos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "logs": 1
+  }
+ },
+ {
+  "id": "veh_raft_planks",
+  "recipe": "vehicle.raft",
+  "label_es": "Balsa de tablones con carga",
+  "tags": [],
+  "params": {
+   "mat": "wood_light",
+   "crate": true,
+   "logs": 6
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_raft_sail",
+  "recipe": "vehicle.raft",
+  "label_es": "Balsa de bambú con vela",
+  "tags": [],
+  "params": {
+   "mat": "leaf_green",
+   "mast": true,
+   "logs": 7
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_canoe_birch",
+  "recipe": "vehicle.canoe",
+  "label_es": "Canoa de corteza",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.3
+  }
+ },
+ {
+  "id": "veh_dugout",
+  "recipe": "vehicle.canoe",
+  "label_es": "Piragua de tronco",
+  "tags": [],
+  "params": {
+   "style": "dugout",
+   "paddle": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_kayak",
+  "recipe": "vehicle.canoe",
+  "label_es": "Kayak",
+  "tags": [],
+  "params": {
+   "style": "kayak",
+   "paint": "cloth_teal"
+  },
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "veh_sailboat",
+  "recipe": "vehicle.sailboat",
+  "label_es": "Velero de dos velas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "sail_c": 0.2
+  }
+ },
+ {
+  "id": "veh_sailboat_small",
+  "recipe": "vehicle.sailboat",
+  "label_es": "Velero pequeño",
+  "tags": [],
+  "params": {
+   "sails": 1,
+   "wood": "wood_light",
+   "stripe": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_sailboat_race",
+  "recipe": "vehicle.sailboat",
+  "label_es": "Velero con espinaker",
+  "tags": [],
+  "params": {
+   "sails": 3,
+   "stripe": "cloth_red",
+   "sail_c": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_longship",
+  "recipe": "vehicle.ship",
+  "label_es": "Drakkar vikingo",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "veh_galleon",
+  "recipe": "vehicle.ship",
+  "label_es": "Galeón",
+  "tags": [],
+  "params": {
+   "style": "galleon",
+   "sail_c": "cloth_linen"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_sloop",
+  "recipe": "vehicle.ship",
+  "label_es": "Balandro",
+  "tags": [],
+  "params": {
+   "style": "sloop",
+   "sail_c": "cloth_blue"
+  },
+  "variation": {}
+ }
+]

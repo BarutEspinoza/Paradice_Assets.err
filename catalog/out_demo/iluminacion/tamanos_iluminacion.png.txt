@@ -1,0 +1,52 @@
+0	lit_torch_wall	Antorcha de pared sobre piedra
+1	lit_sconce_iron	Aplique de hierro con vela
+2	lit_torch_ring	Aro de fuego ornamental
+3	lit_torch_wall_out	Antorcha de pared apagada
+4	lit_torch_post	Antorcha clavada en el suelo
+5	lit_torch_tripod	Antorcha con trípode
+6	lit_torch_block	Antorcha sobre bloque de piedra
+7	lit_torch_stand_out	Antorcha de pie apagada
+8	lit_lantern_iron	Farol de hierro
+9	lit_lantern_gold	Farol dorado
+10	lit_lantern_round	Farol redondo de marinero
+11	lit_lantern_out	Farol apagado
+12	lit_paper_red	Farolillo rojo
+13	lit_paper_drum	Farolillo cilíndrico amarillo
+14	lit_paper_hex_pole	Farolillo hexagonal con vara
+15	lit_campfire	Fogata de campamento
+16	lit_campfire_logs	Fogata de leños sin piedras
+17	lit_campfire_pot	Fogata con olla
+18	lit_campfire_teepee	Fogata en tipi
+19	lit_campfire_ashes	Fogata apagada
+20	lit_brazier_tripod	Brasero de trípode
+21	lit_brazier_pedestal	Brasero de pedestal dorado
+22	lit_brazier_basket	Cesta de fuego
+23	lit_brazier_out	Brasero apagado
+24	lit_fireplace_stone	Chimenea de piedra
+25	lit_fireplace_hood	Chimenea con campana
+26	lit_fireplace_manor	Gran chimenea señorial
+27	lit_fireplace_cold	Chimenea apagada
+28	lit_bonfire_big	Hoguera
+29	lit_bonfire_pyre	Pira alta
+30	lit_bonfire_signal	Hoguera de señales
+31	lit_bonfire_burnt	Restos de hoguera
+32	lit_oil_clay	Lámpara de aceite de barro
+33	lit_oil_hurricane	Quinqué de cristal
+34	lit_oil_brass	Lámpara de latón
+35	lit_oil_hurricane_out	Quinqué apagado
+36	lit_modern_floor	Lámpara de pie
+37	lit_modern_table	Lámpara de mesa
+38	lit_modern_desk	Flexo de escritorio
+39	lit_modern_floor_off	Lámpara de pie apagada
+40	lit_candle_white	Vela blanca
+41	lit_candle_red_short	Vela roja corta sin platillo
+42	lit_candle_tall_melted	Vela alta derretida
+43	lit_candle_stub	Cabo de vela
+44	lit_candle_out	Vela apagada
+45	lit_candelabra_gold	Candelabro de tres brazos
+46	lit_candelabra_iron5	Candelabro de hierro de cinco
+47	lit_candelabra_ring	Corona de velas
+48	lit_candelabra_out	Candelabro apagado
+49	lit_bottle_green	Vela en botella verde
+50	lit_bottle_amber	Vela en botella ámbar
+51	lit_bottle_blue	Vela en botella turquesa

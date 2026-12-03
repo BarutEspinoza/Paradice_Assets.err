@@ -1,0 +1,23 @@
+0	con_potion_health	Poción de vida
+1	con_potion_mana	Poción de maná
+2	con_potion_stamina	Poción de aguante
+3	con_potion_poison	Poción de veneno
+4	con_potion_speed	Poción de velocidad
+5	con_potion_antidote	Antídoto
+6	con_potion_fire	Poción de resistencia al fuego
+7	con_potion_invisible	Poción de invisibilidad
+8	con_potion_elixir	Elixir dorado
+9	con_potion_milk	Tónico lechoso
+10	con_med_amber	Frasco de jarabe
+11	con_med_green	Frasco de tintura verde
+12	con_med_blue	Frasco de calmante
+13	con_bandage_roll	Venda enrollada
+14	con_bandage_big	Rollo de vendas
+15	con_bandage_herbal	Venda de hierbas
+16	con_herbs_green	Manojo de hierbas
+17	con_herbs_lav	Lavanda seca
+18	con_herbs_autumn	Hierbas secas
+19	con_herbs_camomile	Manzanilla
+20	con_jar_honey	Tarro de miel
+21	con_jar_salve	Ungüento curativo
+22	con_jar_jam	Tarro de mermelada

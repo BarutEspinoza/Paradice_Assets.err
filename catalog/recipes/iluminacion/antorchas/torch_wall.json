@@ -1,0 +1,418 @@
+{
+ "id": "light.torch_wall",
+ "label_es": "Antorcha de pared",
+ "tags": [
+  "luz",
+  "antorcha",
+  "pared"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "torch",
+     "label_es": "Antorcha de madera"
+    },
+    {
+     "id": "sconce",
+     "label_es": "Aplique de hierro"
+    },
+    {
+     "id": "ring",
+     "label_es": "Aro ornamental"
+    }
+   ],
+   "default": "torch",
+   "group": "forma"
+  },
+  {
+   "id": "wallmat",
+   "label_es": "Muro",
+   "type": "enum",
+   "options": [
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "stone",
+   "group": "material"
+  },
+  {
+   "id": "wall",
+   "label_es": "Con muro",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "flame_size",
+   "label_es": "Tamaño de la llama",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 1.2,
+   "group": "llama"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  }
+ ],
+ "vars": {
+  "f": "flame_size"
+ },
+ "bones": {
+  "root": {},
+  "flame": {
+   "parent": "root",
+   "pos": [
+    0,
+    "style=='torch' ? 0.4 : (style=='sconce' ? 0.34 : 0.31)",
+    "style=='torch' ? 0.05 : 0.06"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "wall",
+   "bone": "root",
+   "shape": "box",
+   "material": "wallm",
+   "pos": [
+    0,
+    0.16,
+    -0.1
+   ],
+   "size": [
+    0.14,
+    0.16,
+    0.04
+   ],
+   "if": "wall"
+  },
+  {
+   "id": "plate",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.22,
+    -0.055
+   ],
+   "size": [
+    0.04,
+    0.08,
+    0.012
+   ]
+  },
+  {
+   "id": "torch_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0.14,
+    -0.07
+   ],
+   "to": [
+    0,
+    0.34,
+    0.03
+   ],
+   "radius": 0.018,
+   "if": "style=='torch'"
+  },
+  {
+   "id": "torch_head",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "cloth",
+   "from": [
+    0,
+    0.3,
+    0.02
+   ],
+   "to": [
+    0,
+    0.4,
+    0.05
+   ],
+   "radius": 0.034,
+   "if": "style=='torch'"
+  },
+  {
+   "id": "torch_band",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.26,
+    0.0
+   ],
+   "to": [
+    0,
+    0.28,
+    0.008
+   ],
+   "radius": 0.024,
+   "if": "style=='torch'"
+  },
+  {
+   "id": "arm",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.18,
+    -0.06
+   ],
+   "to": [
+    0,
+    0.2,
+    0.06
+   ],
+   "radius": 0.012,
+   "if": "style=='sconce'"
+  },
+  {
+   "id": "cup",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0.2,
+    0.06
+   ],
+   "to": [
+    0,
+    0.28,
+    0.06
+   ],
+   "radius": 0.02,
+   "radius2": 0.045,
+   "if": "style=='sconce'"
+  },
+  {
+   "id": "wax_s",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wax",
+   "from": [
+    0,
+    0.26,
+    0.06
+   ],
+   "to": [
+    0,
+    0.34,
+    0.06
+   ],
+   "radius": 0.026,
+   "if": "style=='sconce'"
+  },
+  {
+   "id": "arm_r",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.2,
+    -0.06
+   ],
+   "to": [
+    0,
+    0.2,
+    0.07
+   ],
+   "radius": 0.012,
+   "if": "style=='ring'"
+  },
+  {
+   "id": "ring_o",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.2,
+    0.07
+   ],
+   "to": [
+    0,
+    0.3,
+    0.07
+   ],
+   "radius": 0.05,
+   "if": "style=='ring'"
+  },
+  {
+   "id": "ring_i",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ember",
+   "from": [
+    0,
+    0.22,
+    0.07
+   ],
+   "to": [
+    0,
+    0.31,
+    0.07
+   ],
+   "radius": 0.034,
+   "if": "style=='ring'"
+  },
+  {
+   "id": "flame_o",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "0+0.04*f",
+    0
+   ],
+   "size": [
+    "0.026*f",
+    "0.05*f",
+    "0.026*f"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    "0+0.025*f",
+    "0.012*f"
+   ],
+   "size": [
+    "0.014*f",
+    "0.028*f",
+    "0.014*f"
+   ],
+   "if": "lit"
+  }
+ ],
+ "materials": {
+  "wallm": {
+   "ramp": "$wallmat"
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "cloth": {
+   "ramp": [
+    "#8e7e5e",
+    "#b2a27c",
+    "#d2c49c",
+    "#ece2bf"
+   ]
+  },
+  "wax": {
+   "ramp": "cloth_linen"
+  },
+  "ember": {
+   "ramp": [
+    "#5a1a10",
+    "#8a2c14",
+    "#c4481c",
+    "#f0782c"
+   ]
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "flame"
+    ],
+    "amp": 0.18,
+    "lean": 4,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 9
+  }
+ ],
+ "category": "iluminacion/antorchas"
+}

@@ -1,0 +1,282 @@
+{
+ "id": "tool.wrench",
+ "label_es": "Llave inglesa",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "jaw",
+   "label_es": "Apertura",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "metal",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.3*length",
+  "J": "0.035*jaw"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "bar",
+   "shape": "box",
+   "pos": [
+    0,
+    "-L*0.1",
+    0
+   ],
+   "size": [
+    0.05,
+    "L*1.5",
+    0.025
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "endknob",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-L*0.85",
+    0
+   ],
+   "size": [
+    0.04,
+    0.03,
+    0.014
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "jawfix",
+   "shape": "box",
+   "pos": [
+    "-J-0.02",
+    "L*0.8",
+    0
+   ],
+   "size": [
+    0.04,
+    0.13,
+    0.025
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "jawmov",
+   "shape": "box",
+   "pos": [
+    "J+0.02",
+    "L*0.78",
+    0
+   ],
+   "size": [
+    0.04,
+    0.1,
+    0.025
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "jawtop",
+   "shape": "box",
+   "pos": [
+    -0.03,
+    "L*0.8+0.07",
+    0
+   ],
+   "size": [
+    0.07,
+    0.035,
+    0.025
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "screw",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    "L*0.6",
+    0.02
+   ],
+   "to": [
+    "0.0",
+    "L*0.72",
+    0.02
+   ],
+   "radius": 0.016,
+   "material": "gold",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "hole",
+   "shape": "box",
+   "pos": [
+    0,
+    "-L*0.82",
+    0.014
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.01
+   ],
+   "material": "dark",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "L*1.0",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "id": "mat.log",
+ "label_es": "Tronco",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "len",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.5,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "th",
+   "label_es": "Grosor",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "branch",
+   "label_es": "Con rama",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "birch",
+   "label_es": "Corteza de abedul",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "barkm",
+   "label_es": "Corteza",
+   "type": "enum",
+   "default": "bark",
+   "group": "material",
+   "options": [
+    {
+     "id": "bark",
+     "label_es": "Roble"
+    },
+    {
+     "id": "wood",
+     "label_es": "Pino"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Abedul"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cerezo"
+    }
+   ]
+  },
+  {
+   "id": "woodm",
+   "label_es": "Interior",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood_light",
+     "label_es": "Claro"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Pálido"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Rojizo"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "log",
+   "shape": "cylinder",
+   "from": [
+    "-0.18*len",
+    0.1,
+    0
+   ],
+   "to": [
+    "0.18*len",
+    0.1,
+    0
+   ],
+   "radius": "0.1*th",
+   "material": "barkm"
+  },
+  {
+   "id": "endA",
+   "shape": "cylinder",
+   "from": [
+    "0.18*len",
+    0.1,
+    0
+   ],
+   "to": [
+    "0.185*len",
+    0.1,
+    0
+   ],
+   "radius": "0.092*th",
+   "material": "woodm"
+  },
+  {
+   "id": "endB",
+   "shape": "cylinder",
+   "from": [
+    "-0.185*len",
+    0.1,
+    0
+   ],
+   "to": [
+    "-0.18*len",
+    0.1,
+    0
+   ],
+   "radius": "0.092*th",
+   "material": "woodm"
+  },
+  {
+   "id": "ringc",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.19*len",
+    0.1,
+    0
+   ],
+   "size": [
+    0.01,
+    "0.04*th",
+    "0.04*th"
+   ],
+   "material": "ringm",
+   "if": "px>=32"
+  },
+  {
+   "id": "knot",
+   "shape": "box",
+   "pos": [
+    0.03,
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.04,
+    0.03,
+    0.04
+   ],
+   "material": "barkm",
+   "if": "branch"
+  },
+  {
+   "id": "br",
+   "shape": "cylinder",
+   "from": [
+    0.03,
+    "0.1+0.09*th",
+    0
+   ],
+   "to": [
+    0.08,
+    "0.1+0.2*th",
+    0
+   ],
+   "radius": 0.025,
+   "material": "barkm",
+   "if": "branch"
+  },
+  {
+   "id": "mk0",
+   "shape": "box",
+   "pos": [
+    -0.1,
+    "0.1+0.098*th",
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.006,
+    0.02
+   ],
+   "material": "inkm",
+   "if": "birch&&px>=32"
+  },
+  {
+   "id": "mk1",
+   "shape": "box",
+   "pos": [
+    -0.03,
+    "0.1+0.098*th",
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.006,
+    0.02
+   ],
+   "material": "inkm",
+   "if": "birch&&px>=32"
+  },
+  {
+   "id": "mk2",
+   "shape": "box",
+   "pos": [
+    0.04000000000000001,
+    "0.1+0.098*th",
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.006,
+    0.02
+   ],
+   "material": "inkm",
+   "if": "birch&&px>=32"
+  },
+  {
+   "id": "mk3",
+   "shape": "box",
+   "pos": [
+    0.11000000000000001,
+    "0.1+0.098*th",
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.006,
+    0.02
+   ],
+   "material": "inkm",
+   "if": "birch&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "barkm": {
+   "ramp": "$barkm"
+  },
+  "woodm": {
+   "ramp": "$woodm"
+  },
+  "ringm": {
+   "ramp": "wood"
+  },
+  "inkm": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

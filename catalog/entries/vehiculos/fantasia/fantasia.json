@@ -1,0 +1,51 @@
+[
+ {
+  "id": "veh_magic_pumpkin",
+  "recipe": "vehicle.magic_carriage",
+  "label_es": "Carroza de calabaza",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "veh_magic_shell",
+  "recipe": "vehicle.magic_carriage",
+  "label_es": "Carroza de concha",
+  "tags": [],
+  "params": {
+   "style": "shell"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_magic_ice",
+  "recipe": "vehicle.magic_carriage",
+  "label_es": "Trineo de hielo mágico",
+  "tags": [],
+  "params": {
+   "style": "ice"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_carpet",
+  "recipe": "vehicle.carpet",
+  "label_es": "Alfombra voladora",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "rug": 0.4
+  }
+ },
+ {
+  "id": "veh_carpet_rider",
+  "recipe": "vehicle.carpet",
+  "label_es": "Alfombra voladora con jinete",
+  "tags": [],
+  "params": {
+   "rider": true,
+   "rug": "cloth_teal"
+  },
+  "variation": {}
+ }
+]

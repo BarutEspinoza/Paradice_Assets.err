@@ -1,0 +1,712 @@
+{
+ "id": "vehicle.bus",
+ "label_es": "Autobús",
+ "tags": [
+  "vehículo",
+  "autobús"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "minibus",
+     "label_es": "Microbús"
+    },
+    {
+     "id": "school",
+     "label_es": "Autobús escolar"
+    },
+    {
+     "id": "city",
+     "label_es": "Autobús urbano"
+    }
+   ],
+   "default": "minibus",
+   "group": "forma"
+  },
+  {
+   "id": "paint",
+   "label_es": "Pintura",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_ochre",
+   "group": "material"
+  },
+  {
+   "id": "speed",
+   "label_es": "Velocidad de las ruedas",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "bl": "style=='minibus' ? 0.28 : (style=='school' ? 0.4 : 0.46)",
+  "bh": "style=='city' ? 0.09 : 0.08"
+ },
+ "bones": {
+  "root": {},
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "wfl": {
+   "parent": "root",
+   "pos": [
+    0.115,
+    0.06,
+    "bl*0.65"
+   ]
+  },
+  "wfr": {
+   "parent": "root",
+   "pos": [
+    -0.115,
+    0.06,
+    "bl*0.65"
+   ]
+  },
+  "wrl": {
+   "parent": "root",
+   "pos": [
+    0.115,
+    0.06,
+    "-bl*0.6"
+   ]
+  },
+  "wrr": {
+   "parent": "root",
+   "pos": [
+    -0.115,
+    0.06,
+    "-bl*0.6"
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "body",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    "0.1+bh",
+    "0.0"
+   ],
+   "size": [
+    "0.11",
+    "bh",
+    "bl"
+   ],
+   "round": 0.012
+  },
+  {
+   "id": "roof",
+   "bone": "body",
+   "shape": "box",
+   "material": "paintd",
+   "pos": [
+    0,
+    "0.1+bh*2+0.005",
+    0
+   ],
+   "size": [
+    "0.112",
+    0.006,
+    "bl+0.003"
+   ]
+  },
+  {
+   "id": "windows",
+   "bone": "body",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    "0.112",
+    "0.1+bh*1.4",
+    "-bl*0.1+0.0"
+   ],
+   "size": [
+    0.004,
+    "bh*0.3",
+    "bl*0.85"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "wind_f",
+   "bone": "body",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    "0.1+bh*1.4",
+    "bl"
+   ],
+   "size": [
+    "0.09",
+    "bh*0.32",
+    0.004
+   ]
+  },
+  {
+   "id": "wind_b",
+   "bone": "body",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    "0.1+bh*1.4",
+    "-bl"
+   ],
+   "size": [
+    "0.08",
+    "bh*0.25",
+    0.004
+   ]
+  },
+  {
+   "id": "posts_{k}",
+   "bone": "body",
+   "shape": "box",
+   "material": "paintd",
+   "pos": [
+    "0.113",
+    "0.1+bh*1.4",
+    "-bl*0.8+bl*0.34*k"
+   ],
+   "size": [
+    0.004,
+    "bh*0.3",
+    0.008
+   ],
+   "mirror": "x",
+   "repeat": 5,
+   "as": "k"
+  },
+  {
+   "id": "stripe",
+   "bone": "body",
+   "shape": "box",
+   "material": "stripec",
+   "pos": [
+    "0.113",
+    "0.1+bh*0.55",
+    0
+   ],
+   "size": [
+    0.003,
+    0.012,
+    "bl"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "door",
+   "bone": "body",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    "0.114",
+    "0.1+bh*0.9",
+    "bl*0.55"
+   ],
+   "size": [
+    0.003,
+    "bh*0.8",
+    0.03
+   ]
+  },
+  {
+   "id": "hl",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0.08,
+    "0.1+bh*0.4",
+    "bl+0.003"
+   ],
+   "size": [
+    0.02,
+    0.016,
+    0.008
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "bump",
+   "bone": "body",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.1,
+    "bl+0.006"
+   ],
+   "size": [
+    0.11,
+    0.012,
+    0.008
+   ]
+  },
+  {
+   "id": "bump_b",
+   "bone": "body",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.1,
+    "-bl-0.006"
+   ],
+   "size": [
+    0.11,
+    0.012,
+    0.008
+   ]
+  },
+  {
+   "id": "sign",
+   "bone": "body",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    "0.1+bh*1.75",
+    "bl-0.004"
+   ],
+   "size": [
+    0.06,
+    0.012,
+    0.004
+   ],
+   "if": "style=='city'"
+  },
+  {
+   "id": "stop",
+   "bone": "body",
+   "shape": "box",
+   "material": "redc",
+   "pos": [
+    "0.12",
+    "0.1+bh*1.1",
+    "bl*0.2"
+   ],
+   "size": [
+    0.01,
+    0.025,
+    0.015
+   ],
+   "if": "style=='school'"
+  },
+  {
+   "id": "ac",
+   "bone": "body",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    "0.1+bh*2+0.02",
+    "-bl*0.3"
+   ],
+   "size": [
+    0.06,
+    0.015,
+    0.1
+   ],
+   "if": "style=='city'"
+  },
+  {
+   "id": "wfl_tyre",
+   "bone": "wfl",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.06
+  },
+  {
+   "id": "wfl_hub",
+   "bone": "wfl",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.06)*0.5"
+  },
+  {
+   "id": "wfl_x0",
+   "bone": "wfl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wfl_x1",
+   "bone": "wfl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wfr_tyre",
+   "bone": "wfr",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.06
+  },
+  {
+   "id": "wfr_hub",
+   "bone": "wfr",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.06)*0.5"
+  },
+  {
+   "id": "wfr_x0",
+   "bone": "wfr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wfr_x1",
+   "bone": "wfr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrl_tyre",
+   "bone": "wrl",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.06
+  },
+  {
+   "id": "wrl_hub",
+   "bone": "wrl",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.06)*0.5"
+  },
+  {
+   "id": "wrl_x0",
+   "bone": "wrl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrl_x1",
+   "bone": "wrl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrr_tyre",
+   "bone": "wrr",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.06
+  },
+  {
+   "id": "wrr_hub",
+   "bone": "wrr",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.06)*0.5"
+  },
+  {
+   "id": "wrr_x0",
+   "bone": "wrr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrr_x1",
+   "bone": "wrr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.06)*0.85",
+    "(0.06)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  }
+ ],
+ "materials": {
+  "paint": {
+   "ramp": "$paint"
+  },
+  "paintd": {
+   "ramp": "$paint"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "stripec": {
+   "ramp": "ink"
+  },
+  "redc": {
+   "ramp": "cloth_red"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  },
+  "tyre": {
+   "ramp": [
+    "#16181c",
+    "#24272e",
+    "#363a44",
+    "#4c515e"
+   ]
+  },
+  "hub": {
+   "ramp": "metal"
+  },
+  "hubd": {
+   "ramp": "iron"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "drive",
+   "animator": "drive",
+   "params": {
+    "wheels": [
+     "wfl",
+     "wfr",
+     "wrl",
+     "wrr"
+    ],
+    "body": [
+     "body"
+    ],
+    "axis": "x",
+    "degrees": "90*speed",
+    "bob": 0.003,
+    "rock": 0.25,
+    "freq": 2
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "vehiculos/moderno"
+}

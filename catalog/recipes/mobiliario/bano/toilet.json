@@ -1,0 +1,383 @@
+{
+ "id": "bath.toilet",
+ "label_es": "Retrete",
+ "tags": [
+  "retrete",
+  "inodoro",
+  "letrina",
+  "baño"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "modern",
+     "label_es": "Inodoro moderno"
+    },
+    {
+     "id": "commode",
+     "label_es": "Retrete de madera con cubo"
+    },
+    {
+     "id": "garderobe",
+     "label_es": "Letrina de piedra"
+    }
+   ],
+   "default": "modern",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "lid_up",
+   "label_es": "Tapa levantada",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "m_base",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "porc",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.09,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_bowl",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "porc",
+   "pos": [
+    0,
+    0.14,
+    0.04
+   ],
+   "size": [
+    0.085,
+    0.06,
+    0.12
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_tank",
+   "bone": "root",
+   "shape": "box",
+   "material": "porc",
+   "pos": [
+    0,
+    0.25,
+    -0.1
+   ],
+   "size": [
+    0.09,
+    0.1,
+    0.04
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_seat",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "seatc",
+   "pos": [
+    0,
+    0.2,
+    0.04
+   ],
+   "size": [
+    0.09,
+    0.012,
+    0.13
+   ],
+   "if": "style=='modern' && !lid_up"
+  },
+  {
+   "id": "m_seat_up",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "seatc",
+   "pos": [
+    0,
+    0.2,
+    0.04
+   ],
+   "size": [
+    0.09,
+    0.012,
+    0.13
+   ],
+   "if": "style=='modern' && lid_up"
+  },
+  {
+   "id": "m_hole",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "dark",
+   "pos": [
+    0,
+    0.213,
+    0.05
+   ],
+   "size": [
+    0.055,
+    0.004,
+    0.08
+   ],
+   "if": "style=='modern' && lid_up"
+  },
+  {
+   "id": "m_flush",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.35,
+    -0.1
+   ],
+   "to": [
+    0,
+    0.36,
+    -0.1
+   ],
+   "radius": 0.02,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "c_box",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.13,
+    0.1,
+    0.11
+   ],
+   "if": "style=='commode'"
+  },
+  {
+   "id": "c_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.205,
+    0.0
+   ],
+   "size": [
+    0.14,
+    0.008,
+    0.12
+   ],
+   "if": "style=='commode'"
+  },
+  {
+   "id": "c_hole",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "dark",
+   "pos": [
+    0,
+    0.215,
+    0.0
+   ],
+   "size": [
+    0.06,
+    0.005,
+    0.07
+   ],
+   "if": "style=='commode'"
+  },
+  {
+   "id": "c_bucket",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "iron",
+   "from": [
+    0.17,
+    0.0,
+    0.05
+   ],
+   "to": [
+    0.17,
+    0.11,
+    0.05
+   ],
+   "radius": 0.06,
+   "if": "style=='commode'"
+  },
+  {
+   "id": "c_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.3,
+    -0.11
+   ],
+   "size": [
+    0.13,
+    0.1,
+    0.008
+   ],
+   "if": "style=='commode'"
+  },
+  {
+   "id": "g_block",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.15,
+    0.12,
+    0.12
+   ],
+   "if": "style=='garderobe'"
+  },
+  {
+   "id": "g_hole",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "dark",
+   "pos": [
+    0,
+    0.245,
+    0.0
+   ],
+   "size": [
+    0.06,
+    0.005,
+    0.07
+   ],
+   "if": "style=='garderobe'"
+  },
+  {
+   "id": "g_slab",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone2",
+   "pos": [
+    0,
+    0.235,
+    0.0
+   ],
+   "size": [
+    0.15,
+    0.008,
+    0.12
+   ],
+   "if": "style=='garderobe'"
+  },
+  {
+   "id": "g_wall",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.3,
+    -0.12
+   ],
+   "size": [
+    0.15,
+    0.18,
+    0.02
+   ],
+   "if": "style=='garderobe'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "porc": {
+   "ramp": [
+    "#9aa4b4",
+    "#c4ccd8",
+    "#e2e8ee",
+    "#f6f8fb"
+   ]
+  },
+  "seatc": {
+   "ramp": "white"
+  },
+  "dark": {
+   "ramp": "ink"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "stone2": {
+   "ramp": "stone"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/bano"
+}

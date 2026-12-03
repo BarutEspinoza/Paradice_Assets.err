@@ -1,0 +1,192 @@
+[
+ {
+  "id": "cnt_crate_wood",
+  "recipe": "container.crate",
+  "label_es": "Caja de madera",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "cnt_crate_old",
+  "recipe": "container.crate",
+  "label_es": "Caja vieja y musgosa",
+  "tags": [],
+  "params": {
+   "wood": "wood",
+   "age": 0.7,
+   "moss": 0.12,
+   "cracks": 0.4,
+   "dirt": 0.3
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "cnt_crate_reinforced",
+  "recipe": "container.crate",
+  "label_es": "Caja reforzada con hierro",
+  "tags": [],
+  "params": {
+   "bands": "iron",
+   "wood": "wood",
+   "size": 1.25
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_crate_apples",
+  "recipe": "container.crate",
+  "label_es": "Cajón de manzanas",
+  "tags": [],
+  "params": {
+   "open": true,
+   "contents": "apples",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_crate_straw",
+  "recipe": "container.crate",
+  "label_es": "Cajón con paja",
+  "tags": [],
+  "params": {
+   "open": true,
+   "contents": "straw",
+   "size": 1.2,
+   "wood": "bark"
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_crate_bottles",
+  "recipe": "container.crate",
+  "label_es": "Cajón de botellas",
+  "tags": [],
+  "params": {
+   "open": true,
+   "contents": "bottles",
+   "size": 1.1
+  },
+  "variation": {}
+ },
+ {
+  "id": "cnt_crate_damaged",
+  "recipe": "container.crate",
+  "label_es": "Caja dañada",
+  "tags": [],
+  "params": {
+   "damage": 0.6,
+   "cracks": 0.7,
+   "age": 0.4
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_crates_tower",
+  "recipe": "container.crate_stack",
+  "label_es": "Torre de cajas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "count": 1,
+   "tilt": 0.4
+  }
+ },
+ {
+  "id": "cnt_crates_pyramid",
+  "recipe": "container.crate_stack",
+  "label_es": "Pirámide de cajas",
+  "tags": [],
+  "params": {
+   "layout": "pyramid",
+   "wood": "wood"
+  },
+  "variation": {
+   "tilt": 0.4
+  }
+ },
+ {
+  "id": "cnt_crates_row",
+  "recipe": "container.crate_stack",
+  "label_es": "Hilera de cajas",
+  "tags": [],
+  "params": {
+   "layout": "row",
+   "count": 3
+  },
+  "variation": {
+   "tilt": 0.5
+  }
+ },
+ {
+  "id": "cnt_basket_round",
+  "recipe": "container.basket",
+  "label_es": "Cesta redonda con asa",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "cnt_basket_apples",
+  "recipe": "container.basket",
+  "label_es": "Cesta de manzanas",
+  "tags": [],
+  "params": {
+   "contents": "apples"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_basket_hamper",
+  "recipe": "container.basket",
+  "label_es": "Cesta de mimbre con tapa",
+  "tags": [],
+  "params": {
+   "style": "hamper",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_basket_creel",
+  "recipe": "container.basket",
+  "label_es": "Cesta de pescador con peces",
+  "tags": [],
+  "params": {
+   "style": "creel",
+   "contents": "fish"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "cnt_basket_eggs",
+  "recipe": "container.basket",
+  "label_es": "Cesta de huevos",
+  "tags": [],
+  "params": {
+   "contents": "eggs",
+   "size": 0.8
+  },
+  "variation": {}
+ }
+]

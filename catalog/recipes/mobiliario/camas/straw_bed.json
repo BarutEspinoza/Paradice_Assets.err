@@ -1,0 +1,282 @@
+{
+ "id": "furniture.straw_bed",
+ "label_es": "Jergón y petate",
+ "tags": [
+  "jergón",
+  "paja",
+  "cama"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Tipo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "straw",
+     "label_es": "Jergón de paja"
+    },
+    {
+     "id": "bedroll",
+     "label_es": "Saco de dormir"
+    },
+    {
+     "id": "pile",
+     "label_es": "Montón de heno"
+    }
+   ],
+   "default": "straw",
+   "group": "forma"
+  },
+  {
+   "id": "blanket",
+   "label_es": "Manta",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_ochre",
+   "group": "material"
+  },
+  {
+   "id": "blanket_on",
+   "label_es": "Con manta",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "s_pal",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.015,
+    0
+   ],
+   "size": [
+    0.12,
+    0.015,
+    0.26
+   ],
+   "if": "style=='straw'"
+  },
+  {
+   "id": "s_straw",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "straw",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    0.13,
+    0.04,
+    0.27
+   ],
+   "if": "style=='straw'"
+  },
+  {
+   "id": "s_blanket",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "blanket",
+   "pos": [
+    0,
+    0.075,
+    0.08
+   ],
+   "size": [
+    0.11,
+    0.022,
+    0.16
+   ],
+   "if": "style=='straw' && blanket_on"
+  },
+  {
+   "id": "s_pillow",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.085,
+    -0.19
+   ],
+   "size": [
+    0.07,
+    0.022,
+    0.045
+   ],
+   "if": "style=='straw'"
+  },
+  {
+   "id": "b_roll",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "blanket",
+   "from": [
+    -0.12,
+    0.07,
+    0
+   ],
+   "to": [
+    0.12,
+    0.07,
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='bedroll'"
+  },
+  {
+   "id": "b_inner",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "sheet",
+   "from": [
+    0.12,
+    0.07,
+    0
+   ],
+   "to": [
+    0.125,
+    0.07,
+    0
+   ],
+   "radius": 0.05,
+   "if": "style=='bedroll'"
+  },
+  {
+   "id": "b_strap",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "rope",
+   "from": [
+    -0.05,
+    0.07,
+    0
+   ],
+   "to": [
+    -0.035,
+    0.07,
+    0
+   ],
+   "radius": 0.075,
+   "if": "style=='bedroll'"
+  },
+  {
+   "id": "b_strap2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "rope",
+   "from": [
+    0.05,
+    0.07,
+    0
+   ],
+   "to": [
+    0.065,
+    0.07,
+    0
+   ],
+   "radius": 0.075,
+   "if": "style=='bedroll'"
+  },
+  {
+   "id": "h_pile",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "straw",
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "size": [
+    0.17,
+    0.09,
+    0.17
+   ],
+   "if": "style=='pile'"
+  },
+  {
+   "id": "h_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "straw",
+   "pos": [
+    0.03,
+    0.17,
+    0.02
+   ],
+   "size": [
+    0.1,
+    0.05,
+    0.1
+   ],
+   "if": "style=='pile'"
+  },
+  {
+   "id": "h_sheet",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "blanket",
+   "pos": [
+    0,
+    0.16,
+    0.03
+   ],
+   "size": [
+    0.09,
+    0.03,
+    0.12
+   ],
+   "rot": [
+    0,
+    20,
+    0
+   ],
+   "if": "style=='pile' && blanket_on"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "wood"
+  },
+  "straw": {
+   "ramp": [
+    "#8a6a2a",
+    "#b48e3c",
+    "#d4b05a",
+    "#ecd387"
+   ]
+  },
+  "blanket": {
+   "ramp": "$blanket"
+  },
+  "sheet": {
+   "ramp": "cloth_linen"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/camas"
+}

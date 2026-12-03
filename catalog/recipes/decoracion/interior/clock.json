@@ -1,0 +1,610 @@
+{
+ "id": "deco.clock",
+ "label_es": "Reloj",
+ "tags": [
+  "reloj",
+  "decoración"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "grandfather",
+     "label_es": "Reloj de pie"
+    },
+    {
+     "id": "mantel",
+     "label_es": "Reloj de sobremesa"
+    },
+    {
+     "id": "sundial",
+     "label_es": "Reloj de sol"
+    },
+    {
+     "id": "tower",
+     "label_es": "Reloj de torre"
+    }
+   ],
+   "default": "grandfather",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "face_m",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "gold",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "pend": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.28,
+    0.04
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "g_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.04,
+    0
+   ],
+   "size": [
+    0.075,
+    0.04,
+    0.065
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "g_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.06,
+    0.18,
+    0.055
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "g_glass",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    0.2,
+    0.056
+   ],
+   "size": [
+    0.04,
+    0.1,
+    0.003
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "pend_rod",
+   "bone": "pend",
+   "shape": "capsule",
+   "material": "face",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.14,
+    0
+   ],
+   "radius": 0.005,
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "pend_bob",
+   "bone": "pend",
+   "shape": "ellipsoid",
+   "material": "face",
+   "pos": [
+    0,
+    -0.14,
+    0
+   ],
+   "size": [
+    0.022,
+    0.022,
+    0.01
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "g_head",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.46,
+    0.0
+   ],
+   "size": [
+    0.07,
+    0.05,
+    0.06
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "g_face",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dial",
+   "from": [
+    0,
+    0.46,
+    0.06
+   ],
+   "to": [
+    0,
+    0.46,
+    0.064
+   ],
+   "radius": 0.045,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "g_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.53,
+    0.0
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.055
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "h_hand",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.475,
+    0.066
+   ],
+   "size": [
+    0.004,
+    0.022,
+    0.002
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "h_hand2",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0.012,
+    0.46,
+    0.066
+   ],
+   "size": [
+    0.016,
+    0.004,
+    0.002
+   ],
+   "if": "style=='grandfather'"
+  },
+  {
+   "id": "m_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.11,
+    0.08,
+    0.05
+   ],
+   "if": "style=='mantel'"
+  },
+  {
+   "id": "m_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.1,
+    0.04,
+    0.045
+   ],
+   "if": "style=='mantel'"
+  },
+  {
+   "id": "m_face",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dial",
+   "from": [
+    0,
+    0.1,
+    0.05
+   ],
+   "to": [
+    0,
+    0.1,
+    0.054
+   ],
+   "radius": 0.06,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "if": "style=='mantel'"
+  },
+  {
+   "id": "m_hand",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.12,
+    0.056
+   ],
+   "size": [
+    0.004,
+    0.025,
+    0.002
+   ],
+   "if": "style=='mantel'"
+  },
+  {
+   "id": "m_hand2",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0.014,
+    0.1,
+    0.056
+   ],
+   "size": [
+    0.018,
+    0.004,
+    0.002
+   ],
+   "if": "style=='mantel'"
+  },
+  {
+   "id": "m_foot",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "face",
+   "pos": [
+    0.08,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.03
+   ],
+   "mirror": "x",
+   "if": "style=='mantel'"
+  },
+  {
+   "id": "s_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.12,
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='sundial'"
+  },
+  {
+   "id": "s_plate",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "face",
+   "from": [
+    0,
+    0.12,
+    0
+   ],
+   "to": [
+    0,
+    0.14,
+    0
+   ],
+   "radius": 0.13,
+   "if": "style=='sundial'"
+  },
+  {
+   "id": "s_ring",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dial",
+   "from": [
+    0,
+    0.14,
+    0
+   ],
+   "to": [
+    0,
+    0.145,
+    0
+   ],
+   "radius": 0.11,
+   "if": "style=='sundial'"
+  },
+  {
+   "id": "s_gnomon",
+   "bone": "root",
+   "shape": "box",
+   "material": "face",
+   "pos": [
+    0,
+    0.17,
+    -0.02
+   ],
+   "size": [
+    0.004,
+    0.04,
+    0.07
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "if": "style=='sundial'"
+  },
+  {
+   "id": "t_tower",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "size": [
+    0.1,
+    0.3,
+    0.1
+   ],
+   "if": "style=='tower'"
+  },
+  {
+   "id": "t_face",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dial",
+   "from": [
+    0,
+    0.45,
+    0.1
+   ],
+   "to": [
+    0,
+    0.45,
+    0.106
+   ],
+   "radius": 0.075,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "if": "style=='tower'"
+  },
+  {
+   "id": "t_hand",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.47,
+    0.108
+   ],
+   "size": [
+    0.005,
+    0.03,
+    0.002
+   ],
+   "if": "style=='tower'"
+  },
+  {
+   "id": "t_hand2",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0.02,
+    0.45,
+    0.108
+   ],
+   "size": [
+    0.022,
+    0.005,
+    0.002
+   ],
+   "if": "style=='tower'"
+  },
+  {
+   "id": "t_roof",
+   "bone": "root",
+   "shape": "cone",
+   "material": "roofc",
+   "from": [
+    0,
+    0.6,
+    0
+   ],
+   "to": [
+    0,
+    0.82,
+    0
+   ],
+   "radius": 0.13,
+   "if": "style=='tower'"
+  },
+  {
+   "id": "t_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.08,
+    0.1
+   ],
+   "size": [
+    0.03,
+    0.07,
+    0.004
+   ],
+   "if": "style=='tower'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "face": {
+   "ramp": "$face_m"
+  },
+  "dial": {
+   "ramp": "cloth_linen"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "roofc": {
+   "ramp": [
+    "#7a3a24",
+    "#a85434",
+    "#cc7448",
+    "#e6966a"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "pend"
+    ],
+    "amp": 0.0,
+    "roll": 10,
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/interior"
+}

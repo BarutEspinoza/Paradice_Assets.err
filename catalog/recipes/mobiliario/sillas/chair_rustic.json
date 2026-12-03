@@ -1,0 +1,331 @@
+{
+ "id": "furniture.chair_rustic",
+ "label_es": "Silla rústica",
+ "tags": [
+  "silla",
+  "rústica"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "branch",
+     "label_es": "De ramas"
+    },
+    {
+     "id": "stump",
+     "label_es": "De tocón con respaldo"
+    },
+    {
+     "id": "folding",
+     "label_es": "Plegable de campaña"
+    }
+   ],
+   "default": "branch",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "bark",
+   "group": "material"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Lona",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_ochre",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "b_seat",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.115,
+   "if": "style=='branch'"
+  },
+  {
+   "id": "b_leg_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "0.09*cos(k*120+90)",
+    0,
+    "0.09*sin(k*120+90)"
+   ],
+   "to": [
+    "0.07*cos(k*120+90)",
+    0.18,
+    "0.07*sin(k*120+90)"
+   ],
+   "radius": 0.02,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='branch'"
+  },
+  {
+   "id": "b_post",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "-0.08",
+    0.2,
+    -0.09
+   ],
+   "to": [
+    "-0.1",
+    0.46,
+    -0.11
+   ],
+   "radius": 0.016,
+   "mirror": "x",
+   "if": "style=='branch'"
+  },
+  {
+   "id": "b_top",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "-0.1",
+    0.45,
+    -0.11
+   ],
+   "to": [
+    "0.1",
+    0.47,
+    -0.11
+   ],
+   "radius": 0.016,
+   "if": "style=='branch'"
+  },
+  {
+   "id": "b_mid",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "-0.09",
+    0.33,
+    -0.1
+   ],
+   "to": [
+    "0.09",
+    0.34,
+    -0.1
+   ],
+   "radius": 0.013,
+   "if": "style=='branch'"
+  },
+  {
+   "id": "s_log",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.13,
+   "if": "style=='stump'"
+  },
+  {
+   "id": "s_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.2,
+    0
+   ],
+   "to": [
+    0,
+    0.21,
+    0
+   ],
+   "radius": 0.125,
+   "if": "style=='stump'"
+  },
+  {
+   "id": "s_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.3,
+    -0.12
+   ],
+   "size": [
+    0.12,
+    0.12,
+    0.022
+   ],
+   "rot": [
+    -8,
+    0,
+    0
+   ],
+   "if": "style=='stump'"
+  },
+  {
+   "id": "f_seat",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    0.18,
+    0
+   ],
+   "size": [
+    0.12,
+    0.008,
+    0.1
+   ],
+   "if": "style=='folding'"
+  },
+  {
+   "id": "f_leg_a",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.1,
+    0.0,
+    0.1
+   ],
+   "to": [
+    -0.1,
+    0.18,
+    -0.08
+   ],
+   "radius": 0.011,
+   "if": "style=='folding'"
+  },
+  {
+   "id": "f_leg_b",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    -0.1,
+    0.0,
+    0.1
+   ],
+   "to": [
+    0.1,
+    0.18,
+    -0.08
+   ],
+   "radius": 0.011,
+   "if": "style=='folding'"
+  },
+  {
+   "id": "f_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    0.32,
+    -0.09
+   ],
+   "size": [
+    0.12,
+    0.1,
+    0.008
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "if": "style=='folding'"
+  },
+  {
+   "id": "f_post",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.12,
+    0.18,
+    -0.08
+   ],
+   "to": [
+    0.12,
+    0.42,
+    -0.1
+   ],
+   "radius": 0.01,
+   "mirror": "x",
+   "if": "style=='folding'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "cloth": {
+   "ramp": "$cloth"
+  },
+  "metal": {
+   "ramp": "iron"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/sillas"
+}

@@ -1,0 +1,327 @@
+{
+ "id": "obj.pouch",
+ "label_es": "Bolsa de monedas",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "s",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "full",
+   "label_es": "Monedas asomando",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "spill",
+   "label_es": "Monedas sueltas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "pm",
+   "label_es": "Bolsa",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "gold",
+     "label_es": "Dorada"
+    }
+   ]
+  },
+  {
+   "id": "tm",
+   "label_es": "Cordón",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    }
+   ]
+  },
+  {
+   "id": "coinm",
+   "label_es": "Monedas",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "sack",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.09*s",
+    0
+   ],
+   "size": [
+    "0.12*s",
+    "0.1*s",
+    "0.11*s"
+   ],
+   "material": "pm"
+  },
+  {
+   "id": "neck",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.15*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "radius": "0.05*s",
+   "material": "pm"
+  },
+  {
+   "id": "ruff",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.22*s",
+    0
+   ],
+   "size": [
+    "0.085*s",
+    0.045,
+    "0.085*s"
+   ],
+   "material": "pm"
+  },
+  {
+   "id": "tie",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.18*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.195*s",
+    0
+   ],
+   "radius": "0.055*s",
+   "material": "tm"
+  },
+  {
+   "id": "tie_a",
+   "shape": "box",
+   "pos": [
+    0.04,
+    "0.17*s",
+    0.05
+   ],
+   "size": [
+    0.03,
+    0.07,
+    0.015
+   ],
+   "material": "tm",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "id": "cn1",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    "0.27*s",
+    0.0
+   ],
+   "to": [
+    0.0,
+    "0.28*s",
+    0.0
+   ],
+   "radius": 0.05,
+   "material": "coinm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "full"
+  },
+  {
+   "id": "sp1",
+   "shape": "cylinder",
+   "from": [
+    0.17,
+    0.01,
+    0.04
+   ],
+   "to": [
+    0.17,
+    0.022,
+    0.04
+   ],
+   "radius": 0.045,
+   "material": "coinm",
+   "if": "spill"
+  },
+  {
+   "id": "sp2",
+   "shape": "cylinder",
+   "from": [
+    0.2,
+    0.01,
+    -0.04
+   ],
+   "to": [
+    0.2,
+    0.022,
+    -0.04
+   ],
+   "radius": 0.045,
+   "material": "coinm",
+   "if": "spill"
+  },
+  {
+   "id": "sp3",
+   "shape": "cylinder",
+   "from": [
+    0.15,
+    0.022,
+    0.0
+   ],
+   "to": [
+    0.15,
+    0.034,
+    0.0
+   ],
+   "radius": 0.045,
+   "material": "coinm",
+   "if": "spill"
+  },
+  {
+   "id": "emb",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.09*s",
+    "0.108*s"
+   ],
+   "size": [
+    "0.04*s",
+    "0.04*s",
+    0.008
+   ],
+   "material": "coinm",
+   "if": "px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "pm": {
+   "ramp": "$pm"
+  },
+  "tm": {
+   "ramp": "$tm"
+  },
+  "coinm": {
+   "ramp": "$coinm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

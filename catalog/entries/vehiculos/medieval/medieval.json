@@ -1,0 +1,238 @@
+[
+ {
+  "id": "veh_wheelbarrow",
+  "recipe": "vehicle.wheelbarrow",
+  "label_es": "Carretilla vacía",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "frame": 0.3
+  }
+ },
+ {
+  "id": "veh_wheelbarrow_dirt",
+  "recipe": "vehicle.wheelbarrow",
+  "label_es": "Carretilla con tierra",
+  "tags": [],
+  "params": {
+   "load": "dirt",
+   "tray": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_wheelbarrow_stones",
+  "recipe": "vehicle.wheelbarrow",
+  "label_es": "Carretilla de hierro con piedras",
+  "tags": [],
+  "params": {
+   "load": "stones",
+   "tray": "iron",
+   "age": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_wheelbarrow_logs",
+  "recipe": "vehicle.wheelbarrow",
+  "label_es": "Carretilla con leña",
+  "tags": [],
+  "params": {
+   "load": "logs"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_handcart",
+  "recipe": "vehicle.cart",
+  "label_es": "Carretón de mano",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "veh_cart_hay",
+  "recipe": "vehicle.cart",
+  "label_es": "Carreta con heno",
+  "tags": [],
+  "params": {
+   "cargo": "hay",
+   "length": 1.3,
+   "spokes": 8
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "veh_cart_crates",
+  "recipe": "vehicle.cart",
+  "label_es": "Carreta con cajas",
+  "tags": [],
+  "params": {
+   "cargo": "crates",
+   "wood": "wood",
+   "wheel": 1.15
+  },
+  "variation": {
+   "wheel": 0.1
+  }
+ },
+ {
+  "id": "veh_wagon_plain",
+  "recipe": "vehicle.wagon",
+  "label_es": "Carro de granja",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "veh_wagon_covered",
+  "recipe": "vehicle.wagon",
+  "label_es": "Carromato con toldo",
+  "tags": [],
+  "params": {
+   "cover": true,
+   "length": 1.2
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "veh_wagon_hay",
+  "recipe": "vehicle.wagon",
+  "label_es": "Carro de heno",
+  "tags": [],
+  "params": {
+   "cargo": "hay",
+   "length": 1.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_wagon_barrels",
+  "recipe": "vehicle.wagon",
+  "label_es": "Carro de barriles",
+  "tags": [],
+  "params": {
+   "cargo": "barrels",
+   "wood": "wood",
+   "seat": false
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_carriage_noble",
+  "recipe": "vehicle.carriage",
+  "label_es": "Carruaje noble",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.3
+  }
+ },
+ {
+  "id": "veh_carriage_stage",
+  "recipe": "vehicle.carriage",
+  "label_es": "Diligencia",
+  "tags": [],
+  "params": {
+   "style": "stage",
+   "paint": "cloth_ochre",
+   "trim": "iron"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_hearse",
+  "recipe": "vehicle.carriage",
+  "label_es": "Coche fúnebre",
+  "tags": [],
+  "params": {
+   "style": "hearse",
+   "trim": "gold",
+   "lamps": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_minecart_empty",
+  "recipe": "vehicle.minecart",
+  "label_es": "Vagoneta vacía",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "veh_minecart_gold",
+  "recipe": "vehicle.minecart",
+  "label_es": "Vagoneta con oro",
+  "tags": [],
+  "params": {
+   "ore": "gold"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_minecart_coal",
+  "recipe": "vehicle.minecart",
+  "label_es": "Vagoneta de carbón",
+  "tags": [],
+  "params": {
+   "ore": "coal",
+   "rails": false
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_minecart_rusty",
+  "recipe": "vehicle.minecart",
+  "label_es": "Vagoneta oxidada",
+  "tags": [],
+  "params": {
+   "ore": "stone",
+   "age": 0.6,
+   "damage": 0.4,
+   "dirt": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_sled_kids",
+  "recipe": "vehicle.sled",
+  "label_es": "Trineo infantil",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "cushion": 0.4
+  }
+ },
+ {
+  "id": "veh_sled_cargo",
+  "recipe": "vehicle.sled",
+  "label_es": "Trineo de carga",
+  "tags": [],
+  "params": {
+   "style": "cargo",
+   "load": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_sled_dog",
+  "recipe": "vehicle.sled",
+  "label_es": "Trineo de perros",
+  "tags": [],
+  "params": {
+   "style": "dog",
+   "load": true
+  },
+  "variation": {}
+ }
+]

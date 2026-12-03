@@ -1,0 +1,638 @@
+{
+ "id": "mat.rope",
+ "label_es": "Cuerda",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "turns",
+   "label_es": "Vueltas",
+   "type": "int",
+   "default": 3,
+   "group": "forma",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "id": "tied",
+   "label_es": "Atada",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "rm",
+   "label_es": "Fibra",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Cáñamo"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Sisal"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "r0_0",
+   "shape": "capsule",
+   "from": [
+    "0.120",
+    0.025,
+    "0.000"
+   ],
+   "to": [
+    "0.097",
+    0.025,
+    "0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_1",
+   "shape": "capsule",
+   "from": [
+    "0.097",
+    0.025,
+    "0.071"
+   ],
+   "to": [
+    "0.037",
+    0.025,
+    "0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_2",
+   "shape": "capsule",
+   "from": [
+    "0.037",
+    0.025,
+    "0.114"
+   ],
+   "to": [
+    "-0.037",
+    0.025,
+    "0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_3",
+   "shape": "capsule",
+   "from": [
+    "-0.037",
+    0.025,
+    "0.114"
+   ],
+   "to": [
+    "-0.097",
+    0.025,
+    "0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_4",
+   "shape": "capsule",
+   "from": [
+    "-0.097",
+    0.025,
+    "0.071"
+   ],
+   "to": [
+    "-0.120",
+    0.025,
+    "0.000"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_5",
+   "shape": "capsule",
+   "from": [
+    "-0.120",
+    0.025,
+    "0.000"
+   ],
+   "to": [
+    "-0.097",
+    0.025,
+    "-0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_6",
+   "shape": "capsule",
+   "from": [
+    "-0.097",
+    0.025,
+    "-0.071"
+   ],
+   "to": [
+    "-0.037",
+    0.025,
+    "-0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_7",
+   "shape": "capsule",
+   "from": [
+    "-0.037",
+    0.025,
+    "-0.114"
+   ],
+   "to": [
+    "0.037",
+    0.025,
+    "-0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_8",
+   "shape": "capsule",
+   "from": [
+    "0.037",
+    0.025,
+    "-0.114"
+   ],
+   "to": [
+    "0.097",
+    0.025,
+    "-0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r0_9",
+   "shape": "capsule",
+   "from": [
+    "0.097",
+    0.025,
+    "-0.071"
+   ],
+   "to": [
+    "0.120",
+    0.025,
+    "-0.000"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>0"
+  },
+  {
+   "id": "r1_0",
+   "shape": "capsule",
+   "from": [
+    "0.120",
+    0.07,
+    "0.000"
+   ],
+   "to": [
+    "0.097",
+    0.07,
+    "0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_1",
+   "shape": "capsule",
+   "from": [
+    "0.097",
+    0.07,
+    "0.071"
+   ],
+   "to": [
+    "0.037",
+    0.07,
+    "0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_2",
+   "shape": "capsule",
+   "from": [
+    "0.037",
+    0.07,
+    "0.114"
+   ],
+   "to": [
+    "-0.037",
+    0.07,
+    "0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_3",
+   "shape": "capsule",
+   "from": [
+    "-0.037",
+    0.07,
+    "0.114"
+   ],
+   "to": [
+    "-0.097",
+    0.07,
+    "0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_4",
+   "shape": "capsule",
+   "from": [
+    "-0.097",
+    0.07,
+    "0.071"
+   ],
+   "to": [
+    "-0.120",
+    0.07,
+    "0.000"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_5",
+   "shape": "capsule",
+   "from": [
+    "-0.120",
+    0.07,
+    "0.000"
+   ],
+   "to": [
+    "-0.097",
+    0.07,
+    "-0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_6",
+   "shape": "capsule",
+   "from": [
+    "-0.097",
+    0.07,
+    "-0.071"
+   ],
+   "to": [
+    "-0.037",
+    0.07,
+    "-0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_7",
+   "shape": "capsule",
+   "from": [
+    "-0.037",
+    0.07,
+    "-0.114"
+   ],
+   "to": [
+    "0.037",
+    0.07,
+    "-0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_8",
+   "shape": "capsule",
+   "from": [
+    "0.037",
+    0.07,
+    "-0.114"
+   ],
+   "to": [
+    "0.097",
+    0.07,
+    "-0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r1_9",
+   "shape": "capsule",
+   "from": [
+    "0.097",
+    0.07,
+    "-0.071"
+   ],
+   "to": [
+    "0.120",
+    0.07,
+    "-0.000"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>1"
+  },
+  {
+   "id": "r2_0",
+   "shape": "capsule",
+   "from": [
+    "0.120",
+    0.11499999999999999,
+    "0.000"
+   ],
+   "to": [
+    "0.097",
+    0.11499999999999999,
+    "0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_1",
+   "shape": "capsule",
+   "from": [
+    "0.097",
+    0.11499999999999999,
+    "0.071"
+   ],
+   "to": [
+    "0.037",
+    0.11499999999999999,
+    "0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_2",
+   "shape": "capsule",
+   "from": [
+    "0.037",
+    0.11499999999999999,
+    "0.114"
+   ],
+   "to": [
+    "-0.037",
+    0.11499999999999999,
+    "0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_3",
+   "shape": "capsule",
+   "from": [
+    "-0.037",
+    0.11499999999999999,
+    "0.114"
+   ],
+   "to": [
+    "-0.097",
+    0.11499999999999999,
+    "0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_4",
+   "shape": "capsule",
+   "from": [
+    "-0.097",
+    0.11499999999999999,
+    "0.071"
+   ],
+   "to": [
+    "-0.120",
+    0.11499999999999999,
+    "0.000"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_5",
+   "shape": "capsule",
+   "from": [
+    "-0.120",
+    0.11499999999999999,
+    "0.000"
+   ],
+   "to": [
+    "-0.097",
+    0.11499999999999999,
+    "-0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_6",
+   "shape": "capsule",
+   "from": [
+    "-0.097",
+    0.11499999999999999,
+    "-0.071"
+   ],
+   "to": [
+    "-0.037",
+    0.11499999999999999,
+    "-0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_7",
+   "shape": "capsule",
+   "from": [
+    "-0.037",
+    0.11499999999999999,
+    "-0.114"
+   ],
+   "to": [
+    "0.037",
+    0.11499999999999999,
+    "-0.114"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_8",
+   "shape": "capsule",
+   "from": [
+    "0.037",
+    0.11499999999999999,
+    "-0.114"
+   ],
+   "to": [
+    "0.097",
+    0.11499999999999999,
+    "-0.071"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "r2_9",
+   "shape": "capsule",
+   "from": [
+    "0.097",
+    0.11499999999999999,
+    "-0.071"
+   ],
+   "to": [
+    "0.120",
+    0.11499999999999999,
+    "-0.000"
+   ],
+   "radius": 0.028,
+   "material": "rm",
+   "if": "turns>2"
+  },
+  {
+   "id": "end",
+   "shape": "capsule",
+   "from": [
+    0.12,
+    0.07,
+    0.0
+   ],
+   "to": [
+    0.2,
+    0.03,
+    0.1
+   ],
+   "radius": 0.025,
+   "material": "rm"
+  },
+  {
+   "id": "tie",
+   "shape": "box",
+   "pos": [
+    0,
+    0.05,
+    -0.12
+   ],
+   "size": [
+    0.02,
+    0.1,
+    0.04
+   ],
+   "material": "bind",
+   "if": "tied"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "rm": {
+   "ramp": "$rm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

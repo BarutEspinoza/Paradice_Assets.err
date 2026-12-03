@@ -1,0 +1,15 @@
+0	mob_stove_iron	Estufa de hierro
+1	mob_stove_tiled	Estufa de azulejos
+2	mob_stove_range	Cocina de gas
+3	mob_stove_cold	Estufa apagada y oxidada
+4	mob_oven_brick	Horno de ladrillo
+5	mob_oven_clay	Horno de barro
+6	mob_oven_stone	Horno de piedra con leña
+7	mob_sink_cabinet	Fregadero con mueble
+8	mob_sink_pump	Pila con bomba de agua
+9	mob_sink_steel	Fregadero de acero
+10	mob_pantry_tall	Alacena alta
+11	mob_cupboard	Aparador de cocina
+12	mob_kitchen_counter	Encimera con ollas
+13	mob_fridge_modern	Frigorífico moderno
+14	mob_icebox	Nevera de hielo

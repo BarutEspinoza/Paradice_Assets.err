@@ -1,0 +1,327 @@
+{
+ "id": "light.paper_lantern",
+ "label_es": "Farolillo de papel",
+ "tags": [
+  "luz",
+  "farolillo"
+ ],
+ "params": [
+  {
+   "id": "shape",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "round",
+     "label_es": "Esférico"
+    },
+    {
+     "id": "drum",
+     "label_es": "Cilíndrico"
+    },
+    {
+     "id": "hex",
+     "label_es": "Hexagonal"
+    }
+   ],
+   "default": "round",
+   "group": "forma"
+  },
+  {
+   "id": "paper",
+   "label_es": "Papel",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Amarillo"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    }
+   ],
+   "default": "cloth_red",
+   "group": "color"
+  },
+  {
+   "id": "pole",
+   "label_es": "Con vara",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "tassel",
+   "label_es": "Con borla",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  }
+ ],
+ "vars": {
+  "s": "size",
+  "c": "pole ? 0.34*size+0.1 : 0.2*size+0.1"
+ },
+ "bones": {
+  "root": {},
+  "glow": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "stick",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.34*size",
+    0
+   ],
+   "radius": 0.012,
+   "if": "pole"
+  },
+  {
+   "id": "hook",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0,
+    "0.34*size",
+    0
+   ],
+   "to": [
+    0.05,
+    "0.36*size",
+    0
+   ],
+   "radius": 0.008,
+   "if": "pole"
+  },
+  {
+   "id": "body_r",
+   "bone": "glow",
+   "shape": "ellipsoid",
+   "material": "paper",
+   "pos": [
+    0,
+    "c",
+    0
+   ],
+   "size": [
+    "0.08*s",
+    "0.09*s",
+    "0.08*s"
+   ],
+   "if": "shape=='round'"
+  },
+  {
+   "id": "body_d",
+   "bone": "glow",
+   "shape": "cylinder",
+   "material": "paper",
+   "from": [
+    0,
+    "c-0.07*s",
+    0
+   ],
+   "to": [
+    0,
+    "c+0.07*s",
+    0
+   ],
+   "radius": "0.075*s",
+   "if": "shape=='drum'"
+  },
+  {
+   "id": "body_h",
+   "bone": "glow",
+   "shape": "cylinder",
+   "material": "paper",
+   "from": [
+    0,
+    "c-0.07*s",
+    0
+   ],
+   "to": [
+    0,
+    "c+0.07*s",
+    0
+   ],
+   "radius": "0.08*s",
+   "rot": [
+    0,
+    15,
+    0
+   ],
+   "if": "shape=='hex'"
+  },
+  {
+   "id": "cap_t",
+   "bone": "glow",
+   "shape": "cylinder",
+   "material": "ink",
+   "from": [
+    0,
+    "c+0.075*s",
+    0
+   ],
+   "to": [
+    0,
+    "c+0.095*s",
+    0
+   ],
+   "radius": "0.04*s"
+  },
+  {
+   "id": "cap_b",
+   "bone": "glow",
+   "shape": "cylinder",
+   "material": "ink",
+   "from": [
+    0,
+    "c-0.09*s",
+    0
+   ],
+   "to": [
+    0,
+    "c-0.07*s",
+    0
+   ],
+   "radius": "0.04*s"
+  },
+  {
+   "id": "rib",
+   "bone": "glow",
+   "shape": "ellipsoid",
+   "material": "ink",
+   "pos": [
+    0,
+    "c",
+    0
+   ],
+   "size": [
+    "0.084*s",
+    0.01,
+    "0.084*s"
+   ],
+   "if": "shape=='round' && px>=32"
+  },
+  {
+   "id": "tassel",
+   "bone": "glow",
+   "shape": "capsule",
+   "material": "tas",
+   "from": [
+    0,
+    "c-0.1*s",
+    0
+   ],
+   "to": [
+    0,
+    "c-0.17*s",
+    0
+   ],
+   "radius": 0.01,
+   "if": "tassel"
+  },
+  {
+   "id": "tassel_end",
+   "bone": "glow",
+   "shape": "ellipsoid",
+   "material": "tas",
+   "pos": [
+    0,
+    "c-0.18*s",
+    0
+   ],
+   "size": [
+    0.018,
+    0.03,
+    0.018
+   ],
+   "if": "tassel"
+  }
+ ],
+ "materials": {
+  "paper": {
+   "ramp": "$paper"
+  },
+  "ink": {
+   "ramp": [
+    "#0e1014",
+    "#1a1d24",
+    "#2a2e38",
+    "#3e4452"
+   ]
+  },
+  "wood": {
+   "ramp": "wood_light"
+  },
+  "tas": {
+   "ramp": "gold"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "glow"
+    ],
+    "amp": 0.04,
+    "lean": 1.2,
+    "shift": [
+     "paper"
+    ],
+    "shift_thr": 0.4
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "iluminacion/faroles"
+}

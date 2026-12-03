@@ -1,0 +1,669 @@
+{
+ "id": "food.veg",
+ "label_es": "Verdura",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Verdura",
+   "type": "enum",
+   "default": "carrot",
+   "group": "forma",
+   "options": [
+    {
+     "id": "carrot",
+     "label_es": "Zanahoria"
+    },
+    {
+     "id": "tomato",
+     "label_es": "Tomate"
+    },
+    {
+     "id": "potato",
+     "label_es": "Patata"
+    },
+    {
+     "id": "eggplant",
+     "label_es": "Berenjena"
+    },
+    {
+     "id": "corn",
+     "label_es": "Maíz"
+    },
+    {
+     "id": "pumpkin",
+     "label_es": "Calabaza"
+    },
+    {
+     "id": "cabbage",
+     "label_es": "Repollo"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "carrot",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.26,
+    0
+   ],
+   "radius": 0.004,
+   "radius2": 0.05,
+   "material": "orgm",
+   "if": "kind=='carrot'"
+  },
+  {
+   "id": "cl1",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "size": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "material": "leaf_green",
+   "rot": [
+    0,
+    0,
+    15
+   ],
+   "if": "kind=='carrot'"
+  },
+  {
+   "id": "cl2",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "size": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "material": "leaf_green",
+   "rot": [
+    0,
+    0,
+    -15
+   ],
+   "if": "kind=='carrot'"
+  },
+  {
+   "id": "cl3",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "size": [
+    0.02,
+    0.06,
+    0.02
+   ],
+   "material": "leaf_green",
+   "rot": [
+    15,
+    0,
+    0
+   ],
+   "if": "kind=='carrot'"
+  },
+  {
+   "id": "tom",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.085,
+    0
+   ],
+   "size": [
+    0.1,
+    0.085,
+    0.1
+   ],
+   "material": "cloth_red",
+   "if": "kind=='tomato'"
+  },
+  {
+   "id": "tstar",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.05,
+    0.015,
+    0.05
+   ],
+   "material": "leaf_green",
+   "if": "kind=='tomato'"
+  },
+  {
+   "id": "tst",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.008,
+   "material": "leaf_dark",
+   "if": "kind=='tomato'"
+  },
+  {
+   "id": "pot",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.12,
+    0.075,
+    0.09
+   ],
+   "material": "leather",
+   "rot": [
+    0,
+    25,
+    5
+   ],
+   "if": "kind=='potato'"
+  },
+  {
+   "id": "pot2",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06,
+    0.1,
+    0.02
+   ],
+   "size": [
+    0.05,
+    0.045,
+    0.05
+   ],
+   "material": "leather",
+   "if": "kind=='potato'"
+  },
+  {
+   "id": "eye1",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.04,
+    0.12,
+    0.06
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "material": "wood",
+   "if": "kind=='potato'&&px>=32"
+  },
+  {
+   "id": "eye2",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06,
+    0.09,
+    0.07
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "material": "wood",
+   "if": "kind=='potato'&&px>=32"
+  },
+  {
+   "id": "egg",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.075,
+    0.13,
+    0.075
+   ],
+   "material": "cloth_purple",
+   "rot": [
+    0,
+    0,
+    -25
+   ],
+   "if": "kind=='eggplant'"
+  },
+  {
+   "id": "ecap",
+   "shape": "cone",
+   "from": [
+    0.0,
+    0.2,
+    0
+   ],
+   "to": [
+    0.06,
+    0.27,
+    0
+   ],
+   "radius": 0.05,
+   "material": "leaf_green",
+   "if": "kind=='eggplant'"
+  },
+  {
+   "id": "cobc",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0,
+    0.28,
+    0
+   ],
+   "radius": 0.05,
+   "material": "cloth_ochre",
+   "if": "kind=='corn'"
+  },
+  {
+   "id": "cobt",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.29,
+    0
+   ],
+   "size": [
+    0.05,
+    0.04,
+    0.05
+   ],
+   "material": "cloth_ochre",
+   "if": "kind=='corn'"
+  },
+  {
+   "id": "hu1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    0.1,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.12,
+    0.05
+   ],
+   "material": "leaf_green",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "if": "kind=='corn'"
+  },
+  {
+   "id": "hu2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.04,
+    0.1,
+    0.02
+   ],
+   "size": [
+    0.03,
+    0.12,
+    0.05
+   ],
+   "material": "leaf_green",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "if": "kind=='corn'"
+  },
+  {
+   "id": "cab",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.11,
+    0.1,
+    0.11
+   ],
+   "material": "leaf_green",
+   "if": "kind=='cabbage'"
+  },
+  {
+   "id": "pk0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.060",
+    0.1,
+    "0.000"
+   ],
+   "size": [
+    0.065,
+    0.095,
+    0.065
+   ],
+   "material": "cloth_ochre",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='pumpkin'"
+  },
+  {
+   "id": "cabl0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.070",
+    0.11,
+    "0.000"
+   ],
+   "size": [
+    0.07,
+    0.09,
+    0.03
+   ],
+   "material": "leaf_dark",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='cabbage'&&px>=32"
+  },
+  {
+   "id": "pk1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.019",
+    0.1,
+    "0.057"
+   ],
+   "size": [
+    0.065,
+    0.095,
+    0.065
+   ],
+   "material": "cloth_ochre",
+   "rot": [
+    0,
+    -72,
+    0
+   ],
+   "if": "kind=='pumpkin'"
+  },
+  {
+   "id": "cabl1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.022",
+    0.11,
+    "0.067"
+   ],
+   "size": [
+    0.07,
+    0.09,
+    0.03
+   ],
+   "material": "leaf_dark",
+   "rot": [
+    0,
+    -72,
+    0
+   ],
+   "if": "kind=='cabbage'&&px>=32"
+  },
+  {
+   "id": "pk2",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.049",
+    0.1,
+    "0.035"
+   ],
+   "size": [
+    0.065,
+    0.095,
+    0.065
+   ],
+   "material": "cloth_ochre",
+   "rot": [
+    0,
+    -144,
+    0
+   ],
+   "if": "kind=='pumpkin'"
+  },
+  {
+   "id": "cabl2",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.057",
+    0.11,
+    "0.041"
+   ],
+   "size": [
+    0.07,
+    0.09,
+    0.03
+   ],
+   "material": "leaf_dark",
+   "rot": [
+    0,
+    -144,
+    0
+   ],
+   "if": "kind=='cabbage'&&px>=32"
+  },
+  {
+   "id": "pk3",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.049",
+    0.1,
+    "-0.035"
+   ],
+   "size": [
+    0.065,
+    0.095,
+    0.065
+   ],
+   "material": "cloth_ochre",
+   "rot": [
+    0,
+    -216,
+    0
+   ],
+   "if": "kind=='pumpkin'"
+  },
+  {
+   "id": "cabl3",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.057",
+    0.11,
+    "-0.041"
+   ],
+   "size": [
+    0.07,
+    0.09,
+    0.03
+   ],
+   "material": "leaf_dark",
+   "rot": [
+    0,
+    -216,
+    0
+   ],
+   "if": "kind=='cabbage'&&px>=32"
+  },
+  {
+   "id": "pk4",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.019",
+    0.1,
+    "-0.057"
+   ],
+   "size": [
+    0.065,
+    0.095,
+    0.065
+   ],
+   "material": "cloth_ochre",
+   "rot": [
+    0,
+    -288,
+    0
+   ],
+   "if": "kind=='pumpkin'"
+  },
+  {
+   "id": "cabl4",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.022",
+    0.11,
+    "-0.067"
+   ],
+   "size": [
+    0.07,
+    0.09,
+    0.03
+   ],
+   "material": "leaf_dark",
+   "rot": [
+    0,
+    -288,
+    0
+   ],
+   "if": "kind=='cabbage'&&px>=32"
+  },
+  {
+   "id": "pst",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.18,
+    0
+   ],
+   "to": [
+    0.01,
+    0.25,
+    0
+   ],
+   "radius": 0.016,
+   "material": "leaf_dark",
+   "if": "kind=='pumpkin'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "orgm": {
+   "ramp": "leaf_autumn"
+  },
+  "leaf_green": {
+   "ramp": "leaf_green"
+  },
+  "cloth_red": {
+   "ramp": "cloth_red"
+  },
+  "leaf_dark": {
+   "ramp": "leaf_dark"
+  },
+  "leather": {
+   "ramp": "leather"
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "cloth_purple": {
+   "ramp": "cloth_purple"
+  },
+  "cloth_ochre": {
+   "ramp": "cloth_ochre"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

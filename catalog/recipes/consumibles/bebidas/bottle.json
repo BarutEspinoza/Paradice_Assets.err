@@ -1,0 +1,308 @@
+{
+ "id": "drink.bottle",
+ "label_es": "Botella",
+ "category": "consumibles/bebidas",
+ "tags": [
+  "bebida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "shape",
+   "label_es": "Forma",
+   "type": "enum",
+   "default": "wine",
+   "group": "forma",
+   "options": [
+    {
+     "id": "wine",
+     "label_es": "Vino"
+    },
+    {
+     "id": "slim",
+     "label_es": "Esbelta"
+    },
+    {
+     "id": "squat",
+     "label_es": "Ancha"
+    },
+    {
+     "id": "flask",
+     "label_es": "Frasco plano"
+    }
+   ]
+  },
+  {
+   "id": "glassm",
+   "label_es": "Vidrio",
+   "type": "enum",
+   "default": "leaf_dark",
+   "group": "material",
+   "options": [
+    {
+     "id": "leaf_dark",
+     "label_es": "Verde oscuro"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "iron",
+     "label_es": "Negro"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Ámbar"
+    },
+    {
+     "id": "glass",
+     "label_es": "Transparente"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  },
+  {
+   "id": "foilm",
+   "label_es": "Cápsula",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "gold",
+     "label_es": "Dorada"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Corcho"
+    }
+   ]
+  },
+  {
+   "id": "labelm",
+   "label_es": "Etiqueta",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Crema"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "bh": "shape=='slim'?0.17:shape=='squat'?0.11:0.14",
+  "br": "shape=='slim'?0.04:shape=='squat'?0.08:0.055",
+  "sh": "shape=='slim'?0.04:shape=='squat'?0.05:0.045",
+  "nr": "shape=='squat'?0.03:0.022",
+  "nh": "shape=='slim'?0.08:shape=='squat'?0.05:0.07"
+ },
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "bh",
+    0
+   ],
+   "radius": "br",
+   "material": "glassm",
+   "if": "shape!='flask'"
+  },
+  {
+   "id": "shoulder",
+   "shape": "frustum",
+   "from": [
+    0,
+    "bh",
+    0
+   ],
+   "to": [
+    0,
+    "bh+sh",
+    0
+   ],
+   "radius": "br",
+   "radius2": "nr",
+   "material": "glassm",
+   "if": "shape!='flask'"
+  },
+  {
+   "id": "neck",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "bh+sh",
+    0
+   ],
+   "to": [
+    0,
+    "bh+sh+nh",
+    0
+   ],
+   "radius": "nr",
+   "material": "glassm"
+  },
+  {
+   "id": "foil",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "bh+sh+nh*0.4",
+    0
+   ],
+   "to": [
+    0,
+    "bh+sh+nh+0.012",
+    0
+   ],
+   "radius": "nr*1.18",
+   "material": "foilm"
+  },
+  {
+   "id": "flask",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.08,
+    0.1,
+    0.04
+   ],
+   "material": "glassm",
+   "if": "shape=='flask'"
+  },
+  {
+   "id": "label",
+   "shape": "box",
+   "pos": [
+    0,
+    "bh*0.5",
+    "br*0.9"
+   ],
+   "size": [
+    "br*0.9",
+    "bh*0.32",
+    0.012
+   ],
+   "material": "labelm",
+   "if": "shape!='flask'&&px>=32"
+  },
+  {
+   "id": "hl",
+   "shape": "ellipsoid",
+   "pos": [
+    "-br*0.55",
+    "bh*0.65",
+    "br*0.8"
+   ],
+   "size": [
+    0.014,
+    "bh*0.35",
+    0.01
+   ],
+   "material": "white",
+   "if": "shape!='flask'&&px>=32"
+  },
+  {
+   "id": "strap",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.15,
+    0
+   ],
+   "to": [
+    0,
+    0.22,
+    0
+   ],
+   "radius": 0.011,
+   "material": "bind",
+   "if": "false"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "glassm": {
+   "ramp": "$glassm"
+  },
+  "foilm": {
+   "ramp": "$foilm"
+  },
+  "labelm": {
+   "ramp": "$labelm"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

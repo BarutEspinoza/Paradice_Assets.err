@@ -1,0 +1,592 @@
+{
+ "id": "workshop.counter",
+ "label_es": "Mostrador y puesto",
+ "tags": [
+  "mostrador",
+  "tienda",
+  "puesto",
+  "taberna"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "shop",
+     "label_es": "Mostrador de tienda"
+    },
+    {
+     "id": "stall",
+     "label_es": "Puesto de mercado"
+    },
+    {
+     "id": "bar",
+     "label_es": "Barra de taberna"
+    }
+   ],
+   "default": "shop",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "awn1",
+   "label_es": "Toldo A",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "awn2",
+   "label_es": "Toldo B",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "L": "0.25*length"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "s_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.11,
+    0
+   ],
+   "size": [
+    "L",
+    0.11,
+    0.07
+   ],
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.23,
+    0.0
+   ],
+   "size": [
+    "L+0.01",
+    0.012,
+    0.09
+   ],
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_panel_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "L*0.5*(2*k-1)",
+    0.11,
+    0.073
+   ],
+   "size": [
+    "L*0.45",
+    0.08,
+    0.004
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_scale_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "brass",
+   "pos": [
+    -0.12,
+    0.25,
+    0.0
+   ],
+   "size": [
+    0.04,
+    0.006,
+    0.03
+   ],
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_scale_p",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "brass",
+   "from": [
+    -0.12,
+    0.25,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.33,
+    0.0
+   ],
+   "radius": 0.007,
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_scale_a",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "brass",
+   "from": [
+    -0.19,
+    0.32,
+    0.0
+   ],
+   "to": [
+    -0.05,
+    0.32,
+    0.0
+   ],
+   "radius": 0.006,
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_pan",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "brass",
+   "from": [
+    -0.19,
+    0.27,
+    0.0
+   ],
+   "to": [
+    -0.19,
+    0.275,
+    0.0
+   ],
+   "radius": 0.03,
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_pan2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "brass",
+   "from": [
+    -0.05,
+    0.27,
+    0.0
+   ],
+   "to": [
+    -0.05,
+    0.275,
+    0.0
+   ],
+   "radius": 0.03,
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_goods_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "0.12+0.06*k",
+    0.255,
+    0.0
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='shop'"
+  },
+  {
+   "id": "s_coin",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0.0,
+    0.245,
+    0.04
+   ],
+   "size": [
+    0.02,
+    0.006,
+    0.02
+   ],
+   "if": "style=='shop'"
+  },
+  {
+   "id": "t_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.09,
+    0
+   ],
+   "size": [
+    "L",
+    0.09,
+    0.07
+   ],
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.185,
+    0.0
+   ],
+   "size": [
+    "L+0.01",
+    0.01,
+    0.09
+   ],
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_pole_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    "L*(2*k%2*0+1)*(k*2-1)",
+    "0.0",
+    0.08
+   ],
+   "to": [
+    "L*(k*2-1)",
+    0.5,
+    0.08
+   ],
+   "radius": 0.012,
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_pole_b_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    "L*(k*2-1)",
+    "0.0",
+    -0.08
+   ],
+   "to": [
+    "L*(k*2-1)",
+    0.58,
+    -0.08
+   ],
+   "radius": 0.012,
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_awn_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "awn1",
+   "pos": [
+    "(2*k-3.5)*L/4",
+    0.55,
+    0.0
+   ],
+   "size": [
+    "L/8",
+    0.01,
+    0.11
+   ],
+   "rot": [
+    8,
+    0,
+    0
+   ],
+   "repeat": 4,
+   "as": "k",
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_awn2_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "awn2",
+   "pos": [
+    "(2*k-2.5)*L/4",
+    0.55,
+    0.0
+   ],
+   "size": [
+    "L/8",
+    0.01,
+    0.11
+   ],
+   "rot": [
+    8,
+    0,
+    0
+   ],
+   "repeat": 4,
+   "as": "k",
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_fruit_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "fruit",
+   "pos": [
+    "L*0.7*(k-1)",
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.04
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='stall'"
+  },
+  {
+   "id": "t_fruit2_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "fruit2",
+   "pos": [
+    "L*0.7*(k-1)+0.03",
+    0.22,
+    0.02
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='stall'"
+  },
+  {
+   "id": "b_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    "L*1.3",
+    0.12,
+    0.07
+   ],
+   "if": "style=='bar'"
+  },
+  {
+   "id": "b_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.25,
+    0.0
+   ],
+   "size": [
+    "L*1.3+0.01",
+    0.014,
+    0.1
+   ],
+   "if": "style=='bar'"
+  },
+  {
+   "id": "b_rail",
+   "bone": "root",
+   "shape": "box",
+   "material": "brass",
+   "pos": [
+    0,
+    0.06,
+    0.09
+   ],
+   "size": [
+    "L*1.2",
+    0.008,
+    0.008
+   ],
+   "if": "style=='bar'"
+  },
+  {
+   "id": "b_tap_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "brass",
+   "from": [
+    "-0.12+0.12*k",
+    0.27,
+    0.0
+   ],
+   "to": [
+    "-0.12+0.12*k",
+    0.34,
+    0.0
+   ],
+   "radius": 0.012,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='bar'"
+  },
+  {
+   "id": "b_tap2_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "brass",
+   "from": [
+    "-0.12+0.12*k",
+    0.34,
+    0.0
+   ],
+   "to": [
+    "-0.12+0.12*k",
+    0.33,
+    0.05
+   ],
+   "radius": 0.009,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='bar'"
+  },
+  {
+   "id": "b_mug_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mug",
+   "from": [
+    "0.3*L*(k-1)",
+    0.264,
+    0.04
+   ],
+   "to": [
+    "0.3*L*(k-1)",
+    0.3,
+    0.04
+   ],
+   "radius": 0.022,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='bar'"
+  },
+  {
+   "id": "b_panel_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "L*0.55*(2*k-1)",
+    0.12,
+    0.073
+   ],
+   "size": [
+    "L*0.55",
+    0.09,
+    0.004
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='bar'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "brass": {
+   "ramp": "bronze"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "awn1": {
+   "ramp": "$awn1"
+  },
+  "awn2": {
+   "ramp": "$awn2"
+  },
+  "fruit": {
+   "ramp": "cloth_red"
+  },
+  "fruit2": {
+   "ramp": "cloth_ochre"
+  },
+  "mug": {
+   "ramp": "leather"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/taller"
+}

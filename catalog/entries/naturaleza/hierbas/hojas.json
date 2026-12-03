@@ -1,0 +1,57 @@
+[
+ {
+  "id": "nat_leaves_autumn",
+  "recipe": "herb.leafpile",
+  "label_es": "Hojas de otoño",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "leaves": 3,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_leaves_pile",
+  "recipe": "herb.leafpile",
+  "label_es": "Montón de hojas",
+  "tags": [],
+  "params": {
+   "pile": true,
+   "leaves": 14
+  },
+  "variation": {
+   "leaves": 3,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_leaves_green",
+  "recipe": "herb.leafpile",
+  "label_es": "Hojas verdes caídas",
+  "tags": [],
+  "params": {
+   "c1": "leaf_green",
+   "c2": "leaf_dark"
+  },
+  "variation": {
+   "leaves": 3,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_leaves_gold",
+  "recipe": "herb.leafpile",
+  "label_es": "Hojas doradas",
+  "tags": [],
+  "params": {
+   "c1": "cloth_ochre",
+   "c2": "leaf_autumn",
+   "pile": true,
+   "leaves": 10
+  },
+  "variation": {
+   "leaves": 3,
+   "spread": 0.15
+  }
+ }
+]

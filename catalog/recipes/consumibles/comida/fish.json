@@ -1,0 +1,266 @@
+{
+ "id": "food.fish",
+ "label_es": "Pescado",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "len",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "spots",
+   "label_es": "Manchas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "fishm",
+   "label_es": "Piel",
+   "type": "enum",
+   "default": "feather_blue",
+   "group": "material",
+   "options": [
+    {
+     "id": "feather_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "fur_grey",
+     "label_es": "Plateado"
+    },
+    {
+     "id": "fur_orange",
+     "label_es": "Naranja"
+    },
+    {
+     "id": "leaf_dark",
+     "label_es": "Verdoso"
+    },
+    {
+     "id": "wood",
+     "label_es": "Asado"
+    }
+   ]
+  },
+  {
+   "id": "bellym",
+   "label_es": "Vientre",
+   "type": "enum",
+   "default": "fur_white",
+   "group": "material",
+   "options": [
+    {
+     "id": "fur_white",
+     "label_es": "Claro"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Crema"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -35
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    "0.16*len",
+    0.07,
+    0.045
+   ],
+   "material": "fishm"
+  },
+  {
+   "id": "belly",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.045,
+    0.0
+   ],
+   "size": [
+    "0.14*len",
+    0.04,
+    0.045
+   ],
+   "material": "bellym"
+  },
+  {
+   "id": "tailf",
+   "shape": "frustum",
+   "from": [
+    "-0.14*len",
+    0.07,
+    0
+   ],
+   "to": [
+    "-0.24*len",
+    0.07,
+    0
+   ],
+   "radius": 0.03,
+   "radius2": 0.07,
+   "material": "fishm",
+   "scale": [
+    1,
+    0.2
+   ]
+  },
+  {
+   "id": "fin",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.13,
+    0
+   ],
+   "size": [
+    0.06,
+    0.05,
+    0.012
+   ],
+   "material": "finm",
+   "rot": [
+    0,
+    0,
+    -20
+   ]
+  },
+  {
+   "id": "eye",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.12*len",
+    0.09,
+    0.04
+   ],
+   "size": [
+    0.015,
+    0.015,
+    0.01
+   ],
+   "material": "ink",
+   "if": "px>=32"
+  },
+  {
+   "id": "eyew",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.12*len",
+    0.09,
+    0.035
+   ],
+   "size": [
+    0.022,
+    0.022,
+    0.01
+   ],
+   "material": "white",
+   "if": "px>=32"
+  },
+  {
+   "id": "head",
+   "shape": "cone",
+   "from": [
+    "0.14*len",
+    0.07,
+    0
+   ],
+   "to": [
+    "0.21*len",
+    0.07,
+    0
+   ],
+   "radius": 0.04,
+   "material": "fishm"
+  },
+  {
+   "id": "spots",
+   "shape": "box",
+   "pos": [
+    "0.02*len",
+    0.105,
+    0.035
+   ],
+   "size": [
+    0.1,
+    0.01,
+    0.01
+   ],
+   "material": "finm",
+   "if": "spots&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fishm": {
+   "ramp": "$fishm"
+  },
+  "bellym": {
+   "ramp": "$bellym"
+  },
+  "finm": {
+   "ramp": "$fishm"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

@@ -1,0 +1,692 @@
+{
+ "id": "food.fruit",
+ "label_es": "Fruta",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Fruta",
+   "type": "enum",
+   "default": "apple",
+   "group": "forma",
+   "options": [
+    {
+     "id": "apple",
+     "label_es": "Manzana"
+    },
+    {
+     "id": "pear",
+     "label_es": "Pera"
+    },
+    {
+     "id": "orange",
+     "label_es": "Naranja"
+    },
+    {
+     "id": "lemon",
+     "label_es": "Limón"
+    },
+    {
+     "id": "cherries",
+     "label_es": "Cerezas"
+    },
+    {
+     "id": "banana",
+     "label_es": "Plátano"
+    },
+    {
+     "id": "grapes",
+     "label_es": "Uvas"
+    }
+   ]
+  },
+  {
+   "id": "fm",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "leaf_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Amarillo"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Naranja"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Violeta"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde claro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "apple",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.1,
+    0.095,
+    0.1
+   ],
+   "material": "fm",
+   "if": "kind=='apple'"
+  },
+  {
+   "id": "dimple",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.19,
+    0
+   ],
+   "size": [
+    0.03,
+    0.012,
+    0.03
+   ],
+   "material": "dark2",
+   "if": "kind=='apple'&&px>=32"
+  },
+  {
+   "id": "astem",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.18,
+    0
+   ],
+   "to": [
+    0.01,
+    0.25,
+    0
+   ],
+   "radius": 0.008,
+   "material": "stemm",
+   "if": "kind=='apple'"
+  },
+  {
+   "id": "aleaf",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    0.23,
+    0
+   ],
+   "size": [
+    0.04,
+    0.012,
+    0.022
+   ],
+   "material": "leafm",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "if": "kind=='apple'"
+  },
+  {
+   "id": "pearb",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.085,
+    0
+   ],
+   "size": [
+    0.095,
+    0.085,
+    0.095
+   ],
+   "material": "fm",
+   "if": "kind=='pear'"
+  },
+  {
+   "id": "peart",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.19,
+    0
+   ],
+   "size": [
+    0.06,
+    0.085,
+    0.06
+   ],
+   "material": "fm",
+   "if": "kind=='pear'"
+  },
+  {
+   "id": "pstem",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.26,
+    0
+   ],
+   "to": [
+    0.015,
+    0.31,
+    0
+   ],
+   "radius": 0.009,
+   "material": "stemm",
+   "if": "kind=='pear'"
+  },
+  {
+   "id": "pleaf",
+   "shape": "ellipsoid",
+   "pos": [
+    0.04,
+    0.285,
+    0
+   ],
+   "size": [
+    0.04,
+    0.012,
+    0.022
+   ],
+   "material": "leafm",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "if": "kind=='pear'"
+  },
+  {
+   "id": "orange",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.095,
+    0
+   ],
+   "size": [
+    0.1,
+    0.095,
+    0.1
+   ],
+   "material": "fm",
+   "if": "kind=='orange'"
+  },
+  {
+   "id": "onub",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.188,
+    0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.02
+   ],
+   "material": "leafm",
+   "if": "kind=='orange'"
+  },
+  {
+   "id": "lemon",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.08,
+    0
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.07
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "if": "kind=='lemon'"
+  },
+  {
+   "id": "ltip",
+   "shape": "cone",
+   "from": [
+    0.09,
+    0.1,
+    0
+   ],
+   "to": [
+    0.13,
+    0.115,
+    0
+   ],
+   "radius": 0.022,
+   "material": "fm",
+   "if": "kind=='lemon'"
+  },
+  {
+   "id": "ltip2",
+   "shape": "cone",
+   "from": [
+    -0.09,
+    0.06,
+    0
+   ],
+   "to": [
+    -0.13,
+    0.045,
+    0
+   ],
+   "radius": 0.022,
+   "material": "fm",
+   "if": "kind=='lemon'"
+  },
+  {
+   "id": "hl",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.04,
+    0.13,
+    0.08
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.012
+   ],
+   "material": "white",
+   "if": "px>=32&&(kind=='apple'||kind=='orange')"
+  },
+  {
+   "id": "stem2",
+   "shape": "capsule",
+   "from": [
+    0.0,
+    0.2,
+    0
+   ],
+   "to": [
+    0.02,
+    0.3,
+    0
+   ],
+   "radius": 0.01,
+   "material": "stemm",
+   "if": "kind=='cherries'"
+  },
+  {
+   "id": "ch1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.09,
+    0.07,
+    0
+   ],
+   "size": [
+    0.065,
+    0.065,
+    0.065
+   ],
+   "material": "fm",
+   "if": "kind=='cherries'"
+  },
+  {
+   "id": "ch2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.05,
+    0.065,
+    0.03
+   ],
+   "size": [
+    0.065,
+    0.065,
+    0.065
+   ],
+   "material": "fm",
+   "if": "kind=='cherries'"
+  },
+  {
+   "id": "cs1",
+   "shape": "capsule",
+   "from": [
+    0.09,
+    0.13,
+    0
+   ],
+   "to": [
+    0.02,
+    0.3,
+    0
+   ],
+   "radius": 0.009,
+   "material": "stemm",
+   "if": "kind=='cherries'"
+  },
+  {
+   "id": "cs2",
+   "shape": "capsule",
+   "from": [
+    -0.05,
+    0.125,
+    0.03
+   ],
+   "to": [
+    0.02,
+    0.3,
+    0
+   ],
+   "radius": 0.009,
+   "material": "stemm",
+   "if": "kind=='cherries'"
+  },
+  {
+   "id": "ban_{i}",
+   "shape": "capsule",
+   "from": [
+    "0+0.2*cos(-145+110*i/8)",
+    "0.2+0.2*sin(-145+110*i/8)",
+    0
+   ],
+   "to": [
+    "0+0.2*cos(-145+110*(i+1)/8)",
+    "0.2+0.2*sin(-145+110*(i+1)/8)",
+    0
+   ],
+   "radius": "0.036+(0.03-0.036)*i/8",
+   "material": "fm",
+   "repeat": "8",
+   "as": "i",
+   "if": "kind=='banana'"
+  },
+  {
+   "id": "btip",
+   "shape": "ellipsoid",
+   "pos": [
+    0.115,
+    0.2,
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "dark2",
+   "if": "kind=='banana'"
+  },
+  {
+   "id": "g0_0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.070",
+    0.2,
+    "0.000"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g0_1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.000",
+    0.2,
+    "0.070"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g0_2",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.070",
+    0.2,
+    "0.000"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g0_3",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.000",
+    0.2,
+    "-0.070"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g1_0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.038",
+    0.14,
+    "0.032"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g1_1",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.047",
+    0.14,
+    "0.017"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g1_2",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.009",
+    0.14,
+    "-0.049"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g2_0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.006",
+    0.09,
+    "0.034"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g2_1",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.006",
+    0.09,
+    "-0.034"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "g3_0",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.000",
+    0.05,
+    "0.000"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "material": "fm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "gstem",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.22,
+    0
+   ],
+   "to": [
+    0,
+    0.29,
+    0
+   ],
+   "radius": 0.01,
+   "material": "stemm",
+   "if": "kind=='grapes'"
+  },
+  {
+   "id": "gleaf",
+   "shape": "ellipsoid",
+   "pos": [
+    0.03,
+    0.27,
+    0
+   ],
+   "size": [
+    0.05,
+    0.012,
+    0.035
+   ],
+   "material": "leafm",
+   "if": "kind=='grapes'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fm": {
+   "ramp": "$fm"
+  },
+  "stemm": {
+   "ramp": "wood"
+  },
+  "leafm": {
+   "ramp": "leaf_green"
+  },
+  "dark2": {
+   "ramp": "wood"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

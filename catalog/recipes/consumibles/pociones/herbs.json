@@ -1,0 +1,476 @@
+{
+ "id": "med.herbs",
+ "label_es": "Manojo de hierbas",
+ "category": "consumibles/pociones",
+ "tags": [
+  "medicina",
+  "hierba"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "spread",
+   "label_es": "Apertura",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01
+  },
+  {
+   "id": "flower",
+   "label_es": "Con flores",
+   "type": "float",
+   "default": 0,
+   "group": "forma",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "leaf",
+   "label_es": "Hoja",
+   "type": "enum",
+   "default": "leaf_green",
+   "group": "material",
+   "options": [
+    {
+     "id": "leaf_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "leaf_dark",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Otoñal"
+    }
+   ]
+  },
+  {
+   "id": "flomc",
+   "label_es": "Flor",
+   "type": "enum",
+   "default": "cloth_purple",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Lila"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Amarilla"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "stem0",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(0)*spread",
+    0.2,
+    "0.05*sin(0)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(0)*spread",
+    0.2,
+    "0.055*sin(0)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||0%2==0"
+  },
+  {
+   "id": "flo0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(0)*spread",
+    0.23,
+    "0.055*sin(0)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&0%2==1"
+  },
+  {
+   "id": "stem1",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(51)*spread",
+    0.2,
+    "0.05*sin(51)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(51)*spread",
+    0.2,
+    "0.055*sin(51)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||1%2==0"
+  },
+  {
+   "id": "flo1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(51)*spread",
+    0.23,
+    "0.055*sin(51)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&1%2==1"
+  },
+  {
+   "id": "stem2",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(102)*spread",
+    0.2,
+    "0.05*sin(102)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf2",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(102)*spread",
+    0.2,
+    "0.055*sin(102)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||2%2==0"
+  },
+  {
+   "id": "flo2",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(102)*spread",
+    0.23,
+    "0.055*sin(102)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&2%2==1"
+  },
+  {
+   "id": "stem3",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(153)*spread",
+    0.2,
+    "0.05*sin(153)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf3",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(153)*spread",
+    0.2,
+    "0.055*sin(153)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||3%2==0"
+  },
+  {
+   "id": "flo3",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(153)*spread",
+    0.23,
+    "0.055*sin(153)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&3%2==1"
+  },
+  {
+   "id": "stem4",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(204)*spread",
+    0.2,
+    "0.05*sin(204)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf4",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(204)*spread",
+    0.2,
+    "0.055*sin(204)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||4%2==0"
+  },
+  {
+   "id": "flo4",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(204)*spread",
+    0.23,
+    "0.055*sin(204)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&4%2==1"
+  },
+  {
+   "id": "stem5",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(255)*spread",
+    0.2,
+    "0.05*sin(255)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf5",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(255)*spread",
+    0.2,
+    "0.055*sin(255)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||5%2==0"
+  },
+  {
+   "id": "flo5",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(255)*spread",
+    0.23,
+    "0.055*sin(255)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&5%2==1"
+  },
+  {
+   "id": "stem6",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.05*cos(306)*spread",
+    0.2,
+    "0.05*sin(306)*spread"
+   ],
+   "radius": 0.011,
+   "material": "stemm"
+  },
+  {
+   "id": "leaf6",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(306)*spread",
+    0.2,
+    "0.055*sin(306)*spread"
+   ],
+   "size": [
+    0.04,
+    0.055,
+    0.04
+   ],
+   "material": "leafm",
+   "if": "flower<0.5||6%2==0"
+  },
+  {
+   "id": "flo6",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*cos(306)*spread",
+    0.23,
+    "0.055*sin(306)*spread"
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "flomc",
+   "if": "flower>=0.5&&6%2==1"
+  },
+  {
+   "id": "tie",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.08,
+    0
+   ],
+   "radius": 0.026,
+   "material": "cord"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "leafm": {
+   "ramp": "$leaf"
+  },
+  "stemm": {
+   "ramp": "leaf_dark"
+  },
+  "flomc": {
+   "ramp": "$flomc"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

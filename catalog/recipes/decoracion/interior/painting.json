@@ -1,0 +1,537 @@
+{
+ "id": "deco.painting",
+ "label_es": "Cuadro y espejo",
+ "tags": [
+  "cuadro",
+  "espejo",
+  "caballete"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "easel",
+     "label_es": "Caballete con lienzo"
+    },
+    {
+     "id": "frame",
+     "label_es": "Cuadro apoyado"
+    },
+    {
+     "id": "mirror",
+     "label_es": "Espejo de pie"
+    },
+    {
+     "id": "wall",
+     "label_es": "Cuadro en muro"
+    }
+   ],
+   "default": "easel",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "frame_m",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "gold",
+   "group": "material"
+  },
+  {
+   "id": "scene",
+   "label_es": "Escena",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cloth_blue",
+     "label_es": "Cielo"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Paisaje"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Atardecer"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Retrato"
+    }
+   ],
+   "default": "cloth_green",
+   "group": "contenido"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "e_leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.0,
+    0.4,
+    -0.08
+   ],
+   "to": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "radius": 0.012,
+   "if": "style=='easel'"
+  },
+  {
+   "id": "e_leg2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    -0.1,
+    0.0,
+    0.07
+   ],
+   "to": [
+    0.0,
+    0.42,
+    0.0
+   ],
+   "radius": 0.012,
+   "mirror": "x",
+   "if": "style=='easel'"
+  },
+  {
+   "id": "e_shelf",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.18,
+    0.06
+   ],
+   "size": [
+    0.11,
+    0.008,
+    0.03
+   ],
+   "if": "style=='easel'"
+  },
+  {
+   "id": "e_canvas",
+   "bone": "root",
+   "shape": "box",
+   "material": "canvas",
+   "pos": [
+    0,
+    0.3,
+    0.05
+   ],
+   "size": [
+    0.1,
+    0.11,
+    0.008
+   ],
+   "rot": [
+    -8,
+    0,
+    0
+   ],
+   "if": "style=='easel'"
+  },
+  {
+   "id": "e_scene",
+   "bone": "root",
+   "shape": "box",
+   "material": "scene",
+   "pos": [
+    0,
+    0.28,
+    0.06
+   ],
+   "size": [
+    0.085,
+    0.09,
+    0.004
+   ],
+   "rot": [
+    -8,
+    0,
+    0
+   ],
+   "if": "style=='easel'"
+  },
+  {
+   "id": "e_sun",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0.03,
+    0.34,
+    0.065
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.01
+   ],
+   "rot": [
+    -8,
+    0,
+    0
+   ],
+   "if": "style=='easel' && scene!='cloth_purple'"
+  },
+  {
+   "id": "e_face",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "skin",
+   "pos": [
+    0,
+    0.3,
+    0.065
+   ],
+   "size": [
+    0.025,
+    0.035,
+    0.01
+   ],
+   "rot": [
+    -8,
+    0,
+    0
+   ],
+   "if": "style=='easel' && scene=='cloth_purple'"
+  },
+  {
+   "id": "f_frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "fm",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.12,
+    0.16,
+    0.012
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "if": "style=='frame'"
+  },
+  {
+   "id": "f_scene",
+   "bone": "root",
+   "shape": "box",
+   "material": "scene",
+   "pos": [
+    0,
+    0.2,
+    0.013
+   ],
+   "size": [
+    0.1,
+    0.14,
+    0.004
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "if": "style=='frame'"
+  },
+  {
+   "id": "f_sun",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0.04,
+    0.28,
+    0.02
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.008
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "if": "style=='frame' && scene!='cloth_purple'"
+  },
+  {
+   "id": "f_face",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "skin",
+   "pos": [
+    0,
+    0.22,
+    0.02
+   ],
+   "size": [
+    0.035,
+    0.05,
+    0.008
+   ],
+   "rot": [
+    -12,
+    0,
+    0
+   ],
+   "if": "style=='frame' && scene=='cloth_purple'"
+  },
+  {
+   "id": "f_foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.02,
+    -0.12
+   ],
+   "size": [
+    0.11,
+    0.02,
+    0.02
+   ],
+   "if": "style=='frame'"
+  },
+  {
+   "id": "m_frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "fm",
+   "pos": [
+    0,
+    0.26,
+    0
+   ],
+   "size": [
+    0.1,
+    0.24,
+    0.012
+   ],
+   "if": "style=='mirror'"
+  },
+  {
+   "id": "m_glass",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    0.26,
+    0.013
+   ],
+   "size": [
+    0.085,
+    0.22,
+    0.004
+   ],
+   "if": "style=='mirror'"
+  },
+  {
+   "id": "m_shine",
+   "bone": "root",
+   "shape": "box",
+   "material": "white",
+   "pos": [
+    0.03,
+    0.3,
+    0.017
+   ],
+   "size": [
+    0.012,
+    0.1,
+    0.002
+   ],
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "if": "style=='mirror'"
+  },
+  {
+   "id": "m_foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.03,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.03,
+    0.07
+   ],
+   "mirror": "x",
+   "if": "style=='mirror'"
+  },
+  {
+   "id": "w_wall",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.18,
+    -0.05
+   ],
+   "size": [
+    0.2,
+    0.18,
+    0.04
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "fm",
+   "pos": [
+    0,
+    0.22,
+    -0.005
+   ],
+   "size": [
+    0.12,
+    0.1,
+    0.012
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_scene",
+   "bone": "root",
+   "shape": "box",
+   "material": "scene",
+   "pos": [
+    0,
+    0.22,
+    0.008
+   ],
+   "size": [
+    0.1,
+    0.082,
+    0.004
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_sun",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0.04,
+    0.26,
+    0.012
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.006
+   ],
+   "if": "style=='wall' && scene!='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "fm": {
+   "ramp": "$frame_m"
+  },
+  "canvas": {
+   "ramp": "cloth_linen"
+  },
+  "scene": {
+   "ramp": "$scene"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "skin": {
+   "ramp": "skin_1"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "white": {
+   "ramp": "white"
+  },
+  "stone": {
+   "ramp": "stone"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "decoracion/interior"
+}

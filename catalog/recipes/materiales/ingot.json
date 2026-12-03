@@ -1,0 +1,250 @@
+{
+ "id": "mat.ingot",
+ "label_es": "Lingote",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "n",
+   "label_es": "Cantidad",
+   "type": "int",
+   "default": 1,
+   "group": "forma",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "id": "mt",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Mitrilo"
+    },
+    {
+     "id": "fur_grey",
+     "label_es": "Plata"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 25
+ },
+ "parts": [
+  {
+   "id": "b0",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.03,
+    -0.075
+   ],
+   "size": [
+    0.24,
+    0.06,
+    0.13
+   ],
+   "material": "mt",
+   "round": 0.012,
+   "if": "n>0"
+  },
+  {
+   "id": "t0",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.07,
+    -0.075
+   ],
+   "size": [
+    0.2,
+    0.03,
+    0.095
+   ],
+   "material": "mt",
+   "round": 0.012,
+   "if": "n>0"
+  },
+  {
+   "id": "s0",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.088,
+    -0.075
+   ],
+   "size": [
+    0.15,
+    0.006,
+    0.05
+   ],
+   "material": "mhi",
+   "if": "n>0&&px>=32"
+  },
+  {
+   "id": "b1",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.03,
+    0.075
+   ],
+   "size": [
+    0.24,
+    0.06,
+    0.13
+   ],
+   "material": "mt",
+   "round": 0.012,
+   "if": "n>1"
+  },
+  {
+   "id": "t1",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.07,
+    0.075
+   ],
+   "size": [
+    0.2,
+    0.03,
+    0.095
+   ],
+   "material": "mt",
+   "round": 0.012,
+   "if": "n>1"
+  },
+  {
+   "id": "s1",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.088,
+    0.075
+   ],
+   "size": [
+    0.15,
+    0.006,
+    0.05
+   ],
+   "material": "mhi",
+   "if": "n>1&&px>=32"
+  },
+  {
+   "id": "b2",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "size": [
+    0.24,
+    0.06,
+    0.13
+   ],
+   "material": "mt",
+   "round": 0.012,
+   "if": "n>2"
+  },
+  {
+   "id": "t2",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.14,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.03,
+    0.095
+   ],
+   "material": "mt",
+   "round": 0.012,
+   "if": "n>2"
+  },
+  {
+   "id": "s2",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.158,
+    0.0
+   ],
+   "size": [
+    0.15,
+    0.006,
+    0.05
+   ],
+   "material": "mhi",
+   "if": "n>2&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "mt": {
+   "ramp": "$mt"
+  },
+  "mhi": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

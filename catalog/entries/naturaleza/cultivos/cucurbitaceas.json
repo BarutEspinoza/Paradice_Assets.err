@@ -1,0 +1,69 @@
+[
+ {
+  "id": "nat_crop_pumpkin",
+  "recipe": "crop.melon",
+  "label_es": "Calabaza",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "fsize": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_pumpkin_giant",
+  "recipe": "crop.melon",
+  "label_es": "Calabaza gigante",
+  "tags": [],
+  "params": {
+   "fsize": 1.7,
+   "count": 1
+  },
+  "variation": {
+   "fsize": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_watermelon",
+  "recipe": "crop.melon",
+  "label_es": "Sandía",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_green",
+   "stripes": true,
+   "ribs": false,
+   "fsize": 1.3
+  },
+  "variation": {
+   "fsize": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_melon",
+  "recipe": "crop.melon",
+  "label_es": "Melón",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_ochre",
+   "ribs": true,
+   "count": 2
+  },
+  "variation": {
+   "fsize": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_zucchini",
+  "recipe": "crop.melon",
+  "label_es": "Calabacín",
+  "tags": [],
+  "params": {
+   "fruit": "leaf_dark",
+   "ribs": false,
+   "count": 3,
+   "fsize": 0.8
+  },
+  "variation": {
+   "fsize": 0.2
+  }
+ }
+]

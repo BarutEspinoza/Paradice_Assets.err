@@ -1,0 +1,299 @@
+{
+ "id": "tool.saw",
+ "label_es": "Sierra",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "blade",
+   "label_es": "Largo de la hoja",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "teeth",
+   "label_es": "Dientes",
+   "type": "int",
+   "default": 11,
+   "group": "forma",
+   "min": 6,
+   "max": 16
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "metal",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "B": "0.28*blade"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -20,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": -25,
+  "yaw": 10
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    -0.1,
+    0,
+    0
+   ],
+   "to": [
+    0.0,
+    0,
+    0
+   ],
+   "radius": 0.03,
+   "material": "wood",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "box",
+   "pos": [
+    -0.07,
+    -0.015,
+    0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.04
+   ],
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "hole",
+   "shape": "box",
+   "pos": [
+    -0.07,
+    0.03,
+    0.0
+   ],
+   "size": [
+    0.045,
+    0.04,
+    0.045
+   ],
+   "material": "dark",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "blade",
+   "shape": "box",
+   "pos": [
+    "B*0.5+0.02",
+    0.0,
+    0
+   ],
+   "size": [
+    "B+0.03",
+    0.09,
+    0.012
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "tipb",
+   "shape": "frustum",
+   "from": [
+    "B+0.03",
+    0.0,
+    0
+   ],
+   "to": [
+    "B+0.1",
+    -0.035,
+    0
+   ],
+   "radius": 0.045,
+   "radius2": 0.01,
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    0.25
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "spine",
+   "shape": "box",
+   "pos": [
+    "B*0.5+0.02",
+    0.052,
+    0
+   ],
+   "size": [
+    "B+0.03",
+    0.018,
+    0.016
+   ],
+   "material": "iron",
+   "if": "tier=='wood'||tier=='stone'||tier=='bronze'",
+   "bone": "it"
+  },
+  {
+   "id": "tooth",
+   "shape": "box",
+   "pos": [
+    "0.03+B*i/teeth",
+    -0.055,
+    0
+   ],
+   "size": [
+    0.022,
+    0.032,
+    0.01
+   ],
+   "material": "hm",
+   "repeat": "teeth",
+   "as": "i",
+   "if": "px>=32",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

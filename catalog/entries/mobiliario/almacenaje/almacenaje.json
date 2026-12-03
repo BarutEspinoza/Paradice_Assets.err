@@ -1,0 +1,172 @@
+[
+ {
+  "id": "mob_bookcase_tall",
+  "recipe": "furniture.shelf",
+  "label_es": "Librería alta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.1,
+   "tiers": 1
+  }
+ },
+ {
+  "id": "mob_bookcase_low",
+  "recipe": "furniture.shelf",
+  "label_es": "Librería baja",
+  "tags": [],
+  "params": {
+   "tiers": 2,
+   "width": 1.3,
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_shelf_ladder",
+  "recipe": "furniture.shelf",
+  "label_es": "Estante escalera con macetas",
+  "tags": [],
+  "params": {
+   "style": "ladder",
+   "tiers": 4,
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_wine_rack",
+  "recipe": "furniture.shelf",
+  "label_es": "Botellero",
+  "tags": [],
+  "params": {
+   "style": "winerack",
+   "tiers": 4,
+   "width": 1.0
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_shelf_display",
+  "recipe": "furniture.shelf",
+  "label_es": "Estante de objetos",
+  "tags": [],
+  "params": {
+   "style": "display",
+   "tiers": 4,
+   "width": 0.9
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_wardrobe_dark",
+  "recipe": "furniture.wardrobe",
+  "label_es": "Armario de madera",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "mob_armoire",
+  "recipe": "furniture.wardrobe",
+  "label_es": "Armario con espejo",
+  "tags": [],
+  "params": {
+   "style": "armoire",
+   "wood": "wood_light",
+   "metal": "gold",
+   "height": 1.15
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_locker",
+  "recipe": "furniture.wardrobe",
+  "label_es": "Taquilla metálica",
+  "tags": [],
+  "params": {
+   "style": "locker"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_wardrobe_open",
+  "recipe": "furniture.wardrobe",
+  "label_es": "Armario abierto",
+  "tags": [],
+  "params": {
+   "ajar": 85,
+   "wood": "bark"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_dresser",
+  "recipe": "furniture.dresser",
+  "label_es": "Cómoda de cajones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "rows": 1,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_sideboard",
+  "recipe": "furniture.dresser",
+  "label_es": "Aparador con espejo",
+  "tags": [],
+  "params": {
+   "style": "sideboard",
+   "mirror_on": true,
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_tallboy",
+  "recipe": "furniture.dresser",
+  "label_es": "Cajonera alta",
+  "tags": [],
+  "params": {
+   "style": "tallboy",
+   "rows": 3,
+   "metal": "iron"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_vitrine",
+  "recipe": "furniture.vitrine",
+  "label_es": "Vitrina alta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "mob_display_case",
+  "recipe": "furniture.vitrine",
+  "label_es": "Vitrina mostrador",
+  "tags": [],
+  "params": {
+   "style": "case",
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_curio",
+  "recipe": "furniture.vitrine",
+  "label_es": "Vitrina con patas",
+  "tags": [],
+  "params": {
+   "style": "curio",
+   "wood": "wood"
+  },
+  "variation": {}
+ }
+]

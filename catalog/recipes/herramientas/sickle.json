@@ -1,0 +1,243 @@
+{
+ "id": "tool.sickle",
+ "label_es": "Hoz",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "curve",
+   "label_es": "Curvatura",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.3,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "R": "0.17*curve"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 20,
+  "yaw": 15
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    0,
+    -0.2,
+    0
+   ],
+   "to": [
+    0,
+    0.05,
+    0
+   ],
+   "radius": 0.025,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    -0.2,
+    0
+   ],
+   "to": [
+    0,
+    -0.08,
+    0
+   ],
+   "radius": 0.03,
+   "material": "bind",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "blade_{i}",
+   "shape": "capsule",
+   "from": [
+    "R-0.02+R*cos(-90+230*i/8)",
+    "0.05+R+R*sin(-90+230*i/8)",
+    0
+   ],
+   "to": [
+    "R-0.02+R*cos(-90+230*(i+1)/8)",
+    "0.05+R+R*sin(-90+230*(i+1)/8)",
+    0
+   ],
+   "radius": "0.034+(0.008-0.034)*i/8",
+   "material": "hm",
+   "repeat": "8",
+   "as": "i",
+   "bone": "it"
+  },
+  {
+   "id": "pommel",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    -0.205,
+    0
+   ],
+   "size": [
+    0.035,
+    0.03,
+    0.035
+   ],
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.05",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

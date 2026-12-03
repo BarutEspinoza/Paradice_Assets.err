@@ -1,0 +1,77 @@
+[
+ {
+  "id": "nat_slab",
+  "recipe": "rock.slab",
+  "label_es": "Losa de piedra",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "thick": 0.2,
+   "tilt": 0.2
+  }
+ },
+ {
+  "id": "nat_slab_big",
+  "recipe": "rock.slab",
+  "label_es": "Losa grande",
+  "tags": [],
+  "params": {
+   "size": 1.6,
+   "thick": 1.3
+  },
+  "variation": {
+   "size": 0.2,
+   "thick": 0.2,
+   "tilt": 0.2
+  }
+ },
+ {
+  "id": "nat_slab_stepped",
+  "recipe": "rock.slab",
+  "label_es": "Losas apiladas",
+  "tags": [],
+  "params": {
+   "steps": 3,
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.2,
+   "thick": 0.2,
+   "tilt": 0.2
+  }
+ },
+ {
+  "id": "nat_slab_mossy",
+  "recipe": "rock.slab",
+  "label_es": "Losa con musgo",
+  "tags": [],
+  "params": {
+   "moss": 0.5,
+   "age": 0.3,
+   "dirt": 0.2,
+   "tilt": 0.5
+  },
+  "variation": {
+   "size": 0.2,
+   "thick": 0.2,
+   "tilt": 0.2
+  }
+ },
+ {
+  "id": "nat_slab_dark",
+  "recipe": "rock.slab",
+  "label_es": "Losa oscura",
+  "tags": [],
+  "params": {
+   "stone": "iron",
+   "thick": 1.6,
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "thick": 0.2,
+   "tilt": 0.2
+  }
+ }
+]

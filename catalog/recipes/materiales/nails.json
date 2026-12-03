@@ -1,0 +1,382 @@
+{
+ "id": "mat.nails",
+ "label_es": "Clavos",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "n",
+   "label_es": "Cantidad",
+   "type": "int",
+   "default": 9,
+   "group": "forma",
+   "min": 2,
+   "max": 9
+  },
+  {
+   "id": "nm",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 10
+ },
+ "parts": [
+  {
+   "id": "n0",
+   "shape": "cylinder",
+   "from": [
+    "0.008",
+    0.016,
+    "0.096"
+   ],
+   "to": [
+    "0.041",
+    0.016,
+    "-0.019"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>0"
+  },
+  {
+   "id": "h0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.041",
+    0.016,
+    "-0.019"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>0"
+  },
+  {
+   "id": "n1",
+   "shape": "cylinder",
+   "from": [
+    "0.035",
+    0.021,
+    "0.067"
+   ],
+   "to": [
+    "0.141",
+    0.021,
+    "0.010"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>1"
+  },
+  {
+   "id": "h1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.141",
+    0.021,
+    "0.010"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>1"
+  },
+  {
+   "id": "n2",
+   "shape": "cylinder",
+   "from": [
+    "-0.150",
+    0.026000000000000002,
+    "0.015"
+   ],
+   "to": [
+    "-0.038",
+    0.026000000000000002,
+    "-0.026"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>2"
+  },
+  {
+   "id": "h2",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.038",
+    0.026000000000000002,
+    "-0.026"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>2"
+  },
+  {
+   "id": "n3",
+   "shape": "cylinder",
+   "from": [
+    "-0.016",
+    0.016,
+    "0.025"
+   ],
+   "to": [
+    "0.075",
+    0.016,
+    "0.103"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>3"
+  },
+  {
+   "id": "h3",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.075",
+    0.016,
+    "0.103"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>3"
+  },
+  {
+   "id": "n4",
+   "shape": "cylinder",
+   "from": [
+    "0.052",
+    0.021,
+    "-0.024"
+   ],
+   "to": [
+    "-0.064",
+    0.021,
+    "-0.057"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>4"
+  },
+  {
+   "id": "h4",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.064",
+    0.021,
+    "-0.057"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>4"
+  },
+  {
+   "id": "n5",
+   "shape": "cylinder",
+   "from": [
+    "0.002",
+    0.026000000000000002,
+    "-0.137"
+   ],
+   "to": [
+    "0.027",
+    0.026000000000000002,
+    "-0.019"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>5"
+  },
+  {
+   "id": "h5",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.027",
+    0.026000000000000002,
+    "-0.019"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>5"
+  },
+  {
+   "id": "n6",
+   "shape": "cylinder",
+   "from": [
+    "-0.050",
+    0.016,
+    "0.126"
+   ],
+   "to": [
+    "-0.038",
+    0.016,
+    "0.007"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>6"
+  },
+  {
+   "id": "h6",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.038",
+    0.016,
+    "0.007"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>6"
+  },
+  {
+   "id": "n7",
+   "shape": "cylinder",
+   "from": [
+    "-0.107",
+    0.021,
+    "0.002"
+   ],
+   "to": [
+    "-0.029",
+    0.021,
+    "0.093"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>7"
+  },
+  {
+   "id": "h7",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.029",
+    0.021,
+    "0.093"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>7"
+  },
+  {
+   "id": "n8",
+   "shape": "cylinder",
+   "from": [
+    "-0.037",
+    0.026000000000000002,
+    "-0.060"
+   ],
+   "to": [
+    "0.083",
+    0.026000000000000002,
+    "-0.059"
+   ],
+   "radius": 0.011,
+   "material": "nm",
+   "if": "n>8"
+  },
+  {
+   "id": "h8",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.083",
+    0.026000000000000002,
+    "-0.059"
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.02
+   ],
+   "material": "nm",
+   "if": "n>8"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "nm": {
+   "ramp": "$nm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

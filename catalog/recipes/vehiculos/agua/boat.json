@@ -1,0 +1,231 @@
+{
+ "id": "vehicle.boat",
+ "label_es": "Bote de remos",
+ "tags": [
+  "vehículo",
+  "barco",
+  "agua"
+ ],
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Eslora",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "oars",
+   "label_es": "Con remos",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "swell",
+   "label_es": "Oleaje",
+   "type": "float",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "L": "0.34*length"
+ },
+ "bones": {
+  "root": {},
+  "hull": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.04,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.01,
+    0
+   ],
+   "size": [
+    0.12,
+    0.07,
+    "L"
+   ]
+  },
+  {
+   "id": "bow",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0,
+    0.04,
+    "L*0.85"
+   ],
+   "to": [
+    0,
+    0.07,
+    "L*1.25"
+   ],
+   "radius": 0.05
+  },
+  {
+   "id": "inside",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "dark",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    0.095,
+    0.035,
+    "L*0.86"
+   ]
+  },
+  {
+   "id": "bench",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.07,
+    "-L*0.15"
+   ],
+   "size": [
+    0.1,
+    0.008,
+    0.02
+   ]
+  },
+  {
+   "id": "bench2",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.07,
+    "L*0.35"
+   ],
+   "size": [
+    0.09,
+    0.008,
+    0.02
+   ]
+  },
+  {
+   "id": "oar",
+   "bone": "hull",
+   "shape": "capsule",
+   "material": "wood2",
+   "from": [
+    0.1,
+    0.09,
+    "-L*0.15"
+   ],
+   "to": [
+    0.26,
+    0.02,
+    "-L*0.05"
+   ],
+   "radius": 0.007,
+   "mirror": "x",
+   "if": "oars"
+  },
+  {
+   "id": "blade",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0.26,
+    0.02,
+    "-L*0.05+0.02"
+   ],
+   "size": [
+    0.02,
+    0.006,
+    0.045
+   ],
+   "rot": [
+    0,
+    -10,
+    0
+   ],
+   "mirror": "x",
+   "if": "oars"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "dark": {
+   "ramp": "bark"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "hull"
+    ],
+    "amp": "0.012*swell",
+    "roll": "3*swell",
+    "pitch": "2*swell",
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "shadow": {
+  "rx": 0.1,
+  "rz": 0.3
+ },
+ "category": "vehiculos/agua"
+}

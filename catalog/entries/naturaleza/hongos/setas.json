@@ -1,0 +1,173 @@
+[
+ {
+  "id": "nat_mushroom_red",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta roja con manchas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_fly",
+  "recipe": "fungi.mushroom",
+  "label_es": "Matamoscas",
+  "tags": [],
+  "params": {
+   "cap": "cloth_red",
+   "shape": "dome",
+   "skirt": true,
+   "size": 1.2,
+   "stem_h": 1.2
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_brown",
+  "recipe": "fungi.mushroom",
+  "label_es": "Boleto pardo",
+  "tags": [],
+  "params": {
+   "cap": "leather",
+   "shape": "dome",
+   "spots": false,
+   "stem": "fur_cream",
+   "cap_w": 1.1,
+   "stem_h": 0.8
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_flat",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta plana",
+  "tags": [],
+  "params": {
+   "cap": "fur_cream",
+   "shape": "flat",
+   "spots": false,
+   "cap_w": 1.3,
+   "stem_h": 0.7
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_cone",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta cónica",
+  "tags": [],
+  "params": {
+   "cap": "cloth_ochre",
+   "shape": "cone",
+   "stem_h": 1.3,
+   "spots": false
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_bell",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta de campana",
+  "tags": [],
+  "params": {
+   "cap": "fur_grey",
+   "shape": "bell",
+   "spots": false,
+   "stem_h": 1.4
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_pink",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta rosada",
+  "tags": [],
+  "params": {
+   "cap": "pig_pink",
+   "shape": "dome",
+   "spots": true,
+   "stem": "cloth_linen"
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_purple",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta morada venenosa",
+  "tags": [],
+  "params": {
+   "cap": "cloth_purple",
+   "shape": "flat",
+   "spots": true,
+   "skirt": true,
+   "cap_w": 1.2
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_orange",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta anaranjada",
+  "tags": [],
+  "params": {
+   "cap": "fur_orange",
+   "shape": "cone",
+   "spots": true,
+   "stem_h": 1.1
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_white",
+  "recipe": "fungi.mushroom",
+  "label_es": "Seta blanca",
+  "tags": [],
+  "params": {
+   "cap": "cloth_linen",
+   "shape": "dome",
+   "spots": false,
+   "stem": "cloth_linen",
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ }
+]

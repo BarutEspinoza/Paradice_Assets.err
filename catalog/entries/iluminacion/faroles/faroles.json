@@ -1,0 +1,94 @@
+[
+ {
+  "id": "lit_lantern_iron",
+  "recipe": "light.lantern",
+  "label_es": "Farol de hierro",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.2,
+   "glow": 0.15
+  }
+ },
+ {
+  "id": "lit_lantern_gold",
+  "recipe": "light.lantern",
+  "label_es": "Farol dorado",
+  "tags": [],
+  "params": {
+   "metal": "gold",
+   "height": 1.2,
+   "hanging": false
+  },
+  "variation": {
+   "glow": 0.15
+  }
+ },
+ {
+  "id": "lit_lantern_round",
+  "recipe": "light.lantern",
+  "label_es": "Farol redondo de marinero",
+  "tags": [],
+  "params": {
+   "style": "round",
+   "metal": "bronze",
+   "height": 1.0
+  },
+  "variation": {
+   "height": 0.15
+  }
+ },
+ {
+  "id": "lit_lantern_out",
+  "recipe": "light.lantern",
+  "label_es": "Farol apagado",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "age": 0.4,
+   "dirt": 0.3,
+   "cracks": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_paper_red",
+  "recipe": "light.paper_lantern",
+  "label_es": "Farolillo rojo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "lit_paper_drum",
+  "recipe": "light.paper_lantern",
+  "label_es": "Farolillo cilíndrico amarillo",
+  "tags": [],
+  "params": {
+   "shape": "drum",
+   "paper": "cloth_ochre",
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.15,
+   "paper": 0.3
+  }
+ },
+ {
+  "id": "lit_paper_hex_pole",
+  "recipe": "light.paper_lantern",
+  "label_es": "Farolillo hexagonal con vara",
+  "tags": [],
+  "params": {
+   "shape": "hex",
+   "paper": "cloth_linen",
+   "pole": true,
+   "tassel": false
+  },
+  "variation": {
+   "paper": 0.3
+  }
+ }
+]

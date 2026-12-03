@@ -1,0 +1,96 @@
+[
+ {
+  "id": "nat_mushroom_glow_cyan",
+  "recipe": "fungi.mushroom_glow",
+  "label_es": "Seta luminosa cian",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_glow_tall",
+  "recipe": "fungi.mushroom_glow",
+  "label_es": "Seta luminosa alta",
+  "tags": [],
+  "params": {
+   "shape": "bell",
+   "stem_h": 1.7,
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_glow_flat",
+  "recipe": "fungi.mushroom_glow",
+  "label_es": "Seta luminosa plana",
+  "tags": [],
+  "params": {
+   "shape": "flat",
+   "cap_w": 1.3,
+   "stem_h": 0.7
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_glow_violet",
+  "recipe": "fungi.mushroom_glow_violet",
+  "label_es": "Seta luminosa violeta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2
+  }
+ },
+ {
+  "id": "nat_mushroom_glow_violet_cone",
+  "recipe": "fungi.mushroom_glow_violet",
+  "label_es": "Seta luminosa violeta cónica",
+  "tags": [],
+  "params": {
+   "shape": "cone",
+   "stem_h": 1.3
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2
+  }
+ },
+ {
+  "id": "nat_mushroom_glow_green",
+  "recipe": "fungi.mushroom_glow_green",
+  "label_es": "Seta luminosa verde",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2
+  }
+ },
+ {
+  "id": "nat_mushroom_glow_green_small",
+  "recipe": "fungi.mushroom_glow_green",
+  "label_es": "Brote luminoso verde",
+  "tags": [],
+  "params": {
+   "size": 0.6,
+   "shape": "flat"
+  },
+  "variation": {
+   "size": 0.2,
+   "stem_h": 0.2
+  }
+ }
+]

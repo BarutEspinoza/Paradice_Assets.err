@@ -1,0 +1,333 @@
+{
+ "id": "furniture.throne",
+ "label_es": "Trono",
+ "tags": [
+  "trono",
+  "silla",
+  "rey"
+ ],
+ "params": [
+  {
+   "id": "mat",
+   "label_es": "Material",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "trim",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "gold",
+   "group": "material"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Cojín",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "back_height",
+   "label_es": "Altura del respaldo",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "steps",
+   "label_es": "Con peldaños",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "crown",
+   "label_es": "Remate",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "w": "0.2",
+  "d": "0.17",
+  "sh": "0.22",
+  "bh": "0.17*back_height",
+  "z0": "steps ? 0.07 : 0"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "step1",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.02,
+    0.04
+   ],
+   "size": [
+    "w+0.1",
+    0.02,
+    "d+0.12"
+   ],
+   "if": "steps"
+  },
+  {
+   "id": "step2",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.055,
+    0.0
+   ],
+   "size": [
+    "w+0.05",
+    0.018,
+    "d+0.06"
+   ],
+   "if": "steps"
+  },
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    "sh*0.5+z0",
+    0
+   ],
+   "size": [
+    "w",
+    "sh*0.5",
+    "d"
+   ]
+  },
+  {
+   "id": "cushion",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "sh+z0+0.02",
+    0.015
+   ],
+   "size": [
+    "w-0.03",
+    0.02,
+    "d-0.04"
+   ],
+   "round": 0.01
+  },
+  {
+   "id": "back",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    "sh+z0+bh",
+    "-d+0.03"
+   ],
+   "size": [
+    "w-0.01",
+    "bh",
+    0.03
+   ]
+  },
+  {
+   "id": "back_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    "sh+z0+bh*2",
+    "-d+0.03"
+   ],
+   "size": [
+    "w-0.01",
+    0.05,
+    0.03
+   ],
+   "if": "crown"
+  },
+  {
+   "id": "back_inlay",
+   "bone": "root",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "sh+z0+bh*1.1",
+    "-d+0.062"
+   ],
+   "size": [
+    "w-0.05",
+    "bh*0.7",
+    0.006
+   ]
+  },
+  {
+   "id": "arm",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    "w+0.015",
+    "sh+z0+0.08",
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.08,
+    "d"
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "arm_end",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "trim",
+   "pos": [
+    "w+0.015",
+    "sh+z0+0.165",
+    "d-0.02"
+   ],
+   "size": [
+    0.032,
+    0.032,
+    0.032
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "finial",
+   "bone": "root",
+   "shape": "cone",
+   "material": "trim",
+   "from": [
+    "w-0.02",
+    "sh+z0+bh*2+0.03",
+    "-d+0.03"
+   ],
+   "to": [
+    "w-0.02",
+    "sh+z0+bh*2+0.11",
+    "-d+0.03"
+   ],
+   "radius": 0.025,
+   "mirror": "x",
+   "if": "crown"
+  },
+  {
+   "id": "crest",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "trim",
+   "pos": [
+    0,
+    "sh+z0+bh*2+0.07",
+    "-d+0.03"
+   ],
+   "size": [
+    0.032,
+    0.04,
+    0.02
+   ],
+   "if": "crown"
+  },
+  {
+   "id": "trim_line",
+   "bone": "root",
+   "shape": "box",
+   "material": "trim",
+   "pos": [
+    0,
+    "sh*0.45+z0",
+    "d+0.003"
+   ],
+   "size": [
+    "w+0.003",
+    0.012,
+    0.004
+   ]
+  }
+ ],
+ "materials": {
+  "mat": {
+   "ramp": "$mat"
+  },
+  "trim": {
+   "ramp": "$trim"
+  },
+  "cloth": {
+   "ramp": "$cloth"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/sillas"
+}

@@ -1,0 +1,890 @@
+{
+ "id": "vehicle.magic_carriage",
+ "label_es": "Carroza mágica",
+ "tags": [
+  "vehículo",
+  "mágico",
+  "fantasía"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "pumpkin",
+     "label_es": "Carroza de calabaza"
+    },
+    {
+     "id": "shell",
+     "label_es": "Carroza de concha"
+    },
+    {
+     "id": "ice",
+     "label_es": "Trineo de hielo mágico"
+    }
+   ],
+   "default": "pumpkin",
+   "group": "forma"
+  },
+  {
+   "id": "wheels",
+   "label_es": "Con ruedas",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "float",
+   "label_es": "Flotación",
+   "type": "float",
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.06,
+    0
+   ]
+  },
+  "glow": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.06,
+    0
+   ]
+  },
+  "wl": {
+   "parent": "body",
+   "pos": [
+    0.15,
+    0.04,
+    -0.1
+   ]
+  },
+  "wr": {
+   "parent": "body",
+   "pos": [
+    -0.15,
+    0.04,
+    -0.1
+   ]
+  },
+  "fl": {
+   "parent": "body",
+   "pos": [
+    0.13,
+    0.02,
+    0.12
+   ]
+  },
+  "fr": {
+   "parent": "body",
+   "pos": [
+    -0.13,
+    0.02,
+    0.12
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "p_body",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "pumpk",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.12,
+    0.1,
+    0.15
+   ],
+   "if": "style=='pumpkin'"
+  },
+  {
+   "id": "p_rib_{k}",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "pumpk2",
+   "pos": [
+    "0.09*(k-1)",
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.04,
+    0.1,
+    0.15
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='pumpkin' && px>=32"
+  },
+  {
+   "id": "p_stem",
+   "bone": "body",
+   "shape": "cylinder",
+   "material": "leafc",
+   "from": [
+    0,
+    0.28,
+    0.0
+   ],
+   "to": [
+    0,
+    0.34,
+    0.0
+   ],
+   "radius": 0.02,
+   "if": "style=='pumpkin'"
+  },
+  {
+   "id": "p_win",
+   "bone": "body",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0.118,
+    0.21,
+    0.0
+   ],
+   "size": [
+    0.004,
+    0.03,
+    0.06
+   ],
+   "mirror": "x",
+   "if": "style=='pumpkin'"
+  },
+  {
+   "id": "s_body",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "shellc",
+   "pos": [
+    0,
+    0.18,
+    0
+   ],
+   "size": [
+    0.11,
+    0.08,
+    0.18
+   ],
+   "if": "style=='shell'"
+  },
+  {
+   "id": "s_fan",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "shellc2",
+   "pos": [
+    0,
+    0.25,
+    -0.1
+   ],
+   "size": [
+    0.1,
+    0.09,
+    0.03
+   ],
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "if": "style=='shell'"
+  },
+  {
+   "id": "s_pearl",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "pearl",
+   "pos": [
+    0,
+    0.3,
+    0.05
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "if": "style=='shell'"
+  },
+  {
+   "id": "i_base",
+   "bone": "body",
+   "shape": "box",
+   "material": "icec",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.1,
+    0.015,
+    0.2
+   ],
+   "if": "style=='ice'"
+  },
+  {
+   "id": "i_shard_{k}",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "icec2",
+   "pos": [
+    "0.08*(k-1)",
+    0.25,
+    "-0.05+0.06*(k%2)"
+   ],
+   "size": [
+    0.025,
+    0.08,
+    0.025
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='ice'"
+  },
+  {
+   "id": "i_runner",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "icec2",
+   "from": [
+    0.1,
+    0.14,
+    -0.2
+   ],
+   "to": [
+    0.1,
+    0.14,
+    0.2
+   ],
+   "radius": 0.015,
+   "mirror": "x",
+   "if": "style=='ice'"
+  },
+  {
+   "id": "i_curl",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "icec2",
+   "from": [
+    0.1,
+    0.14,
+    0.2
+   ],
+   "to": [
+    0.1,
+    0.24,
+    0.28
+   ],
+   "radius": 0.015,
+   "mirror": "x",
+   "if": "style=='ice'"
+  },
+  {
+   "id": "seat",
+   "bone": "body",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    0.15,
+    0.18
+   ],
+   "size": [
+    0.07,
+    0.015,
+    0.04
+   ],
+   "if": "style!='ice'"
+  },
+  {
+   "id": "spark_{k}",
+   "bone": "glow",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    "0.1*cos(k*120)",
+    "0.1+0.04*k",
+    "0.18*sin(k*120)"
+   ],
+   "size": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "repeat": 3,
+   "as": "k"
+  },
+  {
+   "id": "axle",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    -0.14,
+    0.1,
+    -0.1
+   ],
+   "to": [
+    0.14,
+    0.1,
+    -0.1
+   ],
+   "radius": 0.008,
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "axle_f",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    -0.12,
+    0.08,
+    0.12
+   ],
+   "to": [
+    0.12,
+    0.08,
+    0.12
+   ],
+   "radius": 0.008,
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wl_tyre",
+   "bone": "wl",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    "-(0.012)",
+    0,
+    0
+   ],
+   "to": [
+    0.012,
+    0,
+    0
+   ],
+   "radius": 0.09,
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wl_hub",
+   "bone": "wl",
+   "shape": "cylinder",
+   "material": "cream",
+   "from": [
+    "-(0.012)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.012)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.09)*0.5",
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wl_x0",
+   "bone": "wl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.012)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wl_x1",
+   "bone": "wl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.012)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    60.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wl_x2",
+   "bone": "wl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.012)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    120.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wr_tyre",
+   "bone": "wr",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    "-(0.012)",
+    0,
+    0
+   ],
+   "to": [
+    0.012,
+    0,
+    0
+   ],
+   "radius": 0.09,
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wr_hub",
+   "bone": "wr",
+   "shape": "cylinder",
+   "material": "cream",
+   "from": [
+    "-(0.012)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.012)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.09)*0.5",
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wr_x0",
+   "bone": "wr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.012)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wr_x1",
+   "bone": "wr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.012)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    60.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "wr_x2",
+   "bone": "wr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.012)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    120.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fl_tyre",
+   "bone": "fl",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    "-(0.01)",
+    0,
+    0
+   ],
+   "to": [
+    0.01,
+    0,
+    0
+   ],
+   "radius": 0.065,
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fl_hub",
+   "bone": "fl",
+   "shape": "cylinder",
+   "material": "cream",
+   "from": [
+    "-(0.01)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.01)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.065)*0.5",
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fl_x0",
+   "bone": "fl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.01)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fl_x1",
+   "bone": "fl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.01)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    60.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fl_x2",
+   "bone": "fl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.01)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    120.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fr_tyre",
+   "bone": "fr",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    "-(0.01)",
+    0,
+    0
+   ],
+   "to": [
+    0.01,
+    0,
+    0
+   ],
+   "radius": 0.065,
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fr_hub",
+   "bone": "fr",
+   "shape": "cylinder",
+   "material": "cream",
+   "from": [
+    "-(0.01)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.01)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.065)*0.5",
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fr_x0",
+   "bone": "fr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.01)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fr_x1",
+   "bone": "fr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.01)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    60.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  },
+  {
+   "id": "fr_x2",
+   "bone": "fr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.01)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    120.0,
+    0,
+    0
+   ],
+   "if": "wheels && style!='ice'"
+  }
+ ],
+ "materials": {
+  "pumpk": {
+   "ramp": [
+    "#8a3a10",
+    "#b85a1a",
+    "#e07a28",
+    "#f6a050"
+   ]
+  },
+  "pumpk2": {
+   "ramp": [
+    "#8a3a10",
+    "#b85a1a",
+    "#e07a28",
+    "#f6a050"
+   ]
+  },
+  "leafc": {
+   "ramp": "leaf_green"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "shellc": {
+   "ramp": "cloth_linen"
+  },
+  "shellc2": {
+   "ramp": "cloth_purple"
+  },
+  "pearl": {
+   "ramp": "white"
+  },
+  "icec": {
+   "ramp": [
+    "#5a86a8",
+    "#86b0cc",
+    "#b4d4e6",
+    "#e0f0f8"
+   ]
+  },
+  "icec2": {
+   "ramp": [
+    "#5a86a8",
+    "#86b0cc",
+    "#b4d4e6",
+    "#e0f0f8"
+   ]
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "cream": {
+   "ramp": "white"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  },
+  "hubd": {
+   "ramp": "gold"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hover",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "body"
+    ],
+    "amp": "0.02*float",
+    "roll": 2,
+    "pitch": 1.5,
+    "freq": 1
+   },
+   "frames": 12,
+   "fps": 8
+  },
+  {
+   "name": "sparkle",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "glow"
+    ],
+    "amp": 0.15,
+    "freq": 2,
+    "shift": [
+     "flame_core"
+    ],
+    "shift_thr": 0.5
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "vehiculos/fantasia"
+}

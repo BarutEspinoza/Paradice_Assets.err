@@ -1,0 +1,269 @@
+[
+ {
+  "id": "nat_ore_iron",
+  "recipe": "ore.vein",
+  "label_es": "Mena de hierro",
+  "tags": [],
+  "params": {
+   "ore": "iron",
+   "host": "stone"
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_copper",
+  "recipe": "ore.vein",
+  "label_es": "Mena de cobre",
+  "tags": [],
+  "params": {
+   "ore": "bronze",
+   "host": "stone",
+   "lumps": 5,
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_gold",
+  "recipe": "ore.vein",
+  "label_es": "Mena de oro",
+  "tags": [],
+  "params": {
+   "ore": "gold",
+   "host": "iron",
+   "size": 0.9,
+   "glint": true
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_silver",
+  "recipe": "ore.vein",
+  "label_es": "Mena de plata",
+  "tags": [],
+  "params": {
+   "ore": "metal",
+   "host": "pants_grey",
+   "glint": true
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_coal",
+  "recipe": "ore.vein",
+  "label_es": "Veta de carbón",
+  "tags": [],
+  "params": {
+   "ore": "fur_black",
+   "host": "iron",
+   "chunk": 1.4,
+   "nuggets": 7
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_sulfur",
+  "recipe": "ore.vein",
+  "label_es": "Mena de azufre",
+  "tags": [],
+  "params": {
+   "ore": "fur_orange",
+   "host": "wood_light",
+   "chunk": 1.2
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_crystal",
+  "recipe": "ore.vein",
+  "label_es": "Mena de cristal",
+  "tags": [],
+  "params": {
+   "ore": "glass",
+   "host": "stone",
+   "glint": true,
+   "chunk": 1.3
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_emerald",
+  "recipe": "ore.vein",
+  "label_es": "Esmeralda en roca",
+  "tags": [],
+  "params": {
+   "ore": "cloth_teal",
+   "host": "stone",
+   "glint": true,
+   "chunk": 1.2
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_ruby",
+  "recipe": "ore.vein",
+  "label_es": "Rubí en roca",
+  "tags": [],
+  "params": {
+   "ore": "cloth_red",
+   "host": "iron",
+   "glint": true,
+   "chunk": 1.2
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_sapphire",
+  "recipe": "ore.vein",
+  "label_es": "Zafiro en roca",
+  "tags": [],
+  "params": {
+   "ore": "cloth_blue",
+   "host": "pants_grey",
+   "glint": true,
+   "chunk": 1.2
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_amethyst",
+  "recipe": "ore.vein",
+  "label_es": "Amatista en roca",
+  "tags": [],
+  "params": {
+   "ore": "cloth_purple",
+   "host": "stone",
+   "glint": true,
+   "chunk": 1.3
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_rich",
+  "recipe": "ore.vein",
+  "label_es": "Mena de hierro rica",
+  "tags": [],
+  "params": {
+   "ore": "iron",
+   "host": "iron",
+   "nuggets": 9,
+   "chunk": 1.5,
+   "size": 1.3,
+   "lumps": 5
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_depleted",
+  "recipe": "ore.vein",
+  "label_es": "Mena agotada",
+  "tags": [],
+  "params": {
+   "ore": "bronze",
+   "nuggets": 3,
+   "chunk": 0.7,
+   "age": 0.6,
+   "cracks": 0.5,
+   "damage": 0.3
+  },
+  "variation": {
+   "size": 0.15,
+   "lumps": 1.5,
+   "chunk": 0.2,
+   "nuggets": 1.5
+  }
+ },
+ {
+  "id": "nat_ore_mithril",
+  "recipe": "ore.mithril",
+  "label_es": "Mena de mithril",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "chunk": 0.2
+  }
+ },
+ {
+  "id": "nat_ore_adamant",
+  "recipe": "ore.adamant",
+  "label_es": "Mena de adamantio",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "chunk": 0.2
+  }
+ },
+ {
+  "id": "nat_ore_ember",
+  "recipe": "ore.ember",
+  "label_es": "Mena de brasa",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "chunk": 0.2
+  }
+ }
+]

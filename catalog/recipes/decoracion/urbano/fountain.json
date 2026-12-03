@@ -1,0 +1,481 @@
+{
+ "id": "deco.fountain",
+ "label_es": "Fuente",
+ "tags": [
+  "fuente",
+  "agua",
+  "decoración"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "tiered",
+     "label_es": "De tres pilas"
+    },
+    {
+     "id": "basin",
+     "label_es": "Pila baja con surtidor"
+    },
+    {
+     "id": "birdbath",
+     "label_es": "Bebedero de aves"
+    }
+   ],
+   "default": "tiered",
+   "group": "forma"
+  },
+  {
+   "id": "mat",
+   "label_es": "Piedra",
+   "type": "enum",
+   "options": [
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Mármol"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ],
+   "default": "stone",
+   "group": "material"
+  },
+  {
+   "id": "tiers",
+   "label_es": "Pilas",
+   "type": "int",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 3,
+   "group": "forma"
+  },
+  {
+   "id": "water",
+   "label_es": "Con agua",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "water": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "t_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.05,
+    0
+   ],
+   "radius": 0.22,
+   "if": "style=='tiered'"
+  },
+  {
+   "id": "t_wat",
+   "bone": "water",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.045,
+    0
+   ],
+   "to": [
+    0,
+    0.056,
+    0
+   ],
+   "radius": 0.2,
+   "if": "style=='tiered' && water"
+  },
+  {
+   "id": "t_col1",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.05,
+    0
+   ],
+   "to": [
+    0,
+    0.16,
+    0
+   ],
+   "radius": 0.04,
+   "if": "style=='tiered'"
+  },
+  {
+   "id": "t_bowl2",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "mat",
+   "from": [
+    0,
+    0.14,
+    0
+   ],
+   "to": [
+    0,
+    0.19,
+    0
+   ],
+   "radius": 0.05,
+   "radius2": 0.13,
+   "if": "style=='tiered' && tiers>=2"
+  },
+  {
+   "id": "t_wat2",
+   "bone": "water",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.185,
+    0
+   ],
+   "to": [
+    0,
+    0.195,
+    0
+   ],
+   "radius": 0.115,
+   "if": "style=='tiered' && tiers>=2 && water"
+  },
+  {
+   "id": "t_col2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.19,
+    0
+   ],
+   "to": [
+    0,
+    0.28,
+    0
+   ],
+   "radius": 0.03,
+   "if": "style=='tiered' && tiers>=2"
+  },
+  {
+   "id": "t_bowl3",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "mat",
+   "from": [
+    0,
+    0.26,
+    0
+   ],
+   "to": [
+    0,
+    0.3,
+    0
+   ],
+   "radius": 0.04,
+   "radius2": 0.08,
+   "if": "style=='tiered' && tiers>=3"
+  },
+  {
+   "id": "t_wat3",
+   "bone": "water",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.295,
+    0
+   ],
+   "to": [
+    0,
+    0.304,
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='tiered' && tiers>=3 && water"
+  },
+  {
+   "id": "t_top",
+   "bone": "water",
+   "shape": "ellipsoid",
+   "material": "water",
+   "pos": [
+    0,
+    "0.2+0.1*(tiers-1)+0.04",
+    0
+   ],
+   "size": [
+    0.025,
+    0.05,
+    0.025
+   ],
+   "if": "style=='tiered' && water"
+  },
+  {
+   "id": "b_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.25,
+   "if": "style=='basin'"
+  },
+  {
+   "id": "b_in",
+   "bone": "water",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.09,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.22,
+   "if": "style=='basin' && water"
+  },
+  {
+   "id": "b_in2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dark",
+   "from": [
+    0,
+    0.09,
+    0
+   ],
+   "to": [
+    0,
+    0.105,
+    0
+   ],
+   "radius": 0.22,
+   "if": "style=='basin' && !water"
+  },
+  {
+   "id": "b_col",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.03,
+   "if": "style=='basin'"
+  },
+  {
+   "id": "b_ball",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    0.22,
+    0
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "if": "style=='basin'"
+  },
+  {
+   "id": "b_jet",
+   "bone": "water",
+   "shape": "ellipsoid",
+   "material": "water",
+   "pos": [
+    0,
+    0.3,
+    0
+   ],
+   "size": [
+    0.02,
+    0.07,
+    0.02
+   ],
+   "if": "style=='basin' && water"
+  },
+  {
+   "id": "r_bath",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "mat",
+   "from": [
+    0,
+    0.2,
+    0
+   ],
+   "to": [
+    0,
+    0.26,
+    0
+   ],
+   "radius": 0.04,
+   "radius2": 0.1,
+   "if": "style=='birdbath'"
+  },
+  {
+   "id": "r_col",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.03,
+   "if": "style=='birdbath'"
+  },
+  {
+   "id": "r_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.04,
+    0
+   ],
+   "radius": 0.06,
+   "if": "style=='birdbath'"
+  },
+  {
+   "id": "r_wat",
+   "bone": "water",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.255,
+    0
+   ],
+   "to": [
+    0,
+    0.265,
+    0
+   ],
+   "radius": 0.085,
+   "if": "style=='birdbath' && water"
+  },
+  {
+   "id": "r_bird",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "bird",
+   "pos": [
+    0.04,
+    0.285,
+    0.0
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "if": "style=='birdbath'"
+  }
+ ],
+ "materials": {
+  "mat": {
+   "ramp": "$mat"
+  },
+  "water": {
+   "ramp": [
+    "#1e4a7a",
+    "#2e6aa4",
+    "#4a8ec8",
+    "#7ab6e0"
+   ]
+  },
+  "dark": {
+   "ramp": "ink"
+  },
+  "bird": {
+   "ramp": "cloth_blue"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "water"
+    ],
+    "amp": 0.04,
+    "freq": 2,
+    "shift": [
+     "water"
+    ],
+    "shift_thr": 0.5
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/urbano"
+}

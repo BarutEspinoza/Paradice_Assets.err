@@ -1,0 +1,416 @@
+{
+ "id": "deco.mailbox",
+ "label_es": "Buzón",
+ "tags": [
+  "buzón",
+  "correo"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "rural",
+     "label_es": "Buzón rural"
+    },
+    {
+     "id": "pillar",
+     "label_es": "Buzón de columna"
+    },
+    {
+     "id": "wall",
+     "label_es": "Buzón de pared con poste"
+    }
+   ],
+   "default": "rural",
+   "group": "forma"
+  },
+  {
+   "id": "paint",
+   "label_es": "Color",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "flag_up",
+   "label_es": "Bandera levantada",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "fh": "flag_up ? 0.42 : 0.37"
+ },
+ "bones": {
+  "root": {},
+  "flag": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "r_post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.16,
+    0
+   ],
+   "size": [
+    0.014,
+    0.16,
+    0.014
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "r_arm",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.3,
+    0.05
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.05
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "r_box",
+   "bone": "root",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.37,
+    0.08
+   ],
+   "size": [
+    0.06,
+    0.04,
+    0.12
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "r_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "paint",
+   "pos": [
+    0,
+    0.4,
+    0.08
+   ],
+   "size": [
+    0.06,
+    0.03,
+    0.12
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "r_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.37,
+    0.205
+   ],
+   "size": [
+    0.052,
+    0.034,
+    0.004
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "r_flag_p",
+   "bone": "flag",
+   "shape": "box",
+   "material": "redf",
+   "pos": [
+    0.065,
+    "fh",
+    0.04
+   ],
+   "size": [
+    0.006,
+    0.05,
+    0.006
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "r_flag",
+   "bone": "flag",
+   "shape": "box",
+   "material": "redf",
+   "pos": [
+    0.065,
+    "fh+0.04",
+    0.06
+   ],
+   "size": [
+    0.006,
+    0.016,
+    0.024
+   ],
+   "if": "style=='rural'"
+  },
+  {
+   "id": "p_col",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "paint",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.4,
+    0
+   ],
+   "radius": 0.065,
+   "radius2": 0.055,
+   "if": "style=='pillar'"
+  },
+  {
+   "id": "p_dome",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "paint",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "size": [
+    0.055,
+    0.04,
+    0.055
+   ],
+   "if": "style=='pillar'"
+  },
+  {
+   "id": "p_slot",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.32,
+    0.058
+   ],
+   "size": [
+    0.035,
+    0.008,
+    0.004
+   ],
+   "if": "style=='pillar'"
+  },
+  {
+   "id": "p_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    0.14,
+    0.062
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.004
+   ],
+   "if": "style=='pillar'"
+  },
+  {
+   "id": "p_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "paint2",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.03,
+    0
+   ],
+   "radius": 0.075,
+   "if": "style=='pillar'"
+  },
+  {
+   "id": "w_post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.18,
+    0
+   ],
+   "size": [
+    0.014,
+    0.18,
+    0.014
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_box",
+   "bone": "root",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.37,
+    0.02
+   ],
+   "size": [
+    0.07,
+    0.045,
+    0.03
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_lid",
+   "bone": "root",
+   "shape": "box",
+   "material": "paint2",
+   "pos": [
+    0,
+    0.42,
+    0.025
+   ],
+   "size": [
+    0.075,
+    0.012,
+    0.04
+   ],
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_slot",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.37,
+    0.052
+   ],
+   "size": [
+    0.05,
+    0.008,
+    0.003
+   ],
+   "if": "style=='wall'"
+  },
+  {
+   "id": "w_roof",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.46,
+    0.0
+   ],
+   "size": [
+    0.08,
+    0.008,
+    0.05
+   ],
+   "if": "style=='wall'"
+  }
+ ],
+ "materials": {
+  "paint": {
+   "ramp": "$paint"
+  },
+  "paint2": {
+   "ramp": "metal"
+  },
+  "wood": {
+   "ramp": "$wood"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "redf": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "flag"
+    ],
+    "amp": 0.3,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/urbano"
+}

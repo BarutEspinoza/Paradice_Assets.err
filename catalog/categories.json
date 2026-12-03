@@ -1,15 +1,238 @@
 [
-  {"id": "naturaleza", "label_es": "Naturaleza", "children": [
-    {"id": "arboles", "label_es": "Árboles"},
-    {"id": "plantas", "label_es": "Plantas y cultivos"},
-    {"id": "rocas", "label_es": "Rocas"}
-  ]},
-  {"id": "mobiliario", "label_es": "Mobiliario", "children": [
-    {"id": "sillas", "label_es": "Sillas y sofás"},
-    {"id": "mesas", "label_es": "Mesas"}
-  ]},
-  {"id": "iluminacion", "label_es": "Iluminación"},
-  {"id": "herramientas", "label_es": "Herramientas"},
-  {"id": "contenedores", "label_es": "Contenedores"},
-  {"id": "vehiculos", "label_es": "Vehículos"}
+ {
+  "id": "naturaleza",
+  "label_es": "Naturaleza",
+  "children": [
+   {
+    "id": "arboles",
+    "label_es": "Árboles"
+   },
+   {
+    "id": "arbustos",
+    "label_es": "Arbustos y setos"
+   },
+   {
+    "id": "flores",
+    "label_es": "Flores"
+   },
+   {
+    "id": "hierbas",
+    "label_es": "Hierbas, helechos y enredaderas"
+   },
+   {
+    "id": "hongos",
+    "label_es": "Hongos"
+   },
+   {
+    "id": "cultivos",
+    "label_es": "Cultivos"
+   },
+   {
+    "id": "desierto_agua",
+    "label_es": "Desierto y acuáticas"
+   },
+   {
+    "id": "rocas",
+    "label_es": "Rocas y ruinas"
+   },
+   {
+    "id": "minerales",
+    "label_es": "Menas, cristales y fósiles"
+   }
+  ]
+ },
+ {
+  "id": "mobiliario",
+  "label_es": "Mobiliario",
+  "children": [
+   {
+    "id": "sillas",
+    "label_es": "Sillas, tronos y bancos"
+   },
+   {
+    "id": "sofas",
+    "label_es": "Sillones y sofás"
+   },
+   {
+    "id": "mesas",
+    "label_es": "Mesas"
+   },
+   {
+    "id": "camas",
+    "label_es": "Camas"
+   },
+   {
+    "id": "almacenaje",
+    "label_es": "Estantes y armarios"
+   },
+   {
+    "id": "cocina",
+    "label_es": "Cocina"
+   },
+   {
+    "id": "bano",
+    "label_es": "Baño"
+   },
+   {
+    "id": "taller",
+    "label_es": "Taller y oficios"
+   }
+  ]
+ },
+ {
+  "id": "iluminacion",
+  "label_es": "Iluminación",
+  "children": [
+   {
+    "id": "velas",
+    "label_es": "Velas y candelabros"
+   },
+   {
+    "id": "antorchas",
+    "label_es": "Antorchas"
+   },
+   {
+    "id": "faroles",
+    "label_es": "Faroles"
+   },
+   {
+    "id": "lamparas",
+    "label_es": "Lámparas"
+   },
+   {
+    "id": "fuego",
+    "label_es": "Fogatas, braseros y chimeneas"
+   }
+  ]
+ },
+ {
+  "id": "decoracion",
+  "label_es": "Decoración",
+  "children": [
+   {
+    "id": "interior",
+    "label_es": "Interior"
+   },
+   {
+    "id": "jardin",
+    "label_es": "Jardín y exterior"
+   },
+   {
+    "id": "urbano",
+    "label_es": "Urbano"
+   },
+   {
+    "id": "estandartes",
+    "label_es": "Estandartes y banderas"
+   },
+   {
+    "id": "cementerio",
+    "label_es": "Cementerio"
+   }
+  ]
+ },
+ {
+  "id": "contenedores",
+  "label_es": "Contenedores",
+  "children": [
+   {
+    "id": "cofres",
+    "label_es": "Cofres y baúles"
+   },
+   {
+    "id": "barriles",
+    "label_es": "Barriles y toneles"
+   },
+   {
+    "id": "cajas",
+    "label_es": "Cajas y cestas"
+   },
+   {
+    "id": "sacos",
+    "label_es": "Sacos y bolsas"
+   },
+   {
+    "id": "vasijas",
+    "label_es": "Vasijas y jarrones"
+   }
+  ]
+ },
+ {
+  "id": "vehiculos",
+  "label_es": "Vehículos",
+  "children": [
+   {
+    "id": "medieval",
+    "label_es": "Medieval y granja"
+   },
+   {
+    "id": "agua",
+    "label_es": "Agua"
+   },
+   {
+    "id": "moderno",
+    "label_es": "Moderno"
+   },
+   {
+    "id": "fantasia",
+    "label_es": "Fantasía"
+   }
+  ]
+ },
+ {
+  "id": "herramientas",
+  "label_es": "Herramientas"
+ },
+ {
+  "id": "armas",
+  "label_es": "Armas",
+  "children": [
+   {
+    "id": "cuerpo_a_cuerpo",
+    "label_es": "Cuerpo a cuerpo"
+   },
+   {
+    "id": "distancia",
+    "label_es": "A distancia"
+   },
+   {
+    "id": "magia",
+    "label_es": "Magia"
+   },
+   {
+    "id": "escudos",
+    "label_es": "Escudos"
+   }
+  ]
+ },
+ {
+  "id": "consumibles",
+  "label_es": "Consumibles",
+  "children": [
+   {
+    "id": "pociones",
+    "label_es": "Pociones y medicinas"
+   },
+   {
+    "id": "comida",
+    "label_es": "Comida"
+   },
+   {
+    "id": "bebidas",
+    "label_es": "Bebidas"
+   },
+   {
+    "id": "semillas",
+    "label_es": "Semillas"
+   }
+  ]
+ },
+ {
+  "id": "materiales",
+  "label_es": "Materiales"
+ },
+ {
+  "id": "objetos",
+  "label_es": "Objetos varios"
+ }
 ]

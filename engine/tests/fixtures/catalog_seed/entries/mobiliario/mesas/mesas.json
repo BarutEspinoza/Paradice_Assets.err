@@ -1,0 +1,5 @@
+[
+  {"id": "table_rect", "recipe": "furniture.table", "label_es": "Mesa rectangular", "params": {}, "variation": {"width": 0.2, "depth": 0.15, "wood": 0.3}},
+  {"id": "table_round_cloth", "recipe": "furniture.table", "label_es": "Mesa redonda con mantel", "params": {"shape": "round", "cloth": true, "cloth_color": "cloth_red"}, "variation": {"width": 0.15, "cloth_color": 0.5}},
+  {"id": "table_long", "recipe": "furniture.table", "label_es": "Mesa larga de taberna", "params": {"width": 2.2, "depth": 0.8, "wood": "wood_light"}, "variation": {"depth": 0.1}}
+]

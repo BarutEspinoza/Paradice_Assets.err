@@ -1,0 +1,447 @@
+{
+ "id": "kitchen.sink",
+ "label_es": "Fregadero",
+ "tags": [
+  "fregadero",
+  "cocina",
+  "agua"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "cabinet",
+     "label_es": "Fregadero con mueble"
+    },
+    {
+     "id": "pump",
+     "label_es": "Pila con bomba"
+    },
+    {
+     "id": "modern",
+     "label_es": "Fregadero de acero"
+    }
+   ],
+   "default": "cabinet",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "water",
+   "label_es": "Con agua",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "c_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.16,
+    0.12,
+    0.09
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0.0,
+    0.12,
+    0.092
+   ],
+   "size": [
+    0.14,
+    0.09,
+    0.004
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.25,
+    0
+   ],
+   "size": [
+    0.17,
+    0.012,
+    0.1
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_basin",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0.0,
+    0.258,
+    0.005
+   ],
+   "size": [
+    0.1,
+    0.004,
+    0.06
+   ],
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_water",
+   "bone": "root",
+   "shape": "box",
+   "material": "water",
+   "pos": [
+    0.0,
+    0.264,
+    0.005
+   ],
+   "size": [
+    0.09,
+    0.002,
+    0.052
+   ],
+   "if": "style=='cabinet' && water"
+  },
+  {
+   "id": "c_tap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.0,
+    0.26,
+    -0.07
+   ],
+   "to": [
+    0,
+    0.35,
+    -0.07
+   ],
+   "radius": 0.012,
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "c_spout",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.35,
+    -0.07
+   ],
+   "to": [
+    0,
+    0.34,
+    -0.0
+   ],
+   "radius": 0.01,
+   "if": "style=='cabinet'"
+  },
+  {
+   "id": "p_trough",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.18,
+    0.07,
+    0.09
+   ],
+   "if": "style=='pump'"
+  },
+  {
+   "id": "p_in",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.145,
+    0
+   ],
+   "size": [
+    0.15,
+    0.004,
+    0.065
+   ],
+   "if": "style=='pump'"
+  },
+  {
+   "id": "p_water",
+   "bone": "root",
+   "shape": "box",
+   "material": "water",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    0.145,
+    0.003,
+    0.06
+   ],
+   "if": "style=='pump' && water"
+  },
+  {
+   "id": "p_post",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    -0.12,
+    0.14,
+    -0.05
+   ],
+   "to": [
+    -0.12,
+    0.4,
+    -0.05
+   ],
+   "radius": 0.03,
+   "if": "style=='pump'"
+  },
+  {
+   "id": "p_spout",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    -0.12,
+    0.28,
+    -0.05
+   ],
+   "to": [
+    -0.06,
+    0.24,
+    0.04
+   ],
+   "radius": 0.015,
+   "if": "style=='pump'"
+  },
+  {
+   "id": "p_handle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    -0.12,
+    0.38,
+    -0.05
+   ],
+   "to": [
+    -0.0,
+    0.46,
+    -0.05
+   ],
+   "radius": 0.012,
+   "if": "style=='pump'"
+  },
+  {
+   "id": "m_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "steel",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.2,
+    0.12,
+    0.09
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "steel2",
+   "pos": [
+    0,
+    0.245,
+    0
+   ],
+   "size": [
+    0.205,
+    0.01,
+    0.095
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_bowl_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    "-0.09+0.18*k",
+    0.252,
+    0.0
+   ],
+   "size": [
+    0.075,
+    0.004,
+    0.06
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_tap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "steel2",
+   "from": [
+    0,
+    0.25,
+    -0.075
+   ],
+   "to": [
+    0,
+    0.36,
+    -0.075
+   ],
+   "radius": 0.01,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_neck",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "steel2",
+   "from": [
+    0,
+    0.36,
+    -0.075
+   ],
+   "to": [
+    0,
+    0.355,
+    0.0
+   ],
+   "radius": 0.009,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_door_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "steel2",
+   "pos": [
+    "-0.1+0.2*k",
+    0.12,
+    0.092
+   ],
+   "size": [
+    0.09,
+    0.09,
+    0.004
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='modern'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "dark": {
+   "ramp": [
+    "#2c323c",
+    "#424a58",
+    "#5c6676",
+    "#7a8698"
+   ]
+  },
+  "water": {
+   "ramp": [
+    "#1e4a7a",
+    "#2e6aa4",
+    "#4a8ec8",
+    "#7ab6e0"
+   ]
+  },
+  "metal": {
+   "ramp": "iron"
+  },
+  "steel": {
+   "ramp": [
+    "#3a4452",
+    "#56637a",
+    "#7a8ca8",
+    "#a4b6d0"
+   ]
+  },
+  "steel2": {
+   "ramp": "metal"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/cocina"
+}

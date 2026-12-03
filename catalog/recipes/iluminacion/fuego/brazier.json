@@ -1,0 +1,419 @@
+{
+ "id": "light.brazier",
+ "label_es": "Brasero",
+ "tags": [
+  "luz",
+  "brasero",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "tripod",
+     "label_es": "Trípode"
+    },
+    {
+     "id": "pedestal",
+     "label_es": "Pedestal"
+    },
+    {
+     "id": "basket",
+     "label_es": "Cesta de barrotes"
+    }
+   ],
+   "default": "tripod",
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "flame_size",
+   "label_es": "Tamaño de la llama",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 1.3,
+   "group": "llama"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  }
+ ],
+ "vars": {
+  "f": "flame_size",
+  "ty": "style=='tripod' ? 0.22 : (style=='pedestal' ? 0.255 : 0.24)"
+ },
+ "bones": {
+  "root": {},
+  "flame": {
+   "parent": "root",
+   "pos": [
+    0,
+    "ty",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "t_leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.1,
+    0,
+    0.1
+   ],
+   "to": [
+    0.03,
+    0.17,
+    0.03
+   ],
+   "radius": 0.013,
+   "mirror": "xz",
+   "if": "style=='tripod'"
+  },
+  {
+   "id": "t_bowl",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0.15,
+    0
+   ],
+   "to": [
+    0,
+    0.23,
+    0
+   ],
+   "radius": 0.06,
+   "radius2": 0.12,
+   "if": "style=='tripod'"
+  },
+  {
+   "id": "p_foot",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.05,
+    0
+   ],
+   "radius": 0.09,
+   "radius2": 0.04,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_stem",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.05,
+    0
+   ],
+   "to": [
+    0,
+    0.18,
+    0
+   ],
+   "radius": 0.028,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_bowl",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.26,
+    0
+   ],
+   "radius": 0.05,
+   "radius2": 0.12,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.25,
+    0
+   ],
+   "to": [
+    0,
+    0.265,
+    0
+   ],
+   "radius": 0.125,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "b_leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.07,
+    0,
+    0.07
+   ],
+   "to": [
+    0.07,
+    0.12,
+    0.07
+   ],
+   "radius": 0.014,
+   "mirror": "xz",
+   "if": "style=='basket'"
+  },
+  {
+   "id": "b_floor",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.11,
+    0
+   ],
+   "to": [
+    0,
+    0.13,
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='basket'"
+  },
+  {
+   "id": "b_bar_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    "0.1*cos(k*45)",
+    0.12,
+    "0.1*sin(k*45)"
+   ],
+   "to": [
+    "0.12*cos(k*45)",
+    0.28,
+    "0.12*sin(k*45)"
+   ],
+   "radius": 0.01,
+   "repeat": 8,
+   "as": "k",
+   "if": "style=='basket'"
+  },
+  {
+   "id": "b_ring",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.27,
+    0
+   ],
+   "to": [
+    0,
+    0.285,
+    0
+   ],
+   "radius": 0.125,
+   "if": "style=='basket'"
+  },
+  {
+   "id": "coal",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ember",
+   "from": [
+    0,
+    "ty-0.02",
+    0
+   ],
+   "to": [
+    0,
+    "ty",
+    0
+   ],
+   "radius": 0.09,
+   "if": "lit"
+  },
+  {
+   "id": "ashb",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ash",
+   "from": [
+    0,
+    "ty-0.02",
+    0
+   ],
+   "to": [
+    0,
+    "ty",
+    0
+   ],
+   "radius": 0.09,
+   "if": "!lit"
+  },
+  {
+   "id": "flame_o",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "0+0.04*f",
+    0
+   ],
+   "size": [
+    "0.026*f",
+    "0.05*f",
+    "0.026*f"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    "0+0.025*f",
+    "0.012*f"
+   ],
+   "size": [
+    "0.014*f",
+    "0.028*f",
+    "0.014*f"
+   ],
+   "if": "lit"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "ember": {
+   "ramp": [
+    "#5a1a10",
+    "#8a2c14",
+    "#c4481c",
+    "#f0782c"
+   ]
+  },
+  "ash": {
+   "ramp": [
+    "#2a2826",
+    "#3e3b38",
+    "#5a5650",
+    "#7a756c"
+   ]
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "flame"
+    ],
+    "amp": 0.18,
+    "lean": 4,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 9
+  }
+ ],
+ "category": "iluminacion/fuego"
+}

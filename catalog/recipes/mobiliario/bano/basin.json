@@ -1,0 +1,415 @@
+{
+ "id": "bath.basin",
+ "label_es": "Lavabo",
+ "tags": [
+  "lavabo",
+  "palangana",
+  "baño"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "pedestal",
+     "label_es": "Lavabo de pedestal"
+    },
+    {
+     "id": "stand",
+     "label_es": "Palanganero de madera"
+    },
+    {
+     "id": "trough",
+     "label_es": "Pila de piedra"
+    }
+   ],
+   "default": "pedestal",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "water",
+   "label_es": "Con agua",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "p_col",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "porc",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.04,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_foot",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "porc",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.04,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.045,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_bowl",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "porc",
+   "from": [
+    0,
+    0.18,
+    0
+   ],
+   "to": [
+    0,
+    0.26,
+    0
+   ],
+   "radius": 0.06,
+   "radius2": 0.13,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_in",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.255,
+    0
+   ],
+   "to": [
+    0,
+    0.262,
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='pedestal' && water"
+  },
+  {
+   "id": "p_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "porc",
+   "pos": [
+    0,
+    0.32,
+    -0.12
+   ],
+   "size": [
+    0.12,
+    0.06,
+    0.01
+   ],
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "p_tap",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.27,
+    -0.1
+   ],
+   "to": [
+    0,
+    0.3,
+    -0.04
+   ],
+   "radius": 0.01,
+   "if": "style=='pedestal'"
+  },
+  {
+   "id": "s_leg_{k}",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    "0.09*cos(k*120+90)",
+    0,
+    "0.09*sin(k*120+90)"
+   ],
+   "to": [
+    "0.07*cos(k*120+90)",
+    0.22,
+    "0.07*sin(k*120+90)"
+   ],
+   "radius": 0.014,
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='stand'"
+  },
+  {
+   "id": "s_ring",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0.22,
+    0
+   ],
+   "to": [
+    0,
+    0.235,
+    0
+   ],
+   "radius": 0.1,
+   "if": "style=='stand'"
+  },
+  {
+   "id": "s_bowl",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "porc",
+   "from": [
+    0,
+    0.225,
+    0
+   ],
+   "to": [
+    0,
+    0.28,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.11,
+   "if": "style=='stand'"
+  },
+  {
+   "id": "s_wat",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    0.275,
+    0
+   ],
+   "to": [
+    0,
+    0.282,
+    0
+   ],
+   "radius": 0.095,
+   "if": "style=='stand' && water"
+  },
+  {
+   "id": "s_rail",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.13,
+    0.23,
+    -0.08
+   ],
+   "to": [
+    0.13,
+    0.4,
+    -0.08
+   ],
+   "radius": 0.012,
+   "if": "style=='stand'"
+  },
+  {
+   "id": "s_towel",
+   "bone": "root",
+   "shape": "box",
+   "material": "towel",
+   "pos": [
+    0.13,
+    0.34,
+    -0.08
+   ],
+   "size": [
+    0.02,
+    0.06,
+    0.012
+   ],
+   "if": "style=='stand'"
+  },
+  {
+   "id": "t_trough",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.06,
+    0
+   ],
+   "size": [
+    0.16,
+    0.06,
+    0.09
+   ],
+   "if": "style=='trough'"
+  },
+  {
+   "id": "t_in",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.125,
+    0
+   ],
+   "size": [
+    0.14,
+    0.004,
+    0.07
+   ],
+   "if": "style=='trough'"
+  },
+  {
+   "id": "t_wat",
+   "bone": "root",
+   "shape": "box",
+   "material": "water",
+   "pos": [
+    0,
+    0.13,
+    0
+   ],
+   "size": [
+    0.135,
+    0.003,
+    0.065
+   ],
+   "if": "style=='trough' && water"
+  },
+  {
+   "id": "t_spout",
+   "bone": "root",
+   "shape": "box",
+   "material": "stone",
+   "pos": [
+    0,
+    0.18,
+    -0.1
+   ],
+   "size": [
+    0.02,
+    0.05,
+    0.02
+   ],
+   "if": "style=='trough'"
+  },
+  {
+   "id": "t_spout2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.2,
+    -0.1
+   ],
+   "to": [
+    0,
+    0.18,
+    -0.03
+   ],
+   "radius": 0.012,
+   "if": "style=='trough'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "porc": {
+   "ramp": [
+    "#9aa4b4",
+    "#c4ccd8",
+    "#e2e8ee",
+    "#f6f8fb"
+   ]
+  },
+  "water": {
+   "ramp": [
+    "#1e4a7a",
+    "#2e6aa4",
+    "#4a8ec8",
+    "#7ab6e0"
+   ]
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "dark": {
+   "ramp": [
+    "#2c323c",
+    "#424a58",
+    "#5c6676",
+    "#7a8698"
+   ]
+  },
+  "towel": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/bano"
+}

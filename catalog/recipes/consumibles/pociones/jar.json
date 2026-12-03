@@ -1,0 +1,184 @@
+{
+ "id": "med.jar",
+ "label_es": "Tarro de ungüento",
+ "category": "consumibles/pociones",
+ "tags": [
+  "medicina"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "fillm",
+   "label_es": "Contenido",
+   "type": "enum",
+   "default": "cloth_green",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Miel"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Ungüento verde"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Mermelada"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Crema"
+    }
+   ]
+  },
+  {
+   "id": "lidm",
+   "label_es": "Tapa",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood_light",
+     "label_es": "Corcho"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Tela roja"
+    },
+    {
+     "id": "iron",
+     "label_es": "Metal"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "jar",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.12*size",
+    0
+   ],
+   "radius": "0.07*size",
+   "material": "glass"
+  },
+  {
+   "id": "fill",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.01,
+    0
+   ],
+   "to": [
+    0,
+    "0.11*size",
+    0
+   ],
+   "radius": "0.063*size",
+   "material": "fillm"
+  },
+  {
+   "id": "lid",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.12*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*size",
+    0
+   ],
+   "radius": "0.075*size",
+   "material": "lidm"
+  },
+  {
+   "id": "label",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.06*size",
+    "0.065*size"
+   ],
+   "size": [
+    "0.06*size",
+    "0.05*size",
+    0.01
+   ],
+   "material": "white",
+   "if": "px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fillm": {
+   "ramp": "$fillm"
+  },
+  "lidm": {
+   "ramp": "$lidm"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

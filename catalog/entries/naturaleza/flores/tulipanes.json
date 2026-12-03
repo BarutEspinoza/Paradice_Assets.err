@@ -1,0 +1,75 @@
+[
+ {
+  "id": "nat_tulip_red",
+  "recipe": "flower.tulip",
+  "label_es": "Tulipán rojo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "stems": 1,
+   "open": 0.25
+  }
+ },
+ {
+  "id": "nat_tulip_yellow",
+  "recipe": "flower.tulip",
+  "label_es": "Tulipán amarillo",
+  "tags": [],
+  "params": {
+   "color": "cloth_ochre",
+   "stems": 1
+  },
+  "variation": {
+   "height": 0.15,
+   "stems": 1,
+   "open": 0.25
+  }
+ },
+ {
+  "id": "nat_tulip_pink",
+  "recipe": "flower.tulip",
+  "label_es": "Tulipanes rosas",
+  "tags": [],
+  "params": {
+   "color": "pig_pink",
+   "stems": 3
+  },
+  "variation": {
+   "height": 0.15,
+   "stems": 1,
+   "open": 0.25
+  }
+ },
+ {
+  "id": "nat_tulip_purple",
+  "recipe": "flower.tulip",
+  "label_es": "Tulipán morado abierto",
+  "tags": [],
+  "params": {
+   "color": "cloth_purple",
+   "open": 0.9
+  },
+  "variation": {
+   "height": 0.15,
+   "stems": 1,
+   "open": 0.25
+  }
+ },
+ {
+  "id": "nat_tulip_white",
+  "recipe": "flower.tulip",
+  "label_es": "Tulipán blanco cerrado",
+  "tags": [],
+  "params": {
+   "color": "cloth_linen",
+   "open": 0.0,
+   "stems": 2
+  },
+  "variation": {
+   "height": 0.15,
+   "stems": 1,
+   "open": 0.25
+  }
+ }
+]

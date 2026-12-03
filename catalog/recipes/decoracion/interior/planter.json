@@ -1,0 +1,742 @@
+{
+ "id": "deco.planter",
+ "label_es": "Maceta con planta",
+ "tags": [
+  "maceta",
+  "planta",
+  "jardín"
+ ],
+ "params": [
+  {
+   "id": "pot",
+   "label_es": "Maceta",
+   "type": "enum",
+   "options": [
+    {
+     "id": "round",
+     "label_es": "Redonda"
+    },
+    {
+     "id": "tall",
+     "label_es": "Alta"
+    },
+    {
+     "id": "box",
+     "label_es": "Jardinera"
+    },
+    {
+     "id": "bowl",
+     "label_es": "Cuenco ancho"
+    }
+   ],
+   "default": "round",
+   "group": "forma"
+  },
+  {
+   "id": "plant",
+   "label_es": "Planta",
+   "type": "enum",
+   "options": [
+    {
+     "id": "leafy",
+     "label_es": "Follaje"
+    },
+    {
+     "id": "flower",
+     "label_es": "Flores"
+    },
+    {
+     "id": "cactus",
+     "label_es": "Cactus"
+    },
+    {
+     "id": "sapling",
+     "label_es": "Arbolito"
+    },
+    {
+     "id": "herb",
+     "label_es": "Hierbas"
+    },
+    {
+     "id": "bamboo",
+     "label_es": "Bambú"
+    }
+   ],
+   "default": "leafy",
+   "group": "forma"
+  },
+  {
+   "id": "leaf",
+   "label_es": "Hoja",
+   "type": "enum",
+   "options_family": "leaf",
+   "default": "leaf_green",
+   "group": "color"
+  },
+  {
+   "id": "bloom",
+   "label_es": "Flor",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "pottery",
+   "label_es": "Barro",
+   "type": "enum",
+   "options": [
+    {
+     "id": "leather",
+     "label_es": "Barro"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ocre"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ],
+   "default": "leather",
+   "group": "material"
+  },
+  {
+   "id": "size",
+   "label_es": "Tamaño de la planta",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "ph": "pot=='round' ? 0.14 : (pot=='tall' ? 0.22 : (pot=='box' ? 0.14 : 0.09))"
+ },
+ "bones": {
+  "root": {},
+  "plant": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "r_pot",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "pot",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.14,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.1,
+   "if": "pot=='round'"
+  },
+  {
+   "id": "r_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "pot2",
+   "from": [
+    0,
+    0.13,
+    0
+   ],
+   "to": [
+    0,
+    0.16,
+    0
+   ],
+   "radius": 0.108,
+   "if": "pot=='round'"
+  },
+  {
+   "id": "t_pot",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "pot",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.22,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.085,
+   "if": "pot=='tall'"
+  },
+  {
+   "id": "t_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "pot2",
+   "from": [
+    0,
+    0.21,
+    0
+   ],
+   "to": [
+    0,
+    0.235,
+    0
+   ],
+   "radius": 0.09,
+   "if": "pot=='tall'"
+  },
+  {
+   "id": "b_pot",
+   "bone": "root",
+   "shape": "box",
+   "material": "pot",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.2,
+    0.07,
+    0.07
+   ],
+   "if": "pot=='box'"
+  },
+  {
+   "id": "b_rim",
+   "bone": "root",
+   "shape": "box",
+   "material": "pot2",
+   "pos": [
+    0,
+    0.145,
+    0
+   ],
+   "size": [
+    0.205,
+    0.01,
+    0.075
+   ],
+   "if": "pot=='box'"
+  },
+  {
+   "id": "w_pot",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "pot",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.09,
+    0
+   ],
+   "radius": 0.08,
+   "radius2": 0.14,
+   "if": "pot=='bowl'"
+  },
+  {
+   "id": "w_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "pot2",
+   "from": [
+    0,
+    0.08,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.145,
+   "if": "pot=='bowl'"
+  },
+  {
+   "id": "soil",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "soil",
+   "from": [
+    0,
+    "ph-0.01",
+    0
+   ],
+   "to": [
+    0,
+    "ph+0.003",
+    0
+   ],
+   "radius": 0.085,
+   "if": "pot!='box'"
+  },
+  {
+   "id": "soil_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "soil",
+   "pos": [
+    0,
+    "ph-0.01",
+    0
+   ],
+   "size": [
+    0.19,
+    0.006,
+    0.062
+   ],
+   "if": "pot=='box'"
+  },
+  {
+   "id": "leaf_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    "0.06*size*cos(k*72)",
+    "ph+0.07*size+0.03*(k%2)",
+    "0.06*size*sin(k*72)"
+   ],
+   "size": [
+    "0.05*size",
+    "0.09*size",
+    "0.05*size"
+   ],
+   "repeat": 6,
+   "as": "k",
+   "if": "plant=='leafy'",
+   "jitter": {
+    "pos": 0.01
+   }
+  },
+  {
+   "id": "leaf_c",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    0,
+    "ph+0.11*size",
+    0
+   ],
+   "size": [
+    "0.05*size",
+    "0.1*size",
+    "0.05*size"
+   ],
+   "if": "plant=='leafy'"
+  },
+  {
+   "id": "stem_{k}",
+   "bone": "plant",
+   "shape": "capsule",
+   "material": "leaf",
+   "from": [
+    "0.05*size*cos(k*72)",
+    "ph",
+    "0.05*size*sin(k*72)"
+   ],
+   "to": [
+    "0.06*size*cos(k*72)",
+    "ph+0.13*size+0.03*(k%2)",
+    "0.06*size*sin(k*72)"
+   ],
+   "radius": 0.006,
+   "repeat": 5,
+   "as": "k",
+   "if": "plant=='flower'"
+  },
+  {
+   "id": "bloom_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "bloom",
+   "pos": [
+    "0.06*size*cos(k*72)",
+    "ph+0.15*size+0.03*(k%2)",
+    "0.06*size*sin(k*72)"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "plant=='flower'"
+  },
+  {
+   "id": "bloom_c_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    "0.06*size*cos(k*72)",
+    "ph+0.15*size+0.03*(k%2)+0.012",
+    "0.06*size*sin(k*72)"
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.012
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "plant=='flower' && px>=32"
+  },
+  {
+   "id": "flower_leaf_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    "0.07*cos(k*120+20)",
+    "ph+0.03",
+    "0.07*sin(k*120+20)"
+   ],
+   "size": [
+    0.035,
+    0.03,
+    0.035
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "plant=='flower'"
+  },
+  {
+   "id": "cac",
+   "bone": "plant",
+   "shape": "cylinder",
+   "material": "leaf",
+   "from": [
+    0,
+    "ph",
+    "0"
+   ],
+   "to": [
+    0,
+    "ph+0.22*size",
+    0
+   ],
+   "radius": 0.04,
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "cac_top",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    0,
+    "ph+0.22*size",
+    0
+   ],
+   "size": [
+    0.04,
+    0.025,
+    0.04
+   ],
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "cac_arm",
+   "bone": "plant",
+   "shape": "capsule",
+   "material": "leaf",
+   "from": [
+    0.035,
+    "ph+0.1*size",
+    0
+   ],
+   "to": [
+    0.09,
+    "ph+0.12*size",
+    0
+   ],
+   "radius": 0.022,
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "cac_arm_u",
+   "bone": "plant",
+   "shape": "capsule",
+   "material": "leaf",
+   "from": [
+    0.09,
+    "ph+0.12*size",
+    0
+   ],
+   "to": [
+    0.09,
+    "ph+0.2*size",
+    0
+   ],
+   "radius": 0.022,
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "cac_arm2",
+   "bone": "plant",
+   "shape": "capsule",
+   "material": "leaf",
+   "from": [
+    -0.035,
+    "ph+0.07*size",
+    0
+   ],
+   "to": [
+    -0.075,
+    "ph+0.09*size",
+    0
+   ],
+   "radius": 0.02,
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "cac_arm2u",
+   "bone": "plant",
+   "shape": "capsule",
+   "material": "leaf",
+   "from": [
+    -0.075,
+    "ph+0.09*size",
+    0
+   ],
+   "to": [
+    -0.075,
+    "ph+0.15*size",
+    0
+   ],
+   "radius": 0.02,
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "cac_flower",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "bloom",
+   "pos": [
+    0,
+    "ph+0.255*size",
+    0
+   ],
+   "size": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "if": "plant=='cactus'"
+  },
+  {
+   "id": "trunk",
+   "bone": "plant",
+   "shape": "capsule",
+   "material": "bark",
+   "from": [
+    0,
+    "ph",
+    "0"
+   ],
+   "to": [
+    0.01,
+    "ph+0.15*size",
+    0
+   ],
+   "radius": 0.016,
+   "if": "plant=='sapling'"
+  },
+  {
+   "id": "can_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    "0.06*size*cos(k*120)",
+    "ph+0.17*size+0.03*(k%2)",
+    "0.06*size*sin(k*120)"
+   ],
+   "size": [
+    "0.07*size",
+    "0.055*size",
+    "0.07*size"
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "plant=='sapling'"
+  },
+  {
+   "id": "can_top",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    0.01,
+    "ph+0.24*size",
+    0
+   ],
+   "size": [
+    "0.06*size",
+    "0.05*size",
+    "0.06*size"
+   ],
+   "if": "plant=='sapling'"
+  },
+  {
+   "id": "herb_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    "0.05*size*cos(k*51)",
+    "ph+0.03+0.012*(k%3)",
+    "0.05*size*sin(k*51)"
+   ],
+   "size": [
+    "0.03*size",
+    "0.035*size",
+    "0.03*size"
+   ],
+   "repeat": 7,
+   "as": "k",
+   "if": "plant=='herb'",
+   "jitter": {
+    "pos": 0.01
+   }
+  },
+  {
+   "id": "bamboo_{k}",
+   "bone": "plant",
+   "shape": "cylinder",
+   "material": "leaf",
+   "from": [
+    "0.05*cos(k*72)",
+    "ph",
+    "0.05*sin(k*72)"
+   ],
+   "to": [
+    "0.05*cos(k*72)",
+    "ph+(0.2+0.06*(k%3))*size",
+    "0.05*sin(k*72)"
+   ],
+   "radius": 0.014,
+   "repeat": 5,
+   "as": "k",
+   "if": "plant=='bamboo'"
+  },
+  {
+   "id": "node_{k}",
+   "bone": "plant",
+   "shape": "cylinder",
+   "material": "leaf2",
+   "from": [
+    "0.05*cos(k*72)",
+    "ph+0.1*size",
+    "0.05*sin(k*72)"
+   ],
+   "to": [
+    "0.05*cos(k*72)",
+    "ph+0.112*size",
+    "0.05*sin(k*72)"
+   ],
+   "radius": 0.017,
+   "repeat": 5,
+   "as": "k",
+   "if": "plant=='bamboo' && px>=32"
+  },
+  {
+   "id": "bam_leaf_{k}",
+   "bone": "plant",
+   "shape": "ellipsoid",
+   "material": "leaf",
+   "pos": [
+    "0.05*cos(k*72)",
+    "ph+(0.22+0.06*(k%3))*size",
+    "0.05*sin(k*72)"
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.03
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "plant=='bamboo'"
+  }
+ ],
+ "materials": {
+  "pot": {
+   "ramp": "$pottery"
+  },
+  "pot2": {
+   "ramp": "$pottery"
+  },
+  "soil": {
+   "ramp": [
+    "#2e2018",
+    "#44301f",
+    "#5e432a",
+    "#7a5838"
+   ]
+  },
+  "leaf": {
+   "ramp": "$leaf"
+  },
+  "leaf2": {
+   "ramp": "leaf_dark"
+  },
+  "bloom": {
+   "ramp": "$bloom"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "bark": {
+   "ramp": "bark"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "plant"
+    ],
+    "amp": 2.5,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/interior"
+}

@@ -1,0 +1,209 @@
+{
+ "id": "weapon.boomerang",
+ "label_es": "Bumerán",
+ "category": "armas/distancia",
+ "tags": [
+  "arma"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "spread",
+   "label_es": "Apertura",
+   "type": "float",
+   "default": 35,
+   "group": "forma",
+   "min": 15,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "id": "band",
+   "label_es": "Banda de color",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  },
+  {
+   "id": "bandc",
+   "label_es": "Banda",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "gold",
+     "label_es": "Dorada"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "spinner": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "armA",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "0.2*size*cos(spread)",
+    "0.2*size*sin(spread)",
+    0
+   ],
+   "radius": "0.03",
+   "material": "woodm",
+   "bone": "spinner"
+  },
+  {
+   "id": "armB",
+   "shape": "capsule",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    "-0.2*size*cos(spread)",
+    "0.2*size*sin(spread)",
+    0
+   ],
+   "radius": "0.03",
+   "material": "woodm",
+   "bone": "spinner"
+  },
+  {
+   "id": "band",
+   "shape": "box",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.05
+   ],
+   "material": "bandm",
+   "if": "band",
+   "bone": "spinner"
+  },
+  {
+   "id": "knob",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    -0.005,
+    0
+   ],
+   "size": [
+    0.05,
+    0.04,
+    0.04
+   ],
+   "material": "woodm",
+   "bone": "spinner"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  },
+  "bandm": {
+   "ramp": "$bandc"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "fly",
+   "animator": "spin",
+   "params": {
+    "bones": [
+     "spinner"
+    ],
+    "axis": "z",
+    "degrees": 360
+   }
+  }
+ ]
+}

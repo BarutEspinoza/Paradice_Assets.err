@@ -1,0 +1,137 @@
+[
+ {
+  "id": "cnt_chest_wood",
+  "recipe": "container.chest",
+  "label_es": "Cofre de madera",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.15,
+   "height": 0.1,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "cnt_chest_gold",
+  "recipe": "container.chest",
+  "label_es": "Cofre con herrajes dorados",
+  "tags": [],
+  "params": {
+   "metal": "gold",
+   "wood": "wood_light",
+   "width": 1.2
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "cnt_chest_iron",
+  "recipe": "container.chest",
+  "label_es": "Cofre reforzado de hierro",
+  "tags": [],
+  "params": {
+   "metal": "iron",
+   "width": 1.1,
+   "height": 1.2,
+   "feet": true
+  },
+  "variation": {
+   "width": 0.1,
+   "height": 0.1
+  }
+ },
+ {
+  "id": "cnt_chest_pirate",
+  "recipe": "container.chest",
+  "label_es": "Cofre pirata abombado",
+  "tags": [],
+  "params": {
+   "lid": "domed",
+   "metal": "bronze",
+   "feet": true,
+   "wood": "bark"
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "cnt_chest_treasure",
+  "recipe": "container.chest",
+  "label_es": "Cofre del tesoro rebosante",
+  "tags": [],
+  "params": {
+   "lid": "domed",
+   "gold": true,
+   "ajar": 55,
+   "metal": "gold",
+   "width": 1.2
+  },
+  "variation": {
+   "ajar": 8
+  }
+ },
+ {
+  "id": "cnt_coffer_small",
+  "recipe": "container.chest",
+  "label_es": "Arqueta pequeña",
+  "tags": [],
+  "params": {
+   "lid": "domed",
+   "width": 0.65,
+   "height": 0.75,
+   "metal": "metal"
+  },
+  "variation": {
+   "width": 0.05,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "cnt_trunk_big",
+  "recipe": "container.chest",
+  "label_es": "Baúl grande de viaje",
+  "tags": [],
+  "params": {
+   "width": 1.55,
+   "height": 1.3,
+   "wood": "bark",
+   "metal": "iron",
+   "lock": true
+  },
+  "variation": {
+   "width": 0.05
+  }
+ },
+ {
+  "id": "cnt_chest_old",
+  "recipe": "container.chest",
+  "label_es": "Cofre viejo y musgoso",
+  "tags": [],
+  "params": {
+   "age": 0.7,
+   "moss": 0.12,
+   "dirt": 0.4,
+   "cracks": 0.4,
+   "damage": 0.3,
+   "lock": false
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "cnt_chest_open",
+  "recipe": "container.chest",
+  "label_es": "Cofre abierto y vacío",
+  "tags": [],
+  "params": {
+   "ajar": 100,
+   "wood": "wood_light"
+  },
+  "variation": {
+   "ajar": 5
+  }
+ }
+]

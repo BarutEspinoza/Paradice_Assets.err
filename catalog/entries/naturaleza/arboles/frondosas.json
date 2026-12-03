@@ -1,0 +1,705 @@
+[
+ {
+  "id": "nat_oak",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble",
+  "tags": [
+   "roble"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_old",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble viejo con musgo",
+  "tags": [
+   "roble",
+   "viejo"
+  ],
+  "params": {
+   "height": 1.1,
+   "trunk_width": 1.5,
+   "canopy": 1.25,
+   "lobes": 7,
+   "leaf": "leaf_dark",
+   "moss": 0.55,
+   "age": 0.4,
+   "hollow": true
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_giant",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble gigante",
+  "tags": [
+   "roble"
+  ],
+  "params": {
+   "height": 1.5,
+   "trunk_width": 1.8,
+   "canopy": 1.45,
+   "lobes": 8
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_young",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble joven",
+  "tags": [
+   "roble",
+   "joven"
+  ],
+  "params": {
+   "height": 0.7,
+   "trunk_width": 0.7,
+   "canopy": 0.7,
+   "lobes": 4
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_winter",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble desnudo (invierno)",
+  "tags": [
+   "roble",
+   "invierno"
+  ],
+  "params": {
+   "bare": true,
+   "height": 1.1,
+   "trunk_width": 1.2
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_snowy",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble nevado",
+  "tags": [
+   "roble",
+   "nieve"
+  ],
+  "params": {
+   "snow": true,
+   "leaf": "leaf_dark",
+   "canopy": 1.1
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_bare_snowy",
+  "recipe": "tree.broadleaf",
+  "label_es": "Árbol desnudo nevado",
+  "tags": [
+   "invierno",
+   "nieve"
+  ],
+  "params": {
+   "bare": true,
+   "snow": true,
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_hollow",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble hueco",
+  "tags": [
+   "roble",
+   "hueco"
+  ],
+  "params": {
+   "hollow": true,
+   "trunk_width": 1.6,
+   "age": 0.5,
+   "cracks": 0.3,
+   "canopy": 0.9
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_ruin",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble en ruinas",
+  "tags": [
+   "viejo",
+   "ruina"
+  ],
+  "params": {
+   "age": 0.9,
+   "cracks": 0.7,
+   "damage": 0.4,
+   "dirt": 0.4,
+   "leaf": "leaf_autumn",
+   "leaf_shade": "leaf_dark",
+   "canopy": 0.8,
+   "hollow": true
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_oak_leaning",
+  "recipe": "tree.broadleaf",
+  "label_es": "Roble inclinado",
+  "tags": [
+   "roble"
+  ],
+  "params": {
+   "lean": 0.9,
+   "height": 1.1,
+   "canopy": 1.1,
+   "crown_flat": 0.9
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_beech",
+  "recipe": "tree.broadleaf",
+  "label_es": "Haya",
+  "tags": [
+   "haya"
+  ],
+  "params": {
+   "height": 1.3,
+   "trunk_width": 1.1,
+   "canopy": 0.95,
+   "crown_flat": 1.3,
+   "lobes": 6,
+   "bark": "pants_grey",
+   "leaf": "leaf_green",
+   "leaf_shade": "leaf_green"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_maple",
+  "recipe": "tree.broadleaf",
+  "label_es": "Arce",
+  "tags": [
+   "arce"
+  ],
+  "params": {
+   "leaf": "leaf_green",
+   "leaf_shade": "cloth_green",
+   "canopy": 1.2,
+   "crown_flat": 0.9,
+   "lobes": 7,
+   "height": 1.0
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_maple_red",
+  "recipe": "tree.broadleaf",
+  "label_es": "Arce rojo",
+  "tags": [
+   "arce",
+   "otoño"
+  ],
+  "params": {
+   "leaf": "cloth_red",
+   "leaf_shade": "leaf_autumn",
+   "canopy": 1.2,
+   "crown_flat": 0.9,
+   "lobes": 7
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_maple_orange",
+  "recipe": "tree.broadleaf",
+  "label_es": "Arce anaranjado",
+  "tags": [
+   "arce",
+   "otoño"
+  ],
+  "params": {
+   "leaf": "leaf_autumn",
+   "leaf_shade": "cloth_red",
+   "canopy": 1.15,
+   "lobes": 6
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_autumn_yellow",
+  "recipe": "tree.broadleaf",
+  "label_es": "Árbol amarillo de otoño",
+  "tags": [
+   "otoño"
+  ],
+  "params": {
+   "leaf": "cloth_ochre",
+   "leaf_shade": "cloth_ochre",
+   "canopy": 1.0
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_autumn_mixed",
+  "recipe": "tree.broadleaf",
+  "label_es": "Árbol de otoño mixto",
+  "tags": [
+   "otoño"
+  ],
+  "params": {
+   "leaf": "cloth_ochre",
+   "leaf_shade": "leaf_autumn",
+   "canopy": 1.1,
+   "lobes": 6
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_autumn_tree",
+  "recipe": "tree.broadleaf",
+  "label_es": "Árbol de otoño",
+  "tags": [
+   "otoño"
+  ],
+  "params": {
+   "leaf": "leaf_autumn",
+   "leaf_shade": "leaf_autumn",
+   "canopy": 1.1
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_poplar",
+  "recipe": "tree.broadleaf",
+  "label_es": "Álamo",
+  "tags": [
+   "álamo"
+  ],
+  "params": {
+   "height": 1.3,
+   "canopy": 0.9,
+   "crown_flat": 1.5,
+   "lobes": 4,
+   "trunk_width": 0.8,
+   "leaf": "leaf_green",
+   "leaf_shade": "cloth_green"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_poplar_tall",
+  "recipe": "tree.broadleaf",
+  "label_es": "Álamo alto",
+  "tags": [
+   "álamo"
+  ],
+  "params": {
+   "height": 1.45,
+   "canopy": 0.8,
+   "crown_flat": 1.5,
+   "lobes": 4,
+   "trunk_width": 0.7,
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_green"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_cherry_blossom",
+  "recipe": "tree.broadleaf",
+  "label_es": "Cerezo en flor",
+  "tags": [
+   "cerezo",
+   "flor"
+  ],
+  "params": {
+   "height": 0.85,
+   "canopy": 1.15,
+   "crown_flat": 0.9,
+   "lobes": 6,
+   "leaf": "pig_pink",
+   "leaf_shade": "pig_pale",
+   "bark": "wood"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_cherry_fruit",
+  "recipe": "tree.broadleaf",
+  "label_es": "Cerezo con fruta",
+  "tags": [
+   "cerezo",
+   "fruta"
+  ],
+  "params": {
+   "height": 0.9,
+   "canopy": 1.0,
+   "leaf": "leaf_green",
+   "leaf_shade": "leaf_dark",
+   "fruit": true,
+   "fruit_color": "cloth_red",
+   "fruit_count": 9
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_apple",
+  "recipe": "tree.broadleaf",
+  "label_es": "Manzano con fruto",
+  "tags": [
+   "manzano",
+   "fruta"
+  ],
+  "params": {
+   "height": 0.8,
+   "canopy": 1.1,
+   "crown_flat": 0.9,
+   "fruit": true,
+   "fruit_color": "cloth_red",
+   "fruit_count": 7
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_apple_old",
+  "recipe": "tree.broadleaf",
+  "label_es": "Manzano viejo",
+  "tags": [
+   "manzano",
+   "viejo"
+  ],
+  "params": {
+   "height": 0.75,
+   "canopy": 0.95,
+   "trunk_width": 1.4,
+   "lean": 0.7,
+   "fruit": true,
+   "fruit_count": 4,
+   "hollow": true,
+   "age": 0.4,
+   "moss": 0.3
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_orange_tree",
+  "recipe": "tree.broadleaf",
+  "label_es": "Naranjo",
+  "tags": [
+   "naranjo",
+   "fruta"
+  ],
+  "params": {
+   "height": 0.75,
+   "canopy": 1.0,
+   "crown_flat": 0.95,
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_green",
+   "fruit": true,
+   "fruit_color": "leaf_autumn",
+   "fruit_count": 8
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_lemon_tree",
+  "recipe": "tree.broadleaf",
+  "label_es": "Limonero",
+  "tags": [
+   "limonero",
+   "fruta"
+  ],
+  "params": {
+   "height": 0.7,
+   "canopy": 0.95,
+   "crown_flat": 0.9,
+   "lobes": 6,
+   "leaf": "leaf_green",
+   "leaf_shade": "cloth_green",
+   "fruit": true,
+   "fruit_color": "cloth_ochre",
+   "fruit_count": 7
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_jacaranda",
+  "recipe": "tree.broadleaf",
+  "label_es": "Jacaranda",
+  "tags": [
+   "jacaranda",
+   "flor"
+  ],
+  "params": {
+   "height": 1.0,
+   "canopy": 1.3,
+   "crown_flat": 0.85,
+   "lobes": 7,
+   "leaf": "cloth_purple",
+   "leaf_shade": "leaf_dark"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_swamp_tree",
+  "recipe": "tree.broadleaf",
+  "label_es": "Árbol de pantano",
+  "tags": [
+   "pantano",
+   "musgo"
+  ],
+  "params": {
+   "height": 0.9,
+   "canopy": 1.1,
+   "leaf": "moss",
+   "leaf_shade": "leaf_dark",
+   "trunk_width": 1.3,
+   "lean": -0.6,
+   "moss": 0.6,
+   "dirt": 0.5,
+   "bark": "wood"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_tree_tall_slim",
+  "recipe": "tree.broadleaf",
+  "label_es": "Árbol alto y esbelto",
+  "tags": [
+   "árbol"
+  ],
+  "params": {
+   "height": 1.6,
+   "canopy": 0.75,
+   "crown_flat": 1.3,
+   "lobes": 4,
+   "trunk_width": 0.7
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.12,
+   "lobes": 1.5,
+   "trunk_width": 0.12,
+   "crown_flat": 0.1,
+   "lean": 0.2,
+   "leaf_shade": 0.1
+  }
+ }
+]

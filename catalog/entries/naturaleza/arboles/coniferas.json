@@ -1,0 +1,229 @@
+[
+ {
+  "id": "nat_pine",
+  "recipe": "tree.conifer",
+  "label_es": "Pino",
+  "tags": [
+   "pino"
+  ],
+  "params": {
+   "tiers": 4,
+   "gap": 0.12
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_pine_tall",
+  "recipe": "tree.conifer",
+  "label_es": "Pino alto",
+  "tags": [
+   "pino"
+  ],
+  "params": {
+   "height": 1.55,
+   "tiers": 3,
+   "gap": 0.3,
+   "width": 0.65,
+   "droop": 0.2
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_pine_sparse",
+  "recipe": "tree.conifer",
+  "label_es": "Pino ralo",
+  "tags": [
+   "pino"
+  ],
+  "params": {
+   "tiers": 3,
+   "gap": 0.25,
+   "width": 0.8,
+   "droop": 0.8,
+   "height": 1.2,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_pine_old_mossy",
+  "recipe": "tree.conifer",
+  "label_es": "Pino viejo con musgo",
+  "tags": [
+   "pino",
+   "viejo"
+  ],
+  "params": {
+   "height": 1.2,
+   "tiers": 4,
+   "gap": 0.2,
+   "moss": 0.5,
+   "age": 0.4,
+   "droop": 0.9,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_fir",
+  "recipe": "tree.conifer",
+  "label_es": "Abeto",
+  "tags": [
+   "abeto"
+  ],
+  "params": {
+   "tiers": 6,
+   "width": 1.1,
+   "height": 1.2,
+   "droop": 0.2
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_fir_snowy",
+  "recipe": "tree.conifer",
+  "label_es": "Abeto nevado",
+  "tags": [
+   "abeto",
+   "nieve"
+  ],
+  "params": {
+   "tiers": 5,
+   "snow": true,
+   "leaf": "leaf_dark",
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_fir_young",
+  "recipe": "tree.conifer",
+  "label_es": "Abeto joven",
+  "tags": [
+   "abeto",
+   "joven"
+  ],
+  "params": {
+   "tiers": 3,
+   "width": 0.7,
+   "height": 0.65
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_spruce",
+  "recipe": "tree.conifer",
+  "label_es": "Pícea",
+  "tags": [
+   "pícea"
+  ],
+  "params": {
+   "tiers": 7,
+   "width": 0.7,
+   "height": 1.5,
+   "droop": 0.9,
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_green"
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_larch_autumn",
+  "recipe": "tree.conifer",
+  "label_es": "Alerce dorado",
+  "tags": [
+   "alerce",
+   "otoño"
+  ],
+  "params": {
+   "tiers": 5,
+   "width": 0.9,
+   "height": 1.2,
+   "leaf": "cloth_ochre",
+   "leaf_shade": "leaf_autumn",
+   "droop": 0.4
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_pine_ruin",
+  "recipe": "tree.conifer",
+  "label_es": "Pino quebrado",
+  "tags": [
+   "pino",
+   "ruina"
+  ],
+  "params": {
+   "tiers": 3,
+   "gap": 0.3,
+   "droop": 0.9,
+   "age": 0.8,
+   "cracks": 0.5,
+   "damage": 0.5,
+   "leaf": "leaf_autumn",
+   "leaf_shade": "leaf_dark",
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ }
+]

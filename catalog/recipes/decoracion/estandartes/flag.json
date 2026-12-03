@@ -1,0 +1,407 @@
+{
+ "id": "deco.flag",
+ "label_es": "Bandera",
+ "tags": [
+  "bandera",
+  "estandarte",
+  "viento"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "flag",
+     "label_es": "Bandera rectangular"
+    },
+    {
+     "id": "pennant",
+     "label_es": "Banderín triangular"
+    },
+    {
+     "id": "swallow",
+     "label_es": "Bandera de cola de golondrina"
+    }
+   ],
+   "default": "flag",
+   "group": "forma"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Color",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "accent",
+   "label_es": "Dibujo",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "pattern",
+   "label_es": "Dibujo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "plain",
+     "label_es": "Lisa"
+    },
+    {
+     "id": "stripe",
+     "label_es": "Franja"
+    },
+    {
+     "id": "cross",
+     "label_es": "Cruz"
+    },
+    {
+     "id": "emblem",
+     "label_es": "Emblema"
+    }
+   ],
+   "default": "plain",
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura del mástil",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "wind",
+   "label_es": "Viento",
+   "type": "float",
+   "min": 0.3,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "pt": "0.55*height",
+  "fl": "style=='pennant' ? 0.1 : 0.1",
+  "fh0": "style=='pennant' ? 0.09 : 0.13",
+  "fh1": "style=='pennant' ? 0.06 : 0.13",
+  "fh2": "style=='pennant' ? 0.025 : (style=='swallow' ? 0.07 : 0.13)"
+ },
+ "bones": {
+  "root": {},
+  "f0": {
+   "parent": "root",
+   "pos": [
+    0.0,
+    "pt-fh0-0.02",
+    0
+   ]
+  },
+  "f1": {
+   "parent": "f0",
+   "pos": [
+    "fl+0.012",
+    0,
+    0
+   ]
+  },
+  "f2": {
+   "parent": "f1",
+   "pos": [
+    "fl",
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "pt",
+    0
+   ],
+   "radius": 0.012
+  },
+  {
+   "id": "knob",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0,
+    "pt+0.012",
+    0
+   ],
+   "size": [
+    0.018,
+    0.018,
+    0.018
+   ]
+  },
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": 0.05
+  },
+  {
+   "id": "f0",
+   "bone": "f0",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    "fl/2+0.012",
+    "0",
+    0
+   ],
+   "size": [
+    "fl/2",
+    "fh0",
+    0.004
+   ]
+  },
+  {
+   "id": "f1",
+   "bone": "f1",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    "fl/2",
+    "0",
+    0
+   ],
+   "size": [
+    "fl/2",
+    "fh1",
+    0.004
+   ]
+  },
+  {
+   "id": "f2",
+   "bone": "f2",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    "fl/2",
+    "0",
+    0
+   ],
+   "size": [
+    "fl/2",
+    "fh2",
+    0.004
+   ]
+  },
+  {
+   "id": "f0_s",
+   "bone": "f0",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    "fl/2+0.012",
+    "0",
+    0.003
+   ],
+   "size": [
+    "fl/2",
+    "fh0*0.3",
+    0.002
+   ],
+   "if": "pattern=='stripe'"
+  },
+  {
+   "id": "f1_s",
+   "bone": "f1",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    "fl/2",
+    "0",
+    0.003
+   ],
+   "size": [
+    "fl/2",
+    "fh1*0.3",
+    0.002
+   ],
+   "if": "pattern=='stripe'"
+  },
+  {
+   "id": "f2_s",
+   "bone": "f2",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    "fl/2",
+    "0",
+    0.003
+   ],
+   "size": [
+    "fl/2",
+    "fh2*0.3",
+    0.002
+   ],
+   "if": "pattern=='stripe'"
+  },
+  {
+   "id": "f0_c",
+   "bone": "f0",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    "fl/2+0.012",
+    "0",
+    0.003
+   ],
+   "size": [
+    0.012,
+    "fh0*0.9",
+    0.002
+   ],
+   "if": "pattern=='cross'"
+  },
+  {
+   "id": "f1_c",
+   "bone": "f1",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    "fl/2",
+    "0",
+    0.003
+   ],
+   "size": [
+    "fl/2",
+    "fh1*0.22",
+    0.002
+   ],
+   "if": "pattern=='cross'"
+  },
+  {
+   "id": "f1_e",
+   "bone": "f1",
+   "shape": "ellipsoid",
+   "material": "accent",
+   "pos": [
+    "fl/2",
+    "0",
+    0.003
+   ],
+   "size": [
+    "fl*0.28",
+    "fh1*0.55",
+    0.002
+   ],
+   "if": "pattern=='emblem'"
+  },
+  {
+   "id": "f1_e2",
+   "bone": "f1",
+   "shape": "ellipsoid",
+   "material": "cloth",
+   "pos": [
+    "fl/2",
+    "0",
+    0.005
+   ],
+   "size": [
+    "fl*0.14",
+    "fh1*0.28",
+    0.002
+   ],
+   "if": "pattern=='emblem'"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "cloth": {
+   "ramp": "$cloth"
+  },
+  "accent": {
+   "ramp": "$accent"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "f0",
+     "f1",
+     "f2"
+    ],
+    "amp": "6*wind",
+    "preset": "gusty",
+    "lag": 0.15
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "decoracion/estandartes"
+}

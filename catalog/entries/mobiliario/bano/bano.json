@@ -1,0 +1,108 @@
+[
+ {
+  "id": "mob_tub_wood",
+  "recipe": "bath.bathtub",
+  "label_es": "Tina de madera",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_tub_clawfoot",
+  "recipe": "bath.bathtub",
+  "label_es": "Bañera con patas de garra",
+  "tags": [],
+  "params": {
+   "style": "clawfoot",
+   "foam": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_tub_modern",
+  "recipe": "bath.bathtub",
+  "label_es": "Bañera moderna",
+  "tags": [],
+  "params": {
+   "style": "modern"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_tub_empty",
+  "recipe": "bath.bathtub",
+  "label_es": "Tina vacía y vieja",
+  "tags": [],
+  "params": {
+   "water": false,
+   "age": 0.6,
+   "moss": 0.1,
+   "dirt": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_basin_pedestal",
+  "recipe": "bath.basin",
+  "label_es": "Lavabo de pedestal",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_basin_stand",
+  "recipe": "bath.basin",
+  "label_es": "Palanganero de madera",
+  "tags": [],
+  "params": {
+   "style": "stand"
+  },
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_basin_trough",
+  "recipe": "bath.basin",
+  "label_es": "Pila de piedra",
+  "tags": [],
+  "params": {
+   "style": "trough"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_toilet_modern",
+  "recipe": "bath.toilet",
+  "label_es": "Inodoro moderno",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_toilet_commode",
+  "recipe": "bath.toilet",
+  "label_es": "Retrete de madera con cubo",
+  "tags": [],
+  "params": {
+   "style": "commode"
+  },
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_toilet_garderobe",
+  "recipe": "bath.toilet",
+  "label_es": "Letrina de piedra",
+  "tags": [],
+  "params": {
+   "style": "garderobe",
+   "moss": 0.1,
+   "age": 0.4
+  },
+  "variation": {}
+ }
+]

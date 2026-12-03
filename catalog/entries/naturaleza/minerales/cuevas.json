@@ -1,0 +1,105 @@
+[
+ {
+  "id": "nat_stalagmite",
+  "recipe": "cave.stalagmite",
+  "label_es": "Estalagmitas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "count": 1.5,
+   "height": 0.2
+  }
+ },
+ {
+  "id": "nat_stalagmite_single",
+  "recipe": "cave.stalagmite",
+  "label_es": "Estalagmita",
+  "tags": [],
+  "params": {
+   "count": 1,
+   "height": 1.4
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2
+  }
+ },
+ {
+  "id": "nat_stalagmite_column",
+  "recipe": "cave.stalagmite",
+  "label_es": "Estalagmitas con columna",
+  "tags": [],
+  "params": {
+   "column": true,
+   "count": 3
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2
+  }
+ },
+ {
+  "id": "nat_stalagmite_mossy",
+  "recipe": "cave.stalagmite",
+  "label_es": "Estalagmitas con musgo",
+  "tags": [],
+  "params": {
+   "stone": "stone",
+   "moss": 0.4,
+   "count": 2,
+   "age": 0.2
+  },
+  "variation": {
+   "count": 1.5,
+   "height": 0.2
+  }
+ },
+ {
+  "id": "nat_fossil_ammonite",
+  "recipe": "fossil.slab",
+  "label_es": "Fósil de amonite",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_fossil_ribs",
+  "recipe": "fossil.slab",
+  "label_es": "Costillar fósil",
+  "tags": [],
+  "params": {
+   "kind": "ribs"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_fossil_skull",
+  "recipe": "fossil.slab",
+  "label_es": "Cráneo fósil",
+  "tags": [],
+  "params": {
+   "kind": "skull",
+   "dig": true
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_fossil_leaf",
+  "recipe": "fossil.slab",
+  "label_es": "Hoja fósil",
+  "tags": [],
+  "params": {
+   "kind": "leaf",
+   "stone": "fur_cream"
+  },
+  "variation": {
+   "size": 0.15
+  }
+ }
+]

@@ -1,0 +1,361 @@
+{
+ "id": "drink.mug",
+ "label_es": "Jarra",
+ "category": "consumibles/bebidas",
+ "tags": [
+  "bebida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "vessel",
+   "label_es": "Recipiente",
+   "type": "enum",
+   "default": "mug",
+   "group": "forma",
+   "options": [
+    {
+     "id": "mug",
+     "label_es": "Jarra de madera"
+    },
+    {
+     "id": "tankard",
+     "label_es": "Tanque de metal"
+    },
+    {
+     "id": "goblet",
+     "label_es": "Copa"
+    }
+   ]
+  },
+  {
+   "id": "liqm",
+   "label_es": "Bebida",
+   "type": "enum",
+   "default": "cloth_ochre",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Cerveza"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Vino"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Leche"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Hidromiel"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Brebaje"
+    }
+   ]
+  },
+  {
+   "id": "vesm",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood_light",
+     "label_es": "Madera"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "metal",
+     "label_es": "Estaño"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  },
+  {
+   "id": "foam",
+   "label_es": "Espuma",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "lid",
+   "label_es": "Tapa",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -30
+ },
+ "parts": [
+  {
+   "id": "mug",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.15*size",
+    0
+   ],
+   "radius": "0.075*size",
+   "material": "vesm",
+   "if": "vessel!='goblet'"
+  },
+  {
+   "id": "liquid",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.13*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.155*size",
+    0
+   ],
+   "radius": "0.068*size",
+   "material": "liqm",
+   "if": "vessel!='goblet'"
+  },
+  {
+   "id": "foam",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.155*size",
+    0
+   ],
+   "size": [
+    "0.072*size",
+    0.025,
+    "0.072*size"
+   ],
+   "material": "white",
+   "if": "foam&&vessel!='goblet'"
+  },
+  {
+   "id": "h1",
+   "shape": "box",
+   "pos": [
+    "0.1*size",
+    "0.12*size",
+    0
+   ],
+   "size": [
+    0.045,
+    0.022,
+    0.02
+   ],
+   "material": "vesm",
+   "if": "vessel!='goblet'"
+  },
+  {
+   "id": "h2",
+   "shape": "box",
+   "pos": [
+    "0.1*size",
+    "0.04*size",
+    0
+   ],
+   "size": [
+    0.045,
+    0.022,
+    0.02
+   ],
+   "material": "vesm",
+   "if": "vessel!='goblet'"
+  },
+  {
+   "id": "h3",
+   "shape": "box",
+   "pos": [
+    "0.12*size",
+    "0.08*size",
+    0
+   ],
+   "size": [
+    0.022,
+    0.1,
+    0.02
+   ],
+   "material": "vesm",
+   "if": "vessel!='goblet'"
+  },
+  {
+   "id": "band",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.05*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.065*size",
+    0
+   ],
+   "radius": "0.078*size",
+   "material": "iron",
+   "if": "vessel=='tankard'"
+  },
+  {
+   "id": "lid",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.15*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.165*size",
+    0
+   ],
+   "radius": "0.076*size",
+   "material": "iron",
+   "if": "vessel=='tankard'&&lid"
+  },
+  {
+   "id": "gfoot",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.015,
+    0
+   ],
+   "radius": 0.06,
+   "material": "vesm",
+   "if": "vessel=='goblet'"
+  },
+  {
+   "id": "gstem",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.014,
+   "material": "vesm",
+   "if": "vessel=='goblet'"
+  },
+  {
+   "id": "gcup",
+   "shape": "frustum",
+   "from": [
+    0,
+    0.09,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.03,
+   "radius2": 0.075,
+   "material": "vesm",
+   "if": "vessel=='goblet'"
+  },
+  {
+   "id": "gliq",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.195,
+    0
+   ],
+   "size": [
+    0.07,
+    0.015,
+    0.07
+   ],
+   "material": "liqm",
+   "if": "vessel=='goblet'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "liqm": {
+   "ramp": "$liqm"
+  },
+  "vesm": {
+   "ramp": "$vesm"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

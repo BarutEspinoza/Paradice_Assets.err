@@ -1,0 +1,524 @@
+{
+ "id": "weapon.wand",
+ "label_es": "Varita",
+ "category": "armas/magia",
+ "tags": [
+  "arma",
+  "magia"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "tip",
+   "label_es": "Punta",
+   "type": "enum",
+   "default": "crystal",
+   "group": "forma",
+   "options": [
+    {
+     "id": "crystal",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "star",
+     "label_es": "Estrella"
+    },
+    {
+     "id": "pearl",
+     "label_es": "Perla"
+    },
+    {
+     "id": "spike",
+     "label_es": "Aguja"
+    }
+   ]
+  },
+  {
+   "id": "spiral",
+   "label_es": "Espiral dorada",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "gemc",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "glass",
+   "group": "material",
+   "options": [
+    {
+     "id": "glass",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Esmeralda"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Amatista"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Ámbar"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "label_es": "Agarre",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Verde azulado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Herrajes",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "Lw": "0.2*length"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "rod",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Lw",
+    0
+   ],
+   "to": [
+    0,
+    "Lw",
+    0
+   ],
+   "radius": 0.016,
+   "material": "woodm",
+   "bone": "it"
+  },
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Lw",
+    0
+   ],
+   "to": [
+    0,
+    "-Lw*0.3",
+    0
+   ],
+   "radius": 0.024,
+   "material": "wrap",
+   "bone": "it"
+  },
+  {
+   "id": "cap",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-Lw-0.01",
+    0
+   ],
+   "size": [
+    0.026,
+    0.02,
+    0.026
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "band",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "Lw*0.2",
+    0
+   ],
+   "to": [
+    0,
+    "Lw*0.3",
+    0
+   ],
+   "radius": 0.02,
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Lw+0.04",
+    0
+   ],
+   "size": [
+    0.03,
+    0.07,
+    0.03
+   ],
+   "material": "gem",
+   "if": "tip=='crystal'",
+   "bone": "gem"
+  },
+  {
+   "id": "star",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Lw+0.05",
+    0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.014
+   ],
+   "material": "gem",
+   "if": "tip=='star'",
+   "bone": "gem"
+  },
+  {
+   "id": "star2",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Lw+0.05",
+    0
+   ],
+   "size": [
+    0.014,
+    0.07,
+    0.07
+   ],
+   "material": "gem",
+   "if": "tip=='star'&&false",
+   "bone": "gem"
+  },
+  {
+   "id": "star3",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Lw+0.05",
+    0
+   ],
+   "size": [
+    0.085,
+    0.03,
+    0.014
+   ],
+   "material": "gem",
+   "if": "tip=='star'",
+   "bone": "gem"
+  },
+  {
+   "id": "pearl",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Lw+0.03",
+    0
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "material": "gem",
+   "if": "tip=='pearl'",
+   "bone": "gem"
+  },
+  {
+   "id": "spike",
+   "shape": "cone",
+   "from": [
+    0,
+    "Lw",
+    0
+   ],
+   "to": [
+    0,
+    "Lw+0.07",
+    0
+   ],
+   "radius": 0.016,
+   "material": "trim",
+   "if": "tip=='pearl'||tip=='spike'",
+   "bone": "it"
+  },
+  {
+   "id": "sp0",
+   "shape": "box",
+   "pos": [
+    "0.012*cos(0)",
+    "Lw*(-0.6+0*0.25)",
+    "0.012*sin(0)"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "material": "gold",
+   "if": "spiral&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "sp1",
+   "shape": "box",
+   "pos": [
+    "0.012*cos(60)",
+    "Lw*(-0.6+1*0.25)",
+    "0.012*sin(60)"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "material": "gold",
+   "if": "spiral&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "sp2",
+   "shape": "box",
+   "pos": [
+    "0.012*cos(120)",
+    "Lw*(-0.6+2*0.25)",
+    "0.012*sin(120)"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "material": "gold",
+   "if": "spiral&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "sp3",
+   "shape": "box",
+   "pos": [
+    "0.012*cos(180)",
+    "Lw*(-0.6+3*0.25)",
+    "0.012*sin(180)"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "material": "gold",
+   "if": "spiral&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "sp4",
+   "shape": "box",
+   "pos": [
+    "0.012*cos(240)",
+    "Lw*(-0.6+4*0.25)",
+    "0.012*sin(240)"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "material": "gold",
+   "if": "spiral&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "sp5",
+   "shape": "box",
+   "pos": [
+    "0.012*cos(300)",
+    "Lw*(-0.6+5*0.25)",
+    "0.012*sin(300)"
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "material": "gold",
+   "if": "spiral&&px>=32",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$gemc"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "wrap": {
+   "ramp": "$wrap"
+  },
+  "trim": {
+   "ramp": "$trim"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  },
+  "gemc": {
+   "ramp": "$gemc"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

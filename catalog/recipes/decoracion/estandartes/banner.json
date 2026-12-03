@@ -1,0 +1,557 @@
+{
+ "id": "deco.banner",
+ "label_es": "Estandarte y tapiz",
+ "tags": [
+  "estandarte",
+  "tapiz",
+  "pendón"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "banner",
+     "label_es": "Estandarte vertical"
+    },
+    {
+     "id": "standard",
+     "label_es": "Estandarte de guerra"
+    },
+    {
+     "id": "tapestry",
+     "label_es": "Tapiz en bastidor"
+    }
+   ],
+   "default": "banner",
+   "group": "forma"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Color",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "accent",
+   "label_es": "Dibujo",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_ochre",
+   "group": "material"
+  },
+  {
+   "id": "pattern",
+   "label_es": "Dibujo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "plain",
+     "label_es": "Liso"
+    },
+    {
+     "id": "stripe",
+     "label_es": "Franjas"
+    },
+    {
+     "id": "emblem",
+     "label_es": "Emblema"
+    },
+    {
+     "id": "diamond",
+     "label_es": "Rombos"
+    }
+   ],
+   "default": "emblem",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "tails",
+   "label_es": "Colas",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "wind",
+   "label_es": "Viento",
+   "type": "float",
+   "min": 0.3,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "pt": "style=='tapestry' ? 0.5 : (style=='standard' ? 0.5 : 0.55)",
+  "cw": "style=='tapestry' ? 0.1 : (style=='standard' ? 0.1 : 0.07)",
+  "bh0": 0.06,
+  "bh1": 0.06,
+  "bh2": 0.05,
+  "tw": "tails && style!='tapestry' ? 0.6 : 1.0"
+ },
+ "bones": {
+  "root": {},
+  "c0": {
+   "parent": "root",
+   "pos": [
+    0,
+    "pt-0.02",
+    0
+   ]
+  },
+  "c1": {
+   "parent": "c0",
+   "pos": [
+    0,
+    "-bh0*2",
+    0
+   ]
+  },
+  "c2": {
+   "parent": "c1",
+   "pos": [
+    0,
+    "-bh1*2",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "pole_l",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    -0.1,
+    0,
+    0
+   ],
+   "to": [
+    -0.1,
+    "pt",
+    0
+   ],
+   "radius": 0.012,
+   "if": "style!='standard'"
+  },
+  {
+   "id": "pole_r",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0.1,
+    0,
+    0
+   ],
+   "to": [
+    0.1,
+    "pt",
+    0
+   ],
+   "radius": 0.012,
+   "if": "style=='tapestry'"
+  },
+  {
+   "id": "bar",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    -0.13,
+    "pt-0.01",
+    0
+   ],
+   "to": [
+    0.13,
+    "pt-0.01",
+    0
+   ],
+   "radius": 0.01,
+   "if": "style!='standard'"
+  },
+  {
+   "id": "finial",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    -0.1,
+    "pt+0.01",
+    0
+   ],
+   "size": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "if": "style=='banner'"
+  },
+  {
+   "id": "finial_r",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0.1,
+    "pt+0.01",
+    0
+   ],
+   "size": [
+    0.018,
+    0.018,
+    0.018
+   ],
+   "if": "style=='tapestry'"
+  },
+  {
+   "id": "s_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.6,
+    0
+   ],
+   "radius": 0.014,
+   "if": "style=='standard'"
+  },
+  {
+   "id": "s_tip",
+   "bone": "root",
+   "shape": "cone",
+   "material": "iron",
+   "from": [
+    0,
+    0.6,
+    0
+   ],
+   "to": [
+    0,
+    0.68,
+    0
+   ],
+   "radius": 0.02,
+   "if": "style=='standard'"
+  },
+  {
+   "id": "s_bar",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    -0.1,
+    0.5,
+    0
+   ],
+   "to": [
+    0.1,
+    0.5,
+    0
+   ],
+   "radius": 0.009,
+   "if": "style=='standard'"
+  },
+  {
+   "id": "base",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.015,
+    0
+   ],
+   "size": [
+    0.12,
+    0.015,
+    0.05
+   ],
+   "if": "style!='standard'"
+  },
+  {
+   "id": "s_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.03,
+    0
+   ],
+   "radius": 0.05,
+   "if": "style=='standard'"
+  },
+  {
+   "id": "c0",
+   "bone": "c0",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "-bh0",
+    0
+   ],
+   "size": [
+    "cw",
+    "bh0",
+    0.004
+   ]
+  },
+  {
+   "id": "c1",
+   "bone": "c1",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "-bh1",
+    0
+   ],
+   "size": [
+    "cw",
+    "bh1",
+    0.004
+   ]
+  },
+  {
+   "id": "c2",
+   "bone": "c2",
+   "shape": "box",
+   "material": "cloth",
+   "pos": [
+    0,
+    "-bh2",
+    0
+   ],
+   "size": [
+    "cw*tw",
+    "bh2",
+    0.004
+   ]
+  },
+  {
+   "id": "tail",
+   "bone": "c2",
+   "shape": "cone",
+   "material": "cloth",
+   "from": [
+    0,
+    "-bh2*2",
+    0
+   ],
+   "to": [
+    0,
+    "-bh2*2-0.05",
+    0
+   ],
+   "radius": "cw*0.8",
+   "if": "tails && style!='tapestry'"
+  },
+  {
+   "id": "c0_s",
+   "bone": "c0",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    "-bh0",
+    0.003
+   ],
+   "size": [
+    "cw",
+    "bh0*0.28",
+    0.002
+   ],
+   "if": "pattern=='stripe'"
+  },
+  {
+   "id": "c1_s",
+   "bone": "c1",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    "-bh1",
+    0.003
+   ],
+   "size": [
+    "cw",
+    "bh1*0.28",
+    0.002
+   ],
+   "if": "pattern=='stripe'"
+  },
+  {
+   "id": "c2_s",
+   "bone": "c2",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    "-bh2",
+    0.003
+   ],
+   "size": [
+    "cw*tw",
+    "bh2*0.28",
+    0.002
+   ],
+   "if": "pattern=='stripe'"
+  },
+  {
+   "id": "c1_e",
+   "bone": "c1",
+   "shape": "ellipsoid",
+   "material": "accent",
+   "pos": [
+    0,
+    "-bh1",
+    0.003
+   ],
+   "size": [
+    "cw*0.6",
+    "bh1*0.75",
+    0.002
+   ],
+   "if": "pattern=='emblem'"
+  },
+  {
+   "id": "c1_e2",
+   "bone": "c1",
+   "shape": "ellipsoid",
+   "material": "cloth",
+   "pos": [
+    0,
+    "-bh1",
+    0.005
+   ],
+   "size": [
+    "cw*0.3",
+    "bh1*0.4",
+    0.002
+   ],
+   "if": "pattern=='emblem'"
+  },
+  {
+   "id": "c1_d",
+   "bone": "c1",
+   "shape": "box",
+   "material": "accent",
+   "pos": [
+    0,
+    "-bh1",
+    0.003
+   ],
+   "size": [
+    "cw*0.7",
+    "bh1*0.7",
+    0.002
+   ],
+   "rot": [
+    0,
+    0,
+    45
+   ],
+   "if": "pattern=='diamond'"
+  },
+  {
+   "id": "fringe_{k}",
+   "bone": "c2",
+   "shape": "capsule",
+   "material": "gold",
+   "from": [
+    "cw*(k-2.5)*0.4",
+    "-bh2*2-0.0",
+    "0"
+   ],
+   "to": [
+    "cw*(k-2.5)*0.4",
+    "-bh2*2-0.03",
+    "0"
+   ],
+   "radius": 0.005,
+   "repeat": 6,
+   "as": "k",
+   "if": "style=='tapestry'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "cloth": {
+   "ramp": "$cloth"
+  },
+  "accent": {
+   "ramp": "$accent"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "c0",
+     "c1",
+     "c2"
+    ],
+    "amp": "4*wind",
+    "preset": "gentle",
+    "lag": 0.2
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/estandartes"
+}

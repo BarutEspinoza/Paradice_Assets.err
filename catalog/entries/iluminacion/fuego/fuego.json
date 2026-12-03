@@ -1,0 +1,211 @@
+[
+ {
+  "id": "lit_campfire",
+  "recipe": "light.campfire",
+  "label_es": "Fogata de campamento",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "logs": 1.0,
+   "stack": 0.15,
+   "stones": 2
+  }
+ },
+ {
+  "id": "lit_campfire_logs",
+  "recipe": "light.campfire",
+  "label_es": "Fogata de leños sin piedras",
+  "tags": [],
+  "params": {
+   "stones": 0,
+   "logs": 4
+  },
+  "variation": {
+   "logs": 1.0
+  }
+ },
+ {
+  "id": "lit_campfire_pot",
+  "recipe": "light.campfire",
+  "label_es": "Fogata con olla",
+  "tags": [],
+  "params": {
+   "spit": true,
+   "flame_size": 1.2,
+   "logs": 4,
+   "stack": 0.7
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_campfire_teepee",
+  "recipe": "light.campfire",
+  "label_es": "Fogata en tipi",
+  "tags": [],
+  "params": {
+   "logs": 7,
+   "stack": 2.8,
+   "stones": 6,
+   "flame_size": 1.7
+  },
+  "variation": {
+   "logs": 0.5
+  }
+ },
+ {
+  "id": "lit_campfire_ashes",
+  "recipe": "light.campfire",
+  "label_es": "Fogata apagada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "logs": 3,
+   "stack": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_brazier_tripod",
+  "recipe": "light.brazier",
+  "label_es": "Brasero de trípode",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "lit_brazier_pedestal",
+  "recipe": "light.brazier",
+  "label_es": "Brasero de pedestal dorado",
+  "tags": [],
+  "params": {
+   "style": "pedestal",
+   "metal": "gold"
+  },
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "lit_brazier_basket",
+  "recipe": "light.brazier",
+  "label_es": "Cesta de fuego",
+  "tags": [],
+  "params": {
+   "style": "basket",
+   "metal": "iron",
+   "flame_size": 1.5
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_brazier_out",
+  "recipe": "light.brazier",
+  "label_es": "Brasero apagado",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "age": 0.4,
+   "dirt": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_fireplace_stone",
+  "recipe": "light.fireplace",
+  "label_es": "Chimenea de piedra",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "lit_fireplace_hood",
+  "recipe": "light.fireplace",
+  "label_es": "Chimenea con campana",
+  "tags": [],
+  "params": {
+   "hood": true,
+   "masonry": "wood_light",
+   "width": 1.2
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_fireplace_manor",
+  "recipe": "light.fireplace",
+  "label_es": "Gran chimenea señorial",
+  "tags": [],
+  "params": {
+   "width": 1.45,
+   "height": 1.3,
+   "masonry": "stone",
+   "moss": 0.2
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_fireplace_cold",
+  "recipe": "light.fireplace",
+  "label_es": "Chimenea apagada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "dirt": 0.5,
+   "age": 0.4,
+   "cracks": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_bonfire_big",
+  "recipe": "light.bonfire",
+  "label_es": "Hoguera",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "layers": 1,
+   "width": 0.1
+  }
+ },
+ {
+  "id": "lit_bonfire_pyre",
+  "recipe": "light.bonfire",
+  "label_es": "Pira alta",
+  "tags": [],
+  "params": {
+   "layers": 6,
+   "width": 0.8,
+   "stones": false,
+   "flame_size": 2.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_bonfire_signal",
+  "recipe": "light.bonfire",
+  "label_es": "Hoguera de señales",
+  "tags": [],
+  "params": {
+   "layers": 2,
+   "width": 0.7,
+   "flame_size": 2.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "lit_bonfire_burnt",
+  "recipe": "light.bonfire",
+  "label_es": "Restos de hoguera",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "charred": true,
+   "dirt": 0.6,
+   "age": 0.5
+  },
+  "variation": {}
+ }
+]

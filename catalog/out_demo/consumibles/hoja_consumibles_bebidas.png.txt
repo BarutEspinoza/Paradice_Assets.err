@@ -1,0 +1,19 @@
+0	con_mug_ale	Jarra de cerveza
+1	con_mug_tankard	Tanque de peltre
+2	con_mug_wine	Copa de vino
+3	con_mug_milk	Jarra de leche
+4	con_mug_mead	Hidromiel
+5	con_bottle_wine	Botella de vino
+6	con_bottle_white	Botella de vino blanco
+7	con_bottle_rum	Botella de ron
+8	con_bottle_flask	Petaca
+9	con_bottle_clear	Botella de agua
+10	con_bottle_blue	Botella azul
+11	con_barrel_ale	Barril de cerveza
+12	con_barrel_rum	Barril de ron
+13	con_barrel_water	Barrilete de agua
+14	con_barrel_wine	Tonel de vino
+15	con_jug_clay	Cántaro de barro
+16	con_jug_glaze	Jarra esmaltada
+17	con_jug_big	Tinaja grande
+18	con_jug_white	Jarra de leche

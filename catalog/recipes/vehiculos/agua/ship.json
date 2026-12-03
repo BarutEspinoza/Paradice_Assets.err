@@ -1,0 +1,587 @@
+{
+ "id": "vehicle.ship",
+ "label_es": "Barco grande",
+ "tags": [
+  "vehículo",
+  "barco",
+  "drakkar",
+  "galeón"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "longship",
+     "label_es": "Drakkar"
+    },
+    {
+     "id": "galleon",
+     "label_es": "Galeón"
+    },
+    {
+     "id": "sloop",
+     "label_es": "Balandro"
+    }
+   ],
+   "default": "longship",
+   "group": "forma"
+  },
+  {
+   "id": "sail_c",
+   "label_es": "Vela",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "swell",
+   "label_es": "Oleaje",
+   "type": "float",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "hull": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.04,
+    0
+   ]
+  },
+  "mast": {
+   "parent": "hull",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "l_hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    0.11,
+    0.07,
+    0.5
+   ],
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_bow",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0,
+    0.1,
+    0.45
+   ],
+   "to": [
+    0,
+    0.2,
+    0.65
+   ],
+   "radius": 0.04,
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_stern",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0,
+    0.1,
+    -0.45
+   ],
+   "to": [
+    0,
+    0.2,
+    -0.62
+   ],
+   "radius": 0.04,
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_head",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.27,
+    0.66
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_deck",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.095,
+    0.02,
+    0.45
+   ],
+   "if": "style=='longship'"
+  },
+  {
+   "id": "shield_{k}",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "shieldc",
+   "pos": [
+    "0.115*(k%2*2-1)",
+    0.1,
+    "0.1*(floor(k/2)-2)*1.0"
+   ],
+   "size": [
+    0.008,
+    0.035,
+    0.035
+   ],
+   "repeat": 10,
+   "as": "k",
+   "if": "style=='longship' && px>=32"
+  },
+  {
+   "id": "l_mast",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.1,
+    0.0
+   ],
+   "to": [
+    0,
+    0.65,
+    0.0
+   ],
+   "radius": 0.015,
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_yard",
+   "bone": "mast",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.58,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.012,
+    0.012
+   ],
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_sail",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_c",
+   "pos": [
+    0,
+    0.42,
+    0.0
+   ],
+   "size": [
+    0.17,
+    0.14,
+    0.004
+   ],
+   "if": "style=='longship'"
+  },
+  {
+   "id": "l_sail_s",
+   "bone": "mast",
+   "shape": "box",
+   "material": "white",
+   "pos": [
+    0,
+    0.42,
+    0.003
+   ],
+   "size": [
+    0.02,
+    0.14,
+    0.002
+   ],
+   "if": "style=='longship'"
+  },
+  {
+   "id": "g_hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.14,
+    0.12,
+    0.5
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_bow",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0,
+    0.12,
+    0.45
+   ],
+   "to": [
+    0,
+    0.14,
+    0.68
+   ],
+   "radius": 0.06,
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_castle",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.26,
+    -0.32
+   ],
+   "size": [
+    0.12,
+    0.08,
+    0.16
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_fore",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.24,
+    0.34
+   ],
+   "size": [
+    0.1,
+    0.05,
+    0.1
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_deck",
+   "bone": "hull",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.21,
+    0.0
+   ],
+   "size": [
+    0.13,
+    0.006,
+    0.3
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_band",
+   "bone": "hull",
+   "shape": "box",
+   "material": "gold",
+   "pos": [
+    0,
+    0.12,
+    0.0
+   ],
+   "size": [
+    0.142,
+    0.012,
+    0.4
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_mast1",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.2,
+    0.12
+   ],
+   "to": [
+    0,
+    0.82,
+    0.12
+   ],
+   "radius": 0.016,
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_mast2",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.2,
+    -0.12
+   ],
+   "to": [
+    0,
+    0.72,
+    -0.12
+   ],
+   "radius": 0.014,
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_sail1",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_w",
+   "pos": [
+    0,
+    0.58,
+    0.125
+   ],
+   "size": [
+    0.15,
+    0.17,
+    0.004
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "g_sail2",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_c",
+   "pos": [
+    0,
+    0.5,
+    -0.115
+   ],
+   "size": [
+    0.12,
+    0.14,
+    0.004
+   ],
+   "if": "style=='galleon'"
+  },
+  {
+   "id": "s_hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.05,
+    0
+   ],
+   "size": [
+    0.09,
+    0.07,
+    0.34
+   ],
+   "if": "style=='sloop'"
+  },
+  {
+   "id": "s_bow",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0,
+    0.07,
+    0.3
+   ],
+   "to": [
+    0,
+    0.09,
+    0.46
+   ],
+   "radius": 0.05,
+   "if": "style=='sloop'"
+  },
+  {
+   "id": "s_mast",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    0.1,
+    0.04
+   ],
+   "to": [
+    0,
+    0.6,
+    0.04
+   ],
+   "radius": 0.012,
+   "if": "style=='sloop'"
+  },
+  {
+   "id": "s_sail",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_c",
+   "pos": [
+    0,
+    0.36,
+    -0.06
+   ],
+   "size": [
+    0.003,
+    0.2,
+    0.11
+   ],
+   "if": "style=='sloop'"
+  },
+  {
+   "id": "s_jib",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_w",
+   "pos": [
+    0,
+    0.3,
+    0.24
+   ],
+   "size": [
+    0.003,
+    0.13,
+    0.09
+   ],
+   "rot": [
+    16,
+    0,
+    0
+   ],
+   "if": "style=='sloop'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "sail_c": {
+   "ramp": "$sail_c"
+  },
+  "sail_w": {
+   "ramp": "cloth_linen"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "shieldc": {
+   "ramp": "cloth_ochre"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "hull"
+    ],
+    "amp": "0.012*swell",
+    "roll": "2.5*swell",
+    "pitch": "1.5*swell",
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "sail_sway",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "mast"
+    ],
+    "amp": 3,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "vehiculos/agua"
+}

@@ -1,0 +1,307 @@
+{
+ "id": "tool.axe",
+ "label_es": "Hacha de leñador",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del mango",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "blade",
+   "label_es": "Filo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "double",
+   "label_es": "Doble filo",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.3*length",
+  "B": "0.1*blade"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-L",
+    0
+   ],
+   "to": [
+    0,
+    "L",
+    0
+   ],
+   "radius": 0.022,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "box",
+   "pos": [
+    0,
+    "-L+0.03",
+    0
+   ],
+   "size": [
+    0.045,
+    0.1,
+    0.04
+   ],
+   "material": "bind",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "poll",
+   "shape": "box",
+   "pos": [
+    -0.03,
+    "L-0.04",
+    0
+   ],
+   "size": [
+    0.045,
+    0.075,
+    0.05
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "cheek",
+   "shape": "box",
+   "pos": [
+    "B*0.45",
+    "L-0.04",
+    0
+   ],
+   "size": [
+    "B",
+    0.075,
+    0.026
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "bit",
+   "shape": "box",
+   "pos": [
+    "B*0.95",
+    "L-0.04",
+    0
+   ],
+   "size": [
+    0.03,
+    "0.15*blade",
+    0.014
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "bit2",
+   "shape": "box",
+   "pos": [
+    "-0.06-B*0.7",
+    "L-0.04",
+    0
+   ],
+   "size": [
+    0.03,
+    "0.15*blade",
+    0.014
+   ],
+   "material": "hm",
+   "if": "double",
+   "bone": "it"
+  },
+  {
+   "id": "lash",
+   "shape": "box",
+   "pos": [
+    0,
+    "L-0.04",
+    0
+   ],
+   "size": [
+    0.045,
+    0.04,
+    0.06
+   ],
+   "material": "bind",
+   "if": "tier=='wood'||tier=='stone'",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "L+0.03",
+    0
+   ],
+   "size": [
+    0.025,
+    0.037500000000000006,
+    0.025
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

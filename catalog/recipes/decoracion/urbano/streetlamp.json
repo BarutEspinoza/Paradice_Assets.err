@@ -1,0 +1,588 @@
+{
+ "id": "deco.streetlamp",
+ "label_es": "Farola",
+ "tags": [
+  "farola",
+  "luz",
+  "calle"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "victorian",
+     "label_es": "Farola victoriana"
+    },
+    {
+     "id": "modern",
+     "label_es": "Farola moderna"
+    },
+    {
+     "id": "garden",
+     "label_es": "Farol de jardín"
+    },
+    {
+     "id": "lantern_post",
+     "label_es": "Poste con farol colgante"
+    }
+   ],
+   "default": "victorian",
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "lantern": {
+   "parent": "root",
+   "pos": [
+    0.1,
+    "0.5*height",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "v_base",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.06,
+   "radius2": 0.03,
+   "if": "style=='victorian'"
+  },
+  {
+   "id": "v_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    "0.5*height",
+    0
+   ],
+   "radius": 0.018,
+   "if": "style=='victorian'"
+  },
+  {
+   "id": "v_collar",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    "0.5*height-0.02",
+    0
+   ],
+   "to": [
+    0,
+    "0.5*height+0.02",
+    0
+   ],
+   "radius": 0.03,
+   "if": "style=='victorian'"
+  },
+  {
+   "id": "v_glass",
+   "bone": "root",
+   "shape": "box",
+   "material": "warm",
+   "pos": [
+    0,
+    "0.5*height+0.08",
+    0
+   ],
+   "size": [
+    0.05,
+    0.06,
+    0.05
+   ],
+   "if": "style=='victorian' && lit"
+  },
+  {
+   "id": "v_glass2",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    "0.5*height+0.08",
+    0
+   ],
+   "size": [
+    0.05,
+    0.06,
+    0.05
+   ],
+   "if": "style=='victorian' && !lit"
+  },
+  {
+   "id": "v_posts",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.052,
+    "0.5*height+0.08",
+    0.052
+   ],
+   "size": [
+    0.006,
+    0.06,
+    0.006
+   ],
+   "mirror": "xz",
+   "if": "style=='victorian'"
+  },
+  {
+   "id": "v_top",
+   "bone": "root",
+   "shape": "cone",
+   "material": "metal",
+   "from": [
+    0,
+    "0.5*height+0.14",
+    0
+   ],
+   "to": [
+    0,
+    "0.5*height+0.2",
+    0
+   ],
+   "radius": 0.07,
+   "if": "style=='victorian'"
+  },
+  {
+   "id": "v_fin",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    0,
+    "0.5*height+0.205",
+    0
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.012
+   ],
+   "if": "style=='victorian'"
+  },
+  {
+   "id": "m_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.55*height",
+    0
+   ],
+   "radius": 0.014,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.05,
+    0
+   ],
+   "radius": 0.035,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_arm",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    "0.55*height",
+    0
+   ],
+   "to": [
+    0.1,
+    "0.58*height",
+    0
+   ],
+   "radius": 0.012,
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_head",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.11,
+    "0.58*height",
+    0
+   ],
+   "size": [
+    0.05,
+    0.012,
+    0.025
+   ],
+   "if": "style=='modern'"
+  },
+  {
+   "id": "m_light",
+   "bone": "root",
+   "shape": "box",
+   "material": "warm",
+   "pos": [
+    0.11,
+    "0.58*height-0.012",
+    0
+   ],
+   "size": [
+    0.045,
+    0.004,
+    0.02
+   ],
+   "if": "style=='modern' && lit"
+  },
+  {
+   "id": "g_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.22,
+    0
+   ],
+   "radius": 0.012,
+   "if": "style=='garden'"
+  },
+  {
+   "id": "g_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.025,
+    0
+   ],
+   "radius": 0.04,
+   "if": "style=='garden'"
+  },
+  {
+   "id": "g_globe",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "warm",
+   "pos": [
+    0,
+    0.29,
+    0
+   ],
+   "size": [
+    0.055,
+    0.055,
+    0.055
+   ],
+   "if": "style=='garden' && lit"
+  },
+  {
+   "id": "g_globe2",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "glass",
+   "pos": [
+    0,
+    0.29,
+    0
+   ],
+   "size": [
+    0.055,
+    0.055,
+    0.055
+   ],
+   "if": "style=='garden' && !lit"
+  },
+  {
+   "id": "g_hat",
+   "bone": "root",
+   "shape": "cone",
+   "material": "metal",
+   "from": [
+    0,
+    0.33,
+    0
+   ],
+   "to": [
+    0,
+    0.38,
+    0
+   ],
+   "radius": 0.06,
+   "if": "style=='garden'"
+  },
+  {
+   "id": "l_pole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.52*height",
+    0
+   ],
+   "radius": 0.016,
+   "if": "style=='lantern_post'"
+  },
+  {
+   "id": "l_arm",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    "0.5*height",
+    0
+   ],
+   "to": [
+    0.1,
+    "0.5*height",
+    0
+   ],
+   "radius": 0.01,
+   "if": "style=='lantern_post'"
+  },
+  {
+   "id": "l_brace",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    "0.38*height",
+    0
+   ],
+   "to": [
+    0.08,
+    "0.5*height",
+    0
+   ],
+   "radius": 0.008,
+   "if": "style=='lantern_post'"
+  },
+  {
+   "id": "l_chain",
+   "bone": "lantern",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.04,
+    0
+   ],
+   "radius": 0.004,
+   "if": "style=='lantern_post'"
+  },
+  {
+   "id": "l_body",
+   "bone": "lantern",
+   "shape": "box",
+   "material": "warm",
+   "pos": [
+    0,
+    -0.08,
+    0
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.03
+   ],
+   "if": "style=='lantern_post' && lit"
+  },
+  {
+   "id": "l_body2",
+   "bone": "lantern",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    -0.08,
+    0
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.03
+   ],
+   "if": "style=='lantern_post' && !lit"
+  },
+  {
+   "id": "l_top",
+   "bone": "lantern",
+   "shape": "cone",
+   "material": "metal",
+   "from": [
+    0,
+    -0.04,
+    0
+   ],
+   "to": [
+    0,
+    -0.01,
+    0
+   ],
+   "radius": 0.04,
+   "if": "style=='lantern_post'"
+  },
+  {
+   "id": "l_bot",
+   "bone": "lantern",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    -0.125,
+    0
+   ],
+   "size": [
+    0.034,
+    0.006,
+    0.034
+   ],
+   "if": "style=='lantern_post'"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "warm": {
+   "ramp": [
+    "#b8923a",
+    "#e8c25a",
+    "#f6dc86",
+    "#fff2b8"
+   ],
+   "keep": true,
+   "outline": false
+  },
+  "glass": {
+   "ramp": "glass"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "lantern"
+    ],
+    "amp": 0.0,
+    "lean": 2,
+    "shift": [
+     "warm"
+    ],
+    "shift_thr": 0.4
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/urbano"
+}

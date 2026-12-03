@@ -1,0 +1,343 @@
+{
+ "id": "mat.gem",
+ "label_es": "Gema tallada",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "cut",
+   "label_es": "Talla",
+   "type": "enum",
+   "default": "round",
+   "group": "forma",
+   "options": [
+    {
+     "id": "round",
+     "label_es": "Brillante"
+    },
+    {
+     "id": "emerald",
+     "label_es": "Esmeralda"
+    },
+    {
+     "id": "pear",
+     "label_es": "Gota"
+    },
+    {
+     "id": "shard",
+     "label_es": "Punta"
+    },
+    {
+     "id": "cabochon",
+     "label_es": "Cabujón"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Esmeralda"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Amatista"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Topacio"
+    },
+    {
+     "id": "glass",
+     "label_es": "Diamante"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Aguamarina"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "round_t",
+   "shape": "frustum",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.15,
+    0
+   ],
+   "radius": 0.12,
+   "radius2": 0.07,
+   "material": "gm",
+   "if": "cut=='round'"
+  },
+  {
+   "id": "round_b",
+   "shape": "frustum",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.005,
+   "radius2": 0.12,
+   "material": "gm",
+   "if": "cut=='round'"
+  },
+  {
+   "id": "em",
+   "shape": "frustum",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.07,
+   "radius2": 0.125,
+   "material": "gm",
+   "scale": [
+    1.2,
+    0.8
+   ],
+   "if": "cut=='emerald'"
+  },
+  {
+   "id": "emt",
+   "shape": "frustum",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.15,
+    0
+   ],
+   "radius": 0.125,
+   "radius2": 0.08,
+   "material": "gm2",
+   "scale": [
+    1.2,
+    0.8
+   ],
+   "if": "cut=='emerald'"
+  },
+  {
+   "id": "pear",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.08,
+    0.1,
+    0.06
+   ],
+   "material": "gm",
+   "if": "cut=='pear'"
+  },
+  {
+   "id": "peart",
+   "shape": "cone",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.07,
+   "material": "gm",
+   "if": "cut=='pear'"
+  },
+  {
+   "id": "cry",
+   "shape": "cone",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.07,
+   "material": "gm",
+   "if": "cut=='shard'"
+  },
+  {
+   "id": "cryb",
+   "shape": "cylinder",
+   "from": [
+    0,
+    -0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.06,
+    0
+   ],
+   "radius": 0.07,
+   "material": "gm",
+   "if": "cut=='shard'"
+  },
+  {
+   "id": "cab",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.11,
+    0.07,
+    0.09
+   ],
+   "material": "gm",
+   "if": "cut=='cabochon'"
+  },
+  {
+   "id": "cabb",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.12,
+    0.035,
+    0.1
+   ],
+   "material": "gm2",
+   "if": "cut=='cabochon'"
+  },
+  {
+   "id": "hl",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.03,
+    0.15,
+    0.04
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.012
+   ],
+   "material": "white",
+   "if": "px>=32&&cut!='shard'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$gm"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "gm": {
+   "ramp": "$gm"
+  },
+  "gm2": {
+   "ramp": "$gm"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

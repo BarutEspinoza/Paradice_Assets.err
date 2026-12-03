@@ -1,0 +1,321 @@
+{
+ "id": "tool.watering_can",
+ "label_es": "Regadera",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "spout",
+   "label_es": "Largo del pico",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "R": "0.13*size",
+  "H": "0.17*size",
+  "SP": "0.14*spout"
+ },
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -35
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "frustum",
+   "from": [
+    0,
+    "-H",
+    0
+   ],
+   "to": [
+    0,
+    "H",
+    0
+   ],
+   "radius": "R",
+   "radius2": "R*0.92",
+   "material": "hm"
+  },
+  {
+   "id": "rimtop",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "H",
+    0
+   ],
+   "to": [
+    0,
+    "H+0.015",
+    0
+   ],
+   "radius": "R*0.95",
+   "material": "hm"
+  },
+  {
+   "id": "band",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-H*0.2",
+    0
+   ],
+   "to": [
+    0,
+    "-H*0.1",
+    0
+   ],
+   "radius": "R*1.04",
+   "material": "iron",
+   "if": "tier=='wood'"
+  },
+  {
+   "id": "band2",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "H*0.5",
+    0
+   ],
+   "to": [
+    0,
+    "H*0.6",
+    0
+   ],
+   "radius": "R*1.04",
+   "material": "iron",
+   "if": "tier=='wood'"
+  },
+  {
+   "id": "spout",
+   "shape": "cylinder",
+   "from": [
+    "R*0.8",
+    "-H*0.6",
+    0
+   ],
+   "to": [
+    "R+SP",
+    "H*0.9",
+    0
+   ],
+   "radius": 0.028,
+   "material": "hm"
+  },
+  {
+   "id": "rose",
+   "shape": "frustum",
+   "from": [
+    "R+SP",
+    "H*0.9",
+    0
+   ],
+   "to": [
+    "R+SP+0.05",
+    "H*1.0",
+    0
+   ],
+   "radius": 0.03,
+   "radius2": 0.055,
+   "material": "hm"
+  },
+  {
+   "id": "hand",
+   "shape": "box",
+   "pos": [
+    "-R-0.02",
+    "H*0.2",
+    0
+   ],
+   "size": [
+    0.03,
+    "H*1.5",
+    0.035
+   ],
+   "material": "hm"
+  },
+  {
+   "id": "handtop",
+   "shape": "box",
+   "pos": [
+    "-R*0.55",
+    "H+0.02",
+    0
+   ],
+   "size": [
+    "R*0.9",
+    0.03,
+    0.035
+   ],
+   "material": "hm"
+  },
+  {
+   "id": "water",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "H+0.012",
+    0
+   ],
+   "size": [
+    "R*0.8",
+    0.012,
+    "R*0.8"
+   ],
+   "material": "cloth_blue",
+   "if": "false"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "H+0.04",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "cloth_blue": {
+   "ramp": "cloth_blue"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

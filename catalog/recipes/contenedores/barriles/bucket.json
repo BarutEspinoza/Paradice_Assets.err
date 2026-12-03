@@ -1,0 +1,356 @@
+{
+ "id": "container.bucket",
+ "label_es": "Cubo",
+ "tags": [
+  "cubo",
+  "contenedor"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Tipo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Cubo de madera"
+    },
+    {
+     "id": "pail",
+     "label_es": "Lechera"
+    },
+    {
+     "id": "metal",
+     "label_es": "Cubo de metal"
+    }
+   ],
+   "default": "wood",
+   "group": "forma"
+  },
+  {
+   "id": "water",
+   "label_es": "Con agua",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "s": "size"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "w_body",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.16*s",
+    0
+   ],
+   "radius": "0.075*s",
+   "radius2": "0.095*s",
+   "if": "style=='wood'"
+  },
+  {
+   "id": "w_hoop",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "iron",
+   "from": [
+    0,
+    "0.03*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.05*s",
+    0
+   ],
+   "radius": "0.08*s",
+   "radius2": "0.082*s",
+   "if": "style=='wood'"
+  },
+  {
+   "id": "w_hoop2",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "iron",
+   "from": [
+    0,
+    "0.12*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.14*s",
+    0
+   ],
+   "radius": "0.091*s",
+   "radius2": "0.093*s",
+   "if": "style=='wood'"
+  },
+  {
+   "id": "p_body",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "radius": "0.07*s",
+   "radius2": "0.085*s",
+   "if": "style=='pail'"
+  },
+  {
+   "id": "p_neck",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.23*s",
+    0
+   ],
+   "radius": "0.085*s",
+   "radius2": "0.065*s",
+   "if": "style=='pail'"
+  },
+  {
+   "id": "p_spout",
+   "bone": "root",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0.06,
+    "0.22*s",
+    0
+   ],
+   "to": [
+    0.12,
+    "0.25*s",
+    0
+   ],
+   "radius": "0.02*s",
+   "if": "style=='pail'"
+  },
+  {
+   "id": "m_body",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.16*s",
+    0
+   ],
+   "radius": "0.07*s",
+   "radius2": "0.095*s",
+   "if": "style=='metal'"
+  },
+  {
+   "id": "m_rim",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "iron",
+   "from": [
+    0,
+    "0.15*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.165*s",
+    0
+   ],
+   "radius": "0.098*s",
+   "if": "style=='metal'"
+  },
+  {
+   "id": "wat",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    "0.13*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*s",
+    0
+   ],
+   "radius": "0.085*s",
+   "if": "water && style!='pail'"
+  },
+  {
+   "id": "h_l",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    "-0.095*s",
+    "0.15*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.27*s",
+    0
+   ],
+   "radius": 0.009,
+   "if": "style!='pail'"
+  },
+  {
+   "id": "h_r",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    "0.095*s",
+    "0.15*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.27*s",
+    0
+   ],
+   "radius": 0.009,
+   "if": "style!='pail'"
+  },
+  {
+   "id": "p_handle",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    "-0.07*s",
+    "0.2*s",
+    0
+   ],
+   "to": [
+    "-0.07*s",
+    "0.3*s",
+    0
+   ],
+   "radius": 0.01,
+   "if": "style=='pail'"
+  },
+  {
+   "id": "milk",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "white",
+   "from": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.205*s",
+    0
+   ],
+   "radius": "0.06*s",
+   "if": "water && style=='pail'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "water": {
+   "ramp": [
+    "#1e4a7a",
+    "#2e6aa4",
+    "#4a8ec8",
+    "#7ab6e0"
+   ]
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 3,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  }
+ ],
+ "category": "contenedores/barriles"
+}

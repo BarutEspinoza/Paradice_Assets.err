@@ -1,0 +1,462 @@
+{
+ "id": "obj.trophy",
+ "label_es": "Trofeo",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "cup",
+   "group": "forma",
+   "options": [
+    {
+     "id": "cup",
+     "label_es": "Copa"
+    },
+    {
+     "id": "star",
+     "label_es": "Estrella"
+    },
+    {
+     "id": "medal",
+     "label_es": "Medalla"
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "label_es": "Altura",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "handles",
+   "label_es": "Asas",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "tm",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "plinth",
+   "shape": "box",
+   "pos": [
+    0,
+    0.025,
+    0
+   ],
+   "size": [
+    0.2,
+    0.05,
+    0.14
+   ],
+   "material": "wood"
+  },
+  {
+   "id": "plate",
+   "shape": "box",
+   "pos": [
+    0,
+    0.03,
+    0.072
+   ],
+   "size": [
+    0.1,
+    0.03,
+    0.006
+   ],
+   "material": "gold"
+  },
+  {
+   "id": "stem",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.05,
+    0
+   ],
+   "to": [
+    0,
+    "0.14*h",
+    0
+   ],
+   "radius": 0.02,
+   "material": "tm",
+   "if": "kind=='cup'"
+  },
+  {
+   "id": "foot",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.05,
+    0
+   ],
+   "to": [
+    0,
+    0.08,
+    0
+   ],
+   "radius": 0.06,
+   "material": "tm",
+   "if": "kind=='cup'"
+  },
+  {
+   "id": "bowl",
+   "shape": "frustum",
+   "from": [
+    0,
+    "0.13*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.28*h",
+    0
+   ],
+   "radius": 0.045,
+   "radius2": 0.095,
+   "material": "tm",
+   "if": "kind=='cup'"
+  },
+  {
+   "id": "rimc",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.27*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.29*h",
+    0
+   ],
+   "radius": 0.1,
+   "material": "tm",
+   "if": "kind=='cup'"
+  },
+  {
+   "id": "hl_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.095+0.05*cos(-130+260*i/8)",
+    "0.2*h+0.05*sin(-130+260*i/8)",
+    0
+   ],
+   "to": [
+    "0.095+0.05*cos(-130+260*(i+1)/8)",
+    "0.2*h+0.05*sin(-130+260*(i+1)/8)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/8",
+   "material": "tm",
+   "repeat": "8",
+   "as": "i",
+   "if": "kind=='cup'&&handles"
+  },
+  {
+   "id": "hr_{i}",
+   "shape": "capsule",
+   "from": [
+    "-0.095+0.05*cos(-50+260*i/8)",
+    "0.2*h+0.05*sin(-50+260*i/8)",
+    0
+   ],
+   "to": [
+    "-0.095+0.05*cos(-50+260*(i+1)/8)",
+    "0.2*h+0.05*sin(-50+260*(i+1)/8)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/8",
+   "material": "tm",
+   "repeat": "8",
+   "as": "i",
+   "if": "kind=='cup'&&handles"
+  },
+  {
+   "id": "pole",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.05,
+    0
+   ],
+   "to": [
+    0,
+    0.13,
+    0
+   ],
+   "radius": 0.02,
+   "material": "tm",
+   "if": "kind=='star'"
+  },
+  {
+   "id": "star",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.02
+   ],
+   "material": "tm",
+   "bone": "gem",
+   "if": "kind=='star'"
+  },
+  {
+   "id": "star2",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.1,
+    0.03,
+    0.02
+   ],
+   "material": "tm",
+   "if": "kind=='star'",
+   "bone": "gem"
+  },
+  {
+   "id": "star3",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.03,
+    0.1,
+    0.02
+   ],
+   "material": "tm",
+   "if": "kind=='star'",
+   "bone": "gem"
+  },
+  {
+   "id": "starg",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0.014
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.015
+   ],
+   "material": "gm",
+   "if": "kind=='star'",
+   "bone": "gem"
+  },
+  {
+   "id": "medd",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.14,
+    -0.012
+   ],
+   "to": [
+    0,
+    0.14,
+    0.012
+   ],
+   "radius": 0.08,
+   "material": "tm",
+   "if": "kind=='medal'"
+  },
+  {
+   "id": "meddi",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.14,
+    0.01
+   ],
+   "to": [
+    0,
+    0.14,
+    0.018
+   ],
+   "radius": 0.055,
+   "material": "tm2",
+   "if": "kind=='medal'"
+  },
+  {
+   "id": "rib",
+   "shape": "box",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.05,
+    0.1,
+    0.01
+   ],
+   "material": "rbm",
+   "rot": [
+    0,
+    0,
+    10
+   ],
+   "if": "kind=='medal'"
+  },
+  {
+   "id": "rib2",
+   "shape": "box",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.05,
+    0.1,
+    0.01
+   ],
+   "material": "rbm",
+   "rot": [
+    0,
+    0,
+    -10
+   ],
+   "if": "kind=='medal'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$tm"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "tm": {
+   "ramp": "$tm"
+  },
+  "tm2": {
+   "ramp": "beak"
+  },
+  "gm": {
+   "ramp": "$gm"
+  },
+  "rbm": {
+   "ramp": "cloth_red"
+  },
+  "wood": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

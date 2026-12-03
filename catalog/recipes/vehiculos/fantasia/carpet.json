@@ -1,0 +1,294 @@
+{
+ "id": "vehicle.carpet",
+ "label_es": "Alfombra voladora",
+ "tags": [
+  "vehículo",
+  "alfombra",
+  "mágico"
+ ],
+ "params": [
+  {
+   "id": "rug",
+   "label_es": "Tela",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_purple",
+   "group": "material"
+  },
+  {
+   "id": "edge",
+   "label_es": "Borde",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_ochre",
+   "group": "material"
+  },
+  {
+   "id": "rider",
+   "label_es": "Con pasajero",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "float",
+   "label_es": "Flotación",
+   "type": "float",
+   "min": 0.0,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.12,
+    0
+   ]
+  },
+  "fr": {
+   "parent": "body",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "mat",
+   "bone": "body",
+   "shape": "box",
+   "material": "rug",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    0.12,
+    0.008,
+    0.2
+   ],
+   "round": 0.004
+  },
+  {
+   "id": "edge_s",
+   "bone": "body",
+   "shape": "box",
+   "material": "edge",
+   "pos": [
+    0.12,
+    0.002,
+    0
+   ],
+   "size": [
+    0.012,
+    0.008,
+    0.2
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "edge_e",
+   "bone": "body",
+   "shape": "box",
+   "material": "edge",
+   "pos": [
+    0,
+    0.002,
+    0.2
+   ],
+   "size": [
+    0.12,
+    0.008,
+    0.012
+   ],
+   "mirror": "z"
+  },
+  {
+   "id": "pattern",
+   "bone": "body",
+   "shape": "box",
+   "material": "edge",
+   "pos": [
+    0,
+    0.009,
+    0
+   ],
+   "size": [
+    0.07,
+    0.002,
+    0.12
+   ]
+  },
+  {
+   "id": "pattern2",
+   "bone": "body",
+   "shape": "box",
+   "material": "rug",
+   "pos": [
+    0,
+    0.011,
+    0
+   ],
+   "size": [
+    0.04,
+    0.002,
+    0.07
+   ]
+  },
+  {
+   "id": "fringe_{k}",
+   "bone": "fr",
+   "shape": "capsule",
+   "material": "edge",
+   "from": [
+    "-0.1+0.04*k",
+    0.0,
+    0.215
+   ],
+   "to": [
+    "-0.1+0.04*k",
+    -0.005,
+    0.25
+   ],
+   "radius": 0.007,
+   "repeat": 6,
+   "as": "k"
+  },
+  {
+   "id": "fringe_b_{k}",
+   "bone": "fr",
+   "shape": "capsule",
+   "material": "edge",
+   "from": [
+    "-0.1+0.04*k",
+    0.0,
+    -0.215
+   ],
+   "to": [
+    "-0.1+0.04*k",
+    -0.005,
+    -0.25
+   ],
+   "radius": 0.007,
+   "repeat": 6,
+   "as": "k"
+  },
+  {
+   "id": "r_body",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "cloth3",
+   "pos": [
+    0,
+    0.07,
+    -0.02
+   ],
+   "size": [
+    0.04,
+    0.06,
+    0.035
+   ],
+   "if": "rider"
+  },
+  {
+   "id": "r_head",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "skin",
+   "pos": [
+    0,
+    0.15,
+    -0.02
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "if": "rider"
+  },
+  {
+   "id": "turban",
+   "bone": "body",
+   "shape": "cylinder",
+   "material": "white",
+   "from": [
+    0,
+    0.17,
+    -0.02
+   ],
+   "to": [
+    0,
+    0.2,
+    -0.02
+   ],
+   "radius": 0.032,
+   "if": "rider"
+  }
+ ],
+ "materials": {
+  "rug": {
+   "ramp": "$rug"
+  },
+  "edge": {
+   "ramp": "$edge"
+  },
+  "cloth3": {
+   "ramp": "cloth_blue"
+  },
+  "skin": {
+   "ramp": "skin_2"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "fly",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "body"
+    ],
+    "amp": "0.02*float",
+    "roll": 3,
+    "pitch": 2,
+    "freq": 1
+   },
+   "frames": 12,
+   "fps": 8
+  },
+  {
+   "name": "ripple",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "fr"
+    ],
+    "amp": 10,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "shadow": {
+  "rx": 0.12,
+  "rz": 0.2
+ },
+ "category": "vehiculos/fantasia"
+}

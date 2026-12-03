@@ -1,0 +1,329 @@
+{
+ "id": "vehicle.sailboat",
+ "label_es": "Velero",
+ "tags": [
+  "vehículo",
+  "velero",
+  "agua"
+ ],
+ "params": [
+  {
+   "id": "sails",
+   "label_es": "Velas",
+   "type": "int",
+   "min": 1,
+   "max": 3,
+   "step": 1,
+   "default": 2,
+   "group": "forma"
+  },
+  {
+   "id": "sail_c",
+   "label_es": "Vela",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "stripe",
+   "label_es": "Franja",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "flag",
+   "label_es": "Con bandera",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "swell",
+   "label_es": "Oleaje",
+   "type": "float",
+   "min": 0,
+   "max": 2,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "hull": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.04,
+    0
+   ]
+  },
+  "mast": {
+   "parent": "hull",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "flag": {
+   "parent": "mast",
+   "pos": [
+    0,
+    0.52,
+    0.06
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "hull",
+   "bone": "hull",
+   "shape": "ellipsoid",
+   "material": "wood",
+   "pos": [
+    0,
+    0.04,
+    0
+   ],
+   "size": [
+    0.11,
+    0.07,
+    0.36
+   ]
+  },
+  {
+   "id": "bow",
+   "bone": "hull",
+   "shape": "cone",
+   "material": "wood",
+   "from": [
+    0,
+    0.06,
+    0.3
+   ],
+   "to": [
+    0,
+    0.08,
+    0.5
+   ],
+   "radius": 0.06
+  },
+  {
+   "id": "deck",
+   "bone": "hull",
+   "shape": "box",
+   "material": "deckc",
+   "pos": [
+    0,
+    0.1,
+    -0.02
+   ],
+   "size": [
+    0.09,
+    0.006,
+    0.3
+   ]
+  },
+  {
+   "id": "cabin",
+   "bone": "hull",
+   "shape": "box",
+   "material": "deckc",
+   "pos": [
+    0,
+    0.14,
+    -0.14
+   ],
+   "size": [
+    0.06,
+    0.035,
+    0.08
+   ]
+  },
+  {
+   "id": "mast",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0.1,
+    0.06
+   ],
+   "to": [
+    0,
+    0.52,
+    0.06
+   ],
+   "radius": 0.014
+  },
+  {
+   "id": "boom",
+   "bone": "mast",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0,
+    0.2,
+    0.04
+   ],
+   "to": [
+    0,
+    0.2,
+    -0.3
+   ],
+   "radius": 0.009
+  },
+  {
+   "id": "main",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_c",
+   "pos": [
+    0,
+    0.33,
+    -0.1
+   ],
+   "size": [
+    0.004,
+    0.16,
+    0.14
+   ],
+   "rot": [
+    -6,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "jib",
+   "bone": "mast",
+   "shape": "box",
+   "material": "sail_c",
+   "pos": [
+    0,
+    0.3,
+    0.28
+   ],
+   "size": [
+    0.004,
+    0.13,
+    0.12
+   ],
+   "rot": [
+    16,
+    0,
+    0
+   ],
+   "if": "sails>=2"
+  },
+  {
+   "id": "spin",
+   "bone": "mast",
+   "shape": "box",
+   "material": "stripe",
+   "pos": [
+    0,
+    0.42,
+    0.3
+   ],
+   "size": [
+    0.004,
+    0.09,
+    0.08
+   ],
+   "if": "sails>=3"
+  },
+  {
+   "id": "flag_p",
+   "bone": "flag",
+   "shape": "box",
+   "material": "flagc",
+   "pos": [
+    0,
+    0.02,
+    -0.03
+   ],
+   "size": [
+    0.003,
+    0.02,
+    0.05
+   ],
+   "if": "flag"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "deckc": {
+   "ramp": "wood_light"
+  },
+  "sail_c": {
+   "ramp": "$sail_c"
+  },
+  "stripe": {
+   "ramp": "$stripe"
+  },
+  "flagc": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "hull"
+    ],
+    "amp": "0.012*swell",
+    "roll": "3*swell",
+    "pitch": "2*swell",
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  },
+  {
+   "name": "sail_sway",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "mast",
+     "flag"
+    ],
+    "amp": 4,
+    "preset": "gentle"
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "vehiculos/agua"
+}

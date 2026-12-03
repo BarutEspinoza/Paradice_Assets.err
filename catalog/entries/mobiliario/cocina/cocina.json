@@ -1,0 +1,153 @@
+[
+ {
+  "id": "mob_stove_iron",
+  "recipe": "kitchen.stove",
+  "label_es": "Estufa de hierro",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_stove_tiled",
+  "recipe": "kitchen.stove",
+  "label_es": "Estufa de azulejos",
+  "tags": [],
+  "params": {
+   "style": "tiled"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_stove_range",
+  "recipe": "kitchen.stove",
+  "label_es": "Cocina de gas",
+  "tags": [],
+  "params": {
+   "style": "range"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_stove_cold",
+  "recipe": "kitchen.stove",
+  "label_es": "Estufa apagada y oxidada",
+  "tags": [],
+  "params": {
+   "lit": false,
+   "age": 0.6,
+   "dirt": 0.4,
+   "cracks": 0.2
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_oven_brick",
+  "recipe": "kitchen.oven",
+  "label_es": "Horno de ladrillo",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "mob_oven_clay",
+  "recipe": "kitchen.oven",
+  "label_es": "Horno de barro",
+  "tags": [],
+  "params": {
+   "style": "beehive"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_oven_stone",
+  "recipe": "kitchen.oven",
+  "label_es": "Horno de piedra con leña",
+  "tags": [],
+  "params": {
+   "style": "stone"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_sink_cabinet",
+  "recipe": "kitchen.sink",
+  "label_es": "Fregadero con mueble",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_sink_pump",
+  "recipe": "kitchen.sink",
+  "label_es": "Pila con bomba de agua",
+  "tags": [],
+  "params": {
+   "style": "pump"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_sink_steel",
+  "recipe": "kitchen.sink",
+  "label_es": "Fregadero de acero",
+  "tags": [],
+  "params": {
+   "style": "modern",
+   "water": false
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_pantry_tall",
+  "recipe": "kitchen.pantry",
+  "label_es": "Alacena alta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_cupboard",
+  "recipe": "kitchen.pantry",
+  "label_es": "Aparador de cocina",
+  "tags": [],
+  "params": {
+   "style": "cupboard",
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_kitchen_counter",
+  "recipe": "kitchen.pantry",
+  "label_es": "Encimera con ollas",
+  "tags": [],
+  "params": {
+   "style": "counter"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_fridge_modern",
+  "recipe": "kitchen.fridge",
+  "label_es": "Frigorífico moderno",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "mob_icebox",
+  "recipe": "kitchen.fridge",
+  "label_es": "Nevera de hielo",
+  "tags": [],
+  "params": {
+   "style": "icebox"
+  },
+  "variation": {}
+ }
+]

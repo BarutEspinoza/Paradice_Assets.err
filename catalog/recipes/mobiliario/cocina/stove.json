@@ -1,0 +1,556 @@
+{
+ "id": "kitchen.stove",
+ "label_es": "Estufa y cocina",
+ "tags": [
+  "cocina",
+  "estufa",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Estufa de hierro"
+    },
+    {
+     "id": "tiled",
+     "label_es": "Estufa de azulejos"
+    },
+    {
+     "id": "range",
+     "label_es": "Cocina de gas moderna"
+    }
+   ],
+   "default": "iron",
+   "group": "forma"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "pipe",
+   "label_es": "Con chimenea",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "metal",
+   "label_es": "Metal",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "fire": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.14,
+    0.1
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "i_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    0.1,
+    0.13,
+    0.09
+   ],
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.09,
+    0.0,
+    0.08
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.012
+   ],
+   "mirror": "xz",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_plate",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ink",
+   "from": [
+    0.04,
+    0.28,
+    0.0
+   ],
+   "to": [
+    0.04,
+    0.295,
+    0.0
+   ],
+   "radius": 0.04,
+   "mirror": "x",
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.14,
+    0.092
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.006
+   ],
+   "if": "style=='iron'"
+  },
+  {
+   "id": "i_pipe",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.28,
+    -0.06
+   ],
+   "to": [
+    0,
+    0.5,
+    -0.06
+   ],
+   "radius": 0.022,
+   "if": "style=='iron' && pipe"
+  },
+  {
+   "id": "i_pipe2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    0,
+    0.48,
+    -0.06
+   ],
+   "to": [
+    0,
+    0.53,
+    -0.06
+   ],
+   "radius": 0.03,
+   "if": "style=='iron' && pipe"
+  },
+  {
+   "id": "t_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "tile",
+   "pos": [
+    0,
+    0.26,
+    0
+   ],
+   "size": [
+    0.09,
+    0.24,
+    0.09
+   ],
+   "round": 0.008,
+   "if": "style=='tiled'"
+  },
+  {
+   "id": "t_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.1,
+    0.02,
+    0.1
+   ],
+   "if": "style=='tiled'"
+  },
+  {
+   "id": "t_band",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.2,
+    0.091
+   ],
+   "size": [
+    0.09,
+    0.012,
+    0.004
+   ],
+   "if": "style=='tiled'"
+  },
+  {
+   "id": "t_cap",
+   "bone": "root",
+   "shape": "box",
+   "material": "dark",
+   "pos": [
+    0,
+    0.51,
+    0
+   ],
+   "size": [
+    0.1,
+    0.02,
+    0.1
+   ],
+   "if": "style=='tiled'"
+  },
+  {
+   "id": "t_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.1,
+    0.092
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.006
+   ],
+   "if": "style=='tiled'"
+  },
+  {
+   "id": "t_rim",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.1,
+    0.088
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.004
+   ],
+   "if": "style=='tiled'"
+  },
+  {
+   "id": "r_body",
+   "bone": "root",
+   "shape": "box",
+   "material": "white",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    0.12,
+    0.15,
+    0.1
+   ],
+   "if": "style=='range'"
+  },
+  {
+   "id": "r_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "ink",
+   "pos": [
+    0,
+    0.305,
+    0
+   ],
+   "size": [
+    0.125,
+    0.01,
+    0.105
+   ],
+   "if": "style=='range'"
+  },
+  {
+   "id": "r_burner_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    "-0.06+0.12*(k%2)",
+    0.318,
+    "-0.04+0.08*floor(k/2)"
+   ],
+   "to": [
+    "-0.06+0.12*(k%2)",
+    0.325,
+    "-0.04+0.08*floor(k/2)"
+   ],
+   "radius": 0.03,
+   "repeat": 4,
+   "as": "k",
+   "if": "style=='range'"
+  },
+  {
+   "id": "r_door",
+   "bone": "root",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    0.13,
+    0.102
+   ],
+   "size": [
+    0.09,
+    0.08,
+    0.004
+   ],
+   "if": "style=='range'"
+  },
+  {
+   "id": "r_handle",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.215,
+    0.112
+   ],
+   "size": [
+    0.09,
+    0.008,
+    0.008
+   ],
+   "if": "style=='range'"
+  },
+  {
+   "id": "r_knob_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "metal",
+   "pos": [
+    "-0.09+0.045*k",
+    0.26,
+    0.103
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.008
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "style=='range'"
+  },
+  {
+   "id": "r_back",
+   "bone": "root",
+   "shape": "box",
+   "material": "white",
+   "pos": [
+    0,
+    0.37,
+    -0.09
+   ],
+   "size": [
+    0.125,
+    0.05,
+    0.01
+   ],
+   "if": "style=='range'"
+  },
+  {
+   "id": "ig_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    0.14,
+    0.1
+   ],
+   "size": [
+    0.048,
+    0.048,
+    0.012
+   ],
+   "if": "lit && style=='iron'"
+  },
+  {
+   "id": "ig_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    0.13040000000000002,
+    0.10400000000000001
+   ],
+   "size": [
+    0.026399999999999996,
+    0.0288,
+    0.01
+   ],
+   "if": "lit && style=='iron'"
+  },
+  {
+   "id": "tg_o",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    0.1,
+    0.1
+   ],
+   "size": [
+    0.036000000000000004,
+    0.036000000000000004,
+    0.012
+   ],
+   "if": "lit && style=='tiled'"
+  },
+  {
+   "id": "tg_c",
+   "bone": "fire",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    0.09280000000000001,
+    0.10400000000000001
+   ],
+   "size": [
+    0.019799999999999998,
+    0.0216,
+    0.01
+   ],
+   "if": "lit && style=='tiled'"
+  }
+ ],
+ "materials": {
+  "metal": {
+   "ramp": "$metal"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "tile": {
+   "ramp": [
+    "#9aa4b4",
+    "#c4ccd8",
+    "#e2e8ee",
+    "#f6f8fb"
+   ]
+  },
+  "dark": {
+   "ramp": [
+    "#2c323c",
+    "#424a58",
+    "#5c6676",
+    "#7a8698"
+   ]
+  },
+  "white": {
+   "ramp": "white"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "fire"
+    ],
+    "amp": 0.1,
+    "lean": 2,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "mobiliario/cocina"
+}

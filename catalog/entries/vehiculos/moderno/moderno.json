@@ -1,0 +1,231 @@
+[
+ {
+  "id": "veh_bicycle",
+  "recipe": "vehicle.bicycle",
+  "label_es": "Bicicleta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.5
+  }
+ },
+ {
+  "id": "veh_bicycle_basket",
+  "recipe": "vehicle.bicycle",
+  "label_es": "Bicicleta de reparto con cesta",
+  "tags": [],
+  "params": {
+   "style": "cargo",
+   "paint": "cloth_green"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_motorbike",
+  "recipe": "vehicle.motorbike",
+  "label_es": "Motocicleta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "veh_scooter",
+  "recipe": "vehicle.motorbike",
+  "label_es": "Scooter",
+  "tags": [],
+  "params": {
+   "style": "scooter",
+   "paint": "cloth_teal"
+  },
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "veh_chopper",
+  "recipe": "vehicle.motorbike",
+  "label_es": "Chopper",
+  "tags": [],
+  "params": {
+   "style": "chopper",
+   "paint": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_car_compact",
+  "recipe": "vehicle.car",
+  "label_es": "Utilitario",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.5
+  }
+ },
+ {
+  "id": "veh_car_sedan",
+  "recipe": "vehicle.car",
+  "label_es": "Berlina",
+  "tags": [],
+  "params": {
+   "style": "sedan",
+   "paint": "cloth_blue"
+  },
+  "variation": {
+   "paint": 0.5
+  }
+ },
+ {
+  "id": "veh_car_sports",
+  "recipe": "vehicle.car",
+  "label_es": "Deportivo",
+  "tags": [],
+  "params": {
+   "style": "sports",
+   "paint": "cloth_red",
+   "stripe": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_van",
+  "recipe": "vehicle.car",
+  "label_es": "Furgoneta",
+  "tags": [],
+  "params": {
+   "style": "van",
+   "paint": "cloth_linen"
+  },
+  "variation": {
+   "paint": 0.3
+  }
+ },
+ {
+  "id": "veh_taxi",
+  "recipe": "vehicle.car",
+  "label_es": "Taxi",
+  "tags": [],
+  "params": {
+   "style": "taxi",
+   "paint": "cloth_ochre"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_car_wreck",
+  "recipe": "vehicle.car",
+  "label_es": "Coche abandonado",
+  "tags": [],
+  "params": {
+   "style": "sedan",
+   "paint": "cloth_teal",
+   "age": 0.8,
+   "dirt": 0.5,
+   "damage": 0.5,
+   "moss": 0.1
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_pickup",
+  "recipe": "vehicle.pickup",
+  "label_es": "Camioneta",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "veh_pickup_crates",
+  "recipe": "vehicle.pickup",
+  "label_es": "Camioneta con cajas",
+  "tags": [],
+  "params": {
+   "cargo": "crates",
+   "paint": "cloth_red"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_pickup_logs",
+  "recipe": "vehicle.pickup",
+  "label_es": "Camioneta con troncos",
+  "tags": [],
+  "params": {
+   "cargo": "logs",
+   "paint": "cloth_blue",
+   "age": 0.5,
+   "dirt": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_tractor",
+  "recipe": "vehicle.tractor",
+  "label_es": "Tractor",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.3
+  }
+ },
+ {
+  "id": "veh_tractor_old",
+  "recipe": "vehicle.tractor",
+  "label_es": "Tractor antiguo",
+  "tags": [],
+  "params": {
+   "style": "old",
+   "paint": "cloth_red",
+   "age": 0.5,
+   "dirt": 0.3
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_tractor_trailer",
+  "recipe": "vehicle.tractor",
+  "label_es": "Tractor con remolque",
+  "tags": [],
+  "params": {
+   "style": "trailer",
+   "paint": "cloth_blue"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_minibus",
+  "recipe": "vehicle.bus",
+  "label_es": "Microbús",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "paint": 0.4
+  }
+ },
+ {
+  "id": "veh_schoolbus",
+  "recipe": "vehicle.bus",
+  "label_es": "Autobús escolar",
+  "tags": [],
+  "params": {
+   "style": "school",
+   "paint": "cloth_ochre"
+  },
+  "variation": {}
+ },
+ {
+  "id": "veh_citybus",
+  "recipe": "vehicle.bus",
+  "label_es": "Autobús urbano",
+  "tags": [],
+  "params": {
+   "style": "city",
+   "paint": "cloth_blue"
+  },
+  "variation": {}
+ }
+]

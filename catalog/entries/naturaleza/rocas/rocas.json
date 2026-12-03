@@ -1,6 +1,188 @@
 [
-  {"id": "boulder_grey", "recipe": "rock.boulder", "label_es": "Roca gris", "params": {}, "variation": {"size": 0.25, "lumps": 1.5, "flat": 0.15}},
-  {"id": "boulder_mossy", "recipe": "rock.boulder", "label_es": "Roca con musgo", "params": {"size": 1.3, "moss": 0.7, "dirt": 0.3, "age": 0.3}, "variation": {"size": 0.2, "lumps": 1.5}},
-  {"id": "boulder_ruin", "recipe": "rock.boulder", "label_es": "Roca ruinosa", "params": {"size": 1.1, "age": 0.8, "cracks": 0.6, "damage": 0.35, "stone": "wood_light"}, "variation": {"size": 0.15}},
-  {"id": "ore_copper", "recipe": "rock.boulder", "label_es": "Mena de cobre", "params": {"stone": "bronze", "size": 0.8, "lumps": 5}, "variation": {"size": 0.15}}
+ {
+  "id": "nat_rock_grey",
+  "recipe": "rock.boulder",
+  "label_es": "Roca gris",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_small",
+  "recipe": "rock.boulder",
+  "label_es": "Roca pequeña",
+  "tags": [],
+  "params": {
+   "size": 0.6,
+   "lumps": 3
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_big",
+  "recipe": "rock.boulder",
+  "label_es": "Roca grande",
+  "tags": [],
+  "params": {
+   "size": 1.7,
+   "lumps": 6
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_flat",
+  "recipe": "rock.boulder",
+  "label_es": "Roca baja y ancha",
+  "tags": [],
+  "params": {
+   "flat": 0.45,
+   "size": 1.3,
+   "lumps": 5
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_tall",
+  "recipe": "rock.boulder",
+  "label_es": "Roca alta",
+  "tags": [],
+  "params": {
+   "flat": 1.5,
+   "size": 0.9,
+   "lumps": 3
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_angular",
+  "recipe": "rock.boulder",
+  "label_es": "Roca angulosa",
+  "tags": [],
+  "params": {
+   "angular": 1.0,
+   "lumps": 3,
+   "stone": "iron"
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_mossy",
+  "recipe": "rock.boulder",
+  "label_es": "Roca con musgo",
+  "tags": [],
+  "params": {
+   "size": 1.3,
+   "moss": 0.5,
+   "dirt": 0.3,
+   "age": 0.3
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_sandstone",
+  "recipe": "rock.boulder",
+  "label_es": "Roca de arenisca",
+  "tags": [],
+  "params": {
+   "stone": "wood_light",
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_limestone",
+  "recipe": "rock.boulder",
+  "label_es": "Roca caliza",
+  "tags": [],
+  "params": {
+   "stone": "fur_cream",
+   "size": 1.1,
+   "cracks": 0.3
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_slate",
+  "recipe": "rock.boulder",
+  "label_es": "Roca de pizarra",
+  "tags": [],
+  "params": {
+   "stone": "pants_grey",
+   "angular": 0.8,
+   "flat": 0.6
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_snowy",
+  "recipe": "rock.boulder",
+  "label_es": "Roca nevada",
+  "tags": [],
+  "params": {
+   "snow": true
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_ruin",
+  "recipe": "rock.boulder",
+  "label_es": "Roca ruinosa",
+  "tags": [],
+  "params": {
+   "size": 1.1,
+   "age": 0.8,
+   "cracks": 0.6,
+   "damage": 0.35,
+   "stone": "wood_light"
+  },
+  "variation": {
+   "size": 0.25,
+   "lumps": 1.5,
+   "flat": 0.15
+  }
+ }
 ]

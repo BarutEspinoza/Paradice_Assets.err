@@ -1,0 +1,95 @@
+[
+ {
+  "id": "nat_birch",
+  "recipe": "tree.birch",
+  "label_es": "Abedul",
+  "tags": [
+   "abedul"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.1,
+   "lobes": 1.2,
+   "lean": 0.3
+  }
+ },
+ {
+  "id": "nat_birch_young",
+  "recipe": "tree.birch",
+  "label_es": "Abedul joven",
+  "tags": [
+   "abedul"
+  ],
+  "params": {
+   "height": 0.7,
+   "canopy": 0.7,
+   "trunk_width": 0.7,
+   "lobes": 4
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.1,
+   "lobes": 1.2,
+   "lean": 0.3
+  }
+ },
+ {
+  "id": "nat_birch_autumn",
+  "recipe": "tree.birch",
+  "label_es": "Abedul de otoño",
+  "tags": [
+   "abedul",
+   "otoño"
+  ],
+  "params": {
+   "leaf": "cloth_ochre",
+   "leaf_shade": "leaf_autumn"
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.1,
+   "lobes": 1.2,
+   "lean": 0.3
+  }
+ },
+ {
+  "id": "nat_birch_bare",
+  "recipe": "tree.birch",
+  "label_es": "Abedul desnudo",
+  "tags": [
+   "abedul",
+   "invierno"
+  ],
+  "params": {
+   "bare": true,
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.1,
+   "lobes": 1.2,
+   "lean": 0.3
+  }
+ },
+ {
+  "id": "nat_birch_snowy",
+  "recipe": "tree.birch",
+  "label_es": "Abedul nevado",
+  "tags": [
+   "abedul",
+   "nieve"
+  ],
+  "params": {
+   "snow": true,
+   "bare": true,
+   "height": 1.1
+  },
+  "variation": {
+   "height": 0.12,
+   "canopy": 0.1,
+   "lobes": 1.2,
+   "lean": 0.3
+  }
+ }
+]

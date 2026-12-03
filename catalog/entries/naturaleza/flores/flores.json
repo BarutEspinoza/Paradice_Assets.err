@@ -1,0 +1,178 @@
+[
+ {
+  "id": "nat_daisy",
+  "recipe": "plant.flower",
+  "label_es": "Margarita",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_linen",
+   "petals": 11,
+   "center_color": "gold"
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_daisy_pair",
+  "recipe": "plant.flower",
+  "label_es": "Margaritas gemelas",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_linen",
+   "petals": 10,
+   "pair": true
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_poppy",
+  "recipe": "plant.flower",
+  "label_es": "Amapola",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_red",
+   "petals": 5,
+   "center_color": "fur_black",
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_poppy_orange",
+  "recipe": "plant.flower",
+  "label_es": "Amapola de California",
+  "tags": [],
+  "params": {
+   "petal_color": "fur_orange",
+   "petals": 5,
+   "center_color": "cloth_ochre",
+   "height": 0.8,
+   "pair": true
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_cosmos",
+  "recipe": "plant.flower",
+  "label_es": "Cosmos rosa",
+  "tags": [],
+  "params": {
+   "petal_color": "pig_pink",
+   "petals": 8,
+   "petal_len": 1.2
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_violet_flower",
+  "recipe": "plant.flower",
+  "label_es": "Flor violeta",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_purple",
+   "petals": 5,
+   "height": 0.7
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_flower_blue",
+  "recipe": "plant.flower",
+  "label_es": "Flor azul",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_blue",
+   "petals": 5
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_buttercup",
+  "recipe": "plant.flower",
+  "label_es": "Botón de oro",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_ochre",
+   "petals": 5,
+   "petal_len": 0.8,
+   "height": 0.7
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_anemone",
+  "recipe": "plant.flower",
+  "label_es": "Anémona",
+  "tags": [],
+  "params": {
+   "petal_color": "cloth_linen",
+   "petals": 6,
+   "center_color": "fur_black"
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_zinnia",
+  "recipe": "plant.flower",
+  "label_es": "Zinnia anaranjada",
+  "tags": [],
+  "params": {
+   "petal_color": "fur_orange",
+   "petals": 12,
+   "petal_len": 1.1,
+   "center_color": "cloth_ochre"
+  },
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ },
+ {
+  "id": "nat_flower_red",
+  "recipe": "plant.flower",
+  "label_es": "Flor roja",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.2,
+   "petals": 1.5,
+   "petal_color": 0.1
+  }
+ }
+]

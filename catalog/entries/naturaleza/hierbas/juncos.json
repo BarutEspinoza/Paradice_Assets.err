@@ -1,0 +1,72 @@
+[
+ {
+  "id": "nat_reed",
+  "recipe": "herb.reed",
+  "label_es": "Juncos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "stems": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_cattail",
+  "recipe": "herb.reed",
+  "label_es": "Espadañas",
+  "tags": [],
+  "params": {
+   "stems": 8,
+   "height": 1.3
+  },
+  "variation": {
+   "stems": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_reed_water",
+  "recipe": "herb.reed",
+  "label_es": "Juncos en el agua",
+  "tags": [],
+  "params": {
+   "water": true,
+   "cattails": false,
+   "stems": 7
+  },
+  "variation": {
+   "stems": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_cattail_water",
+  "recipe": "herb.reed",
+  "label_es": "Espadañas en el agua",
+  "tags": [],
+  "params": {
+   "water": true,
+   "height": 1.2
+  },
+  "variation": {
+   "stems": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_reed_dry",
+  "recipe": "herb.reed",
+  "label_es": "Juncos secos",
+  "tags": [],
+  "params": {
+   "leaf": "cloth_ochre",
+   "cattails": false,
+   "height": 1.4,
+   "stems": 8
+  },
+  "variation": {
+   "stems": 2,
+   "height": 0.15
+  }
+ }
+]

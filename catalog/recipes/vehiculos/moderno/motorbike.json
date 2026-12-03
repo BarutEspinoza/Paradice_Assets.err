@@ -1,0 +1,560 @@
+{
+ "id": "vehicle.motorbike",
+ "label_es": "Motocicleta",
+ "tags": [
+  "vehículo",
+  "moto"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "street",
+     "label_es": "Moto de calle"
+    },
+    {
+     "id": "scooter",
+     "label_es": "Scooter"
+    },
+    {
+     "id": "chopper",
+     "label_es": "Chopper"
+    }
+   ],
+   "default": "street",
+   "group": "forma"
+  },
+  {
+   "id": "paint",
+   "label_es": "Pintura",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "speed",
+   "label_es": "Velocidad de las ruedas",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "fz": "style=='chopper' ? 0.28 : 0.2"
+ },
+ "bones": {
+  "root": {},
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "wf": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.09,
+    "fz"
+   ]
+  },
+  "wr": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.09,
+    -0.2
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "tank",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "paint",
+   "pos": [
+    0,
+    0.2,
+    0.04
+   ],
+   "size": [
+    0.05,
+    0.04,
+    0.09
+   ],
+   "if": "style!='scooter'"
+  },
+  {
+   "id": "engine",
+   "bone": "body",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0,
+    0.12,
+    -0.0
+   ],
+   "size": [
+    0.045,
+    0.05,
+    0.08
+   ],
+   "if": "style!='scooter'"
+  },
+  {
+   "id": "seat",
+   "bone": "body",
+   "shape": "box",
+   "material": "rubber",
+   "pos": [
+    0,
+    0.22,
+    -0.11
+   ],
+   "size": [
+    0.045,
+    0.015,
+    0.1
+   ],
+   "if": "style=='street'"
+  },
+  {
+   "id": "seat_c",
+   "bone": "body",
+   "shape": "box",
+   "material": "rubber",
+   "pos": [
+    0,
+    0.2,
+    -0.12
+   ],
+   "size": [
+    0.04,
+    0.015,
+    0.1
+   ],
+   "if": "style=='chopper'"
+  },
+  {
+   "id": "fork",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    0.1,
+    "fz"
+   ],
+   "to": [
+    0,
+    0.28,
+    0.12
+   ],
+   "radius": 0.012
+  },
+  {
+   "id": "bar",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    -0.1,
+    "0.3",
+    "0.115"
+   ],
+   "to": [
+    0.1,
+    0.3,
+    0.115
+   ],
+   "radius": 0.01
+  },
+  {
+   "id": "head",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    0.27,
+    0.17
+   ],
+   "size": [
+    0.032,
+    0.032,
+    0.03
+   ],
+   "if": "style!='chopper' || true"
+  },
+  {
+   "id": "exhaust",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0.055,
+    0.11,
+    0.03
+   ],
+   "to": [
+    0.055,
+    0.1,
+    -0.22
+   ],
+   "radius": 0.016,
+   "if": "style!='scooter'"
+  },
+  {
+   "id": "swing",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0.0,
+    0.1,
+    -0.05
+   ],
+   "to": [
+    0.0,
+    0.075,
+    "-0.2"
+   ],
+   "radius": 0.01
+  },
+  {
+   "id": "s_body",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.13,
+    -0.0
+   ],
+   "size": [
+    0.06,
+    0.08,
+    0.2
+   ],
+   "if": "style=='scooter'"
+  },
+  {
+   "id": "s_floor",
+   "bone": "body",
+   "shape": "box",
+   "material": "rubber",
+   "pos": [
+    0,
+    0.09,
+    0.1
+   ],
+   "size": [
+    0.06,
+    0.012,
+    0.07
+   ],
+   "if": "style=='scooter'"
+  },
+  {
+   "id": "s_front",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.2,
+    0.15
+   ],
+   "size": [
+    0.05,
+    0.1,
+    0.03
+   ],
+   "if": "style=='scooter'"
+  },
+  {
+   "id": "s_seat",
+   "bone": "body",
+   "shape": "box",
+   "material": "rubber",
+   "pos": [
+    0,
+    0.23,
+    -0.1
+   ],
+   "size": [
+    0.05,
+    0.02,
+    0.11
+   ],
+   "if": "style=='scooter'"
+  },
+  {
+   "id": "s_rear",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.2,
+    -0.2
+   ],
+   "size": [
+    0.05,
+    0.06,
+    0.04
+   ],
+   "if": "style=='scooter'"
+  },
+  {
+   "id": "sissy",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0,
+    0.22,
+    -0.2
+   ],
+   "to": [
+    0,
+    0.4,
+    -0.24
+   ],
+   "radius": 0.01,
+   "if": "style=='chopper'"
+  },
+  {
+   "id": "wf_tyre",
+   "bone": "wf",
+   "shape": "cylinder",
+   "material": "rubber",
+   "from": [
+    "-(0.016)",
+    0,
+    0
+   ],
+   "to": [
+    0.016,
+    0,
+    0
+   ],
+   "radius": "0.09"
+  },
+  {
+   "id": "wf_hub",
+   "bone": "wf",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    "-(0.016)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.016)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.09)*0.5"
+  },
+  {
+   "id": "wf_x0",
+   "bone": "wf",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.016)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wf_x1",
+   "bone": "wf",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.016)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wr_tyre",
+   "bone": "wr",
+   "shape": "cylinder",
+   "material": "rubber",
+   "from": [
+    "-(0.016)",
+    0,
+    0
+   ],
+   "to": [
+    0.016,
+    0,
+    0
+   ],
+   "radius": "0.09"
+  },
+  {
+   "id": "wr_hub",
+   "bone": "wr",
+   "shape": "cylinder",
+   "material": "metal",
+   "from": [
+    "-(0.016)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.016)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.09)*0.5"
+  },
+  {
+   "id": "wr_x0",
+   "bone": "wr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.016)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wr_x1",
+   "bone": "wr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.016)*1.3",
+    "(0.09)*0.85",
+    "(0.09)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  }
+ ],
+ "materials": {
+  "paint": {
+   "ramp": "$paint"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "rubber": {
+   "ramp": [
+    "#16181c",
+    "#24272e",
+    "#363a44",
+    "#4c515e"
+   ]
+  },
+  "hubd": {
+   "ramp": "iron"
+  },
+  "tyre": {
+   "ramp": [
+    "#16181c",
+    "#24272e",
+    "#363a44",
+    "#4c515e"
+   ]
+  },
+  "hub": {
+   "ramp": "metal"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "drive",
+   "animator": "drive",
+   "params": {
+    "wheels": [
+     "wf",
+     "wr"
+    ],
+    "body": [
+     "body"
+    ],
+    "axis": "x",
+    "degrees": "60*speed",
+    "bob": 0.003,
+    "rock": 0.2,
+    "freq": 2
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "vehiculos/moderno"
+}

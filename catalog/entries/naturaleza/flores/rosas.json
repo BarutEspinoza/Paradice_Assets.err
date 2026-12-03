@@ -1,0 +1,71 @@
+[
+ {
+  "id": "nat_rose_red",
+  "recipe": "flower.rose",
+  "label_es": "Rosa roja",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "blooms": 1
+  }
+ },
+ {
+  "id": "nat_rose_white",
+  "recipe": "flower.rose",
+  "label_es": "Rosa blanca",
+  "tags": [],
+  "params": {
+   "color": "cloth_linen",
+   "blooms": 3
+  },
+  "variation": {
+   "height": 0.15,
+   "blooms": 1
+  }
+ },
+ {
+  "id": "nat_rose_pink",
+  "recipe": "flower.rose",
+  "label_es": "Rosa rosa",
+  "tags": [],
+  "params": {
+   "color": "pig_pink",
+   "blooms": 1
+  },
+  "variation": {
+   "height": 0.15,
+   "blooms": 1
+  }
+ },
+ {
+  "id": "nat_rose_yellow",
+  "recipe": "flower.rose",
+  "label_es": "Rosa amarilla",
+  "tags": [],
+  "params": {
+   "color": "cloth_ochre",
+   "blooms": 4,
+   "buds": false
+  },
+  "variation": {
+   "height": 0.15,
+   "blooms": 1
+  }
+ },
+ {
+  "id": "nat_rose_bush",
+  "recipe": "flower.rose",
+  "label_es": "Rosal alto",
+  "tags": [],
+  "params": {
+   "height": 1.4,
+   "blooms": 4,
+   "color": "cloth_red"
+  },
+  "variation": {
+   "height": 0.15,
+   "blooms": 1
+  }
+ }
+]

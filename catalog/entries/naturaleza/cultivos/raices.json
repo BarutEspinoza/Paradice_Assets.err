@@ -1,0 +1,104 @@
+[
+ {
+  "id": "nat_crop_carrot",
+  "recipe": "crop.root",
+  "label_es": "Zanahoria",
+  "tags": [],
+  "params": {
+   "root": "fur_orange",
+   "shape": "cone"
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_potato",
+  "recipe": "crop.root",
+  "label_es": "Papa",
+  "tags": [],
+  "params": {
+   "root": "leather",
+   "shape": "round",
+   "leafy": 1.3
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_onion",
+  "recipe": "crop.root",
+  "label_es": "Cebolla",
+  "tags": [],
+  "params": {
+   "root": "cloth_linen",
+   "shape": "round",
+   "tufts": 5
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_beet",
+  "recipe": "crop.root",
+  "label_es": "Remolacha",
+  "tags": [],
+  "params": {
+   "root": "cloth_red",
+   "shape": "round",
+   "leafy": 1.2
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_radish",
+  "recipe": "crop.root",
+  "label_es": "Rábano",
+  "tags": [],
+  "params": {
+   "root": "pig_pink",
+   "shape": "long",
+   "leafy": 0.7
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_turnip",
+  "recipe": "crop.root",
+  "label_es": "Nabo",
+  "tags": [],
+  "params": {
+   "root": "cloth_purple",
+   "shape": "round",
+   "leafy": 0.9
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ },
+ {
+  "id": "nat_crop_carrot_young",
+  "recipe": "crop.root",
+  "label_es": "Zanahoria joven",
+  "tags": [],
+  "params": {
+   "growth": 0.3
+  },
+  "variation": {
+   "tufts": 1.5,
+   "leafy": 0.2
+  }
+ }
+]

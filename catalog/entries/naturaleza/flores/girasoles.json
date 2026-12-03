@@ -1,0 +1,63 @@
+[
+ {
+  "id": "nat_sunflower",
+  "recipe": "flower.sunflower",
+  "label_es": "Girasol",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_sunflower_tall",
+  "recipe": "flower.sunflower",
+  "label_es": "Girasol gigante",
+  "tags": [],
+  "params": {
+   "height": 1.4
+  },
+  "variation": {
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_sunflower_orange",
+  "recipe": "flower.sunflower",
+  "label_es": "Girasol anaranjado",
+  "tags": [],
+  "params": {
+   "petal_color": "fur_orange",
+   "height": 0.9
+  },
+  "variation": {
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_sunflower_wilted",
+  "recipe": "flower.sunflower",
+  "label_es": "Girasol marchito",
+  "tags": [],
+  "params": {
+   "droop": 1.0,
+   "age": 0.6,
+   "dirt": 0.2
+  },
+  "variation": {
+   "height": 0.12
+  }
+ },
+ {
+  "id": "nat_sunflower_young",
+  "recipe": "flower.sunflower",
+  "label_es": "Girasol joven",
+  "tags": [],
+  "params": {
+   "growth": 0.3
+  },
+  "variation": {
+   "height": 0.12
+  }
+ }
+]

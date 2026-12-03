@@ -1,0 +1,325 @@
+{
+ "id": "weapon.bow",
+ "label_es": "Arco",
+ "category": "armas/distancia",
+ "tags": [
+  "arma",
+  "arco"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "bend",
+   "label_es": "Curvatura",
+   "type": "float",
+   "default": 60,
+   "group": "forma",
+   "min": 30,
+   "max": 80,
+   "step": 1
+  },
+  {
+   "id": "recurve",
+   "label_es": "Puntas reforzadas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "drawn",
+   "label_es": "Cuerda tensada",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "label_es": "Empuñadura",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Verde azulado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Herrajes",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "R": "0.3*size/sin(bend)*sin(60)",
+  "ang": "bend",
+  "cx": "-R*cos(bend)*0.5"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 28,
+  "yaw": 25
+ },
+ "parts": [
+  {
+   "id": "limb_{i}",
+   "shape": "capsule",
+   "from": [
+    "cx+R*cos(-ang+2*ang*i/10)",
+    "0+R*sin(-ang+2*ang*i/10)",
+    0
+   ],
+   "to": [
+    "cx+R*cos(-ang+2*ang*(i+1)/10)",
+    "0+R*sin(-ang+2*ang*(i+1)/10)",
+    0
+   ],
+   "radius": "0.026+(0.012-0.026)*i/10",
+   "material": "woodm",
+   "repeat": "10",
+   "as": "i",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "box",
+   "pos": [
+    "cx+R",
+    0,
+    0
+   ],
+   "size": [
+    0.03,
+    0.11,
+    0.026
+   ],
+   "material": "wrap",
+   "bone": "it"
+  },
+  {
+   "id": "string",
+   "shape": "cylinder",
+   "from": [
+    "cx+R*cos(ang)",
+    "R*sin(ang)",
+    0
+   ],
+   "to": [
+    "cx+R*cos(ang)",
+    "-R*sin(ang)",
+    0
+   ],
+   "radius": 0.006,
+   "material": "cord",
+   "if": "!drawn",
+   "bone": "it"
+  },
+  {
+   "id": "stringu",
+   "shape": "cylinder",
+   "from": [
+    "cx+R*cos(ang)",
+    "R*sin(ang)",
+    0
+   ],
+   "to": [
+    "cx+R*cos(ang)-0.09",
+    "0",
+    0
+   ],
+   "radius": 0.006,
+   "material": "cord",
+   "if": "drawn",
+   "bone": "it"
+  },
+  {
+   "id": "stringl",
+   "shape": "cylinder",
+   "from": [
+    "cx+R*cos(ang)",
+    "-R*sin(ang)",
+    0
+   ],
+   "to": [
+    "cx+R*cos(ang)-0.09",
+    "0",
+    0
+   ],
+   "radius": 0.006,
+   "material": "cord",
+   "if": "drawn",
+   "bone": "it"
+  },
+  {
+   "id": "tipu",
+   "shape": "box",
+   "pos": [
+    "cx+R*cos(ang)-0.01",
+    "R*sin(ang)+0.02",
+    0
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.025
+   ],
+   "material": "trim",
+   "if": "recurve",
+   "bone": "it"
+  },
+  {
+   "id": "tipl",
+   "shape": "box",
+   "pos": [
+    "cx+R*cos(ang)-0.01",
+    "-R*sin(ang)-0.02",
+    0
+   ],
+   "size": [
+    0.03,
+    0.04,
+    0.025
+   ],
+   "material": "trim",
+   "if": "recurve",
+   "bone": "it"
+  },
+  {
+   "id": "riser",
+   "shape": "box",
+   "pos": [
+    "cx+R",
+    0,
+    0
+   ],
+   "size": [
+    0.05,
+    0.07,
+    0.04
+   ],
+   "material": "trim",
+   "if": "recurve",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "wrap": {
+   "ramp": "$wrap"
+  },
+  "trim": {
+   "ramp": "$trim"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

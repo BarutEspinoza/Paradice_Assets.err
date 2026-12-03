@@ -1,0 +1,442 @@
+{
+ "id": "mat.feather",
+ "label_es": "Pluma",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "len",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "fm",
+   "label_es": "Color",
+   "type": "enum",
+   "default": "feather_blue",
+   "group": "material",
+   "options": [
+    {
+     "id": "feather_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "feather_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "fur_orange",
+     "label_es": "Naranja"
+    },
+    {
+     "id": "fur_black",
+     "label_es": "Negra"
+    },
+    {
+     "id": "beak",
+     "label_es": "Dorada"
+    }
+   ]
+  },
+  {
+   "id": "qm",
+   "label_es": "Cálamo",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Claro"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -35,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 30,
+  "yaw": 15
+ },
+ "parts": [
+  {
+   "id": "quill",
+   "shape": "capsule",
+   "from": [
+    0,
+    "-0.2",
+    0
+   ],
+   "to": [
+    0,
+    "0.2*len",
+    0
+   ],
+   "radius": 0.01,
+   "material": "qm",
+   "bone": "it"
+  },
+  {
+   "id": "vl0",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.032",
+    "-0.02+0.2*len*0.000",
+    0
+   ],
+   "size": [
+    0.0348,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.032",
+    "-0.02+0.2*len*0.000",
+    0
+   ],
+   "size": [
+    0.0348,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vl1",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.037",
+    "-0.02+0.2*len*0.167",
+    0
+   ],
+   "size": [
+    0.040299999999999996,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.037",
+    "-0.02+0.2*len*0.167",
+    0
+   ],
+   "size": [
+    0.040299999999999996,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vl2",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.042",
+    "-0.02+0.2*len*0.333",
+    0
+   ],
+   "size": [
+    0.0458,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr2",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.042",
+    "-0.02+0.2*len*0.333",
+    0
+   ],
+   "size": [
+    0.0458,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vl3",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.041",
+    "-0.02+0.2*len*0.500",
+    0
+   ],
+   "size": [
+    0.0447,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr3",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.041",
+    "-0.02+0.2*len*0.500",
+    0
+   ],
+   "size": [
+    0.0447,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vl4",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.036",
+    "-0.02+0.2*len*0.667",
+    0
+   ],
+   "size": [
+    0.03919999999999999,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr4",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.036",
+    "-0.02+0.2*len*0.667",
+    0
+   ],
+   "size": [
+    0.03919999999999999,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vl5",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.031",
+    "-0.02+0.2*len*0.833",
+    0
+   ],
+   "size": [
+    0.033699999999999994,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr5",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.031",
+    "-0.02+0.2*len*0.833",
+    0
+   ],
+   "size": [
+    0.033699999999999994,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vl6",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.026",
+    "-0.02+0.2*len*1.000",
+    0
+   ],
+   "size": [
+    0.0282,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    12
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "vr6",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.026",
+    "-0.02+0.2*len*1.000",
+    0
+   ],
+   "size": [
+    0.0282,
+    "0.045*len",
+    0.008
+   ],
+   "material": "fm",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fm": {
+   "ramp": "$fm"
+  },
+  "qm": {
+   "ramp": "$qm"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

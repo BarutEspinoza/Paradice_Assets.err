@@ -1,0 +1,315 @@
+{
+ "id": "mat.woodpile",
+ "label_es": "Leña apilada",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "n",
+   "label_es": "Troncos",
+   "type": "int",
+   "default": 5,
+   "group": "forma",
+   "min": 2,
+   "max": 6
+  },
+  {
+   "id": "tied",
+   "label_es": "Atado",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "barkm",
+   "label_es": "Corteza",
+   "type": "enum",
+   "default": "bark",
+   "group": "material",
+   "options": [
+    {
+     "id": "bark",
+     "label_es": "Roble"
+    },
+    {
+     "id": "wood",
+     "label_es": "Pino"
+    },
+    {
+     "id": "fur_white",
+     "label_es": "Abedul"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -30
+ },
+ "parts": [
+  {
+   "id": "l0",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.055,
+    -0.14
+   ],
+   "to": [
+    0,
+    0.055,
+    0.14
+   ],
+   "radius": 0.055,
+   "material": "barkm",
+   "if": "n>0"
+  },
+  {
+   "id": "e0",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.055,
+    0.14
+   ],
+   "to": [
+    0,
+    0.055,
+    0.145
+   ],
+   "radius": 0.048,
+   "material": "woodm",
+   "if": "n>0"
+  },
+  {
+   "id": "l1",
+   "shape": "cylinder",
+   "from": [
+    0.11,
+    0.055,
+    -0.14
+   ],
+   "to": [
+    0.11,
+    0.055,
+    0.14
+   ],
+   "radius": 0.055,
+   "material": "barkm",
+   "if": "n>1"
+  },
+  {
+   "id": "e1",
+   "shape": "cylinder",
+   "from": [
+    0.11,
+    0.055,
+    0.14
+   ],
+   "to": [
+    0.11,
+    0.055,
+    0.145
+   ],
+   "radius": 0.048,
+   "material": "woodm",
+   "if": "n>1"
+  },
+  {
+   "id": "l2",
+   "shape": "cylinder",
+   "from": [
+    -0.11,
+    0.055,
+    -0.14
+   ],
+   "to": [
+    -0.11,
+    0.055,
+    0.14
+   ],
+   "radius": 0.055,
+   "material": "barkm",
+   "if": "n>2"
+  },
+  {
+   "id": "e2",
+   "shape": "cylinder",
+   "from": [
+    -0.11,
+    0.055,
+    0.14
+   ],
+   "to": [
+    -0.11,
+    0.055,
+    0.145
+   ],
+   "radius": 0.048,
+   "material": "woodm",
+   "if": "n>2"
+  },
+  {
+   "id": "l3",
+   "shape": "cylinder",
+   "from": [
+    0.055,
+    0.145,
+    -0.14
+   ],
+   "to": [
+    0.055,
+    0.145,
+    0.14
+   ],
+   "radius": 0.055,
+   "material": "barkm",
+   "if": "n>3"
+  },
+  {
+   "id": "e3",
+   "shape": "cylinder",
+   "from": [
+    0.055,
+    0.145,
+    0.14
+   ],
+   "to": [
+    0.055,
+    0.145,
+    0.145
+   ],
+   "radius": 0.048,
+   "material": "woodm",
+   "if": "n>3"
+  },
+  {
+   "id": "l4",
+   "shape": "cylinder",
+   "from": [
+    -0.055,
+    0.145,
+    -0.14
+   ],
+   "to": [
+    -0.055,
+    0.145,
+    0.14
+   ],
+   "radius": 0.055,
+   "material": "barkm",
+   "if": "n>4"
+  },
+  {
+   "id": "e4",
+   "shape": "cylinder",
+   "from": [
+    -0.055,
+    0.145,
+    0.14
+   ],
+   "to": [
+    -0.055,
+    0.145,
+    0.145
+   ],
+   "radius": 0.048,
+   "material": "woodm",
+   "if": "n>4"
+  },
+  {
+   "id": "l5",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    0.235,
+    -0.14
+   ],
+   "to": [
+    0.0,
+    0.235,
+    0.14
+   ],
+   "radius": 0.055,
+   "material": "barkm",
+   "if": "n>5"
+  },
+  {
+   "id": "e5",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    0.235,
+    0.14
+   ],
+   "to": [
+    0.0,
+    0.235,
+    0.145
+   ],
+   "radius": 0.048,
+   "material": "woodm",
+   "if": "n>5"
+  },
+  {
+   "id": "strap",
+   "shape": "box",
+   "pos": [
+    0,
+    0.15,
+    0.0
+   ],
+   "size": [
+    0.33,
+    0.015,
+    0.03
+   ],
+   "material": "cord",
+   "if": "tied"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "barkm": {
+   "ramp": "$barkm"
+  },
+  "woodm": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

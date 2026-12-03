@@ -1,5 +1,21 @@
 {
-  "id": "furniture.chair", "extends": "furniture.chair_base", "label_es": "Silla", "tags": ["silla"],
-  "params": [{"id": "cushion", "default": false}],
-  "animations": [{"name": "idle", "animator": "static"}]
+ "id": "furniture.chair",
+ "extends": "furniture.chair_base",
+ "label_es": "Silla",
+ "tags": [
+  "silla"
+ ],
+ "params": [
+  {
+   "id": "cushion",
+   "default": false
+  }
+ ],
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/sillas"
 }

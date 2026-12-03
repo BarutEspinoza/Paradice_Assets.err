@@ -1,0 +1,157 @@
+[
+ {
+  "id": "nat_cactus_saguaro",
+  "recipe": "desert.cactus_column",
+  "label_es": "Cactus saguaro",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "arms": 1,
+   "arm_h": 0.1
+  }
+ },
+ {
+  "id": "nat_cactus_tall",
+  "recipe": "desert.cactus_column",
+  "label_es": "Cactus alto",
+  "tags": [],
+  "params": {
+   "height": 1.5,
+   "arms": 3
+  },
+  "variation": {
+   "height": 0.15,
+   "arms": 1,
+   "arm_h": 0.1
+  }
+ },
+ {
+  "id": "nat_cactus_single",
+  "recipe": "desert.cactus_column",
+  "label_es": "Cactus simple",
+  "tags": [],
+  "params": {
+   "arms": 0,
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.15,
+   "arms": 1,
+   "arm_h": 0.1
+  }
+ },
+ {
+  "id": "nat_cactus_flowering",
+  "recipe": "desert.cactus_column",
+  "label_es": "Cactus florecido",
+  "tags": [],
+  "params": {
+   "flower": true,
+   "flower_color": "pig_pink",
+   "arms": 1
+  },
+  "variation": {
+   "height": 0.15,
+   "arms": 1,
+   "arm_h": 0.1
+  }
+ },
+ {
+  "id": "nat_cactus_broken",
+  "recipe": "desert.cactus_column",
+  "label_es": "Cactus seco",
+  "tags": [],
+  "params": {
+   "age": 0.7,
+   "dirt": 0.3,
+   "damage": 0.3,
+   "arms": 2
+  },
+  "variation": {
+   "height": 0.15,
+   "arms": 1,
+   "arm_h": 0.1
+  }
+ },
+ {
+  "id": "nat_cactus_barrel",
+  "recipe": "desert.cactus_barrel",
+  "label_es": "Cactus de barril",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "tall": 0.15
+  }
+ },
+ {
+  "id": "nat_cactus_barrel_tall",
+  "recipe": "desert.cactus_barrel",
+  "label_es": "Cactus de barril alto",
+  "tags": [],
+  "params": {
+   "tall": 1.6,
+   "size": 0.9,
+   "flower": false
+  },
+  "variation": {
+   "size": 0.15,
+   "tall": 0.15
+  }
+ },
+ {
+  "id": "nat_cactus_barrel_small",
+  "recipe": "desert.cactus_barrel",
+  "label_es": "Cactus pequeño",
+  "tags": [],
+  "params": {
+   "size": 0.55,
+   "ribs": 7
+  },
+  "variation": {
+   "size": 0.15,
+   "tall": 0.15
+  }
+ },
+ {
+  "id": "nat_cactus_pear",
+  "recipe": "desert.cactus_pear",
+  "label_es": "Nopal con tunas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "pads": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_cactus_pear_big",
+  "recipe": "desert.cactus_pear",
+  "label_es": "Nopal grande",
+  "tags": [],
+  "params": {
+   "pads": 8,
+   "size": 1.4
+  },
+  "variation": {
+   "pads": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_cactus_pear_young",
+  "recipe": "desert.cactus_pear",
+  "label_es": "Nopal joven",
+  "tags": [],
+  "params": {
+   "pads": 3,
+   "fruit": false,
+   "size": 0.8
+  },
+  "variation": {
+   "pads": 1,
+   "size": 0.15
+  }
+ }
+]

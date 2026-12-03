@@ -1,0 +1,186 @@
+{
+ "id": "med.bandage",
+ "label_es": "Venda",
+ "category": "consumibles/pociones",
+ "tags": [
+  "medicina"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "tail",
+   "label_es": "Extremo suelto",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "redm",
+   "label_es": "Franja",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 25
+ },
+ "parts": [
+  {
+   "id": "roll",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.1*size",
+    0
+   ],
+   "radius": 0.07,
+   "material": "cord"
+  },
+  {
+   "id": "hole",
+   "shape": "cylinder",
+   "from": [
+    0,
+    -0.001,
+    0
+   ],
+   "to": [
+    0,
+    "0.1*size+0.001",
+    0
+   ],
+   "radius": 0.025,
+   "material": "dark2"
+  },
+  {
+   "id": "band",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.03*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.07*size",
+    0
+   ],
+   "radius": 0.0725,
+   "material": "redm"
+  },
+  {
+   "id": "tail",
+   "shape": "box",
+   "pos": [
+    0.11,
+    0.005,
+    0.03
+   ],
+   "size": [
+    0.13,
+    0.01,
+    0.05
+   ],
+   "material": "cord",
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "if": "tail"
+  },
+  {
+   "id": "tail2",
+   "shape": "box",
+   "pos": [
+    0.11,
+    0.005,
+    0.03
+   ],
+   "size": [
+    0.13,
+    0.01,
+    0.015
+   ],
+   "material": "redm",
+   "rot": [
+    0,
+    -15,
+    0
+   ],
+   "if": "tail&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "redm": {
+   "ramp": "$redm"
+  },
+  "dark2": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

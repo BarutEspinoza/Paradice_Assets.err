@@ -1,0 +1,125 @@
+[
+ {
+  "id": "nat_menhir",
+  "recipe": "rock.spire",
+  "label_es": "Menhir",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_spire_tall",
+  "recipe": "rock.spire",
+  "label_es": "Aguja de roca alta",
+  "tags": [],
+  "params": {
+   "height": 1.7,
+   "width": 0.7,
+   "parts": 3
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_spire_runes",
+  "recipe": "rock.spire",
+  "label_es": "Menhir rúnico",
+  "tags": [],
+  "params": {
+   "runes": true,
+   "stone": "iron",
+   "moss": 0.2
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_spire_leaning",
+  "recipe": "rock.spire",
+  "label_es": "Menhir inclinado",
+  "tags": [],
+  "params": {
+   "lean": 1.0,
+   "age": 0.4,
+   "moss": 0.4
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_spire_stub",
+  "recipe": "rock.spire",
+  "label_es": "Peña corta",
+  "tags": [],
+  "params": {
+   "height": 0.6,
+   "width": 1.4,
+   "parts": 1
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.12,
+   "lean": 0.2
+  }
+ },
+ {
+  "id": "nat_cairn",
+  "recipe": "rock.pile",
+  "label_es": "Mojón de piedras",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_rock_pile",
+  "recipe": "rock.pile",
+  "label_es": "Montón de piedras",
+  "tags": [],
+  "params": {
+   "balanced": false,
+   "stones": 6
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_cairn_tall",
+  "recipe": "rock.pile",
+  "label_es": "Mojón alto",
+  "tags": [],
+  "params": {
+   "stones": 7,
+   "size": 1.0
+  },
+  "variation": {
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_pebbles",
+  "recipe": "rock.pebbles",
+  "label_es": "Guijarros",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "count": 2,
+   "spread": 0.2
+  }
+ }
+]

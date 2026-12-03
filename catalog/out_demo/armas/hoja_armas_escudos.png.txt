@@ -1,0 +1,14 @@
+0	arm_shield_round_viking	Escudo vikingo
+1	arm_shield_round_round	Escudo redondo de hierro
+2	arm_shield_round_sun	Escudo solar
+3	arm_shield_buckler_plain	Rodela de madera
+4	arm_shield_buckler_spike	Rodela con pincho
+5	arm_shield_buckler_painted	Rodela pintada
+6	arm_shield_kite_knight	Escudo de cometa
+7	arm_shield_kite_lion	Escudo de caballero rojo
+8	arm_shield_kite_old	Escudo de cometa gastado
+9	arm_shield_heater_blue	Escudo heráldico azul
+10	arm_shield_heater_green	Escudo heráldico verde
+11	arm_shield_tower_wood	Escudo torre de madera
+12	arm_shield_tower_guard	Escudo de guardia
+13	arm_shield_tower_old	Escudo torre en ruinas

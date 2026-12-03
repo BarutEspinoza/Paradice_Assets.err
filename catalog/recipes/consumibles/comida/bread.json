@@ -1,0 +1,342 @@
+{
+ "id": "food.bread",
+ "label_es": "Pan",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "loaf",
+   "group": "forma",
+   "options": [
+    {
+     "id": "loaf",
+     "label_es": "Hogaza"
+    },
+    {
+     "id": "baguette",
+     "label_es": "Baguette"
+    },
+    {
+     "id": "roll",
+     "label_es": "Panecillo"
+    },
+    {
+     "id": "slice",
+     "label_es": "Rebanada"
+    }
+   ]
+  },
+  {
+   "id": "len",
+   "label_es": "Largo",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.3,
+   "step": 0.01
+  },
+  {
+   "id": "h",
+   "label_es": "Altura",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "crust",
+   "label_es": "Corteza",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood_light",
+     "label_es": "Dorada"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Tostada"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Blanca"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "loaf",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.07*h",
+    "0"
+   ],
+   "size": [
+    "0.15*len",
+    0.075,
+    0.085
+   ],
+   "material": "crust",
+   "if": "kind=='loaf'"
+  },
+  {
+   "id": "loafcrumb",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.12",
+    "0"
+   ],
+   "size": [
+    "0.13*len",
+    0.03,
+    0.07
+   ],
+   "material": "crust2",
+   "if": "kind=='loaf'"
+  },
+  {
+   "id": "bag",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.055,
+    0
+   ],
+   "size": [
+    "0.22*len",
+    0.05,
+    0.05
+   ],
+   "material": "crust",
+   "if": "kind=='baguette'"
+  },
+  {
+   "id": "roll",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.09,
+    0.07,
+    0.09
+   ],
+   "material": "crust",
+   "if": "kind=='roll'"
+  },
+  {
+   "id": "rollt",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.06,
+    0.03,
+    0.06
+   ],
+   "material": "crust2",
+   "if": "kind=='roll'"
+  },
+  {
+   "id": "sl",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.07",
+    "0"
+   ],
+   "size": [
+    0.1,
+    0.075,
+    0.04
+   ],
+   "material": "crust",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='slice'"
+  },
+  {
+   "id": "slb",
+   "shape": "box",
+   "pos": [
+    0,
+    0.07,
+    0.0
+   ],
+   "size": [
+    0.17,
+    0.17,
+    0.034
+   ],
+   "material": "crust",
+   "round": 0.05,
+   "if": "kind=='slice'"
+  },
+  {
+   "id": "slc",
+   "shape": "box",
+   "pos": [
+    0,
+    0.07,
+    0.0
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.04
+   ],
+   "material": "crumb",
+   "round": 0.04,
+   "if": "kind=='slice'"
+  },
+  {
+   "id": "slt",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    0.08,
+    0.045,
+    0.03
+   ],
+   "material": "crust",
+   "if": "kind=='slice'"
+  },
+  {
+   "id": "cut0",
+   "shape": "box",
+   "pos": [
+    "-0.055*len*(kind=='loaf'?1:0)+-0.09*len*(kind=='baguette'?1:0)",
+    0.125,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.07
+   ],
+   "material": "crust2",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "if": "(kind=='loaf'||kind=='baguette')&&px>=32"
+  },
+  {
+   "id": "cut1",
+   "shape": "box",
+   "pos": [
+    "0.0*len*(kind=='loaf'?1:0)+0.0*len*(kind=='baguette'?1:0)",
+    0.125,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.07
+   ],
+   "material": "crust2",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "if": "(kind=='loaf'||kind=='baguette')&&px>=32"
+  },
+  {
+   "id": "cut2",
+   "shape": "box",
+   "pos": [
+    "0.055*len*(kind=='loaf'?1:0)+0.09*len*(kind=='baguette'?1:0)",
+    0.125,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.07
+   ],
+   "material": "crust2",
+   "rot": [
+    0,
+    0,
+    40
+   ],
+   "if": "(kind=='loaf'||kind=='baguette')&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "crust": {
+   "ramp": "$crust"
+  },
+  "crust2": {
+   "ramp": "bronze"
+  },
+  "crumb": {
+   "ramp": "cloth_linen"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

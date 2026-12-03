@@ -1,0 +1,331 @@
+{
+ "id": "container.keg",
+ "label_es": "Tonel",
+ "tags": [
+  "tonel",
+  "barril",
+  "contenedor"
+ ],
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.8,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "radius",
+   "label_es": "Radio",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Aros",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "stand",
+   "label_es": "Con caballete",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "tap",
+   "label_es": "Grifo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "L": "0.13*length",
+  "r": "0.09*radius"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "half_a",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    "r*1.06",
+    "-L"
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    0
+   ],
+   "radius": "r*0.82",
+   "radius2": "r"
+  },
+  {
+   "id": "half_b",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    "r*1.06",
+    0
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    "L"
+   ],
+   "radius": "r",
+   "radius2": "r*0.82"
+  },
+  {
+   "id": "hoop_a",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "r*1.06",
+    "-L*0.72"
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    "-L*0.58"
+   ],
+   "radius": "r*0.9+0.004",
+   "radius2": "r*0.92+0.004"
+  },
+  {
+   "id": "hoop_b",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "r*1.06",
+    "L*0.58"
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    "L*0.72"
+   ],
+   "radius": "r*0.92+0.004",
+   "radius2": "r*0.9+0.004"
+  },
+  {
+   "id": "hoop_c",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "r*1.06",
+    "-L*0.1"
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    "L*0.1"
+   ],
+   "radius": "r+0.004",
+   "radius2": "r+0.004"
+  },
+  {
+   "id": "head_f",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    "r*1.06",
+    "L"
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    "L+0.006"
+   ],
+   "radius": "r*0.76"
+  },
+  {
+   "id": "head_b",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    "r*1.06",
+    "-L-0.006"
+   ],
+   "to": [
+    0,
+    "r*1.06",
+    "-L"
+   ],
+   "radius": "r*0.76"
+  },
+  {
+   "id": "spigot",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    "r*0.9",
+    "L+0.004"
+   ],
+   "to": [
+    0,
+    "r*0.9",
+    "L+0.05"
+   ],
+   "radius": 0.011,
+   "if": "tap"
+  },
+  {
+   "id": "stand_a",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood3",
+   "pos": [
+    0,
+    "r*0.35",
+    "L*0.55"
+   ],
+   "size": [
+    "r*1.1",
+    "r*0.35",
+    0.02
+   ],
+   "if": "stand"
+  },
+  {
+   "id": "stand_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood3",
+   "pos": [
+    0,
+    "r*0.35",
+    "-L*0.55"
+   ],
+   "size": [
+    "r*1.1",
+    "r*0.35",
+    0.02
+   ],
+   "if": "stand"
+  },
+  {
+   "id": "stand_foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood3",
+   "pos": [
+    "r*0.95",
+    0.012,
+    0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    "L*0.7"
+   ],
+   "mirror": "x",
+   "if": "stand"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "wood3": {
+   "ramp": "wood"
+  },
+  "metal": {
+   "ramp": "$metal"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 3,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  },
+  {
+   "name": "break",
+   "animator": "shatter",
+   "params": {
+    "chunks": 9,
+    "debris": 16
+   },
+   "frames": 10,
+   "fps": 12
+  }
+ ],
+ "category": "contenedores/barriles"
+}

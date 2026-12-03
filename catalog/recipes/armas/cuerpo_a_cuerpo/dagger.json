@@ -1,0 +1,500 @@
+{
+ "id": "weapon.dagger",
+ "label_es": "Daga",
+ "category": "armas/cuerpo_a_cuerpo",
+ "tags": [
+  "arma",
+  "daga"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "blen",
+   "label_es": "Largo de la hoja",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "bwid",
+   "label_es": "Ancho de la hoja",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.3,
+   "max": 1.8,
+   "step": 0.01
+  },
+  {
+   "id": "curve",
+   "label_es": "Curvatura",
+   "type": "float",
+   "default": 0.0,
+   "group": "forma",
+   "min": 0,
+   "max": 1.2,
+   "step": 0.01
+  },
+  {
+   "id": "gwid",
+   "label_es": "Ancho de la guarda",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0,
+   "max": 2,
+   "step": 0.01
+  },
+  {
+   "id": "ring",
+   "label_es": "Anillo en el pomo",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "jewel",
+   "label_es": "Joya",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "mat",
+   "label_es": "Hoja",
+   "type": "enum",
+   "default": "metal",
+   "group": "material",
+   "options": [
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "stone",
+     "label_es": "Obsidiana"
+    },
+    {
+     "id": "glass",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Arcano"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "label_es": "Empuñadura",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Verde azulado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Herrajes",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "Lb": "0.26*blen",
+  "bw": "0.05*bwid",
+  "hl": "0.075",
+  "gw": "0.06*gwid"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "bl0",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.0039",
+    "-0.05+Lb*0.0625",
+    0
+   ],
+   "size": [
+    "bw*0.978",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-1.79*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl1",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.0352",
+    "-0.05+Lb*0.1875",
+    0
+   ],
+   "size": [
+    "bw*0.934",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-5.36*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl2",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.0977",
+    "-0.05+Lb*0.3125",
+    0
+   ],
+   "size": [
+    "bw*0.891",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-8.94*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl3",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.1914",
+    "-0.05+Lb*0.4375",
+    0
+   ],
+   "size": [
+    "bw*0.847",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-12.51*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl4",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.3164",
+    "-0.05+Lb*0.5625",
+    0
+   ],
+   "size": [
+    "bw*0.803",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-16.09*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl5",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.4727",
+    "-0.05+Lb*0.6875",
+    0
+   ],
+   "size": [
+    "bw*0.643",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-19.66*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl6",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.6602",
+    "-0.05+Lb*0.8125",
+    0
+   ],
+   "size": [
+    "bw*0.433",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-23.24*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "bl7",
+   "shape": "box",
+   "pos": [
+    "curve*Lb*0.25*0.8789",
+    "-0.05+Lb*0.9375",
+    0
+   ],
+   "size": [
+    "bw*0.223",
+    "Lb/8*1.25",
+    0.012
+   ],
+   "material": "hm",
+   "rot": [
+    0,
+    0,
+    "-26.81*curve"
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-0.05-hl",
+    0
+   ],
+   "to": [
+    0,
+    "-0.05",
+    0
+   ],
+   "radius": 0.024,
+   "material": "wrap",
+   "bone": "it"
+  },
+  {
+   "id": "pommel",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "-0.05-hl-0.012",
+    0
+   ],
+   "size": [
+    0.032,
+    0.028,
+    0.032
+   ],
+   "material": "trim",
+   "if": "!ring",
+   "bone": "it"
+  },
+  {
+   "id": "ringp",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-0.05-hl-0.025",
+    0
+   ],
+   "to": [
+    0,
+    "-0.05-hl-0.005",
+    0
+   ],
+   "radius": 0.036,
+   "material": "trim",
+   "if": "ring",
+   "bone": "it"
+  },
+  {
+   "id": "gbar",
+   "shape": "box",
+   "pos": [
+    0,
+    -0.05,
+    0
+   ],
+   "size": [
+    "gw",
+    0.028,
+    0.03
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "jewel",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    -0.05,
+    0.018
+   ],
+   "size": [
+    0.016,
+    0.016,
+    0.012
+   ],
+   "material": "ruby",
+   "if": "jewel",
+   "bone": "gem"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$mat"
+  },
+  "wrap": {
+   "ramp": "$wrap"
+  },
+  "trim": {
+   "ramp": "$trim"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

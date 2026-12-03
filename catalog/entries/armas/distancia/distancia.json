@@ -1,0 +1,272 @@
+[
+ {
+  "id": "arm_bow_short",
+  "recipe": "weapon.bow",
+  "label_es": "Arco corto",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "size": 0.7,
+   "bend": 65
+  },
+  "variation": {
+   "size": 0.06,
+   "bend": 3
+  }
+ },
+ {
+  "id": "arm_bow_long",
+  "recipe": "weapon.bow",
+  "label_es": "Arco largo",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "size": 1.4,
+   "bend": 35,
+   "wood": "wood"
+  },
+  "variation": {
+   "size": 0.06,
+   "bend": 3
+  }
+ },
+ {
+  "id": "arm_bow_recurve",
+  "recipe": "weapon.bow",
+  "label_es": "Arco recurvo",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "recurve": true,
+   "bend": 55,
+   "trim": "bronze",
+   "wrap": "cloth_red"
+  },
+  "variation": {
+   "size": 0.06,
+   "bend": 3
+  }
+ },
+ {
+  "id": "arm_bow_drawn",
+  "recipe": "weapon.bow",
+  "label_es": "Arco tensado",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "drawn": true,
+   "bend": 50
+  },
+  "variation": {
+   "size": 0.06,
+   "bend": 3
+  }
+ },
+ {
+  "id": "arm_bow_elven",
+  "recipe": "weapon.bow",
+  "label_es": "Arco élfico claro",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "size": 1.2,
+   "bend": 45,
+   "recurve": true,
+   "trim": "gold",
+   "wrap": "cloth_linen"
+  },
+  "variation": {
+   "size": 0.06,
+   "bend": 3
+  }
+ },
+ {
+  "id": "arm_crossbow_wood",
+  "recipe": "weapon.crossbow",
+  "label_es": "Ballesta de madera",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "mat": "wood",
+   "wood": "wood"
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "arm_crossbow_iron",
+  "recipe": "weapon.crossbow",
+  "label_es": "Ballesta de hierro",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "arm_crossbow_small",
+  "recipe": "weapon.crossbow",
+  "label_es": "Ballesta de mano",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "size": 0.75,
+   "loaded": false,
+   "mat": "bronze"
+  },
+  "variation": {
+   "size": 0.06
+  }
+ },
+ {
+  "id": "arm_arrow_wood",
+  "recipe": "weapon.arrow",
+  "label_es": "Flecha",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "hs": 0.1
+  }
+ },
+ {
+  "id": "arm_arrow_fire",
+  "recipe": "weapon.arrow",
+  "label_es": "Flecha incendiaria",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "fire": true,
+   "fea": "feather_red"
+  },
+  "variation": {
+   "hs": 0.1
+  }
+ },
+ {
+  "id": "arm_arrow_bolt",
+  "recipe": "weapon.arrow",
+  "label_es": "Virote",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "kind": "bolt",
+   "mat": "iron",
+   "wood": "wood"
+  },
+  "variation": {
+   "hs": 0.1
+  }
+ },
+ {
+  "id": "arm_arrow_bundle",
+  "recipe": "weapon.arrow",
+  "label_es": "Haz de flechas",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "count": 5,
+   "fea": "feather_blue",
+   "mat": "stone"
+  },
+  "variation": {
+   "hs": 0.1
+  }
+ },
+ {
+  "id": "arm_arrow_gold",
+  "recipe": "weapon.arrow",
+  "label_es": "Flecha dorada",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "mat": "gold",
+   "fea": "feather_red",
+   "hs": 1.3
+  },
+  "variation": {
+   "hs": 0.1
+  }
+ },
+ {
+  "id": "arm_boomerang_wood",
+  "recipe": "weapon.boomerang",
+  "label_es": "Bumerán",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_boomerang_big",
+  "recipe": "weapon.boomerang",
+  "label_es": "Bumerán grande",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "size": 1.3,
+   "spread": 28,
+   "wood": "wood",
+   "bandc": "gold"
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_sling",
+  "recipe": "weapon.sling",
+  "label_es": "Honda de cuero",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.1
+  }
+ },
+ {
+  "id": "arm_shuriken_four",
+  "recipe": "weapon.shuriken",
+  "label_es": "Shuriken de cuatro puntas",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shuriken_eight",
+  "recipe": "weapon.shuriken",
+  "label_es": "Estrella ninja de ocho puntas",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "points": 8,
+   "mat": "metal",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.08
+  }
+ },
+ {
+  "id": "arm_shuriken_gold",
+  "recipe": "weapon.shuriken",
+  "label_es": "Estrella dorada",
+  "category": "armas/distancia",
+  "tags": [],
+  "params": {
+   "mat": "gold",
+   "points": 4,
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.08
+  }
+ }
+]

@@ -1,25 +1,258 @@
 {
-  "id": "furniture.table", "label_es": "Mesa", "category": "mobiliario/mesas", "tags": ["mesa", "mueble"],
-  "params": [
-    {"id": "shape", "label_es": "Forma", "type": "enum", "options": [{"id": "rect", "label_es": "Rectangular"}, {"id": "round", "label_es": "Redonda"}], "default": "rect", "group": "forma"},
-    {"id": "width", "label_es": "Anchura", "type": "float", "min": 0.5, "max": 2.5, "step": 0.01, "default": 1.0, "group": "forma"},
-    {"id": "depth", "label_es": "Fondo", "type": "float", "min": 0.5, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
-    {"id": "height", "label_es": "Altura", "type": "float", "min": 0.6, "max": 1.4, "step": 0.01, "default": 1.0, "group": "forma"},
-    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Madera oscura"}, {"id": "wood_light", "label_es": "Madera clara"}, {"id": "bark", "label_es": "Corteza"}], "default": "wood", "group": "material"},
-    {"id": "cloth", "label_es": "Mantel", "type": "bool", "default": false, "group": "material"},
-    {"id": "cloth_color", "label_es": "Color del mantel", "type": "enum", "options_family": "cloth", "default": "cloth_linen", "group": "material"}
-  ],
-  "vars": {"w": "0.2*width", "d": "0.2*depth", "th": "0.28*height"},
-  "bones": {"root": {}},
-  "parts": [
-    {"if": "shape=='rect'", "id": "top", "bone": "root", "shape": "box", "pos": [0, "th", 0], "size": ["w", 0.02, "d"], "round": 0.006, "material": "wood"},
-    {"if": "shape=='rect'", "id": "legs", "bone": "root", "shape": "frustum", "from": ["w-0.03", 0, "d-0.03"], "to": ["w-0.03", "th", "d-0.03"], "radius": 0.02, "radius2": 0.016, "material": "wood", "mirror": "xz"},
-    {"if": "shape=='round'", "id": "round_top", "bone": "root", "shape": "cylinder", "from": [0, "th-0.02", 0], "to": [0, "th+0.02", 0], "radius": "w", "scale": [1, "d/w"], "material": "wood"},
-    {"if": "shape=='round'", "id": "pedestal", "bone": "root", "shape": "frustum", "from": [0, 0, 0], "to": [0, "th", 0], "radius": 0.05, "radius2": 0.03, "material": "wood"},
-    {"if": "shape=='round'", "id": "foot", "bone": "root", "shape": "cylinder", "from": [0, 0, 0], "to": [0, 0.02, 0], "radius": "w*0.5", "scale": [1, "d/w"], "material": "wood"},
-    {"if": "cloth && shape=='rect'", "id": "mantel", "bone": "root", "shape": "box", "pos": [0, "th+0.018", 0], "size": ["w*1.04", 0.012, "d*1.04"], "material": "mantel"},
-    {"if": "cloth && shape=='round'", "id": "mantel_r", "bone": "root", "shape": "cylinder", "from": [0, "th+0.02", 0], "to": [0, "th+0.036", 0], "radius": "w*1.04", "scale": [1, "d/w"], "material": "mantel"}
-  ],
-  "materials": {"wood": {"ramp": "$wood"}, "mantel": {"ramp": "$cloth_color"}},
-  "animations": [{"name": "idle", "animator": "static"}]
+ "id": "furniture.table",
+ "label_es": "Mesa",
+ "category": "mobiliario/mesas",
+ "tags": [
+  "mesa",
+  "mueble"
+ ],
+ "params": [
+  {
+   "id": "shape",
+   "label_es": "Forma",
+   "type": "enum",
+   "options": [
+    {
+     "id": "rect",
+     "label_es": "Rectangular"
+    },
+    {
+     "id": "round",
+     "label_es": "Redonda"
+    }
+   ],
+   "default": "rect",
+   "group": "forma"
+  },
+  {
+   "id": "width",
+   "label_es": "Anchura",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "depth",
+   "label_es": "Fondo",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.4,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Mantel",
+   "type": "bool",
+   "default": false,
+   "group": "material"
+  },
+  {
+   "id": "cloth_color",
+   "label_es": "Color del mantel",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  }
+ ],
+ "vars": {
+  "w": "0.2*width",
+  "d": "0.2*depth",
+  "th": "0.28*height"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "if": "shape=='rect'",
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    "th",
+    0
+   ],
+   "size": [
+    "w",
+    0.02,
+    "d"
+   ],
+   "round": 0.006,
+   "material": "wood"
+  },
+  {
+   "if": "shape=='rect'",
+   "id": "legs",
+   "bone": "root",
+   "shape": "frustum",
+   "from": [
+    "w-0.03",
+    0,
+    "d-0.03"
+   ],
+   "to": [
+    "w-0.03",
+    "th",
+    "d-0.03"
+   ],
+   "radius": 0.02,
+   "radius2": 0.016,
+   "material": "wood",
+   "mirror": "xz"
+  },
+  {
+   "if": "shape=='round'",
+   "id": "round_top",
+   "bone": "root",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "th-0.02",
+    0
+   ],
+   "to": [
+    0,
+    "th+0.02",
+    0
+   ],
+   "radius": "w",
+   "scale": [
+    1,
+    "d/w"
+   ],
+   "material": "wood"
+  },
+  {
+   "if": "shape=='round'",
+   "id": "pedestal",
+   "bone": "root",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "th",
+    0
+   ],
+   "radius": 0.05,
+   "radius2": 0.03,
+   "material": "wood"
+  },
+  {
+   "if": "shape=='round'",
+   "id": "foot",
+   "bone": "root",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": "w*0.5",
+   "scale": [
+    1,
+    "d/w"
+   ],
+   "material": "wood"
+  },
+  {
+   "if": "cloth && shape=='rect'",
+   "id": "mantel",
+   "bone": "root",
+   "shape": "box",
+   "pos": [
+    0,
+    "th+0.018",
+    0
+   ],
+   "size": [
+    "w*1.04",
+    0.012,
+    "d*1.04"
+   ],
+   "material": "mantel"
+  },
+  {
+   "if": "cloth && shape=='round'",
+   "id": "mantel_r",
+   "bone": "root",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "th+0.02",
+    0
+   ],
+   "to": [
+    0,
+    "th+0.036",
+    0
+   ],
+   "radius": "w*1.04",
+   "scale": [
+    1,
+    "d/w"
+   ],
+   "material": "mantel"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "mantel": {
+   "ramp": "$cloth_color"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
 }

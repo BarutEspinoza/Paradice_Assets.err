@@ -1,0 +1,53 @@
+[
+ {
+  "id": "nat_bracket_fungus",
+  "recipe": "fungi.bracket",
+  "label_es": "Hongos de repisa sobre tronco",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "shelves": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_bracket_fungus_white",
+  "recipe": "fungi.bracket",
+  "label_es": "Repisas blancas",
+  "tags": [],
+  "params": {
+   "cap": "cloth_linen",
+   "shelves": 4
+  },
+  "variation": {
+   "shelves": 1,
+   "size": 0.15
+  }
+ },
+ {
+  "id": "nat_fairy_ring",
+  "recipe": "fungi.ring",
+  "label_es": "Corro de hadas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "count": 2,
+   "radius": 0.15
+  }
+ },
+ {
+  "id": "nat_fairy_ring_red",
+  "recipe": "fungi.ring",
+  "label_es": "Corro de setas rojas",
+  "tags": [],
+  "params": {
+   "cap": "cloth_red",
+   "count": 7,
+   "radius": 1.1
+  },
+  "variation": {
+   "count": 2,
+   "radius": 0.15
+  }
+ }
+]

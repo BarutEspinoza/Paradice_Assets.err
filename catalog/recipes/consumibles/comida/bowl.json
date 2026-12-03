@@ -1,0 +1,331 @@
+{
+ "id": "food.bowl",
+ "label_es": "Cuenco",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "contm",
+   "label_es": "Contenido",
+   "type": "enum",
+   "default": "cloth_ochre",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_ochre",
+     "label_es": "Sopa de verduras"
+    },
+    {
+     "id": "fur_brown",
+     "label_es": "Estofado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Gachas"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Sopa de tomate"
+    },
+    {
+     "id": "leaf_green",
+     "label_es": "Ensalada"
+    }
+   ]
+  },
+  {
+   "id": "bowlm",
+   "label_es": "Cuenco",
+   "type": "enum",
+   "default": "bronze",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Barro"
+    },
+    {
+     "id": "iron",
+     "label_es": "Estaño"
+    },
+    {
+     "id": "white",
+     "label_es": "Porcelana"
+    }
+   ]
+  },
+  {
+   "id": "steam",
+   "label_es": "Vapor",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "spoon",
+   "label_es": "Cuchara",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "salad",
+   "label_es": "Trozos",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "liq": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "steam": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "bowl",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.1*size",
+    0
+   ],
+   "radius": "0.08*size",
+   "radius2": "0.14*size",
+   "material": "bowlm"
+  },
+  {
+   "id": "foot",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.015,
+    0
+   ],
+   "radius": "0.075*size",
+   "material": "bowlm"
+  },
+  {
+   "id": "cont",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.095*size",
+    0
+   ],
+   "size": [
+    "0.125*size",
+    0.02,
+    "0.125*size"
+   ],
+   "material": "contm",
+   "bone": "liq"
+  },
+  {
+   "id": "lump1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.05,
+    "0.11*size",
+    0.02
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "leaf_green",
+   "if": "salad"
+  },
+  {
+   "id": "lump2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.04,
+    "0.11*size",
+    -0.03
+   ],
+   "size": [
+    0.035,
+    0.025,
+    0.03
+   ],
+   "material": "cloth_red",
+   "if": "salad"
+  },
+  {
+   "id": "spoon",
+   "shape": "capsule",
+   "from": [
+    0.06,
+    "0.12*size",
+    0.0
+   ],
+   "to": [
+    0.2,
+    "0.25*size",
+    0.0
+   ],
+   "radius": 0.012,
+   "material": "wood_light",
+   "if": "spoon"
+  },
+  {
+   "id": "spoonb",
+   "shape": "ellipsoid",
+   "pos": [
+    0.055,
+    "0.115*size",
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.012,
+    0.022
+   ],
+   "material": "wood_light",
+   "if": "spoon"
+  },
+  {
+   "id": "steam1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.02,
+    "0.2*size",
+    0
+   ],
+   "size": [
+    0.02,
+    0.03,
+    0.02
+   ],
+   "material": "white",
+   "bone": "steam",
+   "if": "steam"
+  },
+  {
+   "id": "steam2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.03,
+    "0.27*size",
+    0
+   ],
+   "size": [
+    0.016,
+    0.025,
+    0.016
+   ],
+   "material": "white",
+   "bone": "steam",
+   "if": "steam"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "contm": {
+   "ramp": "$contm"
+  },
+  "bowlm": {
+   "ramp": "$bowlm"
+  },
+  "leaf_green": {
+   "ramp": "leaf_green"
+  },
+  "cloth_red": {
+   "ramp": "cloth_red"
+  },
+  "wood_light": {
+   "ramp": "wood_light"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "steam",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "steam"
+    ],
+    "amp": 0.02,
+    "freq": 1
+   }
+  }
+ ]
+}

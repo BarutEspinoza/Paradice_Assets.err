@@ -1,0 +1,75 @@
+[
+ {
+  "id": "nat_fern",
+  "recipe": "herb.fern",
+  "label_es": "Helecho",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "fronds": 2,
+   "size": 0.15,
+   "arch": 0.15
+  }
+ },
+ {
+  "id": "nat_fern_big",
+  "recipe": "herb.fern",
+  "label_es": "Helecho grande",
+  "tags": [],
+  "params": {
+   "size": 1.3,
+   "fronds": 10
+  },
+  "variation": {
+   "fronds": 2,
+   "size": 0.15,
+   "arch": 0.15
+  }
+ },
+ {
+  "id": "nat_fern_dark",
+  "recipe": "herb.fern",
+  "label_es": "Helecho oscuro",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_dark",
+   "arch": 0.9
+  },
+  "variation": {
+   "fronds": 2,
+   "size": 0.15,
+   "arch": 0.15
+  }
+ },
+ {
+  "id": "nat_fern_autumn",
+  "recipe": "herb.fern",
+  "label_es": "Helecho de otoño",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_autumn",
+   "fronds": 6
+  },
+  "variation": {
+   "fronds": 2,
+   "size": 0.15,
+   "arch": 0.15
+  }
+ },
+ {
+  "id": "nat_fern_small",
+  "recipe": "herb.fern",
+  "label_es": "Helechito",
+  "tags": [],
+  "params": {
+   "size": 0.6,
+   "fronds": 5,
+   "arch": 0.3
+  },
+  "variation": {
+   "fronds": 2,
+   "size": 0.15,
+   "arch": 0.15
+  }
+ }
+]

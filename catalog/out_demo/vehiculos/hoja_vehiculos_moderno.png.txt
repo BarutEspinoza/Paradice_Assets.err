@@ -1,0 +1,20 @@
+0	veh_bicycle	Bicicleta
+1	veh_bicycle_basket	Bicicleta de reparto con cesta
+2	veh_motorbike	Motocicleta
+3	veh_scooter	Scooter
+4	veh_chopper	Chopper
+5	veh_car_compact	Utilitario
+6	veh_car_sedan	Berlina
+7	veh_car_sports	Deportivo
+8	veh_van	Furgoneta
+9	veh_taxi	Taxi
+10	veh_car_wreck	Coche abandonado
+11	veh_pickup	Camioneta
+12	veh_pickup_crates	Camioneta con cajas
+13	veh_pickup_logs	Camioneta con troncos
+14	veh_tractor	Tractor
+15	veh_tractor_old	Tractor antiguo
+16	veh_tractor_trailer	Tractor con remolque
+17	veh_minibus	Microbús
+18	veh_schoolbus	Autobús escolar
+19	veh_citybus	Autobús urbano

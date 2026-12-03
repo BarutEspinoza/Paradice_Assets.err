@@ -1,0 +1,404 @@
+{
+ "id": "food.meat",
+ "label_es": "Carne",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Pieza",
+   "type": "enum",
+   "default": "drumstick",
+   "group": "forma",
+   "options": [
+    {
+     "id": "drumstick",
+     "label_es": "Muslo"
+    },
+    {
+     "id": "steak",
+     "label_es": "Filete"
+    },
+    {
+     "id": "ham",
+     "label_es": "Jamón"
+    },
+    {
+     "id": "sausage",
+     "label_es": "Salchichas"
+    }
+   ]
+  },
+  {
+   "id": "cooked",
+   "label_es": "Marcas de parrilla",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "meatm",
+   "label_es": "Cocción",
+   "type": "enum",
+   "default": "fur_brown",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Crudo"
+    },
+    {
+     "id": "fur_brown",
+     "label_es": "Asado"
+    },
+    {
+     "id": "pig_pink",
+     "label_es": "Curado"
+    },
+    {
+     "id": "fur_orange",
+     "label_es": "Dorado"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "leg",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "material": "meatm",
+   "if": "kind=='drumstick'"
+  },
+  {
+   "id": "bone",
+   "shape": "capsule",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.022,
+   "material": "bonem",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='drumstick'"
+  },
+  {
+   "id": "kn1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.02,
+    0.01,
+    0
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "bonem",
+   "if": "kind=='drumstick'"
+  },
+  {
+   "id": "kn2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.02,
+    0.01,
+    0
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "bonem",
+   "if": "kind=='drumstick'"
+  },
+  {
+   "id": "steak",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.16,
+    0.03,
+    0.12
+   ],
+   "material": "fatm",
+   "if": "kind=='steak'"
+  },
+  {
+   "id": "steakm",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.04,
+    0
+   ],
+   "size": [
+    0.14,
+    0.03,
+    0.1
+   ],
+   "material": "meatm",
+   "if": "kind=='steak'"
+  },
+  {
+   "id": "ham",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.15,
+    0.12,
+    0.11
+   ],
+   "material": "meatm",
+   "if": "kind=='ham'"
+  },
+  {
+   "id": "hamfat",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.18,
+    0.0
+   ],
+   "size": [
+    0.11,
+    0.05,
+    0.09
+   ],
+   "material": "fatm",
+   "if": "kind=='ham'"
+  },
+  {
+   "id": "hamb",
+   "shape": "capsule",
+   "from": [
+    0.12,
+    0.04,
+    0
+   ],
+   "to": [
+    0.18,
+    0.0,
+    0
+   ],
+   "radius": 0.02,
+   "material": "bonem",
+   "if": "kind=='ham'"
+  },
+  {
+   "id": "s1",
+   "shape": "capsule",
+   "from": [
+    -0.12,
+    0.04,
+    0
+   ],
+   "to": [
+    0.0,
+    0.05,
+    0.04
+   ],
+   "radius": 0.035,
+   "material": "meatm",
+   "if": "kind=='sausage'"
+  },
+  {
+   "id": "s2",
+   "shape": "capsule",
+   "from": [
+    0.0,
+    0.05,
+    0.04
+   ],
+   "to": [
+    0.12,
+    0.04,
+    0
+   ],
+   "radius": 0.035,
+   "material": "meatm",
+   "if": "kind=='sausage'"
+  },
+  {
+   "id": "s3",
+   "shape": "capsule",
+   "from": [
+    -0.1,
+    0.04,
+    -0.05
+   ],
+   "to": [
+    0.1,
+    0.05,
+    -0.05
+   ],
+   "radius": 0.035,
+   "material": "meatm",
+   "if": "kind=='sausage'"
+  },
+  {
+   "id": "str",
+   "shape": "cylinder",
+   "from": [
+    -0.12,
+    0.04,
+    0.0
+   ],
+   "to": [
+    -0.12,
+    0.04,
+    -0.05
+   ],
+   "radius": 0.01,
+   "material": "cord",
+   "if": "kind=='sausage'"
+  },
+  {
+   "id": "grill0",
+   "shape": "box",
+   "pos": [
+    -0.05,
+    0.07,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.004,
+    0.1
+   ],
+   "material": "charm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='steak'&&px>=32&&cooked"
+  },
+  {
+   "id": "grill1",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.07,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.004,
+    0.1
+   ],
+   "material": "charm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='steak'&&px>=32&&cooked"
+  },
+  {
+   "id": "grill2",
+   "shape": "box",
+   "pos": [
+    0.05,
+    0.07,
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.004,
+    0.1
+   ],
+   "material": "charm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='steak'&&px>=32&&cooked"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "meatm": {
+   "ramp": "$meatm"
+  },
+  "fatm": {
+   "ramp": "cloth_linen"
+  },
+  "bonem": {
+   "ramp": "cloth_linen"
+  },
+  "charm": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

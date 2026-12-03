@@ -1,5 +1,173 @@
 [
-  {"id": "table_rect", "recipe": "furniture.table", "label_es": "Mesa rectangular", "params": {}, "variation": {"width": 0.2, "depth": 0.15, "wood": 0.3}},
-  {"id": "table_round_cloth", "recipe": "furniture.table", "label_es": "Mesa redonda con mantel", "params": {"shape": "round", "cloth": true, "cloth_color": "cloth_red"}, "variation": {"width": 0.15, "cloth_color": 0.5}},
-  {"id": "table_long", "recipe": "furniture.table", "label_es": "Mesa larga de taberna", "params": {"width": 2.2, "depth": 0.8, "wood": "wood_light"}, "variation": {"depth": 0.1}}
+ {
+  "id": "mob_table_rect",
+  "recipe": "furniture.table",
+  "label_es": "Mesa rectangular",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.2,
+   "depth": 0.15,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_table_round_cloth",
+  "recipe": "furniture.table",
+  "label_es": "Mesa redonda con mantel",
+  "tags": [],
+  "params": {
+   "shape": "round",
+   "cloth": true,
+   "cloth_color": "cloth_red"
+  },
+  "variation": {
+   "width": 0.15,
+   "cloth_color": 0.5
+  }
+ },
+ {
+  "id": "mob_table_round",
+  "recipe": "furniture.table",
+  "label_es": "Mesa redonda de madera",
+  "tags": [],
+  "params": {
+   "shape": "round",
+   "width": 0.8,
+   "depth": 0.8,
+   "wood": "wood_light"
+  },
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "mob_table_small",
+  "recipe": "furniture.table",
+  "label_es": "Mesa baja de centro",
+  "tags": [],
+  "params": {
+   "width": 0.8,
+   "depth": 0.6,
+   "height": 0.6
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_table_old",
+  "recipe": "furniture.table",
+  "label_es": "Mesa vieja desgastada",
+  "tags": [],
+  "params": {
+   "age": 0.7,
+   "cracks": 0.4,
+   "damage": 0.3,
+   "dirt": 0.3,
+   "wood": "bark"
+  },
+  "variation": {
+   "width": 0.15
+  }
+ },
+ {
+  "id": "mob_banquet_tavern",
+  "recipe": "furniture.banquet",
+  "label_es": "Mesa de taberna con bancos",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.2
+  }
+ },
+ {
+  "id": "mob_banquet_feast",
+  "recipe": "furniture.banquet",
+  "label_es": "Mesa de banquete servida",
+  "tags": [],
+  "params": {
+   "feast": true,
+   "cloth": true,
+   "cloth_color": "cloth_red",
+   "length": 1.4,
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_trestle_table",
+  "recipe": "furniture.banquet",
+  "label_es": "Mesa de caballetes",
+  "tags": [],
+  "params": {
+   "benches": false,
+   "length": 0.8,
+   "wood": "bark"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_desk_writing",
+  "recipe": "furniture.desk",
+  "label_es": "Escritorio con cajones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "width": 0.1
+  }
+ },
+ {
+  "id": "mob_desk_secretary",
+  "recipe": "furniture.desk",
+  "label_es": "Secreter con estantes",
+  "tags": [],
+  "params": {
+   "style": "secretary",
+   "wood": "wood_light"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_desk_school",
+  "recipe": "furniture.desk",
+  "label_es": "Pupitre escolar",
+  "tags": [],
+  "params": {
+   "style": "school",
+   "wood": "wood_light",
+   "items": false
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_nightstand_drawer",
+  "recipe": "furniture.nightstand",
+  "label_es": "Mesita con cajón",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_nightstand_cabinet",
+  "recipe": "furniture.nightstand",
+  "label_es": "Mesita con puerta",
+  "tags": [],
+  "params": {
+   "style": "cabinet",
+   "wood": "wood_light",
+   "candle": false
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_nightstand_tripod",
+  "recipe": "furniture.nightstand",
+  "label_es": "Velador de tres patas",
+  "tags": [],
+  "params": {
+   "style": "tripod"
+  },
+  "variation": {}
+ }
 ]

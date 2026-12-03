@@ -1,0 +1,1447 @@
+[
+ {
+  "id": "rock.boulder",
+  "label_es": "Roca",
+  "tags": [
+   "roca",
+   "minería",
+   "rompible"
+  ],
+  "params": [
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.5,
+    "max": 2.0,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "lumps",
+    "label_es": "Protuberancias",
+    "type": "int",
+    "min": 2,
+    "max": 7,
+    "step": 1,
+    "default": 4,
+    "group": "forma"
+   },
+   {
+    "id": "flat",
+    "label_es": "Aplastada",
+    "type": "float",
+    "min": 0.4,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 0.8,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "iron",
+      "label_es": "Oscura"
+     },
+     {
+      "id": "bronze",
+      "label_es": "Cobriza"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     },
+     {
+      "id": "pants_grey",
+      "label_es": "Pizarra"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   },
+   {
+    "id": "angular",
+    "label_es": "Angulosa",
+    "type": "float",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0,
+    "group": "forma"
+   },
+   {
+    "id": "snow",
+    "label_es": "Nieve",
+    "type": "bool",
+    "default": false,
+    "group": "estado"
+   }
+  ],
+  "vars": {
+   "s": "0.16*size"
+  },
+  "bones": {
+   "root": {},
+   "rock": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "id": "core",
+    "bone": "rock",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "s*flat*0.6",
+     0
+    ],
+    "size": [
+     "s",
+     "s*flat",
+     "s*0.9"
+    ],
+    "material": "stone"
+   },
+   {
+    "repeat": "lumps",
+    "as": "i",
+    "bone": "rock",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*360/lumps+rand(0,30))*s*0.6",
+     "s*flat*(0.3+0.25*(i%2))",
+     "cos(i*360/lumps)*s*0.55"
+    ],
+    "size": [
+     "s*0.55",
+     "s*flat*0.5",
+     "s*0.5"
+    ],
+    "material": "stone",
+    "jitter": {
+     "pos": "s*0.12",
+     "size": 0.2,
+     "rot": 25
+    }
+   },
+   {
+    "if": "angular>0.3",
+    "repeat": 3,
+    "as": "i",
+    "bone": "rock",
+    "shape": "box",
+    "pos": [
+     "sin(i*120+20)*s*0.4",
+     "s*flat*(0.5+0.2*(i%2))",
+     "cos(i*120+20)*s*0.4"
+    ],
+    "size": [
+     "s*0.4*angular",
+     "s*flat*0.5",
+     "s*0.35*angular"
+    ],
+    "rot": [
+     0,
+     "i*47",
+     15
+    ],
+    "material": "stone"
+   },
+   {
+    "if": "snow",
+    "id": "snowc",
+    "bone": "rock",
+    "shape": "ellipsoid",
+    "pos": [
+     0,
+     "s*flat*1.05",
+     0
+    ],
+    "size": [
+     "s*0.7",
+     "s*0.12",
+     "s*0.6"
+    ],
+    "material": "snowm"
+   }
+  ],
+  "materials": {
+   "stone": {
+    "ramp": "$stone"
+   },
+   "snowm": {
+    "ramp": [
+     "#8ea0bc",
+     "#c4d2e6",
+     "#f2f8ff"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 2.5,
+     "shift": 0.014,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   },
+   {
+    "name": "cracking",
+    "animator": "crack",
+    "params": {
+     "max": 1,
+     "damage": 0.35
+    },
+    "frames": 4,
+    "fps": 4
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 8,
+     "debris": 20,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "rock.slab",
+  "label_es": "Losa / roca plana",
+  "tags": [
+   "roca",
+   "losa",
+   "rompible"
+  ],
+  "params": [
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "thick",
+    "label_es": "Grosor",
+    "type": "float",
+    "min": 0.5,
+    "max": 2.0,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "steps",
+    "label_es": "Capas",
+    "type": "int",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 1,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "iron",
+      "label_es": "Oscura"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     },
+     {
+      "id": "pants_grey",
+      "label_es": "Pizarra"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   },
+   {
+    "id": "tilt",
+    "label_es": "Inclinación",
+    "type": "float",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.2,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "rock": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "steps",
+    "as": "i",
+    "bone": "rock",
+    "shape": "box",
+    "pos": [
+     "0.02*i*size",
+     "0.025*thick+0.05*thick*i",
+     "0.03*i*size"
+    ],
+    "size": [
+     "(0.22-0.05*i)*size",
+     "0.025*thick",
+     "(0.17-0.04*i)*size"
+    ],
+    "rot": [
+     0,
+     "i*25+10",
+     "tilt*14"
+    ],
+    "material": "stone"
+   },
+   {
+    "repeat": "steps",
+    "as": "i",
+    "bone": "rock",
+    "shape": "ellipsoid",
+    "pos": [
+     "0.02*i*size",
+     "0.03*thick+0.05*thick*i",
+     "0.03*i*size"
+    ],
+    "size": [
+     "(0.2-0.05*i)*size",
+     "0.03*thick",
+     "(0.15-0.04*i)*size"
+    ],
+    "material": "stone2"
+   }
+  ],
+  "materials": {
+   "stone": {
+    "ramp": "$stone"
+   },
+   "stone2": {
+    "ramp": "$stone"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 2.5,
+     "shift": 0.014,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   },
+   {
+    "name": "cracking",
+    "animator": "crack",
+    "params": {
+     "max": 1,
+     "damage": 0.35
+    },
+    "frames": 4,
+    "fps": 4
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 6,
+     "debris": 20,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "rock.spire",
+  "label_es": "Menhir / punta de roca",
+  "tags": [
+   "roca",
+   "menhir",
+   "rompible"
+  ],
+  "params": [
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "width",
+    "label_es": "Anchura",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "lean",
+    "label_es": "Inclinación",
+    "type": "float",
+    "min": -1,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.0,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "iron",
+      "label_es": "Oscura"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "pants_grey",
+      "label_es": "Pizarra"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   },
+   {
+    "id": "parts",
+    "label_es": "Piezas",
+    "type": "int",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 2,
+    "group": "forma"
+   },
+   {
+    "id": "runes",
+    "label_es": "Runas",
+    "type": "bool",
+    "default": false,
+    "group": "detalle"
+   }
+  ],
+  "vars": {
+   "h": "0.9*height"
+  },
+  "bones": {
+   "root": {},
+   "rock": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "id": "base",
+    "bone": "rock",
+    "shape": "frustum",
+    "from": [
+     0,
+     0,
+     0
+    ],
+    "to": [
+     "0.04*lean",
+     "0.3*h",
+     0
+    ],
+    "radius": "0.12*width",
+    "radius2": "0.085*width",
+    "material": "stone"
+   },
+   {
+    "id": "mid",
+    "bone": "rock",
+    "shape": "frustum",
+    "from": [
+     "0.04*lean",
+     "0.28*h",
+     0
+    ],
+    "to": [
+     "0.1*lean",
+     "0.6*h",
+     0
+    ],
+    "radius": "0.09*width",
+    "radius2": "0.06*width",
+    "material": "stone2",
+    "rot": [
+     0,
+     20,
+     0
+    ]
+   },
+   {
+    "if": "parts>=2",
+    "id": "tip",
+    "bone": "rock",
+    "shape": "cone",
+    "from": [
+     "0.1*lean",
+     "0.58*h",
+     0
+    ],
+    "to": [
+     "0.15*lean",
+     "0.85*h",
+     0
+    ],
+    "radius": "0.065*width",
+    "material": "stone"
+   },
+   {
+    "if": "parts<2",
+    "id": "tip1",
+    "bone": "rock",
+    "shape": "cone",
+    "from": [
+     "0.1*lean",
+     "0.55*h",
+     0
+    ],
+    "to": [
+     "0.12*lean",
+     "0.7*h",
+     0
+    ],
+    "radius": "0.07*width",
+    "material": "stone"
+   },
+   {
+    "if": "parts>=3",
+    "id": "side",
+    "bone": "rock",
+    "shape": "cone",
+    "from": [
+     "-0.1*width",
+     0,
+     0.03
+    ],
+    "to": [
+     "-0.12*width",
+     "0.35*h",
+     0.03
+    ],
+    "radius": "0.06*width",
+    "material": "stone2"
+   },
+   {
+    "if": "runes",
+    "repeat": 3,
+    "as": "i",
+    "bone": "rock",
+    "shape": "box",
+    "pos": [
+     "0.02*lean",
+     "0.12*h+0.1*h*i",
+     "0.1*width"
+    ],
+    "size": [
+     0.02,
+     0.014,
+     0.006
+    ],
+    "material": "rune"
+   }
+  ],
+  "materials": {
+   "stone": {
+    "ramp": "$stone"
+   },
+   "stone2": {
+    "ramp": "stone"
+   },
+   "rune": {
+    "ramp": [
+     "#2a8aa8",
+     "#40d0d8",
+     "#80f0f0",
+     "#d0ffff"
+    ]
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 1.5,
+     "shift": 0.014,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   },
+   {
+    "name": "cracking",
+    "animator": "crack",
+    "params": {
+     "max": 1,
+     "damage": 0.35
+    },
+    "frames": 4,
+    "fps": 4
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 8,
+     "debris": 20,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   },
+   {
+    "name": "glow",
+    "animator": "pulse",
+    "params": {
+     "bones": [
+      "rock"
+     ],
+     "amp": 0.0,
+     "freq": 1,
+     "shift": [
+      "rune"
+     ],
+     "shift_thr": 0.3
+    },
+    "frames": 8,
+    "fps": 6
+   }
+  ]
+ },
+ {
+  "id": "rock.pile",
+  "label_es": "Pila de piedras / cairn",
+  "tags": [
+   "roca",
+   "pila",
+   "cairn",
+   "rompible"
+  ],
+  "params": [
+   {
+    "id": "stones",
+    "label_es": "Piedras",
+    "type": "int",
+    "min": 3,
+    "max": 7,
+    "step": 1,
+    "default": 5,
+    "group": "forma"
+   },
+   {
+    "id": "size",
+    "label_es": "Tamaño",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "iron",
+      "label_es": "Oscura"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   },
+   {
+    "id": "balanced",
+    "label_es": "Apilada (cairn)",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "rock": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "stones",
+    "as": "i",
+    "bone": "rock",
+    "shape": "ellipsoid",
+    "pos": [
+     "(balanced?0.01*(i%2*2-1):sin(i*137)*0.1)*size",
+     "(balanced?0.035+0.055*i:0.04+0.03*(i%3))*size",
+     "(balanced?0:cos(i*137)*0.1)*size"
+    ],
+    "size": [
+     "(balanced?0.12-0.015*i:0.07)*size",
+     "0.035*size",
+     "(balanced?0.1-0.012*i:0.06)*size"
+    ],
+    "material": "m_{i%2}",
+    "jitter": {
+     "pos": 0.005,
+     "size": 0.1,
+     "rot": 10
+    }
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$stone"
+   },
+   "m_1": {
+    "ramp": "stone"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 2.5,
+     "shift": 0.014,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   },
+   {
+    "name": "cracking",
+    "animator": "crack",
+    "params": {
+     "max": 1,
+     "damage": 0.35
+    },
+    "frames": 4,
+    "fps": 4
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 7,
+     "debris": 20,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "rock.pebbles",
+  "label_es": "Guijarros",
+  "tags": [
+   "piedras",
+   "guijarros"
+  ],
+  "params": [
+   {
+    "id": "count",
+    "label_es": "Piedras",
+    "type": "int",
+    "min": 3,
+    "max": 10,
+    "step": 1,
+    "default": 6,
+    "group": "forma"
+   },
+   {
+    "id": "spread",
+    "label_es": "Dispersión",
+    "type": "float",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "iron",
+      "label_es": "Oscura"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     },
+     {
+      "id": "bronze",
+      "label_es": "Cobriza"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "rock": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "count",
+    "as": "i",
+    "bone": "rock",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*137)*(0.03+0.1*((i*3)%5)/4)*spread",
+     0.015,
+     "cos(i*137)*(0.03+0.09*((i*3)%5)/4)*spread"
+    ],
+    "size": [
+     "0.03+0.012*(i%3)",
+     "0.02+0.005*(i%2)",
+     "0.025+0.01*(i%3)"
+    ],
+    "material": "m_{i%2}",
+    "jitter": {
+     "size": 0.2,
+     "rot": 20
+    }
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$stone"
+   },
+   "m_1": {
+    "ramp": "stone"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 5,
+     "debris": 16,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ],
+  "fit": 0.5
+ },
+ {
+  "id": "ruin.column",
+  "label_es": "Columna / pilar de ruina",
+  "tags": [
+   "ruina",
+   "columna",
+   "rompible"
+  ],
+  "params": [
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.4,
+    "max": 1.6,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "broken",
+    "label_es": "Rota",
+    "type": "float",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.0,
+    "group": "forma"
+   },
+   {
+    "id": "fallen",
+    "label_es": "Caída",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     },
+     {
+      "id": "cloth_linen",
+      "label_es": "Mármol"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   },
+   {
+    "id": "capital",
+    "label_es": "Capitel",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   },
+   {
+    "id": "fluted",
+    "label_es": "Estrías",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   }
+  ],
+  "vars": {
+   "h": "height"
+  },
+  "bones": {
+   "root": {},
+   "c": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "if": "!fallen",
+    "id": "base",
+    "bone": "c",
+    "shape": "box",
+    "pos": [
+     0,
+     0.02,
+     0
+    ],
+    "size": [
+     0.09,
+     0.02,
+     0.09
+    ],
+    "material": "stone"
+   },
+   {
+    "if": "!fallen",
+    "id": "shaft",
+    "bone": "c",
+    "shape": "cylinder",
+    "from": [
+     0,
+     0.04,
+     0
+    ],
+    "to": [
+     0,
+     "0.04+0.45*h*(1-0.5*broken)",
+     0
+    ],
+    "radius": 0.065,
+    "material": "stone"
+   },
+   {
+    "if": "!fallen&&capital&&broken<0.5",
+    "id": "cap",
+    "bone": "c",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.06+0.45*h*(1-0.5*broken)",
+     0
+    ],
+    "size": [
+     0.09,
+     0.02,
+     0.09
+    ],
+    "material": "stone2"
+   },
+   {
+    "if": "!fallen&&broken>0.3",
+    "id": "jag",
+    "bone": "c",
+    "shape": "cone",
+    "from": [
+     0.01,
+     "0.04+0.45*h*(1-0.5*broken)",
+     0
+    ],
+    "to": [
+     0.03,
+     "0.04+0.45*h*(1-0.5*broken)+0.05",
+     0
+    ],
+    "radius": 0.04,
+    "material": "stone2"
+   },
+   {
+    "if": "!fallen&&fluted&&px>=32",
+    "repeat": 4,
+    "as": "i",
+    "bone": "c",
+    "shape": "box",
+    "pos": [
+     "sin(i*45)*0.063",
+     "0.04+0.22*h*(1-0.5*broken)",
+     "cos(i*45)*0.063"
+    ],
+    "size": [
+     0.006,
+     "0.2*h*(1-0.5*broken)",
+     0.006
+    ],
+    "rot": [
+     0,
+     "i*45",
+     0
+    ],
+    "material": "stone2"
+   },
+   {
+    "if": "fallen",
+    "id": "drum1",
+    "bone": "c",
+    "shape": "cylinder",
+    "from": [
+     -0.22,
+     0.065,
+     0
+    ],
+    "to": [
+     0.03,
+     0.065,
+     0.01
+    ],
+    "radius": 0.065,
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "material": "stone"
+   },
+   {
+    "if": "fallen",
+    "id": "drum2",
+    "bone": "c",
+    "shape": "cylinder",
+    "from": [
+     0.08,
+     0.065,
+     0.05
+    ],
+    "to": [
+     0.2,
+     0.065,
+     0.1
+    ],
+    "radius": 0.062,
+    "material": "stone2"
+   },
+   {
+    "if": "fallen&&capital",
+    "id": "capf",
+    "bone": "c",
+    "shape": "box",
+    "pos": [
+     -0.17,
+     0.05,
+     -0.12
+    ],
+    "size": [
+     0.07,
+     0.03,
+     0.07
+    ],
+    "rot": [
+     0,
+     25,
+     0
+    ],
+    "material": "stone2"
+   }
+  ],
+  "materials": {
+   "stone": {
+    "ramp": "$stone"
+   },
+   "stone2": {
+    "ramp": "stone"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 2.5,
+     "shift": 0.014,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   },
+   {
+    "name": "cracking",
+    "animator": "crack",
+    "params": {
+     "max": 1,
+     "damage": 0.35
+    },
+    "frames": 4,
+    "fps": 4
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 8,
+     "debris": 20,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ]
+ },
+ {
+  "id": "ruin.wall",
+  "label_es": "Muro en ruinas",
+  "tags": [
+   "ruina",
+   "muro",
+   "rompible"
+  ],
+  "params": [
+   {
+    "id": "length",
+    "label_es": "Largo",
+    "type": "float",
+    "min": 0.6,
+    "max": 1.8,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "height",
+    "label_es": "Altura",
+    "type": "float",
+    "min": 0.4,
+    "max": 1.5,
+    "step": 0.01,
+    "default": 1.0,
+    "group": "forma"
+   },
+   {
+    "id": "broken",
+    "label_es": "Derrumbado",
+    "type": "float",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "default": 0.4,
+    "group": "forma"
+   },
+   {
+    "id": "stone",
+    "label_es": "Piedra",
+    "type": "enum",
+    "options": [
+     {
+      "id": "stone",
+      "label_es": "Gris"
+     },
+     {
+      "id": "wood_light",
+      "label_es": "Arenisca"
+     },
+     {
+      "id": "fur_cream",
+      "label_es": "Caliza"
+     },
+     {
+      "id": "pants_grey",
+      "label_es": "Pizarra"
+     }
+    ],
+    "default": "stone",
+    "group": "material"
+   },
+   {
+    "id": "arch",
+    "label_es": "Con arco",
+    "type": "bool",
+    "default": false,
+    "group": "forma"
+   },
+   {
+    "id": "rubble",
+    "label_es": "Escombros",
+    "type": "bool",
+    "default": true,
+    "group": "forma"
+   }
+  ],
+  "bones": {
+   "root": {},
+   "w": {
+    "parent": "root"
+   }
+  },
+  "parts": [
+   {
+    "repeat": "floor(length*5)",
+    "as": "i",
+    "bone": "w",
+    "shape": "box",
+    "pos": [
+     "(i-(floor(length*5)-1)/2)*0.07",
+     "(0.07*(0.4+0.6*(1-broken*((i*7)%5)/4)*height))",
+     "0"
+    ],
+    "size": [
+     0.034,
+     "0.07*(0.4+0.6*(1-broken*((i*7)%5)/4)*height)",
+     0.05
+    ],
+    "material": "m_{i%2}",
+    "jitter": {
+     "size": 0.05
+    }
+   },
+   {
+    "repeat": "floor(length*5)",
+    "as": "i",
+    "bone": "w",
+    "shape": "box",
+    "pos": [
+     "(i-(floor(length*5)-1)/2)*0.07",
+     "0.13*(0.4+0.6*(1-broken*((i*7)%5)/4)*height)+0.01",
+     "0"
+    ],
+    "size": [
+     0.034,
+     0.012,
+     0.045
+    ],
+    "material": "m_{(i+1)%2}"
+   },
+   {
+    "if": "arch",
+    "id": "arc",
+    "bone": "w",
+    "shape": "box",
+    "pos": [
+     0,
+     "0.2*height",
+     0
+    ],
+    "size": [
+     "0.06*length",
+     0.025,
+     0.05
+    ],
+    "material": "m_1"
+   },
+   {
+    "if": "rubble",
+    "repeat": 5,
+    "as": "i",
+    "bone": "w",
+    "shape": "ellipsoid",
+    "pos": [
+     "sin(i*137)*0.17*length",
+     0.02,
+     "0.06+0.03*(i%3)"
+    ],
+    "size": [
+     0.03,
+     0.02,
+     0.025
+    ],
+    "material": "m_{i%2}",
+    "jitter": {
+     "rot": 20
+    }
+   }
+  ],
+  "materials": {
+   "m_0": {
+    "ramp": "$stone"
+   },
+   "m_1": {
+    "ramp": "stone"
+   }
+  },
+  "animations": [
+   {
+    "name": "idle",
+    "animator": "static"
+   },
+   {
+    "name": "hit",
+    "animator": "shake",
+    "params": {
+     "amp": 2.5,
+     "shift": 0.014,
+     "cycles": 3,
+     "decay": 4
+    },
+    "frames": 6,
+    "fps": 14
+   },
+   {
+    "name": "cracking",
+    "animator": "crack",
+    "params": {
+     "max": 1,
+     "damage": 0.35
+    },
+    "frames": 4,
+    "fps": 4
+   },
+   {
+    "name": "break",
+    "animator": "shatter",
+    "params": {
+     "chunks": 9,
+     "debris": 24,
+     "speed": 0.9
+    },
+    "frames": 10,
+    "fps": 12
+   }
+  ],
+  "fit": 0.6
+ }
+]

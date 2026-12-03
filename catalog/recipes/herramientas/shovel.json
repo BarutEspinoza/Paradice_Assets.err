@@ -1,21 +1,337 @@
 {
-  "id": "tool.shovel", "label_es": "Pala", "category": "herramientas", "tags": ["herramienta", "jardinería"],
-  "params": [
-    {"id": "length", "label_es": "Largo del mango", "type": "float", "min": 0.6, "max": 1.5, "step": 0.01, "default": 1.0, "group": "forma"},
-    {"id": "blade", "label_es": "Ancho de la hoja", "type": "float", "min": 0.6, "max": 1.6, "step": 0.01, "default": 1.0, "group": "forma"},
-    {"id": "metal", "label_es": "Metal", "type": "enum", "options": [{"id": "iron", "label_es": "Hierro"}, {"id": "metal", "label_es": "Acero"}, {"id": "bronze", "label_es": "Bronce"}, {"id": "gold", "label_es": "Oro"}], "default": "iron", "group": "material"},
-    {"id": "wood", "label_es": "Madera", "type": "enum", "options": [{"id": "wood", "label_es": "Oscura"}, {"id": "wood_light", "label_es": "Clara"}], "default": "wood_light", "group": "material"}
-  ],
-  "vars": {"L": "0.3*length", "B": "0.05*blade"},
-  "icon": {"roll": 38, "yaw": 20},
-  "bones": {"root": {}},
-  "parts": [
-    {"id": "handle", "bone": "root", "shape": "cylinder", "from": [0, "-L*0.7", 0], "to": [0, "L", 0], "radius": 0.02, "material": "wood"},
-    {"id": "grip", "bone": "root", "shape": "box", "pos": [0, "L", 0], "size": [0.05, 0.018, 0.02], "material": "wood"},
-    {"id": "socket", "bone": "root", "shape": "frustum", "from": [0, "-L*0.7", 0], "to": [0, "-L*0.7-0.07", 0], "radius": 0.03, "radius2": 0.026, "material": "metal"},
-    {"id": "blade", "bone": "root", "shape": "box", "pos": [0, "-L*0.7-0.14", 0], "size": ["B", 0.075, 0.012], "round": 0.01, "material": "metal"},
-    {"id": "tip", "bone": "root", "shape": "frustum", "from": [0, "-L*0.7-0.2", 0], "to": [0, "-L*0.7-0.27", 0], "radius": "B*0.95", "radius2": 0.006, "scale": [1, 0.25], "material": "metal"}
-  ],
-  "materials": {"wood": {"ramp": "$wood"}, "metal": {"ramp": "$metal"}},
-  "animations": [{"name": "idle", "animator": "static"}]
+ "id": "tool.shovel",
+ "label_es": "Pala",
+ "category": "herramientas",
+ "tags": [
+  "herramienta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del mango",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "blade",
+   "label_es": "Ancho de la hoja",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01
+  },
+  {
+   "id": "point",
+   "label_es": "Punta",
+   "type": "float",
+   "default": 0.6,
+   "group": "forma",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "id": "tier",
+   "label_es": "Material",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Cobre"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Mágico"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera del mango",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "L": "0.3*length",
+  "B": "0.05*blade",
+  "Y": "-L*0.7"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -45,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "handle",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "Y",
+    0
+   ],
+   "to": [
+    0,
+    "L",
+    0
+   ],
+   "radius": 0.02,
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "grip",
+   "shape": "box",
+   "pos": [
+    0,
+    "L",
+    0
+   ],
+   "size": [
+    0.06,
+    0.022,
+    0.024
+   ],
+   "material": "wood",
+   "bone": "it"
+  },
+  {
+   "id": "socket",
+   "shape": "frustum",
+   "from": [
+    0,
+    "Y",
+    0
+   ],
+   "to": [
+    0,
+    "Y-0.07",
+    0
+   ],
+   "radius": 0.03,
+   "radius2": 0.026,
+   "material": "hm",
+   "if": "tier!='wood'&&tier!='stone'",
+   "bone": "it"
+  },
+  {
+   "id": "lashing",
+   "shape": "box",
+   "pos": [
+    0,
+    "Y-0.02",
+    0
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.04
+   ],
+   "material": "bind",
+   "if": "tier=='wood'||tier=='stone'",
+   "bone": "it"
+  },
+  {
+   "id": "blade",
+   "shape": "box",
+   "pos": [
+    0,
+    "Y-0.14",
+    0
+   ],
+   "size": [
+    "B*2",
+    0.1,
+    0.012
+   ],
+   "material": "hm",
+   "round": 0.01,
+   "bone": "it"
+  },
+  {
+   "id": "tip",
+   "shape": "frustum",
+   "from": [
+    0,
+    "Y-0.19",
+    0
+   ],
+   "to": [
+    0,
+    "Y-0.1-0.1*(0.5+point)",
+    0
+   ],
+   "radius": "B*0.98",
+   "radius2": "B*0.1*(1-point)",
+   "material": "hm",
+   "scale": [
+    1,
+    0.25
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "rib",
+   "shape": "box",
+   "pos": [
+    0,
+    "Y-0.12",
+    0.008
+   ],
+   "size": [
+    0.014,
+    0.1,
+    0.01
+   ],
+   "material": "hm",
+   "if": "tier!='wood'&&tier!='stone'&&px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "ruby",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Y-0.04",
+    0.02
+   ],
+   "size": [
+    0.014,
+    0.014,
+    0.01
+   ],
+   "material": "ruby",
+   "if": "tier=='gold'",
+   "bone": "it"
+  },
+  {
+   "id": "crystal",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Y-0.02",
+    0
+   ],
+   "size": [
+    0.025,
+    0.037500000000000006,
+    0.025
+   ],
+   "material": "gem",
+   "bone": "gem",
+   "if": "tier=='cloth_purple'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "hm": {
+   "ramp": "$tier"
+  },
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
 }

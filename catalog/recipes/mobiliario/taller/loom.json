@@ -1,0 +1,390 @@
+{
+ "id": "workshop.loom",
+ "label_es": "Telar",
+ "tags": [
+  "telar",
+  "tejer",
+  "oficio"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "floor",
+     "label_es": "Telar de pedales"
+    },
+    {
+     "id": "vertical",
+     "label_es": "Telar vertical"
+    }
+   ],
+   "default": "floor",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "weave",
+   "label_es": "Tejido",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "warp",
+   "label_es": "Urdimbre",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "progress",
+   "label_es": "Tejido hecho",
+   "type": "float",
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "default": 0.5,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "f_post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.17,
+    0.2,
+    0.1
+   ],
+   "size": [
+    0.016,
+    0.2,
+    0.016
+   ],
+   "mirror": "xz",
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_beam_t",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.38,
+    0.1
+   ],
+   "size": [
+    0.17,
+    0.018,
+    0.018
+   ],
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_beam_t2",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.38,
+    -0.1
+   ],
+   "size": [
+    0.17,
+    0.018,
+    0.018
+   ],
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_side",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.17,
+    0.38,
+    0
+   ],
+   "size": [
+    0.016,
+    0.016,
+    0.1
+   ],
+   "mirror": "x",
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_low",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.17,
+    0.1,
+    0
+   ],
+   "size": [
+    0.014,
+    0.014,
+    0.1
+   ],
+   "mirror": "x",
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_warp_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "warp",
+   "pos": [
+    "-0.15+0.03*k",
+    0.24,
+    0.0
+   ],
+   "size": [
+    0.004,
+    0.14,
+    0.1
+   ],
+   "repeat": 11,
+   "as": "k",
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_weave",
+   "bone": "root",
+   "shape": "box",
+   "material": "weave",
+   "pos": [
+    0,
+    "0.12+0.1*progress",
+    0.0
+   ],
+   "size": [
+    0.16,
+    "0.01+0.1*progress",
+    0.1
+   ],
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_bench",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.13,
+    0.3
+   ],
+   "size": [
+    0.13,
+    0.014,
+    0.06
+   ],
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_bench_l",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.065,
+    0.3
+   ],
+   "size": [
+    0.012,
+    0.065,
+    0.05
+   ],
+   "mirror": "x",
+   "if": "style=='floor'"
+  },
+  {
+   "id": "f_pedal_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "0.08*(2*k-1)",
+    0.02,
+    0.2
+   ],
+   "size": [
+    0.02,
+    0.01,
+    0.07
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "style=='floor'"
+  },
+  {
+   "id": "v_post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.2,
+    0.3,
+    0.0
+   ],
+   "size": [
+    0.018,
+    0.3,
+    0.018
+   ],
+   "mirror": "x",
+   "if": "style=='vertical'"
+  },
+  {
+   "id": "v_beam",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.58,
+    0.0
+   ],
+   "size": [
+    0.22,
+    0.02,
+    0.02
+   ],
+   "if": "style=='vertical'"
+  },
+  {
+   "id": "v_foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.2,
+    0.01,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.01,
+    0.12
+   ],
+   "mirror": "x",
+   "if": "style=='vertical'"
+  },
+  {
+   "id": "v_warp_{k}",
+   "bone": "root",
+   "shape": "box",
+   "material": "warp",
+   "pos": [
+    "-0.18+0.03*k",
+    0.36,
+    0.0
+   ],
+   "size": [
+    0.004,
+    0.2,
+    0.008
+   ],
+   "repeat": 13,
+   "as": "k",
+   "if": "style=='vertical'"
+  },
+  {
+   "id": "v_weave",
+   "bone": "root",
+   "shape": "box",
+   "material": "weave",
+   "pos": [
+    0,
+    "0.46-0.1*progress",
+    0.0
+   ],
+   "size": [
+    0.19,
+    "0.02+0.1*progress",
+    0.012
+   ],
+   "if": "style=='vertical'"
+  },
+  {
+   "id": "v_weight_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "stone",
+   "pos": [
+    "-0.18+0.06*k",
+    0.09,
+    0.0
+   ],
+   "size": [
+    0.016,
+    0.02,
+    0.016
+   ],
+   "repeat": 7,
+   "as": "k",
+   "if": "style=='vertical'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "weave": {
+   "ramp": "$weave"
+  },
+  "warp": {
+   "ramp": "$warp"
+  },
+  "stone": {
+   "ramp": "stone"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/taller"
+}

@@ -1,0 +1,54 @@
+[
+ {
+  "id": "nat_mushroom_giant",
+  "recipe": "fungi.giant",
+  "label_es": "Seta gigante morada",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_giant_red",
+  "recipe": "fungi.giant",
+  "label_es": "Seta gigante roja",
+  "tags": [],
+  "params": {
+   "cap": "cloth_red",
+   "vines": true
+  },
+  "variation": {
+   "height": 0.15,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_giant_brown",
+  "recipe": "fungi.giant",
+  "label_es": "Seta gigante parda",
+  "tags": [],
+  "params": {
+   "cap": "leather",
+   "spots": false,
+   "cap_w": 1.3,
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.15,
+   "cap_w": 0.15
+  }
+ },
+ {
+  "id": "nat_mushroom_giant_glow",
+  "recipe": "fungi.giant_glow",
+  "label_es": "Seta gigante luminosa",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "cap_w": 0.15
+  }
+ }
+]

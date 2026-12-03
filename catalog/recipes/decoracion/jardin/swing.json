@@ -1,0 +1,284 @@
+{
+ "id": "deco.swing",
+ "label_es": "Columpio",
+ "tags": [
+  "columpio",
+  "parque",
+  "jardín"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "plank",
+     "label_es": "De tabla"
+    },
+    {
+     "id": "tire",
+     "label_es": "De neumático"
+    },
+    {
+     "id": "bench",
+     "label_es": "De banco doble"
+    }
+   ],
+   "default": "plank",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "amp",
+   "label_es": "Balanceo",
+   "type": "float",
+   "min": 0.3,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "seat": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.5,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "leg",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.2,
+    0.0,
+    0.1
+   ],
+   "to": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "radius": 0.018,
+   "mirror": "xz"
+  },
+  {
+   "id": "beam",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    -0.22,
+    0.5,
+    0
+   ],
+   "to": [
+    0.22,
+    0.5,
+    0
+   ],
+   "radius": 0.02
+  },
+  {
+   "id": "rope_{k}",
+   "bone": "seat",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    "0.08*(2*k-1)",
+    "0.0",
+    "0"
+   ],
+   "to": [
+    "0.08*(2*k-1)",
+    "-0.3",
+    "0"
+   ],
+   "radius": 0.006,
+   "repeat": 2,
+   "as": "k"
+  },
+  {
+   "id": "plank",
+   "bone": "seat",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    -0.31,
+    0
+   ],
+   "size": [
+    0.1,
+    0.01,
+    0.04
+   ],
+   "if": "style=='plank'"
+  },
+  {
+   "id": "tire",
+   "bone": "seat",
+   "shape": "cylinder",
+   "material": "rubber",
+   "from": [
+    0,
+    -0.31,
+    -0.03
+   ],
+   "to": [
+    0,
+    -0.31,
+    0.03
+   ],
+   "radius": 0.075,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "if": "style=='tire'"
+  },
+  {
+   "id": "b_seat",
+   "bone": "seat",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    -0.31,
+    0
+   ],
+   "size": [
+    0.16,
+    0.01,
+    0.05
+   ],
+   "if": "style=='bench'"
+  },
+  {
+   "id": "b_back",
+   "bone": "seat",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    -0.24,
+    -0.05
+   ],
+   "size": [
+    0.16,
+    0.04,
+    0.008
+   ],
+   "if": "style=='bench'"
+  },
+  {
+   "id": "rope_a",
+   "bone": "seat",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0.08,
+    0,
+    0
+   ],
+   "to": [
+    0.08,
+    -0.3,
+    0
+   ],
+   "radius": 0.006
+  },
+  {
+   "id": "rope_b",
+   "bone": "seat",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    -0.08,
+    0,
+    0
+   ],
+   "to": [
+    -0.08,
+    -0.3,
+    0
+   ],
+   "radius": 0.006
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  },
+  "rubber": {
+   "ramp": [
+    "#16181c",
+    "#24272e",
+    "#363a44",
+    "#4c515e"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "swing",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "seat"
+    ],
+    "amp": 0.0,
+    "roll": "14*amp",
+    "pitch": 0,
+    "freq": 1
+   },
+   "frames": 12,
+   "fps": 8
+  }
+ ],
+ "category": "decoracion/jardin"
+}

@@ -1,0 +1,16 @@
+0	mob_bed_single	Cama sencilla
+1	mob_bed_double	Cama de matrimonio
+2	mob_bed_poster	Cama con postes y dosel
+3	mob_bed_canopy	Cama con cortinas
+4	mob_bed_carved	Cama de cabecero tallado
+5	mob_bed_unmade	Cama deshecha
+6	mob_bunk_wood	Litera de madera
+7	mob_bunk_iron	Litera de hierro
+8	mob_cot_canvas	Catre de lona
+9	mob_cot_hospital	Camilla de hierro
+10	mob_hammock	Hamaca
+11	mob_crib	Cuna de barrotes
+12	mob_cradle	Moisés de balancín
+13	mob_straw_bed	Jergón de paja
+14	mob_bedroll	Saco de dormir enrollado
+15	mob_hay_pile	Cama de heno

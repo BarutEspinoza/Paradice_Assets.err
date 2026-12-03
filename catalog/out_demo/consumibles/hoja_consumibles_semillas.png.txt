@@ -1,0 +1,7 @@
+0	con_seeds_wheat	Semillas de trigo
+1	con_seeds_tomato	Semillas de tomate
+2	con_seeds_eggplant	Semillas de berenjena
+3	con_seeds_greens	Semillas de verduras
+4	con_seeds_pumpkin	Semillas de calabaza
+5	con_seeds_flower	Semillas de flores
+6	con_seeds_magic	Semillas mágicas

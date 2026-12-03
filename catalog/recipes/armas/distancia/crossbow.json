@@ -1,0 +1,369 @@
+{
+ "id": "weapon.crossbow",
+ "label_es": "Ballesta",
+ "category": "armas/distancia",
+ "tags": [
+  "arma",
+  "ballesta"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "loaded",
+   "label_es": "Con virote",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "mat",
+   "label_es": "Arco",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  },
+  {
+   "id": "trim",
+   "label_es": "Herrajes",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "stock",
+   "shape": "box",
+   "pos": [
+    0,
+    "-0.02",
+    0
+   ],
+   "size": [
+    0.05,
+    "0.4*size",
+    0.045
+   ],
+   "material": "woodm",
+   "bone": "it"
+  },
+  {
+   "id": "butt",
+   "shape": "box",
+   "pos": [
+    0,
+    "-0.2*size-0.03",
+    0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.05
+   ],
+   "material": "woodm",
+   "bone": "it"
+  },
+  {
+   "id": "track",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.01",
+    0.03
+   ],
+   "size": [
+    0.02,
+    "0.36*size",
+    0.012
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "trigger",
+   "shape": "box",
+   "pos": [
+    0,
+    "-0.06",
+    -0.03
+   ],
+   "size": [
+    0.012,
+    0.05,
+    0.02
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "prodl",
+   "shape": "capsule",
+   "from": [
+    "0.02",
+    "0.2*size",
+    0
+   ],
+   "to": [
+    "0.22*size",
+    "0.2*size+0.04",
+    0
+   ],
+   "radius": 0.022,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "prodr",
+   "shape": "capsule",
+   "from": [
+    "-0.02",
+    "0.2*size",
+    0
+   ],
+   "to": [
+    "-0.22*size",
+    "0.2*size+0.04",
+    0
+   ],
+   "radius": 0.022,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "strl",
+   "shape": "cylinder",
+   "from": [
+    "0.22*size",
+    "0.2*size+0.04",
+    0.0
+   ],
+   "to": [
+    0,
+    "0.2*size-0.1",
+    0.025
+   ],
+   "radius": 0.006,
+   "material": "cord",
+   "bone": "it"
+  },
+  {
+   "id": "strr",
+   "shape": "cylinder",
+   "from": [
+    "-0.22*size",
+    "0.2*size+0.04",
+    0.0
+   ],
+   "to": [
+    0,
+    "0.2*size-0.1",
+    0.025
+   ],
+   "radius": 0.006,
+   "material": "cord",
+   "bone": "it"
+  },
+  {
+   "id": "stirrup",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.2*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.2*size+0.05",
+    0
+   ],
+   "radius": 0.03,
+   "material": "trim",
+   "if": "false",
+   "bone": "it"
+  },
+  {
+   "id": "bolt",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-0.08",
+    0.04
+   ],
+   "to": [
+    0,
+    "0.2*size+0.06",
+    0.04
+   ],
+   "radius": 0.01,
+   "material": "woodm",
+   "if": "loaded",
+   "bone": "it"
+  },
+  {
+   "id": "boltp",
+   "shape": "cone",
+   "from": [
+    0,
+    "0.2*size+0.06",
+    0.04
+   ],
+   "to": [
+    0,
+    "0.2*size+0.12",
+    0.04
+   ],
+   "radius": 0.016,
+   "material": "iron",
+   "if": "loaded",
+   "bone": "it"
+  },
+  {
+   "id": "riser",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.2*size",
+    0
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.05
+   ],
+   "material": "trim",
+   "bone": "it"
+  },
+  {
+   "id": "stir",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.2*size+0.06",
+    0
+   ],
+   "size": [
+    0.045,
+    0.02,
+    0.02
+   ],
+   "material": "trim",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$mat"
+  },
+  "trim": {
+   "ramp": "$trim"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

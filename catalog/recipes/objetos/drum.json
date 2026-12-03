@@ -1,0 +1,496 @@
+{
+ "id": "obj.drum",
+ "label_es": "Tambor",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "h",
+   "label_es": "Altura",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01
+  },
+  {
+   "id": "r",
+   "label_es": "Radio",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "sticks",
+   "label_es": "Baquetas",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "sh",
+   "label_es": "Caja",
+   "type": "enum",
+   "default": "wood",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    }
+   ]
+  },
+  {
+   "id": "sk",
+   "label_es": "Parche",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Piel"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "fur_cream",
+     "label_es": "Crema"
+    }
+   ]
+  },
+  {
+   "id": "hp",
+   "label_es": "Aro",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  },
+  {
+   "id": "rp",
+   "label_es": "Cuerda",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "shell",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.2*h",
+    0
+   ],
+   "radius": "0.12*r",
+   "material": "sh"
+  },
+  {
+   "id": "skin",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.2*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.215*h",
+    0
+   ],
+   "radius": "0.125*r",
+   "material": "sk"
+  },
+  {
+   "id": "skinb",
+   "shape": "cylinder",
+   "from": [
+    0,
+    -0.012,
+    0
+   ],
+   "to": [
+    0,
+    0.0,
+    0
+   ],
+   "radius": "0.125*r",
+   "material": "sk"
+  },
+  {
+   "id": "hoopT",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.19*h",
+    0
+   ],
+   "to": [
+    0,
+    "0.205*h",
+    0
+   ],
+   "radius": "0.13*r",
+   "material": "hp"
+  },
+  {
+   "id": "hoopB",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.015,
+    0
+   ],
+   "radius": "0.13*r",
+   "material": "hp"
+  },
+  {
+   "id": "rope0",
+   "shape": "box",
+   "pos": [
+    "0.125*r",
+    "0.1*h",
+    "0.000*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope1",
+   "shape": "box",
+   "pos": [
+    "0.088*r",
+    "0.1*h",
+    "0.088*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope2",
+   "shape": "box",
+   "pos": [
+    "0.000*r",
+    "0.1*h",
+    "0.125*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope3",
+   "shape": "box",
+   "pos": [
+    "-0.088*r",
+    "0.1*h",
+    "0.088*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -135,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope4",
+   "shape": "box",
+   "pos": [
+    "-0.125*r",
+    "0.1*h",
+    "0.000*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -180,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope5",
+   "shape": "box",
+   "pos": [
+    "-0.088*r",
+    "0.1*h",
+    "-0.088*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -225,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope6",
+   "shape": "box",
+   "pos": [
+    "-0.000*r",
+    "0.1*h",
+    "-0.125*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -270,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "rope7",
+   "shape": "box",
+   "pos": [
+    "0.088*r",
+    "0.1*h",
+    "-0.088*r"
+   ],
+   "size": [
+    0.008,
+    "0.2*h",
+    0.012
+   ],
+   "material": "rp",
+   "rot": [
+    0,
+    -315,
+    0
+   ],
+   "if": "px>=32"
+  },
+  {
+   "id": "stick1",
+   "shape": "capsule",
+   "from": [
+    0.05,
+    "0.23*h",
+    0.0
+   ],
+   "to": [
+    0.16,
+    "0.3*h",
+    0.06
+   ],
+   "radius": 0.011,
+   "material": "wood_light",
+   "if": "sticks"
+  },
+  {
+   "id": "stick2",
+   "shape": "capsule",
+   "from": [
+    -0.03,
+    "0.23*h",
+    0.05
+   ],
+   "to": [
+    -0.14,
+    "0.3*h",
+    0.12
+   ],
+   "radius": 0.011,
+   "material": "wood_light",
+   "if": "sticks"
+  },
+  {
+   "id": "st1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.16,
+    "0.3*h",
+    0.06
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "material": "wood_light",
+   "if": "sticks"
+  },
+  {
+   "id": "st2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.14,
+    "0.3*h",
+    0.12
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "material": "wood_light",
+   "if": "sticks"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "sh": {
+   "ramp": "$sh"
+  },
+  "sk": {
+   "ramp": "$sk"
+  },
+  "hp": {
+   "ramp": "$hp"
+  },
+  "rp": {
+   "ramp": "$rp"
+  },
+  "wood_light": {
+   "ramp": "wood_light"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

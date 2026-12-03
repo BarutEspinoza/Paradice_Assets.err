@@ -1,8 +1,9 @@
 [
  {
-  "id": "chair_wood",
+  "id": "mob_chair_wood",
   "recipe": "furniture.chair",
   "label_es": "Silla de madera",
+  "tags": [],
   "params": {},
   "variation": {
    "width": 0.1,
@@ -11,9 +12,10 @@
   }
  },
  {
-  "id": "chair_cushion",
+  "id": "mob_chair_cushion",
   "recipe": "furniture.chair",
   "label_es": "Silla con cojín",
+  "tags": [],
   "params": {
    "cushion": true,
    "cloth": "cloth_blue",
@@ -24,50 +26,253 @@
   }
  },
  {
-  "id": "stool",
+  "id": "mob_chair_highback",
   "recipe": "furniture.chair",
-  "label_es": "Taburete",
+  "label_es": "Silla de respaldo alto",
+  "tags": [],
   "params": {
-   "back": false,
-   "width": 0.8,
-   "seat_height": 1.1
+   "back_height": 1.7,
+   "seat_height": 1.05,
+   "cushion": true,
+   "cloth": "cloth_green"
+  },
+  "variation": {
+   "back_height": 0.1,
+   "cloth": 0.3
+  }
+ },
+ {
+  "id": "mob_chair_wide",
+  "recipe": "furniture.chair",
+  "label_es": "Silla ancha de taberna",
+  "tags": [],
+  "params": {
+   "width": 1.4,
+   "back_height": 0.55,
+   "wood": "wood_light"
   },
   "variation": {
    "width": 0.1
   }
  },
  {
-  "id": "armchair_red",
-  "recipe": "furniture.armchair",
-  "label_es": "Sillón rojo",
+  "id": "mob_chair_old",
+  "recipe": "furniture.chair",
+  "label_es": "Silla vieja astillada",
+  "tags": [],
+  "params": {
+   "age": 0.7,
+   "cracks": 0.5,
+   "damage": 0.35,
+   "dirt": 0.3
+  },
+  "variation": {
+   "back_height": 0.2
+  }
+ },
+ {
+  "id": "mob_chair_branch",
+  "recipe": "furniture.chair_rustic",
+  "label_es": "Silla de ramas",
+  "tags": [],
   "params": {},
   "variation": {
-   "width": 0.1,
+   "wood": 0.3
+  }
+ },
+ {
+  "id": "mob_chair_stump",
+  "recipe": "furniture.chair_rustic",
+  "label_es": "Silla de tocón",
+  "tags": [],
+  "params": {
+   "style": "stump",
+   "wood": "wood"
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_chair_folding",
+  "recipe": "furniture.chair_rustic",
+  "label_es": "Silla plegable de campaña",
+  "tags": [],
+  "params": {
+   "style": "folding",
+   "cloth": "cloth_green"
+  },
+  "variation": {
    "cloth": 0.4
   }
  },
  {
-  "id": "sofa_green",
-  "recipe": "furniture.sofa",
-  "label_es": "Sofá verde",
-  "params": {
-   "cloth": "cloth_green",
-   "wood": "wood_light"
-  },
+  "id": "mob_stool_round",
+  "recipe": "furniture.stool",
+  "label_es": "Taburete de tres patas",
+  "tags": [],
+  "params": {},
   "variation": {
-   "seats": 0.0
+   "height": 0.1
   }
  },
  {
-  "id": "sofa_big",
-  "recipe": "furniture.sofa",
-  "label_es": "Sofá de tres plazas",
+  "id": "mob_stool_square",
+  "recipe": "furniture.stool",
+  "label_es": "Taburete cuadrado",
+  "tags": [],
   "params": {
-   "seats": 3,
-   "cloth": "cloth_ochre"
+   "style": "square",
+   "wood": "wood_light"
   },
   "variation": {
-   "cloth": 0.5
+   "height": 0.1
   }
+ },
+ {
+  "id": "mob_stool_bar",
+  "recipe": "furniture.stool",
+  "label_es": "Taburete de barra",
+  "tags": [],
+  "params": {
+   "style": "bar",
+   "cushion": true,
+   "cloth": "cloth_red",
+   "height": 1.1
+  },
+  "variation": {
+   "height": 0.1
+  }
+ },
+ {
+  "id": "mob_stool_stump",
+  "recipe": "furniture.stool",
+  "label_es": "Tocón para sentarse",
+  "tags": [],
+  "params": {
+   "style": "stump"
+  },
+  "variation": {
+   "height": 0.2
+  }
+ },
+ {
+  "id": "mob_stool_milking",
+  "recipe": "furniture.stool",
+  "label_es": "Banquillo de ordeño",
+  "tags": [],
+  "params": {
+   "height": 0.65,
+   "wood": "wood_light"
+  },
+  "variation": {
+   "height": 0.05
+  }
+ },
+ {
+  "id": "mob_bench_plank",
+  "recipe": "furniture.bench",
+  "label_es": "Banco de tablones",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.2
+  }
+ },
+ {
+  "id": "mob_bench_log",
+  "recipe": "furniture.bench",
+  "label_es": "Banco de tronco",
+  "tags": [],
+  "params": {
+   "style": "log",
+   "length": 1.2
+  },
+  "variation": {
+   "length": 0.15
+  }
+ },
+ {
+  "id": "mob_bench_pew",
+  "recipe": "furniture.bench",
+  "label_es": "Banco de iglesia",
+  "tags": [],
+  "params": {
+   "style": "pew",
+   "wood": "wood",
+   "length": 1.4
+  },
+  "variation": {
+   "length": 0.2
+  }
+ },
+ {
+  "id": "mob_bench_park",
+  "recipe": "furniture.bench",
+  "label_es": "Banco de parque",
+  "tags": [],
+  "params": {
+   "style": "park",
+   "metal": "iron",
+   "wood": "wood_light",
+   "length": 1.3
+  },
+  "variation": {
+   "length": 0.15
+  }
+ },
+ {
+  "id": "mob_throne_king",
+  "recipe": "furniture.throne",
+  "label_es": "Trono real",
+  "tags": [],
+  "params": {
+   "mat": "wood",
+   "trim": "gold",
+   "cloth": "cloth_red"
+  },
+  "variation": {
+   "back_height": 0.1
+  }
+ },
+ {
+  "id": "mob_throne_chief",
+  "recipe": "furniture.throne",
+  "label_es": "Trono de jefe de clan",
+  "tags": [],
+  "params": {
+   "mat": "bark",
+   "trim": "bronze",
+   "cloth": "cloth_ochre",
+   "steps": false,
+   "crown": false,
+   "back_height": 1.2
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_throne_stone",
+  "recipe": "furniture.throne",
+  "label_es": "Trono de piedra",
+  "tags": [],
+  "params": {
+   "mat": "stone",
+   "trim": "iron",
+   "cloth": "cloth_purple",
+   "moss": 0.12,
+   "age": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "mob_throne_gold",
+  "recipe": "furniture.throne",
+  "label_es": "Trono dorado",
+  "tags": [],
+  "params": {
+   "mat": "gold",
+   "trim": "bronze",
+   "cloth": "cloth_blue",
+   "back_height": 1.5
+  },
+  "variation": {}
  }
 ]

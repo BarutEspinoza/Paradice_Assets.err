@@ -1,0 +1,396 @@
+[
+ {
+  "id": "nat_cypress",
+  "recipe": "tree.cypress",
+  "label_es": "Ciprés",
+  "tags": [
+   "ciprés"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "width": 0.1,
+   "flame": 0.3
+  }
+ },
+ {
+  "id": "nat_cypress_narrow",
+  "recipe": "tree.cypress",
+  "label_es": "Ciprés estrecho",
+  "tags": [
+   "ciprés"
+  ],
+  "params": {
+   "width": 0.4,
+   "height": 1.5
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.1,
+   "flame": 0.3
+  }
+ },
+ {
+  "id": "nat_cypress_wide",
+  "recipe": "tree.cypress",
+  "label_es": "Ciprés ancho",
+  "tags": [
+   "ciprés"
+  ],
+  "params": {
+   "width": 1.2,
+   "height": 1.0,
+   "flame": 0.1,
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_green"
+  },
+  "variation": {
+   "height": 0.15,
+   "width": 0.1,
+   "flame": 0.3
+  }
+ },
+ {
+  "id": "nat_cedar",
+  "recipe": "tree.cedar",
+  "label_es": "Cedro",
+  "tags": [
+   "cedro"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "pads": 1.0,
+   "spread": 0.12,
+   "lean": 0.4
+  }
+ },
+ {
+  "id": "nat_cedar_snowy",
+  "recipe": "tree.cedar",
+  "label_es": "Cedro nevado",
+  "tags": [
+   "cedro",
+   "nieve"
+  ],
+  "params": {
+   "snow": true
+  },
+  "variation": {
+   "height": 0.1,
+   "pads": 1.0,
+   "spread": 0.12,
+   "lean": 0.4
+  }
+ },
+ {
+  "id": "nat_umbrella_pine",
+  "recipe": "tree.cedar",
+  "label_es": "Pino piñonero (parasol)",
+  "tags": [
+   "pino",
+   "parasol"
+  ],
+  "params": {
+   "pads": 2,
+   "spread": 1.4,
+   "height": 1.2,
+   "lean": 0.4,
+   "leaf": "leaf_green",
+   "leaf_shade": "cloth_green"
+  },
+  "variation": {
+   "height": 0.1,
+   "pads": 1.0,
+   "spread": 0.12,
+   "lean": 0.4
+  }
+ },
+ {
+  "id": "nat_cloud_tree",
+  "recipe": "tree.cedar",
+  "label_es": "Árbol nube (bonsái)",
+  "tags": [
+   "bonsái"
+  ],
+  "params": {
+   "pads": 3,
+   "spread": 0.8,
+   "height": 0.6,
+   "trunk_width": 1.4,
+   "lean": 0.8,
+   "leaf": "leaf_green",
+   "leaf_shade": "leaf_dark"
+  },
+  "variation": {
+   "height": 0.1,
+   "pads": 1.0,
+   "spread": 0.12,
+   "lean": 0.4
+  }
+ },
+ {
+  "id": "nat_sequoia",
+  "recipe": "tree.sequoia",
+  "label_es": "Secuoya",
+  "tags": [
+   "secuoya"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "trunk_width": 0.12,
+   "crown": 0.12
+  }
+ },
+ {
+  "id": "nat_sequoia_giant",
+  "recipe": "tree.sequoia",
+  "label_es": "Secuoya gigante",
+  "tags": [
+   "secuoya",
+   "gigante"
+  ],
+  "params": {
+   "height": 2.2,
+   "trunk_width": 2.0,
+   "crown": 0.8
+  },
+  "variation": {
+   "height": 0.15,
+   "trunk_width": 0.12,
+   "crown": 0.12
+  }
+ },
+ {
+  "id": "nat_sequoia_hollow",
+  "recipe": "tree.sequoia",
+  "label_es": "Secuoya hueca",
+  "tags": [
+   "secuoya",
+   "hueca"
+  ],
+  "params": {
+   "hollow": true,
+   "trunk_width": 1.8,
+   "age": 0.4,
+   "moss": 0.3
+  },
+  "variation": {
+   "height": 0.15,
+   "trunk_width": 0.12,
+   "crown": 0.12
+  }
+ },
+ {
+  "id": "nat_willow",
+  "recipe": "tree.willow",
+  "label_es": "Sauce llorón",
+  "tags": [
+   "sauce",
+   "llorón"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "canopy": 0.1,
+   "strands": 2,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_willow_autumn",
+  "recipe": "tree.willow",
+  "label_es": "Sauce llorón de otoño",
+  "tags": [
+   "sauce",
+   "otoño"
+  ],
+  "params": {
+   "leaf": "cloth_ochre",
+   "leaf_shade": "leaf_autumn"
+  },
+  "variation": {
+   "height": 0.1,
+   "canopy": 0.1,
+   "strands": 2,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_willow_old",
+  "recipe": "tree.willow",
+  "label_es": "Sauce llorón viejo",
+  "tags": [
+   "sauce",
+   "viejo"
+  ],
+  "params": {
+   "canopy": 1.3,
+   "height": 1.2,
+   "strands": 13,
+   "droop": 1.3,
+   "moss": 0.4,
+   "age": 0.3
+  },
+  "variation": {
+   "height": 0.1,
+   "canopy": 0.1,
+   "strands": 2,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_baobab",
+  "recipe": "tree.baobab",
+  "label_es": "Baobab",
+  "tags": [
+   "baobab"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "girth": 0.1,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_baobab_bare",
+  "recipe": "tree.baobab",
+  "label_es": "Baobab sin hojas",
+  "tags": [
+   "baobab"
+  ],
+  "params": {
+   "bare": true,
+   "branches": 7
+  },
+  "variation": {
+   "height": 0.1,
+   "girth": 0.1,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_baobab_fat",
+  "recipe": "tree.baobab",
+  "label_es": "Baobab panzón",
+  "tags": [
+   "baobab"
+  ],
+  "params": {
+   "girth": 1.5,
+   "height": 0.8,
+   "branches": 5
+  },
+  "variation": {
+   "height": 0.1,
+   "girth": 0.1,
+   "branches": 1.2
+  }
+ },
+ {
+  "id": "nat_acacia",
+  "recipe": "tree.acacia",
+  "label_es": "Acacia",
+  "tags": [
+   "acacia",
+   "sabana"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "lean": 0.4,
+   "umbrella": 0.12
+  }
+ },
+ {
+  "id": "nat_acacia_wide",
+  "recipe": "tree.acacia",
+  "label_es": "Acacia ancha",
+  "tags": [
+   "acacia"
+  ],
+  "params": {
+   "umbrella": 1.4,
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.1,
+   "lean": 0.4,
+   "umbrella": 0.12
+  }
+ },
+ {
+  "id": "nat_acacia_dry",
+  "recipe": "tree.acacia",
+  "label_es": "Acacia seca",
+  "tags": [
+   "acacia",
+   "seca"
+  ],
+  "params": {
+   "leaf": "cloth_ochre",
+   "leaf_shade": "leaf_autumn",
+   "age": 0.4
+  },
+  "variation": {
+   "height": 0.1,
+   "lean": 0.4,
+   "umbrella": 0.12
+  }
+ },
+ {
+  "id": "nat_olive",
+  "recipe": "tree.olive",
+  "label_es": "Olivo",
+  "tags": [
+   "olivo"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "gnarl": 0.25,
+   "canopy": 0.1
+  }
+ },
+ {
+  "id": "nat_olive_old",
+  "recipe": "tree.olive",
+  "label_es": "Olivo milenario",
+  "tags": [
+   "olivo",
+   "viejo"
+  ],
+  "params": {
+   "gnarl": 1.0,
+   "hollow": true,
+   "height": 0.7,
+   "age": 0.5,
+   "cracks": 0.3
+  },
+  "variation": {
+   "height": 0.1,
+   "gnarl": 0.25,
+   "canopy": 0.1
+  }
+ },
+ {
+  "id": "nat_olive_fruit",
+  "recipe": "tree.olive",
+  "label_es": "Olivo con aceitunas",
+  "tags": [
+   "olivo",
+   "fruta"
+  ],
+  "params": {
+   "olives": true,
+   "canopy": 1.15
+  },
+  "variation": {
+   "height": 0.1,
+   "gnarl": 0.25,
+   "canopy": 0.1
+  }
+ }
+]

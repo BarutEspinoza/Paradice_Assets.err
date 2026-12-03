@@ -1,0 +1,234 @@
+[
+ {
+  "id": "nat_lavender",
+  "recipe": "flower.lavender",
+  "label_es": "Lavanda",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "spikes": 2
+  }
+ },
+ {
+  "id": "nat_lavender_blue",
+  "recipe": "flower.lavender",
+  "label_es": "Lavanda azulada",
+  "tags": [],
+  "params": {
+   "color": "cloth_blue",
+   "spikes": 8,
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.15,
+   "spikes": 2
+  }
+ },
+ {
+  "id": "nat_lavender_white",
+  "recipe": "flower.lavender",
+  "label_es": "Lavanda blanca",
+  "tags": [],
+  "params": {
+   "color": "cloth_linen",
+   "spikes": 5
+  },
+  "variation": {
+   "height": 0.15,
+   "spikes": 2
+  }
+ },
+ {
+  "id": "nat_lavender_small",
+  "recipe": "flower.lavender",
+  "label_es": "Lavanda pequeña",
+  "tags": [],
+  "params": {
+   "spikes": 3,
+   "height": 0.7
+  },
+  "variation": {
+   "height": 0.15,
+   "spikes": 2
+  }
+ },
+ {
+  "id": "nat_lily_white",
+  "recipe": "flower.lily",
+  "label_es": "Lirio blanco",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "petals": 1,
+   "flare": 0.2
+  }
+ },
+ {
+  "id": "nat_lily_orange",
+  "recipe": "flower.lily",
+  "label_es": "Lirio naranja",
+  "tags": [],
+  "params": {
+   "color": "fur_orange",
+   "flare": 1.1
+  },
+  "variation": {
+   "height": 0.15,
+   "petals": 1,
+   "flare": 0.2
+  }
+ },
+ {
+  "id": "nat_lily_pink",
+  "recipe": "flower.lily",
+  "label_es": "Lirio rosa",
+  "tags": [],
+  "params": {
+   "color": "pig_pink",
+   "petals": 6,
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.15,
+   "petals": 1,
+   "flare": 0.2
+  }
+ },
+ {
+  "id": "nat_lily_valley",
+  "recipe": "flower.lily",
+  "label_es": "Lirio del valle",
+  "tags": [],
+  "params": {
+   "color": "cloth_linen",
+   "height": 0.6,
+   "petals": 5,
+   "flare": 0.4
+  },
+  "variation": {
+   "height": 0.15,
+   "petals": 1,
+   "flare": 0.2
+  }
+ },
+ {
+  "id": "nat_orchid_purple",
+  "recipe": "flower.orchid",
+  "label_es": "Orquídea morada",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "blossoms": 1
+  }
+ },
+ {
+  "id": "nat_orchid_white",
+  "recipe": "flower.orchid",
+  "label_es": "Orquídea blanca",
+  "tags": [],
+  "params": {
+   "color": "cloth_linen",
+   "blossoms": 5
+  },
+  "variation": {
+   "height": 0.15,
+   "blossoms": 1
+  }
+ },
+ {
+  "id": "nat_orchid_pink_pot",
+  "recipe": "flower.orchid",
+  "label_es": "Orquídea rosa en maceta",
+  "tags": [],
+  "params": {
+   "color": "pig_pink",
+   "pot": true,
+   "blossoms": 3
+  },
+  "variation": {
+   "height": 0.15,
+   "blossoms": 1
+  }
+ },
+ {
+  "id": "nat_orchid_yellow",
+  "recipe": "flower.orchid",
+  "label_es": "Orquídea amarilla",
+  "tags": [],
+  "params": {
+   "color": "cloth_ochre",
+   "blossoms": 6,
+   "height": 1.2
+  },
+  "variation": {
+   "height": 0.15,
+   "blossoms": 1
+  }
+ },
+ {
+  "id": "nat_bellflower_blue",
+  "recipe": "flower.bellflower",
+  "label_es": "Campanilla azul",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "bells": 1
+  }
+ },
+ {
+  "id": "nat_bellflower_purple",
+  "recipe": "flower.bellflower",
+  "label_es": "Campanilla morada",
+  "tags": [],
+  "params": {
+   "color": "cloth_purple",
+   "bells": 4
+  },
+  "variation": {
+   "height": 0.15,
+   "bells": 1
+  }
+ },
+ {
+  "id": "nat_bellflower_white",
+  "recipe": "flower.bellflower",
+  "label_es": "Campanilla blanca",
+  "tags": [],
+  "params": {
+   "color": "cloth_linen",
+   "bells": 2,
+   "height": 0.8
+  },
+  "variation": {
+   "height": 0.15,
+   "bells": 1
+  }
+ },
+ {
+  "id": "nat_dandelion",
+  "recipe": "flower.dandelion",
+  "label_es": "Diente de león con vilano",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "height": 0.2
+  }
+ },
+ {
+  "id": "nat_dandelion_yellow",
+  "recipe": "flower.dandelion",
+  "label_es": "Diente de león amarillo",
+  "tags": [],
+  "params": {
+   "puff": false,
+   "heads": 3
+  },
+  "variation": {
+   "height": 0.2
+  }
+ }
+]

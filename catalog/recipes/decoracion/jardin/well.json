@@ -1,0 +1,462 @@
+{
+ "id": "deco.well",
+ "label_es": "Pozo",
+ "tags": [
+  "pozo",
+  "agua",
+  "decoración"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "roofed",
+     "label_es": "Con tejadillo"
+    },
+    {
+     "id": "simple",
+     "label_es": "Brocal con cubo"
+    },
+    {
+     "id": "wishing",
+     "label_es": "Pozo de los deseos"
+    }
+   ],
+   "default": "roofed",
+   "group": "forma"
+  },
+  {
+   "id": "stone",
+   "label_es": "Piedra",
+   "type": "enum",
+   "options": [
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "bark",
+     "label_es": "Troncos"
+    }
+   ],
+   "default": "stone",
+   "group": "material"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "moss_on",
+   "label_es": "Musgoso",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "bucket": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.38,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "ring",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.17,
+    0
+   ],
+   "radius": 0.13
+  },
+  {
+   "id": "ring_in",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ink",
+   "from": [
+    0,
+    0.16,
+    0
+   ],
+   "to": [
+    0,
+    0.175,
+    0
+   ],
+   "radius": 0.1
+  },
+  {
+   "id": "ring_cap",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "stone2",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.19,
+    0
+   ],
+   "radius": 0.14
+  },
+  {
+   "id": "post",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.12,
+    0.28,
+    0
+   ],
+   "size": [
+    0.014,
+    0.12,
+    0.014
+   ],
+   "mirror": "x",
+   "if": "style=='roofed'"
+  },
+  {
+   "id": "beam",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.4,
+    0
+   ],
+   "size": [
+    0.14,
+    0.014,
+    0.014
+   ],
+   "if": "style=='roofed'"
+  },
+  {
+   "id": "roof",
+   "bone": "root",
+   "shape": "box",
+   "material": "roofc",
+   "pos": [
+    0.0,
+    0.44,
+    "0.05*0"
+   ],
+   "size": [
+    0.16,
+    0.012,
+    0.12
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "style=='roofed'"
+  },
+  {
+   "id": "roof_a",
+   "bone": "root",
+   "shape": "box",
+   "material": "roofc",
+   "pos": [
+    0,
+    0.47,
+    -0.07
+   ],
+   "size": [
+    0.16,
+    0.012,
+    0.09
+   ],
+   "rot": [
+    -30,
+    0,
+    0
+   ],
+   "if": "style=='roofed'"
+  },
+  {
+   "id": "roof_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "roofc",
+   "pos": [
+    0,
+    0.47,
+    0.07
+   ],
+   "size": [
+    0.16,
+    0.012,
+    0.09
+   ],
+   "rot": [
+    30,
+    0,
+    0
+   ],
+   "if": "style=='roofed'"
+  },
+  {
+   "id": "crank",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    -0.14,
+    0.38,
+    0.0
+   ],
+   "to": [
+    0.14,
+    0.38,
+    0.0
+   ],
+   "radius": 0.008,
+   "if": "style=='roofed'"
+  },
+  {
+   "id": "rope",
+   "bone": "bucket",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    -0.14,
+    0
+   ],
+   "radius": 0.004,
+   "if": "style=='roofed' || style=='simple'"
+  },
+  {
+   "id": "bucket",
+   "bone": "bucket",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    -0.21,
+    0
+   ],
+   "to": [
+    0,
+    -0.14,
+    0
+   ],
+   "radius": 0.026,
+   "radius2": 0.034,
+   "if": "style=='roofed' || style=='simple'"
+  },
+  {
+   "id": "s_post",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.12,
+    0.19,
+    0
+   ],
+   "to": [
+    0.12,
+    0.35,
+    0.0
+   ],
+   "radius": 0.012,
+   "mirror": "x",
+   "if": "style=='simple'"
+  },
+  {
+   "id": "s_bar",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    -0.12,
+    0.35,
+    0
+   ],
+   "to": [
+    0.12,
+    0.35,
+    0
+   ],
+   "radius": 0.01,
+   "if": "style=='simple'"
+  },
+  {
+   "id": "w_coin_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    "0.05*cos(k*120)",
+    0.168,
+    "0.05*sin(k*120)"
+   ],
+   "size": [
+    0.012,
+    0.004,
+    0.012
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "style=='wishing'"
+  },
+  {
+   "id": "w_arch",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.12,
+    0.19,
+    0
+   ],
+   "to": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "radius": 0.012,
+   "mirror": "x",
+   "if": "style=='wishing'"
+  },
+  {
+   "id": "w_arch2",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.0,
+    0.19,
+    0.12
+   ],
+   "to": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "radius": 0.012,
+   "mirror": "z",
+   "if": "style=='wishing'"
+  },
+  {
+   "id": "w_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "gold",
+   "pos": [
+    0,
+    0.42,
+    0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "if": "style=='wishing'"
+  }
+ ],
+ "materials": {
+  "stone": {
+   "ramp": "$stone"
+  },
+  "stone2": {
+   "ramp": "stone"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "wood": {
+   "ramp": "$wood"
+  },
+  "roofc": {
+   "ramp": [
+    "#7a3a24",
+    "#a85434",
+    "#cc7448",
+    "#e6966a"
+   ]
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  },
+  "gold": {
+   "ramp": "gold"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "swing",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "bucket"
+    ],
+    "amp": 0.0,
+    "roll": 4,
+    "freq": 1
+   },
+   "frames": 8,
+   "fps": 6
+  }
+ ],
+ "category": "decoracion/jardin"
+}

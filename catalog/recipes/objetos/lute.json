@@ -1,0 +1,400 @@
+{
+ "id": "obj.lute",
+ "label_es": "Instrumento de cuerda",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "s",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "lute",
+   "group": "forma",
+   "options": [
+    {
+     "id": "lute",
+     "label_es": "Laúd"
+    },
+    {
+     "id": "mandolin",
+     "label_es": "Mandolina"
+    }
+   ]
+  },
+  {
+   "id": "wd",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Rojiza"
+    }
+   ]
+  },
+  {
+   "id": "neck",
+   "label_es": "Mástil",
+   "type": "enum",
+   "default": "wood",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscuro"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Claro"
+    }
+   ]
+  },
+  {
+   "id": "top",
+   "label_es": "Tapa",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Pálida"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -25,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 25,
+  "yaw": 10
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.1*s",
+    0
+   ],
+   "size": [
+    "0.12*s",
+    "0.15*s",
+    "0.06*s"
+   ],
+   "material": "wd",
+   "if": "kind=='lute'",
+   "bone": "it"
+  },
+  {
+   "id": "body2",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.09*s",
+    0
+   ],
+   "size": [
+    "0.1*s",
+    "0.13*s",
+    "0.05*s"
+   ],
+   "material": "wd",
+   "if": "kind=='mandolin'",
+   "bone": "it"
+  },
+  {
+   "id": "top",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.1*s",
+    0.04
+   ],
+   "size": [
+    "0.1*s",
+    "0.13*s",
+    0.03
+   ],
+   "material": "top",
+   "if": "kind=='lute'",
+   "bone": "it"
+  },
+  {
+   "id": "top2",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.09*s",
+    0.035
+   ],
+   "size": [
+    "0.085*s",
+    "0.11*s",
+    0.025
+   ],
+   "material": "top",
+   "if": "kind=='mandolin'",
+   "bone": "it"
+  },
+  {
+   "id": "hole",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.12*s",
+    0.065
+   ],
+   "size": [
+    "0.03*s",
+    "0.03*s",
+    0.01
+   ],
+   "material": "dark",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "neck",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.3*s",
+    0.02
+   ],
+   "size": [
+    0.04,
+    "0.26*s",
+    0.03
+   ],
+   "material": "neck",
+   "bone": "it"
+  },
+  {
+   "id": "fret",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.27*s",
+    0.04
+   ],
+   "size": [
+    0.045,
+    0.1,
+    0.006
+   ],
+   "material": "dark",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "head",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.46*s",
+    0.0
+   ],
+   "size": [
+    0.06,
+    "0.07*s",
+    0.035
+   ],
+   "material": "neck",
+   "rot": [
+    -25,
+    0,
+    0
+   ],
+   "bone": "it"
+  },
+  {
+   "id": "p1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.045,
+    "0.46*s",
+    0.0
+   ],
+   "size": [
+    0.015,
+    0.02,
+    0.015
+   ],
+   "material": "bone",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "p2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.045,
+    "0.46*s",
+    0.0
+   ],
+   "size": [
+    0.015,
+    0.02,
+    0.015
+   ],
+   "material": "bone",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "str1",
+   "shape": "cylinder",
+   "from": [
+    -0.01,
+    "0.18*s",
+    0.06
+   ],
+   "to": [
+    -0.01,
+    "0.44*s",
+    0.04
+   ],
+   "radius": 0.005,
+   "material": "bone",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "str2",
+   "shape": "cylinder",
+   "from": [
+    0.01,
+    "0.18*s",
+    0.06
+   ],
+   "to": [
+    0.01,
+    "0.44*s",
+    0.04
+   ],
+   "radius": 0.005,
+   "material": "bone",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "bridge",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.07*s",
+    0.065
+   ],
+   "size": [
+    0.07,
+    0.015,
+    0.015
+   ],
+   "material": "dark",
+   "bone": "it"
+  },
+  {
+   "id": "pad",
+   "shape": "box",
+   "pos": [
+    0,
+    "-0.0",
+    0
+   ],
+   "size": [
+    0.001,
+    0.001,
+    0.001
+   ],
+   "material": "dark",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "ink"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "wd": {
+   "ramp": "$wd"
+  },
+  "neck": {
+   "ramp": "$neck"
+  },
+  "top": {
+   "ramp": "$top"
+  },
+  "bone": {
+   "ramp": "cloth_linen"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

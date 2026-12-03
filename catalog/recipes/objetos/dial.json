@@ -1,0 +1,802 @@
+{
+ "id": "obj.dial",
+ "label_es": "Reloj de bolsillo y brújula",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "watch",
+   "group": "forma",
+   "options": [
+    {
+     "id": "watch",
+     "label_es": "Reloj"
+    },
+    {
+     "id": "compass",
+     "label_es": "Brújula"
+    }
+   ]
+  },
+  {
+   "id": "cs",
+   "label_es": "Caja",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Latón"
+    }
+   ]
+  },
+  {
+   "id": "fc",
+   "label_es": "Esfera",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Marfil"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "hand": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.12,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -15
+ },
+ "parts": [
+  {
+   "id": "case",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    -0.025
+   ],
+   "to": [
+    0,
+    0.12,
+    0.025
+   ],
+   "radius": 0.12,
+   "material": "cs"
+  },
+  {
+   "id": "face",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    0.02
+   ],
+   "to": [
+    0,
+    0.12,
+    0.032
+   ],
+   "radius": 0.1,
+   "material": "fc"
+  },
+  {
+   "id": "bezel",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    0.026
+   ],
+   "to": [
+    0,
+    0.12,
+    0.034
+   ],
+   "radius": 0.108,
+   "material": "cs",
+   "if": "kind=='watch'||false"
+  },
+  {
+   "id": "button",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.255,
+    0
+   ],
+   "to": [
+    0,
+    0.285,
+    0
+   ],
+   "radius": 0.02,
+   "material": "cs"
+  },
+  {
+   "id": "stem",
+   "shape": "box",
+   "pos": [
+    0,
+    0.245,
+    0
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "material": "cs"
+  },
+  {
+   "id": "loop0",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*1.0000",
+    "(0.31)+(0.04)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*0.8090",
+    "(0.31)+(0.04)*0.5878",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop1",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*0.8090",
+    "(0.31)+(0.04)*0.5878",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*0.3090",
+    "(0.31)+(0.04)*0.9511",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop2",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*0.3090",
+    "(0.31)+(0.04)*0.9511",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*-0.3090",
+    "(0.31)+(0.04)*0.9511",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop3",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*-0.3090",
+    "(0.31)+(0.04)*0.9511",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*-0.8090",
+    "(0.31)+(0.04)*0.5878",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop4",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*-0.8090",
+    "(0.31)+(0.04)*0.5878",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*-1.0000",
+    "(0.31)+(0.04)*0.0000",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop5",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*-1.0000",
+    "(0.31)+(0.04)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*-0.8090",
+    "(0.31)+(0.04)*-0.5878",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop6",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*-0.8090",
+    "(0.31)+(0.04)*-0.5878",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*-0.3090",
+    "(0.31)+(0.04)*-0.9511",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop7",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*-0.3090",
+    "(0.31)+(0.04)*-0.9511",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*0.3090",
+    "(0.31)+(0.04)*-0.9511",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop8",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*0.3090",
+    "(0.31)+(0.04)*-0.9511",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*0.8090",
+    "(0.31)+(0.04)*-0.5878",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "loop9",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.04)*0.8090",
+    "(0.31)+(0.04)*-0.5878",
+    0
+   ],
+   "to": [
+    "(0)+(0.04)*1.0000",
+    "(0.31)+(0.04)*-0.0000",
+    0
+   ],
+   "radius": 0.01,
+   "material": "cs"
+  },
+  {
+   "id": "tk0",
+   "shape": "box",
+   "pos": [
+    "0.000",
+    "0.208",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='watch'&&px>=32&&0%3==0"
+  },
+  {
+   "id": "tk1",
+   "shape": "box",
+   "pos": [
+    "0.044",
+    "0.196",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "if": "kind=='watch'&&px>=32&&1%3==0"
+  },
+  {
+   "id": "tk2",
+   "shape": "box",
+   "pos": [
+    "0.076",
+    "0.164",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "if": "kind=='watch'&&px>=32&&2%3==0"
+  },
+  {
+   "id": "tk3",
+   "shape": "box",
+   "pos": [
+    "0.088",
+    "0.120",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "if": "kind=='watch'&&px>=32&&3%3==0"
+  },
+  {
+   "id": "tk4",
+   "shape": "box",
+   "pos": [
+    "0.076",
+    "0.076",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "if": "kind=='watch'&&px>=32&&4%3==0"
+  },
+  {
+   "id": "tk5",
+   "shape": "box",
+   "pos": [
+    "0.044",
+    "0.044",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -150
+   ],
+   "if": "kind=='watch'&&px>=32&&5%3==0"
+  },
+  {
+   "id": "tk6",
+   "shape": "box",
+   "pos": [
+    "0.000",
+    "0.032",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -180
+   ],
+   "if": "kind=='watch'&&px>=32&&6%3==0"
+  },
+  {
+   "id": "tk7",
+   "shape": "box",
+   "pos": [
+    "-0.044",
+    "0.044",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -210
+   ],
+   "if": "kind=='watch'&&px>=32&&7%3==0"
+  },
+  {
+   "id": "tk8",
+   "shape": "box",
+   "pos": [
+    "-0.076",
+    "0.076",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -240
+   ],
+   "if": "kind=='watch'&&px>=32&&8%3==0"
+  },
+  {
+   "id": "tk9",
+   "shape": "box",
+   "pos": [
+    "-0.088",
+    "0.120",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -270
+   ],
+   "if": "kind=='watch'&&px>=32&&9%3==0"
+  },
+  {
+   "id": "tk10",
+   "shape": "box",
+   "pos": [
+    "-0.076",
+    "0.164",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -300
+   ],
+   "if": "kind=='watch'&&px>=32&&10%3==0"
+  },
+  {
+   "id": "tk11",
+   "shape": "box",
+   "pos": [
+    "-0.044",
+    "0.196",
+    0.034
+   ],
+   "size": [
+    0.008,
+    0.018,
+    0.004
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -330
+   ],
+   "if": "kind=='watch'&&px>=32&&11%3==0"
+  },
+  {
+   "id": "hourh",
+   "shape": "box",
+   "pos": [
+    0.02,
+    0.145,
+    0.036
+   ],
+   "size": [
+    0.01,
+    0.05,
+    0.006
+   ],
+   "material": "hands",
+   "rot": [
+    0,
+    0,
+    -30
+   ],
+   "bone": "hand",
+   "if": "kind=='watch'"
+  },
+  {
+   "id": "minh",
+   "shape": "box",
+   "pos": [
+    0,
+    0.16,
+    0.038
+   ],
+   "size": [
+    0.008,
+    0.08,
+    0.006
+   ],
+   "material": "hands",
+   "bone": "hand",
+   "if": "kind=='watch'"
+  },
+  {
+   "id": "needleN",
+   "shape": "box",
+   "pos": [
+    0,
+    0.155,
+    0.036
+   ],
+   "size": [
+    0.022,
+    0.08,
+    0.008
+   ],
+   "material": "nred",
+   "bone": "hand",
+   "if": "kind=='compass'"
+  },
+  {
+   "id": "needleS",
+   "shape": "box",
+   "pos": [
+    0,
+    0.085,
+    0.036
+   ],
+   "size": [
+    0.022,
+    0.08,
+    0.008
+   ],
+   "material": "white",
+   "bone": "hand",
+   "if": "kind=='compass'"
+  },
+  {
+   "id": "pin",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.12,
+    0.036
+   ],
+   "to": [
+    0,
+    0.12,
+    0.044
+   ],
+   "radius": 0.014,
+   "material": "cs",
+   "if": "kind=='compass'"
+  },
+  {
+   "id": "nN",
+   "shape": "box",
+   "pos": [
+    0,
+    0.22,
+    0.034
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.004
+   ],
+   "material": "nred",
+   "if": "kind=='compass'&&px>=32"
+  },
+  {
+   "id": "nE",
+   "shape": "box",
+   "pos": [
+    0.09,
+    0.12,
+    0.034
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.004
+   ],
+   "material": "hands",
+   "if": "kind=='compass'&&px>=32"
+  },
+  {
+   "id": "nW",
+   "shape": "box",
+   "pos": [
+    -0.09,
+    0.12,
+    0.034
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.004
+   ],
+   "material": "hands",
+   "if": "kind=='compass'&&px>=32"
+  },
+  {
+   "id": "nS",
+   "shape": "box",
+   "pos": [
+    0,
+    0.02,
+    0.034
+   ],
+   "size": [
+    0.012,
+    0.02,
+    0.004
+   ],
+   "material": "hands",
+   "if": "kind=='compass'&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "cs": {
+   "ramp": "$cs"
+  },
+  "fc": {
+   "ramp": "$fc"
+  },
+  "hands": {
+   "ramp": "ink"
+  },
+  "nred": {
+   "ramp": "cloth_red"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "tick",
+   "animator": "spin",
+   "params": {
+    "bones": [
+     "hand"
+    ],
+    "axis": "z",
+    "degrees": -360
+   }
+  },
+  {
+   "name": "needle",
+   "animator": "sway",
+   "params": {
+    "bones": [
+     "hand"
+    ],
+    "amp": 12,
+    "freq": 1.5
+   }
+  }
+ ]
+}

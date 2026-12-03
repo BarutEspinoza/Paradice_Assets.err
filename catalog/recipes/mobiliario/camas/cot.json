@@ -1,0 +1,424 @@
+{
+ "id": "furniture.cot",
+ "label_es": "Catre",
+ "tags": [
+  "catre",
+  "camilla",
+  "hamaca"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "canvas",
+     "label_es": "Catre de lona"
+    },
+    {
+     "id": "hospital",
+     "label_es": "Camilla de hierro"
+    },
+    {
+     "id": "hammock",
+     "label_es": "Hamaca"
+    }
+   ],
+   "default": "canvas",
+   "group": "forma"
+  },
+  {
+   "id": "canvas_c",
+   "label_es": "Lona",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "blanket",
+   "label_es": "Manta",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_blue",
+   "group": "material"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "c_top",
+   "bone": "root",
+   "shape": "box",
+   "material": "canvas_c",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.26
+   ],
+   "if": "style=='canvas'"
+  },
+  {
+   "id": "c_leg_a",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.11,
+    0,
+    0.24
+   ],
+   "to": [
+    -0.11,
+    0.1,
+    0.24
+   ],
+   "radius": 0.012,
+   "if": "style=='canvas'"
+  },
+  {
+   "id": "c_leg_b",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    -0.11,
+    0,
+    0.24
+   ],
+   "to": [
+    0.11,
+    0.1,
+    0.24
+   ],
+   "radius": 0.012,
+   "if": "style=='canvas'"
+  },
+  {
+   "id": "c_leg_c",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.11,
+    0,
+    -0.24
+   ],
+   "to": [
+    -0.11,
+    0.1,
+    -0.24
+   ],
+   "radius": 0.012,
+   "if": "style=='canvas'"
+  },
+  {
+   "id": "c_leg_d",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    -0.11,
+    0,
+    -0.24
+   ],
+   "to": [
+    0.11,
+    0.1,
+    -0.24
+   ],
+   "radius": 0.012,
+   "if": "style=='canvas'"
+  },
+  {
+   "id": "c_side",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.108,
+    0.1,
+    0
+   ],
+   "size": [
+    0.012,
+    0.012,
+    0.26
+   ],
+   "mirror": "x",
+   "if": "style=='canvas'"
+  },
+  {
+   "id": "h_frame",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.1,
+    0.014,
+    0.26
+   ],
+   "if": "style=='hospital'"
+  },
+  {
+   "id": "h_mat",
+   "bone": "root",
+   "shape": "box",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.146,
+    0.01
+   ],
+   "size": [
+    0.092,
+    0.026,
+    0.24
+   ],
+   "if": "style=='hospital'"
+  },
+  {
+   "id": "h_blanket",
+   "bone": "root",
+   "shape": "box",
+   "material": "blanket",
+   "pos": [
+    0,
+    0.165,
+    0.1
+   ],
+   "size": [
+    0.094,
+    0.012,
+    0.14
+   ],
+   "if": "style=='hospital'"
+  },
+  {
+   "id": "h_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0.1,
+    0.06,
+    0.24
+   ],
+   "size": [
+    0.01,
+    0.06,
+    0.01
+   ],
+   "mirror": "xz",
+   "if": "style=='hospital'"
+  },
+  {
+   "id": "h_head",
+   "bone": "root",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.2,
+    -0.26
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.01
+   ],
+   "if": "style=='hospital'"
+  },
+  {
+   "id": "h_pillow",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "sheet",
+   "pos": [
+    0,
+    0.175,
+    -0.2
+   ],
+   "size": [
+    0.07,
+    0.016,
+    0.045
+   ],
+   "if": "style=='hospital'"
+  },
+  {
+   "id": "m_post",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0.17,
+    0,
+    0.0
+   ],
+   "to": [
+    0.17,
+    0.4,
+    0.0
+   ],
+   "radius": 0.016,
+   "if": "style=='hammock'"
+  },
+  {
+   "id": "m_post2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    -0.17,
+    0,
+    0.0
+   ],
+   "to": [
+    -0.17,
+    0.4,
+    0.0
+   ],
+   "radius": 0.016,
+   "if": "style=='hammock'"
+  },
+  {
+   "id": "m_body",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "blanket",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.17,
+    0.045,
+    0.08
+   ],
+   "if": "style=='hammock'"
+  },
+  {
+   "id": "m_rope",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0.17,
+    0.38,
+    0
+   ],
+   "to": [
+    0.1,
+    0.25,
+    0
+   ],
+   "radius": 0.006,
+   "mirror": "x",
+   "if": "style=='hammock'"
+  },
+  {
+   "id": "m_pillow",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "canvas_c",
+   "pos": [
+    -0.1,
+    0.28,
+    0
+   ],
+   "size": [
+    0.04,
+    0.02,
+    0.04
+   ],
+   "if": "style=='hammock'"
+  },
+  {
+   "id": "m_base",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    0.17,
+    0,
+    0
+   ],
+   "to": [
+    0.17,
+    0.012,
+    0
+   ],
+   "radius": 0.04,
+   "mirror": "x",
+   "if": "style=='hammock'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "metal": {
+   "ramp": "iron"
+  },
+  "canvas_c": {
+   "ramp": "$canvas_c"
+  },
+  "sheet": {
+   "ramp": "white"
+  },
+  "blanket": {
+   "ramp": "$blanket"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/camas"
+}

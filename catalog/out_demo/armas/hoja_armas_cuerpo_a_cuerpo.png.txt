@@ -1,0 +1,36 @@
+0	arm_sword_shortsword	Espada corta
+1	arm_sword_longsword	Espada larga
+2	arm_sword_claymore	Mandoble
+3	arm_sword_rapier	Estoque
+4	arm_sword_scimitar	Cimitarra
+5	arm_sword_katana	Katana
+6	arm_sword_gladius	Gladius
+7	arm_sword_cutlass	Sable de abordaje
+8	arm_sword_sunsword	Espada solar
+9	arm_sword_crystalsword	Espada de cristal
+10	arm_sword_runeblade	Hoja rúnica
+11	arm_sword_oldsword	Espada vieja oxidada
+12	arm_dagger_dagger	Daga
+13	arm_dagger_dirk	Daga de caza
+14	arm_dagger_stiletto	Estilete
+15	arm_dagger_kris	Kris ondulado
+16	arm_dagger_knife	Cuchillo arrojadizo
+17	arm_dagger_jeweled	Daga con joya
+18	arm_spear_iron	Lanza de hierro
+19	arm_spear_bronze	Lanza de bronce
+20	arm_spear_javelin	Jabalina
+21	arm_spear_trident	Tridente
+22	arm_spear_pennon	Lanza con banderín
+23	arm_polearm_halberd	Alabarda
+24	arm_polearm_pike	Pica
+25	arm_polearm_glaive	Guja
+26	arm_polearm_goldhalberd	Alabarda ceremonial
+27	arm_mace_flanged	Maza de aletas
+28	arm_mace_morning	Lucero del alba
+29	arm_mace_club	Garrote con púas
+30	arm_mace_gold	Maza de oro
+31	arm_war_warhammer	Martillo de guerra
+32	arm_war_maul	Mazo de guerra
+33	arm_war_battleaxe	Hacha de batalla
+34	arm_war_doubleaxe	Hacha doble
+35	arm_war_hatchet	Hachuela

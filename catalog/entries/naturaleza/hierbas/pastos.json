@@ -1,0 +1,152 @@
+[
+ {
+  "id": "nat_grass",
+  "recipe": "herb.grass",
+  "label_es": "Pasto",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_short",
+  "recipe": "herb.grass",
+  "label_es": "Pasto corto",
+  "tags": [],
+  "params": {
+   "height": 0.5,
+   "blades": 7
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_tall",
+  "recipe": "herb.grass",
+  "label_es": "Pasto alto",
+  "tags": [],
+  "params": {
+   "height": 1.8,
+   "blades": 14,
+   "spread": 1.2
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_dry",
+  "recipe": "herb.grass",
+  "label_es": "Pasto seco",
+  "tags": [],
+  "params": {
+   "leaf": "cloth_ochre",
+   "seeds": true,
+   "age": 0.4
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_seeds",
+  "recipe": "herb.grass",
+  "label_es": "Pasto con espigas",
+  "tags": [],
+  "params": {
+   "seeds": true,
+   "height": 1.4
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_flowers",
+  "recipe": "herb.grass",
+  "label_es": "Pasto con florecillas",
+  "tags": [],
+  "params": {
+   "flowers": true,
+   "flower_color": "cloth_ochre"
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_flowers_white",
+  "recipe": "herb.grass",
+  "label_es": "Pasto con margaritas",
+  "tags": [],
+  "params": {
+   "flowers": true,
+   "flower_color": "cloth_linen",
+   "height": 0.8
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_dark",
+  "recipe": "herb.grass",
+  "label_es": "Pasto oscuro",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_autumn",
+  "recipe": "herb.grass",
+  "label_es": "Pasto de otoño",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_autumn",
+   "height": 1.2
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ },
+ {
+  "id": "nat_grass_snowy",
+  "recipe": "herb.grass",
+  "label_es": "Pasto nevado",
+  "tags": [],
+  "params": {
+   "snow": true,
+   "leaf": "leaf_dark",
+   "height": 0.7
+  },
+  "variation": {
+   "blades": 3,
+   "height": 0.2,
+   "spread": 0.15
+  }
+ }
+]

@@ -1,0 +1,378 @@
+{
+ "id": "furniture.banquet",
+ "label_es": "Mesa de banquete",
+ "tags": [
+  "mesa",
+  "banquete",
+  "taberna"
+ ],
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.8,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "benches",
+   "label_es": "Con bancos",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "cloth",
+   "label_es": "Mantel",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "cloth_color",
+   "label_es": "Color del mantel",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_linen",
+   "group": "material"
+  },
+  {
+   "id": "feast",
+   "label_es": "Banquete servido",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "legs",
+   "label_es": "Patas",
+   "type": "enum",
+   "options": [
+    {
+     "id": "trestle",
+     "label_es": "Caballetes"
+    },
+    {
+     "id": "slab",
+     "label_es": "Tablones"
+    }
+   ],
+   "default": "trestle",
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "L": "0.3*length",
+  "th": "0.2"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "top",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "th",
+    0
+   ],
+   "size": [
+    "L",
+    0.018,
+    0.1
+   ]
+  },
+  {
+   "id": "trestle",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L*0.62",
+    "th*0.5",
+    0
+   ],
+   "size": [
+    0.014,
+    "th*0.5",
+    0.08
+   ],
+   "mirror": "x",
+   "if": "legs=='trestle'"
+  },
+  {
+   "id": "foot",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L*0.62",
+    0.01,
+    0
+   ],
+   "size": [
+    0.02,
+    0.01,
+    0.1
+   ],
+   "mirror": "x",
+   "if": "legs=='trestle'"
+  },
+  {
+   "id": "stretcher",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    "th*0.35",
+    0
+   ],
+   "size": [
+    "L*0.62",
+    0.01,
+    0.01
+   ],
+   "if": "legs=='trestle'"
+  },
+  {
+   "id": "slab",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "L*0.8",
+    "th*0.5",
+    0
+   ],
+   "size": [
+    0.02,
+    "th*0.5",
+    0.095
+   ],
+   "mirror": "x",
+   "if": "legs=='slab'"
+  },
+  {
+   "id": "cloth_t",
+   "bone": "root",
+   "shape": "box",
+   "material": "cl",
+   "pos": [
+    0,
+    "th+0.012",
+    0
+   ],
+   "size": [
+    "L*1.02",
+    0.008,
+    0.104
+   ],
+   "if": "cloth"
+  },
+  {
+   "id": "cloth_drop",
+   "bone": "root",
+   "shape": "box",
+   "material": "cl",
+   "pos": [
+    0,
+    "th-0.02",
+    0.103
+   ],
+   "size": [
+    "L*1.0",
+    0.03,
+    0.004
+   ],
+   "if": "cloth"
+  },
+  {
+   "id": "bench",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.09,
+    "0.2"
+   ],
+   "size": [
+    "L*0.9",
+    0.012,
+    0.045
+   ],
+   "mirror": "z",
+   "if": "benches"
+  },
+  {
+   "id": "bench_leg",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    "L*0.7",
+    0.045,
+    "0.2"
+   ],
+   "size": [
+    0.012,
+    0.045,
+    0.04
+   ],
+   "mirror": "xz",
+   "if": "benches"
+  },
+  {
+   "id": "plate_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "pewter",
+   "from": [
+    "L*0.2*(k-1.5)*1.2",
+    "th+0.02",
+    0.05
+   ],
+   "to": [
+    "L*0.2*(k-1.5)*1.2",
+    "th+0.026",
+    0.05
+   ],
+   "radius": 0.03,
+   "repeat": 4,
+   "as": "k",
+   "if": "feast"
+  },
+  {
+   "id": "plate2_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "pewter",
+   "from": [
+    "L*0.2*(k-1.5)*1.2",
+    "th+0.02",
+    -0.05
+   ],
+   "to": [
+    "L*0.2*(k-1.5)*1.2",
+    "th+0.026",
+    -0.05
+   ],
+   "radius": 0.03,
+   "repeat": 4,
+   "as": "k",
+   "if": "feast"
+  },
+  {
+   "id": "roast",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "roast",
+   "pos": [
+    0,
+    "th+0.045",
+    0
+   ],
+   "size": [
+    0.06,
+    0.03,
+    0.04
+   ],
+   "if": "feast"
+  },
+  {
+   "id": "goblet_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "gold",
+   "from": [
+    "L*0.2*(k-1.5)*1.2+0.02",
+    "th+0.02",
+    0.0
+   ],
+   "to": [
+    "L*0.2*(k-1.5)*1.2+0.02",
+    "th+0.07",
+    0.0
+   ],
+   "radius": 0.012,
+   "repeat": 4,
+   "as": "k",
+   "if": "feast"
+  },
+  {
+   "id": "fruit",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "cloth_red",
+   "pos": [
+    "L*0.4",
+    "th+0.035",
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "if": "feast"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "cl": {
+   "ramp": "$cloth_color"
+  },
+  "pewter": {
+   "ramp": "metal"
+  },
+  "roast": {
+   "ramp": "leather"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "cloth_red": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "mobiliario/mesas"
+}

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "dec_grave_slab",
+  "recipe": "deco.gravestone",
+  "label_es": "Lápida redondeada",
+  "tags": [],
+  "params": {
+   "moss": 0.1,
+   "age": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_grave_cross",
+  "recipe": "deco.gravestone",
+  "label_es": "Cruz de piedra",
+  "tags": [],
+  "params": {
+   "style": "cross",
+   "flowers": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_grave_celtic",
+  "recipe": "deco.gravestone",
+  "label_es": "Cruz celta",
+  "tags": [],
+  "params": {
+   "style": "celtic",
+   "moss": 0.1
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_grave_wood",
+  "recipe": "deco.gravestone",
+  "label_es": "Cruz de madera",
+  "tags": [],
+  "params": {
+   "style": "wood",
+   "mound": true,
+   "flowers": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_grave_obelisk",
+  "recipe": "deco.gravestone",
+  "label_es": "Obelisco funerario",
+  "tags": [],
+  "params": {
+   "style": "obelisk",
+   "mat": "cloth_linen",
+   "mound": false
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_grave_angel",
+  "recipe": "deco.gravestone",
+  "label_es": "Ángel doliente",
+  "tags": [],
+  "params": {
+   "style": "angel",
+   "mat": "cloth_linen",
+   "mound": false,
+   "moss": 0.1
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_coffin",
+  "recipe": "deco.coffin",
+  "label_es": "Ataúd de madera",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "dec_coffin_open",
+  "recipe": "deco.coffin",
+  "label_es": "Ataúd con la tapa corrida",
+  "tags": [],
+  "params": {
+   "ajar": 0.8
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_sarcophagus",
+  "recipe": "deco.coffin",
+  "label_es": "Sarcófago de piedra",
+  "tags": [],
+  "params": {
+   "style": "sarcophagus",
+   "age": 0.4
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_crypt_tomb",
+  "recipe": "deco.coffin",
+  "label_es": "Tumba de cripta con vela",
+  "tags": [],
+  "params": {
+   "style": "crypt"
+  },
+  "variation": {}
+ }
+]

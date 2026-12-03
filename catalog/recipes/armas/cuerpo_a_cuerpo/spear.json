@@ -1,0 +1,467 @@
+{
+ "id": "weapon.spear",
+ "label_es": "Lanza",
+ "category": "armas/cuerpo_a_cuerpo",
+ "tags": [
+  "arma",
+  "lanza"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "length",
+   "label_es": "Largo del asta",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "hw",
+   "label_es": "Ancho de la punta",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01
+  },
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "spear",
+   "group": "forma",
+   "options": [
+    {
+     "id": "spear",
+     "label_es": "Lanza"
+    },
+    {
+     "id": "javelin",
+     "label_es": "Jabalina"
+    },
+    {
+     "id": "trident",
+     "label_es": "Tridente"
+    }
+   ]
+  },
+  {
+   "id": "flag",
+   "label_es": "Banderín",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "flagc",
+   "label_es": "Color del banderín",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    }
+   ]
+  },
+  {
+   "id": "mat",
+   "label_es": "Punta",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "metal",
+     "label_es": "Acero"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "stone",
+     "label_es": "Obsidiana"
+    },
+    {
+     "id": "glass",
+     "label_es": "Cristal"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Arcano"
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "label_es": "Agarre",
+   "type": "enum",
+   "default": "leather",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    },
+    {
+     "id": "leather",
+     "label_es": "Cuero"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Verde azulado"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Lino"
+    }
+   ]
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood_light",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    }
+   ]
+  }
+ ],
+ "vars": {
+  "Ls": "0.4*length"
+ },
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -40,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 38,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "shaft",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls",
+    0
+   ],
+   "to": [
+    0,
+    "Ls",
+    0
+   ],
+   "radius": 0.017,
+   "material": "woodm",
+   "bone": "it"
+  },
+  {
+   "id": "butt",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls-0.03",
+    0
+   ],
+   "to": [
+    0,
+    "-Ls",
+    0
+   ],
+   "radius": 0.022,
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "wrapg",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-Ls*0.2",
+    0
+   ],
+   "to": [
+    0,
+    "Ls*0.05",
+    0
+   ],
+   "radius": 0.022,
+   "material": "wrap",
+   "if": "px>=32",
+   "bone": "it"
+  },
+  {
+   "id": "leaf",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "Ls+0.07",
+    0
+   ],
+   "size": [
+    "0.04*hw",
+    "0.1",
+    0.012
+   ],
+   "material": "hm",
+   "if": "kind=='spear'",
+   "bone": "it"
+  },
+  {
+   "id": "leafp",
+   "shape": "cone",
+   "from": [
+    0,
+    "Ls+0.14",
+    0
+   ],
+   "to": [
+    0,
+    "Ls+0.2",
+    0
+   ],
+   "radius": "0.028*hw",
+   "material": "hm",
+   "if": "kind=='spear'",
+   "bone": "it"
+  },
+  {
+   "id": "socket",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls+0.02",
+    0
+   ],
+   "size": [
+    0.04,
+    0.05,
+    0.04
+   ],
+   "material": "hm",
+   "bone": "it"
+  },
+  {
+   "id": "barb",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls+0.06",
+    0
+   ],
+   "size": [
+    "0.05*hw",
+    0.016,
+    0.018
+   ],
+   "material": "hm",
+   "if": "kind=='javelin'",
+   "bone": "it"
+  },
+  {
+   "id": "javp",
+   "shape": "cone",
+   "from": [
+    0,
+    "Ls+0.05",
+    0
+   ],
+   "to": [
+    0,
+    "Ls+0.17",
+    0
+   ],
+   "radius": 0.022,
+   "material": "hm",
+   "if": "kind=='javelin'",
+   "bone": "it"
+  },
+  {
+   "id": "tbase",
+   "shape": "box",
+   "pos": [
+    0,
+    "Ls+0.04",
+    0
+   ],
+   "size": [
+    "0.1*hw",
+    0.02,
+    0.02
+   ],
+   "material": "hm",
+   "if": "kind=='trident'",
+   "bone": "it"
+  },
+  {
+   "id": "tmid",
+   "shape": "cone",
+   "from": [
+    0,
+    "Ls+0.04",
+    0
+   ],
+   "to": [
+    0,
+    "Ls+0.2",
+    0
+   ],
+   "radius": 0.015,
+   "material": "hm",
+   "if": "kind=='trident'",
+   "bone": "it"
+  },
+  {
+   "id": "tside",
+   "shape": "cone",
+   "from": [
+    "0.05*hw",
+    "Ls+0.04",
+    0
+   ],
+   "to": [
+    "0.05*hw",
+    "Ls+0.17",
+    0
+   ],
+   "radius": 0.013,
+   "material": "hm",
+   "mirror": "x",
+   "if": "kind=='trident'",
+   "bone": "it"
+  },
+  {
+   "id": "pennon",
+   "shape": "box",
+   "pos": [
+    "0.03",
+    "Ls-0.05",
+    0
+   ],
+   "size": [
+    0.06,
+    0.04,
+    0.008
+   ],
+   "material": "flag",
+   "if": "flag",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "hm": {
+   "ramp": "$mat"
+  },
+  "wrap": {
+   "ramp": "$wrap"
+  },
+  "woodm": {
+   "ramp": "$wood"
+  },
+  "flag": {
+   "ramp": "$flagc"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

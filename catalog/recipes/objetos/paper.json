@@ -1,0 +1,557 @@
+{
+ "id": "obj.paper",
+ "label_es": "Papel",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "scroll",
+   "group": "forma",
+   "options": [
+    {
+     "id": "scroll",
+     "label_es": "Pergamino"
+    },
+    {
+     "id": "map",
+     "label_es": "Mapa"
+    },
+    {
+     "id": "letter",
+     "label_es": "Carta"
+    },
+    {
+     "id": "note",
+     "label_es": "Nota"
+    }
+   ]
+  },
+  {
+   "id": "ribbon",
+   "label_es": "Cinta",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "rods",
+   "label_es": "Varillas",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "pp",
+   "label_es": "Papel",
+   "type": "enum",
+   "default": "cloth_linen",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_linen",
+     "label_es": "Pergamino"
+    },
+    {
+     "id": "white",
+     "label_es": "Blanco"
+    },
+    {
+     "id": "fur_cream",
+     "label_es": "Antiguo"
+    }
+   ]
+  },
+  {
+   "id": "sl",
+   "label_es": "Sello",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rojo"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "gold",
+     "label_es": "Dorado"
+    }
+   ]
+  },
+  {
+   "id": "rb",
+   "label_es": "Cinta",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Púrpura"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "roll",
+   "shape": "cylinder",
+   "from": [
+    -0.15,
+    0.06,
+    0
+   ],
+   "to": [
+    0.15,
+    0.06,
+    0
+   ],
+   "radius": 0.06,
+   "material": "pp",
+   "if": "kind=='scroll'"
+  },
+  {
+   "id": "endL",
+   "shape": "cylinder",
+   "from": [
+    -0.16,
+    0.06,
+    0
+   ],
+   "to": [
+    -0.15,
+    0.06,
+    0
+   ],
+   "radius": 0.035,
+   "material": "pp2",
+   "if": "kind=='scroll'"
+  },
+  {
+   "id": "endR",
+   "shape": "cylinder",
+   "from": [
+    0.15,
+    0.06,
+    0
+   ],
+   "to": [
+    0.16,
+    0.06,
+    0
+   ],
+   "radius": 0.035,
+   "material": "pp2",
+   "if": "kind=='scroll'"
+  },
+  {
+   "id": "rodL",
+   "shape": "cylinder",
+   "from": [
+    -0.2,
+    0.06,
+    0
+   ],
+   "to": [
+    -0.15,
+    0.06,
+    0
+   ],
+   "radius": 0.015,
+   "material": "wood_light",
+   "if": "kind=='scroll'&&rods"
+  },
+  {
+   "id": "rodR",
+   "shape": "cylinder",
+   "from": [
+    0.15,
+    0.06,
+    0
+   ],
+   "to": [
+    0.2,
+    0.06,
+    0
+   ],
+   "radius": 0.015,
+   "material": "wood_light",
+   "if": "kind=='scroll'&&rods"
+  },
+  {
+   "id": "ribbon",
+   "shape": "cylinder",
+   "from": [
+    -0.02,
+    0.06,
+    0
+   ],
+   "to": [
+    0.03,
+    0.06,
+    0
+   ],
+   "radius": 0.067,
+   "material": "rb",
+   "if": "kind=='scroll'&&ribbon"
+  },
+  {
+   "id": "seal",
+   "shape": "ellipsoid",
+   "pos": [
+    0.005,
+    0.12,
+    0.04
+   ],
+   "size": [
+    0.035,
+    0.02,
+    0.035
+   ],
+   "material": "sl",
+   "if": "(kind=='scroll'&&ribbon)||kind=='letter'"
+  },
+  {
+   "id": "sheet",
+   "shape": "box",
+   "pos": [
+    0,
+    0.008,
+    0
+   ],
+   "size": [
+    0.3,
+    0.016,
+    0.22
+   ],
+   "material": "pp",
+   "if": "kind=='map'||kind=='note'"
+  },
+  {
+   "id": "curl",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.02,
+    0.115
+   ],
+   "size": [
+    0.3,
+    0.02,
+    0.03
+   ],
+   "material": "pp2",
+   "rot": [
+    -20,
+    0,
+    0
+   ],
+   "if": "kind=='map'"
+  },
+  {
+   "id": "lineA",
+   "shape": "box",
+   "pos": [
+    -0.05,
+    0.018,
+    0.0
+   ],
+   "size": [
+    0.14,
+    0.004,
+    0.012
+   ],
+   "material": "inkc",
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "if": "kind=='map'&&px>=32"
+  },
+  {
+   "id": "lineB",
+   "shape": "box",
+   "pos": [
+    0.07,
+    0.018,
+    0.04
+   ],
+   "size": [
+    0.1,
+    0.004,
+    0.012
+   ],
+   "material": "inkc",
+   "rot": [
+    0,
+    -35,
+    0
+   ],
+   "if": "kind=='map'&&px>=32"
+  },
+  {
+   "id": "xa",
+   "shape": "box",
+   "pos": [
+    0.08,
+    0.02,
+    -0.05
+   ],
+   "size": [
+    0.07,
+    0.005,
+    0.014
+   ],
+   "material": "sl",
+   "rot": [
+    0,
+    45,
+    0
+   ],
+   "if": "kind=='map'"
+  },
+  {
+   "id": "xb",
+   "shape": "box",
+   "pos": [
+    0.08,
+    0.02,
+    -0.05
+   ],
+   "size": [
+    0.07,
+    0.005,
+    0.014
+   ],
+   "material": "sl",
+   "rot": [
+    0,
+    -45,
+    0
+   ],
+   "if": "kind=='map'"
+  },
+  {
+   "id": "riv",
+   "shape": "box",
+   "pos": [
+    -0.08,
+    0.02,
+    -0.04
+   ],
+   "size": [
+    0.1,
+    0.004,
+    0.025
+   ],
+   "material": "leaf_dark",
+   "if": "kind=='map'&&px>=32"
+  },
+  {
+   "id": "txt1",
+   "shape": "box",
+   "pos": [
+    0,
+    0.018,
+    0.04
+   ],
+   "size": [
+    0.2,
+    0.004,
+    0.012
+   ],
+   "material": "inkc",
+   "if": "kind=='note'&&px>=32"
+  },
+  {
+   "id": "txt2",
+   "shape": "box",
+   "pos": [
+    0,
+    0.018,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.004,
+    0.012
+   ],
+   "material": "inkc",
+   "if": "kind=='note'&&px>=32"
+  },
+  {
+   "id": "txt3",
+   "shape": "box",
+   "pos": [
+    0,
+    0.018,
+    -0.04
+   ],
+   "size": [
+    0.12,
+    0.004,
+    0.012
+   ],
+   "material": "inkc",
+   "if": "kind=='note'&&px>=32"
+  },
+  {
+   "id": "env",
+   "shape": "box",
+   "pos": [
+    0,
+    0.025,
+    0
+   ],
+   "size": [
+    0.3,
+    0.05,
+    0.2
+   ],
+   "material": "pp",
+   "if": "kind=='letter'"
+  },
+  {
+   "id": "flapl",
+   "shape": "box",
+   "pos": [
+    0.075,
+    0.052,
+    0.0
+   ],
+   "size": [
+    0.16,
+    0.006,
+    0.2
+   ],
+   "material": "pp2",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "kind=='letter'&&false"
+  },
+  {
+   "id": "fl1",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.054,
+    0.05
+   ],
+   "size": [
+    0.3,
+    0.008,
+    0.11
+   ],
+   "material": "pp2",
+   "rot": [
+    25,
+    0,
+    0
+   ],
+   "if": "kind=='letter'"
+  },
+  {
+   "id": "fl2",
+   "shape": "box",
+   "pos": [
+    0.0,
+    0.054,
+    -0.05
+   ],
+   "size": [
+    0.3,
+    0.008,
+    0.11
+   ],
+   "material": "pp2",
+   "rot": [
+    -25,
+    0,
+    0
+   ],
+   "if": "kind=='letter'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "pp": {
+   "ramp": "$pp"
+  },
+  "pp2": {
+   "ramp": "cloth_linen"
+  },
+  "sl": {
+   "ramp": "$sl"
+  },
+  "rb": {
+   "ramp": "$rb"
+  },
+  "inkc": {
+   "ramp": "ink"
+  },
+  "wood_light": {
+   "ramp": "wood_light"
+  },
+  "leaf_dark": {
+   "ramp": "leaf_dark"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

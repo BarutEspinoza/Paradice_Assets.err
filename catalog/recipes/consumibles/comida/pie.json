@@ -1,0 +1,586 @@
+{
+ "id": "food.pie",
+ "label_es": "Tarta",
+ "category": "consumibles/comida",
+ "tags": [
+  "comida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Cubierta",
+   "type": "enum",
+   "default": "lattice",
+   "group": "forma",
+   "options": [
+    {
+     "id": "lattice",
+     "label_es": "Enrejado"
+    },
+    {
+     "id": "closed",
+     "label_es": "Cerrada"
+    },
+    {
+     "id": "open",
+     "label_es": "Abierta"
+    }
+   ]
+  },
+  {
+   "id": "fillm",
+   "label_es": "Relleno",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Cereza"
+    },
+    {
+     "id": "leaf_autumn",
+     "label_es": "Manzana"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Arándano"
+    },
+    {
+     "id": "cloth_ochre",
+     "label_es": "Calabaza"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "tin",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.07,
+    0
+   ],
+   "radius": 0.12,
+   "radius2": 0.16,
+   "material": "tinm"
+  },
+  {
+   "id": "fill",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.065,
+    0
+   ],
+   "size": [
+    0.145,
+    0.02,
+    0.145
+   ],
+   "material": "fillm"
+  },
+  {
+   "id": "dome",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.15,
+    0.07,
+    0.15
+   ],
+   "material": "crustm",
+   "if": "kind=='closed'"
+  },
+  {
+   "id": "sl1",
+   "shape": "box",
+   "pos": [
+    0,
+    0.13,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.006,
+    0.012
+   ],
+   "material": "fillm",
+   "if": "kind=='closed'&&px>=32"
+  },
+  {
+   "id": "rim0",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.155",
+    0.075,
+    "0.000"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim1",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.146",
+    0.075,
+    "0.053"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim2",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.119",
+    0.075,
+    "0.100"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim3",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.078",
+    0.075,
+    "0.134"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim4",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.027",
+    0.075,
+    "0.153"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim5",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.027",
+    0.075,
+    "0.153"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim6",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.077",
+    0.075,
+    "0.134"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim7",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.119",
+    0.075,
+    "0.100"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim8",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.146",
+    0.075,
+    "0.053"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim9",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.155",
+    0.075,
+    "0.000"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim10",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.146",
+    0.075,
+    "-0.053"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim11",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.119",
+    0.075,
+    "-0.100"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim12",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.078",
+    0.075,
+    "-0.134"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim13",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.027",
+    0.075,
+    "-0.153"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim14",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.027",
+    0.075,
+    "-0.153"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim15",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.078",
+    0.075,
+    "-0.134"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim16",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.119",
+    0.075,
+    "-0.100"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "rim17",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.146",
+    0.075,
+    "-0.053"
+   ],
+   "size": [
+    0.03,
+    0.025,
+    0.03
+   ],
+   "material": "crustm"
+  },
+  {
+   "id": "lat0",
+   "shape": "box",
+   "pos": [
+    -0.075,
+    0.088,
+    0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.23643180835073782
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "latb0",
+   "shape": "box",
+   "pos": [
+    0,
+    0.098,
+    -0.075
+   ],
+   "size": [
+    0.23643180835073782,
+    0.012,
+    0.02
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "lat1",
+   "shape": "box",
+   "pos": [
+    -0.024999999999999994,
+    0.088,
+    0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.2754995462791182
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "latb1",
+   "shape": "box",
+   "pos": [
+    0,
+    0.098,
+    -0.024999999999999994
+   ],
+   "size": [
+    0.2754995462791182,
+    0.012,
+    0.02
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "lat2",
+   "shape": "box",
+   "pos": [
+    0.02500000000000001,
+    0.088,
+    0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.2754995462791182
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "latb2",
+   "shape": "box",
+   "pos": [
+    0,
+    0.098,
+    0.02500000000000001
+   ],
+   "size": [
+    0.2754995462791182,
+    0.012,
+    0.02
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "lat3",
+   "shape": "box",
+   "pos": [
+    0.07500000000000002,
+    0.088,
+    0
+   ],
+   "size": [
+    0.02,
+    0.012,
+    0.23643180835073777
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "latb3",
+   "shape": "box",
+   "pos": [
+    0,
+    0.098,
+    0.07500000000000002
+   ],
+   "size": [
+    0.23643180835073777,
+    0.012,
+    0.02
+   ],
+   "material": "crustm",
+   "if": "kind=='lattice'"
+  },
+  {
+   "id": "cut",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.075,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.02,
+    0.03
+   ],
+   "material": "fillm",
+   "if": "kind=='open'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "fillm": {
+   "ramp": "$fillm"
+  },
+  "crustm": {
+   "ramp": "wood_light"
+  },
+  "tinm": {
+   "ramp": "iron"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

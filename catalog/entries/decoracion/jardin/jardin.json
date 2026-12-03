@@ -1,0 +1,156 @@
+[
+ {
+  "id": "dec_well_roofed",
+  "recipe": "deco.well",
+  "label_es": "Pozo con tejadillo",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "dec_well_simple",
+  "recipe": "deco.well",
+  "label_es": "Brocal con cubo",
+  "tags": [],
+  "params": {
+   "style": "simple",
+   "stone": "stone"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_well_wishing",
+  "recipe": "deco.well",
+  "label_es": "Pozo de los deseos",
+  "tags": [],
+  "params": {
+   "style": "wishing",
+   "moss": 0.12
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_scarecrow",
+  "recipe": "deco.scarecrow",
+  "label_es": "Espantapájaros",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "shirt": 0.4
+  }
+ },
+ {
+  "id": "dec_scarecrow_pumpkin",
+  "recipe": "deco.scarecrow",
+  "label_es": "Espantapájaros de calabaza",
+  "tags": [],
+  "params": {
+   "style": "pumpkin",
+   "crow": true
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_scarecrow_ragged",
+  "recipe": "deco.scarecrow",
+  "label_es": "Espantapájaros andrajoso",
+  "tags": [],
+  "params": {
+   "style": "ragged",
+   "shirt": "cloth_green",
+   "age": 0.5
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_swing_plank",
+  "recipe": "deco.swing",
+  "label_es": "Columpio de tabla",
+  "tags": [],
+  "params": {},
+  "variation": {}
+ },
+ {
+  "id": "dec_swing_tire",
+  "recipe": "deco.swing",
+  "label_es": "Columpio de neumático",
+  "tags": [],
+  "params": {
+   "style": "tire",
+   "wood": "bark"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_swing_bench",
+  "recipe": "deco.swing",
+  "label_es": "Columpio de banco",
+  "tags": [],
+  "params": {
+   "style": "bench"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_fence_picket",
+  "recipe": "deco.fence",
+  "label_es": "Valla de estacas",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "dec_fence_rail",
+  "recipe": "deco.fence",
+  "label_es": "Valla de travesaños",
+  "tags": [],
+  "params": {
+   "style": "rail",
+   "wood": "wood"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_wall_stone",
+  "recipe": "deco.fence",
+  "label_es": "Muro bajo de piedra",
+  "tags": [],
+  "params": {
+   "style": "stone",
+   "moss": 0.12
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_fence_iron",
+  "recipe": "deco.fence",
+  "label_es": "Verja de hierro",
+  "tags": [],
+  "params": {
+   "style": "iron"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_fence_wicker",
+  "recipe": "deco.fence",
+  "label_es": "Cercado de mimbre",
+  "tags": [],
+  "params": {
+   "style": "wicker"
+  },
+  "variation": {}
+ },
+ {
+  "id": "dec_fence_rope",
+  "recipe": "deco.fence",
+  "label_es": "Soga y postes",
+  "tags": [],
+  "params": {
+   "style": "rope"
+  },
+  "variation": {}
+ }
+]

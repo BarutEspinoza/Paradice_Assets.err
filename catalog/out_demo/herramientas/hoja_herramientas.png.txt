@@ -1,0 +1,70 @@
+0	item_pickaxe_wood	Pico de madera
+1	item_pickaxe_stone	Pico de piedra
+2	item_pickaxe_bronze	Pico de cobre
+3	pickaxe_iron	Pico de hierro
+4	pickaxe_gold	Pico de oro
+5	item_pickaxe_magic	Pico mágico
+6	item_shovel_wood	Pala de madera
+7	item_shovel_stone	Pala de piedra
+8	item_shovel_bronze	Pala de cobre
+9	shovel_iron	Pala de hierro
+10	shovel_steel	Pala de acero
+11	item_shovel_gold	Pala de oro
+12	item_shovel_magic	Pala mágica
+13	item_hoe_wood	Azada de madera
+14	item_hoe_stone	Azada de piedra
+15	item_hoe_iron	Azada de hierro
+16	item_hoe_gold	Azada de oro
+17	item_hoe_magic	Azada mágica
+18	item_axe_wood	Hacha de madera
+19	item_axe_stone	Hacha de piedra
+20	item_axe_bronze	Hacha de cobre
+21	item_axe_iron	Hacha de leñador de hierro
+22	item_axe_gold	Hacha de oro
+23	item_axe_magic	Hacha mágica
+24	item_hammer_claw	Martillo de carpintero
+25	item_hammer_mallet	Mazo de madera
+26	item_hammer_maul	Maza de piedra
+27	item_hammer_sledge	Almádena de acero
+28	item_hammer_gold	Martillo de oro
+29	item_hammer_magic	Martillo mágico
+30	item_saw_hand	Sierra de mano
+31	item_saw_bronze	Sierra de cobre
+32	item_saw_big	Serrucho largo
+33	item_sickle_bronze	Hoz de cobre
+34	item_sickle_iron	Hoz de hierro
+35	item_sickle_stone	Hoz de piedra
+36	item_scythe_iron	Guadaña de hierro
+37	item_scythe_old	Guadaña vieja
+38	item_rake_wood	Rastrillo de madera
+39	item_rake_iron	Rastrillo de hierro
+40	item_rake_leaf	Rastrillo ancho de jardín
+41	item_rake_bronze	Rastrillo de cobre
+42	item_wateringcan_iron	Regadera de hierro
+43	item_wateringcan_wood	Regadera de madera
+44	item_wateringcan_bronze	Regadera de cobre
+45	item_wateringcan_gold	Regadera dorada
+46	item_rod_wood	Caña de pescar de madera
+47	item_rod_bamboo	Caña de bambú larga
+48	item_rod_steel	Caña de acero
+49	item_rod_gold	Caña dorada
+50	item_rod_magic	Caña encantada
+51	item_net_wood	Red de mano
+52	item_net_big	Red grande de captura
+53	item_bucket_wood	Cubeta de madera
+54	item_bucket_iron	Cubeta de hierro
+55	item_bucket_water	Cubeta con agua
+56	item_bucket_milk	Cubeta de leche
+57	item_bucket_gold	Cubeta dorada
+58	item_shears_steel	Tijeras de podar
+59	item_shears_iron	Tijeras de hierro
+60	item_shears_gold	Tijeras doradas
+61	item_chisel_steel	Cincel de acero
+62	item_chisel_stone	Cincel de piedra
+63	item_chisel_wide	Escoplo ancho
+64	item_wrench_steel	Llave inglesa
+65	item_wrench_iron	Llave de hierro vieja
+66	item_wrench_bronze	Llave ajustable de cobre
+67	item_flashlight_iron	Linterna de mano
+68	item_flashlight_bronze	Linterna de latón
+69	item_flashlight_magic	Linterna mágica

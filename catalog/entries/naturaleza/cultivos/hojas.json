@@ -1,0 +1,38 @@
+[
+ {
+  "id": "nat_crop_lettuce",
+  "recipe": "crop.leafy",
+  "label_es": "Lechuga",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "leaves": 1
+  }
+ },
+ {
+  "id": "nat_crop_cabbage",
+  "recipe": "crop.leafy",
+  "label_es": "Col",
+  "tags": [],
+  "params": {
+   "head": true,
+   "leaf": "leaf_green"
+  },
+  "variation": {
+   "leaves": 1
+  }
+ },
+ {
+  "id": "nat_crop_cabbage_purple",
+  "recipe": "crop.leafy",
+  "label_es": "Col morada",
+  "tags": [],
+  "params": {
+   "head": true,
+   "leaf": "cloth_purple"
+  },
+  "variation": {
+   "leaves": 1
+  }
+ }
+]

@@ -1,0 +1,121 @@
+0	mob_bookcase_tall	Librería alta
+1	mob_bookcase_low	Librería baja
+2	mob_shelf_ladder	Estante escalera con macetas
+3	mob_wine_rack	Botellero
+4	mob_shelf_display	Estante de objetos
+5	mob_wardrobe_dark	Armario de madera
+6	mob_armoire	Armario con espejo
+7	mob_locker	Taquilla metálica
+8	mob_wardrobe_open	Armario abierto
+9	mob_dresser	Cómoda de cajones
+10	mob_sideboard	Aparador con espejo
+11	mob_tallboy	Cajonera alta
+12	mob_vitrine	Vitrina alta
+13	mob_display_case	Vitrina mostrador
+14	mob_curio	Vitrina con patas
+15	mob_tub_wood	Tina de madera
+16	mob_tub_clawfoot	Bañera con patas de garra
+17	mob_tub_modern	Bañera moderna
+18	mob_tub_empty	Tina vacía y vieja
+19	mob_basin_pedestal	Lavabo de pedestal
+20	mob_basin_stand	Palanganero de madera
+21	mob_basin_trough	Pila de piedra
+22	mob_toilet_modern	Inodoro moderno
+23	mob_toilet_commode	Retrete de madera con cubo
+24	mob_toilet_garderobe	Letrina de piedra
+25	mob_bed_single	Cama sencilla
+26	mob_bed_double	Cama de matrimonio
+27	mob_bed_poster	Cama con postes y dosel
+28	mob_bed_canopy	Cama con cortinas
+29	mob_bed_carved	Cama de cabecero tallado
+30	mob_bed_unmade	Cama deshecha
+31	mob_bunk_wood	Litera de madera
+32	mob_bunk_iron	Litera de hierro
+33	mob_cot_canvas	Catre de lona
+34	mob_cot_hospital	Camilla de hierro
+35	mob_hammock	Hamaca
+36	mob_crib	Cuna de barrotes
+37	mob_cradle	Moisés de balancín
+38	mob_straw_bed	Jergón de paja
+39	mob_bedroll	Saco de dormir enrollado
+40	mob_hay_pile	Cama de heno
+41	mob_stove_iron	Estufa de hierro
+42	mob_stove_tiled	Estufa de azulejos
+43	mob_stove_range	Cocina de gas
+44	mob_stove_cold	Estufa apagada y oxidada
+45	mob_oven_brick	Horno de ladrillo
+46	mob_oven_clay	Horno de barro
+47	mob_oven_stone	Horno de piedra con leña
+48	mob_sink_cabinet	Fregadero con mueble
+49	mob_sink_pump	Pila con bomba de agua
+50	mob_sink_steel	Fregadero de acero
+51	mob_pantry_tall	Alacena alta
+52	mob_cupboard	Aparador de cocina
+53	mob_kitchen_counter	Encimera con ollas
+54	mob_fridge_modern	Frigorífico moderno
+55	mob_icebox	Nevera de hielo
+56	mob_table_rect	Mesa rectangular
+57	mob_table_round_cloth	Mesa redonda con mantel
+58	mob_table_round	Mesa redonda de madera
+59	mob_table_small	Mesa baja de centro
+60	mob_table_old	Mesa vieja desgastada
+61	mob_banquet_tavern	Mesa de taberna con bancos
+62	mob_banquet_feast	Mesa de banquete servida
+63	mob_trestle_table	Mesa de caballetes
+64	mob_desk_writing	Escritorio con cajones
+65	mob_desk_secretary	Secreter con estantes
+66	mob_desk_school	Pupitre escolar
+67	mob_nightstand_drawer	Mesita con cajón
+68	mob_nightstand_cabinet	Mesita con puerta
+69	mob_nightstand_tripod	Velador de tres patas
+70	mob_chair_wood	Silla de madera
+71	mob_chair_cushion	Silla con cojín
+72	mob_chair_highback	Silla de respaldo alto
+73	mob_chair_wide	Silla ancha de taberna
+74	mob_chair_old	Silla vieja astillada
+75	mob_chair_branch	Silla de ramas
+76	mob_chair_stump	Silla de tocón
+77	mob_chair_folding	Silla plegable de campaña
+78	mob_stool_round	Taburete de tres patas
+79	mob_stool_square	Taburete cuadrado
+80	mob_stool_bar	Taburete de barra
+81	mob_stool_stump	Tocón para sentarse
+82	mob_stool_milking	Banquillo de ordeño
+83	mob_bench_plank	Banco de tablones
+84	mob_bench_log	Banco de tronco
+85	mob_bench_pew	Banco de iglesia
+86	mob_bench_park	Banco de parque
+87	mob_throne_king	Trono real
+88	mob_throne_chief	Trono de jefe de clan
+89	mob_throne_stone	Trono de piedra
+90	mob_throne_gold	Trono dorado
+91	mob_armchair_red	Sillón rojo
+92	mob_armchair_wing	Sillón orejero
+93	mob_armchair_leather	Sillón de cuero
+94	mob_loveseat	Sofá de dos plazas
+95	mob_sofa_green	Sofá verde
+96	mob_sofa_big	Sofá de tres plazas
+97	mob_sofa_chesterfield	Sofá chesterfield
+98	mob_sofa_worn	Sofá raído
+99	mob_pouf_round	Puf redondo
+100	mob_ottoman_box	Otomana cuadrada
+101	mob_bench_tufted	Banqueta acolchada
+102	mob_anvil_smith	Yunque de herrero
+103	mob_anvil_tools	Yunque con martillo y tenazas
+104	mob_anvil_small	Yunque de bancada
+105	mob_anvil_double	Yunque de doble cuerno
+106	mob_forge_smith	Fragua de herrero
+107	mob_forge_portable	Fragua portátil
+108	mob_forge_cold	Fragua apagada
+109	mob_loom_floor	Telar de pedales
+110	mob_loom_vertical	Telar vertical
+111	mob_spinning_wheel	Rueca
+112	mob_alchemy_table	Mesa de alquimia
+113	mob_apothecary	Botica con morteros
+114	mob_distiller	Destilador
+115	mob_workbench_carpenter	Banco de carpintero
+116	mob_butcher_block	Tajo de carnicero
+117	mob_tailor_table	Mesa de sastre
+118	mob_counter_shop	Mostrador de tienda
+119	mob_market_stall	Puesto de mercado con toldo
+120	mob_tavern_bar	Barra de taberna

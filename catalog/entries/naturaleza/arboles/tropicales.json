@@ -1,0 +1,378 @@
+[
+ {
+  "id": "nat_palm_tropical",
+  "recipe": "tree.palm",
+  "label_es": "Palmera tropical",
+  "tags": [
+   "palmera"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_palm_coconut",
+  "recipe": "tree.palm",
+  "label_es": "Cocotero",
+  "tags": [
+   "coco",
+   "palmera"
+  ],
+  "params": {
+   "lean": 0.8,
+   "height": 1.2,
+   "fronds": 8,
+   "droop": 0.45,
+   "coconuts": true
+  },
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_palm_date",
+  "recipe": "tree.palm",
+  "label_es": "Palmera datilera",
+  "tags": [
+   "dátil",
+   "palmera"
+  ],
+  "params": {
+   "trunk_w": 1.5,
+   "fronds": 11,
+   "nut_color": "cloth_ochre",
+   "droop": 0.15,
+   "lean": 0.1,
+   "frond_len": 1.2,
+   "height": 1.1
+  },
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_palm_short",
+  "recipe": "tree.palm",
+  "label_es": "Palmera baja",
+  "tags": [
+   "palmera"
+  ],
+  "params": {
+   "height": 0.7,
+   "lean": -0.5,
+   "frond_len": 1.2,
+   "coconuts": false
+  },
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_palm_tall",
+  "recipe": "tree.palm",
+  "label_es": "Palmera alta",
+  "tags": [
+   "palmera"
+  ],
+  "params": {
+   "height": 1.6,
+   "lean": 0.2,
+   "fronds": 6,
+   "trunk_w": 0.7,
+   "frond_len": 0.9,
+   "droop": 0.2
+  },
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_palm_dead",
+  "recipe": "tree.palm",
+  "label_es": "Palmera seca",
+  "tags": [
+   "palmera",
+   "seca"
+  ],
+  "params": {
+   "leaf": "leaf_autumn",
+   "droop": 0.9,
+   "coconuts": false,
+   "fronds": 6,
+   "age": 0.6
+  },
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_palm_windswept",
+  "recipe": "tree.palm",
+  "label_es": "Palmera de costa (azotada)",
+  "tags": [
+   "palmera",
+   "costa"
+  ],
+  "params": {
+   "lean": 1.0,
+   "droop": 0.8,
+   "fronds": 7,
+   "height": 1.0,
+   "frond_len": 1.3
+  },
+  "variation": {
+   "height": 0.12,
+   "lean": 0.3,
+   "fronds": 1.5,
+   "frond_len": 0.1,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_fanpalm",
+  "recipe": "tree.fanpalm",
+  "label_es": "Palmito de abanico",
+  "tags": [
+   "palmera",
+   "abanico"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "fans": 1.2,
+   "fan_size": 0.1
+  }
+ },
+ {
+  "id": "nat_fanpalm_tall",
+  "recipe": "tree.fanpalm",
+  "label_es": "Washingtonia alta",
+  "tags": [
+   "palmera",
+   "abanico"
+  ],
+  "params": {
+   "height": 1.4,
+   "fans": 6,
+   "fan_size": 0.9
+  },
+  "variation": {
+   "height": 0.1,
+   "fans": 1.2,
+   "fan_size": 0.1
+  }
+ },
+ {
+  "id": "nat_fanpalm_small",
+  "recipe": "tree.fanpalm",
+  "label_es": "Palmito pequeño",
+  "tags": [
+   "palmera",
+   "abanico"
+  ],
+  "params": {
+   "height": 0.5,
+   "fans": 8,
+   "fan_size": 1.2,
+   "skirt": false
+  },
+  "variation": {
+   "height": 0.1,
+   "fans": 1.2,
+   "fan_size": 0.1
+  }
+ },
+ {
+  "id": "nat_banana",
+  "recipe": "tree.banana",
+  "label_es": "Bananero con racimo",
+  "tags": [
+   "banana",
+   "fruta"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "leaves": 1.2
+  }
+ },
+ {
+  "id": "nat_banana_plain",
+  "recipe": "tree.banana",
+  "label_es": "Bananero sin racimo",
+  "tags": [
+   "banana"
+  ],
+  "params": {
+   "bunch": false,
+   "leaves": 7,
+   "height": 1.1
+  },
+  "variation": {
+   "height": 0.1,
+   "leaves": 1.2
+  }
+ },
+ {
+  "id": "nat_jungle_tree",
+  "recipe": "tree.jungle",
+  "label_es": "Árbol de selva",
+  "tags": [
+   "selva"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "canopy": 0.12,
+   "vines": 1.5,
+   "buttress": 0.3
+  }
+ },
+ {
+  "id": "nat_jungle_giant",
+  "recipe": "tree.jungle",
+  "label_es": "Árbol gigante de selva",
+  "tags": [
+   "selva",
+   "gigante"
+  ],
+  "params": {
+   "height": 2.0,
+   "buttress": 1.5,
+   "canopy": 1.4,
+   "vines": 6
+  },
+  "variation": {
+   "height": 0.15,
+   "canopy": 0.12,
+   "vines": 1.5,
+   "buttress": 0.3
+  }
+ },
+ {
+  "id": "nat_jungle_flowering",
+  "recipe": "tree.jungle",
+  "label_es": "Árbol de selva florido",
+  "tags": [
+   "selva",
+   "flor"
+  ],
+  "params": {
+   "flowers": true,
+   "canopy": 1.1,
+   "vines": 3
+  },
+  "variation": {
+   "height": 0.15,
+   "canopy": 0.12,
+   "vines": 1.5,
+   "buttress": 0.3
+  }
+ },
+ {
+  "id": "nat_mangrove",
+  "recipe": "tree.mangrove",
+  "label_es": "Mangle",
+  "tags": [
+   "manglar"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.1,
+   "roots": 1.5,
+   "canopy": 0.1
+  }
+ },
+ {
+  "id": "nat_mangrove_dry",
+  "recipe": "tree.mangrove",
+  "label_es": "Mangle en seco",
+  "tags": [
+   "manglar"
+  ],
+  "params": {
+   "water": false,
+   "roots": 7
+  },
+  "variation": {
+   "height": 0.1,
+   "roots": 1.5,
+   "canopy": 0.1
+  }
+ },
+ {
+  "id": "nat_bamboo",
+  "recipe": "tree.bamboo",
+  "label_es": "Bambú",
+  "tags": [
+   "bambú"
+  ],
+  "params": {},
+  "variation": {
+   "height": 0.15,
+   "culms": 1.5,
+   "spread": 0.2
+  }
+ },
+ {
+  "id": "nat_bamboo_yellow",
+  "recipe": "tree.bamboo",
+  "label_es": "Bambú amarillo",
+  "tags": [
+   "bambú"
+  ],
+  "params": {
+   "stalk": "cloth_ochre",
+   "leaf": "leaf_green"
+  },
+  "variation": {
+   "height": 0.15,
+   "culms": 1.5,
+   "spread": 0.2
+  }
+ },
+ {
+  "id": "nat_bamboo_thick",
+  "recipe": "tree.bamboo",
+  "label_es": "Bambú grueso",
+  "tags": [
+   "bambú"
+  ],
+  "params": {
+   "culms": 8,
+   "spread": 0.9,
+   "height": 1.3,
+   "stalk": "moss"
+  },
+  "variation": {
+   "height": 0.15,
+   "culms": 1.5,
+   "spread": 0.2
+  }
+ }
+]

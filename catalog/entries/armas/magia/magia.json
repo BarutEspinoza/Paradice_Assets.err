@@ -1,0 +1,162 @@
+[
+ {
+  "id": "arm_staff_orb",
+  "recipe": "weapon.staff",
+  "label_es": "Bastón de orbe",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "gemc": "cloth_blue"
+  },
+  "variation": {
+   "length": 0.06,
+   "twist": 0.2
+  }
+ },
+ {
+  "id": "arm_staff_moon",
+  "recipe": "weapon.staff",
+  "label_es": "Bastón de luna",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "top": "crescent",
+   "gemc": "glass",
+   "trim": "gold",
+   "wood": "wood"
+  },
+  "variation": {
+   "length": 0.06,
+   "twist": 0.2
+  }
+ },
+ {
+  "id": "arm_staff_crystal",
+  "recipe": "weapon.staff",
+  "label_es": "Bastón de cristales",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "top": "crystal",
+   "gemc": "cloth_teal"
+  },
+  "variation": {
+   "length": 0.06,
+   "twist": 0.2
+  }
+ },
+ {
+  "id": "arm_staff_druid",
+  "recipe": "weapon.staff",
+  "label_es": "Bastón del druida",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "top": "leaf",
+   "gemc": "cloth_green",
+   "twist": 1.5,
+   "wood": "wood",
+   "length": 1.2
+  },
+  "variation": {
+   "length": 0.06,
+   "twist": 0.2
+  }
+ },
+ {
+  "id": "arm_staff_fire",
+  "recipe": "weapon.staff",
+  "label_es": "Bastón de fuego",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "top": "flame",
+   "gemc": "cloth_red",
+   "trim": "bronze"
+  },
+  "variation": {
+   "length": 0.06,
+   "twist": 0.2
+  }
+ },
+ {
+  "id": "arm_staff_necro",
+  "recipe": "weapon.staff",
+  "label_es": "Bastón de calavera",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "top": "skull",
+   "gemc": "cloth_green",
+   "wood": "wood",
+   "trim": "iron",
+   "wrap": "cloth_purple"
+  },
+  "variation": {
+   "length": 0.06,
+   "twist": 0.2
+  }
+ },
+ {
+  "id": "arm_wand_crystal",
+  "recipe": "weapon.wand",
+  "label_es": "Varita de cristal",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "gemc": "cloth_purple"
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "arm_wand_star",
+  "recipe": "weapon.wand",
+  "label_es": "Varita de estrella",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "tip": "star",
+   "gemc": "cloth_ochre",
+   "trim": "gold",
+   "wrap": "cloth_blue"
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "arm_wand_pearl",
+  "recipe": "weapon.wand",
+  "label_es": "Varita de perla",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "tip": "pearl",
+   "gemc": "glass",
+   "wood": "wood",
+   "spiral": true
+  },
+  "variation": {
+   "length": 0.1
+  }
+ },
+ {
+  "id": "arm_wand_spike",
+  "recipe": "weapon.wand",
+  "label_es": "Varita de ébano",
+  "category": "armas/magia",
+  "tags": [],
+  "params": {
+   "tip": "spike",
+   "gemc": "cloth_red",
+   "wood": "wood",
+   "length": 1.2,
+   "wrap": "cloth_purple"
+  },
+  "variation": {
+   "length": 0.1
+  }
+ }
+]

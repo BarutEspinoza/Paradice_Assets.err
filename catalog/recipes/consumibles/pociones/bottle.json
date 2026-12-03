@@ -1,0 +1,211 @@
+{
+ "id": "med.bottle",
+ "label_es": "Frasco de medicina",
+ "category": "consumibles/pociones",
+ "tags": [
+  "medicina"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "amber",
+   "label_es": "Vidrio",
+   "type": "enum",
+   "default": "leaf_autumn",
+   "group": "material",
+   "options": [
+    {
+     "id": "leaf_autumn",
+     "label_es": "Ámbar"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Verde"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Azul"
+    }
+   ]
+  },
+  {
+   "id": "capm",
+   "label_es": "Tapa",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    },
+    {
+     "id": "iron",
+     "label_es": "Metal"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.16*size",
+    0
+   ],
+   "radius": 0.055,
+   "material": "amber"
+  },
+  {
+   "id": "shoulder",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.16*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.19*size",
+    0
+   ],
+   "radius": 0.04,
+   "material": "amber"
+  },
+  {
+   "id": "cap",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.19*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.225*size",
+    0
+   ],
+   "radius": 0.038,
+   "material": "capm"
+  },
+  {
+   "id": "label",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.08*size",
+    0.052
+   ],
+   "size": [
+    0.06,
+    "0.08*size",
+    0.01
+   ],
+   "material": "white"
+  },
+  {
+   "id": "cross",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.08*size",
+    0.058
+   ],
+   "size": [
+    0.035,
+    0.012,
+    0.006
+   ],
+   "material": "cloth_red",
+   "if": "px>=32"
+  },
+  {
+   "id": "cross2",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.08*size",
+    0.058
+   ],
+   "size": [
+    0.012,
+    0.035,
+    0.006
+   ],
+   "material": "cloth_red",
+   "if": "px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "amber": {
+   "ramp": "$amber"
+  },
+  "capm": {
+   "ramp": "$capm"
+  },
+  "white": {
+   "ramp": "white"
+  },
+  "cloth_red": {
+   "ramp": "cloth_red"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

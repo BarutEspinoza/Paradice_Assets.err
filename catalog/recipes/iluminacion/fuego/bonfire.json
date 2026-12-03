@@ -1,0 +1,362 @@
+{
+ "id": "light.bonfire",
+ "label_es": "Hoguera",
+ "tags": [
+  "luz",
+  "hoguera",
+  "fuego"
+ ],
+ "params": [
+  {
+   "id": "layers",
+   "label_es": "Capas de leña",
+   "type": "int",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default": 3,
+   "group": "forma"
+  },
+  {
+   "id": "width",
+   "label_es": "Anchura",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "stones",
+   "label_es": "Aro de piedras",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "flame_size",
+   "label_es": "Tamaño de la llama",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.5,
+   "step": 0.01,
+   "default": 2.0,
+   "group": "llama"
+  },
+  {
+   "id": "lit",
+   "label_es": "Encendida",
+   "type": "bool",
+   "default": true,
+   "group": "llama"
+  },
+  {
+   "id": "charred",
+   "label_es": "Chamuscada",
+   "type": "bool",
+   "default": false,
+   "group": "desgaste"
+  }
+ ],
+ "vars": {
+  "f": "flame_size"
+ },
+ "bones": {
+  "root": {},
+  "flame": {
+   "parent": "root",
+   "pos": [
+    0,
+    "0.06+0.04*layers",
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "base_log_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "log",
+   "from": [
+    "0.2*width*(1-0.2*k)*cos(k*90)",
+    "0.03+0.052*k",
+    "0.2*width*(1-0.2*k)*sin(k*90)"
+   ],
+   "to": [
+    "-0.2*width*(1-0.2*k)*cos(k*90)",
+    "0.03+0.052*k",
+    "-0.2*width*(1-0.2*k)*sin(k*90)"
+   ],
+   "radius": 0.028,
+   "repeat": "layers*2",
+   "as": "k"
+  },
+  {
+   "id": "upright_{k}",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "log",
+   "from": [
+    "0.14*width*cos(k*72)",
+    0.02,
+    "0.14*width*sin(k*72)"
+   ],
+   "to": [
+    0,
+    "0.1+0.05*layers",
+    0
+   ],
+   "radius": 0.024,
+   "repeat": 5,
+   "as": "k",
+   "jitter": {
+    "pos": 0.01
+   }
+  },
+  {
+   "id": "stone_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "stone",
+   "pos": [
+    "0.3*width*cos(k*360/10)",
+    0.015,
+    "0.3*width*sin(k*360/10)"
+   ],
+   "size": [
+    0.045,
+    0.035,
+    0.045
+   ],
+   "repeat": 10,
+   "as": "k",
+   "if": "stones",
+   "jitter": {
+    "size": 0.15
+   }
+  },
+  {
+   "id": "coals",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ember",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.025,
+    0
+   ],
+   "radius": "0.22*width",
+   "if": "lit"
+  },
+  {
+   "id": "ashes",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ash",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": "0.24*width",
+   "if": "!lit"
+  },
+  {
+   "id": "spark_{k}",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    "0.08*cos(k*137)",
+    "0.2*f*0.18+0.02*k",
+    "0.08*sin(k*137)"
+   ],
+   "size": [
+    0.008,
+    0.012,
+    0.008
+   ],
+   "repeat": 4,
+   "as": "k",
+   "if": "lit && px>=32"
+  },
+  {
+   "id": "flame_o",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0,
+    "0+0.04*f",
+    0
+   ],
+   "size": [
+    "0.026*f",
+    "0.05*f",
+    "0.026*f"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0,
+    "0+0.025*f",
+    "0.012*f"
+   ],
+   "size": [
+    "0.014*f",
+    "0.028*f",
+    "0.014*f"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_o2",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    0.06,
+    "0+0.04*f*0.75",
+    0.05
+   ],
+   "size": [
+    "0.026*f*0.75",
+    "0.05*f*0.75",
+    "0.026*f*0.75"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c2",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0.06,
+    "0+0.025*f*0.75",
+    "0.05+0.012*f*0.75"
+   ],
+   "size": [
+    "0.014*f*0.75",
+    "0.028*f*0.75",
+    "0.014*f*0.75"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_o3",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame",
+   "pos": [
+    -0.06,
+    "0+0.04*f*0.65",
+    -0.04
+   ],
+   "size": [
+    "0.026*f*0.65",
+    "0.05*f*0.65",
+    "0.026*f*0.65"
+   ],
+   "if": "lit"
+  },
+  {
+   "id": "flame_c3",
+   "bone": "flame",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    -0.06,
+    "0+0.025*f*0.65",
+    "-0.04+0.012*f*0.65"
+   ],
+   "size": [
+    "0.014*f*0.65",
+    "0.028*f*0.65",
+    "0.014*f*0.65"
+   ],
+   "if": "lit"
+  }
+ ],
+ "materials": {
+  "log": {
+   "ramp": "wood"
+  },
+  "stone": {
+   "ramp": "stone"
+  },
+  "ember": {
+   "ramp": [
+    "#5a1a10",
+    "#8a2c14",
+    "#c4481c",
+    "#f0782c"
+   ]
+  },
+  "ash": {
+   "ramp": [
+    "#2a2826",
+    "#3e3b38",
+    "#5a5650",
+    "#7a756c"
+   ]
+  },
+  "flame": {
+   "ramp": [
+    "#c0402a",
+    "#e8802e",
+    "#f6b43c",
+    "#ffe27a"
+   ],
+   "keep": true,
+   "outline": "#7a2a1a"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "flame"
+    ],
+    "amp": 0.22,
+    "lean": 6,
+    "shift": [
+     "flame",
+     "flame_core"
+    ]
+   },
+   "frames": 8,
+   "fps": 9
+  }
+ ],
+ "category": "iluminacion/fuego"
+}

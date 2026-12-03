@@ -1,0 +1,310 @@
+{
+ "id": "mat.coal",
+ "label_es": "Carbón",
+ "category": "materiales",
+ "tags": [
+  "material"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "n",
+   "label_es": "Trozos",
+   "type": "int",
+   "default": 5,
+   "group": "forma",
+   "min": 1,
+   "max": 6
+  },
+  {
+   "id": "cm",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "ink",
+   "group": "material",
+   "options": [
+    {
+     "id": "ink",
+     "label_es": "Carbón"
+    },
+    {
+     "id": "pants_grey",
+     "label_es": "Grafito"
+    },
+    {
+     "id": "dirt",
+     "label_es": "Turba"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 20
+ },
+ "parts": [
+  {
+   "id": "c0",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.07,
+    0
+   ],
+   "size": [
+    0.1,
+    0.085,
+    0.09000000000000001
+   ],
+   "material": "cm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "n>0"
+  },
+  {
+   "id": "h0",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.02,
+    0.14,
+    0.02
+   ],
+   "size": [
+    0.03,
+    0.015,
+    0.03
+   ],
+   "material": "hm2",
+   "if": "n>0&&px>=32"
+  },
+  {
+   "id": "c1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.09,
+    0.05,
+    0.04
+   ],
+   "size": [
+    0.075,
+    0.06375,
+    0.0675
+   ],
+   "material": "cm",
+   "rot": [
+    0,
+    37,
+    11
+   ],
+   "if": "n>1"
+  },
+  {
+   "id": "h1",
+   "shape": "ellipsoid",
+   "pos": [
+    0.06999999999999999,
+    0.10250000000000001,
+    0.06
+   ],
+   "size": [
+    0.0225,
+    0.01125,
+    0.0225
+   ],
+   "material": "hm2",
+   "if": "n>1&&px>=32"
+  },
+  {
+   "id": "c2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.08,
+    0.05,
+    0.05
+   ],
+   "size": [
+    0.07,
+    0.059500000000000004,
+    0.06300000000000001
+   ],
+   "material": "cm",
+   "rot": [
+    0,
+    74,
+    22
+   ],
+   "if": "n>2"
+  },
+  {
+   "id": "h2",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.1,
+    0.099,
+    0.07
+   ],
+   "size": [
+    0.021,
+    0.0105,
+    0.021
+   ],
+   "material": "hm2",
+   "if": "n>2&&px>=32"
+  },
+  {
+   "id": "c3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.02,
+    0.04,
+    -0.09
+   ],
+   "size": [
+    0.07,
+    0.059500000000000004,
+    0.06300000000000001
+   ],
+   "material": "cm",
+   "rot": [
+    0,
+    111,
+    33
+   ],
+   "if": "n>3"
+  },
+  {
+   "id": "h3",
+   "shape": "ellipsoid",
+   "pos": [
+    0.0,
+    0.089,
+    -0.06999999999999999
+   ],
+   "size": [
+    0.021,
+    0.0105,
+    0.021
+   ],
+   "material": "hm2",
+   "if": "n>3&&px>=32"
+  },
+  {
+   "id": "c4",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.05,
+    0.13,
+    -0.01
+   ],
+   "size": [
+    0.06,
+    0.051,
+    0.054
+   ],
+   "material": "cm",
+   "rot": [
+    0,
+    148,
+    44
+   ],
+   "if": "n>4"
+  },
+  {
+   "id": "h4",
+   "shape": "ellipsoid",
+   "pos": [
+    -0.07,
+    0.172,
+    0.01
+   ],
+   "size": [
+    0.018,
+    0.009,
+    0.018
+   ],
+   "material": "hm2",
+   "if": "n>4&&px>=32"
+  },
+  {
+   "id": "c5",
+   "shape": "ellipsoid",
+   "pos": [
+    0.07,
+    0.12,
+    0.0
+   ],
+   "size": [
+    0.055,
+    0.04675,
+    0.0495
+   ],
+   "material": "cm",
+   "rot": [
+    0,
+    185,
+    55
+   ],
+   "if": "n>5"
+  },
+  {
+   "id": "h5",
+   "shape": "ellipsoid",
+   "pos": [
+    0.05,
+    0.1585,
+    0.02
+   ],
+   "size": [
+    0.0165,
+    0.00825,
+    0.0165
+   ],
+   "material": "hm2",
+   "if": "n>5&&px>=32"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "cm": {
+   "ramp": "$cm"
+  },
+  "hm2": {
+   "ramp": "stone"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

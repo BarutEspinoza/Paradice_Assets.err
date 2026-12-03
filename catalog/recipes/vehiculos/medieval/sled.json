@@ -1,0 +1,373 @@
+{
+ "id": "vehicle.sled",
+ "label_es": "Trineo",
+ "tags": [
+  "vehículo",
+  "trineo",
+  "nieve"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Estilo",
+   "type": "enum",
+   "options": [
+    {
+     "id": "kids",
+     "label_es": "Trineo infantil"
+    },
+    {
+     "id": "cargo",
+     "label_es": "Trineo de carga"
+    },
+    {
+     "id": "dog",
+     "label_es": "Trineo de perros"
+    }
+   ],
+   "default": "kids",
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "cushion",
+   "label_es": "Cojín",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_red",
+   "group": "material"
+  },
+  {
+   "id": "load",
+   "label_es": "Con carga",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "speed",
+   "label_es": "Balanceo",
+   "type": "float",
+   "min": 0.3,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "vars": {
+  "L": "0.3"
+ },
+ "bones": {
+  "root": {},
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "runner",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0.08,
+    0.03,
+    "-L"
+   ],
+   "to": [
+    0.08,
+    0.03,
+    "L"
+   ],
+   "radius": 0.014,
+   "mirror": "x"
+  },
+  {
+   "id": "runner_up",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "iron",
+   "from": [
+    0.08,
+    0.03,
+    "L"
+   ],
+   "to": [
+    0.08,
+    0.12,
+    "L+0.1"
+   ],
+   "radius": 0.014,
+   "mirror": "x"
+  },
+  {
+   "id": "slat_{k}",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.07,
+    "L*(k-1.5)*0.6"
+   ],
+   "size": [
+    0.1,
+    0.008,
+    0.03
+   ],
+   "repeat": 4,
+   "as": "k"
+  },
+  {
+   "id": "post_{k}",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.08,
+    0.05,
+    "L*(k*2-1)*0.6"
+   ],
+   "size": [
+    0.01,
+    0.03,
+    0.01
+   ],
+   "mirror": "x",
+   "repeat": 2,
+   "as": "k"
+  },
+  {
+   "id": "seat",
+   "bone": "body",
+   "shape": "box",
+   "material": "cushion",
+   "pos": [
+    0,
+    0.1,
+    "-L*0.2"
+   ],
+   "size": [
+    0.08,
+    0.015,
+    0.08
+   ],
+   "if": "style=='kids'"
+  },
+  {
+   "id": "back",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.15,
+    "-L*0.6"
+   ],
+   "size": [
+    0.08,
+    0.06,
+    0.01
+   ],
+   "if": "style=='kids'"
+  },
+  {
+   "id": "rail",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0.1,
+    0.12,
+    0
+   ],
+   "size": [
+    0.008,
+    0.06,
+    "L*0.5"
+   ],
+   "mirror": "x",
+   "if": "style=='cargo'"
+  },
+  {
+   "id": "rail_b",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.12,
+    "-L*0.5"
+   ],
+   "size": [
+    0.1,
+    0.06,
+    0.008
+   ],
+   "if": "style=='cargo'"
+  },
+  {
+   "id": "sack_{k}",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "leather",
+   "pos": [
+    "0.05*(k*2-1)",
+    0.15,
+    "-L*0.1"
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "load && style!='kids'"
+  },
+  {
+   "id": "box",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood2",
+   "pos": [
+    0,
+    0.17,
+    "L*0.2"
+   ],
+   "size": [
+    0.06,
+    0.05,
+    0.06
+   ],
+   "if": "load && style=='cargo'"
+  },
+  {
+   "id": "dog_h",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.16,
+    "-L*0.9"
+   ],
+   "size": [
+    0.09,
+    0.1,
+    0.01
+   ],
+   "if": "style=='dog'"
+  },
+  {
+   "id": "handlebar",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "wood",
+   "from": [
+    0.08,
+    0.12,
+    "-L"
+   ],
+   "to": [
+    0.08,
+    0.25,
+    "-L-0.08"
+   ],
+   "radius": 0.01,
+   "mirror": "x",
+   "if": "style=='dog'"
+  },
+  {
+   "id": "pull",
+   "bone": "body",
+   "shape": "capsule",
+   "material": "rope",
+   "from": [
+    0,
+    0.08,
+    "L+0.1"
+   ],
+   "to": [
+    0,
+    0.1,
+    "L+0.4"
+   ],
+   "radius": 0.006,
+   "if": "style=='dog'"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "cushion": {
+   "ramp": "$cushion"
+  },
+  "leather": {
+   "ramp": "leather"
+  },
+  "rope": {
+   "ramp": [
+    "#5e4a2a",
+    "#826a3c",
+    "#a48a52",
+    "#c8b078"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "slide",
+   "animator": "bob",
+   "params": {
+    "bones": [
+     "body"
+    ],
+    "amp": 0.004,
+    "roll": 2,
+    "pitch": 3,
+    "freq": 2
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "vehiculos/medieval"
+}

@@ -1,0 +1,518 @@
+{
+ "id": "obj.ring",
+ "label_es": "Anillo",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "stone",
+   "label_es": "Engaste",
+   "type": "enum",
+   "default": "gem",
+   "group": "forma",
+   "options": [
+    {
+     "id": "gem",
+     "label_es": "Gema"
+    },
+    {
+     "id": "signet",
+     "label_es": "Sello"
+    },
+    {
+     "id": "pearl",
+     "label_es": "Perla"
+    },
+    {
+     "id": "none",
+     "label_es": "Liso"
+    }
+   ]
+  },
+  {
+   "id": "jm",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "gold",
+   "group": "material",
+   "options": [
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    },
+    {
+     "id": "cloth_green",
+     "label_es": "Esmeralda"
+    },
+    {
+     "id": "cloth_purple",
+     "label_es": "Amatista"
+    },
+    {
+     "id": "glass",
+     "label_es": "Diamante"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": 0
+ },
+ "parts": [
+  {
+   "id": "band0",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*1.0000",
+    "(0.09)+(0.09)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.9239",
+    "(0.09)+(0.09)*0.3827",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band1",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.9239",
+    "(0.09)+(0.09)*0.3827",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.7071",
+    "(0.09)+(0.09)*0.7071",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band2",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.7071",
+    "(0.09)+(0.09)*0.7071",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.3827",
+    "(0.09)+(0.09)*0.9239",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band3",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.3827",
+    "(0.09)+(0.09)*0.9239",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.0000",
+    "(0.09)+(0.09)*1.0000",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band4",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.0000",
+    "(0.09)+(0.09)*1.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.3827",
+    "(0.09)+(0.09)*0.9239",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band5",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.3827",
+    "(0.09)+(0.09)*0.9239",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.7071",
+    "(0.09)+(0.09)*0.7071",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band6",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.7071",
+    "(0.09)+(0.09)*0.7071",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.9239",
+    "(0.09)+(0.09)*0.3827",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band7",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.9239",
+    "(0.09)+(0.09)*0.3827",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-1.0000",
+    "(0.09)+(0.09)*0.0000",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band8",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-1.0000",
+    "(0.09)+(0.09)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.9239",
+    "(0.09)+(0.09)*-0.3827",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band9",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.9239",
+    "(0.09)+(0.09)*-0.3827",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.7071",
+    "(0.09)+(0.09)*-0.7071",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band10",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.7071",
+    "(0.09)+(0.09)*-0.7071",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.3827",
+    "(0.09)+(0.09)*-0.9239",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band11",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.3827",
+    "(0.09)+(0.09)*-0.9239",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*-0.0000",
+    "(0.09)+(0.09)*-1.0000",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band12",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*-0.0000",
+    "(0.09)+(0.09)*-1.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.3827",
+    "(0.09)+(0.09)*-0.9239",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band13",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.3827",
+    "(0.09)+(0.09)*-0.9239",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.7071",
+    "(0.09)+(0.09)*-0.7071",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band14",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.7071",
+    "(0.09)+(0.09)*-0.7071",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*0.9239",
+    "(0.09)+(0.09)*-0.3827",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "band15",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.09)*0.9239",
+    "(0.09)+(0.09)*-0.3827",
+    0
+   ],
+   "to": [
+    "(0)+(0.09)*1.0000",
+    "(0.09)+(0.09)*-0.0000",
+    0
+   ],
+   "radius": 0.022,
+   "material": "jm"
+  },
+  {
+   "id": "gem",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.045,
+    0.04,
+    0.04
+   ],
+   "material": "gm",
+   "bone": "gem",
+   "if": "stone=='gem'"
+  },
+  {
+   "id": "claw",
+   "shape": "box",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.07,
+    0.025,
+    0.05
+   ],
+   "material": "jm",
+   "if": "stone=='gem'"
+  },
+  {
+   "id": "signet",
+   "shape": "box",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.1,
+    0.08,
+    0.03
+   ],
+   "material": "jm",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "stone=='signet'"
+  },
+  {
+   "id": "sig",
+   "shape": "box",
+   "pos": [
+    0,
+    0.2,
+    0.016
+   ],
+   "size": [
+    0.05,
+    0.04,
+    0.006
+   ],
+   "material": "gm2",
+   "if": "stone=='signet'&&px>=32"
+  },
+  {
+   "id": "pearl",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "material": "white",
+   "if": "stone=='pearl'"
+  },
+  {
+   "id": "claw2",
+   "shape": "box",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.07,
+    0.025,
+    0.05
+   ],
+   "material": "jm",
+   "if": "stone=='pearl'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$gm"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "jm": {
+   "ramp": "$jm"
+  },
+  "gm": {
+   "ramp": "$gm"
+  },
+  "gm2": {
+   "ramp": "$jm"
+  },
+  "white": {
+   "ramp": "white"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

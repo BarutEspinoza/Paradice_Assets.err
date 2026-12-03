@@ -1,0 +1,423 @@
+[
+ {
+  "id": "nat_bush_green",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto verde",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_round",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto redondo",
+  "tags": [],
+  "params": {
+   "blobs": 7,
+   "flat": 1.2,
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_low",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto bajo",
+  "tags": [],
+  "params": {
+   "flat": 0.6,
+   "size": 1.3,
+   "blobs": 6
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_tall",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto alto",
+  "tags": [],
+  "params": {
+   "flat": 1.5,
+   "size": 1.1,
+   "blobs": 4
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_dark",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto oscuro",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_berries",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto con bayas rojas",
+  "tags": [],
+  "params": {
+   "berries": true,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_blueberry",
+  "recipe": "plant.bush",
+  "label_es": "Arándanos",
+  "tags": [],
+  "params": {
+   "berries": true,
+   "berry_color": "cloth_blue",
+   "size": 0.8,
+   "flat": 0.8
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_purple_berries",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto de bayas moradas",
+  "tags": [],
+  "params": {
+   "berries": true,
+   "berry_color": "cloth_purple",
+   "leaf": "leaf_green",
+   "leaf_shade": "cloth_green"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_flowering_white",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto florecido blanco",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "bloom_color": "cloth_linen"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_flowering_pink",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto florecido rosa",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "bloom_color": "pig_pink",
+   "size": 1.1
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_flowering_yellow",
+  "recipe": "plant.bush",
+  "label_es": "Retama amarilla",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "bloom_color": "cloth_ochre",
+   "flat": 0.8,
+   "leaf": "cloth_green"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_hydrangea",
+  "recipe": "plant.bush",
+  "label_es": "Hortensia",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "bloom_color": "cloth_blue",
+   "size": 1.0,
+   "blobs": 6,
+   "flat": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_azalea",
+  "recipe": "plant.bush",
+  "label_es": "Azalea",
+  "tags": [],
+  "params": {
+   "blooms": true,
+   "bloom_color": "pig_pink",
+   "leaf": "leaf_dark",
+   "size": 0.8
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_autumn",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto de otoño",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_autumn",
+   "leaf_shade": "cloth_red"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_gold",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto dorado",
+  "tags": [],
+  "params": {
+   "leaf": "cloth_ochre",
+   "leaf_shade": "leaf_autumn",
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_dry",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto seco",
+  "tags": [],
+  "params": {
+   "leaf": "leaf_autumn",
+   "leaf_shade": "leaf_autumn",
+   "age": 0.8,
+   "dirt": 0.3,
+   "flat": 0.8,
+   "blobs": 4
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_thorny",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto espinoso",
+  "tags": [],
+  "params": {
+   "thorns": true,
+   "leaf": "leaf_dark",
+   "blobs": 6,
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_thorny_dry",
+  "recipe": "plant.bush",
+  "label_es": "Espino seco",
+  "tags": [],
+  "params": {
+   "thorns": true,
+   "leaf": "leaf_autumn",
+   "leaf_shade": "leaf_autumn",
+   "age": 0.7,
+   "flat": 0.7,
+   "size": 1.0
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_holly",
+  "recipe": "plant.bush",
+  "label_es": "Acebo",
+  "tags": [],
+  "params": {
+   "thorns": true,
+   "berries": true,
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_dark",
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_snowy",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto nevado",
+  "tags": [],
+  "params": {
+   "snow": true,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_snowy_berries",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto nevado con bayas",
+  "tags": [],
+  "params": {
+   "snow": true,
+   "berries": true,
+   "leaf": "leaf_dark",
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_mossy",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto con musgo",
+  "tags": [],
+  "params": {
+   "moss": 0.6,
+   "age": 0.3,
+   "leaf": "leaf_dark"
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_swamp",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto de pantano",
+  "tags": [],
+  "params": {
+   "leaf": "moss",
+   "leaf_shade": "leaf_dark",
+   "dirt": 0.5,
+   "moss": 0.3,
+   "flat": 0.7,
+   "size": 1.2
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ },
+ {
+  "id": "nat_bush_ruin",
+  "recipe": "plant.bush",
+  "label_es": "Arbusto marchito",
+  "tags": [],
+  "params": {
+   "age": 0.9,
+   "leaf": "leaf_autumn",
+   "leaf_shade": "leaf_dark",
+   "damage": 0.4,
+   "dirt": 0.3,
+   "size": 0.9
+  },
+  "variation": {
+   "size": 0.2,
+   "blobs": 1.5,
+   "flat": 0.12,
+   "leaf_shade": 0.1
+  }
+ }
+]

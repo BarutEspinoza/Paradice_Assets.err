@@ -1,0 +1,92 @@
+[
+ {
+  "id": "nat_crop_strawberry",
+  "recipe": "crop.bushfruit",
+  "label_es": "Fresas",
+  "tags": [],
+  "params": {
+   "kind": "berry",
+   "fruit": "cloth_red",
+   "height": 0.6
+  },
+  "variation": {
+   "fruits": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_chili",
+  "recipe": "crop.bushfruit",
+  "label_es": "Chile",
+  "tags": [],
+  "params": {
+   "kind": "chili",
+   "fruit": "cloth_red",
+   "height": 1.1
+  },
+  "variation": {
+   "fruits": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_chili_green",
+  "recipe": "crop.bushfruit",
+  "label_es": "Chile verde",
+  "tags": [],
+  "params": {
+   "kind": "chili",
+   "fruit": "cloth_green",
+   "fruits": 8
+  },
+  "variation": {
+   "fruits": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_eggplant",
+  "recipe": "crop.bushfruit",
+  "label_es": "Berenjena",
+  "tags": [],
+  "params": {
+   "kind": "long",
+   "fruit": "cloth_purple"
+  },
+  "variation": {
+   "fruits": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_cotton",
+  "recipe": "crop.bushfruit",
+  "label_es": "Algodón",
+  "tags": [],
+  "params": {
+   "kind": "puff",
+   "height": 1.3,
+   "fruits": 8
+  },
+  "variation": {
+   "fruits": 2,
+   "height": 0.15
+  }
+ },
+ {
+  "id": "nat_crop_coffee",
+  "recipe": "crop.bushfruit",
+  "label_es": "Cafeto",
+  "tags": [],
+  "params": {
+   "kind": "berry",
+   "fruit": "hair_red",
+   "height": 1.3,
+   "fruits": 10
+  },
+  "variation": {
+   "fruits": 2,
+   "height": 0.15
+  }
+ }
+]

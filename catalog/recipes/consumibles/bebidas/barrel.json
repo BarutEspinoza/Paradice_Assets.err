@@ -1,0 +1,273 @@
+{
+ "id": "drink.barrel",
+ "label_es": "Barril",
+ "category": "consumibles/bebidas",
+ "tags": [
+  "bebida",
+  "consumible"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "size",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "tap",
+   "label_es": "Grifo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "woodm",
+   "label_es": "Madera",
+   "type": "enum",
+   "default": "wood",
+   "group": "material",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Roble"
+    }
+   ]
+  },
+  {
+   "id": "hoopm",
+   "label_es": "Aros",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "lo",
+   "shape": "frustum",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "0.11*size",
+    0
+   ],
+   "radius": "0.115*size",
+   "radius2": "0.145*size",
+   "material": "woodm"
+  },
+  {
+   "id": "up",
+   "shape": "frustum",
+   "from": [
+    0,
+    "0.11*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.22*size",
+    0
+   ],
+   "radius": "0.145*size",
+   "radius2": "0.115*size",
+   "material": "woodm"
+  },
+  {
+   "id": "topl",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.22*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.225*size",
+    0
+   ],
+   "radius": "0.112*size",
+   "material": "lidm"
+  },
+  {
+   "id": "hoopa",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.03*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.055*size",
+    0
+   ],
+   "radius": "0.128*size",
+   "material": "hoopm"
+  },
+  {
+   "id": "hoopb",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.165*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.19*size",
+    0
+   ],
+   "radius": "0.128*size",
+   "material": "hoopm"
+  },
+  {
+   "id": "hoopc",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.095*size",
+    0
+   ],
+   "to": [
+    0,
+    "0.125*size",
+    0
+   ],
+   "radius": "0.148*size",
+   "material": "hoopm",
+   "if": "px>=32||true"
+  },
+  {
+   "id": "tap",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.09*size",
+    "0.14*size"
+   ],
+   "to": [
+    0,
+    "0.09*size",
+    "0.2*size"
+   ],
+   "radius": 0.02,
+   "material": "iron",
+   "if": "tap"
+  },
+  {
+   "id": "tapk",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.09*size+0.03",
+    "0.19*size"
+   ],
+   "size": [
+    0.012,
+    0.04,
+    0.012
+   ],
+   "material": "iron",
+   "if": "tap"
+  },
+  {
+   "id": "bung",
+   "shape": "cylinder",
+   "from": [
+    0.0,
+    "0.12*size",
+    "0.14*size"
+   ],
+   "to": [
+    0,
+    "0.12*size",
+    "0.15*size"
+   ],
+   "radius": 0.012,
+   "material": "dark",
+   "if": "!tap"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "woodm": {
+   "ramp": "$woodm"
+  },
+  "hoopm": {
+   "ramp": "$hoopm"
+  },
+  "lidm": {
+   "ramp": "wood_light"
+  },
+  "darkw": {
+   "ramp": "wood"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ]
+}

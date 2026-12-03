@@ -1,0 +1,383 @@
+{
+ "id": "container.barrel",
+ "label_es": "Barril",
+ "tags": [
+  "barril",
+  "contenedor",
+  "rompible"
+ ],
+ "params": [
+  {
+   "id": "height",
+   "label_es": "Altura",
+   "type": "float",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "girth",
+   "label_es": "Grosor",
+   "type": "float",
+   "min": 0.6,
+   "max": 1.5,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "forma"
+  },
+  {
+   "id": "wood",
+   "label_es": "Madera",
+   "type": "enum",
+   "options": [
+    {
+     "id": "wood",
+     "label_es": "Madera oscura"
+    },
+    {
+     "id": "wood_light",
+     "label_es": "Madera clara"
+    },
+    {
+     "id": "bark",
+     "label_es": "Corteza"
+    }
+   ],
+   "default": "wood",
+   "group": "material"
+  },
+  {
+   "id": "metal",
+   "label_es": "Aros",
+   "type": "enum",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ],
+   "default": "iron",
+   "group": "material"
+  },
+  {
+   "id": "open",
+   "label_es": "Abierto",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "contents",
+   "label_es": "Contenido",
+   "type": "enum",
+   "options": [
+    {
+     "id": "none",
+     "label_es": "Vacío"
+    },
+    {
+     "id": "water",
+     "label_es": "Agua"
+    },
+    {
+     "id": "apples",
+     "label_es": "Manzanas"
+    },
+    {
+     "id": "grain",
+     "label_es": "Grano"
+    }
+   ],
+   "default": "none",
+   "group": "contenido"
+  },
+  {
+   "id": "tap",
+   "label_es": "Grifo",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "vars": {
+  "H": "0.3*height",
+  "g": "girth"
+ },
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "low",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    "H*0.5",
+    0
+   ],
+   "radius": "0.085*g",
+   "radius2": "0.105*g"
+  },
+  {
+   "id": "high",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "wood",
+   "from": [
+    0,
+    "H*0.5",
+    0
+   ],
+   "to": [
+    0,
+    "H",
+    0
+   ],
+   "radius": "0.105*g",
+   "radius2": "0.085*g"
+  },
+  {
+   "id": "hoop_a",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "H*0.14",
+    0
+   ],
+   "to": [
+    0,
+    "H*0.22",
+    0
+   ],
+   "radius": "0.093*g+0.003",
+   "radius2": "0.097*g+0.003"
+  },
+  {
+   "id": "hoop_b",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "H*0.78",
+    0
+   ],
+   "to": [
+    0,
+    "H*0.86",
+    0
+   ],
+   "radius": "0.097*g+0.003",
+   "radius2": "0.093*g+0.003"
+  },
+  {
+   "id": "hoop_c",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "metal",
+   "from": [
+    0,
+    "H*0.46",
+    0
+   ],
+   "to": [
+    0,
+    "H*0.54",
+    0
+   ],
+   "radius": "0.105*g+0.004",
+   "radius2": "0.105*g+0.004",
+   "if": "H>0.36"
+  },
+  {
+   "id": "lid",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "wood2",
+   "from": [
+    0,
+    "H-0.006",
+    0
+   ],
+   "to": [
+    0,
+    "H+0.004",
+    0
+   ],
+   "radius": "0.085*g",
+   "if": "!open"
+  },
+  {
+   "id": "inner",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "dark",
+   "from": [
+    0,
+    "H-0.012",
+    0
+   ],
+   "to": [
+    0,
+    "H+0.002",
+    0
+   ],
+   "radius": "0.082*g",
+   "if": "open && contents=='none'"
+  },
+  {
+   "id": "water",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "water",
+   "from": [
+    0,
+    "H-0.02",
+    0
+   ],
+   "to": [
+    0,
+    "H-0.004",
+    0
+   ],
+   "radius": "0.082*g",
+   "if": "open && contents=='water'"
+  },
+  {
+   "id": "apple_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "apple",
+   "pos": [
+    "0.05*g*cos(k*120)",
+    "H-0.012+0.012*(k%2)",
+    "0.05*g*sin(k*120)"
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "repeat": 5,
+   "as": "k",
+   "if": "open && contents=='apples'",
+   "jitter": {
+    "pos": 0.012
+   }
+  },
+  {
+   "id": "grain",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "grain",
+   "pos": [
+    0,
+    "H-0.012",
+    0
+   ],
+   "size": [
+    "0.08*g",
+    0.025,
+    "0.08*g"
+   ],
+   "if": "open && contents=='grain'"
+  },
+  {
+   "id": "spigot",
+   "bone": "root",
+   "shape": "capsule",
+   "material": "metal",
+   "from": [
+    0,
+    "H*0.25",
+    "0.1*g"
+   ],
+   "to": [
+    0,
+    "H*0.2",
+    "0.145*g"
+   ],
+   "radius": 0.011,
+   "if": "tap"
+  }
+ ],
+ "materials": {
+  "wood": {
+   "ramp": "$wood"
+  },
+  "wood2": {
+   "ramp": "wood_light"
+  },
+  "dark": {
+   "ramp": "bark"
+  },
+  "metal": {
+   "ramp": "$metal"
+  },
+  "water": {
+   "ramp": [
+    "#1e4a7a",
+    "#2e6aa4",
+    "#4a8ec8",
+    "#7ab6e0"
+   ]
+  },
+  "apple": {
+   "ramp": "cloth_red"
+  },
+  "grain": {
+   "ramp": [
+    "#8a6a2a",
+    "#b48e3c",
+    "#d4b05a",
+    "#ecd387"
+   ]
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "hit",
+   "animator": "shake",
+   "params": {
+    "amp": 3,
+    "shift": 0.01
+   },
+   "frames": 6,
+   "fps": 14
+  },
+  {
+   "name": "break",
+   "animator": "shatter",
+   "params": {
+    "chunks": 9,
+    "debris": 16
+   },
+   "frames": 10,
+   "fps": 12
+  }
+ ],
+ "category": "contenedores/barriles"
+}

@@ -1,0 +1,54 @@
+[
+ {
+  "id": "nat_moss_patch",
+  "recipe": "herb.moss",
+  "label_es": "Parche de musgo",
+  "tags": [],
+  "params": {},
+  "variation": {
+   "size": 0.15,
+   "mounds": 1.5
+  }
+ },
+ {
+  "id": "nat_moss_big",
+  "recipe": "herb.moss",
+  "label_es": "Alfombra de musgo",
+  "tags": [],
+  "params": {
+   "size": 1.25,
+   "mounds": 6
+  },
+  "variation": {
+   "size": 0.15,
+   "mounds": 1.5
+  }
+ },
+ {
+  "id": "nat_moss_mushrooms",
+  "recipe": "herb.moss",
+  "label_es": "Musgo con setas",
+  "tags": [],
+  "params": {
+   "mushrooms": true
+  },
+  "variation": {
+   "size": 0.15,
+   "mounds": 1.5
+  }
+ },
+ {
+  "id": "nat_moss_flowers",
+  "recipe": "herb.moss",
+  "label_es": "Musgo con florecillas",
+  "tags": [],
+  "params": {
+   "flowers": true,
+   "tone": "leaf_green"
+  },
+  "variation": {
+   "size": 0.15,
+   "mounds": 1.5
+  }
+ }
+]

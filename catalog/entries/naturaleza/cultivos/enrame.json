@@ -1,0 +1,113 @@
+[
+ {
+  "id": "nat_crop_tomato",
+  "recipe": "crop.staked",
+  "label_es": "Tomatera",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_red",
+   "kind": "round"
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_cherry_tomato",
+  "recipe": "crop.staked",
+  "label_es": "Tomate cherry",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_ochre",
+   "kind": "round",
+   "fruits": 9
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_bean",
+  "recipe": "crop.staked",
+  "label_es": "Judías",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_green",
+   "kind": "pod",
+   "fruits": 8
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_pea",
+  "recipe": "crop.staked",
+  "label_es": "Guisantes",
+  "tags": [],
+  "params": {
+   "fruit": "leaf_dark",
+   "kind": "pod",
+   "fruits": 6,
+   "trellis": true
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_grape_red",
+  "recipe": "crop.staked",
+  "label_es": "Vid morada",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_purple",
+   "kind": "bunch",
+   "trellis": true,
+   "fruits": 7
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_grape_green",
+  "recipe": "crop.staked",
+  "label_es": "Vid verde",
+  "tags": [],
+  "params": {
+   "fruit": "cloth_green",
+   "kind": "bunch",
+   "trellis": true
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_cucumber",
+  "recipe": "crop.staked",
+  "label_es": "Pepino",
+  "tags": [],
+  "params": {
+   "fruit": "leaf_dark",
+   "kind": "long",
+   "trellis": true
+  },
+  "variation": {
+   "fruits": 2
+  }
+ },
+ {
+  "id": "nat_crop_tomato_young",
+  "recipe": "crop.staked",
+  "label_es": "Tomatera joven",
+  "tags": [],
+  "params": {
+   "growth": 0.3
+  },
+  "variation": {
+   "fruits": 2
+  }
+ }
+]

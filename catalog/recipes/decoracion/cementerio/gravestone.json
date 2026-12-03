@@ -1,0 +1,580 @@
+{
+ "id": "deco.gravestone",
+ "label_es": "Lápida",
+ "tags": [
+  "lápida",
+  "tumba",
+  "cementerio"
+ ],
+ "params": [
+  {
+   "id": "style",
+   "label_es": "Lápida",
+   "type": "enum",
+   "options": [
+    {
+     "id": "slab",
+     "label_es": "Losa redondeada"
+    },
+    {
+     "id": "cross",
+     "label_es": "Cruz de piedra"
+    },
+    {
+     "id": "celtic",
+     "label_es": "Cruz celta"
+    },
+    {
+     "id": "wood",
+     "label_es": "Cruz de madera"
+    },
+    {
+     "id": "obelisk",
+     "label_es": "Obelisco pequeño"
+    },
+    {
+     "id": "angel",
+     "label_es": "Ángel doliente"
+    }
+   ],
+   "default": "slab",
+   "group": "forma"
+  },
+  {
+   "id": "mat",
+   "label_es": "Piedra",
+   "type": "enum",
+   "options": [
+    {
+     "id": "stone",
+     "label_es": "Piedra"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Mármol"
+    },
+    {
+     "id": "slate",
+     "label_es": "iron"
+    }
+   ],
+   "default": "stone",
+   "group": "material"
+  },
+  {
+   "id": "mound",
+   "label_es": "Con túmulo",
+   "type": "bool",
+   "default": true,
+   "group": "forma"
+  },
+  {
+   "id": "flowers",
+   "label_es": "Con flores",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  }
+ ],
+ "bones": {
+  "root": {}
+ },
+ "parts": [
+  {
+   "id": "mound",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "dirt",
+   "pos": [
+    0,
+    0.012,
+    -0.12
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.14
+   ],
+   "if": "mound"
+  },
+  {
+   "id": "s_slab",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.12,
+    0
+   ],
+   "size": [
+    0.08,
+    0.12,
+    0.02
+   ],
+   "if": "style=='slab'"
+  },
+  {
+   "id": "s_top",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.08,
+    0.045,
+    0.02
+   ],
+   "if": "style=='slab'"
+  },
+  {
+   "id": "s_text",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    0,
+    0.15,
+    0.021
+   ],
+   "size": [
+    0.04,
+    0.004,
+    0.002
+   ],
+   "if": "style=='slab'"
+  },
+  {
+   "id": "s_text2",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat2",
+   "pos": [
+    0,
+    0.12,
+    0.021
+   ],
+   "size": [
+    0.03,
+    0.004,
+    0.002
+   ],
+   "if": "style=='slab'"
+  },
+  {
+   "id": "s_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.095,
+    0.02,
+    0.04
+   ],
+   "if": "style=='slab'"
+  },
+  {
+   "id": "c_v",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.16,
+    0
+   ],
+   "size": [
+    0.03,
+    0.16,
+    0.02
+   ],
+   "if": "style=='cross'"
+  },
+  {
+   "id": "c_h",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.08,
+    0.03,
+    0.02
+   ],
+   "if": "style=='cross'"
+  },
+  {
+   "id": "c_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.04
+   ],
+   "if": "style=='cross'"
+  },
+  {
+   "id": "t_v",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.17,
+    0
+   ],
+   "size": [
+    0.026,
+    0.17,
+    0.018
+   ],
+   "if": "style=='celtic'"
+  },
+  {
+   "id": "t_h",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.08,
+    0.026,
+    0.018
+   ],
+   "if": "style=='celtic'"
+  },
+  {
+   "id": "t_ring2",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.24,
+    -0.012
+   ],
+   "to": [
+    0,
+    0.24,
+    0.012
+   ],
+   "radius": 0.065,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "if": "style=='celtic'"
+  },
+  {
+   "id": "t_hole",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "ink",
+   "from": [
+    0,
+    0.24,
+    -0.014
+   ],
+   "to": [
+    0,
+    0.24,
+    0.014
+   ],
+   "radius": 0.04,
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "if": "style=='celtic' && false"
+  },
+  {
+   "id": "t_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.07,
+    0.03,
+    0.04
+   ],
+   "if": "style=='celtic'"
+  },
+  {
+   "id": "w_v",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.14,
+    0
+   ],
+   "size": [
+    0.012,
+    0.14,
+    0.012
+   ],
+   "if": "style=='wood'"
+  },
+  {
+   "id": "w_h",
+   "bone": "root",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.05,
+    0.012,
+    0.012
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "if": "style=='wood'"
+  },
+  {
+   "id": "o_o",
+   "bone": "root",
+   "shape": "frustum",
+   "material": "mat",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.26,
+    0
+   ],
+   "radius": 0.05,
+   "radius2": 0.02,
+   "if": "style=='obelisk'"
+  },
+  {
+   "id": "o_t",
+   "bone": "root",
+   "shape": "cone",
+   "material": "mat",
+   "from": [
+    0,
+    0.26,
+    0
+   ],
+   "to": [
+    0,
+    0.32,
+    0
+   ],
+   "radius": 0.02,
+   "if": "style=='obelisk'"
+  },
+  {
+   "id": "o_b",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.07,
+    0.02,
+    0.07
+   ],
+   "if": "style=='obelisk'"
+  },
+  {
+   "id": "a_b",
+   "bone": "root",
+   "shape": "cylinder",
+   "material": "mat",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.04,
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_h",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0,
+    0.235,
+    0.01
+   ],
+   "size": [
+    0.03,
+    0.035,
+    0.03
+   ],
+   "rot": [
+    20,
+    0,
+    0
+   ],
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_w",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "mat",
+   "pos": [
+    0.05,
+    0.2,
+    -0.03
+   ],
+   "size": [
+    0.012,
+    0.09,
+    0.05
+   ],
+   "mirror": "x",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "if": "style=='angel'"
+  },
+  {
+   "id": "a_base",
+   "bone": "root",
+   "shape": "box",
+   "material": "mat",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.07,
+    0.02,
+    0.07
+   ],
+   "if": "style=='angel'"
+  },
+  {
+   "id": "flower_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "fl",
+   "pos": [
+    "0.03*(k-1)*2",
+    0.03,
+    "-0.04-0.07*k"
+   ],
+   "size": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "repeat": 3,
+   "as": "k",
+   "if": "flowers"
+  },
+  {
+   "id": "flower2_{k}",
+   "bone": "root",
+   "shape": "ellipsoid",
+   "material": "fl2",
+   "pos": [
+    "0.04*(1-k)",
+    0.04,
+    "-0.1-0.05*k"
+   ],
+   "size": [
+    0.013,
+    0.013,
+    0.013
+   ],
+   "repeat": 2,
+   "as": "k",
+   "if": "flowers"
+  }
+ ],
+ "materials": {
+  "mat": {
+   "ramp": "$mat"
+  },
+  "mat2": {
+   "ramp": "iron"
+  },
+  "dirt": {
+   "ramp": [
+    "#2e2018",
+    "#44301f",
+    "#5e432a",
+    "#7a5838"
+   ]
+  },
+  "wood": {
+   "ramp": "wood"
+  },
+  "ink": {
+   "ramp": "ink"
+  },
+  "fl": {
+   "ramp": "cloth_red"
+  },
+  "fl2": {
+   "ramp": "cloth_ochre"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  }
+ ],
+ "category": "decoracion/cementerio"
+}

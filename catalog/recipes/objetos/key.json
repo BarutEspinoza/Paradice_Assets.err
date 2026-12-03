@@ -1,0 +1,627 @@
+{
+ "id": "obj.key",
+ "label_es": "Llave",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "s",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.5,
+   "step": 0.01
+  },
+  {
+   "id": "teeth",
+   "label_es": "Dientes",
+   "type": "int",
+   "default": 2,
+   "group": "forma",
+   "min": 1,
+   "max": 3
+  },
+  {
+   "id": "bow",
+   "label_es": "Anilla",
+   "type": "enum",
+   "default": "ring",
+   "group": "forma",
+   "options": [
+    {
+     "id": "ring",
+     "label_es": "Aro"
+    },
+    {
+     "id": "trefoil",
+     "label_es": "Trébol"
+    },
+    {
+     "id": "square",
+     "label_es": "Cuadrada"
+    }
+   ]
+  },
+  {
+   "id": "jewel",
+   "label_es": "Gema",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "km",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "iron",
+   "group": "material",
+   "options": [
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "bronze",
+     "label_es": "Bronce"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "label_es": "Gema",
+   "type": "enum",
+   "default": "cloth_red",
+   "group": "material",
+   "options": [
+    {
+     "id": "cloth_red",
+     "label_es": "Rubí"
+    },
+    {
+     "id": "cloth_blue",
+     "label_es": "Zafiro"
+    },
+    {
+     "id": "cloth_teal",
+     "label_es": "Turquesa"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "it": {
+   "parent": "root",
+   "pos": [
+    0,
+    0.02,
+    0
+   ],
+   "rot": [
+    -35,
+    0,
+    0
+   ]
+  },
+  "gem": {
+   "parent": "it",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 35,
+  "yaw": 15
+ },
+ "parts": [
+  {
+   "id": "bow0",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*1.0000",
+    "(0.2*s)+(0.06*s)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*0.9010",
+    "(0.2*s)+(0.06*s)*0.4339",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow1",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*0.9010",
+    "(0.2*s)+(0.06*s)*0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*0.6235",
+    "(0.2*s)+(0.06*s)*0.7818",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow2",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*0.6235",
+    "(0.2*s)+(0.06*s)*0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*0.2225",
+    "(0.2*s)+(0.06*s)*0.9749",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow3",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*0.2225",
+    "(0.2*s)+(0.06*s)*0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-0.2225",
+    "(0.2*s)+(0.06*s)*0.9749",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow4",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-0.2225",
+    "(0.2*s)+(0.06*s)*0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-0.6235",
+    "(0.2*s)+(0.06*s)*0.7818",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow5",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-0.6235",
+    "(0.2*s)+(0.06*s)*0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-0.9010",
+    "(0.2*s)+(0.06*s)*0.4339",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow6",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-0.9010",
+    "(0.2*s)+(0.06*s)*0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-1.0000",
+    "(0.2*s)+(0.06*s)*0.0000",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow7",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-1.0000",
+    "(0.2*s)+(0.06*s)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-0.9010",
+    "(0.2*s)+(0.06*s)*-0.4339",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow8",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-0.9010",
+    "(0.2*s)+(0.06*s)*-0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-0.6235",
+    "(0.2*s)+(0.06*s)*-0.7818",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow9",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-0.6235",
+    "(0.2*s)+(0.06*s)*-0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*-0.2225",
+    "(0.2*s)+(0.06*s)*-0.9749",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow10",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*-0.2225",
+    "(0.2*s)+(0.06*s)*-0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*0.2225",
+    "(0.2*s)+(0.06*s)*-0.9749",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow11",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*0.2225",
+    "(0.2*s)+(0.06*s)*-0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*0.6235",
+    "(0.2*s)+(0.06*s)*-0.7818",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow12",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*0.6235",
+    "(0.2*s)+(0.06*s)*-0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*0.9010",
+    "(0.2*s)+(0.06*s)*-0.4339",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "bow13",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.06*s)*0.9010",
+    "(0.2*s)+(0.06*s)*-0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.06*s)*1.0000",
+    "(0.2*s)+(0.06*s)*-0.0000",
+    0
+   ],
+   "radius": 0.017,
+   "material": "km",
+   "if": "bow=='ring'",
+   "bone": "it"
+  },
+  {
+   "id": "sqb",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.2*s",
+    0
+   ],
+   "size": [
+    "0.14*s",
+    "0.14*s",
+    0.03
+   ],
+   "material": "km",
+   "if": "bow=='square'",
+   "bone": "it"
+  },
+  {
+   "id": "sqh",
+   "shape": "box",
+   "pos": [
+    0,
+    "0.2*s",
+    0.016
+   ],
+   "size": [
+    "0.07*s",
+    "0.07*s",
+    0.03
+   ],
+   "material": "hole",
+   "if": "bow=='square'",
+   "bone": "it"
+  },
+  {
+   "id": "tr1",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.24*s",
+    0
+   ],
+   "size": [
+    "0.05*s",
+    "0.05*s",
+    0.03
+   ],
+   "material": "km",
+   "if": "bow=='trefoil'",
+   "bone": "it"
+  },
+  {
+   "id": "tr2",
+   "shape": "ellipsoid",
+   "pos": [
+    "0.055*s",
+    "0.19*s",
+    0
+   ],
+   "size": [
+    "0.05*s",
+    "0.05*s",
+    0.03
+   ],
+   "material": "km",
+   "if": "bow=='trefoil'",
+   "bone": "it"
+  },
+  {
+   "id": "tr3",
+   "shape": "ellipsoid",
+   "pos": [
+    "-0.055*s",
+    "0.19*s",
+    0
+   ],
+   "size": [
+    "0.05*s",
+    "0.05*s",
+    0.03
+   ],
+   "material": "km",
+   "if": "bow=='trefoil'",
+   "bone": "it"
+  },
+  {
+   "id": "shaft",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "-0.2*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.14*s",
+    0
+   ],
+   "radius": 0.022,
+   "material": "km",
+   "bone": "it"
+  },
+  {
+   "id": "collar",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.12*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*s",
+    0
+   ],
+   "radius": 0.034,
+   "material": "km",
+   "bone": "it"
+  },
+  {
+   "id": "jewel",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.2*s",
+    0.02
+   ],
+   "size": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "material": "gm",
+   "if": "jewel",
+   "bone": "gem"
+  },
+  {
+   "id": "tooth0",
+   "shape": "box",
+   "pos": [
+    "0.04*s",
+    "-0.2*s+0.000*s",
+    0
+   ],
+   "size": [
+    "0.07*s",
+    0.03,
+    0.022
+   ],
+   "material": "km",
+   "if": "teeth>0",
+   "bone": "it"
+  },
+  {
+   "id": "tooth1",
+   "shape": "box",
+   "pos": [
+    "0.04*s",
+    "-0.2*s+0.040*s",
+    0
+   ],
+   "size": [
+    "0.07*s",
+    0.03,
+    0.022
+   ],
+   "material": "km",
+   "if": "teeth>1",
+   "bone": "it"
+  },
+  {
+   "id": "tooth2",
+   "shape": "box",
+   "pos": [
+    "0.04*s",
+    "-0.2*s+0.080*s",
+    0
+   ],
+   "size": [
+    "0.07*s",
+    0.03,
+    0.022
+   ],
+   "material": "km",
+   "if": "teeth>2",
+   "bone": "it"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "$gm"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "km": {
+   "ramp": "$km"
+  },
+  "gm": {
+   "ramp": "$gm"
+  },
+  "hole": {
+   "ramp": "ink"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "glow",
+   "animator": "pulse",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.12,
+    "freq": 1,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,769 @@
+{
+ "id": "obj.handlight",
+ "label_es": "Luz de mano",
+ "category": "objetos",
+ "tags": [
+  "objeto"
+ ],
+ "weathering": true,
+ "params": [
+  {
+   "id": "kind",
+   "label_es": "Tipo",
+   "type": "enum",
+   "default": "candlestick",
+   "group": "forma",
+   "options": [
+    {
+     "id": "candlestick",
+     "label_es": "Candelero"
+    },
+    {
+     "id": "chamber",
+     "label_es": "Palmatoria"
+    },
+    {
+     "id": "lantern",
+     "label_es": "Farol de mano"
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "label_es": "Tamaño",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.7,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "can",
+   "label_es": "Largo de la vela",
+   "type": "float",
+   "default": 1.0,
+   "group": "forma",
+   "min": 0.3,
+   "max": 1.4,
+   "step": 0.01
+  },
+  {
+   "id": "lm",
+   "label_es": "Metal",
+   "type": "enum",
+   "default": "bronze",
+   "group": "material",
+   "options": [
+    {
+     "id": "bronze",
+     "label_es": "Latón"
+    },
+    {
+     "id": "iron",
+     "label_es": "Hierro"
+    },
+    {
+     "id": "gold",
+     "label_es": "Oro"
+    },
+    {
+     "id": "metal",
+     "label_es": "Plata"
+    }
+   ]
+  },
+  {
+   "id": "wx",
+   "label_es": "Cera",
+   "type": "enum",
+   "default": "white",
+   "group": "material",
+   "options": [
+    {
+     "id": "white",
+     "label_es": "Blanca"
+    },
+    {
+     "id": "cloth_linen",
+     "label_es": "Cera de abeja"
+    },
+    {
+     "id": "cloth_red",
+     "label_es": "Roja"
+    }
+   ]
+  }
+ ],
+ "bones": {
+  "root": {},
+  "gem": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "icon": {
+  "roll": 0,
+  "yaw": -20
+ },
+ "parts": [
+  {
+   "id": "base",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.03,
+    0
+   ],
+   "radius": "0.085*s",
+   "material": "lm"
+  },
+  {
+   "id": "stem",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    "0.12*s",
+    0
+   ],
+   "radius": 0.02,
+   "material": "lm",
+   "if": "kind=='candlestick'"
+  },
+  {
+   "id": "knob",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.07*s",
+    0
+   ],
+   "size": [
+    0.035,
+    0.02,
+    0.035
+   ],
+   "material": "lm",
+   "if": "kind=='candlestick'"
+  },
+  {
+   "id": "cup",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.12*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*s",
+    0
+   ],
+   "radius": 0.05,
+   "material": "lm",
+   "if": "kind=='candlestick'"
+  },
+  {
+   "id": "wax",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.15*s",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*s+0.14*can",
+    0
+   ],
+   "radius": 0.03,
+   "material": "wx",
+   "if": "kind!='lantern'"
+  },
+  {
+   "id": "drip",
+   "shape": "ellipsoid",
+   "pos": [
+    0.025,
+    "0.15*s+0.1*can",
+    0.0
+   ],
+   "size": [
+    0.012,
+    0.03,
+    0.012
+   ],
+   "material": "wx",
+   "if": "kind!='lantern'&&px>=32"
+  },
+  {
+   "id": "flame",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    "0.15*s+0.14*can+0.04",
+    0
+   ],
+   "size": [
+    0.025,
+    0.045,
+    0.025
+   ],
+   "material": "beak",
+   "if": "kind!='lantern'",
+   "bone": "gem"
+  },
+  {
+   "id": "wick",
+   "shape": "cylinder",
+   "from": [
+    0,
+    "0.15*s+0.14*can",
+    0
+   ],
+   "to": [
+    0,
+    "0.15*s+0.14*can+0.015",
+    0
+   ],
+   "radius": 0.004,
+   "material": "hands",
+   "if": "kind!='lantern'"
+  },
+  {
+   "id": "dish",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.0,
+    0
+   ],
+   "to": [
+    0,
+    0.02,
+    0
+   ],
+   "radius": "0.13*s",
+   "material": "lm",
+   "if": "kind=='chamber'"
+  },
+  {
+   "id": "hring",
+   "shape": "capsule",
+   "from": [
+    0.1,
+    0.05,
+    0
+   ],
+   "to": [
+    0.17,
+    0.07,
+    0
+   ],
+   "radius": 0.015,
+   "material": "lm",
+   "if": "kind=='chamber'"
+  },
+  {
+   "id": "hring2",
+   "shape": "capsule",
+   "from": [
+    0.17,
+    0.07,
+    0
+   ],
+   "to": [
+    0.17,
+    0.0,
+    0
+   ],
+   "radius": 0.015,
+   "material": "lm",
+   "if": "kind=='chamber'"
+  },
+  {
+   "id": "lbase",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.04,
+    0
+   ],
+   "radius": 0.1,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "glass",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.04,
+    0
+   ],
+   "to": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.085,
+   "material": "glass",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "lflame",
+   "shape": "ellipsoid",
+   "pos": [
+    0,
+    0.1,
+    0
+   ],
+   "size": [
+    0.03,
+    0.06,
+    0.03
+   ],
+   "material": "beak",
+   "if": "kind=='lantern'",
+   "bone": "gem"
+  },
+  {
+   "id": "roof",
+   "shape": "cone",
+   "from": [
+    0,
+    0.2,
+    0
+   ],
+   "to": [
+    0,
+    0.27,
+    0
+   ],
+   "radius": 0.11,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "rtop",
+   "shape": "cylinder",
+   "from": [
+    0,
+    0.26,
+    0
+   ],
+   "to": [
+    0,
+    0.285,
+    0
+   ],
+   "radius": 0.02,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "bar0",
+   "shape": "cylinder",
+   "from": [
+    "0.061",
+    0.04,
+    "0.061"
+   ],
+   "to": [
+    "0.061",
+    0.2,
+    "0.061"
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "bar1",
+   "shape": "cylinder",
+   "from": [
+    "-0.061",
+    0.04,
+    "0.061"
+   ],
+   "to": [
+    "-0.061",
+    0.2,
+    "0.061"
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "bar2",
+   "shape": "cylinder",
+   "from": [
+    "-0.061",
+    0.04,
+    "-0.061"
+   ],
+   "to": [
+    "-0.061",
+    0.2,
+    "-0.061"
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "bar3",
+   "shape": "cylinder",
+   "from": [
+    "0.061",
+    0.04,
+    "-0.061"
+   ],
+   "to": [
+    "0.061",
+    0.2,
+    "-0.061"
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'"
+  },
+  {
+   "id": "lh0",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*1.0000",
+    "(0.28)+(0.08)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*0.9010",
+    "(0.28)+(0.08)*0.4339",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh1",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*0.9010",
+    "(0.28)+(0.08)*0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*0.6235",
+    "(0.28)+(0.08)*0.7818",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh2",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*0.6235",
+    "(0.28)+(0.08)*0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*0.2225",
+    "(0.28)+(0.08)*0.9749",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh3",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*0.2225",
+    "(0.28)+(0.08)*0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-0.2225",
+    "(0.28)+(0.08)*0.9749",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh4",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-0.2225",
+    "(0.28)+(0.08)*0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-0.6235",
+    "(0.28)+(0.08)*0.7818",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh5",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-0.6235",
+    "(0.28)+(0.08)*0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-0.9010",
+    "(0.28)+(0.08)*0.4339",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh6",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-0.9010",
+    "(0.28)+(0.08)*0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-1.0000",
+    "(0.28)+(0.08)*0.0000",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh7",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-1.0000",
+    "(0.28)+(0.08)*0.0000",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-0.9010",
+    "(0.28)+(0.08)*-0.4339",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh8",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-0.9010",
+    "(0.28)+(0.08)*-0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-0.6235",
+    "(0.28)+(0.08)*-0.7818",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh9",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-0.6235",
+    "(0.28)+(0.08)*-0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*-0.2225",
+    "(0.28)+(0.08)*-0.9749",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh10",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*-0.2225",
+    "(0.28)+(0.08)*-0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*0.2225",
+    "(0.28)+(0.08)*-0.9749",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh11",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*0.2225",
+    "(0.28)+(0.08)*-0.9749",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*0.6235",
+    "(0.28)+(0.08)*-0.7818",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh12",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*0.6235",
+    "(0.28)+(0.08)*-0.7818",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*0.9010",
+    "(0.28)+(0.08)*-0.4339",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lh13",
+   "shape": "capsule",
+   "from": [
+    "(0)+(0.08)*0.9010",
+    "(0.28)+(0.08)*-0.4339",
+    0
+   ],
+   "to": [
+    "(0)+(0.08)*1.0000",
+    "(0.28)+(0.08)*-0.0000",
+    0
+   ],
+   "radius": 0.012,
+   "material": "lm",
+   "if": "kind=='lantern'&&false"
+  },
+  {
+   "id": "lhand_{i}",
+   "shape": "capsule",
+   "from": [
+    "0.0+0.1*cos(0+180*i/9)",
+    "0.27+0.1*sin(0+180*i/9)",
+    0
+   ],
+   "to": [
+    "0.0+0.1*cos(0+180*(i+1)/9)",
+    "0.27+0.1*sin(0+180*(i+1)/9)",
+    0
+   ],
+   "radius": "0.012+(0.012-0.012)*i/9",
+   "material": "lm",
+   "repeat": "9",
+   "as": "i",
+   "if": "kind=='lantern'"
+  }
+ ],
+ "materials": {
+  "bind": {
+   "ramp": "leather"
+  },
+  "cord": {
+   "ramp": "cloth_linen"
+  },
+  "gem": {
+   "ramp": "glass"
+  },
+  "ruby": {
+   "ramp": "cloth_red"
+  },
+  "gold": {
+   "ramp": "gold"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "dark": {
+   "ramp": "wood"
+  },
+  "woodl": {
+   "ramp": "wood_light"
+  },
+  "lm": {
+   "ramp": "$lm"
+  },
+  "wx": {
+   "ramp": "$wx"
+  },
+  "hands": {
+   "ramp": "ink"
+  },
+  "beak": {
+   "ramp": "beak"
+  },
+  "glass": {
+   "ramp": "glass"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "flicker",
+   "animator": "flicker",
+   "params": {
+    "bones": [
+     "gem"
+    ],
+    "amp": 0.05,
+    "lean": 0.5,
+    "shift": 1.0,
+    "shift_thr": 0.0
+   }
+  }
+ ]
+}

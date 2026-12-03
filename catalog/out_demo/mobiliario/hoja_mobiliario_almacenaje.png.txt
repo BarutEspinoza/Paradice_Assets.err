@@ -1,0 +1,15 @@
+0	mob_bookcase_tall	Librería alta
+1	mob_bookcase_low	Librería baja
+2	mob_shelf_ladder	Estante escalera con macetas
+3	mob_wine_rack	Botellero
+4	mob_shelf_display	Estante de objetos
+5	mob_wardrobe_dark	Armario de madera
+6	mob_armoire	Armario con espejo
+7	mob_locker	Taquilla metálica
+8	mob_wardrobe_open	Armario abierto
+9	mob_dresser	Cómoda de cajones
+10	mob_sideboard	Aparador con espejo
+11	mob_tallboy	Cajonera alta
+12	mob_vitrine	Vitrina alta
+13	mob_display_case	Vitrina mostrador
+14	mob_curio	Vitrina con patas

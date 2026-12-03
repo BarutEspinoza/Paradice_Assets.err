@@ -1,0 +1,809 @@
+{
+ "id": "vehicle.pickup",
+ "label_es": "Camioneta",
+ "tags": [
+  "vehículo",
+  "camioneta",
+  "pickup"
+ ],
+ "params": [
+  {
+   "id": "paint",
+   "label_es": "Pintura",
+   "type": "enum",
+   "options_family": "cloth",
+   "default": "cloth_green",
+   "group": "material"
+  },
+  {
+   "id": "cargo",
+   "label_es": "Carga",
+   "type": "enum",
+   "options": [
+    {
+     "id": "none",
+     "label_es": "Vacía"
+    },
+    {
+     "id": "crates",
+     "label_es": "Cajas"
+    },
+    {
+     "id": "hay",
+     "label_es": "Pacas de heno"
+    },
+    {
+     "id": "barrels",
+     "label_es": "Barriles"
+    },
+    {
+     "id": "logs",
+     "label_es": "Troncos"
+    }
+   ],
+   "default": "none",
+   "group": "carga"
+  },
+  {
+   "id": "rust",
+   "label_es": "Oxidada",
+   "type": "bool",
+   "default": false,
+   "group": "forma"
+  },
+  {
+   "id": "speed",
+   "label_es": "Velocidad de las ruedas",
+   "type": "float",
+   "min": 0.5,
+   "max": 2.0,
+   "step": 0.01,
+   "default": 1.0,
+   "group": "animación"
+  }
+ ],
+ "bones": {
+  "root": {},
+  "body": {
+   "parent": "root",
+   "pos": [
+    0,
+    0,
+    0
+   ]
+  },
+  "wfl": {
+   "parent": "root",
+   "pos": [
+    0.105,
+    0.065,
+    0.17
+   ]
+  },
+  "wfr": {
+   "parent": "root",
+   "pos": [
+    -0.105,
+    0.065,
+    0.17
+   ]
+  },
+  "wrl": {
+   "parent": "root",
+   "pos": [
+    0.105,
+    0.065,
+    -0.17
+   ]
+  },
+  "wrr": {
+   "parent": "root",
+   "pos": [
+    -0.105,
+    0.065,
+    -0.17
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "chassis",
+   "bone": "body",
+   "shape": "box",
+   "material": "iron",
+   "pos": [
+    0,
+    0.11,
+    0.0
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.27
+   ]
+  },
+  {
+   "id": "hood",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.15,
+    0.2
+   ],
+   "size": [
+    0.095,
+    0.035,
+    0.07
+   ],
+   "round": 0.01
+  },
+  {
+   "id": "cab",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.215,
+    0.05
+   ],
+   "size": [
+    0.092,
+    0.045,
+    0.07
+   ],
+   "round": 0.01
+  },
+  {
+   "id": "cab_glass",
+   "bone": "body",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    "0.095",
+    0.23,
+    0.05
+   ],
+   "size": [
+    0.004,
+    0.028,
+    0.055
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "wind",
+   "bone": "body",
+   "shape": "box",
+   "material": "glass",
+   "pos": [
+    0,
+    0.23,
+    0.12
+   ],
+   "size": [
+    0.075,
+    0.028,
+    0.004
+   ],
+   "rot": [
+    -18,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cab_roof",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.265,
+    0.05
+   ],
+   "size": [
+    0.094,
+    0.006,
+    0.075
+   ]
+  },
+  {
+   "id": "bed_floor",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.13,
+    -0.14
+   ],
+   "size": [
+    0.095,
+    0.01,
+    0.12
+   ]
+  },
+  {
+   "id": "bed_side",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0.095,
+    0.17,
+    -0.14
+   ],
+   "size": [
+    0.006,
+    0.03,
+    0.12
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "bed_back",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.17,
+    -0.26
+   ],
+   "size": [
+    0.1,
+    0.03,
+    0.006
+   ]
+  },
+  {
+   "id": "bed_front",
+   "bone": "body",
+   "shape": "box",
+   "material": "paint",
+   "pos": [
+    0,
+    0.17,
+    -0.02
+   ],
+   "size": [
+    0.098,
+    0.03,
+    0.006
+   ]
+  },
+  {
+   "id": "hl",
+   "bone": "body",
+   "shape": "ellipsoid",
+   "material": "flame_core",
+   "pos": [
+    0.075,
+    0.155,
+    0.27
+   ],
+   "size": [
+    0.02,
+    0.014,
+    0.008
+   ],
+   "mirror": "x"
+  },
+  {
+   "id": "bump",
+   "bone": "body",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.1,
+    0.28
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.008
+   ]
+  },
+  {
+   "id": "bump_b",
+   "bone": "body",
+   "shape": "box",
+   "material": "metal",
+   "pos": [
+    0,
+    0.1,
+    -0.28
+   ],
+   "size": [
+    0.1,
+    0.012,
+    0.008
+   ]
+  },
+  {
+   "id": "crate_{k}",
+   "bone": "body",
+   "shape": "box",
+   "material": "wood",
+   "pos": [
+    "0.05*(k%2*2-1)",
+    0.2,
+    "-0.08-0.09*floor(k/2)"
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "repeat": 4,
+   "as": "k",
+   "if": "cargo=='crates'"
+  },
+  {
+   "id": "hay_{k}",
+   "bone": "body",
+   "shape": "box",
+   "material": "straw",
+   "pos": [
+    "0.05*(k%2*2-1)",
+    0.2,
+    "-0.08-0.09*floor(k/2)"
+   ],
+   "size": [
+    0.045,
+    0.035,
+    0.045
+   ],
+   "repeat": 4,
+   "as": "k",
+   "if": "cargo=='hay'"
+  },
+  {
+   "id": "barrel_{k}",
+   "bone": "body",
+   "shape": "cylinder",
+   "material": "wood",
+   "from": [
+    "0.05*(k%2*2-1)",
+    0.15,
+    "-0.08-0.1*floor(k/2)"
+   ],
+   "to": [
+    "0.05*(k%2*2-1)",
+    0.26,
+    "-0.08-0.1*floor(k/2)"
+   ],
+   "radius": 0.04,
+   "repeat": 4,
+   "as": "k",
+   "if": "cargo=='barrels'"
+  },
+  {
+   "id": "log_{k}",
+   "bone": "body",
+   "shape": "cylinder",
+   "material": "bark",
+   "from": [
+    "0.07*(k-1)",
+    0.17,
+    "-0.04"
+   ],
+   "to": [
+    "0.07*(k-1)",
+    0.17,
+    "-0.25"
+   ],
+   "radius": 0.032,
+   "repeat": 3,
+   "as": "k",
+   "if": "cargo=='logs'"
+  },
+  {
+   "id": "log2",
+   "bone": "body",
+   "shape": "cylinder",
+   "material": "bark",
+   "from": [
+    0,
+    0.21,
+    "-0.04"
+   ],
+   "to": [
+    0,
+    0.21,
+    "-0.25"
+   ],
+   "radius": 0.032,
+   "if": "cargo=='logs'"
+  },
+  {
+   "id": "wfl_tyre",
+   "bone": "wfl",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.065
+  },
+  {
+   "id": "wfl_hub",
+   "bone": "wfl",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.065)*0.5"
+  },
+  {
+   "id": "wfl_x0",
+   "bone": "wfl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wfl_x1",
+   "bone": "wfl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wfr_tyre",
+   "bone": "wfr",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.065
+  },
+  {
+   "id": "wfr_hub",
+   "bone": "wfr",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.065)*0.5"
+  },
+  {
+   "id": "wfr_x0",
+   "bone": "wfr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wfr_x1",
+   "bone": "wfr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrl_tyre",
+   "bone": "wrl",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.065
+  },
+  {
+   "id": "wrl_hub",
+   "bone": "wrl",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.065)*0.5"
+  },
+  {
+   "id": "wrl_x0",
+   "bone": "wrl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrl_x1",
+   "bone": "wrl",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrr_tyre",
+   "bone": "wrr",
+   "shape": "cylinder",
+   "material": "tyre",
+   "from": [
+    "-(0.02)",
+    0,
+    0
+   ],
+   "to": [
+    0.02,
+    0,
+    0
+   ],
+   "radius": 0.065
+  },
+  {
+   "id": "wrr_hub",
+   "bone": "wrr",
+   "shape": "cylinder",
+   "material": "hub",
+   "from": [
+    "-(0.02)*1.25",
+    0,
+    0
+   ],
+   "to": [
+    "(0.02)*1.25",
+    0,
+    0
+   ],
+   "radius": "(0.065)*0.5"
+  },
+  {
+   "id": "wrr_x0",
+   "bone": "wrr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "wrr_x1",
+   "bone": "wrr",
+   "shape": "box",
+   "material": "hubd",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "size": [
+    "(0.02)*1.3",
+    "(0.065)*0.85",
+    "(0.065)*0.09"
+   ],
+   "rot": [
+    90.0,
+    0,
+    0
+   ]
+  }
+ ],
+ "materials": {
+  "paint": {
+   "ramp": "$paint"
+  },
+  "glass": {
+   "ramp": "glass"
+  },
+  "iron": {
+   "ramp": "iron"
+  },
+  "metal": {
+   "ramp": "metal"
+  },
+  "wood": {
+   "ramp": "wood_light"
+  },
+  "straw": {
+   "ramp": [
+    "#8a6a2a",
+    "#b48e3c",
+    "#d4b05a",
+    "#ecd387"
+   ]
+  },
+  "bark": {
+   "ramp": "bark"
+  },
+  "flame_core": {
+   "ramp": [
+    "#f6b43c",
+    "#ffe27a",
+    "#fff2b8",
+    "#fffbe0"
+   ],
+   "keep": true,
+   "outline": false
+  },
+  "tyre": {
+   "ramp": [
+    "#16181c",
+    "#24272e",
+    "#363a44",
+    "#4c515e"
+   ]
+  },
+  "hub": {
+   "ramp": "metal"
+  },
+  "hubd": {
+   "ramp": "iron"
+  }
+ },
+ "animations": [
+  {
+   "name": "idle",
+   "animator": "static"
+  },
+  {
+   "name": "drive",
+   "animator": "drive",
+   "params": {
+    "wheels": [
+     "wfl",
+     "wfr",
+     "wrl",
+     "wrr"
+    ],
+    "body": [
+     "body"
+    ],
+    "axis": "x",
+    "degrees": "90*speed",
+    "bob": 0.004,
+    "rock": 0.5,
+    "freq": 2
+   },
+   "frames": 8,
+   "fps": 8
+  }
+ ],
+ "category": "vehiculos/moderno"
+}
