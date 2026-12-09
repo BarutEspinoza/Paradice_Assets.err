@@ -125,6 +125,7 @@ class Asset {
   std::vector<Material> materials;
   std::vector<Part> parts;
   double fit = 1.0;
+  double real_scale = 1.0;  // metros por unidad de modelo (escala real: ppu = px_por_metro * real_scale)
   double icon_roll = 0.0;   // giro de cámara (grados) que aplica el modo icono
   bool has_anchor_y = false;
   double anchor_y = 0.84;   // fracción del alto del frame donde cae el origen (si el asset lo define; recetas con encuadre automático)

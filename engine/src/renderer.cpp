@@ -9,7 +9,8 @@ namespace pm {
 static const double kT0 = 8.0;
 
 // ---------------------------------------------------------------- cámara
-Camera::Camera(double azimuth_deg, double pitch_deg, double ppu_, int size_, double ax_, double ay_, int ss_, double roll_deg) {
+Camera::Camera(double azimuth_deg, double pitch_deg, double ppu_, int size_, double ax_, double ay_, int ss_, double roll_deg,
+               int fw, int fh) {
   az = azimuth_deg * kDegToRad;
   pitch = pitch_deg;
   double e = pitch_deg * kDegToRad;
@@ -28,6 +29,8 @@ Camera::Camera(double azimuth_deg, double pitch_deg, double ppu_, int size_, dou
   }
   ppu = ppu_;
   size = size_;
+  w = fw ? fw : size_;
+  h = fh ? fh : size_;
   ax = ax_;
   ay = ay_;
   ss = ss_;
@@ -69,8 +72,35 @@ double part_extent(const Part& p, const M3& Rw, const V3& d) {
   return 0.0;
 }
 
+Bounds3 asset_bounds(const Asset& a, const Pose* pose) {
+  Bounds3 b;
+  std::vector<BoneXf> fk = a.skeleton->fk(pose);
+  for (const Part& p : a.parts) {
+    const BoneXf& bx = fk[(size_t)p.bone];
+    M3 Rw = mul(bx.R, p.R);
+    V3 c = mulv(bx.R, p.t) + bx.t;
+    for (int ax = 0; ax < 3; ax++) {
+      V3 d = v3(ax == 0, ax == 1, ax == 2);
+      const double e = part_extent(p, Rw, d);
+      b.lo[ax] = std::min(b.lo[ax], c[ax] - e);
+      b.hi[ax] = std::max(b.hi[ax], c[ax] + e);
+    }
+  }
+  return b;
+}
+
 RenderConfig resolve_config(const Asset& asset, const RenderConfig& cfg) {
   RenderConfig c = cfg;
+  if (c.real_scale) {   // escala real: ppu fijo (px por unidad de modelo); el ancla la fija quien calcula el frame
+    if (!c.has_ppu) { c.ppu = c.px_per_m * asset.real_scale; c.has_ppu = true; }
+    if (!c.has_roll) { c.roll = 0.0; c.has_roll = true; }
+    if (!c.has_anchor) {
+      c.anchor[0] = (c.width ? c.width : c.size) / 2.0;
+      c.anchor[1] = (c.height ? c.height : c.size) * 0.84;
+      c.has_anchor = true;
+    }
+    return c;
+  }
   if (!c.has_roll) {
     c.roll = c.fit_bounds ? asset.icon_roll : 0.0;
     c.has_roll = true;
@@ -129,8 +159,10 @@ RenderConfig resolve_config(const Asset& asset, const RenderConfig& cfg) {
 Renderer::Renderer(std::shared_ptr<const Asset> asset, const RenderConfig& cfg)
     : asset_(std::move(asset)), cfg_(resolve_config(*asset_, cfg)) {
   if (cfg_.size < 1 || cfg_.size > 1024) throw Error(E_ARG, "size fuera de rango (1..1024)");
+  if (cfg_.width < 0 || cfg_.height < 0 || cfg_.width > 2048 || cfg_.height > 2048) throw Error(E_ARG, "frame fuera de rango (1..2048)");
   if (cfg_.ss < 1 || cfg_.ss > 16) throw Error(E_ARG, "ss fuera de rango (1..16)");
-  if ((long)cfg_.size * cfg_.ss > 4096) throw Error(E_ARG, "size*ss excede 4096 (memoria de trabajo)");
+  if ((long)std::max(std::max(cfg_.size, cfg_.width), cfg_.height) * cfg_.ss > 8192) throw Error(E_ARG, "size*ss excede 8192 (memoria de trabajo)");
+  if (!cfg_.real_scale && (long)cfg_.size * cfg_.ss > 4096) throw Error(E_ARG, "size*ss excede 4096 (memoria de trabajo)");
   if (!(cfg_.ppu > 0)) throw Error(E_ARG, "ppu debe ser > 0");
   // LOD: a <=16 px el contorno interior, la limpieza de huérfanos/ruido y la 4.ª banda se simplifican para conservar
   // detalles finos (mangos, tallos) de 1 px; los frames de >16 px no cambian.
@@ -156,7 +188,7 @@ Renderer::Renderer(std::shared_ptr<const Asset> asset, const RenderConfig& cfg)
 }
 
 Camera Renderer::camera(double azimuth_deg, double pitch_deg) const {
-  return Camera(azimuth_deg + cfg_.yaw_offset, std::isnan(pitch_deg) ? cfg_.pitch : pitch_deg, cfg_.ppu, cfg_.size, cfg_.anchor[0], cfg_.anchor[1], cfg_.ss, cfg_.roll);
+  return Camera(azimuth_deg + cfg_.yaw_offset, std::isnan(pitch_deg) ? cfg_.pitch : pitch_deg, cfg_.ppu, cfg_.size, cfg_.anchor[0], cfg_.anchor[1], cfg_.ss, cfg_.roll, cfg_.width, cfg_.height);
 }
 
 std::vector<uint32_t> Renderer::allowed_colors() const {
@@ -233,7 +265,7 @@ static uint8_t weather_flags(const Weather& W, size_t k, const V3& pl, const V3&
 static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, const V3& light_w, Scratch& sc) {
   (void)sc_in;
   const int S = cam.ss;
-  const int W = cam.size * S, H = W;
+  const int W = cam.w * S, H = cam.h * S;
   const size_t n = (size_t)W * (size_t)H;
   sc.depth.assign(n, kInf);
   sc.mat.assign(n, -1);
@@ -547,7 +579,7 @@ static void render_rgba(const Scratch& sc, int h, int w, const std::vector<uint8
 }
 
 // ---------------------------------------------------------------- sombra
-static void shadow_layer(const Camera& cam, double rx, double rz, int size, const int core[4], const int edge[4],
+static void shadow_layer(const Camera& cam, double rx, double rz, int fw, int fh, const int core[4], const int edge[4],
                          const double off[2], std::vector<uint8_t>& lay) {
   // A = [[right_x, right_z], [up_x, up_z]] * ppu, con la fila y invertida (y de imagen hacia abajo)
   double a00 = cam.right[0] * cam.ppu, a01 = cam.right[2] * cam.ppu;
@@ -563,14 +595,14 @@ static void shadow_layer(const Camera& cam, double rx, double rz, int size, cons
   double u00 = std::cos(phi), u10 = std::sin(phi), u01 = -std::sin(phi), u11 = std::cos(phi);
   s1 = std::fmax(s1, 0.5);
   s2 = std::fmax(s2, 1.3);
-  lay.assign((size_t)size * (size_t)size * 4, 0);
-  for (int y = 0; y < size; y++)
-    for (int x = 0; x < size; x++) {
+  lay.assign((size_t)fw * (size_t)fh * 4, 0);
+  for (int y = 0; y < fh; y++)
+    for (int x = 0; x < fw; x++) {
       double ux = ((x + 0.5) - cam.ax) - off[0], uy = ((y + 0.5) - cam.ay) - off[1];
       double q0 = (ux * u00 + uy * u10) / s1;
       double q1 = (ux * u01 + uy * u11) / s2;
       double r2 = q0 * q0 + q1 * q1;
-      uint8_t* p = &lay[((size_t)y * (size_t)size + (size_t)x) * 4];
+      uint8_t* p = &lay[((size_t)y * (size_t)fw + (size_t)x) * 4];
       if (r2 <= 1.0) for (int k = 0; k < 4; k++) p[k] = (uint8_t)edge[k];
       if (r2 <= 0.5) for (int k = 0; k < 4; k++) p[k] = (uint8_t)core[k];
     }
@@ -580,7 +612,7 @@ static void shadow_layer(const Camera& cam, double rx, double rz, int size, cons
 void Renderer::render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t* rgba, double pitch_deg, int shadow_mode) const {
   const Asset& asset = *asset_;
   Camera cam = camera(azimuth_deg, pitch_deg);
-  const int h = cfg_.size, w = cfg_.size;
+  const int h = frame_h(), w = frame_w();
   const bool want_shadow = shadow_mode != 0 && cfg_.shadow;
   if (shadow_mode == 2) {
     std::memset(rgba, 0, (size_t)h * (size_t)w * 4);
@@ -620,7 +652,7 @@ void Renderer::render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t
   }
   if (want_shadow) {
     std::vector<uint8_t> lay;
-    shadow_layer(cam, asset.shadow.rx, asset.shadow.rz, cfg_.size, cfg_.shadow_core, cfg_.shadow_edge, asset.shadow.off, lay);
+    shadow_layer(cam, asset.shadow.rx, asset.shadow.rz, w, h, cfg_.shadow_core, cfg_.shadow_edge, asset.shadow.off, lay);
     for (size_t i = 0; i < (size_t)h * (size_t)w; i++) {
       if (rgba[i * 4 + 3] > 0) std::memcpy(&lay[i * 4], &rgba[i * 4], 4);
     }

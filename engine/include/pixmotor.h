@@ -21,6 +21,9 @@
  *   "shadow": bool      "yaw_offset": grados            "light": [x,y,z] relativa a la cámara
  *   "anims": ["walk","idle",...] | "all"    "frames": {"walk": 8, ...}    "transition_frames": n
  *   "mirror": bool      "jobs": hilos para pm_render_sheet (solo si se compiló con hilos)
+ *   "scale": "real"|"fit"  "real": escala real (opt-in; "fit" = encuadre al frame, por defecto). Con "real", "size" es el modo
+ *      de resolución (16/32/64 = tamaño del frame de un personaje) y px_per_m = size/2 (o "px_per_m"): 1 px = 1/px_per_m m,
+ *      el frame es NO cuadrado y se ajusta al objeto (todas las vistas/animaciones; ver pm_renderer_frame_size/anchor).
  */
 #ifndef PIXMOTOR_H
 #define PIXMOTOR_H

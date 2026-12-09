@@ -236,7 +236,8 @@ void pm_renderer_free(pm_renderer* r) { delete r; }
 
 pm_status pm_renderer_frame_size(const pm_renderer* r, int32_t* w, int32_t* h) {
   if (!r || !w || !h) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
-  *w = *h = r->session->size();
+  *w = r->session->width();
+  *h = r->session->height();
   return PM_OK;
 }
 pm_status pm_renderer_anchor(const pm_renderer* r, double* x, double* y) {
@@ -273,7 +274,7 @@ pm_status pm_renderer_direction_info(const pm_renderer* r, int32_t dir, pm_direc
 pm_status pm_render_frame(pm_renderer* r, int32_t clip, int32_t frame, int32_t direction, uint8_t* rgba, size_t cap) {
   PM_BEGIN
   if (!r || !rgba) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
-  size_t need = (size_t)r->session->size() * (size_t)r->session->size() * 4;
+  size_t need = (size_t)r->session->width() * (size_t)r->session->height() * 4;
   if (cap < need) return fail(PM_ERR_BUFFER_TOO_SMALL, "buffer RGBA demasiado pequeño");
   if (clip < 0 || direction < 0) return fail(PM_ERR_INVALID_ARG, "índice negativo");
   r->session->render_frame((size_t)clip, frame, (size_t)direction, r->scratch, rgba);
@@ -283,7 +284,7 @@ pm_status pm_render_frame(pm_renderer* r, int32_t clip, int32_t frame, int32_t d
 pm_status pm_render_phase(pm_renderer* r, int32_t clip, double phase, double az, double elev, uint8_t* rgba, size_t cap) {
   PM_BEGIN
   if (!r || !rgba) return fail(PM_ERR_INVALID_ARG, "argumento nulo");
-  size_t need = (size_t)r->session->size() * (size_t)r->session->size() * 4;
+  size_t need = (size_t)r->session->width() * (size_t)r->session->height() * 4;
   if (cap < need) return fail(PM_ERR_BUFFER_TOO_SMALL, "buffer RGBA demasiado pequeño");
   if (clip < 0 || !std::isfinite(phase) || !std::isfinite(az)) return fail(PM_ERR_INVALID_ARG, "argumento inválido");
   if (std::isinf(elev)) return fail(PM_ERR_INVALID_ARG, "elevación inválida");

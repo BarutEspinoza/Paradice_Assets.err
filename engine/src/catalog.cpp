@@ -64,6 +64,7 @@ void Catalog::add_entry_obj(const Json& e, const std::string& source, const std:
   c.source = where;
   if (const Json* t = e.find("tags")) for (const Json& x : t->items()) c.tags.push_back(x.str());
   if (const Json* p = e.find("params")) { if (!p->is_object()) throw Error(E_ASSET, where + ".params: debe ser un objeto"); c.params = *p; }
+  if (const Json* sm = e.find("size_m")) c.size_m = scale_.fit_from_json(*sm);
   if (const Json* v = e.find("variation")) { if (!v->is_object()) throw Error(E_ASSET, where + ".variation: debe ser un objeto"); c.variation = *v; }
   entries_.push_back(std::move(c));
 }
@@ -96,6 +97,7 @@ void Catalog::load_dir(const std::string& root) {
   const fs::path base(root);
   if (!fs::is_directory(base)) throw Error(E_IO, "no es un directorio: " + root);
   if (fs::exists(base / "categories.json")) set_categories_json(read_text((base / "categories.json").string()), "categories.json");
+  if (fs::exists(base / "escala_real.json")) set_real_json(read_text((base / "escala_real.json").string()), "escala_real.json");
   auto scan = [&](const char* sub, bool recipes) {
     const fs::path dir = base / sub;
     if (!fs::is_directory(dir)) return;
@@ -206,12 +208,103 @@ Json Catalog::entry_params(const std::string& id, const Json& overrides, bool ha
   return recipe_normalize(r, p, false);
 }
 
+static RealDims dims_of(const Asset& a) {
+  const Bounds3 b = asset_bounds(a, nullptr);
+  RealDims d;
+  if (b.valid()) { d.w = (b.hi[0] - b.lo[0]); d.d = (b.hi[2] - b.lo[2]); d.h = (b.hi[1] - b.lo[1]); }
+  return d;
+}
+
+RealDims Catalog::recipe_default_dims(const std::string& rid) const {
+  {
+    std::lock_guard<std::mutex> lk(cache_->mu);
+    auto it = cache_->dims.find(rid);
+    if (it != cache_->dims.end()) return it->second;
+  }
+  const Recipe& r = recipes_.get(rid);
+  Asset a(recipe_build(r, Json::object(), false, 0, rid, 32));
+  const RealDims d = dims_of(a);
+  std::lock_guard<std::mutex> lk(cache_->mu);
+  cache_->dims[rid] = d;
+  return d;
+}
+
+RealFit Catalog::entry_target(const std::string& id, std::string* origin) const {
+  const CatalogEntry& e = entry(id);
+  const Recipe& r = recipes_.get(e.recipe);
+  auto done = [&](const RealFit& f, const char* o) { if (origin) *origin = f.valid ? o : ""; return f; };
+  if (e.size_m.valid) return done(e.size_m, "entrada");
+  RealFit f = scale_.entry_fit(id);
+  if (f.valid) return done(f, "entrada");
+  f = scale_.recipe_fit(r.id);
+  if (f.valid) return done(f, "receta");
+  return done(scale_.category_fit(e.category.empty() ? r.category : e.category), "categoría");
+}
+
+RealRange Catalog::entry_range(const std::string& id) const {
+  const CatalogEntry& e = entry(id);
+  const Recipe& r = recipes_.get(e.recipe);
+  RealRange er = scale_.entry_range(id);
+  if (er.any()) return er;
+  const RealRange rr = scale_.recipe_range(r.id);
+  return rr.any() ? rr : scale_.category_range(e.category.empty() ? r.category : e.category);
+}
+
+void Catalog::apply_real_scale(Json& asset, const CatalogEntry& e, const Recipe& r) const {
+  std::string origin;
+  const RealFit f = entry_target(e.id, &origin);
+  if (!f.valid) return;
+  // 'entrada': medida de este mismo modelo (tamaño absoluto). 'receta'/'categoría': escala común de la receta, medida con sus
+  // parámetros por defecto, para que las variantes de la receta conserven sus proporciones relativas.
+  const RealDims d = origin == "entrada" ? dims_of(Asset(asset)) : recipe_default_dims(r.id);
+  const double meas = d.get(f.dim);
+  if (!(meas > 1e-6)) return;
+  const double k = f.m / meas;
+  asset.set("real_scale", k);
+  if (Json* sa = asset.find("stage_assets"))
+    for (const auto& m : sa->members()) {
+      Json* arr = sa->find(m.first);
+      for (size_t i = 0; i < arr->size(); i++) arr->at(i).set("real_scale", k);
+    }
+}
+
+RealDims Catalog::entry_dims(const std::string& id, bool has_seed, uint64_t seed) const {
+  const Asset a(build_json(id, Json::object(), has_seed, seed, 32));
+  RealDims d = dims_of(a);
+  d.w *= a.real_scale; d.d *= a.real_scale; d.h *= a.real_scale;
+  return d;
+}
+
+std::shared_ptr<Asset> Catalog::build_archetype(const std::string& name, bool has_seed, uint64_t seed, const Json& extra) const {
+  std::shared_ptr<Asset> a = asset_from_archetype(name, has_seed, seed, extra);
+  const RealFit f = scale_.archetype_fit(name);
+  if (f.valid) {
+    const std::string key = "@arch:" + name;
+    RealDims d;
+    bool hit = false;
+    {
+      std::lock_guard<std::mutex> lk(cache_->mu);
+      auto it = cache_->dims.find(key);
+      if (it != cache_->dims.end()) { d = it->second; hit = true; }
+    }
+    if (!hit) {
+      d = dims_of(*asset_from_archetype(name, false, 0, Json::object()));
+      std::lock_guard<std::mutex> lk(cache_->mu);
+      cache_->dims[key] = d;
+    }
+    if (d.get(f.dim) > 1e-6) a->real_scale = f.m / d.get(f.dim);
+  }
+  return a;
+}
+
 Json Catalog::build_json(const std::string& id, const Json& overrides, bool has_seed, uint64_t seed, int px) const {
   const CatalogEntry& e = entry(id);
   const Recipe& r = recipes_.get(e.recipe);
   if (r.is_abstract) throw Error(E_ASSET, e.source + ": la receta '" + r.id + "' es abstracta");
   try {
-    return recipe_build(r, entry_params(id, overrides, has_seed, seed), has_seed, seed, id, px);
+    Json a = recipe_build(r, entry_params(id, overrides, has_seed, seed), has_seed, seed, id, px);
+    if (scale_.loaded()) apply_real_scale(a, e, r);
+    return a;
   } catch (const Error& er) {
     throw Error(er.code, "entrada '" + id + "' (" + e.source + ") con receta '" + r.id + "': " + er.what());
   }
@@ -279,7 +372,7 @@ ValidationReport Catalog::validate(int extra_seeds) const {
     so.size = px;
     Session s(a, false, 0, so);
     const std::vector<uint32_t> allowed = s.renderer->allowed_colors();
-    std::vector<uint8_t> rgba((size_t)s.size() * (size_t)s.size() * 4);
+    std::vector<uint8_t> rgba((size_t)s.width() * (size_t)s.height() * 4);
     const size_t nclips = all_clips ? s.clip_count() : std::min<size_t>(1, s.clip_count());
     if (s.clip_count() == 0) { add(where, "el asset no tiene animaciones"); return; }
     for (size_t ci = 0; ci < nclips; ci++) {
@@ -291,10 +384,10 @@ ValidationReport Catalog::validate(int extra_seeds) const {
         rep.renders++;
         size_t opaque = 0;
         bool edge = false;
-        const int S = s.size();
-        for (int y = 0; y < S; y++)
-          for (int x = 0; x < S; x++) {
-            const uint8_t* p = &rgba[((size_t)y * (size_t)S + (size_t)x) * 4];
+        const int SW = s.width(), SH = s.height();
+        for (int y = 0; y < SH; y++)
+          for (int x = 0; x < SW; x++) {
+            const uint8_t* p = &rgba[((size_t)y * (size_t)SW + (size_t)x) * 4];
             const uint32_t k = (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
             if (!std::binary_search(allowed.begin(), allowed.end(), k)) {
               add(where, "color fuera de la paleta en la animación '" + c.name + "' frame " + std::to_string(f));
@@ -302,7 +395,7 @@ ValidationReport Catalog::validate(int extra_seeds) const {
             }
             if (p[3] == 255) {
               opaque++;
-              if (x == 0 || y == 0 || x == S - 1 || y == S - 1) edge = true;
+              if (x == 0 || y == 0 || x == SW - 1 || y == SH - 1) edge = true;
             }
           }
         const bool last_of_effect = (c.shatter && f == c.frames - 1);

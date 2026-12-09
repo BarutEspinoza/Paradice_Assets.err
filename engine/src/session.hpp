@@ -45,6 +45,8 @@ struct SessionOptions {
   std::string view;                  // "" = preset
   int ndirs = 0;
   int size = 0;
+  bool real_scale = false;           // escala real: px por metro fijo (size/2), frame no cuadrado ajustado al objeto
+  double px_per_m = 0.0;             // 0 = size/2
   std::vector<std::string> anims;    // vacío o ["all"] = todas
   std::map<std::string, int> frames;
   bool mirror = false;
@@ -68,7 +70,7 @@ struct SessionOptions {
   int jobs = 1;                      // hilos para render_all (solo si PIXMOTOR_THREADS)
 };
 
-// Todos los frames renderizados: [clip (en orden de 'order')][dirección][frame] -> RGBA size*size*4
+// Todos los frames renderizados: [clip (en orden de 'order')][dirección][frame] -> RGBA width*height*4
 struct FrameSet {
   std::vector<std::vector<std::vector<std::vector<uint8_t>>>> data;
 };
@@ -94,7 +96,14 @@ class Session {
   size_t clip_count() const { return order.size(); }
   const Clip& clip(size_t i) const { return clips[(size_t)order[i]]; }
   int find_clip(const std::string& name) const;   // índice en 'order' o -1
-  int size() const { return renderer->config().size; }
+  int size() const { return renderer->config().size; }   // lado del frame cuadrado / modo de resolución (16/32/64)
+  int width() const { return renderer->frame_w(); }
+  int height() const { return renderer->frame_h(); }
+  bool real_scale() const { return renderer->config().real_scale; }
+  // Escala real: caja del objeto (metros) y ancla del suelo (px) tras ajustar el frame.
+  double size_m[3] = {0, 0, 0};       // ancho (x), fondo (z), alto (y) en reposo, en metros
+  double frame_extent_m[3] = {0, 0, 0};
+  void fit_real_frame();
 
   void render_frame(size_t clip_i, int frame, size_t dir_i, Scratch& sc, uint8_t* rgba) const;
   void render_phase(size_t clip_i, double phase, double azimuth_deg, double elevation_deg, Scratch& sc, uint8_t* rgba) const;

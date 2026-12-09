@@ -27,7 +27,7 @@ SessionOptions parse_options(const Json& j) {
   if (!j.is_object()) throw Error(E_ARG, "las opciones deben ser un objeto JSON");
   static const std::set<std::string> known = {"preset", "view", "dirs", "size", "fill", "ppu", "anchor", "ss", "outline",
                                               "shadow", "yaw_offset", "roll", "light", "anims", "frames", "transition_frames",
-                                              "mirror", "jobs"};
+                                              "mirror", "jobs", "scale", "px_per_m"};
   for (const auto& m : j.members()) {
     const std::string& k = m.first;
     const Json& v = m.second;
@@ -38,6 +38,13 @@ SessionOptions parse_options(const Json& j) {
     else if (k == "dirs") o.ndirs = to_int(v, "dirs");
     else if (k == "size") o.size = to_int(v, "size");
     else if (k == "fill") o.fill = v.num();
+    else if (k == "scale") {
+      const std::string sc = v.str();
+      if (sc == "real") o.real_scale = true;
+      else if (sc == "fit" || sc == "frame") o.real_scale = false;
+      else throw Error(E_ARG, "'scale' debe ser \"real\" o \"fit\"");
+    }
+    else if (k == "px_per_m") { o.px_per_m = v.num(); if (!(o.px_per_m > 0)) throw Error(E_ARG, "'px_per_m' debe ser > 0"); }
     else if (k == "ppu") { o.has_ppu = true; o.ppu = v.num(); }
     else if (k == "anchor") {
       if (!v.is_array() || v.size() != 2) throw Error(E_ARG, "'anchor' debe ser [x,y]");

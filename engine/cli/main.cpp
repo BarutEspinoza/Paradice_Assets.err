@@ -20,6 +20,7 @@
 #include "catalog.hpp"
 #include "export.hpp"
 #include "options.hpp"
+#include "pack.hpp"
 #include "session.hpp"
 #include "tiles.hpp"
 
@@ -86,7 +87,7 @@ bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
                             "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes",
-                            "--state", "--style", "--spec", "--height", "--scale", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
+                            "--state", "--style", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -197,6 +198,10 @@ SessionOptions session_options(const Args& a) {
   o.view = opt(a, "--view");
   if (has(a, "--dirs")) o.ndirs = (int)to_long(opt(a, "--dirs"), "--dirs");
   if (has(a, "--size")) o.size = (int)to_long(opt(a, "--size"), "--size");
+  if (has(a, "--res")) o.size = (int)to_long(opt(a, "--res"), "--res");
+  if (opt(a, "--scale") == "real") o.real_scale = true;
+  else if (has(a, "--scale") && opt(a, "--scale") != "fit") die("--scale: real|fit");
+  if (has(a, "--px-per-m")) o.px_per_m = to_double(opt(a, "--px-per-m"), "--px-per-m");
   std::string anim = opt(a, "--anim", "all");
   std::string cur;
   for (char c : anim + ",") {
@@ -259,6 +264,21 @@ struct Built {
   FrameSet frames;
 };
 
+std::string catalog_dir(const Args& a) {
+  std::string dir = opt(a, "--catalog");
+  if (dir.empty()) { const char* e = std::getenv("PIXMOTOR_CATALOG"); dir = e ? e : "catalog"; }
+  return dir;
+}
+
+// Catálogo vacío con solo la tabla de escala real (para arquetipos: personajes, animales...).
+Catalog scale_catalog(const Args& a) {
+  Catalog c;
+  const std::string p = catalog_dir(a) + "/escala_real.json";
+  if (file_exists(p)) c.set_real_json(read_file(p), "escala_real.json");
+  else std::fprintf(stderr, "aviso: no hay %s: se usa 1 unidad = 1 m\n", p.c_str());
+  return c;
+}
+
 Built build(const Args& a, const std::string& target, bool has_seed, uint64_t seed, const SessionOptions& so, const Json& extra) {
   std::shared_ptr<Asset> asset;
   if (!file_exists(target)) {
@@ -267,7 +287,7 @@ Built build(const Args& a, const std::string& target, bool has_seed, uint64_t se
       for (const auto& n : archetype_names()) s += (s.empty() ? "" : ", ") + n;
       return s;
     }() + ")");
-    asset = asset_from_archetype(target, has_seed, seed, extra);
+    asset = so.real_scale ? scale_catalog(a).build_archetype(target, has_seed, seed, extra) : asset_from_archetype(target, has_seed, seed, extra);
   } else {
     Json j;
     std::string err;
@@ -365,12 +385,12 @@ int cmd_variants(const Args& a) {
       for (size_t di = 0; di < s.dirs.size(); di++) if (s.dirs[di].name == d) want.push_back(di);
     if (want.empty()) for (size_t di = 0; di < s.dirs.size() && di < 4; di++) want.push_back(di);
     Image cell;
-    const int sz = s.size();
+    const int sz = s.width(), sh = s.height();
     cell.w = sz * (int)want.size();
-    cell.h = sz;
+    cell.h = sh;
     cell.rgba.assign((size_t)cell.w * (size_t)cell.h * 4, 0);
     for (size_t k = 0; k < want.size(); k++)
-      for (int y = 0; y < sz; y++)
+      for (int y = 0; y < sh; y++)
         std::memcpy(&cell.rgba[((size_t)y * (size_t)cell.w + k * (size_t)sz) * 4], &fs.data[ai][want[k]][0][(size_t)y * (size_t)sz * 4], (size_t)sz * 4);
     cells.push_back(cell);
     Json e = Json::object();
@@ -396,7 +416,7 @@ int cmd_bench(const Args& a) {
   std::shared_ptr<Asset> asset = asset_from_archetype(target, hs, hs ? to_seed(opt(a, "--seed")) : 0, Json::object());
   Session s(asset, hs, 0, so);
   Scratch sc;
-  std::vector<uint8_t> buf((size_t)s.size() * (size_t)s.size() * 4);
+  std::vector<uint8_t> buf((size_t)s.width() * (size_t)s.height() * 4);
   double best = 1e30;
   size_t nframes = 0;
   for (int r = 0; r < reps; r++) {
@@ -538,6 +558,60 @@ int cmd_catalog(const Args& a) {
     for (const Json& e : listing.items())
       std::printf("  %-28s %-24s %-24s %s\n", e.get("id").str().c_str(), e.get("recipe").str().c_str(), e.get("category").str().c_str(), e.get("label_es").str().c_str());
     return 0;
+  }
+  if (sub == "measure") {   // tamaño en reposo de cada entrada (unidades de modelo x real_scale), TSV: id categoría receta w d h
+    for (const CatalogEntry* e : cat.entries_in(arg, true)) {
+      std::shared_ptr<Asset> as = cat.build(e->id, Json::object(), false, 0, 32);
+      const Bounds3 b = asset_bounds(*as, nullptr);
+      std::string c = e->category.empty() ? cat.recipes().get(e->recipe).category : e->category;
+      std::printf("%s\t%s\t%s\t%.3f\t%.3f\t%.3f\n", e->id.c_str(), c.c_str(), e->recipe.c_str(), (b.hi[0] - b.lo[0]) * as->real_scale,
+                  (b.hi[2] - b.lo[2]) * as->real_scale, (b.hi[1] - b.lo[1]) * as->real_scale);
+    }
+    return 0;
+  }
+  if (sub == "audit") {   // auditoría de escala real: tamaño (m) de cada entrada frente al rango plausible de escala_real.json
+    if (!cat.real_table().loaded()) die("no hay catalog/escala_real.json");
+    Json rep = Json::array();
+    int n = 0, bad = 0, noscale = 0;
+    std::map<std::string, std::pair<int, int>> percat;
+    auto chk = [&](const std::string& id, const std::string& category, const std::string& recipe, const RealDims& d, const RealRange& rg, const std::string& origin) {
+      n++;
+      std::string why;
+      char buf[160];
+      auto test = [&](const char* nm, bool has, const double* v, double val) {
+        if (has && (val < v[0] - 1e-9 || val > v[1] + 1e-9)) { std::snprintf(buf, sizeof buf, "%s=%.2f fuera de [%.2f, %.2f]", nm, val, v[0], v[1]); why += (why.empty() ? "" : "; ") + std::string(buf); }
+      };
+      test("h", rg.has_h, rg.h, d.h);
+      test("l", rg.has_l, rg.l, d.l());
+      test("max", rg.has_x, rg.x, d.x());
+      if (!rg.any()) noscale++;
+      percat[category].first++;
+      if (!why.empty()) { bad++; percat[category].second++; std::printf("FUERA  %-30s %-26s %-22s w=%.2f d=%.2f h=%.2f m  (%s)  %s\n", id.c_str(), category.c_str(), recipe.c_str(), d.w, d.d, d.h, origin.c_str(), why.c_str()); }
+      Json o = Json::object();
+      o.set("id", id); o.set("category", category); o.set("recipe", recipe); o.set("origin", origin);
+      o.set("size_m", Json::vec3(py_round_digits(d.w, 3), py_round_digits(d.d, 3), py_round_digits(d.h, 3)));
+      o.set("ok", why.empty());
+      if (!why.empty()) o.set("why", why);
+      rep.push(o);
+    };
+    for (const CatalogEntry* e : cat.entries_in(arg, true)) {
+      std::string origin;
+      cat.entry_target(e->id, &origin);
+      const std::string c = e->category.empty() ? cat.recipes().get(e->recipe).category : e->category;
+      chk(e->id, c, e->recipe, cat.entry_dims(e->id), cat.entry_range(e->id), origin.empty() ? "sin objetivo" : origin);
+    }
+    if (arg.empty())
+      for (const char* an : {"humanoid", "dog", "cat", "pig", "tree", "chair"}) {
+        std::shared_ptr<Asset> as = cat.build_archetype(an, false, 0, Json::object());
+        const Bounds3 b = asset_bounds(*as, nullptr);
+        RealDims d;
+        d.w = (b.hi[0] - b.lo[0]) * as->real_scale; d.d = (b.hi[2] - b.lo[2]) * as->real_scale; d.h = (b.hi[1] - b.lo[1]) * as->real_scale;
+        chk(an, "arquetipos", an, d, cat.real_table().archetype_range(an), "arquetipo");
+      }
+    for (const auto& kv : percat) if (kv.second.second) std::printf("  %-28s %3d/%3d fuera de rango\n", kv.first.c_str(), kv.second.second, kv.second.first);
+    std::printf("%d objetos auditados, %d fuera de rango, %d sin rango definido\n", n, bad, noscale);
+    if (has(a, "--out")) write_text(opt(a, "--out"), rep.dump(1));
+    return bad ? 1 : 0;
   }
   if (sub == "validate") {
     ValidationReport r = cat.validate();
@@ -895,6 +969,52 @@ int cmd_tiles(const Args& a) {
 
 }  // namespace
 
+// ---------------------------------------------------------------- pack
+std::vector<std::string> split_csv(const std::string& s) {
+  std::vector<std::string> v;
+  std::string cur;
+  for (char c : s + ",") { if (c == ',') { if (!cur.empty()) v.push_back(cur); cur.clear(); } else cur += c; }
+  return v;
+}
+
+int cmd_pack(const Args& a) {
+  if (!has(a, "--out")) die("pack espera --out DIR");
+  PackRequest rq;
+  rq.out = opt(a, "--out");
+  rq.res = has(a, "--res") ? (int)to_long(opt(a, "--res"), "--res") : (has(a, "--size") ? (int)to_long(opt(a, "--size"), "--size") : 32);
+  rq.seed = has(a, "--seed") ? to_seed(opt(a, "--seed")) : 1;
+  rq.biome_state = opt(a, "--state", "nuevo");
+  if (has(a, "--ids")) {
+    const std::string v = opt(a, "--ids");
+    if (file_exists(v)) {   // un id por línea (o lista JSON)
+      const std::string txt = read_file(v);
+      Json j; std::string err;
+      if (Json::parse(txt.data(), txt.size(), j, err) && j.is_array()) { for (const Json& x : j.items()) rq.ids.push_back(x.str()); }
+      else {
+        std::string cur;
+        for (char c : txt + "\n") { if (c == '\n' || c == '\r' || c == ',') { size_t b = cur.find_first_not_of(" \t"); if (b != std::string::npos && cur[b] != '#') rq.ids.push_back(cur.substr(b, cur.find_last_not_of(" \t") - b + 1)); cur.clear(); } else cur += c; }
+      }
+    } else rq.ids = split_csv(v);
+  }
+  if (has(a, "--categories")) rq.categories = split_csv(opt(a, "--categories"));
+  if (has(a, "--characters")) rq.characters = split_csv(opt(a, "--characters"));
+  if (has(a, "--tiles")) rq.tiles = split_csv(opt(a, "--tiles"));
+  if (has(a, "--biome")) rq.biomes = split_csv(opt(a, "--biome"));
+  const int jobs = has(a, "--jobs") ? (int)to_long(opt(a, "--jobs"), "--jobs") : 0;
+  rq.jobs = jobs > 0 ? jobs : session_options(a).jobs;
+  Catalog cat = load_catalog(a);
+  TileCatalog tc;
+  const bool need_tiles = !rq.tiles.empty() || !rq.biomes.empty();
+  if (need_tiles) tc = load_tiles(a);
+  const double t0 = now();
+  try {
+    const PackSummary sm = build_pack(cat, need_tiles ? &tc : nullptr, rq, [](const std::string& m) { std::fprintf(stderr, "%s\n", m.c_str()); });
+    std::printf("paquete res %d (%g px/m): %d sprites, %d personajes, %d tiles, %d biomas, %.1f MiB en %.1fs -> %s/manifest.json\n", rq.res, rq.res / 2.0,
+                sm.sprites, sm.characters, sm.tiles, sm.biomes, (double)sm.bytes / 1048576.0, now() - t0, rq.out.c_str());
+  } catch (const Error& e) { die(e.what()); }
+  return 0;
+}
+
 int main(int argc, char** argv) {
   try {
     Args a = parse_args(argc, argv);
@@ -906,6 +1026,7 @@ int main(int argc, char** argv) {
     if (a.cmd == "catalog") return cmd_catalog(a);
     if (a.cmd == "tiles") return cmd_tiles(a);
     if (a.cmd == "sizes") return cmd_sizes(a);
+    if (a.cmd == "pack") return cmd_pack(a);
     if (a.cmd == "schema") {
       if (a.target.empty() || !archetype_exists(a.target)) die("schema espera un arquetipo válido");
       std::printf("%s\n", archetype_schema_text(a.target).c_str());
