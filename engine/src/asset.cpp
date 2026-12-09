@@ -130,6 +130,12 @@ static Part make_part(const Json& d, size_t idx, const Skeleton& sk, const std::
     p.radius = d.get("radius").num();
     p.half = std::max(half, 1e-4);
     p.bound = half + p.radius;
+  } else if (shape == "taper") {
+    p.kind = Shape::Taper;
+    p.r0 = d.get_num("radius", 0.05);
+    p.r1 = d.get_num("radius2", p.r0);
+    p.half = std::max(half, 1e-4);
+    p.bound = p.half + std::max(p.r0, p.r1);
   } else if (shape == "cylinder" || shape == "cone" || shape == "frustum") {
     double r0 = d.get_num("radius", 0.1);
     double r1 = d.get_num("radius2", shape != "cone" ? r0 : 0.0);
@@ -227,6 +233,8 @@ Asset::Asset(const Json& d) : data(d) {
   for (size_t i = 0; i < pj.size(); i++) parts.push_back(make_part(pj.at(i), i, *skeleton, mid));
   fit = d.get_num("fit", 1.0);
   if (!(fit > 0)) throw Error(E_ASSET, "'fit' debe ser > 0");
+  real_scale = d.get_num("real_scale", 1.0);
+  if (!(real_scale > 0)) throw Error(E_ASSET, "'real_scale' debe ser > 0");
   weather.scale = fit;
   if (d.has("anchor_y")) { has_anchor_y = true; anchor_y = d.get_num("anchor_y", 0.84); }
   if (d.has("icon_yaw")) { has_icon_yaw = true; icon_yaw = d.get_num("icon_yaw", 0.0); }

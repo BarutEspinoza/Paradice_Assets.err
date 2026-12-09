@@ -363,3 +363,69 @@ Para cargar el catálogo sin sistema de archivos (WebAssembly) y sin pasar rutas
 empaqueta como `{format:1, categories, recipes:[{source, category, data}], entries:[…]}` (`category` = carpeta del archivo
 dentro de `recipes/` o `entries/`) y se carga con `pm_catalog_load_json`. `creator/tools/bundle_catalog.js` lo genera para la
 web (`creator/dist/catalog-data.js`, lo hace `creator/build.sh`) y `desktop/src/catalog_bundle.cpp` lo lee de disco.
+
+## Escala real y paquetes de juego
+
+Por defecto cada sprite se encuadra para llenar un frame cuadrado (un arbusto y un roble ocupan lo mismo). El modo **escala real**
+(opt-in) fija una unidad por píxel y deja que el lienzo crezca con el objeto.
+
+**Definición.** El modo de resolución (16, 32, 64) es el tamaño del frame de un personaje. `px_per_m = modo/2` (8, 16, 32 px por metro).
+A 32: 1 px = 6,25 cm, 1 tile de 16 px = 1 m, un humano de 1,75 m mide ~25 px de alto en el frame de 32 (la cámara `rpg34` tiene **40° de cabeceo**,
+así que las alturas se acortan por cos 40° = 0,77 y la huella se comprime por sen 40° = 0,64). Los tiles tienen `tile_px = modo/2` (16 a modo 32,
+32 a modo 64; a modo 16 los tiles no bajan de 16 px, por lo que 1 tile = 2 m y el manifest lo indica en `tile_m`).
+
+**Motor.** `pixmotor-cli render|catalog render <id> --scale real --res 32` (o la opción `"scale":"real"` del renderer, con `"size"` = modo).
+El frame es NO cuadrado y se calcula una vez por asset: caja de todas las partes en todas las poses de todas las animaciones, proyectada con los 8
+acimuts de 45° (+ sombra y 2 px de margen). `pm_renderer_frame_size` devuelve ancho y alto; `pm_renderer_anchor` el suelo (centro horizontal, y entero),
+idéntico en todas las celdas. El metadato JSON añade `scale` (`px_per_m`, `size_m` [ancho, fondo, alto], `anchor_px`).
+Los modos existentes no cambian (los goldens son idénticos).
+
+**Tabla `catalog/escala_real.json`.** Las recetas están normalizadas (~1 unidad); la tabla dice cuántos metros mide cada cosa y el motor escala el modelo
+de forma uniforme (`asset.real_scale`, metros por unidad), sin tocar la geometría. Prioridad: `entries` (o `size_m` en la entrada) > `recipes` > `categories`
+(se aplica a cada receta sin objetivo propio) > ninguno (1 unidad = 1 m). Objetivo: `{"h": m}` alto, `{"l": m}` lado horizontal mayor, `{"max": m}` mayor
+dimensión; en receta/categoría se mide con los parámetros por defecto, así las variantes conservan proporciones. `range` = rango plausible para la auditoría.
+`archetypes` hace lo mismo con personajes y animales.
+
+```
+pixmotor-cli catalog audit [--category C] [--out informe.json]   # tamaño en metros de cada entrada frente a su rango; sale 1 si hay valores fuera
+pixmotor-cli catalog measure                                     # TSV id categoría receta ancho fondo alto
+```
+
+## Vistas (cámara rotable)
+
+Cada objeto se renderiza con 8 vistas (pasos de 45°), con la misma convención que las 8 direcciones de los personajes: vista k = azimut de cámara -45°·k
+(0 abajo/frente, 1 abajo-derecha, 2 derecha, 3 arriba-derecha, 4 arriba, 5 arriba-izquierda, 6 izquierda, 7 abajo-izquierda). Los objetos simétricos
+guardan menos vistas únicas: `views` = 1 (todas idénticas) o 4 (la vista k+4 repite la k); `view_map[k]` da la fila almacenada de la vista lógica k.
+
+## Paquete de juego (`pack`)
+
+```
+pixmotor-cli pack --catalog catalog --res 32 --out DIR [--ids archivo|a,b] [--categories a,b] [--characters humanoid,dog] [--tiles id,id] [--biome bosque,desierto] [--state nuevo] [--seed N]
+```
+
+Sin `--ids` ni `--categories` empaqueta todo el catálogo. Salida: `DIR/manifest.json`, `sprites/<id>.png`, `characters/<id>.png`, `tiles/<id>.png`.
+
+```json
+{"version":1,"res":32,"px_per_m":16,"tile_px":16,"tile_m":1,"camera_pitch_deg":40,
+ "sprites":[{"id":"nat_oak","category":"naturaleza/arboles","png":"sprites/nat_oak.png","frame_w":218,"frame_h":247,"views":8,"view_map":[0,1,2,3,4,5,6,7],
+   "anims":{"idle":{"row":0,"frames":8,"fps":6,"loop":true},"fall":{"row":24,"frames":10,"fps":10,"loop":false,"break":true}},
+   "size_m":[8.16,8.08,11.0],"anchor_px":[109,159],"breakable":true,"break_anims":["fall"],"tags":[...]}],
+ "characters":[{...misma forma, views = 8 direcciones, anims walk/idle/run, "directions":[...]}],
+ "tiles":[{"id":"bosque.floor","png":"tiles/bosque.floor.png","kind":"floor|wall|liquid|decal|rock|rock_break","type":"tile|autotile|wall|breakable|strip",
+   "frames":1,"fps":0,"autotile":"blob47|corners16|none","atlas":{...celdas con máscara y posición...}}],
+ "biomes":[{"id":"bosque","roles":{"floor":"bosque.floor","water":"bosque.water",...},"props":{...},"terrains":[...]}]}
+```
+
+**Hoja de un sprite:** celdas de `frame_w` x `frame_h`; fila = `indice_anim*views + vista_almacenada`, columnas = fotogramas. `anims.<n>.row` ya vale
+`indice_anim*views`; para la vista lógica k (0..7) usa la fila `row + view_map[k]`. `anchor_px` es el punto del suelo bajo el objeto, común a todas las celdas:
+dibuja la celda de modo que ese punto caiga en la posición del mundo. `size_m` = [ancho, fondo, alto] en reposo. Las animaciones de rotura (`stages`/`crack`,
+`shatter`, `fall`) van marcadas con `"break": true` y el sprite con `"breakable": true`. Los frames de entradas con rotura incluyen holgura para los trozos.
+Los biomas resuelven sus roles a ids de tile del paquete (`<bioma>.<rol>`).
+
+## Personajes (arquetipo `persona`)
+
+`persona` es el humano por defecto (el `humanoid` antiguo se conserva sin cambios). Cuerpo generativo con proporciones
+correlacionadas (edad, constitución, altura, estilización de cabeza; 1 u = 2,13 m, `meta.real_height_m` y `meta.units_per_m`
+en el asset), ropa por capas, peinados, sombreros, accesorios, objetos en mano y roles (`role`: aldeano, granjero, herrero,
+minero, guardia, mercader, aventurero, mago). Los parámetros de ropa valen `auto` = derivado de rol + `outfit_seed`.
+Demos en `catalog/out_demo/personajes_v2/`. Nueva primitiva `taper` (cono redondeado con `radius` y `radius2`).

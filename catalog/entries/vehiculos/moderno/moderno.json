@@ -227,5 +227,17 @@
    "paint": "cloth_blue"
   },
   "variation": {}
+ },
+ {
+  "id": "veh_truck",
+  "recipe": "vehicle.truck",
+  "label_es": "Camión de carga",
+  "tags": [
+   "camión"
+  ],
+  "params": {},
+  "variation": {
+   "paint": 0.4
+  }
  }
 ]

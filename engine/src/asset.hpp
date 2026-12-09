@@ -78,7 +78,7 @@ class Skeleton {
   std::map<std::string, int> idx_;
 };
 
-enum class Shape { Ellipsoid, Box, Capsule, Frustum };
+enum class Shape { Ellipsoid, Box, Capsule, Frustum, Taper };   // Taper: cono redondeado (dos radios, extremos esféricos)
 
 struct Part {
   std::string name;
@@ -88,7 +88,7 @@ struct Part {
   V3 size{{0, 0, 0}};         // elipsoide / caja (semi-ejes)
   double round = 0.0;         // caja redondeada
   double radius = 0.0, half = 0.0;     // cápsula
-  double r0 = 0.0, r1 = 0.0, sx = 1.0, sz = 1.0;   // tronco (half compartido)
+  double r0 = 0.0, r1 = 0.0, sx = 1.0, sz = 1.0;   // tronco / taper (half compartido; taper: r0 en 'from', r1 en 'to')
   double bound = 0.0;
   M3 R;
   V3 t;
@@ -125,6 +125,7 @@ class Asset {
   std::vector<Material> materials;
   std::vector<Part> parts;
   double fit = 1.0;
+  double real_scale = 1.0;  // metros por unidad de modelo (escala real: ppu = px_por_metro * real_scale)
   double icon_roll = 0.0;   // giro de cámara (grados) que aplica el modo icono
   bool has_anchor_y = false;
   double anchor_y = 0.84;   // fracción del alto del frame donde cae el origen (si el asset lo define; recetas con encuadre automático)

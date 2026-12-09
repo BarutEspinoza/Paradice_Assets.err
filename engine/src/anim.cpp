@@ -199,6 +199,11 @@ class Biped : public Animator {
         const Json& a_ = aj->at(i);
         arms_.push_back({skel_.require(a_.get("upper").str()), skel_.require(a_.get("lower").str()), a_.get("side").str()});
       }
+    if (const Json* cj = c.find("cloth"))
+      for (size_t i = 0; i < cj->size(); i++) {
+        const Json& e = cj->at(i);
+        cloth_.push_back({skel_.require(e.get("bone").str()), e.get_num("amp", 5.0), e.get_num("lag", 0.1)});
+      }
     auto fk = skel_.fk(nullptr);
     ah_ = fk[(size_t)legs_[0].foot].t[1];
     L_ = legs_[0].L1 + legs_[0].L2;
@@ -226,6 +231,7 @@ class Biped : public Animator {
     p.o(head_, 0.0, 0.5 * upp_ * (brl - br));
     p.r(head_, 1.5 * (brl - 0.5), 0.0, -1.0 * sway);
     p.r(chest_, 0.8 * br, 0.0, 0.8 * sway);
+    for (const Cloth& cl : cloth_) p.r(cl.bone, cl.amp * 0.25 * std::sin(2 * kPi * (phi - cl.lag)), 0.0, 0.0);
     for (const Arm& a : arms_) {
       double sgn = a.side == "l" ? 1 : -1;
       p.r(a.upper, 2.5 * brl, 0.0, sgn * (2.0 + 2.5 * brl));
@@ -248,6 +254,10 @@ class Biped : public Animator {
     p.r(chest_, lean + (run ? 2.5 : 0.8) * std::cos(4 * kPi * (phi - g.beta / 2)) * (run ? 1 : -1), twist * c2,
         (run ? 2.0 : 2.5) * c1);
     p.r(head_, -lean * 0.8, -0.6 * twist * c2, -(run ? 1.0 : 1.5) * c1);
+    for (const Cloth& cl : cloth_) {
+      const double w = std::cos(4 * kPi * (phi - g.beta / 2 - cl.lag));
+      p.r(cl.bone, cl.amp * (run ? 1.3 + 0.5 * w : 0.35 + 0.45 * w), 0.0, cl.amp * 0.4 * std::cos(2 * kPi * (phi - cl.lag)));
+    }
     double A = run ? 62.0 : 32.0;
     double b0 = run ? 80.0 : 12.0, b1 = run ? 20.0 : 20.0;
     double lag = 0.09;
@@ -297,6 +307,8 @@ class Biped : public Animator {
 
  private:
   struct Arm { int upper, lower; std::string side; };
+  struct Cloth { int bone; double amp, lag; };
+  std::vector<Cloth> cloth_;
   int pelvis_, chest_, head_;
   double build_, foot_k_ = 1.0, hipw_ = 0.0, ah_, L_, hip_rest_, sf_;
   std::vector<Leg> legs_;

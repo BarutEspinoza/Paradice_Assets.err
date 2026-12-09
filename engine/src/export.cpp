@@ -16,43 +16,43 @@ static void blit(Image& dst, const uint8_t* src, int sw, int sh, int x0, int y0)
 }
 
 Image anim_sheet(const Session& s, const FrameSet& fs, size_t ci) {
-  const int sz = s.size();
+  const int fw = s.width(), fh = s.height();
   const int nf = s.clip(ci).frames;
   Image im;
-  im.w = sz * nf;
-  im.h = sz * (int)s.dirs.size();
+  im.w = fw * nf;
+  im.h = fh * (int)s.dirs.size();
   im.rgba.assign((size_t)im.w * (size_t)im.h * 4, 0);
   for (size_t di = 0; di < s.dirs.size(); di++)
-    for (int f = 0; f < nf; f++) blit(im, fs.data[ci][di][(size_t)f].data(), sz, sz, f * sz, (int)di * sz);
+    for (int f = 0; f < nf; f++) blit(im, fs.data[ci][di][(size_t)f].data(), fw, fh, f * fw, (int)di * fh);
   return im;
 }
 
 Image combined_sheet(const Session& s, const FrameSet& fs) {
-  const int sz = s.size();
+  const int fw = s.width(), fh = s.height();
   int cols = 0;
   for (size_t ci = 0; ci < s.clip_count(); ci++) cols = std::max(cols, s.clip(ci).frames);
   Image im;
-  im.w = sz * cols;
-  im.h = sz * (int)(s.clip_count() * s.dirs.size());
+  im.w = fw * cols;
+  im.h = fh * (int)(s.clip_count() * s.dirs.size());
   im.rgba.assign((size_t)im.w * (size_t)im.h * 4, 0);
   size_t row = 0;
   for (size_t ci = 0; ci < s.clip_count(); ci++)
     for (size_t di = 0; di < s.dirs.size(); di++, row++)
-      for (int f = 0; f < s.clip(ci).frames; f++) blit(im, fs.data[ci][di][(size_t)f].data(), sz, sz, f * sz, (int)row * sz);
+      for (int f = 0; f < s.clip(ci).frames; f++) blit(im, fs.data[ci][di][(size_t)f].data(), fw, fh, f * fw, (int)row * fh);
   return im;
 }
 
 void sheet_size(const Session& s, int clip_i, int& w, int& h) {
-  const int sz = s.size();
+  const int fw = s.width(), fh = s.height();
   if (clip_i >= 0) {
-    w = sz * s.clip((size_t)clip_i).frames;
-    h = sz * (int)s.dirs.size();
+    w = fw * s.clip((size_t)clip_i).frames;
+    h = fh * (int)s.dirs.size();
     return;
   }
   int cols = 0;
   for (size_t ci = 0; ci < s.clip_count(); ci++) cols = std::max(cols, s.clip(ci).frames);
-  w = sz * cols;
-  h = sz * (int)(s.clip_count() * s.dirs.size());
+  w = fw * cols;
+  h = fh * (int)(s.clip_count() * s.dirs.size());
 }
 
 // ---------------------------------------------------------------- metadatos
@@ -130,8 +130,23 @@ Json metadata(const Session& s, const std::string& name) {
   view.set("mirrored_dirs", s.mirrored);
   m.set("view", view);
   Json fr = Json::object();
-  fr.set("width", cfg.size); fr.set("height", cfg.size);
+  fr.set("width", s.width()); fr.set("height", s.height());
   m.set("frame", fr);
+  if (cfg.real_scale) {   // escala real: px por metro fijo, tamaño del objeto y suelo (ancla) común a todos los frames
+    Json sc = Json::object();
+    sc.set("mode", "real");
+    sc.set("res", cfg.size);
+    sc.set("px_per_m", py_round_digits(cfg.px_per_m, 4));
+    sc.set("camera_pitch_deg", cfg.pitch);
+    Json sm = Json::array();
+    for (int i : {0, 1, 2}) sm.push(py_round_digits(s.size_m[i], 3));
+    sc.set("size_m", sm);   // [ancho (x), fondo (z), alto (y)] en reposo
+    Json ap = Json::array();
+    ap.push(cfg.anchor[0]); ap.push(cfg.anchor[1]);
+    sc.set("anchor_px", ap);
+    sc.set("views", (int)s.dirs.size());
+    m.set("scale", sc);
+  }
   Json an = Json::object();
   an.set("x", cfg.anchor[0]);
   an.set("y", cfg.anchor_y_int ? Json((int64_t)cfg.anchor[1]) : Json(cfg.anchor[1]));
@@ -156,7 +171,7 @@ Json metadata(const Session& s, const std::string& name) {
 
 // ---------------------------------------------------------------- Godot .tres
 std::string godot_tres(const Session& s, const std::string& name, const std::string& res_path) {
-  const int sz = s.size();
+  const int fw = s.width(), fh = s.height();
   const std::string comb = combined_file_name(name);
   std::vector<std::string> sub, anims;
   int n = 0;
@@ -170,7 +185,7 @@ std::string godot_tres(const Session& s, const std::string& name, const std::str
         std::snprintf(buf, sizeof buf,
                       "[sub_resource type=\"AtlasTexture\" id=\"AtlasTexture_%d\"]\natlas = ExtResource(\"1\")\n"
                       "region = Rect2(%d, %d, %d, %d)\n",
-                      n, f * sz, (int)(ai * s.dirs.size() + di) * sz, sz, sz);
+                      n, f * fw, (int)(ai * s.dirs.size() + di) * fh, fw, fh);
         sub.push_back(buf);
         ids.push_back(n);
       }

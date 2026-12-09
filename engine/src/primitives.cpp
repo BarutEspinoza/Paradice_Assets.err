@@ -30,6 +30,8 @@ void prim_prepare(const Part& p, const V3& dl, PrimCtx& c) {
       c.rho1 = c.k * dl[1];
       c.a = (c.dx * c.dx + c.dz * c.dz) - c.rho1 * c.rho1;
       break;
+    case Shape::Taper:
+      break;
     case Shape::Box:
       c.dd = v3(std::fabs(dl[0]) < 1e-12 ? 1e-12 : dl[0], std::fabs(dl[1]) < 1e-12 ? 1e-12 : dl[1],
                 std::fabs(dl[2]) < 1e-12 ? 1e-12 : dl[2]);
@@ -185,12 +187,75 @@ static double hit_box(const PrimCtx& c, const V3& o, V3& n) {
   return t;
 }
 
+// Cono redondeado (esferas de radio r0 en y=-half y r1 en y=+half unidas por su envolvente tangente).
+// Intersección analítica (Quilez) y normal por gradiente del SDF.
+static double sd_taper(double px, double py, double pz, double h, double ra, double rb) {
+  // a=(0,-h,0), b=(0,h,0)
+  const double l2 = 4 * h * h, rr = ra - rb, a2 = l2 - rr * rr, il2 = 1.0 / l2;
+  const double pax = px, pay = py + h, paz = pz;
+  const double y = pay * 2 * h, z = y - l2;
+  const double x2 = (pax * l2) * (pax * l2) + (paz * l2) * (paz * l2) + (pay * l2 - 2 * h * y) * (pay * l2 - 2 * h * y);
+  const double y2 = y * y * l2, z2 = z * z * l2;
+  const double k = sgn(rr) * rr * rr * x2;
+  if (sgn(z) * a2 * z2 > k) return std::sqrt(x2 + z2) * il2 - rb;
+  if (sgn(y) * a2 * y2 < k) return std::sqrt(x2 + y2) * il2 - ra;
+  return (std::sqrt(x2 * a2 * il2) + y * rr) * il2 - ra;
+}
+
+static double hit_taper(const PrimCtx& c, const V3& o, V3& n) {
+  const Part& p = *c.part;
+  const double h = p.half, ra = p.r0, rb = p.r1;
+  const V3& d = c.d;
+  // pa=(0,-h,0), pb=(0,h,0); ba=(0,2h,0)
+  const double bay = 2 * h;
+  const double oax = o[0], oay = o[1] + h, oaz = o[2];
+  const double obx = o[0], oby = o[1] - h, obz = o[2];
+  const double rr = ra - rb;
+  const double m0 = bay * bay, m1 = bay * oay, m2 = bay * d[1];
+  const double m3 = d[0] * oax + d[1] * oay + d[2] * oaz;
+  const double m5 = oax * oax + oay * oay + oaz * oaz;
+  const double m6 = d[0] * obx + d[1] * oby + d[2] * obz;
+  const double m7 = obx * obx + oby * oby + obz * obz;
+  const double d2 = m0 - rr * rr;
+  double best = kInf;
+  if (d2 > 1e-12) {
+    const double k2 = d2 - m2 * m2;
+    const double k1 = d2 * m3 - m1 * m2 + m2 * rr * ra;
+    const double k0 = d2 * m5 - m1 * m1 + m1 * rr * ra * 2.0 - m0 * ra * ra;
+    const double hh = k1 * k1 - k0 * k2;
+    if (hh > 0 && std::fabs(k2) > 1e-12) {
+      const double t = (-std::sqrt(hh) - k1) / k2;
+      const double y = m1 - ra * rr + t * m2;
+      if (y > 0.0 && y < d2) best = t;
+    }
+  }
+  if (!std::isfinite(best)) best = kInf;
+  if (best == kInf) {
+    const double h1 = m3 * m3 - m5 + ra * ra;
+    const double h2 = m6 * m6 - m7 + rb * rb;
+    if (h1 > 0.0) best = -m3 - std::sqrt(h1);
+    if (h2 > 0.0) {
+      const double t2 = -m6 - std::sqrt(h2);
+      if (t2 < best) best = t2;
+    }
+  }
+  if (best == kInf) return kInf;
+  const double px = o[0] + best * d[0], py = o[1] + best * d[1], pz = o[2] + best * d[2];
+  const double e = 1e-5;
+  n = v3(sd_taper(px + e, py, pz, h, ra, rb) - sd_taper(px - e, py, pz, h, ra, rb),
+         sd_taper(px, py + e, pz, h, ra, rb) - sd_taper(px, py - e, pz, h, ra, rb),
+         sd_taper(px, py, pz + e, h, ra, rb) - sd_taper(px, py, pz - e, h, ra, rb));
+  unit(n);
+  return best;
+}
+
 double prim_hit(const PrimCtx& c, const V3& ol, V3& nl) {
   switch (c.part->kind) {
     case Shape::Ellipsoid: return hit_ellipsoid(c, ol, nl);
     case Shape::Capsule: return hit_capsule(c, ol, nl);
     case Shape::Frustum: return hit_frustum(c, ol, nl);
     case Shape::Box: return hit_box(c, ol, nl);
+    case Shape::Taper: return hit_taper(c, ol, nl);
   }
   return kInf;
 }

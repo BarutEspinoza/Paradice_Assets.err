@@ -14,7 +14,10 @@ constexpr double kNaN = std::numeric_limits<double>::quiet_NaN();
 enum class OutlineMode { Selective, Global, None };
 
 struct RenderConfig {
-  int size = 32;
+  int size = 32;                 // lado del frame cuadrado; en escala real = modo de resolución (16/32/64) que fija los LOD
+  int width = 0, height = 0;     // 0 = size. Escala real: frame no cuadrado ajustado al objeto
+  bool real_scale = false;       // escala real: ppu = px_per_m * asset.real_scale (px por unidad de modelo)
+  double px_per_m = 0.0;
   double pitch = 40.0;
   bool has_ppu = false;          // false: ppu automático = size*fill/asset.fit
   double ppu = 0.0;
@@ -43,8 +46,10 @@ struct Camera {
   V3 c{{0, 0, 0}}, d{{0, 0, 0}}, up{{0, 0, 0}}, right{{0, 0, 0}};
   double ppu = 1, ax = 0, ay = 0;
   int size = 32, ss = 4;
+  int w = 32, h = 32;     // dimensiones del frame (iguales a size salvo en escala real)
   Camera() = default;
-  Camera(double azimuth_deg, double pitch_deg, double ppu, int size, double ax, double ay, int ss, double roll_deg = 0.0);
+  Camera(double azimuth_deg, double pitch_deg, double ppu, int size, double ax, double ay, int ss, double roll_deg = 0.0,
+         int fw = 0, int fh = 0);
   void project(const V3& p, double& px, double& py) const;
   V3 light_world(const double lc[3]) const;
 };
@@ -72,9 +77,11 @@ class Renderer {
   Renderer(std::shared_ptr<const Asset> asset, const RenderConfig& cfg);
   const RenderConfig& config() const { return cfg_; }
   const Asset& asset() const { return *asset_; }
+  int frame_w() const { return cfg_.width ? cfg_.width : cfg_.size; }
+  int frame_h() const { return cfg_.height ? cfg_.height : cfg_.size; }
   // pitch_deg = NaN usa la elevación de la configuración.
   Camera camera(double azimuth_deg, double pitch_deg = kNaN) const;
-  // Escribe size*size*4 bytes RGBA.
+  // Escribe frame_w*frame_h*4 bytes RGBA (size*size*4 salvo en escala real).
   // shadow_mode: 1 = objeto + sombra según la configuración; 0 = solo objeto; 2 = solo la sombra.
   void render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t* rgba, double pitch_deg = kNaN, int shadow_mode = 1) const;
   // Conjunto cerrado de RGBA permitidos en la salida (prueba de paleta cerrada).
@@ -91,6 +98,13 @@ class Renderer {
 
 // Semiextensión conservadora de una parte (orientada con Rw) a lo largo de la dirección unitaria d.
 double part_extent(const Part& p, const M3& Rw, const V3& d);
+// Caja envolvente (unidades de modelo, ejes del personaje) de las partes del asset en una pose (nullptr = reposo).
+struct Bounds3 {
+  double lo[3] = {1e30, 1e30, 1e30}, hi[3] = {-1e30, -1e30, -1e30};
+  bool valid() const { return lo[0] <= hi[0]; }
+  void merge(const Bounds3& o) { for (int i = 0; i < 3; i++) { if (o.lo[i] < lo[i]) lo[i] = o.lo[i]; if (o.hi[i] > hi[i]) hi[i] = o.hi[i]; } }
+};
+Bounds3 asset_bounds(const Asset& a, const Pose* pose);
 RenderConfig resolve_config(const Asset& asset, const RenderConfig& cfg);
 
 }  // namespace pm

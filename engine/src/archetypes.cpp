@@ -6,6 +6,7 @@
 #include <map>
 #include "mathx.hpp"
 #include "palette.hpp"
+#include "persona.hpp"
 #include "schema_data.hpp"
 
 namespace pm {
@@ -703,6 +704,7 @@ const Arch kArch[] = {
     {"dog", dog_sample, dog_b},
     {"humanoid", humanoid_sample, humanoid_build},
     {"item", item_sample, item_build},
+    {"persona", persona_sample, persona_build},
     {"pig", pig_sample, pig_b},
     {"tree", tree_sample, tree_build},
 };
@@ -713,6 +715,7 @@ const Arch& find_arch(const std::string& name) {
 
 // ---------------------------------------------------------------- esquema (JSON incrustado)
 const Json& schema_of(const std::string& name) {
+  if (name == "persona") return persona_schema();
   static std::map<std::string, Json> cache;
   auto it = cache.find(name);
   if (it != cache.end()) return it->second;
@@ -753,6 +756,7 @@ Json archetype_sample(const std::string& name, uint64_t seed) {
 
 std::string archetype_schema_text(const std::string& name) {
   find_arch(name);
+  if (name == "persona") { static const std::string txt = persona_schema().dump(1); return txt; }
   for (const SchemaText& t : kSchemaTexts) if (name == t.name) return t.json;
   throw Error(E_ARCH, "arquetipo desconocido: " + name);
 }

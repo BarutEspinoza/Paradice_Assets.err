@@ -119,6 +119,12 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   if (!o.has_yaw && preset.fit_bounds && asset->has_icon_yaw) cfg.yaw_offset = asset->icon_yaw;
   cfg.fit_bounds = preset.fit_bounds;
   if (o.has_roll) { cfg.has_roll = true; cfg.roll = o.roll; }
+  if (o.real_scale) {
+    cfg.real_scale = true;
+    cfg.px_per_m = o.px_per_m > 0 ? o.px_per_m : size / 2.0;
+    cfg.ss = o.ss;
+    cfg.fit_bounds = false;
+  }
   if (o.has_ppu && o.ppu != 0) { cfg.has_ppu = true; cfg.ppu = o.ppu; }
   if (o.has_anchor) { cfg.has_anchor = true; cfg.anchor[0] = o.anchor[0]; cfg.anchor[1] = o.anchor[1]; }
   if (o.has_light) for (int i = 0; i < 3; i++) cfg.light[i] = o.light[i];
@@ -169,6 +175,7 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   dirs = make_directions(ndirs);
   mirrored = o.mirror;
   name = asset->name;
+  if (renderer->config().real_scale && !o.has_anchor) fit_real_frame();
   // renderers alternativos de los clips por etapas (mismo encuadre que el principal)
   for (const Clip& c : clips) {
     if (c.stage_key.empty() || stage_renderers.count(c.stage_key)) continue;
@@ -218,16 +225,112 @@ void Session::render_phase(size_t ci, double phase, double az, double elev, Scra
   draw(clip(ci), -1, py_mod1(phase), az, elev, sc, rgba);
 }
 
-static void mirror_hflip(const std::vector<uint8_t>& src, int size, std::vector<uint8_t>& dst) {
+static void mirror_hflip(const std::vector<uint8_t>& src, int w, int h, std::vector<uint8_t>& dst) {
   dst.resize(src.size());
-  for (int y = 0; y < size; y++)
-    for (int x = 0; x < size; x++)
-      std::memcpy(&dst[((size_t)y * (size_t)size + (size_t)x) * 4], &src[((size_t)y * (size_t)size + (size_t)(size - 1 - x)) * 4], 4);
+  for (int y = 0; y < h; y++)
+    for (int x = 0; x < w; x++)
+      std::memcpy(&dst[((size_t)y * (size_t)w + (size_t)x) * 4], &src[((size_t)y * (size_t)w + (size_t)(w - 1 - x)) * 4], 4);
+}
+
+// Escala real: calcula un frame común a todas las vistas (8 acimuts de 45 grados), direcciones y fotogramas de
+// animación (cajas de las partes en cada pose, proyectadas con la cámara de cada acimut) + margen de contorno y sombra.
+// El origen del modelo (suelo bajo el objeto) cae siempre en el ancla (W/2, y entero): el ancla es la misma en todos los frames.
+void Session::fit_real_frame() {
+  const RenderConfig base = renderer->config();
+  const double ppu = base.ppu;
+  const double pitch = base.pitch;
+  // poses a recorrer: reposo + cada fotograma de cada clip con pose
+  std::vector<const Asset*> assets = {asset.get()};
+  for (const auto& kv : asset->stage_assets) for (const auto& sa : kv.second) assets.push_back(sa.get());
+  std::vector<Pose> poses;
+  poses.push_back(Pose(asset->skeleton->size()));
+  bool shatter = false;
+  for (const Clip& c : clips) {
+    if (c.shatter) { shatter = true; continue; }
+    if (!c.stage_key.empty()) continue;
+    for (int f = 0; f < c.frames; f++) poses.push_back(c.pose_at_frame(f));
+  }
+  // acimuts: 8 vistas de 45 grados relativos a la dirección de reposo (más el yaw del preset)
+  double x0 = 0, x1 = 0, y0 = 0, y1 = 0;      // en unidades de modelo respecto al origen (arriba positivo)
+  double sh_x = 0, sh_down = 0;                 // sombra en px
+  Bounds3 rest;
+  bool first = true;
+  for (const Asset* a : assets) {
+    const std::vector<Pose>* pl = (a == asset.get()) ? &poses : nullptr;
+    std::vector<Pose> single;
+    if (!pl) { single.push_back(Pose(a->skeleton->size())); pl = &single; }
+    for (const Pose& pose : *pl) {
+      std::vector<BoneXf> fk;
+      a->skeleton->fk(&pose, fk);
+      struct PW { const Part* p; M3 Rw; V3 ctr; };
+      std::vector<PW> pw;
+      pw.reserve(a->parts.size());
+      Bounds3 b3;
+      for (const Part& p : a->parts) {
+        const BoneXf& bx = fk[(size_t)p.bone];
+        PW w{&p, mul(bx.R, p.R), mulv(bx.R, p.t) + bx.t};
+        pw.push_back(w);
+        for (int ax = 0; ax < 3; ax++) {
+          const double e = part_extent(p, w.Rw, v3(ax == 0, ax == 1, ax == 2));
+          b3.lo[ax] = std::min(b3.lo[ax], w.ctr[ax] - e);
+          b3.hi[ax] = std::max(b3.hi[ax], w.ctr[ax] + e);
+        }
+      }
+      if (first && a == asset.get() && &pose == &(*pl)[0]) { rest = b3; first = false; }
+      for (int k = 0; k < 8; k++) {
+        Camera cam(k * 45.0 + base.yaw_offset, pitch, 1.0, base.size, 0.0, 0.0, 1, base.roll);
+        for (const PW& w : pw) {
+          for (int h = 0; h < 2; h++) {
+            const V3& d = h == 0 ? cam.right : cam.up;
+            const double e = part_extent(*w.p, w.Rw, d);
+            const double m = (w.ctr[0] * d[0] + w.ctr[1] * d[1]) + w.ctr[2] * d[2];
+            if (h == 0) { x0 = std::min(x0, m - e); x1 = std::max(x1, m + e); }
+            else { y0 = std::min(y0, m - e); y1 = std::max(y1, m + e); }
+          }
+        }
+        if (base.shadow && a == asset.get()) {
+          const double rx = a->shadow.rx, rz = a->shadow.rz;
+          sh_x = std::max(sh_x, std::hypot(cam.right[0] * rx, cam.right[2] * rz) * ppu);
+          sh_down = std::max(sh_down, std::max(1.3, std::hypot(cam.up[0] * rx, cam.up[2] * rz) * ppu));
+        }
+      }
+    }
+  }
+  if (rest.valid()) {
+    size_m[0] = (rest.hi[0] - rest.lo[0]) * asset->real_scale;
+    size_m[1] = (rest.hi[2] - rest.lo[2]) * asset->real_scale;
+    size_m[2] = (rest.hi[1] - rest.lo[1]) * asset->real_scale;
+  }
+  const double margin = 2.0;   // 1 px de contorno + 1 px libre (el objeto nunca toca el borde)
+  double hw = std::max(std::fabs(x0), std::fabs(x1)) * ppu;
+  hw = std::max(hw, base.shadow ? sh_x : 0.0);
+  double top = std::max(y1, 0.0) * ppu;
+  double bot = std::max(-y0, 0.0) * ppu;
+  if (base.shadow) bot = std::max(bot, sh_down);
+  if (shatter) {   // los trozos de rotura salen despedidos: holgura proporcional al objeto
+    hw += 0.3 * (hw * 2.0);
+    top += 0.3 * (top + bot);
+  }
+  int W = 2 * ((int)std::ceil(hw + margin - 1e-9));
+  int ay = (int)std::ceil(top + margin - 1e-9);
+  int H = ay + (int)std::ceil(bot + margin - 1e-9);
+  W = std::max(W, 4);
+  H = std::max(H, 4);
+  frame_extent_m[0] = W / (ppu / asset->real_scale);
+  frame_extent_m[2] = H / (ppu / asset->real_scale);
+  RenderConfig rc = base;
+  rc.width = W;
+  rc.height = H;
+  rc.has_anchor = true;
+  rc.anchor[0] = W / 2.0;
+  rc.anchor[1] = (double)ay;
+  rc.anchor_y_int = true;
+  renderer.reset(new Renderer(asset, rc));
 }
 
 FrameSet Session::render_all(int jobs) const {
-  const int sz = size();
-  const size_t bytes = (size_t)sz * (size_t)sz * 4;
+  const int fw = width(), fh = height();
+  const size_t bytes = (size_t)fw * (size_t)fh * 4;
   FrameSet fs;
   fs.data.resize(order.size());
   for (size_t ci = 0; ci < order.size(); ci++) {
@@ -290,7 +393,7 @@ FrameSet Session::render_all(int jobs) const {
   for (const auto& kv : mirror_of)
     for (size_t ci = 0; ci < order.size(); ci++)
       for (size_t f = 0; f < fs.data[ci][kv.first].size(); f++)
-        mirror_hflip(fs.data[ci][kv.second][f], sz, fs.data[ci][kv.first][f]);
+        mirror_hflip(fs.data[ci][kv.second][f], fw, fh, fs.data[ci][kv.first][f]);
   return fs;
 }
 
