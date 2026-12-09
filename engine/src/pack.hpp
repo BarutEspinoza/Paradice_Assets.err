@@ -18,6 +18,8 @@ struct PackRequest {
   std::vector<std::string> characters = {"humanoid", "dog"};   // arquetipos con 8 direcciones y marchas
   std::vector<std::string> tiles;        // ids de entradas de tile
   std::vector<std::string> biomes;       // ids de bioma
+  std::vector<std::string> keep_anims;   // lista blanca de animaciones de los sprites (vacío = todas)
+  int max_sheet_kb = 0;                  // tope de PNG por hoja de sprite (0 = sin tope): si se supera se guardan 4 y luego 1 vistas
   std::string biome_state = "nuevo";
   uint64_t seed = 1;                     // semilla de tiles y biomas
   int jobs = 1;

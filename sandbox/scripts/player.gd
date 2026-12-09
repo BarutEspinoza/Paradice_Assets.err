@@ -60,11 +60,17 @@ static func make(data: Dictionary, p_world: World) -> Player:
 
 func _ready() -> void:
 	var pack := PackDB.get_instance()
-	var cinfo: Dictionary = pack.sprites.get("personaje", {})
+	var cinfo: Dictionary = pick_character(pack)
+	var head_m := 1.8
 	if not cinfo.is_empty():
 		actor = SpriteActor.new()
 		add_child(actor)
-		actor.setup(cinfo, pack.px_per_m, tint)
+		var persona: bool = cinfo.get("tags", []).has("persona")
+		# en el pack real el color propio del personaje manda: el tinte solo lo matiza (el nombre conserva el color completo)
+		actor.setup(cinfo, pack.px_per_m, Color.WHITE.lerp(tint, 0.3) if persona else tint)
+		var sz: Array = cinfo.get("size_m", [])
+		if sz.size() >= 3:
+			head_m = float(sz[2])
 	label = Label3D.new()
 	label.text = pname
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -73,8 +79,20 @@ func _ready() -> void:
 	label.font_size = 28
 	label.outline_size = 8
 	label.modulate = tint.lightened(0.4)
-	label.position = Vector3(0, 2.15, 0)
+	label.position = Vector3(0, head_m + 0.4, 0)
 	add_child(label)
+
+## Cada jugador recibe una persona del pack segun su nombre e id de par (igual en todos los clientes).
+func pick_character(pack: PackDB) -> Dictionary:
+	var ids: Array = []
+	for id in pack.sprites:
+		var s: Dictionary = pack.sprites[id]
+		if s.get("is_character", false) and s["tags"].has("persona"):
+			ids.append(id)
+	ids.sort()
+	if ids.is_empty():
+		return pack.sprites.get("personaje", {})
+	return pack.sprites[ids[posmod(hash(pname) + peer_id, ids.size())]]
 
 func is_local() -> bool:
 	return is_multiplayer_authority()

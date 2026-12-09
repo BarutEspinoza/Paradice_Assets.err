@@ -384,6 +384,10 @@ Los modos existentes no cambian (los goldens son idénticos).
 de forma uniforme (`asset.real_scale`, metros por unidad), sin tocar la geometría. Prioridad: `entries` (o `size_m` en la entrada) > `recipes` > `categories`
 (se aplica a cada receta sin objetivo propio) > ninguno (1 unidad = 1 m). Objetivo: `{"h": m}` alto, `{"l": m}` lado horizontal mayor, `{"max": m}` mayor
 dimensión; en receta/categoría se mide con los parámetros por defecto, así las variantes conservan proporciones. `range` = rango plausible para la auditoría.
+
+**Escala de juego para la naturaleza alta.** Personas, mobiliario, vehículos y objetos usan escala real, pero los árboles y los cactus columnares usan una
+escala de juego comprimida para que quepan en pantalla: árboles normales 3,5-6 m, jóvenes 2,5-4 m, grandes/viejos hasta ~8 m y gigantes (secuoya, selva)
+limitados a ~9 m; arbustos y setos <= ~2 m; cactus columnares <= 3 m. Los rangos de auditoría reflejan esta escala.
 `archetypes` hace lo mismo con personajes y animales.
 
 ```
@@ -400,7 +404,7 @@ guardan menos vistas únicas: `views` = 1 (todas idénticas) o 4 (la vista k+4 r
 ## Paquete de juego (`pack`)
 
 ```
-pixmotor-cli pack --catalog catalog --res 32 --out DIR [--ids archivo|a,b] [--categories a,b] [--characters humanoid,dog] [--tiles id,id] [--biome bosque,desierto] [--state nuevo] [--seed N]
+pixmotor-cli pack --catalog catalog --res 32 --out DIR [--ids archivo|a,b] [--categories a,b] [--characters humanoid,dog,persona:7:herrero] [--keep-anims idle,walk] [--max-sheet-kb N] [--tiles id,id] [--biome bosque,desierto] [--state nuevo] [--seed N]
 ```
 
 Sin `--ids` ni `--categories` empaqueta todo el catálogo. Salida: `DIR/manifest.json`, `sprites/<id>.png`, `characters/<id>.png`, `tiles/<id>.png`.

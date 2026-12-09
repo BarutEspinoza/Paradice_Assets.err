@@ -22,17 +22,23 @@ static func get_instance() -> PackDB:
 		_inst.load_pack()
 	return _inst
 
+var _tex_cache: Dictionary = {}
+
 func _load_tex(rel: String) -> ImageTexture:
+	if _tex_cache.has(rel):
+		return _tex_cache[rel]
 	var img := Image.new()
 	if img.load(ProjectSettings.globalize_path(PACK_DIR + rel)) != OK:
 		push_error("No se pudo cargar " + rel)
 		return null
-	return ImageTexture.create_from_image(img)
+	var tex := ImageTexture.create_from_image(img)
+	_tex_cache[rel] = tex
+	return tex
 
 func load_pack() -> void:
 	var f := FileAccess.open(PACK_DIR + "manifest.json", FileAccess.READ)
 	if f == null:
-		push_error("Falta pack/manifest.json (ejecuta tools/make_placeholder_pack.py)")
+		push_error("Falta pack/manifest.json (ejecuta tools/make_pack.sh o tools/make_placeholder_pack.py)")
 		return
 	manifest = JSON.parse_string(f.get_as_text())
 	px_per_m = float(manifest.get("px_per_m", 16))

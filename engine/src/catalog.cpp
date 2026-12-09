@@ -277,6 +277,12 @@ RealDims Catalog::entry_dims(const std::string& id, bool has_seed, uint64_t seed
 
 std::shared_ptr<Asset> Catalog::build_archetype(const std::string& name, bool has_seed, uint64_t seed, const Json& extra) const {
   std::shared_ptr<Asset> a = asset_from_archetype(name, has_seed, seed, extra);
+  // Persona: cada personaje declara su altura real (meta.real_height_m, meta.units_per_m); un niño sigue midiendo como niño.
+  if (name == "persona") {
+    const Json& meta = a->data.get("meta");
+    const double upm = meta.get_num("units_per_m", 0.0);
+    if (meta.get_num("real_height_m", 0.0) > 0.0 && upm > 1e-6) { a->real_scale = 1.0 / upm; return a; }
+  }
   const RealFit f = scale_.archetype_fit(name);
   if (f.valid) {
     const std::string key = "@arch:" + name;

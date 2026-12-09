@@ -82,7 +82,7 @@ int unique_views(const FrameSet& fs, size_t nclips, size_t ndirs) {
   return all_same ? 1 : (half ? 4 : 8);
 }
 
-SpriteSheet make_sheet(const std::shared_ptr<Asset>& asset, const SessionOptions& so0, int forced_views) {
+SpriteSheet make_sheet(const std::shared_ptr<Asset>& asset, const SessionOptions& so0, int forced_views, const std::vector<std::string>& keep = {}) {
   SessionOptions so = so0;
   so.real_scale = true;
   so.ndirs = 8;
@@ -90,7 +90,13 @@ SpriteSheet make_sheet(const std::shared_ptr<Asset>& asset, const SessionOptions
   so.anims.clear();
   const Json anl = asset_animations(*asset);
   Json effects = Json::object();
-  for (const Json& a : anl.items()) { so.anims.push_back(a.get("name").str()); effects.set(a.get("name").str(), a.get("effect")); }
+  for (const Json& a : anl.items()) {
+    const std::string nm = a.get("name").str();
+    if (!keep.empty() && std::find(keep.begin(), keep.end(), nm) == keep.end()) continue;
+    so.anims.push_back(nm); effects.set(nm, a.get("effect"));
+  }
+  if (so.anims.empty())   // la lista blanca no coincide con ninguna animación: se conservan todas
+    for (const Json& a : anl.items()) { so.anims.push_back(a.get("name").str()); effects.set(a.get("name").str(), a.get("effect")); }
   Session s(asset, false, 0, so);
   FrameSet fs = s.render_all(so.jobs);
   SpriteSheet sh;
@@ -214,10 +220,18 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     so.preset = "default";
     so.size = req.res;
     so.jobs = req.jobs;
-    int forced = 0;
-    SpriteSheet sh = make_sheet(asset, so, forced);
+    SpriteSheet sh = make_sheet(asset, so, 0, req.keep_anims);
+    std::vector<uint8_t> png = encode_png(sh.img.rgba.data(), sh.img.w, sh.img.h);
+    // tope de tamaño por hoja: se guardan menos vistas (4 y luego 1) en objetos casi simétricos
+    for (int fv : {4, 1}) {
+      if (req.max_sheet_kb <= 0 || png.size() <= (size_t)req.max_sheet_kb * 1024 || sh.views <= fv) continue;
+      sh = make_sheet(asset, so, fv, req.keep_anims);
+      png = encode_png(sh.img.rgba.data(), sh.img.w, sh.img.h);
+      say("aviso: " + e->id + " supera " + std::to_string(req.max_sheet_kb) + " KiB: se guardan " + std::to_string(sh.views) + " vistas");
+    }
     const std::string rel = "sprites/" + safe_id(e->id) + ".png";
-    sum.bytes += write_png_file(out + "/" + rel, sh.img);
+    write_bytes(out + "/" + rel, png.data(), png.size());
+    sum.bytes += png.size();
     std::string c = e->category;
     const Recipe& r = cat.recipes().get(e->recipe);
     if (c.empty()) c = r.category;
@@ -231,18 +245,32 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
 
   // ---- personajes (arquetipos): 8 direcciones y marchas
   Json chars = Json::array();
-  for (const std::string& name : req.characters) {
-    if (name.empty() || name == "none") continue;
-    std::shared_ptr<Asset> asset = cat.build_archetype(name, false, 0, Json::object());
+  for (const std::string& spec : req.characters) {
+    if (spec.empty() || spec == "none") continue;
+    // "arquetipo" o "arquetipo:semilla[:rol]" (p. ej. persona:7:herrero)
+    std::string name = spec, role;
+    bool has_seed = false;
+    uint64_t seed = 0;
+    if (const size_t c1 = spec.find(':'); c1 != std::string::npos) {
+      name = spec.substr(0, c1);
+      const size_t c2 = spec.find(':', c1 + 1);
+      const std::string sd = spec.substr(c1 + 1, c2 == std::string::npos ? std::string::npos : c2 - c1 - 1);
+      if (!sd.empty()) { has_seed = true; seed = std::stoull(sd); }
+      if (c2 != std::string::npos) role = spec.substr(c2 + 1);
+    }
+    Json extra = Json::object();
+    if (!role.empty()) extra.set("role", role);
+    std::shared_ptr<Asset> asset = cat.build_archetype(name, has_seed, seed, extra);
     SessionOptions so;
     so.preset = "paradice";
     so.size = req.res;
     so.jobs = req.jobs;
     SpriteSheet sh = make_sheet(asset, so, 0);
-    const std::string rel = "characters/" + safe_id(name) + ".png";
+    const std::string rel = "characters/" + safe_id(spec) + ".png";
     sum.bytes += write_png_file(out + "/" + rel, sh.img);
     std::vector<std::string> tags = {"personaje", name};
-    Json cj = sprite_json(name, name, "personajes", rel, sh, tags);
+    if (!role.empty()) tags.push_back(role);
+    Json cj = sprite_json(safe_id(spec), spec, "personajes", rel, sh, tags);
     cj.set("directions", [] { Json d = Json::array(); for (const Direction& x : make_directions(8)) d.push(x.name); return d; }());
     chars.push(cj);
     sum.characters++;

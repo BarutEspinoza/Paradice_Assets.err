@@ -87,7 +87,7 @@ bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
                             "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes",
-                            "--state", "--style", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
+                            "--state", "--style", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -601,7 +601,7 @@ int cmd_catalog(const Args& a) {
       chk(e->id, c, e->recipe, cat.entry_dims(e->id), cat.entry_range(e->id), origin.empty() ? "sin objetivo" : origin);
     }
     if (arg.empty())
-      for (const char* an : {"humanoid", "dog", "cat", "pig", "tree", "chair"}) {
+      for (const char* an : {"humanoid", "dog", "cat", "pig", "tree", "chair", "persona"}) {
         std::shared_ptr<Asset> as = cat.build_archetype(an, false, 0, Json::object());
         const Bounds3 b = asset_bounds(*as, nullptr);
         RealDims d;
@@ -998,6 +998,8 @@ int cmd_pack(const Args& a) {
   }
   if (has(a, "--categories")) rq.categories = split_csv(opt(a, "--categories"));
   if (has(a, "--characters")) rq.characters = split_csv(opt(a, "--characters"));
+  if (has(a, "--keep-anims")) rq.keep_anims = split_csv(opt(a, "--keep-anims"));
+  if (has(a, "--max-sheet-kb")) rq.max_sheet_kb = (int)to_long(opt(a, "--max-sheet-kb"), "--max-sheet-kb");
   if (has(a, "--tiles")) rq.tiles = split_csv(opt(a, "--tiles"));
   if (has(a, "--biome")) rq.biomes = split_csv(opt(a, "--biome"));
   const int jobs = has(a, "--jobs") ? (int)to_long(opt(a, "--jobs"), "--jobs") : 0;

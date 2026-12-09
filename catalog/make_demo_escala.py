@@ -11,7 +11,7 @@ Image.MAX_IMAGE_PIXELS = None   # las hojas de árboles a modo 64 son enormes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out_demo", "escala_real")
-OBJS = [("humanoid", "c"), ("dog", "c"), ("mob_chair_wood", "s"), ("nat_oak", "s"), ("nat_pine", "s"), ("veh_car_sedan", "s"),
+OBJS = [("humanoid", "c"), ("dog", "c"), ("mob_chair_wood", "s"), ("nat_oak", "s"), ("nat_pine", "s"), ("nat_sequoia", "s"), ("veh_car_sedan", "s"),
         ("veh_truck", "s"), ("nat_rock_grey", "s"), ("lit_candle_white", "s"), ("pickaxe_iron", "s")]
 
 

@@ -43,7 +43,7 @@ pulsación) se ve en isométrico. Cada sprite elige su vista (8, 4 o 1) según `
   (F recoge) y se mejoran con U hasta el nivel 5 con coste creciente (×1,7 por nivel).
 - **Relieve:** terrazas de 1 m con acantilados, rampas naturales, saltos de un nivel y caída libre. Caer más de ~3 m
   hace daño (barra de vida); si mueres reapareces en tu última fogata o en el inicio.
-- **Borde del mundo:** radio de 62 500 m (1 000 000 px a 16 px/m). Sin muro invisible: en la franja final
+- **Borde del mundo:** radio de 62 500 m (2 000 000 px a 32 px/m). Sin muro invisible: en la franja final
   (hasta 5 km) el terreno se vuelve cada vez más montañoso y termina en acantilados de decenas de metros
   imposibles de saltar. Un tope duro más allá del radio solo actúa de salvaguarda.
 
@@ -96,13 +96,24 @@ El juego consume `pack/manifest.json` (formato del pack del motor pixmotor: spri
 `size_m`, `anchor_px`, tiles, biomas con roles `floor`, `floor_alt`, `path`, `water`, `wall`/`cliff`). El cargador
 (`scripts/pack_db.gd`) no cambia cuando el pack real sustituya al provisional: basta con reemplazar la carpeta `pack/`.
 
+Para **regenerar el pack real** (resolución base 64: 32 px/m, tiles de 32 px = 1 m; necesita `pixmotor-cli` compilado):
+
+```
+tools/make_pack.sh /ruta/a/pixmotor-cli
+```
+
+Lee `tools/pack_ids.txt` (sprites del catálogo), genera 4 personas con semilla y rol (herrero, mago, aldeano, guardia), perro, gato, cerdo y
+los biomas bosque, nieve y playa; `tools/pack_post.py` añade etiquetas de bioma y los alias de edificios. La naturaleza alta usa la
+«escala de juego» comprimida del catálogo (árboles de 3,5-9 m). Cada jugador recibe una persona según su nombre. El zoom entero 1 equivale a
+32 px/m (pixel perfecto a 64); con el pack provisional el zoom por defecto es 2.
+
 Para **regenerar el pack provisional** (necesita Pillow y el CLI congelado de pixmotor):
 
 ```
 python3 tools/make_placeholder_pack.py --cli /ruta/a/pixmotor-cli --catalog /ruta/a/catalog
 ```
 
-El provisional usa fotogramas cuadrados de 32 px y un campo extra opcional `scale` por sprite para que el objeto
+El provisional (16 px/m) usa fotogramas cuadrados de 32 px y un campo extra opcional `scale` por sprite para que el objeto
 tenga el tamaño de `size_m` en el mundo (1 m = 16 px, humano ≈ 1,75 m). El pack real puede omitirlo (por defecto 1).
 El `row` de cada animación es la primera fila de su bloque (`indice_anim × vistas + vista`).
 

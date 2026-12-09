@@ -38,6 +38,8 @@ var _info_t := 0.0
 
 func _ready() -> void:
 	pack = PackDB.get_instance()
+	# zoom entero: 1 m = px_per_m * zoom px. Pack real (64 px de base = 32 px/m): zoom 1; pack provisional (16 px/m): zoom 2
+	zoom = 1 if pack.px_per_m >= 24.0 else 2
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	_setup_input()
 	world = World.new()
@@ -309,7 +311,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
 		match ev.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
-				zoom = mini(zoom + 1, 5)
+				zoom = mini(zoom + 1, 3 if pack.px_per_m >= 24.0 else 5)
 			MOUSE_BUTTON_WHEEL_DOWN:
 				zoom = maxi(zoom - 1, 1)
 			MOUSE_BUTTON_RIGHT:

@@ -40,7 +40,7 @@ func _run() -> void:
 	await process_frame
 	var m := make_main("Srv", true)
 	await process_frame
-	m.zoom = 3
+	m.zoom = 1 if m.pack.px_per_m >= 24.0 else 3
 	m.start_solo(2024, 62500.0, "Byleem", Color(0.95, 0.35, 0.35))
 	await wait_chunks(m, 40)
 	var p: Player = m.local_player
@@ -114,7 +114,7 @@ func _run() -> void:
 	m.world.apply_radius(300.0)
 	m.cam_target = 0.0
 	m.cam_yaw = 0.0
-	m.zoom = 2
+	m.zoom = 1 if m.pack.px_per_m >= 24.0 else 2
 	m.local_player.teleport(m.world.wg.d0 - 6.0, 0.5)
 	await wait_chunks(m, 30)
 	for i in 30:

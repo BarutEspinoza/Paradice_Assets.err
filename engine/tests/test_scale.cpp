@@ -122,6 +122,30 @@ int main() {
     CHECK(sm.height() * 2 < fh32 + 4 && sm.width() * 2 < fw32 + 4);
   }
 
+  // --- persona: altura propia (niño más bajo que adulto, a la misma resolución)
+  {
+    auto pers_h = [&](int age) {
+      Json ex = Json::object();
+      ex.set("age", age);
+      auto as = c.build_archetype("persona", false, 0, ex);
+      const Bounds3 b = asset_bounds(*as, nullptr);
+      return (b.hi[1] - b.lo[1]) * as->real_scale;
+    };
+    const double hc = pers_h(7), ha = pers_h(30);
+    CHECK_MSG(hc < ha - 0.3 && hc > 0.8, std::to_string(hc) + " vs " + std::to_string(ha));
+    CHECK_MSG(ha > 1.5 && ha < 2.15, std::to_string(ha));
+    auto frame_h = [&](int age) {
+      Json ex = Json::object();
+      ex.set("age", age);
+      SessionOptions so; so.preset = "default"; so.size = 32; so.ndirs = 8; so.real_scale = true;
+      Session s(c.build_archetype("persona", false, 0, ex), false, 0, so);
+      FrameSet fs = s.render_all(1);
+      int t, b;
+      return opaque_rows(fs.data[0][0][0], s.width(), s.height(), &t, &b);
+    };
+    CHECK_MSG(frame_h(7) + 4 < frame_h(30), std::to_string(frame_h(7)) + " vs " + std::to_string(frame_h(30)));
+  }
+
   // --- paquete: manifest, hojas, vistas simétricas
   const std::string dir = (std::filesystem::temp_directory_path() / "pm_scale_pack_test").string();
   std::filesystem::remove_all(dir);

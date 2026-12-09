@@ -1,0 +1,125 @@
+# Entradas del catalogo para el pack real del sandbox (una por linea).
+# arboles
+nat_pine
+nat_birch
+nat_oak
+nat_oak_old
+nat_beech
+nat_maple
+nat_poplar
+nat_apple
+nat_birch_snowy
+nat_oak_snowy
+nat_oak_bare_snowy
+nat_fir_young
+nat_cypress
+nat_dead_tree
+nat_palm_coconut
+nat_palm_short
+nat_olive
+# arbustos
+nat_bush_green
+nat_bush_round
+nat_bush_berries
+nat_bush_blueberry
+nat_bush_holly
+nat_bush_snowy
+nat_bush_snowy_berries
+nat_bush_dry
+nat_bush_flowering_white
+nat_bramble_berries
+# rocas
+nat_rock_grey
+nat_rock_small
+nat_rock_big
+nat_rock_tall
+nat_rock_mossy
+nat_rock_sandstone
+nat_rock_snowy
+nat_rock_pile
+nat_pebbles
+# menas
+nat_ore_iron
+nat_ore_copper
+nat_ore_gold
+nat_ore_silver
+nat_ore_coal
+nat_ore_crystal
+# flores y hierbas
+nat_daisy
+nat_poppy
+nat_cosmos
+nat_tulip_red
+nat_dandelion
+nat_lavender
+nat_bellflower_blue
+nat_fern
+nat_grass_flowers
+nat_grass_tall
+nat_herb_clover
+nat_sunflower
+# fabricacion: herramientas y materiales
+item_axe_wood
+item_axe_stone
+item_axe_iron
+item_pickaxe_wood
+item_pickaxe_stone
+pickaxe_iron
+item_shovel_wood
+item_hammer_claw
+item_saw_hand
+mat_log_oak
+mat_planks_stack
+mat_stone_rock
+mat_ingot_iron
+mat_ingot_copper
+mat_coal_coal
+mat_rope_hemp
+mat_cloth_linen
+mat_hide_leather
+mat_woodpile_pile
+# edificios
+lit_campfire
+lit_campfire_pot
+cnt_chest_wood
+mob_workbench_carpenter
+mob_butcher_block
+mob_forge_portable
+nat_crop_plot_full
+mob_anvil_smith
+mob_loom_floor
+mob_alchemy_table
+# mobiliario y contenedores
+mob_chair_wood
+mob_chair_highback
+mob_stool_round
+mob_bench_plank
+mob_table_rect
+mob_table_round
+mob_bed_single
+mob_bookcase_tall
+mob_wardrobe_dark
+mob_dresser
+mob_sofa_green
+cnt_barrel_wood
+cnt_crate_wood
+cnt_basket_round
+cnt_sack_grain
+cnt_chest_gold
+# decoracion
+dec_well_simple
+dec_scarecrow
+dec_fence_picket
+dec_signpost
+dec_lamp_garden
+lit_torch_post
+lit_lantern_iron
+dec_statue_knight
+# arboles grandes (escala de juego)
+nat_pine_tall
+nat_spruce
+nat_sequoia
+nat_baobab
+nat_willow
+nat_cedar_snowy
+nat_jungle_tree
