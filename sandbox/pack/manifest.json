@@ -1,0 +1,900 @@
+{
+ "version": 1,
+ "res": 32,
+ "px_per_m": 16,
+ "tile_px": 16,
+ "camera_pitch_deg": 40,
+ "placeholder": true,
+ "sprites": [
+  {
+   "id": "arbol_pino",
+   "category": "naturaleza/arboles",
+   "png": "sprites/arbol_pino.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 8,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 8,
+     "frames": 8,
+     "fps": 14.0
+    },
+    "fall": {
+     "row": 16,
+     "frames": 10,
+     "fps": 10.0
+    }
+   },
+   "size_m": [
+    1.2,
+    1.2,
+    5.0
+   ],
+   "anchor_px": [
+    16.0,
+    23.41
+   ],
+   "tags": [
+    "arbol",
+    "bosque",
+    "nieve"
+   ],
+   "scale": 2.253
+  },
+  {
+   "id": "arbol_abedul",
+   "category": "naturaleza/arboles",
+   "png": "sprites/arbol_abedul.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 8,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 8,
+     "frames": 8,
+     "fps": 14.0
+    },
+    "fall": {
+     "row": 16,
+     "frames": 10,
+     "fps": 10.0
+    }
+   },
+   "size_m": [
+    0.9,
+    0.9,
+    4.5
+   ],
+   "anchor_px": [
+    16.0,
+    23.17
+   ],
+   "tags": [
+    "arbol",
+    "bosque"
+   ],
+   "scale": 2.028
+  },
+  {
+   "id": "arbol_abeto_nevado",
+   "category": "naturaleza/arboles",
+   "png": "sprites/arbol_abeto_nevado.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 8,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 8,
+     "frames": 8,
+     "fps": 14.0
+    },
+    "fall": {
+     "row": 16,
+     "frames": 10,
+     "fps": 10.0
+    }
+   },
+   "size_m": [
+    1.2,
+    1.2,
+    4.5
+   ],
+   "anchor_px": [
+    16.0,
+    23.73
+   ],
+   "tags": [
+    "arbol",
+    "nieve"
+   ],
+   "scale": 2.028
+  },
+  {
+   "id": "arbol_muerto",
+   "category": "naturaleza/arboles",
+   "png": "sprites/arbol_muerto.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 8,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 8,
+     "frames": 8,
+     "fps": 14.0
+    },
+    "fall": {
+     "row": 16,
+     "frames": 10,
+     "fps": 10.0
+    }
+   },
+   "size_m": [
+    1.0,
+    1.0,
+    3.5
+   ],
+   "anchor_px": [
+    16.0,
+    23.25
+   ],
+   "tags": [
+    "arbol",
+    "playa"
+   ],
+   "scale": 1.577
+  },
+  {
+   "id": "arbusto_bayas",
+   "category": "naturaleza/arbustos",
+   "png": "sprites/arbusto_bayas.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 1,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 1,
+     "frames": 8,
+     "fps": 14.0
+    }
+   },
+   "size_m": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "anchor_px": [
+    16.0,
+    20.12
+   ],
+   "tags": [
+    "arbusto",
+    "bayas",
+    "bosque",
+    "playa"
+   ],
+   "scale": 0.406
+  },
+  {
+   "id": "arbusto_verde",
+   "category": "naturaleza/arbustos",
+   "png": "sprites/arbusto_verde.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 1,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 1,
+     "frames": 8,
+     "fps": 14.0
+    }
+   },
+   "size_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchor_px": [
+    16.0,
+    20.12
+   ],
+   "tags": [
+    "arbusto",
+    "bayas",
+    "bosque",
+    "nieve"
+   ],
+   "scale": 0.451
+  },
+  {
+   "id": "roca_gris",
+   "category": "naturaleza/rocas",
+   "png": "sprites/roca_gris.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    },
+    "hit": {
+     "row": 4,
+     "frames": 6,
+     "fps": 14.0
+    },
+    "cracking": {
+     "row": 8,
+     "frames": 4,
+     "fps": 4.0
+    },
+    "break": {
+     "row": 12,
+     "frames": 10,
+     "fps": 12.0
+    }
+   },
+   "size_m": [
+    1.2,
+    1.2,
+    1.0
+   ],
+   "anchor_px": [
+    16.0,
+    19.1
+   ],
+   "tags": [
+    "roca"
+   ],
+   "scale": 0.451
+  },
+  {
+   "id": "roca_monton",
+   "category": "naturaleza/rocas",
+   "png": "sprites/roca_monton.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    },
+    "hit": {
+     "row": 4,
+     "frames": 6,
+     "fps": 14.0
+    },
+    "cracking": {
+     "row": 8,
+     "frames": 4,
+     "fps": 4.0
+    },
+    "break": {
+     "row": 12,
+     "frames": 10,
+     "fps": 12.0
+    }
+   },
+   "size_m": [
+    1.0,
+    1.0,
+    0.8
+   ],
+   "anchor_px": [
+    16.0,
+    19.27
+   ],
+   "tags": [
+    "roca"
+   ],
+   "scale": 0.36
+  },
+  {
+   "id": "mena_hierro",
+   "category": "naturaleza/minerales",
+   "png": "sprites/mena_hierro.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    },
+    "hit": {
+     "row": 4,
+     "frames": 6,
+     "fps": 14.0
+    },
+    "cracking": {
+     "row": 8,
+     "frames": 4,
+     "fps": 4.0
+    },
+    "break": {
+     "row": 12,
+     "frames": 10,
+     "fps": 12.0
+    }
+   },
+   "size_m": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "anchor_px": [
+    16.0,
+    19.53
+   ],
+   "tags": [
+    "mena",
+    "metal"
+   ],
+   "scale": 0.451
+  },
+  {
+   "id": "flor_margarita",
+   "category": "naturaleza/flores",
+   "png": "sprites/flor_margarita.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    }
+   },
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "anchor_px": [
+    16.0,
+    27
+   ],
+   "tags": [
+    "flor",
+    "bosque"
+   ],
+   "scale": 0.18
+  },
+  {
+   "id": "flor_amapola",
+   "category": "naturaleza/flores",
+   "png": "sprites/flor_amapola.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    }
+   },
+   "size_m": [
+    0.3,
+    0.3,
+    0.4
+   ],
+   "anchor_px": [
+    16.0,
+    27
+   ],
+   "tags": [
+    "flor",
+    "bosque",
+    "playa"
+   ],
+   "scale": 0.18
+  },
+  {
+   "id": "helecho",
+   "category": "naturaleza/hierbas",
+   "png": "sprites/helecho.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    }
+   },
+   "size_m": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "anchor_px": [
+    16.0,
+    27
+   ],
+   "tags": [
+    "flor",
+    "bosque",
+    "nieve"
+   ],
+   "scale": 0.27
+  },
+  {
+   "id": "cactus",
+   "category": "naturaleza/desierto_agua",
+   "png": "sprites/cactus.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0
+    },
+    "shake": {
+     "row": 4,
+     "frames": 8,
+     "fps": 14.0
+    },
+    "break": {
+     "row": 8,
+     "frames": 10,
+     "fps": 12.0
+    }
+   },
+   "size_m": [
+    0.8,
+    0.8,
+    2.2
+   ],
+   "anchor_px": [
+    16.0,
+    24.38
+   ],
+   "tags": [
+    "arbusto",
+    "playa"
+   ],
+   "scale": 0.991
+  },
+  {
+   "id": "edif_fogata",
+   "category": "iluminacion/fuego",
+   "png": "sprites/edif_fogata.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 9.0
+    }
+   },
+   "size_m": [
+    1.0,
+    1.0,
+    0.7
+   ],
+   "anchor_px": [
+    16.0,
+    18.27
+   ],
+   "tags": [
+    "edificio"
+   ],
+   "scale": 0.315
+  },
+  {
+   "id": "edif_cofre",
+   "category": "contenedores/cofres",
+   "png": "sprites/edif_cofre.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    },
+    "open": {
+     "row": 4,
+     "frames": 6,
+     "fps": 10.0
+    },
+    "close": {
+     "row": 8,
+     "frames": 6,
+     "fps": 10.0
+    }
+   },
+   "size_m": [
+    1.0,
+    0.7,
+    0.8
+   ],
+   "anchor_px": [
+    16.0,
+    21.55
+   ],
+   "tags": [
+    "edificio"
+   ],
+   "scale": 0.36
+  },
+  {
+   "id": "edif_banco",
+   "category": "mobiliario/taller",
+   "png": "sprites/edif_banco.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    }
+   },
+   "size_m": [
+    1.6,
+    0.8,
+    1.0
+   ],
+   "anchor_px": [
+    16.0,
+    20.44
+   ],
+   "tags": [
+    "edificio"
+   ],
+   "scale": 0.451
+  },
+  {
+   "id": "edif_aserradero",
+   "category": "mobiliario/taller",
+   "png": "sprites/edif_aserradero.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    }
+   },
+   "size_m": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "anchor_px": [
+    16.0,
+    22.89
+   ],
+   "tags": [
+    "edificio"
+   ],
+   "scale": 0.541
+  },
+  {
+   "id": "edif_cantera",
+   "category": "mobiliario/taller",
+   "png": "sprites/edif_cantera.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 8.0
+    }
+   },
+   "size_m": [
+    1.2,
+    1.2,
+    1.4
+   ],
+   "anchor_px": [
+    16.0,
+    21.69
+   ],
+   "tags": [
+    "edificio"
+   ],
+   "scale": 0.631
+  },
+  {
+   "id": "edif_huerto",
+   "category": "naturaleza/cultivos",
+   "png": "sprites/edif_huerto.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 4,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1.0
+    },
+    "grow": {
+     "row": 4,
+     "frames": 5,
+     "fps": 2.0
+    }
+   },
+   "size_m": [
+    1.0,
+    1.0,
+    0.8
+   ],
+   "anchor_px": [
+    16.0,
+    27
+   ],
+   "tags": [
+    "edificio"
+   ],
+   "scale": 0.36
+  }
+ ],
+ "characters": [
+  {
+   "id": "personaje",
+   "category": "personajes",
+   "png": "sprites/personaje.png",
+   "frame_w": 32,
+   "frame_h": 32,
+   "views": 8,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 4,
+     "fps": 4
+    },
+    "walk": {
+     "row": 8,
+     "frames": 8,
+     "fps": 10
+    }
+   },
+   "size_m": [
+    0.6,
+    0.6,
+    1.75
+   ],
+   "anchor_px": [
+    16.0,
+    27
+   ],
+   "tags": [
+    "humano"
+   ],
+   "scale": 0.789
+  }
+ ],
+ "tiles": [
+  {
+   "id": "bosque_suelo",
+   "png": "tiles/bosque_suelo.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "bosque_suelo_alt",
+   "png": "tiles/bosque_suelo_alt.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "bosque_camino",
+   "png": "tiles/bosque_camino.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "bosque_agua",
+   "png": "tiles/bosque_agua.png",
+   "kind": "liquid",
+   "frames": 6,
+   "fps": 5,
+   "autotile": "none"
+  },
+  {
+   "id": "bosque_acantilado",
+   "png": "tiles/bosque_acantilado.png",
+   "kind": "wall",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "nieve_suelo",
+   "png": "tiles/nieve_suelo.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "nieve_suelo_alt",
+   "png": "tiles/nieve_suelo_alt.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "nieve_camino",
+   "png": "tiles/nieve_camino.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "nieve_agua",
+   "png": "tiles/nieve_agua.png",
+   "kind": "liquid",
+   "frames": 6,
+   "fps": 5,
+   "autotile": "none"
+  },
+  {
+   "id": "nieve_acantilado",
+   "png": "tiles/nieve_acantilado.png",
+   "kind": "wall",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "playa_suelo",
+   "png": "tiles/playa_suelo.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "playa_suelo_alt",
+   "png": "tiles/playa_suelo_alt.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "playa_camino",
+   "png": "tiles/playa_camino.png",
+   "kind": "floor",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  },
+  {
+   "id": "playa_agua",
+   "png": "tiles/playa_agua.png",
+   "kind": "liquid",
+   "frames": 6,
+   "fps": 5,
+   "autotile": "none"
+  },
+  {
+   "id": "playa_acantilado",
+   "png": "tiles/playa_acantilado.png",
+   "kind": "wall",
+   "frames": 1,
+   "fps": 0,
+   "autotile": "none"
+  }
+ ],
+ "biomes": [
+  {
+   "id": "bosque",
+   "label_es": "Bosque",
+   "roles": {
+    "floor": "bosque_suelo",
+    "floor_alt": "bosque_suelo_alt",
+    "path": "bosque_camino",
+    "water": "bosque_agua",
+    "wall": "bosque_acantilado",
+    "cliff": "bosque_acantilado",
+    "rock": "roca_gris"
+   },
+   "props": [
+    "naturaleza/arboles",
+    "naturaleza/arbustos",
+    "naturaleza/rocas",
+    "naturaleza/flores",
+    "naturaleza/minerales"
+   ],
+   "density": 0.1
+  },
+  {
+   "id": "nieve",
+   "label_es": "Nieve",
+   "roles": {
+    "floor": "nieve_suelo",
+    "floor_alt": "nieve_suelo_alt",
+    "path": "nieve_camino",
+    "water": "nieve_agua",
+    "wall": "nieve_acantilado",
+    "cliff": "nieve_acantilado",
+    "rock": "roca_gris"
+   },
+   "props": [
+    "naturaleza/arboles",
+    "naturaleza/arbustos",
+    "naturaleza/rocas",
+    "naturaleza/minerales"
+   ],
+   "density": 0.08
+  },
+  {
+   "id": "playa",
+   "label_es": "Playa",
+   "roles": {
+    "floor": "playa_suelo",
+    "floor_alt": "playa_suelo_alt",
+    "path": "playa_camino",
+    "water": "playa_agua",
+    "wall": "playa_acantilado",
+    "cliff": "playa_acantilado",
+    "rock": "roca_gris"
+   },
+   "props": [
+    "naturaleza/arboles",
+    "naturaleza/arbustos",
+    "naturaleza/rocas",
+    "naturaleza/flores"
+   ],
+   "density": 0.08
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+# Claro Incremental (boceto jugable)
+
+Boceto de un sandbox incremental en **Godot 4.6** (GDScript, renderizador *Compatibility*), con cámara ortográfica
+rotable al estilo Don't Starve Together, mundo generado por semilla con relieve por niveles y multijugador LAN/IP.
+
+Autor: **Byleem Codex**.
+
+## Cómo abrirlo
+
+1. Instala Godot 4.6 (también debería abrir con 4.5/4.4 cambiando `config/features` en `project.godot`).
+2. Abre `sandbox/project.godot` y pulsa *Ejecutar* (F5). La primera vez el editor importa las imágenes del pack.
+3. Desde la línea de comandos: `godot --path sandbox`. Opciones útiles tras `--`:
+   `--solo`, `--anfitrion`, `--unirse --ip=192.168.1.20`, `--semilla=abc`, `--nombre=Ana`, `--radio=300`, `--tp=x,z`.
+
+## Controles
+
+| Acción | Tecla |
+|---|---|
+| Mover (relativo a la cámara) | WASD / flechas |
+| Saltar (sube 1 nivel; no 2) | Espacio |
+| Girar cámara 45° (con transición corta) | Q / E |
+| Zoom (pasos enteros para mantener los píxeles nítidos) | Rueda del ratón |
+| Recoger / interactuar con lo más cercano | F, o clic izquierdo sobre el objeto (mantener repite) |
+| Mejorar el edificio automático cercano | U |
+| Panel de fabricación y construcción | C |
+| Colocar edificio | clic izquierdo con el fantasma verde; Esc o clic derecho cancela |
+| Guardar (solo anfitrión / solo) | F5 |
+| Ayuda | F1 |
+| Depuración: radio del mundo 300 m ↔ 62 500 m | F3 |
+| Depuración: teletransporte a 12 m del borde | F4 |
+
+**Encuadre 3/4 frente a isométrico:** no hay interruptor aparte. Con los giros de 90° (dos pulsaciones de Q/E)
+la cámara queda en el encuadre 3/4 clásico (ejes alineados); en los desplazamientos de 45° intermedios (una
+pulsación) se ve en isométrico. Cada sprite elige su vista (8, 4 o 1) según `round((yaw_objeto − yaw_cámara)/45°)`.
+
+## Juego
+
+- **Recoger:** árboles (madera; el hacha es 3 veces más rápida), rocas (piedra; se agrietan por fases con el pico),
+  arbustos (bayas) y menas de metal (solo con pico). Los recursos vuelven a crecer con el tiempo.
+- **Fabricar:** hacha, pico. **Construir:** fogata (punto de reaparición), cofre (F guarda/saca recursos),
+  banco de trabajo (desbloquea los automáticos).
+- **Incrementales:** aserradero (madera), cantera (piedra) y huerto (bayas) producen solos, acumulan en su almacén
+  (F recoge) y se mejoran con U hasta el nivel 5 con coste creciente (×1,7 por nivel).
+- **Relieve:** terrazas de 1 m con acantilados, rampas naturales, saltos de un nivel y caída libre. Caer más de ~3 m
+  hace daño (barra de vida); si mueres reapareces en tu última fogata o en el inicio.
+- **Borde del mundo:** radio de 62 500 m (1 000 000 px a 16 px/m). Sin muro invisible: en la franja final
+  (hasta 5 km) el terreno se vuelve cada vez más montañoso y termina en acantilados de decenas de metros
+  imposibles de saltar. Un tope duro más allá del radio solo actúa de salvaguarda.
+
+### Mundo generativo
+
+El mundo se genera por chunks de 16×16 m a partir de **semilla + coordenadas** (ruido determinista, tres biomas:
+bosque, nieve y playa; altura por niveles; props). Los chunks se calculan en hilos de trabajo (WorkerThreadPool),
+se cargan en un radio de 3 chunks alrededor del jugador y se descargan lejos. Solo los *diffs* (recursos recogidos,
+golpes, edificios) son estado del servidor: se guardan por chunk, se envían a los clientes al unirse y se emiten
+en vivo. La semilla se escribe en el menú.
+
+**Precisión en coordenadas grandes:** a 62 km un `float` de 32 bits tiene ~4 mm de resolución, así que se evita
+trabajar con él. Las posiciones lógicas son `float` de 64 bits de GDScript y enteros de baldosa; la malla de cada
+chunk usa coordenadas locales; y la escena usa **origen flotante** (los chunks se recolocan respecto a un origen
+que se reajusta cada ~160 m), de modo que las posiciones reales de render nunca superan unos cientos de metros.
+
+## Multijugador (LAN / IP)
+
+ENet con el multijugador de alto nivel de Godot. Servidor autoritativo: el cliente *pide* (RPC) recoger, fabricar,
+construir, mejorar o recoger producción; el servidor valida alcance y recursos y emite el resultado.
+La posición, orientación, animación y vida de cada jugador se replican con `MultiplayerSpawner` +
+`MultiplayerSynchronizer`. Hasta 4 jugadores; nombre y color elegibles en el menú.
+
+1. En el PC anfitrión: menú → **Crear partida** (puerto UDP 7777). Permite el puerto en el cortafuegos.
+2. Averigua su IP local (`ip addr` en Linux, `ipconfig` en Windows), p. ej. `192.168.1.20`.
+3. En los otros PC: menú → escribe la IP → **Unirse**. Recibirán la semilla y los diffs del servidor.
+4. Para probarlo en un solo PC, abre dos instancias: `godot --path sandbox -- --anfitrion` y
+   `godot --path sandbox -- --unirse --ip=127.0.0.1 --nombre=Ana`.
+
+El anfitrión guarda con F5 (y cada 90 s) en `user://guardado.dat`; marca «Cargar partida guardada» para reanudar.
+
+## Pruebas (sin cabeza)
+
+```
+godot --headless --path sandbox -s tests/test_smoke_solo.gd     # modo solo
+godot --headless --path sandbox -s tests/test_multiplayer.gd    # servidor + clientes en localhost
+godot --headless --path sandbox -s tests/test_worldgen.gd       # determinismo, borde infranqueable, daño por caída
+```
+
+La prueba multijugador arranca un anfitrión y tres clientes en el mismo proceso, tala un árbol, construye un banco y
+un aserradero, comprueba que el servidor y los demás pares ven los cambios y que un cliente tardío recibe los diffs.
+
+Capturas (necesita pantalla o `xvfb`):
+`xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 --path sandbox -s tools/capturas.gd`
+(se guardan en `capturas/`).
+
+## El pack de assets
+
+El juego consume `pack/manifest.json` (formato del pack del motor pixmotor: sprites con hojas de `vistas × animaciones`,
+`size_m`, `anchor_px`, tiles, biomas con roles `floor`, `floor_alt`, `path`, `water`, `wall`/`cliff`). El cargador
+(`scripts/pack_db.gd`) no cambia cuando el pack real sustituya al provisional: basta con reemplazar la carpeta `pack/`.
+
+Para **regenerar el pack provisional** (necesita Pillow y el CLI congelado de pixmotor):
+
+```
+python3 tools/make_placeholder_pack.py --cli /ruta/a/pixmotor-cli --catalog /ruta/a/catalog
+```
+
+El provisional usa fotogramas cuadrados de 32 px y un campo extra opcional `scale` por sprite para que el objeto
+tenga el tamaño de `size_m` en el mundo (1 m = 16 px, humano ≈ 1,75 m). El pack real puede omitirlo (por defecto 1).
+El `row` de cada animación es la primera fila de su bloque (`indice_anim × vistas + vista`).
+
+## Estructura
+
+- `scripts/worldgen.gd` generación determinista · `chunk_builder.gd` malla de terreno y acantilados
+- `scripts/world.gd` streaming, diffs, recursos, edificios y RPC · `movement.gd` cinemática y daño por caída
+- `scripts/main.gd` menú, cámara, entrada · `hud.gd` interfaz · `player.gd` jugador · `sprite_actor.gd` billboards

@@ -1,0 +1,236 @@
+# © 2026 Byleem Codex.
+class_name HUD
+extends Control
+## Menu principal, inventario, panel de fabricación, barra de vida y mensajes. Todo el texto en español.
+
+signal solo_pressed
+signal host_pressed
+signal join_pressed
+signal craft_pressed(item: String)
+signal build_pressed(type: String)
+signal exit_pressed
+
+const COLORS := {"Rojo": Color(0.95, 0.35, 0.35), "Azul": Color(0.4, 0.6, 1.0), "Verde": Color(0.45, 0.9, 0.5),
+	"Amarillo": Color(1.0, 0.9, 0.4), "Violeta": Color(0.75, 0.5, 0.95), "Naranja": Color(1.0, 0.65, 0.3), "Blanco": Color(1, 1, 1)}
+
+var menu: PanelContainer
+var name_edit: LineEdit
+var color_opt: OptionButton
+var seed_edit: LineEdit
+var ip_edit: LineEdit
+var load_check: CheckBox
+var status: Label
+var game: Control
+var hp_bar: ProgressBar
+var name_lbl: Label
+var inv_lbl: Label
+var info_lbl: Label
+var msg_lbl: Label
+var dbg_lbl: Label
+var help_lbl: Label
+var craft_box: VBoxContainer
+var craft_panel: PanelContainer
+var buttons: Dictionary = {}
+var _msgs: Array = []
+var _inv: Dictionary = {}
+
+func _panel(alpha: float = 0.72) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.1, 0.08, alpha)
+	sb.set_corner_radius_all(6)
+	sb.set_content_margin_all(10)
+	p.add_theme_stylebox_override("panel", sb)
+	return p
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build_menu()
+	_build_game()
+	show_menu(true)
+
+func _build_menu() -> void:
+	menu = _panel(0.9)
+	menu.custom_minimum_size = Vector2(420, 0)
+	var cc := CenterContainer.new()
+	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(cc)
+	cc.add_child(menu)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	menu.add_child(v)
+	var t := Label.new()
+	t.text = "Claro Incremental"
+	t.add_theme_font_size_override("font_size", 30)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var sub := Label.new()
+	sub.text = "Boceto de sandbox incremental · por Byleem Codex"
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.modulate = Color(1, 1, 1, 0.65)
+	v.add_child(sub)
+	name_edit = _row(v, "Nombre", LineEdit.new())
+	name_edit.text = "Viajero"
+	name_edit.max_length = 14
+	color_opt = _row(v, "Color", OptionButton.new())
+	for c in COLORS:
+		color_opt.add_item(c)
+	seed_edit = _row(v, "Semilla", LineEdit.new())
+	seed_edit.text = str(randi() % 1000000)
+	ip_edit = _row(v, "IP (unirse)", LineEdit.new())
+	ip_edit.text = "127.0.0.1"
+	load_check = CheckBox.new()
+	load_check.text = "Cargar partida guardada (solo / anfitrión)"
+	v.add_child(load_check)
+	for def in [["Jugar solo", "solo_pressed"], ["Crear partida (puerto 7777)", "host_pressed"], ["Unirse", "join_pressed"]]:
+		var b := Button.new()
+		b.text = def[0]
+		b.pressed.connect(func(): emit_signal(def[1]))
+		v.add_child(b)
+	status = Label.new()
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD
+	status.modulate = Color(1, 0.8, 0.5)
+	v.add_child(status)
+
+func _row(parent: Node, text: String, ctrl: Control) -> Variant:
+	var h := HBoxContainer.new()
+	var l := Label.new()
+	l.text = text
+	l.custom_minimum_size = Vector2(110, 0)
+	h.add_child(l)
+	ctrl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(ctrl)
+	parent.add_child(h)
+	return ctrl
+
+func _build_game() -> void:
+	game = Control.new()
+	game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	game.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(game)
+	var tl := _panel()
+	tl.position = Vector2(10, 10)
+	game.add_child(tl)
+	var v := VBoxContainer.new()
+	tl.add_child(v)
+	name_lbl = Label.new()
+	v.add_child(name_lbl)
+	hp_bar = ProgressBar.new()
+	hp_bar.custom_minimum_size = Vector2(190, 16)
+	hp_bar.max_value = 100
+	hp_bar.value = 100
+	hp_bar.show_percentage = false
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(0.85, 0.2, 0.2)
+	hp_bar.add_theme_stylebox_override("fill", fill)
+	var back := StyleBoxFlat.new()
+	back.bg_color = Color(0.2, 0.05, 0.05, 0.8)
+	hp_bar.add_theme_stylebox_override("background", back)
+	v.add_child(hp_bar)
+	inv_lbl = Label.new()
+	v.add_child(inv_lbl)
+	help_lbl = Label.new()
+	help_lbl.text = "WASD mover · Espacio saltar · Q/E girar cámara · Rueda zoom\nClic/F recoger · U mejorar · C fabricar · F5 guardar · F1 ayuda"
+	help_lbl.modulate = Color(1, 1, 1, 0.7)
+	v.add_child(help_lbl)
+	craft_panel = _panel()
+	craft_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	craft_panel.position = Vector2(-250, 40)
+	craft_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	game.add_child(craft_panel)
+	craft_box = VBoxContainer.new()
+	craft_panel.add_child(craft_box)
+	var h := Label.new()
+	h.text = "Fabricar / construir (C)"
+	craft_box.add_child(h)
+	for item in World.TOOLS:
+		_add_button("t:" + item, "%s  (%s)" % [World.ITEM_NAMES[item], _cost_text(World.TOOLS[item]["cost"])], World.TOOLS[item]["desc"],
+			func(): emit_signal("craft_pressed", item))
+	for type in World.BUILD:
+		var d: Dictionary = World.BUILD[type]
+		_add_button("b:" + type, "%s  (%s)" % [d["label"], _cost_text(d["cost"])], d["desc"] + ("  [requiere banco]" if d["req"] != "" else ""),
+			func(): emit_signal("build_pressed", type))
+	var ex := Button.new()
+	ex.text = "Salir al menú"
+	ex.pressed.connect(func(): emit_signal("exit_pressed"))
+	craft_box.add_child(ex)
+	info_lbl = Label.new()
+	info_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	info_lbl.position = Vector2(-300, -110)
+	info_lbl.custom_minimum_size = Vector2(600, 0)
+	info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	info_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
+	info_lbl.add_theme_constant_override("outline_size", 6)
+	game.add_child(info_lbl)
+	msg_lbl = Label.new()
+	msg_lbl.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	msg_lbl.position = Vector2(14, -110)
+	msg_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
+	msg_lbl.add_theme_constant_override("outline_size", 6)
+	game.add_child(msg_lbl)
+	dbg_lbl = Label.new()
+	dbg_lbl.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	dbg_lbl.position = Vector2(-460, -56)
+	dbg_lbl.modulate = Color(1, 1, 1, 0.6)
+	game.add_child(dbg_lbl)
+
+func _cost_text(cost: Dictionary) -> String:
+	var parts: Array = []
+	for k in cost:
+		parts.append("%d %s" % [cost[k], World.ITEM_NAMES[k].to_lower()])
+	return ", ".join(parts)
+
+func _add_button(key: String, text: String, tip: String, cb: Callable) -> void:
+	var b := Button.new()
+	b.text = text
+	b.tooltip_text = tip
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(cb)
+	craft_box.add_child(b)
+	buttons[key] = b
+
+func show_menu(on: bool) -> void:
+	menu.get_parent().visible = on
+	menu.visible = on
+	game.visible = not on
+
+func set_status(t: String) -> void:
+	status.text = t
+
+func set_inventory(inv: Dictionary) -> void:
+	_inv = inv
+	var parts: Array = []
+	for k in ["madera", "piedra", "bayas", "metal"]:
+		parts.append("%s: %d" % [World.ITEM_NAMES[k], int(inv.get(k, 0))])
+	var tools: Array = []
+	for k in ["hacha", "pico"]:
+		if int(inv.get(k, 0)) > 0:
+			tools.append(World.ITEM_NAMES[k])
+	inv_lbl.text = " · ".join(parts) + ("\nHerramientas: " + ", ".join(tools) if not tools.is_empty() else "")
+	for item in World.TOOLS:
+		buttons["t:" + item].disabled = int(inv.get(item, 0)) > 0 or not _afford(World.TOOLS[item]["cost"])
+	for type in World.BUILD:
+		buttons["b:" + type].disabled = not _afford(World.BUILD[type]["cost"])
+
+func _afford(cost: Dictionary) -> bool:
+	for k in cost:
+		if int(_inv.get(k, 0)) < int(cost[k]):
+			return false
+	return true
+
+func push_message(t: String) -> void:
+	_msgs.append([t, 5.0])
+	while _msgs.size() > 5:
+		_msgs.pop_front()
+
+func _process(delta: float) -> void:
+	var lines: Array = []
+	for m in _msgs:
+		m[1] -= delta
+		if m[1] > 0.0:
+			lines.append(m[0])
+	_msgs = _msgs.filter(func(m): return m[1] > 0.0)
+	msg_lbl.text = "\n".join(lines)

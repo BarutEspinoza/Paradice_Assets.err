@@ -1,0 +1,144 @@
+# © 2026 Byleem Codex.
+# Servidor + clientes ENet en localhost dentro de un mismo proceso (cada Main usa su propia API multijugador):
+#   godot --headless --path . -s tests/test_multiplayer.gd
+extends SceneTree
+
+const PORT := 17777
+var fails := 0
+
+func check(c: bool, msg: String) -> void:
+	if c:
+		print("  ok   ", msg)
+	else:
+		print("  FALLO ", msg)
+		fails += 1
+
+func make_main(nm: String) -> Node:
+	var m: Node = load("res://main.tscn").instantiate()
+	m.name = nm
+	m.show_menu = false
+	m.render_enabled = false
+	set_multiplayer(SceneMultiplayer.new(), NodePath("/root/" + nm))
+	root.add_child(m)
+	return m
+
+func wait_until(cond: Callable, secs: float) -> bool:
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < secs * 1000.0:
+		if cond.call():
+			return true
+		await process_frame
+	return cond.call()
+
+func wait_secs(s: float) -> void:
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < s * 1000.0:
+		await process_frame
+
+func _initialize() -> void:
+	_run()
+
+func _run() -> void:
+	var srv := make_main("Srv")
+	var c1 := make_main("Cli1")
+	var c2 := make_main("Cli2")
+	await process_frame
+	var sw: World = srv.world
+	srv.host_game(PORT, 99, 62500.0, "Anfitrion", Color.RED)
+	await wait_secs(0.3)
+	c1.join_game("127.0.0.1", PORT, "Cliente", Color.BLUE)
+	c2.join_game("127.0.0.1", PORT, "Observador", Color.GREEN)
+	check(await wait_until(func(): return c1.playing and c2.playing, 10.0), "los clientes reciben la semilla y entran")
+	check(await wait_until(func(): return srv.players.get_child_count() == 3 and c1.players.get_child_count() == 3 and c2.players.get_child_count() == 3, 10.0),
+		"3 jugadores visibles en cada peer (servidor %d, cliente1 %d, cliente2 %d)" % [srv.players.get_child_count(), c1.players.get_child_count(), c2.players.get_child_count()])
+	check(c1.world.seed_value == 99 and c2.world.seed_value == 99, "la semilla del servidor llega a los clientes")
+	check(c1.local_player != null and c1.local_player.peer_id != 1, "el cliente tiene su jugador con id propio")
+	var cid: int = c1.local_player.peer_id
+	# los datos de terreno son locales pero identicos
+	check(sw.wg.gen_chunk(3, 4) == c1.world.wg.gen_chunk(3, 4), "terreno generado localmente identico en servidor y cliente")
+	# arbol cercano
+	var tree := {}
+	for r in range(6, 150):
+		for k in 360:
+			var a := k * PI / 180.0
+			var pr := sw.wg.prop_at(int(r * cos(a)), int(r * sin(a)))
+			if not pr.is_empty() and pr["kind"] == "tree":
+				tree = pr
+				break
+		if not tree.is_empty():
+			break
+	var t: Vector2i = tree["t"]
+	sw.hit_cooldown = 0.05
+	c1.local_player.teleport(t.x + 0.5, t.y + 2.0)
+	var sp: Player = srv.players.get_node(str(cid))
+	check(await wait_until(func(): return absf(sp.px - (t.x + 0.5)) < 1.0 and absf(sp.pz - (t.y + 2.0)) < 1.0, 5.0), "la posicion del cliente se replica al servidor")
+	var o2: Player = c2.players.get_node(str(cid))
+	check(await wait_until(func(): return absf(o2.px - (t.x + 0.5)) < 1.0, 5.0), "y al otro cliente")
+	var n := 0
+	while not sw.is_removed(t) and n < 30:
+		c1.world.ask("srv_harvest", [t.x, t.y])
+		await wait_secs(0.12)
+		n += 1
+	check(sw.is_removed(t), "el servidor registra el arbol talado tras %d golpes" % n)
+	check(await wait_until(func(): return c2.world.is_removed(t) and c1.world.is_removed(t), 5.0), "el otro cliente y el propio ven el diff")
+	check(int(sw.inv[cid].get("madera", 0)) >= 4, "madera en el inventario del servidor (%d)" % int(sw.inv[cid].get("madera", 0)))
+	check(await wait_until(func(): return int(c1.world.my_inv.get("madera", 0)) >= 4, 5.0), "el cliente recibe su inventario")
+	# fuera de alcance: no debe poder recoger
+	var far_tree := {}
+	for r in range(40, 200):
+		var pr2 := sw.wg.prop_at(r, 3)
+		if not pr2.is_empty() and pr2["kind"] == "tree" and pr2["t"] != t:
+			far_tree = pr2
+			break
+	if not far_tree.is_empty():
+		for i in 10:
+			c1.world.ask("srv_harvest", [far_tree["t"].x, far_tree["t"].y])
+			await wait_secs(0.1)
+		check(not sw.is_removed(far_tree["t"]), "el servidor rechaza recoger fuera de alcance")
+	# construir
+	sw.give(cid, "madera", 80, true)
+	sw.give(cid, "piedra", 40, true)
+	var pp := Vector2(sp.px, sp.pz)
+	var free := []
+	for dx in range(-4, 5):
+		for dz in range(-4, 5):
+			var tt := Vector2i(floori(pp.x) + dx, floori(pp.y) + dz)
+			if sw.can_place("banco", tt) == "" and Vector2(tt.x + 0.5, tt.y + 0.5).distance_to(pp) < 4.0:
+				free.append(tt)
+	check(free.size() >= 2, "hay casillas libres para construir")
+	var bt: Vector2i = free[0]
+	c1.world.ask("srv_place", ["banco", bt.x, bt.y])
+	check(await wait_until(func(): return not sw.get_bld(bt).is_empty(), 5.0), "el servidor registra el banco de trabajo")
+	check(await wait_until(func(): return c2.world.get_bld(bt).get("type", "") == "banco" and c1.world.get_bld(bt).get("type", "") == "banco", 5.0), "los clientes ven el edificio")
+	var st: Vector2i = free[free.size() - 1]
+	if st == bt:
+		st = free[1]
+	c1.world.ask("srv_place", ["aserradero", st.x, st.y])
+	check(await wait_until(func(): return not sw.get_bld(st).is_empty(), 5.0), "aserradero (requiere banco)")
+	check(await wait_until(func(): return float(sw.get_bld(st).get("stock", 0.0)) > 1.0, 12.0), "el aserradero produce solo (stock %.1f)" % float(sw.get_bld(st).get("stock", 0.0)))
+	var wood0 := int(sw.inv[cid].get("madera", 0))
+	c1.world.ask("srv_interact", [st.x, st.y])
+	check(await wait_until(func(): return int(sw.inv[cid].get("madera", 0)) > wood0, 5.0), "recoger produccion")
+	c1.world.ask("srv_upgrade", [st.x, st.y])
+	check(await wait_until(func(): return sw.get_bld(st).get("level", 1) == 2 and c2.world.get_bld(st).get("level", 1) == 2, 5.0), "mejora a nivel 2 visible en todos")
+	# cliente tardio recibe los diffs en cl_init
+	var c3 := make_main("Cli3")
+	await process_frame
+	c3.join_game("127.0.0.1", PORT, "Tardio", Color.YELLOW)
+	check(await wait_until(func(): return c3.playing, 10.0), "cliente tardio entra")
+	check(c3.world.is_removed(t) and c3.world.get_bld(bt).get("type", "") == "banco" and c3.world.get_bld(st).get("level", 1) == 2, "el cliente tardio recibe todos los diffs de chunk")
+	# los chunks se cargan localmente alrededor del jugador y el edificio aparece en su chunk
+	c1.local_player.teleport(bt.x + 0.5, bt.y + 2.0)
+	check(await wait_until(func(): return c1.world.chunks.has(c1.world.chunk_of(bt)) and c1.world.chunks[c1.world.chunk_of(bt)]["blds"].has(bt), 15.0), "el edificio se instancia en el chunk del cliente")
+	# radio de prueba global
+	sw.ask("srv_set_radius", [300.0])
+	check(await wait_until(func(): return int(c1.world.radius) == 300 and int(c2.world.radius) == 300, 5.0), "radio de prueba propagado")
+	srv.save_game()
+	check(FileAccess.file_exists("user://guardado.dat"), "guardado escrito")
+	print("RESULTADO: ", "OK" if fails == 0 else "FALLOS=%d" % fails)
+	for m in [c3, c2, c1, srv]:
+		m._stop_net()
+		m.queue_free()
+	for i in 5:
+		await process_frame
+	quit(fails)

@@ -1,0 +1,470 @@
+# © 2026 Byleem Codex.
+extends Node
+## Flujo principal: menu, solo/anfitrión/cliente, camara ortografica rotable, entrada y construccion.
+## Todo usa `multiplayer` del propio nodo, asi que se pueden instanciar varios Main en un mismo proceso (pruebas).
+
+const PORT := 7777
+const SAVE_PATH := "user://guardado.dat"
+const DIST := 300.0
+
+@export var show_menu := true
+@export var render_enabled := true
+
+var pack: PackDB
+var world: World
+var players: Node3D
+var spawner: MultiplayerSpawner
+var cam: Camera3D
+var hud: HUD
+var local_player: Player
+var cam_yaw := 0.0
+var cam_target := 0.0
+var zoom := 2
+var cam_y := 1.0
+var placing := ""
+var ghost: SpriteActor
+var ghost_tile := Vector2i.ZERO
+var ghost_ok := false
+var playing := false
+var is_host := false
+var my_name := "Viajero"
+var my_color := Color.WHITE
+var join_ip := ""
+var _tween: Tween
+var _auto_t := 0.0
+var _save_t := 0.0
+var _pending_load := {}
+var _info_t := 0.0
+
+func _ready() -> void:
+	pack = PackDB.get_instance()
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	_setup_input()
+	world = World.new()
+	world.name = "World"
+	add_child(world)
+	players = Node3D.new()
+	players.name = "Players"
+	add_child(players)
+	world.players_root = players
+	spawner = MultiplayerSpawner.new()
+	spawner.name = "Spawner"
+	add_child(spawner)
+	spawner.spawn_path = NodePath("../Players")
+	spawner.spawn_function = _spawn_player
+	players.child_entered_tree.connect(_on_player_added)
+	var env := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.09, 0.12, 0.16)
+	env.environment = e
+	add_child(env)
+	cam = Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.near = 1.0
+	cam.far = 1200.0
+	add_child(cam)
+	cam.current = render_enabled
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	hud = HUD.new()
+	layer.add_child(hud)
+	layer.visible = render_enabled
+	hud.solo_pressed.connect(_menu_solo)
+	hud.host_pressed.connect(_menu_host)
+	hud.join_pressed.connect(_menu_join)
+	hud.craft_pressed.connect(func(i): world.ask("srv_craft", [i]))
+	hud.build_pressed.connect(_begin_place)
+	hud.exit_pressed.connect(back_to_menu)
+	world.inventory_changed.connect(hud.set_inventory)
+	world.message.connect(hud.push_message)
+	world.join_done.connect(_on_join_done)
+	world.init_received.connect(_on_init)
+	hud.show_menu(show_menu)
+	if not render_enabled:
+		hud.visible = false
+	multiplayer.connected_to_server.connect(_on_connected)
+	multiplayer.connection_failed.connect(func(): hud.set_status("No se pudo conectar."); _stop_net())
+	multiplayer.server_disconnected.connect(func(): back_to_menu("Se perdió la conexión con el anfitrión."))
+	multiplayer.peer_disconnected.connect(_on_peer_left)
+	_apply_cmdline()
+
+func _setup_input() -> void:
+	var map := {"mov_adelante": [KEY_W, KEY_UP], "mov_atras": [KEY_S, KEY_DOWN], "mov_izq": [KEY_A, KEY_LEFT], "mov_der": [KEY_D, KEY_RIGHT],
+		"saltar": [KEY_SPACE], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "mejorar": [KEY_U], "panel": [KEY_C],
+		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "dbg_radio": [KEY_F3], "dbg_borde": [KEY_F4]}
+	for a in map:
+		if not InputMap.has_action(a):
+			InputMap.add_action(a)
+			for k in map[a]:
+				var ev := InputEventKey.new()
+				ev.physical_keycode = k
+				InputMap.action_add_event(a, ev)
+
+func _apply_cmdline() -> void:
+	var args := OS.get_cmdline_user_args()
+	var opts := {}
+	for a in args:
+		var kv: PackedStringArray = a.trim_prefix("--").split("=", true, 1)
+		opts[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	if opts.has("nombre"):
+		hud.name_edit.text = opts["nombre"]
+	if opts.has("semilla"):
+		hud.seed_edit.text = opts["semilla"]
+	if opts.has("ip"):
+		hud.ip_edit.text = opts["ip"]
+	if opts.has("radio"):
+		_cli_radius = float(opts["radio"])
+	if opts.has("solo"):
+		_menu_solo.call_deferred()
+	elif opts.has("anfitrion"):
+		_menu_host.call_deferred()
+	elif opts.has("unirse"):
+		_menu_join.call_deferred()
+	if opts.has("tp"):
+		var xz: PackedStringArray = opts["tp"].split(",")
+		_cli_tp = Vector2(float(xz[0]), float(xz[1]))
+
+var _cli_radius := -1.0
+var _cli_tp := Vector2(INF, INF)
+
+# ------------------------------------------------------------------ inicio de partidas
+static func seed_from_text(t: String) -> int:
+	t = t.strip_edges()
+	if t.is_valid_int():
+		return int(t)
+	return t.hash() & 0x7fffffff
+
+func _read_menu() -> void:
+	my_name = hud.name_edit.text.strip_edges()
+	if my_name == "":
+		my_name = "Viajero"
+	my_color = HUD.COLORS[hud.color_opt.get_item_text(hud.color_opt.selected)]
+
+func _menu_solo() -> void:
+	_read_menu()
+	start_solo(seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, hud.load_check.button_pressed)
+
+func _menu_host() -> void:
+	_read_menu()
+	host_game(PORT, seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, hud.load_check.button_pressed)
+
+func _menu_join() -> void:
+	_read_menu()
+	join_game(hud.ip_edit.text.strip_edges(), PORT, my_name, my_color)
+
+func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, load_saved: bool) -> void:
+	var diffs := {}
+	var t := 0.0
+	var saved := {}
+	if load_saved and FileAccess.file_exists(SAVE_PATH):
+		var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+		var d: Variant = f.get_var()
+		if d is Dictionary and d.get("version", 0) == 1:
+			p_seed = d["seed"]
+			p_radius = d["radius"]
+			diffs = d["diffs"]
+			t = d["time"]
+			saved = d["inv"]
+	world.saved_inv = saved
+	world.start(p_seed, p_radius, diffs, t)
+	my_name = pname
+	my_color = color
+	world.local_id = multiplayer.get_unique_id()
+	world.srv_join(pname, "#" + color.to_html(false))
+
+func start_solo(p_seed: int, p_radius: float, pname: String, color: Color, load_saved: bool = false) -> void:
+	_stop_net()
+	is_host = false
+	_begin_world(p_seed, p_radius, pname, color, load_saved)
+
+func host_game(port: int, p_seed: int, p_radius: float, pname: String, color: Color, load_saved: bool = false) -> Error:
+	_stop_net()
+	var peer := ENetMultiplayerPeer.new()
+	var err := peer.create_server(port, 3)
+	if err != OK:
+		hud.set_status("No se pudo abrir el puerto %d (¿ya está en uso?)." % port)
+		return err
+	multiplayer.multiplayer_peer = peer
+	is_host = true
+	_begin_world(p_seed, p_radius, pname, color, load_saved)
+	return OK
+
+func join_game(ip: String, port: int, pname: String, color: Color) -> Error:
+	_stop_net()
+	var peer := ENetMultiplayerPeer.new()
+	var err := peer.create_client(ip, port)
+	if err != OK:
+		hud.set_status("No se pudo crear el cliente.")
+		return err
+	multiplayer.multiplayer_peer = peer
+	my_name = pname
+	my_color = color
+	hud.set_status("Conectando a %s:%d ..." % [ip, port])
+	return OK
+
+func _stop_net() -> void:
+	if multiplayer.has_multiplayer_peer():
+		multiplayer.multiplayer_peer.close()
+	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+
+func back_to_menu(reason: String = "") -> void:
+	playing = false
+	_clear_players()
+	world.started = false
+	world._clear()
+	_stop_net()
+	cancel_place()
+	hud.show_menu(true)
+	hud.set_status(reason)
+
+func _clear_players() -> void:
+	for c in players.get_children():
+		c.free()
+	local_player = null
+
+func _on_connected() -> void:
+	world.local_id = multiplayer.get_unique_id()
+	world.ask("srv_join", [my_name, "#" + my_color.to_html(false)])
+
+func _on_init() -> void:
+	playing = true
+	hud.show_menu(false)
+
+func _on_join_done(id: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var n := players.get_child_count()
+	spawner.spawn({"id": id, "name": world.names[id], "tint": world.colors[id], "x": 0.5 + (n % 4) * 1.6, "z": 3.0})
+	if id == 1:
+		_on_init()
+
+func _spawn_player(data: Variant) -> Node:
+	return Player.make(data, world)
+
+func _on_player_added(n: Node) -> void:
+	var p := n as Player
+	if p == null:
+		return
+	if p.peer_id == multiplayer.get_unique_id():
+		local_player = p
+		p.died.connect(_on_died)
+		p.hurt.connect(func(a): world.message.emit("Caída: -%d de vida" % int(a)))
+		if _cli_tp.x != INF:
+			p.teleport.call_deferred(_cli_tp.x, _cli_tp.y)
+
+func _on_peer_left(id: int) -> void:
+	if multiplayer.is_server():
+		var p := players.get_node_or_null(str(id))
+		if p != null:
+			p.queue_free()
+		world.message.emit("%s se ha desconectado." % world.names.get(id, "Un jugador"))
+
+func _on_died() -> void:
+	var rp := world.respawn_point(multiplayer.get_unique_id())
+	world.message.emit("Has muerto. Reapareces en %s." % ("tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
+	local_player.respawn(rp.x, rp.y)
+
+# ------------------------------------------------------------------ construccion
+func _begin_place(type: String) -> void:
+	cancel_place()
+	placing = type
+	var def: Dictionary = World.BUILD[type]
+	ghost = SpriteActor.new()
+	add_child(ghost)
+	ghost.setup(pack.sprites[def["sprite"]], pack.px_per_m, Color(1, 1, 1, 0.6))
+	hud.push_message("Colocando %s: clic izquierdo para construir, Esc/clic derecho para cancelar" % def["label"])
+
+func cancel_place() -> void:
+	placing = ""
+	if ghost != null:
+		ghost.queue_free()
+		ghost = null
+
+func _update_ghost(dt: float) -> void:
+	if ghost == null or local_player == null:
+		return
+	var mp := get_viewport().get_mouse_position()
+	var hit := world.pick_ground(cam.project_ray_origin(mp), cam.project_ray_normal(mp), local_player.py)
+	if hit.is_empty():
+		ghost.visible = false
+		return
+	ghost.visible = true
+	ghost_tile = Vector2i(floori(hit[0]), floori(hit[1]))
+	var why := world.can_place(placing, ghost_tile)
+	var pp := Vector2(local_player.px, local_player.pz)
+	if why == "" and Vector2(ghost_tile.x + 0.5, ghost_tile.y + 0.5).distance_to(pp) > 10.0:
+		why = "Demasiado lejos"
+	ghost_ok = why == ""
+	var lv := world.wg.level(ghost_tile.x, ghost_tile.y)
+	ghost.position = Vector3(ghost_tile.x + 0.5 - world.origin_x, float(lv), ghost_tile.y + 0.5 - world.origin_z)
+	ghost.spr.modulate = Color(0.6, 1, 0.6, 0.65) if ghost_ok else Color(1, 0.4, 0.4, 0.65)
+	ghost.update(dt, cam_yaw)
+	hud.info_lbl.text = "" if ghost_ok else why
+
+# ------------------------------------------------------------------ entrada
+func _unhandled_input(ev: InputEvent) -> void:
+	if not playing:
+		return
+	if ev is InputEventMouseButton and ev.pressed:
+		match ev.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				zoom = mini(zoom + 1, 5)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				zoom = maxi(zoom - 1, 1)
+			MOUSE_BUTTON_RIGHT:
+				cancel_place()
+			MOUSE_BUTTON_LEFT:
+				_click(ev.position)
+	if ev.is_action_pressed("rot_izq"):
+		rotate_camera(-1)
+	elif ev.is_action_pressed("rot_der"):
+		rotate_camera(1)
+	elif ev.is_action_pressed("cancelar"):
+		cancel_place()
+	elif ev.is_action_pressed("panel"):
+		hud.craft_panel.visible = not hud.craft_panel.visible
+	elif ev.is_action_pressed("ayuda"):
+		hud.help_lbl.visible = not hud.help_lbl.visible
+	elif ev.is_action_pressed("guardar"):
+		save_game()
+	elif ev.is_action_pressed("dbg_radio") and multiplayer.is_server():
+		world.ask("srv_set_radius", [300.0 if world.radius > 1000.0 else 62500.0])
+	elif ev.is_action_pressed("dbg_borde") and local_player != null:
+		var d := world.wg.d0 - 12.0
+		local_player.teleport(d, 0.5)
+	elif ev.is_action_pressed("mejorar"):
+		var near := _nearest_bld()
+		if not near.is_empty():
+			world.ask("srv_upgrade", [near["tile"].x, near["tile"].y])
+	elif ev.is_action_pressed("accion"):
+		_act_nearest()
+
+## Gira la camara +-45 grados con una interpolacion corta. Los pasos de 90 dan el encuadre 3/4; los de 45, el isometrico.
+func rotate_camera(dir: int) -> void:
+	cam_target += dir * PI / 4.0
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(self, "cam_yaw", cam_target, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func _click(pos: Vector2) -> void:
+	if local_player == null:
+		return
+	if placing != "":
+		if ghost_ok:
+			world.ask("srv_place", [placing, ghost_tile.x, ghost_tile.y])
+		return
+	var best := {}
+	var bd := 90.0
+	for e in world.props_near(local_player.px, local_player.pz, 6.0):
+		var a: SpriteActor = e["actor"]
+		var sp := cam.unproject_position(a.global_position + Vector3(0, 0.8, 0))
+		var d := sp.distance_to(pos)
+		if d < bd:
+			bd = d
+			best = e
+	if not best.is_empty():
+		_act(best)
+
+func _act(e: Dictionary) -> void:
+	var t: Vector2i = e["tile"]
+	if e["type"] == "prop":
+		world.ask("srv_harvest", [t.x, t.y])
+	else:
+		world.ask("srv_interact", [t.x, t.y])
+
+func _nearest_bld() -> Dictionary:
+	if local_player == null:
+		return {}
+	for e in world.props_near(local_player.px, local_player.pz, 4.5):
+		if e["type"] == "bld":
+			return e
+	return {}
+
+func _act_nearest() -> void:
+	if local_player == null:
+		return
+	var list := world.props_near(local_player.px, local_player.pz, 3.5)
+	if not list.is_empty():
+		_act(list[0])
+
+func save_game() -> void:
+	if not multiplayer.is_server():
+		world.message.emit("Solo el anfitrión puede guardar.")
+		return
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	f.store_var(world.save_dict())
+	world.message.emit("Partida guardada.")
+
+# ------------------------------------------------------------------ bucle
+func _process(delta: float) -> void:
+	if not playing or local_player == null or not world.started:
+		return
+	world.cam_yaw = cam_yaw
+	world.update_streaming(local_player.dx, local_player.dz)
+	_update_camera(delta)
+	_update_ghost(delta)
+	hud.name_lbl.text = "%s%s" % [my_name, "  (anfitrión)" if is_host else ""]
+	hud.hp_bar.value = local_player.hp
+	if hud.game.visible:
+		_hud_info(delta)
+	# mantener el boton de accion pulsado repite el golpe
+	if (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
+		_auto_t += delta
+		if _auto_t > 0.35:
+			_auto_t = 0.0
+			if Input.is_action_pressed("accion"):
+				_act_nearest()
+			else:
+				_click(get_viewport().get_mouse_position())
+	else:
+		_auto_t = 0.3
+	_save_t += delta
+	if is_host and _save_t > 90.0:
+		_save_t = 0.0
+		save_game()
+	if _cli_radius > 0.0 and absf(world.radius - _cli_radius) > 1.0 and multiplayer.is_server():
+		world.ask("srv_set_radius", [_cli_radius])
+
+func _over_ui() -> bool:
+	var mp := get_viewport().get_mouse_position()
+	return hud.craft_panel.visible and hud.craft_panel.get_global_rect().has_point(mp)
+
+func _update_camera(delta: float) -> void:
+	var lp := local_player
+	cam_y += (lp.dy - cam_y) * minf(1.0, delta * 6.0)
+	var focus := Vector3(lp.position.x, cam_y + 0.9, lp.position.z)
+	var pitch := deg_to_rad(pack.pitch_deg)
+	var off := Vector3(sin(cam_yaw) * cos(pitch), sin(pitch), cos(cam_yaw) * cos(pitch)) * DIST
+	cam.look_at_from_position(focus + off, focus, Vector3.UP)
+	# 1 m = px_per_m px * zoom (entero): los pixeles de los sprites se mantienen nitidos
+	var h := float(get_viewport().get_visible_rect().size.y)
+	cam.size = h / (pack.px_per_m * zoom)
+
+func _hud_info(delta: float) -> void:
+	var lp := local_player
+	var d := sqrt(lp.px * lp.px + lp.pz * lp.pz)
+	hud.dbg_lbl.text = "FPS %d · pos %.0f, %.0f · alt %.1f m\nchunks %d · radio %d m · borde a %d m · F3 radio de prueba" % [
+		Engine.get_frames_per_second(), lp.px, lp.pz, lp.py, world.chunks.size(), int(world.radius), int(world.radius - d)]
+	if placing != "":
+		return
+	var info := ""
+	var near := world.props_near(lp.px, lp.pz, 3.5)
+	if not near.is_empty():
+		var e: Dictionary = near[0]
+		if e["type"] == "prop":
+			var h: Dictionary = World.HARV[e["kind"]]
+			info = "[Clic / F] recoger %s" % h["label"]
+			if h["need"] and int(world.my_inv.get("pico", 0)) == 0:
+				info += " (necesitas pico)"
+		else:
+			var b := world.get_bld(e["tile"])
+			var def: Dictionary = World.BUILD[b["type"]]
+			info = "%s · nivel %d" % [def["label"], b["level"]]
+			if def.has("prod"):
+				info += " · almacén %d/%d %s\n[F] recoger · [U] mejorar (%s)" % [int(b["stock"]), int(def["prod"]["cap"]) * b["level"],
+					World.ITEM_NAMES[def["prod"]["item"]].to_lower(), hud._cost_text(world.upgrade_cost(b)) if b["level"] < World.MAX_LEVEL else "máximo"]
+			elif b["type"] == "cofre":
+				info += "\n[F] guardar / sacar recursos"
+	hud.info_lbl.text = info
