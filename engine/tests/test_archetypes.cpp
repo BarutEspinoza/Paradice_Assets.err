@@ -43,6 +43,7 @@ static void walk(const Json& o, Fp& f) {
 int main() {
   // 1) defaults == assets/*.json de la referencia (orden de claves incluido)
   for (const std::string& n : archetype_names()) {
+    if (n == "persona") continue;   // arquetipo propio de C++ (sin referencia Python); ver test_persona
     Json want = read_json(std::string(PM_ASSETS_DIR) + "/" + n + ".json");
     Json got = archetype_build(n, Json::object());
     std::string where;

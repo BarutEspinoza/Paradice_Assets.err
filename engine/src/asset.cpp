@@ -130,6 +130,12 @@ static Part make_part(const Json& d, size_t idx, const Skeleton& sk, const std::
     p.radius = d.get("radius").num();
     p.half = std::max(half, 1e-4);
     p.bound = half + p.radius;
+  } else if (shape == "taper") {
+    p.kind = Shape::Taper;
+    p.r0 = d.get_num("radius", 0.05);
+    p.r1 = d.get_num("radius2", p.r0);
+    p.half = std::max(half, 1e-4);
+    p.bound = p.half + std::max(p.r0, p.r1);
   } else if (shape == "cylinder" || shape == "cone" || shape == "frustum") {
     double r0 = d.get_num("radius", 0.1);
     double r1 = d.get_num("radius2", shape != "cone" ? r0 : 0.0);

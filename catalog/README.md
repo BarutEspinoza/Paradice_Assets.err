@@ -421,3 +421,11 @@ Sin `--ids` ni `--categories` empaqueta todo el catálogo. Salida: `DIR/manifest
 dibuja la celda de modo que ese punto caiga en la posición del mundo. `size_m` = [ancho, fondo, alto] en reposo. Las animaciones de rotura (`stages`/`crack`,
 `shatter`, `fall`) van marcadas con `"break": true` y el sprite con `"breakable": true`. Los frames de entradas con rotura incluyen holgura para los trozos.
 Los biomas resuelven sus roles a ids de tile del paquete (`<bioma>.<rol>`).
+
+## Personajes (arquetipo `persona`)
+
+`persona` es el humano por defecto (el `humanoid` antiguo se conserva sin cambios). Cuerpo generativo con proporciones
+correlacionadas (edad, constitución, altura, estilización de cabeza; 1 u = 2,13 m, `meta.real_height_m` y `meta.units_per_m`
+en el asset), ropa por capas, peinados, sombreros, accesorios, objetos en mano y roles (`role`: aldeano, granjero, herrero,
+minero, guardia, mercader, aventurero, mago). Los parámetros de ropa valen `auto` = derivado de rol + `outfit_seed`.
+Demos en `catalog/out_demo/personajes_v2/`. Nueva primitiva `taper` (cono redondeado con `radius` y `radius2`).
