@@ -80,7 +80,7 @@ def main():
     for c in cats:
         run(cli, "catalog", "sheet", c, "--out", os.path.join(OUT, f"hoja_{c}.png"))
         run(cli, "catalog", "sheet", c, "--sizes", "16,32,64", "--out", os.path.join(OUT, f"tamanos_{c}.png"))
-    run(cli, "sizes", "humanoid,pig", "--out", os.path.join(OUT, "tamanos_humanoide_cerdo.png"))
+    run(cli, "sizes", "persona,pig", "--out", os.path.join(OUT, "tamanos_humanoide_cerdo.png"))
 
     ROW = 1   # down_right
     # árbol: viento suave vs ráfagas

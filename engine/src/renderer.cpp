@@ -61,6 +61,8 @@ double part_extent(const Part& p, const M3& Rw, const V3& d) {
       return (std::fabs(q0) * p.size[0] + std::fabs(q1) * p.size[1]) + std::fabs(q2) * p.size[2];
     case Shape::Capsule:
       return std::fabs(q1) * p.half + p.radius;
+    case Shape::Taper:
+      return std::fabs(q1) * p.half + std::max(p.r0, p.r1);
     case Shape::Frustum: {
       const double a0 = p.sx * q0, a2 = p.sz * q2;
       return std::fabs(q1) * p.half + std::max(p.r0, p.r1) * std::sqrt(a0 * a0 + a2 * a2);

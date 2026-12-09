@@ -6,7 +6,7 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const ARCHS = [
-    ['humanoid', 'Personaje'], ['pig', 'Cerdo'], ['dog', 'Perro'], ['cat', 'Gato'],
+    ['persona', 'Persona'], ['humanoid', 'Personaje (antiguo)'], ['pig', 'Cerdo'], ['dog', 'Perro'], ['cat', 'Gato'],
     ['tree', 'Árbol'], ['item', 'Objeto'], ['chair', 'Silla'],
   ];
   const DIR_ES = {
@@ -90,7 +90,7 @@
     }
     return out;
   }
-  const state = { archetype: 'humanoid', params: {}, seed: null, name: '' };
+  const state = { archetype: 'persona', params: {}, seed: null, name: '' };
   const memory = {}; // parámetros recordados por arquetipo al cambiar de tipo
   const prefs = Object.assign({ size: 32, view: 'rpg34', bg: 'checker', zoom: 0, grid: false, anim: 'idle', dir: 'down' }, (() => {
     try { return JSON.parse(localStorage.getItem(LS_PREFS)) || {}; } catch (e) { return {}; }

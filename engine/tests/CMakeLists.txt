@@ -38,6 +38,7 @@ pm_test(test_expr)
 pm_test(test_recipe)
 pm_test(test_golden_cpp)
 pm_test(test_tiles)
+pm_test(test_persona)
 
 # API C: se compila como C11 puro para verificar que la cabecera es válida en C
 add_executable(test_capi test_capi.c)

@@ -363,3 +363,11 @@ Para cargar el catálogo sin sistema de archivos (WebAssembly) y sin pasar rutas
 empaqueta como `{format:1, categories, recipes:[{source, category, data}], entries:[…]}` (`category` = carpeta del archivo
 dentro de `recipes/` o `entries/`) y se carga con `pm_catalog_load_json`. `creator/tools/bundle_catalog.js` lo genera para la
 web (`creator/dist/catalog-data.js`, lo hace `creator/build.sh`) y `desktop/src/catalog_bundle.cpp` lo lee de disco.
+
+## Personajes (arquetipo `persona`)
+
+`persona` es el humano por defecto (el `humanoid` antiguo se conserva sin cambios). Cuerpo generativo con proporciones
+correlacionadas (edad, constitución, altura, estilización de cabeza; 1 u = 2,13 m, `meta.real_height_m` y `meta.units_per_m`
+en el asset), ropa por capas, peinados, sombreros, accesorios, objetos en mano y roles (`role`: aldeano, granjero, herrero,
+minero, guardia, mercader, aventurero, mago). Los parámetros de ropa valen `auto` = derivado de rol + `outfit_seed`.
+Demos en `catalog/out_demo/personajes_v2/`. Nueva primitiva `taper` (cono redondeado con `radius` y `radius2`).
