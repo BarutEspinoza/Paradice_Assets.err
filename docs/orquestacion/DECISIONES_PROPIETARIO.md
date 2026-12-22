@@ -16,3 +16,4 @@
 | 2026-12-09 | Sandbox incremental en Godot con cámara giratoria tipo Don't Starve Together, multijugador, mundo generativo con límite (~1 000 000 px de radio), alturas, daño por caída y borde montañoso. | Boceto hecho en `sandbox/` (Godot 4.6). |
 | 2026-12-09 | Orquestar con el modelo más barato posible; no orquestar con Opus. | Choca con OBJETIVO.md («Opus orquesta»): pendiente de aclarar. |
 | 2026-12-22 | Auditoría E0 con ambas escalas (64 y 32 px). | Hecha: docs/orquestacion/e0/. |
+| 2026-12-22 | **Probar primero la base de 32 px**; si las entidades no se distinguen bien (los assets no son a mano), pasar a 64 px. | E1: prueba de legibilidad a 32 px en curso. |
