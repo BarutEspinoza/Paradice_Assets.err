@@ -1,0 +1,17 @@
+# Decisiones del propietario (pedidas directamente en el chat del generador)
+
+© 2026 Byleem Codex. Fechas en hora del chat.
+
+| Fecha | Decisión | Estado en el código |
+|---|---|---|
+| 2026-11 | Motor del generador en C++ portable (Web, APK, exe, Mac); la interfaz cambia por plataforma. | Hecho: `engine/` (pixmotor). |
+| 2026-11 | Personajes en 8 direcciones; toda animación en cualquier dirección. | Hecho. |
+| 2026-11 | Modos de dibujo A (2D + esqueleto) y B (siluetas a volumen), y opción C (creador con barras). | C hecho; A y B pendientes. |
+| 2026-11 | Generar en 16, 32 y 64 px sprites y tiles. | Hecho. |
+| 2026-12 | No compilar en GitHub sin su consentimiento; CI solo manual; entregar .zip para probar en Windows. | Workflows en `workflow_dispatch`. |
+| 2026-12-09 | Escala real: fijar la unidad de un píxel y sacar las proporciones de medidas reales (un camión no cabe en 32×32). | Hecho: modo `--scale real`, `catalog/escala_real.json`, auditoría 0 fuera de rango. |
+| 2026-12-09 | Árboles más chicos que la realidad para que todo salga en pantalla («jugar con las escalas»). | Hecho: escala de juego para naturaleza alta (árboles 3,5–6 m, máx. 9 m). |
+| 2026-12-09 | **Base del juego en 64 px** (personaje de 64 px ≈ 1,75 m → 32 px por metro, casilla 32 px = 1 m). Se le recomendó no subir a 96 px. | Hecho en el sandbox. |
+| 2026-12-09 | Personajes generativos con morfología humana (hombros, cintura, cabeza), ropa por semilla, conservar el estilo de los ojos. | Hecho: arquetipo `persona`. |
+| 2026-12-09 | Sandbox incremental en Godot con cámara giratoria tipo Don't Starve Together, multijugador, mundo generativo con límite (~1 000 000 px de radio), alturas, daño por caída y borde montañoso. | Boceto hecho en `sandbox/` (Godot 4.6). |
+| 2026-12-09 | Orquestar con el modelo más barato posible; no orquestar con Opus. | Choca con OBJETIVO.md («Opus orquesta»): pendiente de aclarar. |

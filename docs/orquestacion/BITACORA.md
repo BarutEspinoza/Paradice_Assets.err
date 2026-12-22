@@ -1,0 +1,2 @@
+- 2026-12-22 · reinicio · ORCHESTRATOR_X define objetivo y etapas con el propietario (escala real, 5.000+ elementos, vistas item y objeto, orientaciones, construcción modular, semillas con más opciones) · — · — · E0 auditoría de lo actual
+- 2026-12-22 · ORCHESTRATOR_24 recibe la orden de reinicio por etapas · copia de OBJETIVO/ETAPAS · detecta choques con decisiones directas del propietario (ver DECISIONES_PROPIETARIO.md) · E0 pendiente de confirmar escala
