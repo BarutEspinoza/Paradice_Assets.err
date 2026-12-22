@@ -1,0 +1,289 @@
+{
+  "entradas_auditadas": 1204,
+  "entradas_fuera_de_rango_motor": 0,
+  "referencia_persona": {
+    "64": {
+      "size_m": [
+        0.575,
+        0.477,
+        1.752
+      ],
+      "ppm": 32.0,
+      "bbox_px": [
+        20,
+        48
+      ]
+    },
+    "32": {
+      "size_m": [
+        0.575,
+        0.477,
+        1.752
+      ],
+      "ppm": 16.0,
+      "bbox_px": [
+        12,
+        24
+      ]
+    }
+  },
+  "clases_por_res": {
+    "64": {
+      "se_queda": 915,
+      "se_regenera": 188,
+      "se_rescata_la_idea": 101
+    },
+    "32": {
+      "se_queda": 906,
+      "se_regenera": 188,
+      "se_rescata_la_idea": 110
+    }
+  },
+  "motivos_por_res": {
+    "64": {
+      "ok": 915,
+      "legibilidad": 101,
+      "aspecto": 188
+    },
+    "32": {
+      "ok": 906,
+      "legibilidad": 110,
+      "aspecto": 188
+    }
+  },
+  "clases_por_categoria": {
+    "64": {
+      "armas": {
+        "se_queda": 72,
+        "se_regenera": 0,
+        "se_rescata_la_idea": 7
+      },
+      "arquetipos": {
+        "se_queda": 6,
+        "se_regenera": 0,
+        "se_rescata_la_idea": 1
+      },
+      "consumibles": {
+        "se_queda": 53,
+        "se_regenera": 16,
+        "se_rescata_la_idea": 32
+      },
+      "contenedores": {
+        "se_queda": 54,
+        "se_regenera": 9,
+        "se_rescata_la_idea": 1
+      },
+      "decoracion": {
+        "se_queda": 65,
+        "se_regenera": 9,
+        "se_rescata_la_idea": 0
+      },
+      "herramientas": {
+        "se_queda": 63,
+        "se_regenera": 0,
+        "se_rescata_la_idea": 7
+      },
+      "iluminacion": {
+        "se_queda": 35,
+        "se_regenera": 9,
+        "se_rescata_la_idea": 8
+      },
+      "materiales": {
+        "se_queda": 45,
+        "se_regenera": 17,
+        "se_rescata_la_idea": 21
+      },
+      "mobiliario": {
+        "se_queda": 116,
+        "se_regenera": 5,
+        "se_rescata_la_idea": 0
+      },
+      "naturaleza": {
+        "se_queda": 319,
+        "se_regenera": 108,
+        "se_rescata_la_idea": 3
+      },
+      "objetos": {
+        "se_queda": 39,
+        "se_regenera": 2,
+        "se_rescata_la_idea": 21
+      },
+      "vehiculos": {
+        "se_queda": 48,
+        "se_regenera": 13,
+        "se_rescata_la_idea": 0
+      }
+    },
+    "32": {
+      "armas": {
+        "se_queda": 71,
+        "se_regenera": 0,
+        "se_rescata_la_idea": 8
+      },
+      "arquetipos": {
+        "se_queda": 7,
+        "se_regenera": 0,
+        "se_rescata_la_idea": 0
+      },
+      "consumibles": {
+        "se_queda": 54,
+        "se_regenera": 11,
+        "se_rescata_la_idea": 36
+      },
+      "contenedores": {
+        "se_queda": 50,
+        "se_regenera": 13,
+        "se_rescata_la_idea": 1
+      },
+      "decoracion": {
+        "se_queda": 65,
+        "se_regenera": 9,
+        "se_rescata_la_idea": 0
+      },
+      "herramientas": {
+        "se_queda": 59,
+        "se_regenera": 4,
+        "se_rescata_la_idea": 7
+      },
+      "iluminacion": {
+        "se_queda": 32,
+        "se_regenera": 11,
+        "se_rescata_la_idea": 9
+      },
+      "materiales": {
+        "se_queda": 58,
+        "se_regenera": 3,
+        "se_rescata_la_idea": 22
+      },
+      "mobiliario": {
+        "se_queda": 114,
+        "se_regenera": 7,
+        "se_rescata_la_idea": 0
+      },
+      "naturaleza": {
+        "se_queda": 316,
+        "se_regenera": 107,
+        "se_rescata_la_idea": 7
+      },
+      "objetos": {
+        "se_queda": 40,
+        "se_regenera": 2,
+        "se_rescata_la_idea": 20
+      },
+      "vehiculos": {
+        "se_queda": 40,
+        "se_regenera": 21,
+        "se_rescata_la_idea": 0
+      }
+    }
+  },
+  "parametros": {
+    "alfa_umbral": 128,
+    "lado_minimo_px": {
+      "64": 6,
+      "32": 4
+    },
+    "opacos_minimos_res64": 30,
+    "tolerancia_aspecto": 0.35,
+    "proyeccion": "ancho = w*ppm; alto = (h*cos40 + fondo*sen40)*ppm",
+    "vista": "down (acimut 0), animacion idle, semilla por defecto"
+  },
+  "hojas": [
+    "hoja_armas_64_1.png",
+    "hoja_armas_64_2.png",
+    "hoja_armas_64_3.png",
+    "hoja_arquetipos_64.png",
+    "hoja_consumibles_64_1.png",
+    "hoja_consumibles_64_2.png",
+    "hoja_consumibles_64_3.png",
+    "hoja_consumibles_64_4.png",
+    "hoja_contenedores_64_1.png",
+    "hoja_contenedores_64_2.png",
+    "hoja_contenedores_64_3.png",
+    "hoja_decoracion_64_1.png",
+    "hoja_decoracion_64_2.png",
+    "hoja_decoracion_64_3.png",
+    "hoja_herramientas_64_1.png",
+    "hoja_herramientas_64_2.png",
+    "hoja_herramientas_64_3.png",
+    "hoja_iluminacion_64_1.png",
+    "hoja_iluminacion_64_2.png",
+    "hoja_materiales_64_1.png",
+    "hoja_materiales_64_2.png",
+    "hoja_materiales_64_3.png",
+    "hoja_mobiliario_64_1.png",
+    "hoja_mobiliario_64_2.png",
+    "hoja_mobiliario_64_3.png",
+    "hoja_mobiliario_64_4.png",
+    "hoja_mobiliario_64_5.png",
+    "hoja_naturaleza_64_1.png",
+    "hoja_naturaleza_64_2.png",
+    "hoja_naturaleza_64_3.png",
+    "hoja_naturaleza_64_4.png",
+    "hoja_naturaleza_64_5.png",
+    "hoja_naturaleza_64_6.png",
+    "hoja_naturaleza_64_7.png",
+    "hoja_naturaleza_64_8.png",
+    "hoja_naturaleza_64_9.png",
+    "hoja_naturaleza_64_10.png",
+    "hoja_naturaleza_64_11.png",
+    "hoja_naturaleza_64_12.png",
+    "hoja_naturaleza_64_13.png",
+    "hoja_naturaleza_64_14.png",
+    "hoja_naturaleza_64_15.png",
+    "hoja_objetos_64_1.png",
+    "hoja_objetos_64_2.png",
+    "hoja_objetos_64_3.png",
+    "hoja_vehiculos_64_1.png",
+    "hoja_vehiculos_64_2.png",
+    "hoja_vehiculos_64_3.png",
+    "hoja_armas_32_1.png",
+    "hoja_armas_32_2.png",
+    "hoja_armas_32_3.png",
+    "hoja_arquetipos_32.png",
+    "hoja_consumibles_32_1.png",
+    "hoja_consumibles_32_2.png",
+    "hoja_consumibles_32_3.png",
+    "hoja_consumibles_32_4.png",
+    "hoja_contenedores_32_1.png",
+    "hoja_contenedores_32_2.png",
+    "hoja_contenedores_32_3.png",
+    "hoja_decoracion_32_1.png",
+    "hoja_decoracion_32_2.png",
+    "hoja_decoracion_32_3.png",
+    "hoja_herramientas_32_1.png",
+    "hoja_herramientas_32_2.png",
+    "hoja_herramientas_32_3.png",
+    "hoja_iluminacion_32_1.png",
+    "hoja_iluminacion_32_2.png",
+    "hoja_materiales_32_1.png",
+    "hoja_materiales_32_2.png",
+    "hoja_materiales_32_3.png",
+    "hoja_mobiliario_32_1.png",
+    "hoja_mobiliario_32_2.png",
+    "hoja_mobiliario_32_3.png",
+    "hoja_mobiliario_32_4.png",
+    "hoja_mobiliario_32_5.png",
+    "hoja_naturaleza_32_1.png",
+    "hoja_naturaleza_32_2.png",
+    "hoja_naturaleza_32_3.png",
+    "hoja_naturaleza_32_4.png",
+    "hoja_naturaleza_32_5.png",
+    "hoja_naturaleza_32_6.png",
+    "hoja_naturaleza_32_7.png",
+    "hoja_naturaleza_32_8.png",
+    "hoja_naturaleza_32_9.png",
+    "hoja_naturaleza_32_10.png",
+    "hoja_naturaleza_32_11.png",
+    "hoja_naturaleza_32_12.png",
+    "hoja_naturaleza_32_13.png",
+    "hoja_naturaleza_32_14.png",
+    "hoja_naturaleza_32_15.png",
+    "hoja_objetos_32_1.png",
+    "hoja_objetos_32_2.png",
+    "hoja_objetos_32_3.png",
+    "hoja_vehiculos_32_1.png",
+    "hoja_vehiculos_32_2.png",
+    "hoja_vehiculos_32_3.png"
+  ]
+}
