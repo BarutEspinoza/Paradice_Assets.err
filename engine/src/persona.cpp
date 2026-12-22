@@ -2,6 +2,7 @@
 #include "persona.hpp"
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <map>
 #include <string>
 #include <vector>
@@ -121,6 +122,47 @@ Json ramp_json(const std::string& id) {
   return Json(id);   // rampa con nombre
 }
 
+// ------------------------------------------------------------------ contraste de valor (estilización de lectura)
+Rgb rgb_of(const Json& hex) {
+  const std::string s = hex.str();
+  const long v = std::strtol(s.c_str() + 1, nullptr, 16);
+  return Rgb{{(int)((v >> 16) & 255), (int)((v >> 8) & 255), (int)(v & 255)}};
+}
+double value_of(const Json& ramp) {   // luminosidad percibida (0..1) del tono base de una rampa
+  const Rgb c = rgb_of(ramp.items()[2]);
+  auto lin = [](int x) { return std::pow(x / 255.0, 2.2); };
+  return std::cbrt(0.2126 * lin(c.v[0]) + 0.7152 * lin(c.v[1]) + 0.0722 * lin(c.v[2]));
+}
+// Aclara u oscurece la rampa entera hasta que su tono base tenga la luminosidad 'target'.
+Json with_value(const Json& ramp, double target) {
+  Json cur = ramp;
+  for (int it = 0; it < 24; it++) {
+    const double v = value_of(cur);
+    if (std::fabs(v - target) < 0.025) break;
+    Json a = Json::array();
+    for (const Json& h : cur.items()) {
+      Rgb c = rgb_of(h);
+      for (int k = 0; k < 3; k++) {
+        const double x = v < target ? c.v[k] + (245 - c.v[k]) * 0.08 : c.v[k] * 0.92;
+        c.v[k] = (int)std::lround(clampd(x, 0, 255));
+      }
+      a.push(hex_string(c));
+    }
+    cur = a;
+  }
+  return cur;
+}
+// Separa 'ramp' de la referencia al menos 'gap' de luminosidad, hacia el lado donde ya estaba (o donde quepa).
+Json apart(const Json& ramp, double ref, double gap) {
+  if (!ramp.is_array() || ramp.items().size() < 3) return ramp;
+  const double v = value_of(ramp);
+  if (std::fabs(v - ref) >= gap) return ramp;
+  double t = v >= ref ? ref + gap : ref - gap;
+  if (t > 0.86) t = ref - gap;
+  if (t < 0.34) t = ref + gap;
+  return with_value(ramp, t);
+}
+
 // ------------------------------------------------------------------ esquema
 Json fparam(const char* id, const char* es, double mn, double mx, double st, double df, const char* group) {
   Json o = Json::object();
@@ -170,6 +212,9 @@ Json build_schema() {
   s.push(fparam("hand", "Tamaño de manos", 0.85, 1.25, 0.01, 1.0, "cuerpo"));
   s.push(fparam("foot", "Tamaño de pies", 0.85, 1.25, 0.01, 1.0, "cuerpo"));
   s.push(fparam("neck", "Largo del cuello", 0.7, 1.5, 0.01, 1.0, "cuerpo"));
+  // estilización de lectura: proporciones compactas para tamaños pequeños (la altura en metros no cambia)
+  s.push(eparam("lectura", "Estilización de lectura (tamaño pequeño)", "auto",
+                {{"auto", "Automática a 32 px o menos"}, {"si", "Siempre"}, {"no", "Nunca"}}, "cuerpo"));
   // cara
   {
     std::vector<Opt> sk;
@@ -686,6 +731,7 @@ Json persona_build(const Json& p) {
   const double neckf = P_num(p, "neck"), facew = P_num(p, "face_width"), eyesp = P_num(p, "eye_spacing");
   const double eyesz = P_num(p, "eye_size"), brows = P_num(p, "brows"), nosef = P_num(p, "nose");
   const std::string role = P_str(p, "role");
+  const bool ch = P_str(p, "lectura") == "si";   // proporciones compactas de lectura (32 px o menos)
 
   // ---- proporciones (metros)
   static const double ages[] = {4, 6, 8, 10, 12, 14, 16, 18};
@@ -698,39 +744,59 @@ Json persona_build(const Json& p) {
   const double adult_h = lerpd(1.62, 1.77, sex) * hgt;
   const double Ht = adult_h * growth * (1.0 - 0.035 * elder);
   const double R = Rreal * (1.0 - 0.5 * st);
-  const double Hh = Ht / R;
+  const double Hh = ch ? Ht / lerpd(2.8, 3.15, mat_t) : Ht / R;
   const double k = Ht / 1.75;
   const double kw = std::pow(k, 0.85);
   const double wb = 0.86 + 0.34 * build + 0.05 * belly;
   const double wm = 1.0 + 0.10 * muscle;
   const double y_hb = Ht - Hh;                                   // base de la cabeza (barbilla)
-  const double sy = y_hb - 0.50 * Hh * neckf;                    // articulación del hombro
-  const double lr = lerpd(0.575, 0.65, mat_t) * legf;
+  const double sy = y_hb - (ch ? 0.27 : 0.50 * neckf) * Hh;       // articulación del hombro
+  const double lr = (ch ? lerpd(0.47, 0.50, mat_t) : lerpd(0.575, 0.65, mat_t)) * legf;
   const double hip_y = lr * sy;
   const double T = sy - hip_y;
   const double waist_y = hip_y + 0.42 * T;
   const double cy_ = sy - 0.30 * T;
-  const double ah = 0.075 * std::sqrt(k);
-  const double legL = hip_y - ah;
-  const double L1 = 0.495 * legL, L2 = 0.505 * legL;
-  const double sh_x = lerpd(0.165, 0.195, sex) * shf * wm * kw;
-  const double ch_hw = lerpd(0.130, 0.158, sex) * wb * wm * kw;
-  const double ch_hz = lerpd(0.100, 0.112, sex) * (0.88 + 0.12 * wb) * kw * (1.0 + 0.05 * muscle);
-  const double wa_hw = lerpd(0.114, 0.140, sex) * std::pow(wb, 1.15) * kw * (1.0 + 0.06 * elder) * (1.0 + 0.10 * belly);
-  const double wa_hz = lerpd(0.086, 0.098, sex) * (0.85 + 0.15 * wb) * kw * (1.0 + 0.25 * belly);
-  const double hi_hw = lerpd(0.170, 0.156, sex) * wb * kw;
-  const double hi_hz = 0.108 * (0.88 + 0.12 * wb) * kw;
-  const double hx = hi_hw * 0.58;
-  const double lw = std::sqrt(wb) * kw;
-  const double thigh_r = lerpd(0.092, 0.084, sex) * lw * (1.0 + 0.07 * muscle);
-  const double knee_r = 0.056 * lw, calf_r = 0.059 * lw * (1.0 + 0.05 * muscle), ankle_r = 0.036 * std::sqrt(lw) * std::pow(k, 0.4);
-  const double lwa = std::sqrt(wb) * kw * (1.0 + 0.18 * muscle);
-  const double uar = lerpd(0.047, 0.053, sex) * lwa, elb_r = 0.040 * lwa, fa_r = 0.042 * lwa, wr_r = 0.028 * std::sqrt(lwa) * std::pow(k, 0.4);
-  const double armL = 0.44 * sy;
-  const double UA = 0.53 * armL, FA = 0.47 * armL;
-  const double hs = handf * std::pow(k, 0.7);
-  const double hand_c = 0.05 * hs;   // centro de la mano bajo la muñeca
-  const double neck_r = clampd(0.13 * Hh * (0.88 + 0.2 * sex), 0.03, 0.075) * (0.9 + 0.2 * muscle);
+  double ah = 0.075 * std::sqrt(k);
+  double legL = hip_y - ah;
+  double L1 = 0.495 * legL, L2 = 0.505 * legL;
+  double sh_x = lerpd(0.165, 0.195, sex) * shf * wm * kw;
+  double ch_hw = lerpd(0.130, 0.158, sex) * wb * wm * kw;
+  double ch_hz = lerpd(0.100, 0.112, sex) * (0.88 + 0.12 * wb) * kw * (1.0 + 0.05 * muscle);
+  double wa_hw = lerpd(0.114, 0.140, sex) * std::pow(wb, 1.15) * kw * (1.0 + 0.06 * elder) * (1.0 + 0.10 * belly);
+  double wa_hz = lerpd(0.086, 0.098, sex) * (0.85 + 0.15 * wb) * kw * (1.0 + 0.25 * belly);
+  double hi_hw = lerpd(0.170, 0.156, sex) * wb * kw;
+  double hi_hz = 0.108 * (0.88 + 0.12 * wb) * kw;
+  double hx = hi_hw * 0.58;
+  double lw = std::sqrt(wb) * kw;
+  double thigh_r = lerpd(0.092, 0.084, sex) * lw * (1.0 + 0.07 * muscle);
+  double knee_r = 0.056 * lw, calf_r = 0.059 * lw * (1.0 + 0.05 * muscle), ankle_r = 0.036 * std::sqrt(lw) * std::pow(k, 0.4);
+  double lwa = std::sqrt(wb) * kw * (1.0 + 0.18 * muscle);
+  double uar = lerpd(0.047, 0.053, sex) * lwa, elb_r = 0.040 * lwa, fa_r = 0.042 * lwa, wr_r = 0.028 * std::sqrt(lwa) * std::pow(k, 0.4);
+  double armL = 0.44 * sy;
+  double UA = 0.53 * armL, FA = 0.47 * armL;
+  double hs = handf * std::pow(k, 0.7);
+  double hand_c = 0.05 * hs;   // centro de la mano bajo la muñeca
+  double neck_r = clampd(0.13 * Hh * (0.88 + 0.2 * sex), 0.03, 0.075) * (0.9 + 0.2 * muscle);
+
+  if (ch) {   // miembros >= 2.5 px, hombros anchos, manos y pies grandes; la complexión sigue variando algo
+    const double cw = std::pow(k, 0.75), g = clampd(0.5 * (wb - 1.0), -0.05, 0.09);
+    sh_x = lerpd(0.245, 0.270, sex) * cw * (1.0 + g) * std::sqrt(shf);
+    ch_hw = lerpd(0.168, 0.188, sex) * cw * (1.0 + g);
+    ch_hz = 0.150 * cw * (1.0 + g);
+    wa_hw = lerpd(0.140, 0.168, sex) * cw * (1.0 + 2.0 * g + 0.15 * belly);
+    wa_hz = 0.135 * cw * (1.0 + g + 0.25 * belly);
+    hi_hw = lerpd(0.190, 0.178, sex) * cw * (1.0 + g);
+    hi_hz = 0.142 * cw * (1.0 + g);
+    hx = 0.112 * cw;
+    thigh_r = 0.090 * cw; knee_r = 0.084 * cw; calf_r = 0.084 * cw; ankle_r = 0.076 * cw;
+    uar = lerpd(0.079, 0.086, sex) * cw; elb_r = 0.075 * cw; fa_r = 0.075 * cw; wr_r = 0.070 * cw;
+    hs = 1.75 * cw;
+    hand_c = 0.040 * hs;
+    neck_r = 0.085 * cw;
+    ah = 0.095 * cw;
+    legL = hip_y - ah; L1 = 0.495 * legL; L2 = 0.505 * legL;
+    armL = 0.46 * sy; UA = 0.53 * armL; FA = 0.47 * armL;
+  }
 
   Builder B;
   B.mat("skin", P_str(p, "skin"));
@@ -746,6 +812,30 @@ Json persona_build(const Json& p) {
   B.mat("gold", "gold");
   B.mat("wood", "wood");
   B.mat("hair", P_str(p, "hair"));
+  if (ch) {
+    const bool skin_dark = P_str(p, "skin") == "skin_3";
+    const double sk = skin_dark ? 0.58 : 0.77;   // luminosidad aproximada de la piel
+    auto get = [&](const char* m) { return B.mats.get(m); };
+    const std::string hc = P_str(p, "hair");
+    if (hc != "hair_blond" && hc != "hair_white") {   // rubio y blanco conservan su color (es su rasgo)
+      const Json hair0 = get("hair");
+      if (hair0.is_array()) B.mats.set("hair", apart(hair0, sk, 0.24));
+      else {   // rampas de pelo con nombre
+        Json a = Json::array();
+        for (const Rgb& c : ramp_colors(hair0)) a.push(hex_string(c));
+        B.mats.set("hair", apart(a, sk, 0.24));
+      }
+    }
+    Json top = apart(get("shirt"), sk, 0.15);
+    if (value_of(top) < 0.45) top = with_value(top, 0.47);   // nada de ropa casi negra sobre la hierba
+    B.mats.set("shirt", top);
+    B.mats.set("jacket", top);
+    B.mats.set("shirt2", apart(get("shirt2"), value_of(top), 0.18));
+    Json pants = apart(get("pants"), value_of(top), 0.16);
+    if (value_of(pants) < 0.37) pants = with_value(pants, 0.38);
+    B.mats.set("pants", pants);
+    B.mats.set("shoes", with_value(get("shoes"), 0.30));
+  }
 
   // ---- esqueleto
   B.bone("root", "", 0, 0, 0);
@@ -768,7 +858,7 @@ Json persona_build(const Json& p) {
   const std::string hs_ = O.hair_style;
   const bool hair_tail = (hs_ == "ponytail" || hs_ == "pigtails" || hs_ == "braids");
   const double Cy = 0.32 * Hh;
-  const double rx = (0.355 + 0.06 * st) * Hh * facew, ry = 0.5 * Hh, rz = (0.40 + 0.05 * st) * Hh;
+  const double rx = (ch ? 0.455 : (0.355 + 0.06 * st) * facew) * Hh, ry = 0.5 * Hh, rz = (ch ? 0.43 : 0.40 + 0.05 * st) * Hh;
   double cape_len = 0;
   if (has_cape) {
     cape_len = O.cloak == "short" ? (sy - hip_y) * 1.05 : (sy - (hip_y - L1 * 0.85));
@@ -782,7 +872,8 @@ Json persona_build(const Json& p) {
   const bool shorts = O.bottom == "shorts" && !is_robe && !is_dress;
   Limb th{"", {0, 0.01, 0}, {0, -L1, 0}, {{0, thigh_r}, {1, knee_r}}};
   Limb sh{"", {0, 0, 0}, {0, -L2, 0}, {{0, knee_r}, {0.28, calf_r}, {1, ankle_r}}};
-  const double foot_w = 0.044 * std::pow(k, 0.8) * footf * (0.9 + 0.1 * wb), foot_len = footf * std::pow(k, 0.8);
+  const double foot_w = (ch ? 0.088 : 0.044 * footf * (0.9 + 0.1 * wb)) * std::pow(k, 0.8);
+  const double foot_len = (ch ? 1.3 : footf) * std::pow(k, 0.8);
   for (const SideD& sd : sides) {
     const std::string s = sd.s;
     th.bone = "thigh_" + s; sh.bone = "shin_" + s;
@@ -976,6 +1067,8 @@ Json persona_build(const Json& p) {
   }
   // objetos en la mano
   {
+    const double hr = ch ? 0.036 : 0.017, tk = ch ? 1.9 : 1.0;   // grosor de mangos y cabezas de herramienta
+    const double ox = ch ? -(fa_r + 0.050) : 0.0, oz = ch ? 0.050 : 0.0;   // fuera del brazo para que no lo tape
     const std::string hb = "forearm_r";
     const double gy = -FA - hand_c;   // centro de la mano
     if (O.held == "staff" || O.held == "spear" || O.held == "hoe") {
@@ -986,27 +1079,27 @@ Json persona_build(const Json& p) {
       // el brazo cuelga con la mano a y_h (absoluto); medimos el bastón en vertical respecto a la mano
       const double y_hand = sy - UA - FA - hand_c;
       const double up = ytop - y_hand, down = y_hand - 0.0;
-      B.taper("staff", hb, 0, gy - down * 0.98, 0.0, 0, gy + up, 0.0, 0.017, 0.015, "wood");
+      B.taper("staff", hb, ox, gy - down * 0.98, oz, ox, gy + up, oz, hr, hr, "wood");
       if (O.held == "staff") {
-        B.ell("orb", hb, 0, gy + up + 0.025, 0, 0.034, 0.038, 0.034, "gold");
-        B.taper("claw", hb, 0, gy + up - 0.05, 0, 0, gy + up, 0, 0.022, 0.012, "wood");
+        B.ell("orb", hb, ox, gy + up + 0.025, oz, tk * 0.034, tk * 0.038, tk * 0.034, "gold");
+        B.taper("claw", hb, ox, gy + up - 0.05, oz, ox, gy + up, oz, 0.022, 0.012, "wood");
       } else if (O.held == "spear") {
-        B.taper("spear_tip", hb, 0, gy + up - 0.01, 0, 0, gy + up + 0.17, 0, 0.026, 0.002, "metal");
-        B.taper("spear_band", hb, 0, gy + up - 0.04, 0, 0, gy + up - 0.01, 0, 0.02, 0.02, "trim");
+        B.taper("spear_tip", hb, ox, gy + up - 0.01, oz, ox, gy + up + 0.17, oz, tk * 0.026, 0.002, "metal");
+        B.taper("spear_band", hb, ox, gy + up - 0.04, oz, ox, gy + up - 0.01, oz, 0.02, 0.02, "trim");
       } else {
-        B.taper("hoe_blade", hb, 0, gy + up - 0.01, 0.0, 0, gy + up - 0.01, 0.14, 0.02, 0.02, "metal");
-        B.box("hoe_blade2", hb, 0, gy + up - 0.035, 0.145, 0.016, 0.040, 0.016, 0.006, "metal");
+        B.taper("hoe_blade", hb, ox, gy + up - 0.01, oz, ox, gy + up - 0.01, oz + 0.14, 0.02, 0.02, "metal");
+        B.box("hoe_blade2", hb, ox, gy + up - 0.035, oz + 0.145, tk * 0.016, tk * 0.040, tk * 0.016, 0.006, "metal");
       }
     } else if (O.held == "hammer") {
-      B.taper("handle", hb, 0, gy - 0.12, 0, 0, gy + 0.20, 0, 0.018, 0.016, "wood");
-      B.box("hammer_head", hb, 0, gy + 0.22, 0.0, 0.04, 0.05, 0.085, 0.01, "metal");
+      B.taper("handle", hb, ox, gy - 0.12, oz, ox, gy + 0.20, oz, hr, hr, "wood");
+      B.box("hammer_head", hb, ox, gy + 0.22, oz, (ch ? 1.45 : 1.0) * 0.04, (ch ? 1.3 : 1.0) * 0.05, (ch ? 1.3 : 1.0) * 0.085, 0.01, "metal");
     } else if (O.held == "pickaxe") {
-      B.taper("handle", hb, 0, gy - 0.18, 0, 0, gy + 0.30, 0, 0.018, 0.016, "wood");
-      B.taper("pick_l", hb, 0, gy + 0.31, 0.0, 0, gy + 0.27, 0.20, 0.022, 0.004, "metal");
-      B.taper("pick_r", hb, 0, gy + 0.31, 0.0, 0, gy + 0.27, -0.20, 0.022, 0.004, "metal");
+      B.taper("handle", hb, ox, gy - 0.18, oz, ox, gy + 0.30, oz, hr, hr, "wood");
+      B.taper("pick_l", hb, ox, gy + 0.31, oz, ox, gy + 0.27, oz + 0.20, tk * 0.022, 0.012, "metal");
+      B.taper("pick_r", hb, ox, gy + 0.31, oz, ox, gy + 0.27, oz + -0.20, tk * 0.022, 0.012, "metal");
     } else if (O.held == "torch") {
-      B.taper("handle", hb, 0, gy - 0.12, 0, 0, gy + 0.24, 0, 0.018, 0.022, "wood");
-      B.ell("flame", hb, 0, gy + 0.31, 0, 0.040, 0.06, 0.040, "gold");
+      B.taper("handle", hb, ox, gy - 0.12, oz, ox, gy + 0.24, oz, hr, hr, "wood");
+      B.ell("flame", hb, ox, gy + 0.31, oz, tk * 0.040, tk * 0.06, tk * 0.040, "gold");
     } else if (O.held == "sword") {
       B.taper("scabbard", "pelvis", hi_hw + 0.055, 0.0, -0.01, hi_hw + 0.06, -0.37, -0.20, 0.021, 0.017, "wood");
       B.box("hilt", "pelvis", hi_hw + 0.052, 0.045, 0.02, 0.014, 0.012, 0.045, 0.005, "gold", -25, 0, 0);
@@ -1018,11 +1111,18 @@ Json persona_build(const Json& p) {
   B.ell("head", "head", 0, Cy, 0.0, rx, ry, rz, "skin");
   // pómulos/mandíbula: ensancha ligeramente la parte baja de la cara según constitución
   B.ell("jaw", "head", 0, Cy - 0.46 * ry, 0.10 * rz, rx * (0.84 + 0.10 * sex), 0.50 * ry, rz * 0.86, "skin");
-  B.ell("ear", "head", rx * 0.96, Cy - 0.06 * ry, -0.06 * rz, 0.035 * Hh, 0.085 * Hh, 0.065 * Hh, "skin");
-  B.ell("ear", "head", -rx * 0.96, Cy - 0.06 * ry, -0.06 * rz, 0.035 * Hh, 0.085 * Hh, 0.065 * Hh, "skin");
-  if (nosef > 0.05) B.ell("nose", "head", 0, Cy - 0.22 * ry, rz * 0.95, 0.032 * Hh * (0.6 + 0.6 * nosef), 0.062 * Hh, 0.04 * Hh * (0.4 + 0.9 * nosef), "skin");
+  if (!ch) {
+    B.ell("ear", "head", rx * 0.96, Cy - 0.06 * ry, -0.06 * rz, 0.035 * Hh, 0.085 * Hh, 0.065 * Hh, "skin");
+    B.ell("ear", "head", -rx * 0.96, Cy - 0.06 * ry, -0.06 * rz, 0.035 * Hh, 0.085 * Hh, 0.065 * Hh, "skin");
+  }
+  if (!ch && nosef > 0.05) B.ell("nose", "head", 0, Cy - 0.22 * ry, rz * 0.95, 0.032 * Hh * (0.6 + 0.6 * nosef), 0.062 * Hh, 0.04 * Hh * (0.4 + 0.9 * nosef), "skin");
   // ojos: misma representación que humanoid (elipsoides oscuros de rampa 'eye', keep=true)
-  {
+  if (ch) {
+    // mismos ojos, a medida de píxel: 1 px de ancho x 2 de alto, centrados en píxel y con 2 px de separación (16 px/m)
+    const double ex = 1.5 / 16.0, ey = Cy - 0.20 * ry;
+    const double sf = std::sqrt(std::fmax(0.05, 1.0 - (ex / rx) * (ex / rx) - 0.04));
+    for (int sg : {1, -1}) B.ell(sg > 0 ? "eye_l" : "eye_r", "head", sg * ex, ey, rz * sf + 0.006, 0.040, 0.078, 0.048, "eye");
+  } else {
     const double ersc = eyesz * std::fmax(Hh, 0.38);
     const double erx = 0.088 * ersc, ery = 0.13 * ersc, erz = 0.09 * ersc;
     const double ex = 0.50 * rx * eyesp, ey = Cy - 0.08 * ry;
@@ -1057,7 +1157,7 @@ Json persona_build(const Json& p) {
       hair_cap(0.26, 0.12, 1.12, 0.88);
       for (int i = 0; i < 7; i++) {
         const double a = (double)i / 7.0 * 2.0 * kPi;
-        B.ell("curl", "head", std::cos(a) * rx * 0.95, Cy + 0.45 * ry + 0.18 * ry * std::sin(a * 2), std::sin(a) * rz * 0.9 - 0.1 * rz, 0.28 * rx, 0.24 * ry, 0.28 * rz, "hair");
+        B.ell("curl", "head", std::cos(a) * rx * 0.95, Cy + (ch ? 0.55 : 0.45) * ry + 0.18 * ry * std::sin(a * 2), std::sin(a) * rz * 0.9 - (ch ? 0.3 : 0.1) * rz, 0.28 * rx, 0.24 * ry, 0.28 * rz, "hair");
       }
       B.ell("curl", "head", 0, Cy + 1.0 * ry, -0.1 * rz, 0.4 * rx, 0.22 * ry, 0.4 * rz, "hair");
     } else {
@@ -1104,7 +1204,12 @@ Json persona_build(const Json& p) {
     }
   }
   // vello facial
-  if (O.facial != "none") {
+  if (ch && O.facial != "none") {
+    // barba por debajo de la línea de los ojos; el vello menor no se lee a este tamaño
+    if (O.facial == "beard" || O.facial == "long_beard")
+      B.ell("beard", "head", 0, Cy - 0.82 * ry, 0.30 * rz, rx * 0.80, 0.34 * ry, rz * 0.74, "hair");
+    if (O.facial == "long_beard") B.taper("beard_long", "head", 0, Cy - 0.9 * ry, rz * 0.66, 0, Cy - 1.5 * ry, rz * 0.82, 0.55 * rx, 0.20 * rx, "hair");
+  } else if (O.facial != "none") {
     const std::string& f = O.facial;
     if (f == "stubble") B.ell("stubble", "head", 0, Cy - 0.50 * ry, 0.08 * rz, rx * 0.90, 0.45 * ry, rz * 0.90, "hair");
     if (f == "mustache" || f == "goatee" || f == "beard" || f == "long_beard")
@@ -1119,7 +1224,32 @@ Json persona_build(const Json& p) {
     B.mat("hat2", O.c_trim);
     const std::string& h = O.hat;
     const double top_y = Cy + ry;
-    if (h == "cap") {
+    // sombreros de lectura: casquete alto y retrasado, el ala nunca tapa la línea de los ojos
+    auto dome = [&](const char* n, double r) { B.ell(n, "head", 0, Cy + 0.62 * ry, -0.12 * rz, rx * r, ry * 0.62, rz * r, "hat"); };
+    if (ch && h == "cap") {
+      dome("cap", 1.10);
+      B.box("visor", "head", 0, Cy + 0.60 * ry, rz * 0.92, rx * 0.66, 0.030, 0.09, 0.012, "hat");
+    } else if (ch && (h == "straw" || h == "wizard")) {
+      const double bt = h == "straw" ? 1.55 : 1.50;
+      B.frus("brim", "head", 0, Cy + 0.66 * ry, -0.20 * rz, 0, Cy + 0.80 * ry, -0.20 * rz, rx * bt, rx * (bt - 0.1), rz / rx, "hat");
+      if (h == "straw") {
+        B.ell("crown", "head", 0, top_y - 0.02 * ry, -0.16 * rz, rx * 0.92, ry * 0.46, rz * 0.92, "hat");
+        B.frus("band", "head", 0, Cy + 0.80 * ry, -0.16 * rz, 0, Cy + 0.98 * ry, -0.16 * rz, rx * 0.98, rx * 0.94, rz / rx, "hat2");
+      } else {
+        B.taper("cone", "head", 0, Cy + 0.75 * ry, -0.2 * rz, 0.2 * rx, Cy + 2.0 * ry, -0.4 * rz, rx * 0.95, 0.12 * rx, "hat");
+        B.taper("tip", "head", 0.2 * rx, Cy + 1.95 * ry, -0.4 * rz, 0.75 * rx, Cy + 2.15 * ry, -0.6 * rz, 0.16 * rx, 0.08 * rx, "hat");
+        B.frus("wband", "head", 0, Cy + 0.78 * ry, -0.2 * rz, 0, Cy + 1.04 * ry, -0.22 * rz, rx * 0.98, rx * 0.84, rz / rx, "hat2");
+      }
+    } else if (ch && h == "hood") {
+      B.ell("hood", "head", 0, Cy + 0.12 * ry, -0.34 * rz, rx * 1.22, ry * 1.08, rz * 1.02, "hat");
+      B.ell("hood_top", "head", 0, Cy + 0.60 * ry, -0.08 * rz, rx * 1.14, ry * 0.58, rz * 1.06, "hat");
+      B.ell("cowl", "spine", 0, Ys(sy + 0.02), -0.015, ch_hw * 1.0, 0.07, ch_hz * 1.05, "hat");
+    } else if (ch && (h == "helmet" || h == "miner")) {
+      dome("helmet", 1.14);
+      B.frus("helm_rim", "head", 0, Cy + 0.44 * ry, -0.10 * rz, 0, Cy + 0.60 * ry, -0.10 * rz, rx * 1.22, rx * 1.18, rz / rx, h == "helmet" ? "hat2" : "hat");
+      if (h == "helmet") B.ell("crest", "head", 0, top_y + 0.20 * ry, -0.1 * rz, 0.17 * rx, 0.24 * ry, 0.8 * rz, "hat2");
+      else B.ell("lamp", "head", 0, Cy + 0.80 * ry, rz * 0.92, 0.26 * rx, 0.22 * ry, 0.18 * rz, "gold");
+    } else if (h == "cap") {
       B.ell("cap", "head", 0, Cy + 0.30 * ry, -0.02 * rz, rx * 1.07, ry * 0.86, rz * 1.07, "hat");
       B.box("visor", "head", 0, Cy + 0.26 * ry, rz * 1.04, rx * 0.68, 0.012, 0.075 * Hh + 0.02, 0.006, "hat", 12, 0, 0);
     } else if (h == "straw") {
@@ -1175,6 +1305,14 @@ Json persona_build(const Json& p) {
   meta.set("real_height_m", rd(Ht));
   meta.set("units_per_m", kU);
   out.set("meta", meta);
+  if (P_str(p, "lectura") == "auto") {   // la sesión la usa a 32 px o menos
+    Json q = p;
+    q.set("lectura", "si");
+    Json v = Json::object();
+    v.set("archetype", "persona");
+    v.set("params", q);
+    out.set("reading_variant", v);
+  }
   Json an = Json::object();
   an.set("type", "biped"); an.set("pelvis", "pelvis"); an.set("chest", "spine"); an.set("head", "head");
   auto leg = [](const char* s) {
@@ -1189,7 +1327,12 @@ Json persona_build(const Json& p) {
     return l;
   };
   Json legs = Json::array(); legs.push(leg("l")); legs.push(leg("r"));
-  Json arms = Json::array(); arms.push(arm("l")); arms.push(arm("r"));
+  Json arms = Json::array(); arms.push(arm("l"));
+  {   // lectura: el brazo que lleva el bastón o la herramienta casi no se balancea (si no, el objeto gira por todo el cuerpo)
+    Json r = arm("r");
+    if (ch && O.held != "none" && O.held != "sword") r.set("swing", 0.2);
+    arms.push(r);
+  }
   an.set("legs", legs);
   an.set("arms", arms);
   an.set("build", rd(0.85 + 0.45 * build + 0.2 * belly + 0.1 * muscle));

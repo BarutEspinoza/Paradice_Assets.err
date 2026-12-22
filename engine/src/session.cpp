@@ -106,6 +106,13 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   preset = get_preset(o.preset);
   view = o.view.empty() ? preset.view : o.view;
   const int size = o.size ? o.size : preset.size;
+  // estilización de lectura: a tamaño pequeño el asset puede traer una variante más compacta (misma altura real)
+  const bool small = o.real_scale && o.px_per_m > 0 ? o.px_per_m <= 16.0 : size <= 32;
+  if (small && asset->data.has("reading_variant")) {
+    std::shared_ptr<Asset> v = build_asset(asset->data.get("reading_variant"));
+    v->real_scale = asset->real_scale;
+    asset = v;
+  }
   const int ndirs = o.ndirs ? o.ndirs : preset.dirs;
   RenderConfig cfg;
   cfg.size = size;

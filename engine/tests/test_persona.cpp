@@ -69,6 +69,22 @@ int main() {
     Json w = archetype_build("persona", ov);
     CHECK(build_asset(w)->parts.size() > 30);
   }
+  // ---- estilización de lectura: automática a 32 px o menos (misma altura real); a 64 no cambia
+  for (uint64_t seed : {1, 5}) {
+    std::shared_ptr<Asset> asset = asset_from_archetype("persona", true, seed, Json::object());
+    CHECK(asset->data.has("reading_variant"));
+    SessionOptions o;
+    o.preset = "paradice";
+    o.size = 64;
+    CHECK(Session(asset, true, seed, o).asset == asset);
+    o.size = 32;
+    Session small(asset, true, seed, o);
+    CHECK(small.asset != asset);
+    CHECK(small.asset->data.get("meta").get("real_height_m").num() == asset->data.get("meta").get("real_height_m").num());
+  }
+  Json never = Json::object();
+  never.set("lectura", "no");
+  CHECK(!asset_from_archetype("persona", true, 1, never)->data.has("reading_variant"));
   // ---- todos los clips x 8 direcciones (semillas variadas, 32 y 64 px)
   int total = 0;
   for (uint64_t seed : {1, 2, 3, 5, 8, 13, 21, 34}) {

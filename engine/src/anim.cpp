@@ -197,7 +197,7 @@ class Biped : public Animator {
     if (const Json* aj = c.find("arms"))
       for (size_t i = 0; i < aj->size(); i++) {
         const Json& a_ = aj->at(i);
-        arms_.push_back({skel_.require(a_.get("upper").str()), skel_.require(a_.get("lower").str()), a_.get("side").str()});
+        arms_.push_back({skel_.require(a_.get("upper").str()), skel_.require(a_.get("lower").str()), a_.get("side").str(), a_.get_num("swing", 1.0)});
       }
     if (const Json* cj = c.find("cloth"))
       for (size_t i = 0; i < cj->size(); i++) {
@@ -268,8 +268,8 @@ class Biped : public Animator {
       double ph = py_mod1(phi + opp->phase);
       double fwd = A * std::cos(2 * kPi * (ph - lag * 0.4));
       double bend = b0 + b1 * (0.5 + 0.5 * std::cos(2 * kPi * (ph - lag)));
-      p.r(a.upper, -fwd - (run ? 6.0 : 0.0), 0.0, (a.side == "l" ? 1 : -1) * (run ? 10 : 5));
-      p.r(a.lower, -bend);
+      p.r(a.upper, -(fwd + (run ? 6.0 : 0.0)) * a.swing, 0.0, (a.side == "l" ? 1 : -1) * (run ? 10 : 5));
+      p.r(a.lower, -bend * a.swing);
     }
     auto fk = skel_.fk(&p);
     for (const Leg& lg : legs_) {
@@ -306,7 +306,7 @@ class Biped : public Animator {
   }
 
  private:
-  struct Arm { int upper, lower; std::string side; };
+  struct Arm { int upper, lower; std::string side; double swing; };   // swing < 1: brazo que sujeta algo largo
   struct Cloth { int bone; double amp, lag; };
   std::vector<Cloth> cloth_;
   int pelvis_, chest_, head_;

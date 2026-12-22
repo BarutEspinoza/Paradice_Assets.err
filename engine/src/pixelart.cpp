@@ -70,7 +70,7 @@ Surface classify(const Material& m) {
 }
 }  // namespace
 
-void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line) {
+void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line, bool skin) {
   const size_t n = ramp.size();
   if (n == 1) {   // ojos, tinta, blanco: color plano
     for (int i = 0; i < 5; i++) out[i] = ramp[0];
@@ -81,7 +81,13 @@ void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line) {
   Lch deep = to_lch(at(0.0)), sh = to_lch(at(1.0 / 3)), base = to_lch(at(2.0 / 3)), lit = to_lch(at(1.0));
   // sombras: tono hacia frío, algo menos saturadas y nunca casi negras; luces: hacia cálido
   // tonos cálidos (piel, madera, tela ocre/roja) giran menos: un giro grande los vuelve magenta
-  const double warm = std::fabs(std::fmod(base.h - 45.0 + 540.0, 360.0) - 180.0) < 55 ? 0.35 : 1.0;
+  // la piel casi no gira de tono (girar hacia frío la enrojece) y sus sombras son claras y poco saturadas
+  const double warm = skin ? 0.0 : (std::fabs(std::fmod(base.h - 45.0 + 540.0, 360.0) - 180.0) < 55 ? 0.35 : 1.0);
+  if (skin) {
+    for (Lch* c : {&deep, &sh, &base, &lit}) { c->h = toward(c->h, 62.0, 12); c->C *= 0.88; }
+    deep.L += (base.L - deep.L) * 0.35;
+    sh.L += (base.L - sh.L) * 0.35;
+  }
   deep.h = toward(deep.h, kCool, 22 * warm); deep.C *= 0.90; deep.L = std::fmax(0.28, deep.L * 1.02);
   sh.h = toward(sh.h, kCool, 10 * warm); sh.C *= 0.96; sh.L = std::fmax(deep.L + 0.07, sh.L * 0.99);
   lit.h = toward(lit.h, kWarm, 7 * warm); lit.L = std::fmin(0.91, std::fmax(base.L + 0.07, lit.L));
@@ -112,7 +118,7 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
   auto st = std::make_shared<PixelStyle>();
   for (const Material& m : asset.materials) {
     PixelMat pm_;
-    pixel_ramp(m.ramp, pm_.c, pm_.line);
+    pixel_ramp(m.ramp, pm_.c, pm_.line, starts(m.ramp_name, "skin"));
     pm_.surface = classify(m);
     pm_.keep = m.keep;
     st->mats.push_back(pm_);

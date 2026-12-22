@@ -40,7 +40,7 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
 // Sombreado de un frame ya trazado (sc tiene depth/mat/pid/lam de cast con supermuestreo cam.ss).
 void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w, Scratch& sc, uint8_t* rgba,
                      OutlineMode outline, const std::vector<signed char>* mshift);
-void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line);
+void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line, bool skin = false);
 // Píxeles opacos sin ningún vecino (8) del mismo color (ruido suelto); 'opaque' recibe el total de opacos.
 int count_orphan_pixels(const uint8_t* rgba, int w, int h, int* opaque);
 
