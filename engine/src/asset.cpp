@@ -183,6 +183,7 @@ Asset::Asset(const Json& d) : data(d) {
     const Json* ramp = &spec;
     if (spec.is_object()) ramp = &spec.get("ramp");
     mt.ramp = ramp_colors(*ramp);
+    if (ramp->is_string()) mt.ramp_name = ramp->str();
     if (weather.age > 0) {   // envejecido: desaturación hacia un neutro cálido (los escalones de la rampa se conservan)
       const double k = 0.6 * weather.age;
       for (Rgb& c : mt.ramp) {

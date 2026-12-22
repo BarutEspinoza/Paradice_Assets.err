@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include "pixelart.hpp"
 
 namespace pm {
 
@@ -187,6 +188,7 @@ Renderer::Renderer(std::shared_ptr<const Asset> asset, const RenderConfig& cfg)
     if (mats[i].has_outline)
       for (int k = 0; k < 3; k++) outlines_[i * 3 + (size_t)k] = mats[i].outline.v[k];
   }
+  if (cfg_.pixel) pixel_ = build_pixel_style(*asset_, cfg_.ppu, cfg_.size > 16);
 }
 
 Camera Renderer::camera(double azimuth_deg, double pitch_deg) const {
@@ -200,6 +202,11 @@ std::vector<uint32_t> Renderer::allowed_colors() const {
   s.push_back(pack(cfg_.outline_color.v[0], cfg_.outline_color.v[1], cfg_.outline_color.v[2], 255));
   s.push_back(pack(cfg_.shadow_core[0], cfg_.shadow_core[1], cfg_.shadow_core[2], cfg_.shadow_core[3]));
   s.push_back(pack(cfg_.shadow_edge[0], cfg_.shadow_edge[1], cfg_.shadow_edge[2], cfg_.shadow_edge[3]));
+  if (pixel_)
+    for (const PixelMat& m : pixel_->mats) {
+      for (const Rgb& c : m.c) s.push_back(pack(c.v[0], c.v[1], c.v[2], 255));
+      s.push_back(pack(m.line.v[0], m.line.v[1], m.line.v[2], 255));
+    }
   s.push_back(0);
   std::sort(s.begin(), s.end());
   s.erase(std::unique(s.begin(), s.end()), s.end());
@@ -264,8 +271,7 @@ static uint8_t weather_flags(const Weather& W, size_t k, const V3& pl, const V3&
 }
 
 // ---------------------------------------------------------------- ray casting
-static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, const V3& light_w, Scratch& sc) {
-  (void)sc_in;
+void cast_parts(const Asset& asset, const std::vector<Part>& parts, const Camera& cam, const V3& light_w, Scratch& sc) {
   const int S = cam.ss;
   const int W = cam.w * S, H = cam.h * S;
   const size_t n = (size_t)W * (size_t)H;
@@ -275,8 +281,8 @@ static void cast(const Asset& asset, const Scratch& sc_in, const Camera& cam, co
   sc.lam.assign(n, 0.0f);
   const V3 dT = v3(cam.d[0] * kT0, cam.d[1] * kT0, cam.d[2] * kT0);
   const Weather& wx = asset.weather;
-  for (size_t k = 0; k < asset.parts.size(); k++) {
-    const Part& part = asset.parts[k];
+  for (size_t k = 0; k < parts.size(); k++) {
+    const Part& part = parts[k];
     const M3& R = sc.pw[k].R;
     const V3& t = sc.pw[k].t;
     double cx, cy;
@@ -646,11 +652,16 @@ void Renderer::render(const Pose& pose, double azimuth_deg, Scratch& sc, uint8_t
     }
   }
   V3 lw = cam.light_world(cfg_.light);
-  cast(asset, sc, cam, lw, sc);
+  if (pixel_) {
+    cast_parts(asset, pixel_->parts, cam, lw, sc);
+    shade_pixel_art(*pixel_, cam, lw, sc, rgba, cfg_.outline, pose.mshift.empty() ? nullptr : &pose.mshift);
+  } else {
+  cast_parts(asset, asset.parts, cam, lw, sc);
   downsample(sc, cfg_.ss, h, w, nbands_, keep_, cfg_.coverage);
   cleanup(sc, h, w, keep_, cfg_.size <= 16);
   render_rgba(sc, h, w, colors_, outlines_, cfg_.outline, cfg_.outline_color, cfg_.inner_outline, cfg_.inner_thr, rgba,
               pose.mshift.empty() ? nullptr : &pose.mshift);
+  }
   }
   if (want_shadow) {
     std::vector<uint8_t> lay;

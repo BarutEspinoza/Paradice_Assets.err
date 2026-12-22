@@ -39,7 +39,10 @@ struct RenderConfig {
   bool fit_bounds = false;       // true: ppu y pivote encajan la caja proyectada del modelo (iconos)
   bool has_roll = false;         // false: roll = asset.icon_roll en modo bounds, 0 si no
   double roll = 0.0;             // giro de cámara alrededor del eje de visión (grados)
+  bool pixel = false;            // estilo "pixel" (pixelart.cpp); false = toon de siempre
 };
+
+struct PixelStyle;
 
 struct Camera {
   double az = 0, pitch = 0;
@@ -94,6 +97,7 @@ class Renderer {
   std::vector<unsigned char> keep_;
   std::vector<uint8_t> colors_;     // nmat*4*3
   std::vector<int> outlines_;       // nmat*3, -1 = sin contorno
+  std::shared_ptr<const PixelStyle> pixel_;   // solo con cfg.pixel
 };
 
 // Semiextensión conservadora de una parte (orientada con Rw) a lo largo de la dirección unitaria d.

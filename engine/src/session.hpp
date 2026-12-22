@@ -67,6 +67,7 @@ struct SessionOptions {
   double anchor[2] = {0, 0};
   bool has_light = false;
   double light[3] = {-0.5, 0.7, 0.55};
+  bool pixel = false;                // "style": "pixel"
   int jobs = 1;                      // hilos para render_all (solo si PIXMOTOR_THREADS)
 };
 

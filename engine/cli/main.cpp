@@ -79,7 +79,7 @@ void usage() {
       "Opciones de render/preview/variants:\n"
       "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default|icon  --icon  --roll DEG  --seed S\n"
       "  --anim a,b|all  --frames ANIM=N (repetible)  --param K=V (repetible)  --mirror  --jobs N  --ss N\n"
-      "  --outline selective|global|none  --no-shadow  --transition-frames N  --yaw-offset DEG\n"
+      "  --style toon|pixel  --outline selective|global|none  --no-shadow  --transition-frames N  --yaw-offset DEG\n"
       "  --ppu F  --fill F  --anchor X,Y  --name NOMBRE  --no-tres  --res-path res://  --contact");
 }
 
@@ -201,6 +201,8 @@ SessionOptions session_options(const Args& a) {
   if (has(a, "--res")) o.size = (int)to_long(opt(a, "--res"), "--res");
   if (opt(a, "--scale") == "real") o.real_scale = true;
   else if (has(a, "--scale") && opt(a, "--scale") != "fit") die("--scale: real|fit");
+  if (opt(a, "--style") == "pixel") o.pixel = true;
+  else if (has(a, "--style") && opt(a, "--style") != "toon") die("--style: toon|pixel");
   if (has(a, "--px-per-m")) o.px_per_m = to_double(opt(a, "--px-per-m"), "--px-per-m");
   std::string anim = opt(a, "--anim", "all");
   std::string cur;

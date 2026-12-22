@@ -96,6 +96,7 @@ struct Part {
 
 struct Material {
   std::string name;
+  std::string ramp_name;     // nombre de la rampa ("" si es una lista de colores); lo usa el estilo pixel
   std::vector<Rgb> ramp;
   bool keep = false;
   bool has_outline = false;

@@ -1,0 +1,565 @@
+// © 2026 Byleem Codex.
+#include "pixelart.hpp"
+#include <algorithm>
+#include <cmath>
+#include <cstring>
+#include "primitives.hpp"
+
+namespace pm {
+
+// ---------------------------------------------------------------- color (OKLab / OKLCh)
+namespace {
+struct Lch { double L, C, h; };
+
+double to_lin(int v) {
+  const double c = v / 255.0;
+  return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
+}
+int to_srgb(double c) {
+  c = std::fmin(1.0, std::fmax(0.0, c));
+  const double s = c <= 0.0031308 ? 12.92 * c : 1.055 * std::pow(c, 1.0 / 2.4) - 0.055;
+  return (int)std::lround(s * 255.0);
+}
+Lch to_lch(const Rgb& c) {
+  const double r = to_lin(c.v[0]), g = to_lin(c.v[1]), b = to_lin(c.v[2]);
+  const double l = std::cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const double m = std::cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const double s = std::cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const double L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+  const double a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const double bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  return {L, std::hypot(a, bb), std::atan2(bb, a) / kDegToRad};
+}
+Rgb from_lch(const Lch& x) {
+  const double a = x.C * std::cos(x.h * kDegToRad), b = x.C * std::sin(x.h * kDegToRad);
+  double l = x.L + 0.3963377774 * a + 0.2158037573 * b;
+  double m = x.L - 0.1055613458 * a - 0.0638541728 * b;
+  double s = x.L - 0.0894841775 * a - 1.2914855480 * b;
+  l = l * l * l; m = m * m * m; s = s * s * s;
+  return Rgb{{to_srgb(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+              to_srgb(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+              to_srgb(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)}};
+}
+// gira el tono h hacia 'target' como mucho 'deg' grados (por el camino corto)
+double toward(double h, double target, double deg) {
+  double d = std::fmod(target - h + 540.0, 360.0) - 180.0;
+  return h + std::fmax(-deg, std::fmin(deg, d));
+}
+constexpr double kCool = 280.0;   // azul violáceo
+constexpr double kWarm = 100.0;   // amarillo
+
+double h01(int x, int y, int z, uint32_t s) {
+  uint32_t h = s * 374761393u + (uint32_t)x * 668265263u + (uint32_t)y * 2246822519u + (uint32_t)z * 3266489917u;
+  h = (h ^ (h >> 13)) * 1274126177u;
+  h ^= h >> 16;
+  return (double)h / 4294967295.0;
+}
+int ifloor(double v) { return (int)std::floor(v); }
+
+bool starts(const std::string& s, const char* p) { return s.compare(0, std::strlen(p), p) == 0; }
+
+Surface classify(const Material& m) {
+  const std::string &r = m.ramp_name, &n = m.name;
+  const bool leafy_name = n == "m_0" || n == "m_1" || n == "leaf" || n == "leaf2" || n == "pad0" || n == "pad1";
+  if (starts(r, "leaf_") || r == "moss" || n == "__moss") return Surface::Foliage;
+  if (r == "stone" || n == "stone" || n == "stone2" || n == "rock") return Surface::Rock;
+  if (n == "bark" || n == "trunk" || r == "bark") return Surface::Bark;
+  if (leafy_name && (r.empty() || starts(r, "cloth_") || starts(r, "pig_"))) return Surface::Foliage;
+  if (starts(r, "wood")) return Surface::Wood;
+  return Surface::Plain;
+}
+}  // namespace
+
+void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line) {
+  const size_t n = ramp.size();
+  if (n == 1) {   // ojos, tinta, blanco: color plano
+    for (int i = 0; i < 5; i++) out[i] = ramp[0];
+    line = ramp[0];
+    return;
+  }
+  auto at = [&](double t) { return ramp[(size_t)std::lround(t * (double)(n - 1))]; };
+  Lch deep = to_lch(at(0.0)), sh = to_lch(at(1.0 / 3)), base = to_lch(at(2.0 / 3)), lit = to_lch(at(1.0));
+  // sombras: tono hacia frío, algo menos saturadas y nunca casi negras; luces: hacia cálido
+  // tonos cálidos (piel, madera, tela ocre/roja) giran menos: un giro grande los vuelve magenta
+  const double warm = std::fabs(std::fmod(base.h - 45.0 + 540.0, 360.0) - 180.0) < 55 ? 0.35 : 1.0;
+  deep.h = toward(deep.h, kCool, 22 * warm); deep.C *= 0.90; deep.L = std::fmax(0.28, deep.L * 1.02);
+  sh.h = toward(sh.h, kCool, 10 * warm); sh.C *= 0.96; sh.L = std::fmax(deep.L + 0.07, sh.L * 0.99);
+  lit.h = toward(lit.h, kWarm, 7 * warm); lit.L = std::fmin(0.91, std::fmax(base.L + 0.07, lit.L));
+  Lch hi = lit;
+  hi.h = toward(hi.h, kWarm, 9 * warm); hi.L = std::fmin(0.95, lit.L + 0.075); hi.C *= 0.93;
+  out[0] = from_lch(deep); out[1] = from_lch(sh); out[2] = from_lch(base); out[3] = from_lch(lit); out[4] = from_lch(hi);
+  Lch ln = deep;
+  ln.L = std::fmax(0.17, deep.L - 0.10); ln.h = toward(ln.h, kCool, 8 * warm); ln.C *= 0.85;
+  line = from_lch(ln);
+}
+
+// ---------------------------------------------------------------- estilo (precálculo por asset)
+static double part_surface_area_px(const Part& p, double ppu) {
+  switch (p.kind) {
+    case Shape::Ellipsoid: {
+      const double a = p.size[0] * ppu, b = p.size[1] * ppu, c = p.size[2] * ppu;
+      const double q = 1.6;
+      return 4.0 * 3.14159265358979 * std::pow((std::pow(a * b, q) + std::pow(a * c, q) + std::pow(b * c, q)) / 3.0, 1.0 / q);
+    }
+    case Shape::Frustum:
+      return 3.14159265358979 * (p.r0 + p.r1) * ppu * std::hypot(2 * p.half, p.r0 - p.r1) * ppu * (p.sx + p.sz) / 2;
+    case Shape::Capsule: return 6.2831853 * p.radius * ppu * (2 * p.half + 2 * p.radius) * ppu;
+    default: return 0;
+  }
+}
+
+std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double ppu, bool stamps) {
+  auto st = std::make_shared<PixelStyle>();
+  for (const Material& m : asset.materials) {
+    PixelMat pm_;
+    pixel_ramp(m.ramp, pm_.c, pm_.line);
+    pm_.surface = classify(m);
+    pm_.keep = m.keep;
+    st->mats.push_back(pm_);
+  }
+  st->parts = asset.parts;
+  if (!stamps) return st;
+  uint32_t seed = 977u;
+  for (size_t k = 0; k < st->parts.size(); k++) {
+    Part& p = st->parts[k];
+    if (st->mats[(size_t)p.mat].surface != Surface::Foliage) continue;
+    if (p.kind == Shape::Box || p.kind == Shape::Taper) continue;
+    // grosor visible de la parte en píxeles
+    double thin, thick;
+    if (p.kind == Shape::Ellipsoid) {
+      thin = std::min(p.size[0], std::min(p.size[1], p.size[2])) * ppu;
+      thick = std::max(p.size[0], std::max(p.size[1], p.size[2])) * ppu;
+    } else if (p.kind == Shape::Capsule) {
+      thin = p.radius * ppu; thick = (p.half + p.radius) * ppu;
+    } else {
+      thin = std::max(p.r0, p.r1) * ppu; thick = std::max(thin, p.half * ppu);
+    }
+    Stamp kind;
+    double spacing;
+    if (p.kind == Shape::Frustum && p.r1 < 0.5 * p.r0 && thin >= 5) { kind = Stamp::Needle; spacing = 5.0; }
+    else if (p.kind == Shape::Capsule && thick > 2.5 * thin && thin < 6) {
+      if (std::fabs(p.R.m[1][1]) < 0.7) continue;   // solo colgantes (sauce); los raquis de palma se quedan limpios
+      kind = Stamp::Strand; spacing = 3.8;
+    }
+    else if (p.kind == Shape::Ellipsoid && thick > 2.2 * thin) {
+      const bool hanging = p.size[1] > 2.2 * std::max(p.size[0], p.size[2]) && thin >= 2.0;
+      if (!hanging) continue;   // hojas alargadas (palma): se detallan por píxel
+      kind = Stamp::Strand; spacing = 3.8;
+    }
+    else if (thin >= 9) { kind = Stamp::Leaf; spacing = 5.0; }
+    else if (thin >= 3.2) { kind = Stamp::LeafSmall; spacing = 3.6; }
+    else continue;
+    int count = (int)std::lround(part_surface_area_px(p, ppu) / (spacing * spacing));
+    count = std::min(std::max(count, 6), 900);
+    const double inset = 0.93;
+    std::vector<V3> clumps;   // direcciones unitarias de los manojos grandes (~13 px)
+    if (p.kind == Shape::Ellipsoid) {
+      const int nc = (int)std::lround(part_surface_area_px(p, ppu) / (13.0 * 13.0));
+      if (nc >= 4)
+        for (int i = 0; i < nc; i++) {
+          const double y = 1 - 2 * (i + 0.5) / nc, r = std::sqrt(std::fmax(0.0, 1 - y * y));
+          const double ang = i * 2.399963229728653 + 6.28 * h01(i, (int)k, 7, seed);
+          clumps.push_back(v3(r * std::cos(ang), y, r * std::sin(ang)));
+        }
+    }
+    const int8_t part_bias = kind == Stamp::Strand && (k & 1) ? -1 : 0;
+    for (int i = 0; i < count; i++) {
+      LeafAnchor a;
+      a.part = (int)k;
+      a.stamp = kind;
+      const double j0 = h01(i, (int)k, 0, seed), j1 = h01(i, (int)k, 1, seed), j2 = h01(i, (int)k, 2, seed);
+      a.var = (uint8_t)(j2 * 250);
+      a.bias = part_bias;
+      const double ang = i * 2.399963229728653 + (j0 - 0.5) * 0.7;
+      const double u = (i + 0.15 + 0.7 * j1) / count;
+      if (p.kind == Shape::Ellipsoid) {
+        const double y = 1 - 2 * u, r = std::sqrt(std::fmax(0.0, 1 - y * y));
+        const V3 s = v3(r * std::cos(ang), y, r * std::sin(ang));
+        const double in = inset + 0.10 * (j2 - 0.5);
+        a.p = v3(s[0] * p.size[0] * in, s[1] * p.size[1] * in, s[2] * p.size[2] * in);
+        a.n = v3(s[0] / p.size[0], s[1] / p.size[1], s[2] / p.size[2]);
+        double bd = -2;
+        for (const V3& c : clumps) {
+          const double d = dot(c, s);
+          if (d > bd) { bd = d; a.cl = v3(c[0] * p.size[0] * in, c[1] * p.size[1] * in, c[2] * p.size[2] * in); a.has_cl = true; }
+        }
+      } else if (p.kind == Shape::Capsule) {
+        const double y = (1 - 2 * u) * (p.half + 0.5 * p.radius);
+        a.n = v3(std::cos(ang), 0.15, std::sin(ang));
+        a.p = v3(a.n[0] * p.radius * 0.8, y, a.n[2] * p.radius * 0.8);
+      } else {
+        const double t = 1 - std::sqrt(1 - u * 0.97);   // más anclas donde el cono es ancho (abajo)
+        const double rad = p.r0 + (p.r1 - p.r0) * t;
+        a.p = v3(std::cos(ang) * rad * p.sx * inset, -p.half + 2 * p.half * t, std::sin(ang) * rad * p.sz * inset);
+        a.n = v3(std::cos(ang) / p.sx, (p.r0 - p.r1) / (2 * p.half), std::sin(ang) / p.sz);
+        a.bias = (int8_t)(t < 0.13 ? 1 : (t > 0.46 ? -2 : (t > 0.28 ? -1 : 0)));   // borde del piso claro, bajo el piso siguiente oscuro
+      }
+      const double nn = std::fmax(norm(a.n), 1e-12);
+      a.n = v3(a.n[0] / nn, a.n[1] / nn, a.n[2] / nn);
+      st->anchors.push_back(a);
+    }
+    // núcleo encogido: la silueta la dibujan los racimos
+    const double s = kind == Stamp::Strand ? 0.55 : 0.84;
+    if (p.kind == Shape::Ellipsoid) for (int c = 0; c < 3; c++) p.size[c] *= s;
+    else if (p.kind == Shape::Capsule) p.radius *= s;
+    else { p.r0 *= s; p.r1 *= s; }
+  }
+  return st;
+}
+
+// ---------------------------------------------------------------- sellos (dibujados a mano)
+// H = +2 niveles, l = +1, m = base, d = -1, x = -2, . = transparente
+static const char* const kLeaf[3][6] = {
+  {"..ll...", ".lHHlm.", "lHllmmm", "lmmmmmd", ".dmmdd.", "..dd..."},
+  {"...ll..", ".llHHm.", "llHlmmm", ".mmmmmd", "..dmmdd", "...d..."},
+  {".ll....", "lHHll..", "lHlmmm.", ".mmmmmd", ".dmmddd", "..ddd.."}};
+static const char* const kLeafSmall[3][4] = {
+  {".lH..", "lHmm.", "mmmdd", ".ddd."},
+  {"..ll.", ".lHmd", "lmmdd", ".dd.."},
+  {".ll..", "lHlm.", ".mmmd", "..dd."}};
+static const char* const kNeedle[3][5] = {
+  {"...l...", "..lHm..", ".lHmmd.", "lm.md.d", "d..d..d"},
+  {"..ll...", ".lHHm..", "lHmmmd.", "m.md.dd", "..d...."},
+  {"...l...", "..lHl..", ".llmmd.", ".m.md.d", "d...d.."}};
+static const char* const kStrand[2][7] = {
+  {"lH", "lm", ".l", "lm", "md", ".m", ".d"},
+  {".l", "lH", "lm", "m.", "lm", "md", "d."}};
+
+struct StampDef { const char* const* rows; int w, h; };
+static StampDef stamp_def(Stamp s, int var) {
+  switch (s) {
+    case Stamp::Leaf: return {kLeaf[var % 3], 7, 6};
+    case Stamp::LeafSmall: return {kLeafSmall[var % 3], 5, 4};
+    case Stamp::Needle: return {kNeedle[var % 3], 7, 5};
+    default: return {kStrand[var % 2], 2, 7};
+  }
+}
+
+// ---------------------------------------------------------------- sombreado
+namespace {
+struct Px { int16_t m = -1; int8_t l = 0; int16_t p = -1; double d = kInf; };
+int level_of(double l) { return l < 0.06 ? 0 : (l < 0.30 ? 1 : (l < 0.66 ? 2 : (l < 0.93 ? 3 : 4))); }
+int clamp_level(int l) { return l < 0 ? 0 : (l > 4 ? 4 : l); }
+}  // namespace
+
+void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w, Scratch& sc, uint8_t* rgba,
+                     OutlineMode outline, const std::vector<signed char>* mshift) {
+  const int w = cam.w, h = cam.h, S = cam.ss, W = w * S;
+  const size_t n = (size_t)w * (size_t)h;
+  const int nmat = (int)st.mats.size();
+  std::vector<Px> px(n);
+  std::vector<int> score((size_t)nmat);
+  const double ppu = cam.ppu;
+  const V3 dT = v3(cam.d[0] * 8.0, cam.d[1] * 8.0, cam.d[2] * 8.0);
+  // 1) reducción: material mayoritario, luz media y detalle de superficie en el espacio local de la parte
+  for (int y = 0; y < h; y++)
+    for (int x = 0; x < w; x++) {
+      std::fill(score.begin(), score.end(), 0);
+      for (int sy = 0; sy < S; sy++)
+        for (int sx = 0; sx < S; sx++) {
+          const int m = sc.mat[(size_t)(y * S + sy) * W + (size_t)(x * S + sx)];
+          if (m >= 0) score[(size_t)m]++;
+        }
+      int M = -1, best = 0;
+      for (int m = 0; m < nmat; m++) {
+        const int v = score[(size_t)m] * (st.mats[(size_t)m].keep ? 2 : 1);
+        if (v > best) { best = v; M = m; }
+      }
+      if (M < 0 || best * 2 < S * S) continue;
+      double sum = 0, dmin = kInf;
+      int cnt = 0, part = -1, bx = 0, by = 0;
+      for (int sy = 0; sy < S; sy++)
+        for (int sx = 0; sx < S; sx++) {
+          const size_t i = (size_t)(y * S + sy) * W + (size_t)(x * S + sx);
+          if (sc.mat[i] != M) continue;
+          sum += sc.lam[i]; cnt++;
+          if (sc.depth[i] < dmin) { dmin = sc.depth[i]; part = sc.pid[i]; bx = sx; by = sy; }
+        }
+      Px& q = px[(size_t)y * w + x];
+      q.m = (int16_t)M; q.d = dmin; q.p = (int16_t)part;
+      double lam = sum / cnt;
+      int add = 0;
+      const Surface sf = st.mats[(size_t)M].surface;
+      if (part >= 0 && sf != Surface::Plain) {
+        const Part& pt = st.parts[(size_t)part];
+        const Scratch::PartW& pw = sc.pw[(size_t)part];
+        const double gx = ((x + (bx + 0.5) / S) - cam.ax) / ppu, gy = (cam.ay - (y + (by + 0.5) / S)) / ppu;
+        V3 o;
+        for (int c = 0; c < 3; c++) o[c] = gx * cam.right[c] + gy * cam.up[c] - dT[c] + dmin * cam.d[c] - pw.t[c];
+        const V3 pl = pw.gen ? mulv(pw.Li, o) : vmul(o, pw.R);   // punto en píxeles locales
+        const double X = pl[0] * ppu, Y = pl[1] * ppu, Z = pl[2] * ppu;
+        const uint32_t sd = 4001u + (uint32_t)part;
+        if (sf == Surface::Bark) {
+          const double r = std::max(pt.radius, std::max(pt.r0, pt.r1)) * ppu;
+          const double u = std::atan2(pl[2], pl[0]) * std::max(r, 2.0) / 2.2;
+          const int cu = ifloor(u);
+          const int cv = ifloor((Y + 9.0 * h01(cu, 0, 0, sd)) / 6.0);
+          const double k = h01(cu, cv, 1, sd);
+          if (k < 0.34) add = -1;
+          else if (k > 0.80) add = 1;
+          if (h01(cu, ifloor(Y / 2.0), 2, sd) < 0.05) add = -2;   // nudos
+        } else if (sf == Surface::Wood) {
+          // veta: líneas a lo largo del eje mayor, cada ~4 px en el eje transversal
+          int major = 1;
+          if (pt.kind == Shape::Box) major = pt.size[0] >= pt.size[1] && pt.size[0] >= pt.size[2] ? 0 : (pt.size[1] >= pt.size[2] ? 1 : 2);
+          const double along = major == 0 ? X : (major == 1 ? Y : Z);
+          const double cross = major == 0 ? Y + Z : (major == 1 ? X + Z : X + Y);
+          const double row = cross / 4.0 + 0.35 * h01(ifloor(along / 7.0), 0, 0, sd);
+          const int cr = ifloor(row);
+          if (row - cr < 0.27 && h01(cr, ifloor(along / 5.0), 1, sd) < 0.55) add = -1;
+        } else if (sf == Surface::Rock) {
+          // facetas: celdas de Voronoi 3D con una normal inclinada por celda
+          const double cell = std::max(5.5, std::min(11.0, pt.bound * ppu * 0.65));
+          const double cx = X / cell, cy = Y / cell, cz = Z / cell;
+          double f1 = 1e9, f2 = 1e9;
+          int ix = 0, iy = 0, iz = 0;
+          for (int a = -1; a <= 1; a++)
+            for (int b = -1; b <= 1; b++)
+              for (int c = -1; c <= 1; c++) {
+                const int ex = ifloor(cx) + a, ey = ifloor(cy) + b, ez = ifloor(cz) + c;
+                const double dx = ex + h01(ex, ey, ez, sd) - cx, dy = ey + h01(ex, ey, ez, sd + 1) - cy, dz = ez + h01(ex, ey, ez, sd + 2) - cz;
+                const double d2 = std::sqrt(dx * dx + dy * dy + dz * dz);
+                if (d2 < f1) { f2 = f1; f1 = d2; ix = ex; iy = ey; iz = ez; }
+                else if (d2 < f2) f2 = d2;
+              }
+          const double tilt = h01(ix, iy, iz, sd + 5);
+          lam += (tilt - 0.5) * 0.42;
+          if ((f2 - f1) * cell < 0.9 && h01(ix, iy, iz, sd + 9) < 0.45) add = tilt < 0.55 ? -1 : 1;   // grieta / arista
+          const double sp = h01(ifloor(X / 2.0), ifloor(Y), ifloor(Z / 2.0), sd + 11);
+          if (sp < 0.02) add -= 1;
+          else if (sp > 0.985) add += 1;
+        } else if (sf == Surface::Foliage) {
+          if (pt.kind == Shape::Ellipsoid && std::max(pt.size[0], std::max(pt.size[1], pt.size[2])) >
+                                                 3.0 * std::min(pt.size[0], std::min(pt.size[1], pt.size[2]))) {
+            // hoja alargada (palma): nervio central claro y folíolos en espiga
+            int major = pt.size[0] >= pt.size[1] && pt.size[0] >= pt.size[2] ? 0 : (pt.size[1] >= pt.size[2] ? 1 : 2);
+            const double along = major == 0 ? X : (major == 1 ? Y : Z);
+            const double cross = major == 0 ? (pt.size[1] > pt.size[2] ? Y : Z) : (major == 1 ? (pt.size[0] > pt.size[2] ? X : Z) : (pt.size[0] > pt.size[1] ? X : Y));
+            if (std::fabs(cross) < 0.7) add = 1;
+            else {
+              const int leaflet = ifloor((along - std::fabs(cross) * 1.3) / 5.0);
+              const double f = (along - std::fabs(cross) * 1.3) / 5.0 - leaflet;
+              if (f < 0.22) add = -2;                              // hendidura entre folíolos
+              else if (cross < 0) add = -1;                        // mitad en sombra
+              else if (h01(leaflet, 0, 0, sd) < 0.3) add = 1;
+            }
+          } else {
+            add = -1;   // núcleo interior de la copa: oscuro, entre racimos
+          }
+        }
+      }
+      int lv = clamp_level(level_of(lam) + add);
+      if (sf == Surface::Foliage) lv = std::min(lv, 3);
+      q.l = (int8_t)lv;
+    }
+  // 2) racimos de hojas: proyectar anclas, ordenar de atrás hacia delante y sellar
+  if (!st.anchors.empty()) {
+    V3 center = v3(0, 0, 0);
+    double nc = 0, ylo = 1e30, yhi = -1e30;
+    for (size_t k = 0; k < st.parts.size(); k++) {
+      if (st.mats[(size_t)st.parts[k].mat].surface != Surface::Foliage) continue;
+      center = center + sc.pw[k].t;
+      nc += 1;
+      ylo = std::min(ylo, sc.pw[k].t[1] - st.parts[k].bound);
+      yhi = std::max(yhi, sc.pw[k].t[1] + st.parts[k].bound);
+    }
+    if (nc > 0) center = v3(center[0] / nc, center[1] / nc, center[2] / nc);
+    struct Proj { double depth; int sx, sy, level; const LeafAnchor* a; };
+    std::vector<Proj> vis;
+    vis.reserve(st.anchors.size());
+    for (const LeafAnchor& a : st.anchors) {
+      const Scratch::PartW& pw = sc.pw[(size_t)a.part];
+      const V3 wp = mulv(pw.R, a.p) + pw.t;
+      V3 nw = pw.gen ? vmul(a.n, pw.Li) : mulv(pw.R, a.n);
+      double nn = std::fmax(norm(nw), 1e-12);
+      nw = v3(nw[0] / nn, nw[1] / nn, nw[2] / nn);
+      if (-dot(nw, cam.d) < -0.12) continue;
+      double sx, sy;
+      cam.project(wp, sx, sy);
+      V3 g = wp - center;
+      nn = std::fmax(norm(g), 1e-12);
+      const double wn = a.stamp == Stamp::Needle ? 0.85 : 0.35;   // coníferas: cada piso se ilumina por sí mismo
+      V3 nm = v3(wn * nw[0] + (1 - wn) * g[0] / nn, wn * nw[1] + (1 - wn) * g[1] / nn, wn * nw[2] + (1 - wn) * g[2] / nn);
+      nn = std::fmax(norm(nm), 1e-12);
+      double lam = dot(nm, light_w) / nn;
+      if (a.has_cl) {   // cada manojo: arriba-izquierda iluminado, abajo-derecha en sombra
+        const V3 dv = wp - (mulv(pw.R, a.cl) + pw.t);
+        const double dn = norm(dv);
+        const double rel = dn > 1e-9 ? dot(dv, light_w) / dn : 1.0;
+        lam = 0.70 * lam + 0.38 * rel * std::fmin(1.0, dn * ppu / 4.0);
+      }
+      int lv = lam < -0.05 ? 0 : (lam < 0.42 ? 1 : (lam < 0.80 ? 2 : 3));
+      if (yhi > ylo && (wp[1] - ylo) / (yhi - ylo) < 0.22) lv -= 1;
+      if (a.stamp == Stamp::Needle) lv = std::min(lv, 2);   // coníferas: el brillo lo marca el borde de cada piso
+      lv += a.bias;
+      if (a.stamp != Stamp::Needle && (a.var % 13) == 0) lv -= 1;
+      const double depth = dot(v3(wp[0] + dT[0], wp[1] + dT[1], wp[2] + dT[2]), cam.d);
+      vis.push_back({depth, (int)std::floor(sx), (int)std::floor(sy), std::min(std::max(lv, 0), 3), &a});
+    }
+    std::stable_sort(vis.begin(), vis.end(), [](const Proj& a, const Proj& b) { return a.depth > b.depth; });
+    const std::vector<Px> solid = px;   // profundidades del núcleo (oclusión)
+    for (const Proj& v : vis) {
+      const StampDef sd = stamp_def(v.a->stamp, v.a->var);
+      const int mat = st.parts[(size_t)v.a->part].mat;
+      const bool flip = (v.a->var & 8) != 0 && v.a->stamp == Stamp::Needle;
+      for (int j = 0; j < sd.h; j++)
+        for (int i = 0; i < sd.w; i++) {
+          const char ch = sd.rows[j][flip ? sd.w - 1 - i : i];
+          if (ch == '.') continue;
+          const int x = v.sx - sd.w / 2 + i, y = v.sy - sd.h / 2 + j;
+          if (x < 0 || y < 0 || x >= w || y >= h) continue;
+          const Px& base = solid[(size_t)y * w + x];
+          if (base.m >= 0) {
+            const bool fol = st.mats[(size_t)base.m].surface == Surface::Foliage;
+            if (base.d < v.depth - (fol ? 0.10 : 0.015)) continue;
+          }
+          const int off = ch == 'H' ? 2 : (ch == 'l' ? 1 : (ch == 'd' ? -1 : (ch == 'x' ? -2 : 0)));
+          Px& q = px[(size_t)y * w + x];
+          q.m = (int16_t)mat;
+          q.l = (int8_t)clamp_level(v.level + off - (v.level == 0 && off > 1 ? 1 : 0));
+          q.p = (int16_t)v.a->part;
+          q.d = v.depth;
+        }
+    }
+  }
+  auto at = [&](const std::vector<Px>& a, int y, int x) -> const Px* {
+    return (x < 0 || y < 0 || x >= w || y >= h) ? nullptr : &a[(size_t)y * w + x];
+  };
+  auto solid_surface = [&](int m) { return st.mats[(size_t)m].surface != Surface::Foliage; };
+  // 3) oclusión de contacto (algo más cercano arriba/izquierda) y luz de filo en aristas iluminadas
+  {
+    const std::vector<Px> src = px;
+    for (int y = 0; y < h; y++)
+      for (int x = 0; x < w; x++) {
+        Px& q = px[(size_t)y * w + x];
+        if (q.m < 0 || !solid_surface(q.m) || st.mats[(size_t)q.m].keep) continue;
+        const Px *up = at(src, y - 1, x), *lf = at(src, y, x - 1), *up2 = at(src, y - 2, x);
+        auto occ = [&](const Px* o) { return o && o->m >= 0 && o->p != q.p && q.d - o->d > 0.035; };
+        if (occ(up) || occ(lf) || occ(up2)) q.l = (int8_t)clamp_level(q.l - 1);
+        else if ((!up || up->m < 0) && q.l >= 1 && q.l < 4) q.l = (int8_t)(q.l + 1);
+      }
+  }
+  // 4) limpieza: agujeros de 1 px y píxeles huérfanos (sin vecino 8 igual)
+  for (int pass = 0; pass < 3; pass++) {
+    const std::vector<Px> src = px;
+    for (int y = 0; y < h; y++)
+      for (int x = 0; x < w; x++) {
+        Px& q = px[(size_t)y * w + x];
+        static const int N8[8][2] = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {-1, -1}, {-1, 1}, {1, -1}, {1, 1}};
+        int opaque4 = 0;
+        bool same = false;
+        for (int k = 0; k < 8; k++) {
+          const Px* o = at(src, y + N8[k][0], x + N8[k][1]);
+          if (!o || o->m < 0) continue;
+          if (k < 4) opaque4++;
+          if (o->m == q.m && o->l == q.l) same = true;
+        }
+        const bool hole = q.m < 0 && opaque4 >= 3;
+        const bool orphan = q.m >= 0 && !same && !st.mats[(size_t)q.m].keep && opaque4 > 0;
+        if (!hole && !orphan) continue;
+        // color más frecuente entre los 4 vecinos opacos
+        const Px* bo = nullptr;
+        int bc = 0;
+        for (int k = 0; k < 4; k++) {
+          const Px* o = at(src, y + N8[k][0], x + N8[k][1]);
+          if (!o || o->m < 0) continue;
+          int c = 0;
+          for (int k2 = 0; k2 < 4; k2++) {
+            const Px* o2 = at(src, y + N8[k2][0], x + N8[k2][1]);
+            if (o2 && o2->m == o->m && o2->l == o->l) c++;
+          }
+          if (c > bc) { bc = c; bo = o; }
+        }
+        if (bo) q = *bo;
+      }
+  }
+  // 5) color + contorno selectivo coloreado
+  std::memset(rgba, 0, n * 4);
+  auto put = [&](size_t i, const Rgb& c) {
+    for (int k = 0; k < 3; k++) rgba[i * 4 + (size_t)k] = (uint8_t)c.v[k];
+    rgba[i * 4 + 3] = 255;
+  };
+  for (int y = 0; y < h; y++)
+    for (int x = 0; x < w; x++) {
+      const size_t i = (size_t)y * w + x;
+      const Px& q = px[i];
+      if (q.m < 0) continue;
+      int l = q.l;
+      if (mshift && (size_t)q.m < mshift->size()) l += (*mshift)[(size_t)q.m];
+      put(i, st.mats[(size_t)q.m].c[clamp_level(l)]);
+      // línea interior donde una parte sólida pasa por delante de otra
+      if (outline != OutlineMode::None && solid_surface(q.m) && !st.mats[(size_t)q.m].keep) {
+        static const int N4[4][2] = {{1, 0}, {0, 1}, {0, -1}, {-1, 0}};
+        for (const auto& d : N4) {
+          const Px* o = at(px, y + d[0], x + d[1]);
+          if (o && o->m >= 0 && o->p != q.p && q.d - o->d > 0.09) { put(i, st.mats[(size_t)q.m].c[0]); break; }
+        }
+      }
+    }
+  if (outline != OutlineMode::None) for (int y = 0; y < h; y++)
+    for (int x = 0; x < w; x++) {
+      const size_t i = (size_t)y * w + x;
+      if (px[i].m >= 0) continue;
+      const Px *up = at(px, y - 1, x), *lf = at(px, y, x - 1), *rt = at(px, y, x + 1), *dn = at(px, y + 1, x);
+      // vecino relleno arriba o a la izquierda -> este contorno está en el lado en sombra
+      const Px* from = nullptr;
+      bool shade = false;
+      if (up && up->m >= 0) { from = up; shade = true; }
+      else if (lf && lf->m >= 0) { from = lf; shade = true; }
+      else if (rt && rt->m >= 0) from = rt;
+      else if (dn && dn->m >= 0) from = dn;
+      if (!from) continue;
+      const PixelMat& pm_ = st.mats[(size_t)from->m];
+      if (shade) put(i, pm_.line);
+      else if (pm_.surface == Surface::Foliage) put(i, pm_.c[0]);
+      else put(i, pm_.c[from->l >= 3 ? 1 : 0]);
+    }
+  // 6) píxeles sueltos que dejan los contornos y las líneas: toman el color más repetido de sus 4 vecinos
+  auto same = [&](size_t a, size_t b) { return std::memcmp(rgba + a * 4, rgba + b * 4, 4) == 0; };
+  for (int pass = 0; pass < 3; pass++)
+    for (int y = 0; y < h; y++)
+      for (int x = 0; x < w; x++) {
+        const size_t i = (size_t)y * w + x;
+        if (rgba[i * 4 + 3] != 255 || (px[i].m >= 0 && st.mats[(size_t)px[i].m].keep)) continue;
+        bool alone = true;
+        for (int dy = -1; dy <= 1; dy++)
+          for (int dx = -1; dx <= 1; dx++)
+            if ((dx || dy) && x + dx >= 0 && y + dy >= 0 && x + dx < w && y + dy < h && same(i, (size_t)(y + dy) * w + (x + dx))) alone = false;
+        if (!alone) continue;
+        std::vector<size_t> nb4;
+        if (x > 0) nb4.push_back(i - 1);
+        if (x + 1 < w) nb4.push_back(i + 1);
+        if (y > 0) nb4.push_back(i - (size_t)w);
+        if (y + 1 < h) nb4.push_back(i + (size_t)w);
+        size_t best = i;
+        int bc = 0;
+        for (size_t j : nb4) {
+          if (rgba[j * 4 + 3] != 255) continue;
+          int c = 0;
+          for (size_t k : nb4) c += same(j, k);
+          if (c > bc) { bc = c; best = j; }
+        }
+        if (best != i) std::memcpy(rgba + i * 4, rgba + best * 4, 4);
+      }
+}
+
+int count_orphan_pixels(const uint8_t* rgba, int w, int h, int* opaque) {
+  int orphans = 0, total = 0;
+  for (int y = 0; y < h; y++)
+    for (int x = 0; x < w; x++) {
+      const uint8_t* p = rgba + ((size_t)y * w + x) * 4;
+      if (p[3] != 255) continue;
+      total++;
+      bool same = false;
+      for (int dy = -1; dy <= 1 && !same; dy++)
+        for (int dx = -1; dx <= 1 && !same; dx++) {
+          if ((!dx && !dy) || x + dx < 0 || y + dy < 0 || x + dx >= w || y + dy >= h) continue;
+          same = std::memcmp(p, rgba + ((size_t)(y + dy) * w + (x + dx)) * 4, 4) == 0;
+        }
+      if (!same) orphans++;
+    }
+  if (opaque) *opaque = total;
+  return orphans;
+}
+
+}  // namespace pm

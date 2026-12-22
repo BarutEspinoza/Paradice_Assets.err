@@ -127,6 +127,12 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   }
   if (o.has_ppu && o.ppu != 0) { cfg.has_ppu = true; cfg.ppu = o.ppu; }
   if (o.has_anchor) { cfg.has_anchor = true; cfg.anchor[0] = o.anchor[0]; cfg.anchor[1] = o.anchor[1]; }
+  if (o.pixel) {   // luz principal desde arriba-izquierda y sombra de contacto violácea, en dos anillos
+    cfg.pixel = true;
+    cfg.light[0] = -0.60; cfg.light[1] = 0.68; cfg.light[2] = 0.45;
+    const int core[4] = {34, 28, 62, 112}, edge[4] = {34, 28, 62, 56};
+    for (int i = 0; i < 4; i++) { cfg.shadow_core[i] = core[i]; cfg.shadow_edge[i] = edge[i]; }
+  }
   if (o.has_light) for (int i = 0; i < 3; i++) cfg.light[i] = o.light[i];
   renderer.reset(new Renderer(asset, cfg));
   animator = make_animator(*asset, 1.0 / renderer->config().ppu);
@@ -301,7 +307,7 @@ void Session::fit_real_frame() {
     size_m[1] = (rest.hi[2] - rest.lo[2]) * asset->real_scale;
     size_m[2] = (rest.hi[1] - rest.lo[1]) * asset->real_scale;
   }
-  const double margin = 2.0;   // 1 px de contorno + 1 px libre (el objeto nunca toca el borde)
+  const double margin = base.pixel ? 4.0 : 2.0;   // 1 px de contorno + 1 px libre (el objeto nunca toca el borde); pixel: racimos que sobresalen
   double hw = std::max(std::fabs(x0), std::fabs(x1)) * ppu;
   hw = std::max(hw, base.shadow ? sh_x : 0.0);
   double top = std::max(y1, 0.0) * ppu;
