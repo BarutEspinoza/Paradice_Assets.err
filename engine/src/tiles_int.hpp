@@ -83,6 +83,10 @@ Image resolve_field(const Field& f, const RampSet& rs, int ox, int oy, double di
 void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, int px, int ox, int oy, int moss_r, int dirt_r, int hole_r,
                    bool keep_alpha, int wall_rows = 0);
 
+// Estilo pixel (tile_pixel.cpp): repinta el campo del generador y limpia píxeles sueltos (con envoltura).
+void pixel_repaint(GenCtx& c, Field& f, const std::string& type);
+void pixel_cleanup(Field& f, const RampSet& rs);
+
 // Reparte f(i) para i en [0,n) entre 'jobs' hilos (0 = automático; sin hilos en WASM). f no debe tocar estado compartido.
 template <class F>
 void parallel_for(size_t n, int jobs, F f) {

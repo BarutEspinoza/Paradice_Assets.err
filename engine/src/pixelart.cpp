@@ -99,6 +99,27 @@ void pixel_ramp(const std::vector<Rgb>& ramp, Rgb out[5], Rgb& line, bool skin) 
   line = from_lch(ln);
 }
 
+std::vector<Rgb> pixel_tile_ramp(const std::vector<Rgb>& ramp) {
+  const size_t n = ramp.size();
+  if (n < 2) return ramp;
+  std::vector<Lch> x;
+  for (const Rgb& c : ramp) x.push_back(to_lch(c));
+  const Lch mid = x[n / 2];
+  const double warm = std::fabs(std::fmod(mid.h - 45.0 + 540.0, 360.0) - 180.0) < 55 ? 0.4 : 1.0;
+  std::vector<Rgb> out;
+  for (size_t i = 0; i < n; i++) {
+    Lch c = x[i];
+    const double t = (double)i / (double)(n - 1) * 2.0 - 1.0;   // -1 sombra .. 1 luz
+    if (mid.C > 0.045) c.h = t < 0 ? toward(c.h, kCool, -t * 22 * warm) : toward(c.h, kWarm, t * 12 * warm);
+    else if (t < 0) { c.h = toward(c.h, kCool, -t * 30); c.C += 0.006 * -t; }   // grises: sombra apenas azulada
+    else { c.h = toward(c.h, 75.0, t * 20); c.C += 0.003 * t; }              // y luz apenas crema
+    c.L = std::fmax(0.17, std::fmin(0.97, mid.L + (c.L - mid.L) * 1.06));
+    c.C *= t < 0 ? 0.95 : 0.97;
+    out.push_back(from_lch(c));
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- estilo (precálculo por asset)
 static double part_surface_area_px(const Part& p, double ppu) {
   switch (p.kind) {

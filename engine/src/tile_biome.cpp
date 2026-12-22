@@ -251,12 +251,15 @@ TilePack TileCatalog::build_pack(const std::string& biome_id, const std::string&
   const auto t0 = std::chrono::steady_clock::now();
   const Biome& bio = biome(biome_id);
   if (!bio.body.has("tiles") || !bio.body.get("tiles").is_object()) throw Error(E_ASSET, bio.source + ":" + bio.id + ": falta el objeto 'tiles'");
-  static const char* bkeys[] = {"id", "label_es", "tags", "tiles", "props", "states", "terrain_names", "description"};
+  static const char* bkeys[] = {"id", "label_es", "tags", "tiles", "props", "states", "terrain_names", "description", "style"};
   for (const auto& m : bio.body.members()) {
     bool ok = false;
     for (const char* k : bkeys) ok = ok || m.first == k;
-    if (!ok) throw Error(E_ASSET, bio.source + ":" + bio.id + "." + m.first + ": clave desconocida (válidas: id, label_es, tags, tiles, props, states, terrain_names, description)");
+    if (!ok) throw Error(E_ASSET, bio.source + ":" + bio.id + "." + m.first + ": clave desconocida (válidas: id, label_es, tags, tiles, props, states, terrain_names, description, style)");
   }
+  const std::string art = bio.body.get_str("style", "toon");
+  if (art != "toon" && art != "pixel") throw Error(E_ASSET, bio.source + ":" + bio.id + ".style: debe ser toon o pixel");
+  const TileStyleScope style(pixel || art == "pixel");
   PackBuilder B{*this, bio, resolve_state(bio, state_id), px, seed, {}};
   TilePack P;
   P.biome = biome_id; P.state = state_id; P.px = px;

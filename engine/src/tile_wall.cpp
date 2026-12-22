@@ -279,6 +279,7 @@ int ramp_of(const Json& v, const std::string& dflt, RampSet& rs, EnvHolder& H, c
 WallPieces build_wall(const TileCatalog& cat, const std::string& recipe_id, const Json& overrides, uint64_t seed, int px, int height) {
   if (px != 16 && px != 32 && px != 64) throw Error(E_ARG, "el tamaño de tile debe ser 16, 32 o 64");
   if (height < 1 || height > 3) throw Error(E_ARG, "la altura del frente debe estar entre 1 y 3 tiles");
+  const TileStyleScope style(cat.pixel);
   const TileRecipe& R = cat.recipe(recipe_id);
   if (R.kind != "wall") throw Error(E_ASSET, recipe_id + ": no es una receta de muro (falta el objeto 'wall')");
   const std::string where = R.source + ":" + recipe_id;
@@ -356,7 +357,7 @@ WallPieces build_wall(const TileCatalog& cat, const std::string& recipe_id, cons
     return f;
   };
   RampSet& frs = rs;
-  const double dither = R.body.has("dither") ? R.body.get_num("dither", 0) : 0;
+  const double dither = R.body.has("dither") && !tile_style_pixel() ? R.body.get_num("dither", 0) : 0;
   auto slice = [&](const Field& f, int ox_unused, std::vector<Image>& rows) {
     (void)ox_unused;
     Image full = resolve_field(f, frs, 0, 0, dither);

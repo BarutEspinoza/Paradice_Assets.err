@@ -10,6 +10,7 @@
 #include <cstdio>
 #include <cstring>
 #include <sstream>
+#include "pixelart.hpp"
 #include "tiles_int.hpp"
 
 namespace pm {
@@ -150,7 +151,7 @@ AutoSet build_autoset(const AutoSpec& spec, const std::vector<Image>& a_frames, 
   std::vector<std::vector<Rgb>> trim_ramps;
   std::vector<Rgb> pal;
   for (const AutoTrim& t : spec.trims) {
-    trim_ramps.push_back(tile_ramp(t.ramp));
+    trim_ramps.push_back(tile_style_pixel() ? pixel_tile_ramp(tile_ramp(t.ramp)) : tile_ramp(t.ramp));
     for (const Rgb& c : trim_ramps.back()) pal.push_back(c);
   }
   std::sort(pal.begin(), pal.end());
@@ -183,6 +184,21 @@ AutoSet build_autoset(const AutoSpec& spec, const std::vector<Image>& a_frames, 
           else if (B) std::memcpy(o, &B->rgba[((size_t)y * (size_t)px + (size_t)x) * 4], 4);
           else { o[0] = o[1] = o[2] = 0; o[3] = 0; }
           if (mv.S > 1e8 || mv.S < -1e8) continue;
+          // estilo pixel: matas de la orilla de hierba que sobresalen 1-2 px sobre el terreno vecino
+          if (tile_style_pixel() && !isA && B) {
+            for (size_t ti = 0; ti < spec.trims.size(); ti++) {
+              if (spec.trims[ti].side != "a" || spec.trims[ti].ramp.compare(0, 5, "grass") != 0) continue;
+              const auto& r = trim_ramps[ti];
+              const double d = -mv.S * px, h = N.rnd((uint32_t)x, (uint32_t)(y / 2), 7, 71);
+              const int top = (int)r.size() - 1;
+              int idx = -1;
+              if (d < 1.0 && h > 0.45) idx = h > 0.8 ? top : top - 1;
+              else if (d < 2.0 && h > 0.82) idx = top;
+              else if (d < 2.0 && h < 0.22) idx = 0;
+              if (idx >= 0) { const Rgb& c = r[(size_t)std::max(0, idx)]; o[0] = (uint8_t)c.v[0]; o[1] = (uint8_t)c.v[1]; o[2] = (uint8_t)c.v[2]; o[3] = 255; }
+              break;
+            }
+          }
           for (size_t ti = 0; ti < spec.trims.size(); ti++) {
             const AutoTrim& t = spec.trims[ti];
             if (!trim_matches(t, mv.dirs)) continue;
@@ -389,6 +405,7 @@ std::vector<TresTile> parse_godot_tileset_tres(const std::string& text) {
 // ---------------------------------------------------------------- TileCatalog::autotile y hojas de vista previa
 AutoSet TileCatalog::autotile(const std::string& a_id, const std::string& b_id, const Json& a_over, const Json& b_over, const Json& spec_json,
                               uint64_t seed, int px) const {
+  const TileStyleScope style(pixel);
   AutoSpec spec = autospec_from_json(spec_json);
   TileOut a = render(a_id, a_over, seed, px);
   TileOut b;

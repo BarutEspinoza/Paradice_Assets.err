@@ -697,7 +697,8 @@ Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSe
   c.N.W = W; c.N.H = H; c.N.seed = seed;
   c.px = px; c.ox = ox; c.oy = oy; c.t = t; c.frame = frame; c.nframes = nframes; c.where = where;
   c.used.insert("type");
-  gd->fn(c, f);
+  gd->fn(c, f);   // en estilo pixel también se ejecuta: valida las claves antes de repintar
+  if (tile_style_pixel()) pixel_repaint(c, f, type);
   for (const auto& m : gen.members())
     if (!c.used.count(m.first)) {
       std::string ok;
@@ -708,6 +709,7 @@ Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSe
     auto rname = [&](const char* k, const char* d) { return weather_ramps.is_object() ? weather_ramps.get_str(k, d) : std::string(d); };
     const int mr = rs.add(rname("moss", "moss")), dr = rs.add(rname("dirt", "dirt")), hr = rs.add(rname("hole", "mortar"));
     apply_weather(f, rs, c.N, wx, px, ox, oy, mr, dr, hr, gd->overlay, wall_rows);
+    if (tile_style_pixel() && !gd->overlay) pixel_cleanup(f, rs);
   }
   return f;
 }

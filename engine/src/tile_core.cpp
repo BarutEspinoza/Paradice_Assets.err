@@ -2,9 +2,15 @@
 // Núcleo de tiles: rampas propias, ruido periódico, campo de píxeles, desgaste y resolución a color.
 #include <algorithm>
 #include <cmath>
+#include "pixelart.hpp"
 #include "tiles_int.hpp"
 
 namespace pm {
+
+namespace { thread_local bool g_tile_pixel = false; }
+bool tile_style_pixel() { return g_tile_pixel; }
+TileStyleScope::TileStyleScope(bool on) : prev(g_tile_pixel) { g_tile_pixel = prev || on; }
+TileStyleScope::~TileStyleScope() { g_tile_pixel = prev; }
 
 // ---------------------------------------------------------------- hash
 uint32_t tmix(uint32_t h) {
@@ -104,7 +110,7 @@ int RampSet::add_colors(const std::string& name, const std::vector<Rgb>& c) {
   for (size_t i = 0; i < names.size(); i++) if (names[i] == name) return (int)i;
   if (ramps.size() >= 200) throw Error(E_ASSET, "demasiadas rampas en un tile");
   names.push_back(name);
-  ramps.push_back(c);
+  ramps.push_back(tile_style_pixel() && names.back().find("~aged") == std::string::npos ? pixel_tile_ramp(c) : c);
   return (int)ramps.size() - 1;
 }
 int RampSet::aged(int id) {
@@ -136,7 +142,7 @@ std::vector<Rgb> RampSet::palette() const {
 void Field::init(int W, int H) {
   w = W; h = H;
   const size_t n = (size_t)W * (size_t)H;
-  rid.assign(n, 0); tone.assign(n, 0.5f); gap.assign(n, 0.f); edge.assign(n, 1.f); pid.assign(n, 0); alpha.assign(n, 255);
+  rid.assign(n, 0); tone.assign(n, 0.5f); gap.assign(n, 0.f); edge.assign(n, 1.f); pid.assign(n, 0); alpha.assign(n, 255); keep.assign(n, 0);
 }
 
 // ---------------------------------------------------------------- ruido periódico
@@ -221,6 +227,10 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
   const double dpx = 1.0 / px;
   auto UV = [&](int x, int y, double& u, double& v) { u = (x + ox + 0.5) / px; v = (y + oy + 0.5) / px; };
   (void)keep_alpha;
+  // estilo pixel: el azar por píxel se toma en coordenadas envueltas del dominio (continuidad exacta)
+  const bool wrap_rnd = tile_style_pixel();
+  auto RX = [&](int x) { return (uint32_t)(wrap_rnd ? pmod(x + ox, f.w) : x + ox); };
+  auto RY = [&](int y) { return (uint32_t)(wrap_rnd ? pmod(y + oy, f.h) : y + oy); };
   // edad: manchas desaturadas
   if (w.age > 0) {
     for (int y = 0; y < f.h; y++)
@@ -231,7 +241,7 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
         const double m = N.fbm(u, v, 3, 3, 3, 901);
         if (m < w.age * 0.85 + 0.02 * w.age) {
           f.rid[i] = (uint8_t)rs.aged(f.rid[i]);
-          f.tone[i] = (float)clamp01(f.tone[i] - 0.06 * w.age * N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 5, 3));
+          f.tone[i] = (float)clamp01(f.tone[i] - 0.06 * w.age * N.rnd(RX(x), RY(y), 5, 3));
         }
       }
   }
@@ -289,7 +299,7 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
         }
         aff += 0.20 * clamp01((0.42 - f.tone[i]) / 0.42);       // zonas sombreadas
         const double p = 0.65 * N.fbm(u, v, 3, 3, 3, 961) + 0.35 * N.fbm(u, v, 8, 8, 2, 967);
-        const double s = aff * 0.85 + 0.15 * w.moss * w.moss + (p - 0.5) * 0.95 + (N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 9, 4) - 0.5) * 0.12;
+        const double s = aff * 0.85 + 0.15 * w.moss * w.moss + (p - 0.5) * 0.95 + (N.rnd(RX(x), RY(y), 9, 4) - 0.5) * 0.12;
         if (s > theta && (aff > 0.12 || w.moss > 0.7)) { mm[i] = 1; mp[i] = (float)p; }
       }
     // limpieza de píxeles sueltos de musgo en la cara de la piedra (no en juntas) y relieve: borde superior claro, inferior oscuro
@@ -311,7 +321,7 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
         double t = 0.26 + 0.38 * mp[i] + 0.20 * (N.fbm((x + ox + 0.5) / px, (y + oy + 0.5) / px, 11, 11, 2, 977) - 0.5);
         if (!up) t += 0.14;
         else if (!dn) t -= 0.12;
-        if (f.gap[i] > 0.5f) t = 0.10 + 0.30 * N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 9, 4) + (up ? 0 : 0.1);
+        if (f.gap[i] > 0.5f) t = 0.10 + 0.30 * N.rnd(RX(x), RY(y), 9, 4) + (up ? 0 : 0.1);
         f.rid[i] = (uint8_t)moss_r;
         nt[i] = (float)clamp01(t);
         f.gap[i] = 0;
@@ -336,7 +346,7 @@ void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, 
         const size_t i = f.at(x, y);
         if (hole[i]) {
           f.rid[i] = (uint8_t)hole_r;
-          nt[i] = (float)(0.1 + 0.25 * N.rnd((uint32_t)(x + ox), (uint32_t)(y + oy), 11, 6));
+          nt[i] = (float)(0.1 + 0.25 * N.rnd(RX(x), RY(y), 11, 6));
           f.gap[i] = 1;
         } else if (f.rid[i] != 255) {
           const bool nb = hole[f.wrap(x - 1, y)] || hole[f.wrap(x + 1, y)] || hole[f.wrap(x, y - 1)] || hole[f.wrap(x, y + 1)];
