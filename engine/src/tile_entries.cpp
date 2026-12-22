@@ -420,6 +420,7 @@ Json TileCatalog::entry_params(const std::string& id, const Json& overrides, boo
 EntryBuild TileCatalog::entry_build(const std::string& id, const Json& overrides, uint64_t seed, int px, int ox, int oy, double t_offset) const {
   if (px != 16 && px != 32 && px != 64) throw Error(E_ARG, "el tamaño de tile debe ser 16, 32 o 64");
   entries_prepare();
+  const TileStyleScope style(pixel);
   const TileEntry& e = entry(id);
   if (entry_errors.count(id)) throw Error(E_ASSET, entry_errors.at(id));
   EntryBuild b;

@@ -242,6 +242,13 @@ El sistema de tiles (hito 5a) comparte carpeta con el catálogo pero es independ
 (recetas de tile, muro y roca) y `catalog/biomes/*.json` (biomas). `pixmotor-cli catalog validate` no los toca;
 `pixmotor-cli tiles validate` construye todo a 16, 32 y 64 px y los 4 estados de cada bioma.
 
+### Estilo "pixel" (opcional)
+
+`--style pixel` en cualquier subcomando de `tiles` (y en `pack`), o `"style":"pixel"` en el JSON de un bioma, repinta los
+tiles como píxel art: rampas con giro de tono, matas, guijarros, biseles, estratos, tejas, olas y limpieza de píxeles
+sueltos sin romper la continuidad (`tiles validate --style pixel`). En `tiles autotile`, `--style` sigue siendo también el
+preajuste de borde; para combinar ambos se usa `--style grass --art pixel`. Sin la opción la salida no cambia.
+
 ### Receta de tile
 
 ```json

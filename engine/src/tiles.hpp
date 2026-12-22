@@ -17,6 +17,14 @@ namespace pm {
 
 struct TileCatalog;
 
+// Estilo de tiles "pixel" (opt-in): activo en el hilo mientras viva el ámbito (solo enciende, nunca apaga uno exterior).
+bool tile_style_pixel();
+struct TileStyleScope {
+  explicit TileStyleScope(bool on);
+  ~TileStyleScope();
+  bool prev;
+};
+
 // ---------------------------------------------------------------- rampas
 // Rampas propias de tiles (además de las del motor). Nombre -> colores de oscuro a claro.
 std::vector<Rgb> tile_ramp(const std::string& name);
@@ -43,6 +51,7 @@ struct Field {
   std::vector<float> edge;       // distancia al borde de la pieza (en tiles)
   std::vector<uint32_t> pid;     // identificador de pieza
   std::vector<uint8_t> alpha;    // 255 opaco; intermedios = sombra suave
+  std::vector<uint8_t> keep;     // estilo pixel: 1 = píxel suelto intencionado (la limpieza no lo toca)
   void init(int W, int H);
   size_t at(int x, int y) const { return (size_t)y * (size_t)w + (size_t)x; }
   size_t wrap(int x, int y) const { return at(((x % w) + w) % w, ((y % h) + h) % h); }
@@ -299,6 +308,7 @@ struct TileCatalog {
   std::vector<std::pair<std::string, std::string>> load_issues;   // errores de carga de entradas (dónde, mensaje)
   mutable std::map<std::string, std::string> entry_errors;        // entradas que no se pueden construir (id -> mensaje con archivo:id)
   mutable bool entries_ready = false;
+  bool pixel = false;                                             // estilo "pixel" (o "style":"pixel" en el bioma)
   int jobs = 0;                                                   // hilos de la validación (0 = automático; solo nativo)
 
   void load_dir(const std::string& root);      // root/tiles/**.json y root/biomes/*.json

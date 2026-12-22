@@ -72,6 +72,7 @@ void usage() {
       "                     [--size N] [--scale N] --out atlas.png [--tres F.tres] [--res-path res://tiles/]\n"
       "      tiles wall <receta> [--height 1..3] [--size N] [--scale N] --out hoja.png\n"
       "      tiles biome <bioma> [--state S] [--size N] [--seed S] --out DIR      (atlas PNG + TileSet .tres + JSON)\n"
+      "      (todos los subcomandos de tiles admiten --style pixel: píxel art con relieve; autotile además --art pixel)\n"
       "      tiles preview-map <bioma> [--state S] [--size N] [--seed S] [--scale N] [--gif] --out F.png\n"
       "      tiles entries list [--category C] | info <id> | render <id> [--size N] [--seed S] [--param K=V] [--gif] --out F.png\n"
       "      tiles entries sheet <categoría|all> [--size 16|32] [--scale N] [--cols N] [--seed S] --out hoja.png   (muestras 2x2 etiquetadas)\n"
@@ -87,7 +88,7 @@ bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
                             "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes",
-                            "--state", "--style", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
+                            "--state", "--style", "--art", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -829,6 +830,9 @@ int cmd_tiles(const Args& a) {
     return 0;
   }
   TileCatalog cat = load_tiles(a);
+  // --style pixel|toon es el estilo gráfico; en autotile los demás valores son el preajuste de borde (--art pixel también vale)
+  cat.pixel = opt(a, "--style") == "pixel" || opt(a, "--art") == "pixel";
+  if (sub != "autotile" && has(a, "--style") && opt(a, "--style") != "pixel" && opt(a, "--style") != "toon") die("--style: toon|pixel");
   if (has(a, "--jobs")) cat.jobs = (int)to_long(opt(a, "--jobs"), "--jobs");
   if (sub == "entries") return cmd_tile_entries(a, cat);
   if (sub == "list") {
@@ -891,7 +895,7 @@ int cmd_tiles(const Args& a) {
       const std::string t = opt(a, "--spec");
       if (!Json::parse(t.data(), t.size(), spec, err)) die("--spec: " + err);
     }
-    if (has(a, "--style")) spec.set("style", opt(a, "--style"));
+    if (has(a, "--style") && opt(a, "--style") != "pixel" && opt(a, "--style") != "toon") spec.set("style", opt(a, "--style"));
     if (has(a, "--trim-ramp")) spec.set("trim_ramp", opt(a, "--trim-ramp"));
     if (has(a, "--mode")) spec.set("mode", opt(a, "--mode"));
     if (has(a, "--inset")) spec.set("inset", to_double(opt(a, "--inset"), "--inset"));
@@ -1009,7 +1013,7 @@ int cmd_pack(const Args& a) {
   Catalog cat = load_catalog(a);
   TileCatalog tc;
   const bool need_tiles = !rq.tiles.empty() || !rq.biomes.empty();
-  if (need_tiles) tc = load_tiles(a);
+  if (need_tiles) { tc = load_tiles(a); tc.pixel = opt(a, "--style") == "pixel"; }
   const double t0 = now();
   try {
     const PackSummary sm = build_pack(cat, need_tiles ? &tc : nullptr, rq, [](const std::string& m) { std::fprintf(stderr, "%s\n", m.c_str()); });
