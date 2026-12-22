@@ -82,9 +82,11 @@ for b in m.get("biomes", []):
     src = tiles.get(CLIFF_SRC.get(bid, ""))
     if src:   # la hoja del muro se exporta a 3x con 2 px de margen: celda (col 6, fila de muro) -> 32x64 -> mitad inferior
         im = Image.open(os.path.join(d, src["png"])).convert("RGBA")
-        cell = im.crop((590 + 1, 592 + 1, 590 + 1 + 96, 592 + 1 + 192))
-        face = cell.resize((32, 64), Image.NEAREST)
-        face = face.crop((0, 32, 32, 64))
+        c = 3 * TP + 2   # celda a 3x con 2 px de margen
+        x0, y0 = 6 * c + 2 + 1, 6 * c + 4 + 1
+        cell = im.crop((x0, y0, x0 + 3 * TP, y0 + 6 * TP))
+        face = cell.resize((TP, 2 * TP), Image.NEAREST)
+        face = face.crop((0, TP, TP, 2 * TP))
         if bid == "playa":
             px = face.load()
             for yy in range(face.height):
