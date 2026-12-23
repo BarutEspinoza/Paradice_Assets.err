@@ -438,12 +438,143 @@ class Quadruped : public Animator {
     return out;
   }
 
- private:
+ protected:
   int body_, head_, neck_, tail_, tail2_ = -1;
   double build_, ah_, L_, hip_rest_, sf_;
   std::vector<std::string> names_;
   std::vector<std::pair<Leg, Leg>> legs_;
   Gait gait_[2];
+};
+
+// ================================================================ ganado (vaca, buey, toro)
+// Cuadrúpedo pesado: paso lateral (PI, MI, PD, MD), pastar, tirar del yugo y echarse.
+class Cattle : public Quadruped {
+ public:
+  Cattle(const Asset& a, double upp, const Json* cfg = nullptr) : Quadruped(a, upp, cfg) {
+    jaw_ = bone_opt(skel_, cfg_, "jaw");
+    earl_ = bone_opt(skel_, cfg_, "ear_l");
+    earr_ = bone_opt(skel_, cfg_, "ear_r");
+    for (size_t i = 0; i < legs_.size(); i++) {
+      const std::string& n = names_[i];
+      legs_[i].first.phase = n == "lh" ? 0.0 : (n == "lf" ? 0.75 : (n == "rh" ? 0.5 : 0.25));
+    }
+    GaitSpec pull{0.76, 0.75, 0.09, 1.2, 0.93, 0.015, 0.6, 0.05, 0.97, -1, 10.0, 25.0, 0.0};
+    pull_ = make_gait(pull, L_, ah_, upp_, build_, sf_, 1.0);
+  }
+
+  void ears(Pose& p, double l, double r) const {
+    if (earl_ >= 0) p.r(earl_, 0.0, l * 0.6, l);
+    if (earr_ >= 0) p.r(earr_, 0.0, -r * 0.6, -r);
+  }
+  static double pulse(double phi, double at, double width) {
+    const double d = std::fabs(py_mod1(phi - at + 0.5) - 0.5);
+    return d < width ? 0.5 + 0.5 * std::cos(kPi * d / width) : 0.0;
+  }
+
+  Pose still_pose(double phi) const {
+    Pose p(skel_.size());
+    const double br = 0.5 - 0.5 * std::cos(2 * kPi * phi);
+    const double sw = std::sin(2 * kPi * phi);
+    p.o(body_, 0.0, 0.9 * upp_ * br - 0.45 * upp_);
+    p.r(neck_, 3.0 * sw);
+    p.r(head_, -2.0 * sw, 7.0 * std::sin(2 * kPi * (phi - 0.2)));
+    p.r(tail_, 3.0, 0.0, 24 * sw);
+    p.r(tail2_, 0.0, 0.0, 30 * std::sin(2 * kPi * (phi - 0.18)));
+    ears(p, 28 * pulse(phi, 0.3, 0.14), 28 * pulse(phi, 0.75, 0.14));
+    return p;
+  }
+
+  Pose graze_pose(double phi) const {
+    Pose p(skel_.size());
+    const double chew = 0.5 - 0.5 * std::cos(6 * kPi * phi);
+    const double tug = std::sin(2 * kPi * phi);
+    p.r(body_, 2.0);
+    p.o(body_, 0.0, -0.025);
+    p.r(neck_, 72.0 + 3.0 * tug, 6.0 * tug);
+    p.r(head_, 8.0 - 5.0 * chew);
+    if (jaw_ >= 0) p.r(jaw_, 20.0 * chew, 5.0 * tug);
+    p.r(tail_, 4.0, 0.0, 18 * std::sin(2 * kPi * phi));
+    p.r(tail2_, 0.0, 0.0, 26 * std::sin(2 * kPi * (phi - 0.2)));
+    ears(p, 20 * pulse(phi, 0.6, 0.16), 0.0);
+    auto fk = skel_.fk(&p);
+    for (size_t i = 0; i < legs_.size(); i++) {   // una mano adelantada, como al pastar
+      const std::string& n = names_[i];
+      const double z = n == "lf" ? 0.16 : (n == "rf" ? -0.06 : 0.0);
+      legs_[i].first.solve(p, fk, ah_, z, 0.0);
+    }
+    return p;
+  }
+
+  Pose pull_pose(double phi) const {
+    Pose p(skel_.size());
+    const double a2 = 4 * kPi * (phi - pull_.beta / 2);
+    p.o(body_, 0.0, pull_.hip_y(phi) - hip_rest_);
+    p.r(body_, 3.5 + 0.8 * std::sin(a2));
+    p.r(neck_, 30.0 + 4.0 * std::sin(a2 + 1.0));
+    p.r(head_, 4.0 - 3.0 * std::sin(a2 + 1.0));
+    p.r(tail_, 8.0, 0.0, 14 * std::sin(2 * kPi * phi));
+    p.r(tail2_, 0.0, 0.0, 22 * std::sin(2 * kPi * phi - 0.9));
+    ears(p, -14.0, -14.0);
+    auto fk = skel_.fk(&p);
+    for (const auto& l : legs_) {
+      double z, y, ang;
+      pull_.foot(py_mod1(phi + l.first.phase), ah_, z, y, ang);
+      l.first.solve(p, fk, y, z - 0.05, ang * 0.5);   // patas retrasadas: empuja hacia delante
+    }
+    return p;
+  }
+
+  Pose rest_pose(double phi) const {
+    Pose p(skel_.size());
+    const double br = 0.5 - 0.5 * std::cos(2 * kPi * phi);
+    const double drop = hip_rest_ - 0.42 * hip_rest_;
+    p.o(body_, 0.0, -drop + 0.8 * upp_ * br);
+    p.r(neck_, -4.0 + 2.0 * br);
+    p.r(head_, 6.0);
+    if (jaw_ >= 0) p.r(jaw_, 12.0 * (0.5 - 0.5 * std::cos(6 * kPi * phi)));
+    p.r(tail_, 32.0, 0.0, 24.0);
+    p.r(tail2_, 48.0, 0.0, 34.0 + 10.0 * std::sin(2 * kPi * phi));
+    ears(p, 20 * pulse(phi, 0.4, 0.15), 0.0);
+    for (size_t i = 0; i < legs_.size(); i++) {   // patas dobladas bajo el cuerpo
+      const Leg& l = legs_[i].first;
+      const bool front = names_[i] == "lf" || names_[i] == "rf";
+      const double side = names_[i][0] == 'l' ? 1.0 : -1.0;
+      p.r(l.upper, front ? -68.0 : -82.0, 0.0, side * 14.0);
+      p.r(l.lower, front ? 156.0 : 150.0);
+      p.r(l.foot, front ? -88.0 : -68.0);
+    }
+    return p;
+  }
+
+  std::vector<Clip> clips(const std::map<std::string, int>& frames) override {
+    std::vector<Clip> out;
+    auto add = [&](const char* name, int dflt, double fps, const char* kind, std::function<Pose(double)> fn) {
+      Clip c;
+      c.name = name; c.frames = frames_of(frames, name, dflt); c.fps = fps; c.loop = true; c.kind = kind; c.fn = std::move(fn);
+      out.push_back(std::move(c));
+      return &out.back();
+    };
+    auto steps = [&](Clip* c, const Gait& g) {
+      for (size_t i = 0; i < legs_.size(); i++)
+        c->events.push_back({(int)py_imod(py_round_int(py_mod1(-legs_[i].first.phase) * c->frames), c->frames), "footstep", names_[i]});
+      std::stable_sort(c->events.begin(), c->events.end(), [](const ClipEvent& a, const ClipEvent& b) { return a.frame < b.frame; });
+      c->has_speed = true;
+      c->stride = g.stride;
+      c->beta = g.beta;
+      c->speed = g.stride * c->fps / c->frames;
+    };
+    add("idle", 8, 5, "idle", [this](double ph) { return still_pose(ph); });
+    steps(add("walk", 8, 8, "gait", [this](double ph) { return gait_pose(0, ph); }), gait_[0]);
+    steps(add("run", 8, 11, "gait", [this](double ph) { return gait_pose(1, ph); }), gait_[1]);
+    add("graze", 8, 5, "idle", [this](double ph) { return graze_pose(ph); });
+    steps(add("pull", 8, 7, "gait", [this](double ph) { return pull_pose(ph); }), pull_);
+    add("rest", 8, 4, "idle", [this](double ph) { return rest_pose(ph); });
+    return out;
+  }
+
+ private:
+  int jaw_ = -1, earl_ = -1, earr_ = -1;
+  Gait pull_;
 };
 
 // ================================================================ viento y estático
@@ -486,6 +617,7 @@ std::unique_ptr<Animator> make_animator(const Asset& asset, double upp) {
   const std::string type = asset.animator.get_str("type", "static");
   if (type == "biped") return std::unique_ptr<Animator>(new Biped(asset, upp));
   if (type == "quadruped") return std::unique_ptr<Animator>(new Quadruped(asset, upp));
+  if (type == "cattle") return std::unique_ptr<Animator>(new Cattle(asset, upp));
   if (type == "sway" || type == "tree") return std::unique_ptr<Animator>(new Sway(asset, upp));
   if (type == "static") return std::unique_ptr<Animator>(new Static(asset, upp));
   if (type == "recipe") return make_recipe_animator(asset, upp);

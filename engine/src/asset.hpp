@@ -102,6 +102,10 @@ struct Material {
   bool keep = false;
   bool has_outline = false;
   Rgb outline{{0, 0, 0}};
+  // Manchas orgánicas de pelaje (opcional): ruido en el espacio de reposo del modelo -> se pinta con 'patch_mat'.
+  int patch_mat = -1;
+  double patch_scale = 0.4, patch_cut = 0.55;
+  uint32_t patch_seed = 0;
 };
 
 // Desgaste a nivel de material/renderer (todo opcional; con on=false el render es idéntico al sin desgaste).

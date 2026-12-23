@@ -288,6 +288,136 @@ static const SchemaText kSchemaTexts[] = {
   "group": "forma"
  }
 ])JSON"},
+    {"cow", R"JSON([
+ {
+  "id": "kind",
+  "label_es": "Tipo",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "cow",
+  "options": [
+   {
+    "id": "cow",
+    "label_es": "Vaca"
+   },
+   {
+    "id": "ox",
+    "label_es": "Buey"
+   },
+   {
+    "id": "bull",
+    "label_es": "Toro"
+   }
+  ],
+  "group": "cuerpo"
+ },
+ {
+  "id": "breed",
+  "label_es": "Raza",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "holstein",
+  "options": [
+   {
+    "id": "holstein",
+    "label_es": "Holstein (blanca y negra)"
+   },
+   {
+    "id": "jersey",
+    "label_es": "Jersey (canela)"
+   },
+   {
+    "id": "hereford",
+    "label_es": "Hereford (roja, cara blanca)"
+   },
+   {
+    "id": "angus",
+    "label_es": "Angus (negra)"
+   },
+   {
+    "id": "brown",
+    "label_es": "Parda"
+   }
+  ],
+  "group": "color"
+ },
+ {
+  "id": "size",
+  "label_es": "Tamaño",
+  "type": "float",
+  "min": 0.85,
+  "max": 1.15,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "fat",
+  "label_es": "Gordura",
+  "type": "float",
+  "min": 0.8,
+  "max": 1.25,
+  "step": 0.01,
+  "default": 1.0,
+  "options": [],
+  "group": "cuerpo"
+ },
+ {
+  "id": "horns",
+  "label_es": "Cuernos",
+  "type": "enum",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": "auto",
+  "options": [
+   {
+    "id": "auto",
+    "label_es": "Según raza"
+   },
+   {
+    "id": "none",
+    "label_es": "Sin cuernos"
+   },
+   {
+    "id": "short",
+    "label_es": "Cortos"
+   },
+   {
+    "id": "long",
+    "label_es": "Largos"
+   }
+  ],
+  "group": "cabeza"
+ },
+ {
+  "id": "pattern",
+  "label_es": "Dibujo de manchas",
+  "type": "int",
+  "min": 0,
+  "max": 999,
+  "step": 1,
+  "default": 7,
+  "options": [],
+  "group": "color"
+ },
+ {
+  "id": "yoke",
+  "label_es": "Yugo y arreos",
+  "type": "bool",
+  "min": null,
+  "max": null,
+  "step": null,
+  "default": false,
+  "options": [],
+  "group": "equipo"
+ }
+])JSON"},
     {"dog", R"JSON([
  {
   "id": "size",

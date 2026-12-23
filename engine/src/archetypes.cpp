@@ -403,6 +403,200 @@ Json cat_sample(PCG32& rng) {
   return p;
 }
 
+// ================================================================ ganado (modelo en metros, escala real)
+// Vaca de 1,40 m a la cruz y ~2,4 m del morro al nacimiento de la cola; el buey/toro escala ~1,11.
+Json cow_build(const Json& p) {
+  const std::string kind = pstr(p, "kind"), breed = pstr(p, "breed");
+  const bool ox = kind == "ox", bull = kind == "bull", cow = kind == "cow";
+  const double k = (cow ? 1.0 : (ox ? 1.10 : 1.08)) * pnum(p, "size");
+  const double fat = pnum(p, "fat"), fw = std::sqrt(fat);
+  const double nk = cow ? 1.0 : (bull ? 1.45 : 1.25);   // grosor del cuello
+  std::string horns = pstr(p, "horns");
+  if (horns == "auto") horns = breed == "angus" ? "none" : (ox ? "long" : "short");
+
+  auto W = [&](double x, double y, double z) { return V(x * k, y * k, z * k); };
+  const double hk = 1.16;   // la cabeza es grande: ~0,5 m del testuz al morro
+  auto H = [&](const std::string& b) { return b == "head" || b == "jaw" || b.compare(0, 3, "ear") == 0 ? hk * k : k; };
+  auto P = [&](const std::string& b, double x, double y, double z) { const double f = H(b); return V(x * f, y * f, z * f); };
+  Json bones = Json::object(), parts = Json::array();
+  bones.set("root", root_bone());
+  const double L1 = 0.42, L2 = 0.40, ah = 0.08;
+  bones.set("body", bone_p("root", W(0, ah + L1 + L2, 0)));
+  bones.set("neck", bone_p("body", W(0, 0.12, 0.56)));
+  bones.set("head", bone_p("neck", W(0, 0.27, 0.56)));
+  bones.set("jaw", bone_p("head", P("head", 0, -0.10, 0.10)));
+  bones.set("ear_l", bone_p("head", P("head", 0.13, 0.015, 0.035)));
+  bones.set("ear_r", bone_p("head", P("head", -0.13, 0.015, 0.035)));
+  bones.set("tail", bone_p("body", W(0, 0.38, -0.86)));
+  bones.set("tail2", bone_p("tail", W(0, -0.44, -0.09)));
+
+  auto E = [&](const char* n, const char* b, double x, double y, double z, double sx, double sy, double sz, const char* m) {
+    parts.push(ell(n, b, P(b, x, y, z), P(b, sx, sy, sz), m));
+  };
+  auto B = [&](const char* n, const char* b, double x, double y, double z, double sx, double sy, double sz, double rnd,
+               const char* m) { parts.push(box(n, b, P(b, x, y, z), P(b, sx, sy, sz), rnd * H(b), m)); };
+  auto T = [&](const std::string& n, const std::string& b, double ax, double ay, double az, double bx, double by, double bz,
+               double r0, double r1, const char* m) {
+    const double rr = r1 * H(b);
+    parts.push(cyl(n, b, P(b, ax, ay, az), P(b, bx, by, bz), r0 * H(b), m, "taper", &rr));
+  };
+
+  // tronco: barril profundo, línea del lomo recta, cruz, caderas marcadas
+  E("barrel", "body", 0, 0.075, -0.08, 0.33 * fw, 0.37 * fw, 0.68, "coat");
+  E("chest", "body", 0, 0.07, 0.45, 0.27 * fw, 0.39, 0.38, "coat");
+  B("rump", "body", 0, 0.25, -0.60, 0.235 * fw, 0.22, 0.27, 0.09, "coat");
+  B("topline", "body", 0, 0.37, -0.12, 0.13, 0.10, 0.60, 0.07, "coat");
+  E("withers", "body", 0, 0.37, 0.43, 0.15 * nk, cow ? 0.13 : (bull ? 0.21 : 0.17), 0.24, "coat");
+  for (int sg : {1, -1}) {
+    const std::string s = sg > 0 ? "l" : "r";
+    E(("hip_" + s).c_str(), "body", sg * 0.21 * fw, 0.36, -0.52, 0.095, 0.10, 0.14, "coat");
+    E(("pin_" + s).c_str(), "body", sg * 0.11, 0.35, -0.82, 0.075, 0.08, 0.09, "coat");
+    E(("shoulder_" + s).c_str(), "body", sg * 0.17 * fw, 0.07, 0.52, 0.13, 0.30, 0.20, "coat");
+  }
+  E("brisket", "body", 0, -0.19, 0.66, 0.13, 0.20, 0.20, breed == "hereford" ? "marking" : "coat");
+  if (breed == "hereford") E("belly", "body", 0, -0.27, 0.05, 0.22, 0.09, 0.55, "marking");
+  if (cow) {   // ubre entre las patas traseras, con cuatro pezones
+    E("udder", "body", 0, -0.31, -0.36, 0.21, 0.17, 0.25, "udder");
+    for (int i = 0; i < 4; i++) {
+      const double x = i % 2 ? 0.10 : -0.10, z = i / 2 ? -0.25 : -0.47;
+      T("teat" + std::to_string(i), "body", x, -0.40, z, x * 1.1, -0.50, z, 0.035, 0.026, "udder");
+    }
+  } else {
+    E("sheath", "body", 0, -0.33, 0.08, 0.05, 0.06, 0.11, "coat");
+  }
+
+  // patas finas con rodilla/corvejón y pezuñas
+  Json legs = Json::array();
+  const struct { const char* n; int x; bool front; } lg[4] = {{"lf", 1, true}, {"rf", -1, true}, {"lh", 1, false}, {"rh", -1, false}};
+  for (const auto& l : lg) {
+    const std::string n = l.n, up = n + "_up", lo = n + "_lo", ft = n + "_ft";
+    bones.set(up, bone_p("body", W(l.x * (l.front ? 0.19 : 0.20) * fw, 0, l.front ? 0.54 : -0.60)));
+    bones.set(lo, bone_p(up, W(0, -L1, 0)));
+    bones.set(ft, bone_p(lo, W(0, -L2, 0)));
+    const char* lm = breed == "hereford" ? "marking" : "leg";
+    if (l.front) {
+      T(up, up, 0, 0.10, 0, 0, -L1, 0.0, 0.125, 0.062, "coat");
+    } else {
+      E((n + "_thigh").c_str(), up.c_str(), 0, -0.02, 0.02, 0.11, 0.27, 0.19, "coat");
+      T(up, up, 0, -0.05, -0.04, 0, -L1, 0.0, 0.11, 0.062, "coat");
+      E((n + "_hock").c_str(), lo.c_str(), 0, 0.0, -0.035, 0.055, 0.08, 0.065, "coat");
+    }
+    E((n + "_knee").c_str(), lo.c_str(), 0, 0.0, l.front ? 0.012 : 0.0, 0.066, 0.075, 0.07, "coat");
+    T(lo, lo, 0, 0, 0, 0, -L2 + 0.04, 0, 0.055, 0.046, lm);
+    E((n + "_fetlock").c_str(), ft.c_str(), 0, 0.02, 0.0, 0.058, 0.055, 0.062, lm);
+    B(ft.c_str(), ft.c_str(), 0, -0.035, 0.03, 0.068, 0.045, 0.085, 0.02, "hoof");
+    Json e = Json::object();
+    e.set("name", n); e.set("upper", up); e.set("lower", lo); e.set("foot", ft); e.set("front", l.front);
+    legs.push(e);
+  }
+
+  // cuello y papada
+  T("neck", "neck", 0, -0.02, -0.08, 0, 0.23, 0.50, 0.23 * nk * fw, 0.135 * nk, "neckm");
+  T("neck_top", "neck", 0, 0.16, -0.08, 0, 0.32, 0.46, 0.13 * nk, 0.10 * nk, "neckm");
+  E("dewlap", "neck", 0, -0.17, 0.17, 0.055, cow ? 0.16 : 0.22, 0.26, breed == "hereford" ? "marking" : "neckm");
+
+  // cabeza larga y cajuda, morro ancho
+  E("poll", "head", 0, 0.0, 0.06, 0.16, 0.12, 0.13, "face");
+  T("skull", "head", 0, -0.015, 0.09, 0, -0.17, 0.31, 0.135, 0.092, "face");
+  for (int sg : {1, -1}) E(sg > 0 ? "jowl_l" : "jowl_r", "head", sg * 0.07, -0.09, 0.11, 0.07, 0.10, 0.11, "face");
+  B("muzzle", "head", 0, -0.205, 0.355, 0.128, 0.086, 0.082, 0.055, "muzzle");
+  B("chin", "jaw", 0, -0.145, 0.22, 0.075, 0.033, 0.085, 0.03, "muzzle");
+  T("jawbone", "jaw", 0, -0.03, 0.02, 0, -0.14, 0.19, 0.075, 0.055, "face");
+  if (breed == "holstein" || breed == "jersey")
+    E("blaze", "head", 0, -0.005, 0.19, 0.050, 0.11, 0.10, breed == "holstein" ? "marking" : "face");
+  for (int sg : {1, -1}) {
+    const std::string s = sg > 0 ? "l" : "r";
+    E(("eye_" + s).c_str(), "head", sg * 0.137, -0.02, 0.15, 0.028, 0.034, 0.030, "eye");
+    E(("nostril_" + s).c_str(), "head", sg * 0.062, -0.185, 0.432, 0.028, 0.026, 0.018, "eye");
+    const std::string eb = "ear_" + s;
+    Json rot = V(0, sg * -12, sg * -14);
+    parts.push(ell(eb, eb, P(eb, sg * 0.14, -0.01, 0.0), P(eb, 0.145, 0.058, 0.078), "ear", &rot));
+    parts.push(ell(eb + "_in", eb, P(eb, sg * 0.16, -0.012, 0.05), P(eb, 0.095, 0.032, 0.040), "muzzle", &rot));
+    if (horns == "short") {
+      T("horn_" + s, "head", sg * 0.09, 0.08, 0.03, sg * 0.21, 0.14, 0.04, 0.040, 0.030, "horn");
+      T("horn2_" + s, "head", sg * 0.20, 0.13, 0.04, sg * 0.23, 0.25, 0.09, 0.030, 0.015, "horn");
+    } else if (horns == "long") {
+      T("horn_" + s, "head", sg * 0.09, 0.08, 0.02, sg * 0.34, 0.12, 0.02, 0.050, 0.036, "horn");
+      T("horn2_" + s, "head", sg * 0.34, 0.12, 0.02, sg * 0.43, 0.30, 0.10, 0.036, 0.014, "horn");
+    }
+  }
+  if (cow || horns == "none") E("forelock", "head", 0, 0.095, 0.05, 0.08, 0.04, 0.07, "face");
+
+  // cola larga con borla
+  T("tail", "tail", 0, 0, 0, 0, -0.44, -0.09, 0.050, 0.034, "coat");
+  T("tail2", "tail2", 0, 0, 0, 0, -0.34, -0.01, 0.034, 0.024, "coat");
+  E("tuft", "tail2", 0, -0.43, -0.01, 0.065, 0.14, 0.065, "tuft");
+
+  if (p.get("yoke").as_bool()) {   // yugo sobre el cuello, colleras, varales y balancín (capa de equipo)
+    T("yoke_bar", "neck", -0.42, 0.32, 0.14, 0.42, 0.32, 0.14, 0.065, 0.065, "yoke");
+    for (int sg : {1, -1}) {
+      const std::string s = sg > 0 ? "l" : "r";
+      T("bow_" + s, "neck", sg * 0.27 * nk, 0.32, 0.14, sg * 0.23 * nk, -0.20, 0.20, 0.030, 0.030, "strap");
+      T("shaft_" + s, "body", sg * 0.39, 0.12, 0.66, sg * 0.39, -0.10, -1.30, 0.035, 0.035, "yoke");
+    }
+    T("bow_under", "neck", -0.23 * nk, -0.20, 0.20, 0.23 * nk, -0.20, 0.20, 0.030, 0.030, "strap");
+    T("swingle", "body", -0.48, -0.10, -1.30, 0.48, -0.10, -1.30, 0.048, 0.048, "yoke");
+    B("girth", "body", 0, 0.06, 0.18, 0.345 * fw, 0.40 * fw, 0.035, 0.30, "strap");
+  }
+
+  Json mats = Json::object();
+  auto patched = [&](const char* ramp, const char* other, double cut, double scale) {
+    Json m = Json::object(), pt = Json::object();
+    m.set("ramp", ramp);
+    pt.set("mat", other); pt.set("cut", cut); pt.set("scale", scale * k); pt.set("seed", p.get("pattern"));
+    m.set("patch", pt);
+    return Json(m);
+  };
+  std::string coat, face, neckm, leg, marking = "cow_white", muzzle = "cow_muzzle", tuft, ear;
+  if (breed == "holstein") { coat = "cow_white"; face = "cow_black"; neckm = "cow_black"; leg = "cow_white"; tuft = "cow_white"; ear = "cow_black"; }
+  else if (breed == "jersey") { coat = "cow_tan"; face = "cow_brown"; neckm = "cow_tan"; leg = "cow_brown"; marking = "cow_tan"; tuft = "cow_black"; ear = "cow_brown"; }
+  else if (breed == "hereford") { coat = "cow_red"; face = "cow_white"; neckm = "cow_red"; leg = "cow_white"; tuft = "cow_white"; ear = "cow_red"; }
+  else if (breed == "angus") { coat = "cow_black"; face = "cow_black"; neckm = "cow_black"; leg = "cow_black"; marking = "cow_black"; muzzle = "fur_grey"; tuft = "cow_black"; ear = "cow_black"; }
+  else { coat = "cow_brown"; face = "cow_brown"; neckm = "cow_brown"; leg = "cow_brown"; marking = "cow_tan"; muzzle = "cow_muzzle"; tuft = "cow_black"; ear = "cow_brown"; }
+  if (breed == "holstein") {
+    mats.set("coat", patched("cow_white", "patch", 0.500, 0.40));
+    mats.set("patch", "cow_black");
+  } else {
+    mats.set("coat", coat);
+  }
+  mats.set("face", face); mats.set("neckm", neckm); mats.set("leg", leg); mats.set("marking", marking);
+  mats.set("muzzle", muzzle); mats.set("tuft", tuft); mats.set("ear", ear);
+  mats.set("udder", "pig_pale"); mats.set("horn", "horn"); mats.set("hoof", "hoof_dark");
+  mats.set("eye", eye_mat());
+  mats.set("yoke", "wood_light"); mats.set("strap", "leather");
+
+  Json out = Json::object();
+  out.set("name", "cow");
+  out.set("fit", 2.9 * k);
+  out.set("bones", bones); out.set("parts", parts); out.set("materials", mats);
+  Json sh = Json::object();
+  sh.set("rx", 0.40 * k); sh.set("rz", 1.0 * k);
+  out.set("shadow", sh);
+  Json an = Json::object();
+  an.set("type", "cattle"); an.set("body", "body"); an.set("head", "head"); an.set("neck", "neck");
+  an.set("tail", "tail"); an.set("tail2", "tail2"); an.set("jaw", "jaw"); an.set("ear_l", "ear_l"); an.set("ear_r", "ear_r");
+  an.set("legs", legs); an.set("build", fat);
+  Json gaits = Json::object(), walk = Json::object();
+  walk.set("beta", 0.68); walk.set("stride_k", 1.0); walk.set("lift_k", 0.11); walk.set("yref_k", 0.95);
+  walk.set("amp_k", 0.02); walk.set("amp_max_k", 0.04);
+  gaits.set("walk", walk);
+  an.set("gaits", gaits);
+  out.set("animator", an);
+  return out;
+}
+
+Json cow_sample(PCG32& rng) {
+  Json p = Json::object();
+  p.set("kind", "cow");
+  p.set("breed", rng.choice(Strs{"holstein", "holstein", "jersey", "hereford", "angus", "brown"}));
+  p.set("size", r3(rng.uniform(0.96, 1.04)));
+  p.set("fat", r3(rng.uniform(0.92, 1.1)));
+  p.set("horns", "auto");
+  p.set("pattern", (int64_t)(rng.next_u32() % 1000u));
+  p.set("yoke", false);
+  return p;
+}
+
 // ================================================================ árbol
 Json tree_sample(PCG32& rng) {
   const Strs leaf = family("leaf");
@@ -707,6 +901,7 @@ const Arch kArch[] = {
     {"persona", persona_sample, persona_build},
     {"pig", pig_sample, pig_b},
     {"tree", tree_sample, tree_build},
+    {"cow", cow_sample, cow_build},   // al final: los índices anteriores de la API C no cambian
 };
 const Arch& find_arch(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return a;

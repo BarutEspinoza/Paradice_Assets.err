@@ -995,5 +995,12 @@
   "variation": {
    "size": 0.1
   }
+ },
+ {
+  "id": "tool_yoke",
+  "recipe": "tool.yoke",
+  "label_es": "Yugo de buey",
+  "tags": ["granja"],
+  "params": {}
  }
 ]

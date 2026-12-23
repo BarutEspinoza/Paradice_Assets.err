@@ -224,6 +224,18 @@ Asset::Asset(const Json& d) : data(d) {
     mid[m.first] = (int)materials.size();
     materials.push_back(std::move(mt));
   }
+  for (const auto& m : mats.members()) {
+    if (!m.second.is_object()) continue;
+    const Json* pt = m.second.find("patch");
+    if (!pt) continue;
+    auto it = mid.find(pt->get("mat").str());
+    if (it == mid.end()) throw Error(E_ASSET, "material '" + m.first + "': 'patch.mat' inexistente");
+    Material& mt = materials[(size_t)mid[m.first]];
+    mt.patch_mat = it->second;
+    mt.patch_scale = std::fmax(0.01, pt->get_num("scale", 0.4));
+    mt.patch_cut = pt->get_num("cut", 0.55);
+    mt.patch_seed = (uint32_t)(uint64_t)pt->get_num("seed", 0.0);
+  }
   if (weather.on) {
     auto add_ramp = [&](const char* key, const char* dflt, const char* nm) {
       Material mt;
