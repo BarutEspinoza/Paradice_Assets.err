@@ -24,18 +24,20 @@ Autor: **Byleem Codex**.
 | Atacar (dos tajos encadenados; mantener = golpe fuerte) | clic izquierdo al vacío · J | RT · X si no hay nada cerca |
 | Bloquear (moviéndose, avanzar cubierto) | clic derecho o K (mantener) | LT |
 | Recoger / usar lo cercano (mantener repite) | F o clic sobre el objeto | X |
-| Comer bayas (recupera vida y algo de aguante) | G | D-pad arriba (sin edificio al lado) |
+| Comer (lo que lleves en la mano; si no, lo más ligero) | G | D-pad arriba (sin edificio al lado) |
 | Beber en la orilla (recupera aguante) | F junto al agua | X junto al agua |
-| Panel de equipamiento | I / Tab | View (Back) |
-| Panel de fabricación y construcción | C | Y |
-| Mejorar el edificio automático cercano | U | D-pad arriba |
+| Inventario | I | View (Back) |
+| Apariencia (equipamiento estético) | Tab | botón «Apariencia» del inventario |
+| Barra rápida (3 huecos) | 1, 2, 3 | stick derecho arriba / abajo |
+| Panel de fabricación (también F junto a una estación) | C | Y |
+| Mejorar producción · desmontar estación o cofre vacío | U | D-pad arriba |
 | Cerrar paneles, cancelar colocación; sin nada abierto, pausa | Esc (clic derecho cancela) | B (no abre la pausa) |
 | Girar cámara | Q / E (45°) | LB / RB (45°) · stick derecho (continuo) |
 | Zoom (pasos enteros) | rueda del ratón | D-pad izquierda / derecha |
 | Ayuda | F1 | D-pad abajo |
 | Pausa | Esc o P | Start |
 | Guardar (anfitrión / solo) | F5 | menú de pausa |
-| Depuración: radio 300 m / ir al borde | F3 / F4 | — |
+| Ayudas de prueba / ir al borde del mundo | F3 / F4 | menú de pausa / — |
 
 En los menús y paneles: D-pad o stick izquierdo para moverse, A para elegir, B para volver.
 
@@ -53,7 +55,7 @@ desplazamiento de `root_motion_m`), trepar terrazas, herido (daño por caída), 
 picar y talar. El recurso se pide al servidor en el fotograma de impacto. Con **pico** se pica roca y mena y con
 **hacha** se talan árboles si van en la mano (al fabricarlos se empuñan solos).
 
-El panel de equipamiento cambia mano principal (espada, pico, hacha, martillo, báculo, antorcha, azada, lanza), escudo,
+El panel de apariencia cambia mano principal (espada, pico, hacha, martillo, báculo, antorcha, azada, lanza), escudo,
 cabeza, armadura y espalda (capa, mochila). Es estético: se combina libremente y los demás jugadores lo ven.
 
 ### Agua, golpes y comida
@@ -66,19 +68,41 @@ cabeza, armadura y espalda (capa, mochila). Es estético: se combina libremente 
   interrumpe. Con menos de 30 de vida se cojea y no se esprinta. Se puede atacar estando herido.
   De momento solo hieren las caídas; para enemigos está `Player.take_damage(daño, origen)` (o el RPC `net_damage`).
 
-## Juego
+## Economía
 
-- **Recoger:** árboles (madera), rocas (piedra), arbustos (bayas) y menas (solo con pico). Golpes necesarios en
-  `scripts/tool_tiers.gd` (árbol o roca: mano 14, madera 11, piedra 8, metal 4; hacha y pico actuales cuentan como piedra).
-  Lo que se rompe cae al suelo, se recoge solo a menos de 1,5 m y desaparece a los 5 minutos.
-  Los recursos vuelven a crecer, pero nunca dentro o junto a una construcción o un jugador.
+Sale de `../docs/diseno/` (`recetas.json`, `ECONOMIA.md`). El juego lee en tiempo de ejecución `data/recetas.json`
+(copia de las 168 recetas) y `data/economia.json` (recolección, pilas, mochilas, herramientas y durabilidad, comida,
+producción, piezas de construcción, hitos y kit de prueba): se ajusta sin tocar código.
+
+- **Inventario:** 3 huecos rápidos y 9 base; la mochila se equipa sola y da +3, +6 o +9. Lo que no cabe cae al suelo.
+- **Recolección:** árboles (troncos, palos, resina, semillas), rocas y guijarros (piedra), arbustos (bayas, fibra),
+  hierbas (fibra, semillas) y vetas (pico de piedra o mejor). Golpes por herramienta: árbol o roca mano 14, madera 11,
+  piedra 8, hierro 4. Las herramientas se gastan y se rompen. Árboles, rocas y vetas no vuelven a crecer
+  en mundos nuevos; las partidas anteriores (generador 1) siguen reponiendo todo.
+- **Pala:** cava tierra, arena, grava o arcilla según casilla y bioma (3 capas). Solo recoge: el terreno no baja,
+  porque sale de la semilla.
+- **Fabricar:** a mano en cualquier sitio; lo demás junto a su estación (a 4 m o menos), con cola y barra de progreso.
+  Las estaciones son objetos que se colocan.
+- **Producción:** aserradero, mina y huerto producen por minuto según su nivel, se llenan («¡LLENO!») y se mejoran con U.
+  Aserradero: 8, 12, 15, 20 y 24 por minuto; mina: 8, 10,7, 13,3, 16 y 20.
+- **Comida:** la barra baja 2,5 por minuto; por debajo del 20 % no vuelve el aguante. A 0 se pierde
+  1 de vida cada 10 s (aviso en pantalla) y se puede morir de hambre.
+
+### Probar la economía
+
+- **F3** (o menú de pausa): *ayudas de prueba*, no son parte del juego. Kit de arranque, recolección ×1/×2/×5, radio de
+  300 m, cronómetro con los hitos y su tiempo de diseño. Solo el anfitrión.
+- **Menú de pausa → «Modo prueba de economía»:** apunta cuándo llegas a cada hito en `user://economia_log.txt`
+  (misma carpeta que los mundos, ver «Guardado»). Ese archivo es el que hay que enviar.
+
+Todavía no: forraje obligatorio, animales (cuero, lana, leche…; sin ellos no salen las mochilas intermedia y de viajero),
+desplantador, combate con desgaste de armas ni efectos temporales de la comida.
+Los números de animales sin forraje ya están en `data/economia.json` (`animales`), pero nada los lee aún. El bronce es
+solo para armas y armadura: la receta de la mochila de viajero queda `desactivada` en `data/recetas.json`.
+
 - **Obstáculos:** troncos, rocas, menas, arbustos y edificios frenan; flores, hierbas y huertos se pisan.
 - **Aguante:** esprintar, rodar, el golpe fuerte y saltar lo gastan; vuelve tras 1 s. A cero no se esprinta ni se rueda
   y se anda más lento hasta recuperar un cuarto.
-- **Fabricar:** hacha, pico. **Construir:** fogata (punto de reaparición), cofre (F guarda/saca recursos),
-  banco de trabajo (desbloquea los automáticos).
-- **Incrementales:** aserradero (madera), cantera (piedra) y huerto (bayas) producen solos, acumulan en su almacén
-  (F recoge) y se mejoran con U hasta el nivel 5 con coste creciente (×1,7 por nivel).
 - **Relieve:** terrazas de 1 m con acantilados y rampas naturales. Andar contra un escalón de un nivel lo sube solo;
   dos niveles se alcanzan saltando contra ellos; más, no. Caer más de ~3 m
   hace daño (barra de vida); si mueres reapareces en tu última fogata o en el inicio.
@@ -119,8 +143,8 @@ Dentro del modo no se ataca, bloquea ni rueda, y el D-pad deja de hacer zoom.
 - **Piezas:** suelo, muro, murete, puerta (3 niveles, se abre), ventana, tejado plano, tejado inclinado, escalera
   (sube un bloque), poste y cerca. Muros, muretes y cercas se unen solos según los vecinos.
 - **Apoyo:** por encima de la capa 0 hace falta un bloque contiguo (los tejados admiten apoyo en diagonal).
-- **Coste:** 1 unidad por pieza (la puerta 2): madera → madera; piedra → piedra; ladrillo y adobe → 1 piedra + 1 madera
-  (todavía no existen como objetos). Quitar devuelve el 100 %. No se usan aún las recetas de `docs/diseno/recetas.json`.
+- **Coste:** la receta de cada pieza en `recetas.json` (muro de madera: 2 tablones; puerta: 6). Primero se gasta la pieza
+  ya fabricada; si no, sus ingredientes, siempre que la receta esté descubierta. Quitar devuelve el 100 %.
 - **Hogar:** habitación cerrada (muros, ventanas o puerta en todo el borde, **esquinas incluidas**), con suelo y tejado en
   todo el interior (máximo 80 casillas) y al menos una puerta. Aparece «Hogar construido» y pasa a ser tu punto de
   reaparición (sin cama por ahora).
@@ -174,14 +198,16 @@ godot --headless --path sandbox -s tests/test_mando.gd          # mando: stick, 
 godot --headless --path sandbox -s tests/test_fisica.gd         # escalones, obstáculos, objetos tirados, aguante, Esc
 godot --headless --path sandbox -s tests/test_guardado.gd       # guardar, recargar, migrar, exportar e importar
 godot --headless --path sandbox -s tests/test_movimientos.gd    # nado, ataques en marcha, comer, beber y heridas
+godot --headless --path sandbox -s tests/test_construccion.gd   # construcción por bloques
+godot --headless --path sandbox -s tests/test_economia.gd       # recetas, inventario, estaciones y un bot hasta la cabaña
 ```
 
-La prueba multijugador arranca un anfitrión y tres clientes en el mismo proceso, tala un árbol, construye un banco y
-un aserradero, comprueba que el servidor y los demás pares ven los cambios y que un cliente tardío recibe los diffs.
+La prueba multijugador arranca un anfitrión y tres clientes en el mismo proceso, tala un árbol, coloca una mesa de trabajo
+y un aserradero, comprueba que el servidor y los demás pares ven los cambios y que un cliente tardío recibe los diffs.
 
 Capturas (necesita pantalla o `xvfb`):
 `xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 --path sandbox -s tools/capturas.gd`
-(se guardan en `capturas/`).
+(se guardan en `capturas/`; las de economía, con `tools/capturas_economia.gd`).
 
 ## El pack de assets
 

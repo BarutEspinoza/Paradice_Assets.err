@@ -17,6 +17,7 @@ var players: Node3D
 var spawner: MultiplayerSpawner
 var cam: Camera3D
 var hud: HUD
+var ui: EcoUI
 var local_player: Player
 var cam_yaw := 0.0
 var cam_target := 0.0
@@ -75,14 +76,22 @@ func _ready() -> void:
 	hud = HUD.new()
 	layer.add_child(hud)
 	layer.visible = render_enabled
+	ui = EcoUI.new()
+	hud.game.add_child(ui)
+	hud.eco_ui = ui
+	ui.setup(self)
+	hud.debug_pressed.connect(func(): _set_pause(false); ui.toggle_debug())
+	hud.log_toggled.connect(func():
+		ui.set_log(not ui.log_on)
+		hud.log_btn.text = "Modo prueba de economía: " + ("SÍ" if ui.log_on else "NO")
+		if ui.log_on:
+			world.message.emit("Los tiempos de los hitos se guardan en %s" % ProjectSettings.globalize_path(EcoUI.log_path)))
 	build = BuildingMode.new()
 	add_child(build)
 	build.setup(self)
 	hud.solo_pressed.connect(_menu_solo)
 	hud.host_pressed.connect(_menu_host)
 	hud.join_pressed.connect(_menu_join)
-	hud.craft_pressed.connect(func(i): world.ask("srv_craft", [i]))
-	hud.build_pressed.connect(_begin_place)
 	hud.exit_pressed.connect(back_to_menu)
 	hud.resume_pressed.connect(_set_pause.bind(false))
 	hud.save_pressed.connect(save_game)
@@ -112,8 +121,8 @@ func _ready() -> void:
 func _setup_input() -> void:
 	var keys := {"mov_adelante": [KEY_W, KEY_UP], "mov_atras": [KEY_S, KEY_DOWN], "mov_izq": [KEY_A, KEY_LEFT], "mov_der": [KEY_D, KEY_RIGHT],
 		"saltar": [KEY_SPACE], "rodar": [KEY_R, KEY_ALT], "agacharse": [KEY_CTRL], "andar": [KEY_Z], "atacar": [KEY_J], "bloquear": [KEY_K],
-		"inventario": [KEY_I, KEY_TAB], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "comer": [KEY_G], "mejorar": [KEY_U], "panel": [KEY_C],
-		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "dbg_radio": [KEY_F3], "dbg_borde": [KEY_F4],
+		"inventario": [KEY_I], "equipo": [KEY_TAB], "hot_1": [KEY_1], "hot_2": [KEY_2], "hot_3": [KEY_3], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "comer": [KEY_G], "mejorar": [KEY_U], "panel": [KEY_C],
+		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "depurar": [KEY_F3], "dbg_borde": [KEY_F4],
 		"correr": [KEY_SHIFT], "pausa": [KEY_P]}
 	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
 		"agacharse": [JOY_BUTTON_B], "rodar": [JOY_BUTTON_RIGHT_STICK], "inventario": [JOY_BUTTON_BACK],
@@ -122,7 +131,8 @@ func _setup_input() -> void:
 	# eje, sentido: stick izquierdo para mover, derecho para girar la camara (continuo), gatillos para zoom por pasos
 	var axes := {"mov_izq": [JOY_AXIS_LEFT_X, -1.0], "mov_der": [JOY_AXIS_LEFT_X, 1.0], "mov_adelante": [JOY_AXIS_LEFT_Y, -1.0],
 		"mov_atras": [JOY_AXIS_LEFT_Y, 1.0], "cam_izq": [JOY_AXIS_RIGHT_X, -1.0], "cam_der": [JOY_AXIS_RIGHT_X, 1.0],
-		"bloquear": [JOY_AXIS_TRIGGER_LEFT, 1.0], "atacar": [JOY_AXIS_TRIGGER_RIGHT, 1.0]}
+		"bloquear": [JOY_AXIS_TRIGGER_LEFT, 1.0], "atacar": [JOY_AXIS_TRIGGER_RIGHT, 1.0],
+		"hot_prev": [JOY_AXIS_RIGHT_Y, -1.0], "hot_next": [JOY_AXIS_RIGHT_Y, 1.0]}
 	var mouse := {"bloquear": MOUSE_BUTTON_RIGHT}
 	var names := {}
 	for a in keys: names[a] = true
@@ -152,6 +162,8 @@ func _setup_input() -> void:
 		# zona muerta del stick: 0.2 para movimiento y camara; los gatillos usan el umbral por defecto
 		if a.begins_with("mov_") or a.begins_with("cam_"):
 			InputMap.action_set_deadzone(a, 0.2)
+		elif a.begins_with("hot_p") or a.begins_with("hot_n"):
+			InputMap.action_set_deadzone(a, 0.75)
 		elif a in ["atacar", "bloquear"]:
 			InputMap.action_set_deadzone(a, 0.4)
 
@@ -292,7 +304,7 @@ func back_to_menu(reason: String = "") -> void:
 	world._clear()
 	_stop_net()
 	cancel_place()
-	hud.equip_panel.visible = false
+	ui.close_all()
 	_had_tools = {}
 	hud.refresh_worlds()
 	hud.show_menu(true)
@@ -353,23 +365,59 @@ func _on_died() -> void:
 
 # ------------------------------------------------------------------ equipo
 var _had_tools := {}
+## tipo de herramienta -> objeto que se ve en la mano
+const HAND := {"hacha": "axe", "pico": "pickaxe", "espada": "sword", "lanza": "spear", "pala": "hoe", "azada": "hoe",
+	"martillo": "hammer", "garrote": "hammer"}
+var _upgrade_ask := {}           # desmontar pide confirmación
 
-func _on_inventory(inv: Dictionary) -> void:
-	hud.set_inventory(inv)
+func _on_inventory(_inv: Dictionary) -> void:
+	ui.refresh()
 	# una herramienta recien fabricada se empuña sola
-	for k in [["hacha", "axe"], ["pico", "pickaxe"]]:
-		var has := int(inv.get(k[0], 0)) > 0
-		if has and _had_tools.get(k[0], true) == false and local_player != null:
-			local_player.equip("main_hand", k[1])
-			hud.refresh_equipment(local_player)
-		_had_tools[k[0]] = has
+	var have := {}
+	for sl in world.my_inv.get("s", []):
+		if sl != null and HAND.has(Economy.tool_of(sl["id"]).get("tipo", "")):
+			have[sl["id"]] = true
+	for id in have:
+		if not _had_tools.is_empty() and not _had_tools.has(id):
+			equip_item(id)
+	if local_player != null:
+		have["_"] = true
+		_had_tools = have
+	if placing != "" and Inv.count(world.my_inv, placing) < 1:
+		cancel_place()
 
-func _toggle_equipment() -> void:
-	hud.equip_panel.visible = not hud.equip_panel.visible
-	if hud.equip_panel.visible:
-		hud.craft_panel.visible = false
+func equip_item(id: String) -> void:
+	var vis: String = HAND.get(Economy.tool_of(id).get("tipo", ""), "")
+	if local_player != null and vis != "" and local_player.equipped("main_hand") != vis:
+		local_player.equip("main_hand", vis)
 		hud.refresh_equipment(local_player)
-	hud.release_focus_all()
+
+## Elige un hueco de la barra rápida: empuña la herramienta o empieza a colocar el objeto.
+func select_hot(i: int) -> void:
+	if local_player == null:
+		return
+	world.eco.ask("srv_slot", ["sel", i])
+	var s: Array = world.my_inv.get("s", [])
+	var id: String = s[i]["id"] if i < s.size() and s[i] != null else ""
+	cancel_place()
+	if World.BUILD.has(id):
+		_begin_place(id)
+	elif id != "":
+		equip_item(id)
+		hud.push_message("En la mano: " + Economy.name_of(id))
+	ui.refresh()
+
+func held() -> String:
+	var s: Array = world.my_inv.get("s", [])
+	var i := int(world.my_inv.get("sel", 0))
+	return s[i]["id"] if i < s.size() and s[i] != null else ""
+
+func toggle_equipment() -> void:
+	var on := not hud.equip_panel.visible
+	ui.close_all()
+	hud.equip_panel.visible = on
+	if on:
+		hud.refresh_equipment(local_player)
 	hud.focus_default()
 
 func _cycle_equip(slot: String, step: int) -> void:
@@ -383,12 +431,13 @@ func _cycle_equip(slot: String, step: int) -> void:
 func _begin_place(type: String) -> void:
 	build.set_active(false)
 	cancel_place()
+	ui.close_all()
 	placing = type
 	var def: Dictionary = World.BUILD[type]
 	ghost = SpriteActor.new()
 	add_child(ghost)
 	ghost.setup(pack.sprites[def["sprite"]], pack.px_per_m, Color(1, 1, 1, 0.6))
-	hud.push_message("Colocando %s: %s construir, %s cancelar" % [def["label"], InputHints.pick("clic izquierdo", "A"),
+	hud.push_message("Colocando %s: %s colocar, %s cancelar" % [def["label"], InputHints.pick("clic izquierdo o F", "X"),
 		InputHints.pick("Esc / clic derecho", "B")])
 
 func cancel_place() -> void:
@@ -433,6 +482,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 		return
 	if build.handle(ev):
 		return
+	for i in Inv.HOTBAR:
+		if ev.is_action_pressed("hot_%d" % (i + 1)):
+			select_hot(i)
+			return
 	if ev is InputEventMouseButton and ev.pressed:
 		match ev.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
@@ -447,7 +500,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 		rotate_camera(-1)
 	elif ev.is_action_pressed("rot_der"):
 		rotate_camera(1)
-	elif ev is InputEventJoypadButton and (hud.equip_panel.visible or hud.craft_panel.visible) and (ev.is_action_pressed("zoom_mas") or ev.is_action_pressed("zoom_menos") or ev.is_action_pressed("ayuda") or ev.is_action_pressed("mejorar")):
+	elif ev is InputEventJoypadButton and (hud.equip_panel.visible or ui.any_open()) and (ev.is_action_pressed("zoom_mas") or ev.is_action_pressed("zoom_menos") or ev.is_action_pressed("ayuda") or ev.is_action_pressed("mejorar")):
 		return   # el D-pad navega el panel
 	elif ev.is_action_pressed("zoom_mas"):
 		_zoom(1)
@@ -456,28 +509,30 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("pausa"):
 		_set_pause(not hud.pause_box.visible)
 	elif ev.is_action_pressed("cancelar"):
-		if local_player != null and (placing != "" or hud.pause_box.visible or hud.craft_panel.visible or hud.equip_panel.visible):
+		var open := hud.equip_panel.visible or ui.any_open()
+		if local_player != null and (placing != "" or hud.pause_box.visible or open):
 			local_player.b_blocked = true
-		if hud.equip_panel.visible:
-			hud.equip_panel.visible = false
+		if open:
+			ui.close_all()
 		elif placing != "":
 			cancel_place()
 		elif hud.pause_box.visible:
 			_set_pause(false)
-		elif hud.craft_panel.visible:
-			hud.craft_panel.visible = false
 		elif ev is InputEventKey:      # B del mando no abre la pausa (es agacharse); Start sí
 			_set_pause(true)
 	elif ev.is_action_pressed("inventario"):
-		_toggle_equipment()
+		ui.toggle_inventory()
+		hud.focus_default()
+	elif ev.is_action_pressed("equipo"):
+		toggle_equipment()
 	elif ev.is_action_pressed("panel"):
 		toggle_craft()
+	elif ev.is_action_pressed("depurar"):
+		ui.toggle_debug()
 	elif ev.is_action_pressed("ayuda"):
 		hud.help_lbl.visible = not hud.help_lbl.visible
 	elif ev.is_action_pressed("guardar"):
 		save_game()
-	elif ev.is_action_pressed("dbg_radio") and multiplayer.is_server():
-		world.ask("srv_set_radius", [300.0 if world.radius > 1000.0 else 62500.0])
 	elif ev.is_action_pressed("dbg_borde") and local_player != null:
 		var d := world.wg.d0 - 12.0
 		local_player.teleport(d, 0.5)
@@ -486,11 +541,13 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("mejorar"):
 		var near := _nearest_bld()
 		if not near.is_empty():
-			world.ask("srv_upgrade", [near["tile"].x, near["tile"].y])
+			_upgrade(near["tile"])
 		elif ev is InputEventJoypadButton:
 			_eat()      # D-pad arriba sin edificio al lado: comer
 	elif ev.is_action_pressed("accion"):
-		if ev is InputEventJoypadButton:
+		if placing != "" and ghost_ok:
+			world.ask("srv_place", [placing, ghost_tile.x, ghost_tile.y])
+		elif ev is InputEventJoypadButton:
 			# X: recoger/usar lo que haya al lado; si no hay nada, atacar
 			if not _act_nearest() and placing == "" and local_player != null:
 				local_player.request_attack("mando")
@@ -498,9 +555,23 @@ func _unhandled_input(ev: InputEvent) -> void:
 			_act_nearest()
 
 func toggle_craft() -> void:
-	hud.craft_panel.visible = not hud.craft_panel.visible
-	hud.equip_panel.visible = false
+	if hud.craft_panel.visible:
+		ui.close_all()
+	else:
+		ui.open_craft()
 	hud.focus_default()
+
+## Mejorar un edificio de producción; una estación se desmonta pulsando dos veces.
+func _upgrade(t: Vector2i) -> void:
+	var b := world.get_bld(t)
+	if not World.BUILD[b["type"]].has("prod"):
+		var now := Time.get_ticks_msec()
+		if _upgrade_ask.get("t") != t or now - int(_upgrade_ask.get("at", 0)) > 3000:
+			_upgrade_ask = {"t": t, "at": now}
+			world.message.emit("Pulsa otra vez para desmontar: %s" % World.BUILD[b["type"]]["label"])
+			return
+		_upgrade_ask = {}
+	world.ask("srv_upgrade", [t.x, t.y])
 
 ## Abre o cierra la puerta que haya al alcance.
 func try_door() -> bool:
@@ -517,7 +588,8 @@ func _zoom(d: int) -> void:
 
 func _set_pause(on: bool) -> void:
 	hud.pause_box.visible = on
-	hud.craft_panel.visible = hud.craft_panel.visible and not on
+	if on:
+		ui.close_all()
 	if local_player != null:
 		local_player.input_enabled = not on
 	if on:
@@ -555,7 +627,13 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 			best = e
 	if not best.is_empty():
 		_act(best)
-	elif attack:
+		return
+	if not running and Economy.tool_of(held()).get("tipo", "") == "pala":
+		var g := world.pick_ground(cam.project_ray_origin(pos), cam.project_ray_normal(pos), local_player.py)
+		if not g.is_empty() and Vector2(g[0] - local_player.px, g[1] - local_player.pz).length() < 2.5:
+			_dig(Vector2i(floori(g[0]), floori(g[1])))
+			return
+	if attack:
 		var hit := world.pick_ground(cam.project_ray_origin(pos), cam.project_ray_normal(pos), local_player.py)
 		if not hit.is_empty() and not local_player.moving:
 			local_player.face_to(hit[0], hit[1])
@@ -563,13 +641,39 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 
 ## Empieza la animacion; la peticion al servidor sale en su fotograma de impacto.
 func _act(e: Dictionary) -> void:
+	if e["type"] == "bld":
+		var type: String = world.get_bld(e["tile"]).get("type", "")
+		var def: Dictionary = World.BUILD.get(type, {})
+		if not def.has("prod") and type != "cofre":
+			if not ui.recipes_of(type).is_empty():
+				ui.open_craft(type)
+				hud.focus_default()
+			return
+	else:
+		# la herramienta adecuada que se lleve se ve en la mano
+		var need: String = World.HARV.get(e["kind"], {}).get("tool", "")
+		var slot := Inv.best_tool(world.my_inv, need)
+		if slot >= 0:
+			equip_item(world.my_inv["s"][slot]["id"])
 	if not local_player.request_gather(e) and local_player.info.is_empty():
 		_send_act(e)
+
+## Casilla que se cava con la pala: la de delante.
+func dig_tile() -> Vector2i:
+	var p := local_player
+	return Vector2i(floori(p.px + sin(p.facing) * 1.0), floori(p.pz + cos(p.facing) * 1.0))
+
+func _dig(t: Vector2i) -> void:
+	if local_player.request_gather({"tile": t, "kind": "dig", "type": "dig"}) or local_player.info.is_empty():
+		if local_player.info.is_empty():
+			world.eco.ask("srv_dig", [t.x, t.y])
 
 func _send_act(e: Dictionary) -> void:
 	var t: Vector2i = e["tile"]
 	if e["type"] == "prop":
 		world.ask("srv_harvest", [t.x, t.y])
+	elif e["type"] == "dig":
+		world.eco.ask("srv_dig", [t.x, t.y])
 	else:
 		world.ask("srv_interact", [t.x, t.y])
 
@@ -589,6 +693,16 @@ func _act_nearest() -> bool:
 	if build.active:
 		return false
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
+	# las hierbas ceden el turno a lo que haya igual de cerca
+	list.sort_custom(func(a, b): return a["dist"] + (1.2 if a["kind"] == "flower" else 0.0) < b["dist"] + (1.2 if b["kind"] == "flower" else 0.0))
+	var tool: String = Economy.tool_of(held()).get("tipo", "")
+	if list.is_empty() or list[0]["dist"] > 1.6:
+		if tool == "pala" and world.eco.can_dig(dig_tile()) == "":
+			_dig(dig_tile())
+			return true
+		if tool == "cubo" and local_player.water_in_reach() != Vector2.ZERO:
+			world.eco.ask("srv_fill")
+			return true
 	# junto al agua y sin nada pegado: beber
 	if (list.is_empty() or list[0]["dist"] > 1.6) and local_player.request_drink():
 		return true
@@ -597,13 +711,25 @@ func _act_nearest() -> bool:
 	_act(list[0])
 	return true
 
+## Come lo que se lleve en la mano si es comida; si no, la comida más ligera del inventario.
 func _eat() -> void:
 	if local_player == null:
 		return
-	if int(world.my_inv.get("bayas", 0)) < 1:
-		world.message.emit("No tienes bayas para comer.")
+	var pick := held()
+	if Economy.food_of(pick).is_empty():
+		pick = ""
+		for sl in world.my_inv.get("s", []):
+			if sl != null and not Economy.food_of(sl["id"]).is_empty() and Economy.food_of(sl["id"])["hambre"] > 0:
+				if pick == "" or Economy.food_of(sl["id"])["hambre"] < Economy.food_of(pick)["hambre"]:
+					pick = sl["id"]
+	if pick == "":
+		world.message.emit("No tienes nada para comer.")
 	else:
-		local_player.request_eat("bayas")
+		local_player.request_eat(pick)
+
+func eat(item: String) -> void:
+	if local_player != null:
+		local_player.request_eat(item)
 
 # ------------------------------------------------------------------ guardado
 func _can_save() -> bool:
@@ -705,6 +831,13 @@ func _process(delta: float) -> void:
 	hud.hp_bar.value = local_player.hp
 	hud.stamina_bar.value = local_player.stamina
 	hud.stamina_bar.modulate = Color(1, 0.6, 0.4) if local_player.exhausted else Color.WHITE
+	hud.food_bar.value = local_player.food
+	hud.starve_lbl.visible = local_player.food <= 0.0
+	hud.food_bar.modulate = Color(1, 0.55, 0.45) if local_player.food < float(Economy.data["hambre"]["sin_aguante_bajo"]) else Color.WHITE
+	if not hud.pause_box.visible and not ui.any_open() and absf(Input.get_action_strength("cam_der") - Input.get_action_strength("cam_izq")) < 0.5:
+		for d in [["hot_prev", -1], ["hot_next", 1]]:
+			if Input.is_action_just_pressed(d[0]):
+				select_hot(posmod(int(world.my_inv.get("sel", 0)) + d[1], Inv.HOTBAR))
 	if hud.game.visible:
 		_hud_info(delta)
 	# mantener el boton de accion pulsado repite el golpe
@@ -728,7 +861,10 @@ func _process(delta: float) -> void:
 func _over_ui() -> bool:
 	var mp := get_viewport().get_mouse_position()
 	return (hud.craft_panel.visible and hud.craft_panel.get_global_rect().has_point(mp)) \
-		or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp))
+		or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
+		or (ui.inv_panel.visible and ui.inv_panel.get_global_rect().has_point(mp)) \
+		or (ui.debug_panel.visible and ui.debug_panel.get_global_rect().has_point(mp)) \
+		or (ui.hotbar.visible and ui.hotbar.get_global_rect().has_point(mp))
 
 func _update_camera(delta: float) -> void:
 	var lp := local_player
@@ -751,7 +887,7 @@ func _update_camera(delta: float) -> void:
 func _hud_info(delta: float) -> void:
 	var lp := local_player
 	var d := sqrt(lp.px * lp.px + lp.pz * lp.pz)
-	hud.dbg_lbl.text = "FPS %d · pos %.0f, %.0f · alt %.1f m\nchunks %d · radio %d m · borde a %d m · F3 radio de prueba" % [
+	hud.dbg_lbl.text = "FPS %d · pos %.0f, %.0f · alt %.1f m\nchunks %d · radio %d m · borde a %d m" % [
 		Engine.get_frames_per_second(), lp.px, lp.pz, lp.py, world.chunks.size(), int(world.radius), int(world.radius - d)]
 	hud.dbg_lbl.visible = not build.active
 	if build.active:
@@ -761,23 +897,31 @@ func _hud_info(delta: float) -> void:
 		return
 	var info := ""
 	var near := world.props_near(lp.px, lp.pz, 3.5)
+	near.sort_custom(func(a, b): return a["dist"] + (1.2 if a["kind"] == "flower" else 0.0) < b["dist"] + (1.2 if b["kind"] == "flower" else 0.0))
 	if not near.is_empty():
 		var e: Dictionary = near[0]
 		if e["type"] == "prop":
 			var h: Dictionary = World.HARV[e["kind"]]
 			info = "%s recoger %s" % [InputHints.tag("Clic / F", "X"), h["label"]]
-			if h["need"] and int(world.my_inv.get("pico", 0)) == 0:
-				info += " (necesitas pico)"
+			if e["kind"] == "ore" and ToolTiers.damage(world.my_inv, "ore") == 0:
+				info += " (necesitas pico de piedra)"
 		else:
 			var b := world.get_bld(e["tile"])
 			var def: Dictionary = World.BUILD[b["type"]]
-			info = "%s · nivel %d" % [def["label"], b["level"]]
+			info = def["label"]
 			if def.has("prod"):
-				info += " · almacén %d/%d %s\n%s recoger · %s mejorar (%s)" % [int(b["stock"]), int(def["prod"]["cap"]) * b["level"],
-					World.ITEM_NAMES[def["prod"]["item"]].to_lower(), InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba"),
-					hud._cost_text(world.upgrade_cost(b)) if b["level"] < World.MAX_LEVEL else "máximo"]
+				var stock := int(b["stock"])
+				var cap := Eco.capacity_of(b)
+				var cost := world.upgrade_cost(b)
+				info += " · nivel %d · almacén %d/%d%s\n%s recoger · %s mejorar (%s)" % [b["level"], stock, cap, "  ¡LLENO!" if stock >= cap else "",
+					InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba"), Economy.ingredients_text(cost) if not cost.is_empty() else "máximo"]
 			elif b["type"] == "cofre":
-				info += "\n%s guardar / sacar recursos" % InputHints.tag("F", "X")
+				info += "\n%s guardar / sacar materiales · %s desmontar" % [InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba")]
+			else:
+				info += "\n%s fabricar · %s dos veces: desmontar" % [InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba")]
+	var tool: String = Economy.tool_of(held()).get("tipo", "")
+	if (near.is_empty() or near[0]["dist"] > 1.6) and tool == "pala" and world.eco.can_dig(dig_tile()) == "":
+		info = "%s cavar (%s)" % [InputHints.tag("Clic / F", "X"), world.eco.soil_key(dig_tile())]
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]
@@ -785,4 +929,5 @@ func _hud_info(delta: float) -> void:
 		info = "%s beber agua" % InputHints.tag("F", "X")
 	if lp.swimming:
 		info = "Nadando: gasta aguante. Vuelve a la orilla para salir."
-	hud.info_lbl.text = info
+	# con un panel abierto el texto de cercanía quedaría escrito encima
+	hud.info_lbl.text = "" if ui.any_open() else info

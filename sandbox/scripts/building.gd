@@ -18,12 +18,8 @@ const MAX_ROOM := 80             # casillas interiores máximas de un hogar
 const PIECES := ["suelo", "muro", "murete", "puerta", "ventana", "tejado", "tejado_inclinado", "escalera", "poste", "cerca"]
 const PIECE_NAMES := {"suelo": "Suelo", "muro": "Muro", "murete": "Murete", "puerta": "Puerta", "ventana": "Ventana",
 	"tejado": "Tejado plano", "tejado_inclinado": "Tejado inclinado", "escalera": "Escalera", "poste": "Poste", "cerca": "Cerca"}
-const UNITS := {"puerta": 2}     # el resto cuesta 1 unidad
 const MATERIALS := ["madera", "piedra", "ladrillo", "adobe"]
 const MATERIAL_NAMES := {"madera": "Madera", "piedra": "Piedra", "ladrillo": "Ladrillo", "adobe": "Adobe"}
-## Objetos del inventario actual que cuesta cada unidad (ladrillo y adobe aún no existen como objeto).
-const MATERIAL_COST := {"madera": {"madera": 1}, "piedra": {"piedra": 1}, "ladrillo": {"piedra": 1, "madera": 1},
-	"adobe": {"madera": 1, "piedra": 1}}
 const ENCLOSING := ["muro", "ventana", "puerta"]
 const ROOFS := ["tejado", "tejado_inclinado"]
 const DIR4 := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]   # bits 1, 2, 4, 8
@@ -213,10 +209,7 @@ func floor_h(x: float, z: float, y: float, ground: float) -> float:
 
 # ------------------------------------------------------------------ validación
 static func cost_of(piece: String, mat: String) -> Dictionary:
-	var res := {}
-	for k in MATERIAL_COST[mat]:
-		res[k] = int(MATERIAL_COST[mat][k]) * int(UNITS.get(piece, 1))
-	return res
+	return Economy.recipes[Economy.block_recipe(piece, mat)]["ingredientes"]
 
 func _player_overlap(boxes: Array) -> bool:
 	if world.players_root == null:
@@ -287,6 +280,21 @@ func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
 			return "Hay un jugador en la casilla"
 	return ""
 
+## Con qué se paga una pieza: la pieza ya fabricada o, si no hay, los materiales de su receta (una tanda;
+## lo que sobre queda como piezas). {take, give, refund} o {} si no alcanza.
+static func payment(inv: Dictionary, piece: String, mat: String) -> Dictionary:
+	var rid := Economy.block_recipe(piece, mat)
+	var r: Dictionary = Economy.recipes[rid]
+	var item: String = r["resultado"]
+	if Inv.count(inv, item) > 0:
+		return {"take": {item: 1}, "give": {}, "refund": {item: 1}}
+	var ing: Dictionary = r["ingredientes"]
+	if not Economy.data["construir_con_materiales"] or not Eco.unlocked(inv, rid) or not Inv.has(inv, ing):
+		return {}
+	if r["cantidad"] == 1:
+		return {"take": ing, "give": {}, "refund": ing}
+	return {"take": ing, "give": {item: r["cantidad"] - 1}, "refund": {item: 1}}
+
 # ------------------------------------------------------------------ red
 func _near(id: int, t: Vector2i) -> bool:
 	return world._in_range(id, t.x, t.y, REACH)
@@ -307,12 +315,14 @@ func srv_place(piece: String, mat: String, k: Vector3i, rot: int) -> void:
 	if why != "":
 		world._to(id, "cl_msg", [why])
 		return
-	var cost := cost_of(piece, mat)
-	if not world.has_items(world.inv.get(id, {}), cost):
-		world._to(id, "cl_msg", ["Faltan materiales."])
+	var pay := payment(world.inv.get(id, {}), piece, mat)
+	if pay.is_empty():
+		world._to(id, "cl_msg", ["Faltan materiales: " + Economy.ingredients_text(cost_of(piece, mat))])
 		return
-	world.take(id, cost)
-	var b := {"p": piece, "m": mat, "r": rot, "c": cost}
+	world.take(id, pay["take"])
+	for item in pay["give"]:
+		world.give(id, item, pay["give"][item], true)
+	var b := {"p": piece, "m": mat, "r": rot, "c": pay["refund"]}
 	world._bc_blk(k, b)
 	if piece == "puerta":
 		for i in range(1, DOOR_H):
@@ -456,6 +466,8 @@ func _check_home(id: int, t: Vector2i) -> void:
 					return
 			var c: Vector2i = room[0]
 			homes[name] = Vector3i(c.x, 0, c.y)
+			Inv.norm(world.inv.get_or_add(id, {}))["known"]["_hogar"] = true
+			world.eco.check_milestones(id)
 			world._to(id, "cl_home", [homes[name]])
 			world._to(id, "cl_msg", ["Hogar construido: aquí reaparecerás."])
 			return

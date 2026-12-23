@@ -68,7 +68,7 @@ func _run() -> void:
 		p.teleport(d["x"], d["z"])
 		for i in 20:
 			await process_frame
-	check(int(w.my_inv.get("madera", 0)) >= 4, "madera en el inventario: %d" % int(w.my_inv.get("madera", 0)))
+	check(Inv.count(w.my_inv, "tronco") >= 4, "troncos en el inventario: %d" % Inv.count(w.my_inv, "tronco"))
 	# caminar unos frames
 	p.injected_dir = Vector2(1, 0)
 	var x0 := p.px

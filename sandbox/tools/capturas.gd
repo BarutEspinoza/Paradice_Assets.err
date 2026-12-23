@@ -120,7 +120,7 @@ func _run() -> void:
 	m.world.give(1, "madera", 60, true)
 	m.world.give(1, "piedra", 30, true)
 	m.hud.craft_panel.visible = true
-	m._begin_place("banco")
+	m._begin_place("mesa_trabajo")
 	Input.warp_mouse(Vector2(700, 380))
 	await create_timer(0.3).timeout
 	await shot("04_construir_fantasma")

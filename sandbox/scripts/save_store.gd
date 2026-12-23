@@ -4,7 +4,7 @@ extends RefCounted
 ## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con una copia de respaldo,
 ## formato versionado (con migración) y exportar/importar a un archivo .paradice (un zip).
 
-const VERSION := 2
+const VERSION := 3
 const FILE := "mundo.dat"
 const BAK := "mundo.bak"
 const TMP := "mundo.tmp"
@@ -102,10 +102,43 @@ static func migrate(raw: Variant) -> Dictionary:
 		d.erase("inv")
 		d["players"] = players
 		d["drops"] = {}
-		d["version"] = VERSION
-	elif v != VERSION:
+		v = 2
+	if v == 2:
+		_to_v3(d)
+		v = 3
+	if v != VERSION:
 		return {}
+	d["version"] = VERSION
 	return d
+
+## v2 -> v3: inventario de contadores a huecos, ids de la economía y edificios nuevos.
+static func _to_v3(d: Dictionary) -> void:
+	var ids: Dictionary = Inv.OLD_IDS
+	for n in d.get("players", {}):
+		d["players"][n]["inv"] = Inv.from_old(d["players"][n].get("inv", {}))
+	for k in d.get("drops", {}):
+		var item: String = d["drops"][k]["item"]
+		d["drops"][k]["item"] = ids.get(item, item)
+	var types := {"banco": "mesa_trabajo", "cantera": "mina"}
+	for cc in d["diffs"]:
+		for t in d["diffs"][cc].get("bld", {}):
+			var b: Dictionary = d["diffs"][cc]["bld"][t]
+			b["type"] = types.get(b["type"], b["type"])
+			var items := {}
+			for k in b.get("items", {}):
+				items[ids.get(k, k)] = int(b["items"][k])
+			b["items"] = items
+			b["buf"] = {}
+			var stock := int(b.get("stock", 0))
+			if stock > 0 and Economy.data["edificios"].has(b["type"]):
+				b["buf"][Economy.data["edificios"][b["type"]]["principal"]] = stock
+		for k in d["diffs"][cc].get("blk", {}):
+			var blk: Dictionary = d["diffs"][cc]["blk"][k]
+			if blk.has("c"):
+				var c := {}
+				for i in blk["c"]:
+					c[ids.get(i, i)] = blk["c"][i]
+				blk["c"] = c
 
 ## Trae la partida antigua (user://guardado.dat) como mundo «Mi mundo». El archivo original no se toca.
 static func import_legacy() -> void:

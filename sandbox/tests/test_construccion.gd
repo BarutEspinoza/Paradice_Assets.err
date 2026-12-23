@@ -63,6 +63,16 @@ var w: World
 var p: Player
 var o: Vector2i
 
+## Materiales de construcción en la mano y estaciones ya conocidas.
+func stock(world: World, id: int, items: Dictionary) -> void:
+	for k in ["mesa_trabajo", "mesa_cantero", "horno", "adobe"]:
+		Inv.norm(world.inv.get_or_add(id, {}))["known"][k] = true
+	for k in items:
+		world.give(id, k, items[k], true)
+
+func count(item: String) -> int:
+	return Inv.count(w.inv[1], item)
+
 func key(x: int, h: int, z: int) -> Vector3i:
 	return Vector3i(o.x + x, h, o.y + z)
 
@@ -127,7 +137,7 @@ func trigger(axis: int, v: float) -> void:
 func controls(m: Node) -> void:
 	var b: Building = m.world.building
 	var pl: Player = m.local_player
-	m.world.give(1, "madera", 5, true)
+	stock(m.world, 1, {"tablones": 10})
 	pl.teleport(o.x + 3.5, o.y + 3.5)
 	pl.facing = 0.0
 	await phys(10)
@@ -180,21 +190,20 @@ func _run() -> void:
 	await wait_until(func(): return w.chunks.size() >= 20, 20.0)
 	var b: Building = w.building
 	check(not put("muro", 0, 0, 0), "sin materiales no se construye")
-	w.give(1, "madera", 200, true)
-	w.give(1, "piedra", 200, true)
+	stock(w, 1, {"tablones": 396, "piedra_cortada": 198, "ladrillo": 50, "argamasa": 20, "tablillas": 198, "pizarra": 30, "palos": 50})
 	check(not put("muro", 1, 2, 1), "un bloque en el aire sin apoyo se rechaza")
 
 	# colocar, apilar y quitar
 	check(put("muro", 1, 0, 1, "piedra"), "coloca un muro")
 	check(put("muro", 1, 1, 1, "piedra") and put("muro", 1, 2, 1, "piedra"), "apila muros")
 	check(put("muro", 1, 3, 1, "piedra") and put("muro", 1, 4, 1, "piedra") and put("muro", 1, 5, 1, "piedra"), "hasta la capa 6")
-	check(int(w.inv[1]["piedra"]) == 194, "cada muro de piedra cuesta 1 (quedan %d)" % int(w.inv[1]["piedra"]))
+	check(count("piedra_cortada") == 186, "cada muro de piedra cuesta 2 piedra cortada (quedan %d)" % count("piedra_cortada"))
 	check(not put("muro", 1, 6, 1), "no se apila más alto")
 	for h in 6:
 		b.srv_remove(key(1, h, 1))
-	check(not b.column_used(o + Vector2i(1, 1)) and int(w.inv[1]["piedra"]) == 200, "quitar devuelve el 100 %")
+	check(not b.column_used(o + Vector2i(1, 1)) and count("piedra_cortada") == 198, "quitar devuelve el 100 %")
 	check(put("muro", 1, 0, 1, "ladrillo"), "ladrillo")
-	check(int(w.inv[1]["piedra"]) == 199 and int(w.inv[1]["madera"]) == 199, "ladrillo cuesta piedra y madera")
+	check(count("ladrillo") == 47 and count("argamasa") == 19, "el muro de ladrillo cuesta 3 ladrillos y 1 argamasa")
 	check(w.can_place("cofre", o + Vector2i(1, 1)) != "", "no se pone un edificio encima de un bloque")
 	b.srv_remove(key(1, 0, 1))
 
@@ -285,7 +294,7 @@ func _run() -> void:
 	check(m3.playing and m3.world.building.block_count() == 0 and m3.world.building.homes.is_empty(), "carga una partida antigua")
 	check(m3.world.building.solids(t.x, t.y).is_empty() and not m3.world.building.column_used(t), "sin bloques no hay colisiones")
 	m3.local_player.teleport(t.x + 0.5, t.y + 2.5)
-	m3.world.give(1, "madera", 1, true)
+	stock(m3.world, 1, {"tablones": 2})
 	m3.world.building_ask("srv_place", ["muro", "madera", Vector3i(t.x, 0, t.y), 0])
 	check(m3.world.building.block_count() == 1, "y se puede construir en ella")
 	m.queue_free()
@@ -302,7 +311,7 @@ func _run() -> void:
 	await process_frame
 	srv.host_game(PORT, 1234, 62500.0, "Anfitrion", Color.RED, "LAN")
 	await phys(5)
-	srv.world.give(1, "madera", 10, true)
+	stock(srv.world, 1, {"tablones": 10})
 	srv.local_player.teleport(o.x + 2.5, o.y + 5.5)
 	srv.world.building_ask("srv_place", ["muro", "madera", key(0, 0, 0), 0])
 	c1.join_game("127.0.0.1", PORT, "Cliente", Color.BLUE)
@@ -314,15 +323,15 @@ func _run() -> void:
 	await wait_until(func(): return absf(sp.px - (o.x + 2.5)) < 0.5, 5.0)
 	c2.join_game("127.0.0.1", PORT, "Otra", Color.GREEN)
 	check(await wait_until(func(): return c2.playing, 10.0), "entra el segundo cliente")
-	srv.world.give(cid, "madera", 10, true)
+	stock(srv.world, cid, {"tablones": 20})
 	c1.world.building_ask("srv_place", ["puerta", "madera", key(1, 0, 0), 0])
 	check(await wait_until(func(): return c2.world.building.block_count() == 4 and c1.world.building.block_count() == 4, 5.0), "colocar se sincroniza")
-	check(await wait_until(func(): return int(c1.world.my_inv.get("madera", 0)) == 8, 5.0), "el servidor cobra al cliente")
+	check(await wait_until(func(): return Inv.count(c1.world.my_inv, "tablones") == 14, 5.0), "el servidor cobra al cliente")
 	c1.world.building_ask("srv_toggle", [key(1, 0, 0)])
 	check(await wait_until(func(): return c2.world.building.get_block(key(1, 0, 0)).get("o", false), 5.0), "abrir la puerta se sincroniza")
 	c1.world.building_ask("srv_remove", [key(1, 1, 0)])
 	check(await wait_until(func(): return c2.world.building.block_count() == 1 and srv.world.building.block_count() == 1, 5.0), "quitar se sincroniza")
-	check(await wait_until(func(): return int(c1.world.my_inv.get("madera", 0)) == 10, 5.0), "y devuelve los materiales")
+	check(await wait_until(func(): return Inv.count(c1.world.my_inv, "tablones") == 20, 5.0), "y devuelve los materiales")
 	c1.world.building_ask("srv_place", ["muro", "madera", key(60, 0, 60), 0])
 	await phys(20)
 	check(srv.world.building.block_count() == 1, "el servidor rechaza colocar lejos")

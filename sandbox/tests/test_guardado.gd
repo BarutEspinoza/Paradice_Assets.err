@@ -19,6 +19,9 @@ func make_main() -> Node:
 	root.add_child(m)
 	return m
 
+func bayas_de(world_name: String) -> int:
+	return Inv.count(SaveStore.load_world(world_name)["players"]["Ana"]["inv"], "bayas")
+
 func frames(n: int) -> void:
 	for i in n:
 		await physics_frame
@@ -38,7 +41,7 @@ func _run() -> void:
 	f.close()
 	SaveStore.import_legacy()
 	var old := SaveStore.load_world("Mi mundo")
-	check(old.get("seed", 0) == 7 and old["players"]["Ana"]["inv"]["madera"] == 9, "migra la partida antigua")
+	check(old.get("seed", 0) == 7 and Inv.count(old["players"]["Ana"]["inv"], "tronco") == 9, "migra la partida antigua")
 	check(SaveStore.safe_name('  a/b:c*?. ') == "abc" and SaveStore.safe_name("CON") == "_CON", "nombres de mundo seguros")
 
 	var m := make_main()
@@ -48,13 +51,15 @@ func _run() -> void:
 	check(SaveStore.exists("Mundo A"), "el mundo se guarda al crearlo")
 	var w: World = m.world
 	var p: Player = m.local_player
-	w.give(1, "madera", 40, true)
+	w.give(1, "tronco", 40, true)
 	w.give(1, "piedra", 20, true)
+	for item in ["mesa_trabajo", "cofre", "huerto"]:
+		w.give(1, item, 1, true)
 	w.give(1, "bayas", 10, true)
 	p.teleport(2.5, 8.5)
 	await frames(40)
 	var built := {}
-	for type in ["banco", "cofre", "huerto"]:
+	for type in ["mesa_trabajo", "cofre", "huerto"]:
 		for off in [Vector2i(2, 0), Vector2i(-2, 0), Vector2i(0, 2), Vector2i(0, -2), Vector2i(2, 2), Vector2i(-2, -2), Vector2i(3, 0)]:
 			var t: Vector2i = Vector2i(2, 8) + off
 			if w.can_place(type, t) == "":
@@ -65,7 +70,7 @@ func _run() -> void:
 	p.teleport(built["cofre"].x + 0.5, built["cofre"].y + 1.5)
 	await frames(30)
 	w.ask("srv_interact", [built["cofre"].x, built["cofre"].y])
-	w.give(1, "metal", 3, true)
+	w.give(1, "lingote_hierro", 3, true)
 	p.teleport(12.5, 3.5)
 	p.equip("main_hand", "spear")
 	p.st.hp = 63.0
@@ -81,15 +86,15 @@ func _run() -> void:
 	m._save_t = m.AUTOSAVE_S
 	await process_frame
 	await process_frame
-	check(SaveStore.load_world("Mundo A")["players"]["Ana"]["inv"]["bayas"] == before["players"]["Ana"]["inv"].get("bayas", 0) + 1, "autoguardado cada 2 minutos")
+	check(bayas_de("Mundo A") == Inv.count(before["players"]["Ana"]["inv"], "bayas") + 1, "autoguardado cada 2 minutos")
 	# cerrar la ventana y salir al menú guardan
 	w.give(1, "bayas", 1, true)
 	m.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
-	var n0: int = SaveStore.load_world("Mundo A")["players"]["Ana"]["inv"]["bayas"]
-	check(n0 == before["players"]["Ana"]["inv"].get("bayas", 0) + 2, "guarda al cerrar la ventana")
+	var n0: int = bayas_de("Mundo A")
+	check(n0 == Inv.count(before["players"]["Ana"]["inv"], "bayas") + 2, "guarda al cerrar la ventana")
 	w.give(1, "bayas", 1, true)
 	m.back_to_menu()
-	check(SaveStore.load_world("Mundo A")["players"]["Ana"]["inv"]["bayas"] == n0 + 1, "guarda al salir al menú")
+	check(bayas_de("Mundo A") == n0 + 1, "guarda al salir al menú")
 	m.queue_free()
 	await frames(3)
 
@@ -101,10 +106,10 @@ func _run() -> void:
 	var w2: World = m2.world
 	var p2: Player = m2.local_player
 	check(w2.seed_value == 1234 and w2.radius == 62500.0, "misma semilla y radio")
-	check(w2.get_bld(built["banco"]).get("type", "") == "banco" and w2.get_bld(built["huerto"]).get("type", "") == "huerto", "edificios y cultivos")
+	check(w2.get_bld(built["mesa_trabajo"]).get("type", "") == "mesa_trabajo" and w2.get_bld(built["huerto"]).get("type", "") == "huerto", "edificios y cultivos")
 	check(w2.get_bld(built["cofre"])["items"] == before["diffs"][w2.chunk_of(built["cofre"])]["bld"][built["cofre"]]["items"]
 		and not w2.get_bld(built["cofre"])["items"].is_empty(), "contenido del cofre")
-	check(w2.inv[1].get("metal", 0) == 3, "inventario")
+	check(Inv.count(w2.inv[1], "lingote_hierro") == 3, "inventario")
 	check(Vector2(p2.px, p2.pz).distance_to(pos) < 0.1 and p2.hp == 63.0, "posición y vida (%.1f, %.1f, %.0f)" % [p2.px, p2.pz, p2.hp])
 	check(p2.equipped("main_hand") == "spear", "equipo")
 	check(w2.drops.size() == 1 and w2.drops.values()[0]["n"] == 4, "objetos en el suelo")

@@ -6,8 +6,6 @@ extends Control
 signal solo_pressed
 signal host_pressed
 signal join_pressed
-signal craft_pressed(item: String)
-signal build_pressed(type: String)
 signal exit_pressed
 signal resume_pressed
 signal save_pressed
@@ -16,6 +14,8 @@ signal continue_pressed
 signal export_pressed
 signal import_pressed
 signal quit_pressed
+signal debug_pressed
+signal log_toggled
 
 const SLOT_NAMES := {"main_hand": "Mano principal", "off_hand": "Escudo", "head": "Cabeza", "body": "Armadura", "back": "Espalda"}
 const EQUIP_NAMES := {"": "(nada)", "sword": "Espada", "pickaxe": "Pico", "axe": "Hacha", "hammer": "Martillo", "staff": "Báculo",
@@ -39,22 +39,20 @@ var game: Control
 var hp_bar: ProgressBar
 var stamina_bar: ProgressBar
 var name_lbl: Label
-var inv_lbl: Label
+var food_bar: ProgressBar
+var starve_lbl: Label
+var log_btn: Button
+var eco_ui: EcoUI
 var info_lbl: Label
 var msg_lbl: Label
 var dbg_lbl: Label
 var help_lbl: Label
-var craft_box: VBoxContainer
 var craft_panel: PanelContainer
 var pause_box: CenterContainer
 var equip_panel: PanelContainer
 var equip_labels: Dictionary = {}
 var _equip_btns: Array[Button] = []
-var buttons: Dictionary = {}
 var _msgs: Array = []
-var _inv: Dictionary = {}
-var _craft_btns: Array[Button] = []
-var _craft_header: Label
 var _menu_first: Button
 var _solo_btn: Button
 var _pause_first: Button
@@ -198,39 +196,45 @@ func _build_game() -> void:
 	green.bg_color = Color(0.3, 0.8, 0.3)
 	stamina_bar.add_theme_stylebox_override("fill", green)
 	v.add_child(stamina_bar)
-	inv_lbl = Label.new()
-	v.add_child(inv_lbl)
+	var fr := HBoxContainer.new()
+	v.add_child(fr)
+	var fl := Label.new()
+	fl.text = "Comida"
+	fl.add_theme_font_size_override("font_size", 13)
+	fr.add_child(fl)
+	food_bar = hp_bar.duplicate()
+	food_bar.custom_minimum_size = Vector2(0, 12)
+	food_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	food_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var amber := StyleBoxFlat.new()
+	amber.bg_color = Color(0.92, 0.66, 0.2)
+	food_bar.add_theme_stylebox_override("fill", amber)
+	var fback := StyleBoxFlat.new()
+	fback.bg_color = Color(0.22, 0.15, 0.05, 0.9)
+	food_bar.add_theme_stylebox_override("background", fback)
+	fr.add_child(food_bar)
+	starve_lbl = Label.new()
+	starve_lbl.text = "¡Te mueres de hambre! Come algo."
+	starve_lbl.add_theme_font_size_override("font_size", 14)
+	starve_lbl.add_theme_color_override("font_color", Color(1.0, 0.42, 0.32))
+	starve_lbl.visible = false
+	v.add_child(starve_lbl)
 	help_lbl = Label.new()
 	help_lbl.text = HELP_TEXT
 	help_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	help_lbl.custom_minimum_size = Vector2(430, 0)
 	help_lbl.modulate = Color(1, 1, 1, 0.7)
 	v.add_child(help_lbl)
-	craft_panel = _panel()
+	craft_panel = _panel(0.92)
 	craft_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	craft_panel.position = Vector2(-250, 40)
+	craft_panel.position = Vector2(-10, 10)
 	craft_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	craft_panel.visible = false
 	game.add_child(craft_panel)
-	craft_box = VBoxContainer.new()
-	craft_panel.add_child(craft_box)
-	_craft_header = Label.new()
-	craft_box.add_child(_craft_header)
-	for item in World.TOOLS:
-		_add_button("t:" + item, "%s  (%s)" % [World.ITEM_NAMES[item], _cost_text(World.TOOLS[item]["cost"])], World.TOOLS[item]["desc"],
-			func(): emit_signal("craft_pressed", item))
-	for type in World.BUILD:
-		var d: Dictionary = World.BUILD[type]
-		_add_button("b:" + type, "%s  (%s)" % [d["label"], _cost_text(d["cost"])], d["desc"] + ("  [requiere banco]" if d["req"] != "" else ""),
-			func(): emit_signal("build_pressed", type))
-	var ex := Button.new()
-	ex.text = "Salir al menú"
-	ex.pressed.connect(func(): emit_signal("exit_pressed"))
-	craft_box.add_child(ex)
-	_craft_btns.append(ex)
 	_build_equipment()
 	info_lbl = Label.new()
 	info_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	info_lbl.position = Vector2(-300, -110)
+	info_lbl.position = Vector2(-300, -190)
 	info_lbl.custom_minimum_size = Vector2(600, 0)
 	info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -285,7 +289,7 @@ func _build_equipment() -> void:
 			h.add_child(b)
 			_equip_btns.append(b)
 	var foot := Label.new()
-	foot.text = "I / View: cerrar"
+	foot.text = "Tab / Esc: cerrar"
 	foot.modulate = Color(1, 1, 1, 0.6)
 	v.add_child(foot)
 
@@ -319,6 +323,7 @@ func _build_pause() -> void:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
 	for def in [["Continuar", "resume_pressed"], ["Ajustes (próximamente)", ""], ["Guardar partida (F5)", "save_pressed"],
+			["Ayudas de prueba (F3)", "debug_pressed"], ["Modo prueba de economía: NO", "log_toggled"],
 			["Exportar mundo", "export_pressed"], ["Importar mundo", "import_pressed"], ["Salir al menú", "exit_pressed"], ["Salir del juego", "quit_pressed"]]:
 		var b := Button.new()
 		b.text = def[0]
@@ -326,17 +331,21 @@ func _build_pause() -> void:
 		if def[1] != "":
 			b.pressed.connect(func(): emit_signal(def[1]))
 		v.add_child(b)
+		if def[1] == "log_toggled":
+			log_btn = b
 		if _pause_first == null:
 			_pause_first = b
 
 ## Textos de ayuda y cabeceras con la tecla o el boton del ultimo dispositivo usado.
 func refresh_hints() -> void:
 	_pad_hints = InputHints.gamepad
-	_craft_header.text = "Fabricar / construir %s" % InputHints.tag("C", "Y")
 	# los botones solo reciben foco (mando) cuando se usa el mando; con teclado Espacio no debe pulsarlos
 	var fm := Control.FOCUS_ALL if InputHints.gamepad else Control.FOCUS_NONE
-	for b in _craft_btns + _equip_btns:
+	for b in _equip_btns:
 		b.focus_mode = fm
+	if eco_ui != null:
+		for b in eco_ui.find_children("*", "Button", true, false) + craft_panel.find_children("*", "Button", true, false):
+			b.focus_mode = fm
 
 ## Da el foco al primer boton de la capa visible si se usa el mando y nada tiene el foco.
 func focus_default() -> void:
@@ -346,33 +355,19 @@ func focus_default() -> void:
 		_pause_first.grab_focus()
 	elif equip_panel.visible:
 		_equip_btns[1].grab_focus()
-	elif craft_panel.visible:
-		_craft_btns[0].grab_focus()
+	elif eco_ui != null and eco_ui.any_open():
+		var b := eco_ui.first_button()
+		if b != null and b.is_visible_in_tree():
+			b.grab_focus()
 	elif menu.visible:
 		(_menu_first if _menu_first.visible else _solo_btn).grab_focus()
 
 const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar/trepar · Ctrl agacharse · R o Alt rodar\n" \
-	+ "Clic: recoger lo apuntado o atacar (mantener = golpe fuerte) · J atacar · clic der. o K bloquear · F recoger/usar/beber · G comer bayas\n" \
-	+ "B construir por bloques (mando: mantener Y) · I equipo · C fabricar · U mejorar · Q/E girar · Rueda zoom · F5 guardar · Esc o P pausa · F1 ayuda\n" \
-	+ "Mando: stick izq. mover (a tope = esprintar; L3 lo fija) · A saltar/trepar · B agacharse (en carrera: rodar) · R3 rodar\n" \
-	+ "X recoger/usar o atacar · RT atacar · LT bloquear · View equipo · Y fabricar · LB/RB y stick der. girar · D-pad: izq./der. zoom, arriba mejorar o comer, abajo ayuda · Start pausa"
-
-func _cost_text(cost: Dictionary) -> String:
-	var parts: Array = []
-	for k in cost:
-		parts.append("%d %s" % [cost[k], World.ITEM_NAMES[k].to_lower()])
-	return ", ".join(parts)
-
-func _add_button(key: String, text: String, tip: String, cb: Callable) -> void:
-	var b := Button.new()
-	b.text = text
-	b.tooltip_text = tip
-	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.focus_mode = Control.FOCUS_NONE
-	b.pressed.connect(cb)
-	craft_box.add_child(b)
-	buttons[key] = b
-	_craft_btns.append(b)
+	+ "Clic: recoger lo apuntado o atacar · J atacar · clic der. o K bloquear · F recoger/usar/beber/cavar · G comer\n" \
+	+ "I inventario · C fabricar · 1-3 barra rápida · B construir por bloques · U mejorar o desmontar · Tab apariencia\n" \
+	+ "Q/E girar · Rueda zoom · F3 ayudas de prueba · F5 guardar · Esc o P pausa · F1 ayuda\n" \
+	+ "Mando: stick izq. mover · A saltar/trepar · B agacharse/rodar · R3 rodar · X recoger/usar o atacar · RT atacar · LT bloquear\n" \
+	+ "View inventario · Y fabricar (mantener: construir) · stick der. arriba/abajo: barra rápida · LB/RB girar · D-pad zoom/mejorar/ayuda · Start pausa"
 
 func show_menu(on: bool) -> void:
 	menu.get_parent().visible = on
@@ -383,27 +378,6 @@ func show_menu(on: bool) -> void:
 
 func set_status(t: String) -> void:
 	status.text = t
-
-func set_inventory(inv: Dictionary) -> void:
-	_inv = inv
-	var parts: Array = []
-	for k in ["madera", "piedra", "bayas", "metal"]:
-		parts.append("%s: %d" % [World.ITEM_NAMES[k], int(inv.get(k, 0))])
-	var tools: Array = []
-	for k in ["hacha", "pico"]:
-		if int(inv.get(k, 0)) > 0:
-			tools.append(World.ITEM_NAMES[k])
-	inv_lbl.text = " · ".join(parts) + ("\nHerramientas: " + ", ".join(tools) if not tools.is_empty() else "")
-	for item in World.TOOLS:
-		buttons["t:" + item].disabled = int(inv.get(item, 0)) > 0 or not _afford(World.TOOLS[item]["cost"])
-	for type in World.BUILD:
-		buttons["b:" + type].disabled = not _afford(World.BUILD[type]["cost"])
-
-func _afford(cost: Dictionary) -> bool:
-	for k in cost:
-		if int(_inv.get(k, 0)) < int(cost[k]):
-			return false
-	return true
 
 func push_message(t: String) -> void:
 	_msgs.append([t, 5.0])

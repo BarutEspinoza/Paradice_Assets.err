@@ -89,8 +89,8 @@ func _run() -> void:
 		c1.local_player.teleport(dd["x"], dd["z"])
 		await wait_secs(0.4)
 	check(await wait_until(func(): return c2.world.drops.is_empty(), 5.0), "al recogerlos desaparecen en todos")
-	check(int(sw.inv[cid].get("madera", 0)) >= 4, "madera en el inventario del servidor (%d)" % int(sw.inv[cid].get("madera", 0)))
-	check(await wait_until(func(): return int(c1.world.my_inv.get("madera", 0)) >= 4, 5.0), "el cliente recibe su inventario")
+	check(Inv.count(sw.inv[cid], "tronco") >= 4, "troncos en el inventario del servidor (%d)" % Inv.count(sw.inv[cid], "tronco"))
+	check(await wait_until(func(): return Inv.count(c1.world.my_inv, "tronco") >= 4, 5.0), "el cliente recibe su inventario")
 	# fuera de alcance: no debe poder recoger
 	var far_tree := {}
 	for r in range(40, 200):
@@ -104,29 +104,32 @@ func _run() -> void:
 			await wait_secs(0.1)
 		check(not sw.is_removed(far_tree["t"]), "el servidor rechaza recoger fuera de alcance")
 	# construir
-	sw.give(cid, "madera", 80, true)
-	sw.give(cid, "piedra", 40, true)
+	for item in ["mesa_trabajo", "aserradero"]:
+		sw.give(cid, item, 1, true)
 	var pp := Vector2(sp.px, sp.pz)
 	var free := []
 	for dx in range(-4, 5):
 		for dz in range(-4, 5):
 			var tt := Vector2i(floori(pp.x) + dx, floori(pp.y) + dz)
-			if sw.can_place("banco", tt) == "" and Vector2(tt.x + 0.5, tt.y + 0.5).distance_to(pp) < 4.0:
+			if sw.can_place("mesa_trabajo", tt) == "" and Vector2(tt.x + 0.5, tt.y + 0.5).distance_to(pp) < 4.0:
 				free.append(tt)
 	check(free.size() >= 2, "hay casillas libres para construir")
 	var bt: Vector2i = free[0]
-	c1.world.ask("srv_place", ["banco", bt.x, bt.y])
+	c1.world.ask("srv_place", ["mesa_trabajo", bt.x, bt.y])
 	check(await wait_until(func(): return not sw.get_bld(bt).is_empty(), 5.0), "el servidor registra el banco de trabajo")
-	check(await wait_until(func(): return c2.world.get_bld(bt).get("type", "") == "banco" and c1.world.get_bld(bt).get("type", "") == "banco", 5.0), "los clientes ven el edificio")
+	check(await wait_until(func(): return c2.world.get_bld(bt).get("type", "") == "mesa_trabajo" and c1.world.get_bld(bt).get("type", "") == "mesa_trabajo", 5.0), "los clientes ven el edificio")
 	var st: Vector2i = free[free.size() - 1]
 	if st == bt:
 		st = free[1]
 	c1.world.ask("srv_place", ["aserradero", st.x, st.y])
-	check(await wait_until(func(): return not sw.get_bld(st).is_empty(), 5.0), "aserradero (requiere banco)")
+	check(await wait_until(func(): return not sw.get_bld(st).is_empty(), 5.0), "coloca el aserradero")
+	sw.eco.produce(60.0)
 	check(await wait_until(func(): return float(sw.get_bld(st).get("stock", 0.0)) > 1.0, 12.0), "el aserradero produce solo (stock %.1f)" % float(sw.get_bld(st).get("stock", 0.0)))
-	var wood0 := int(sw.inv[cid].get("madera", 0))
+	var wood0 := Inv.count(sw.inv[cid], "tronco")
 	c1.world.ask("srv_interact", [st.x, st.y])
-	check(await wait_until(func(): return int(sw.inv[cid].get("madera", 0)) > wood0, 5.0), "recoger produccion")
+	check(await wait_until(func(): return Inv.count(sw.inv[cid], "tronco") > wood0, 5.0), "recoger produccion")
+	for k in sw.upgrade_cost(sw.get_bld(st)):
+		sw.give(cid, k, sw.upgrade_cost(sw.get_bld(st))[k], true)
 	c1.world.ask("srv_upgrade", [st.x, st.y])
 	check(await wait_until(func(): return sw.get_bld(st).get("level", 1) == 2 and c2.world.get_bld(st).get("level", 1) == 2, 5.0), "mejora a nivel 2 visible en todos")
 	# cliente tardio recibe los diffs en cl_init
@@ -135,7 +138,7 @@ func _run() -> void:
 	c3.join_game("127.0.0.1", PORT, "Tardio", Color.YELLOW)
 	check(await wait_until(func(): return c3.playing, 10.0), "cliente tardio entra")
 	check(await wait_until(func(): return c3.players.has_node(str(cid)), 5.0), "el tardio ve al cliente")
-	check(c3.world.is_removed(t) and c3.world.get_bld(bt).get("type", "") == "banco" and c3.world.get_bld(st).get("level", 1) == 2, "el cliente tardio recibe todos los diffs de chunk")
+	check(c3.world.is_removed(t) and c3.world.get_bld(bt).get("type", "") == "mesa_trabajo" and c3.world.get_bld(st).get("level", 1) == 2, "el cliente tardio recibe todos los diffs de chunk")
 	# los chunks se cargan localmente alrededor del jugador y el edificio aparece en su chunk
 	c1.local_player.teleport(bt.x + 0.5, bt.y + 2.0)
 	check(await wait_until(func(): return c1.world.chunks.has(c1.world.chunk_of(bt)) and c1.world.chunks[c1.world.chunk_of(bt)]["blds"].has(bt), 15.0), "el edificio se instancia en el chunk del cliente")
@@ -166,11 +169,12 @@ func _run() -> void:
 	me.injected_dir = Vector2.ZERO
 	await wait_secs(0.8)
 	sw.give(cid, "bayas", 2, true)
+	me.food = 50.0
 	await wait_secs(0.3)
 	me.hp = 50.0
 	me.request_eat()
 	check(await wait_until(func(): return o2.anim == "eat", 3.0), "comer se replica")
-	check(await wait_until(func(): return int(sw.inv[cid].get("bayas", 0)) == 1 and me.hp > 50.0 and sp.hp > 50.0, 5.0), "el servidor gasta la baya y cura al cliente")
+	check(await wait_until(func(): return Inv.count(sw.inv[cid], "bayas") == 1 and me.food > 53.0 and sp.food > 53.0, 5.0), "el servidor gasta la baya y alimenta al cliente")
 	await wait_secs(0.8)
 	sp.rpc_id(cid, "net_damage", 12.0, sp.px, sp.pz + 2.0)
 	check(await wait_until(func(): return o2.anim in ["hurt_front", "hurt_back"], 3.0), "daño enviado por el servidor, visible en otros pares")
