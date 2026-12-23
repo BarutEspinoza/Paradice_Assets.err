@@ -23,6 +23,12 @@ static std::vector<Preset> make_presets() {
   p.outline = OutlineMode::Selective; p.shadow = true; p.fill = 0.78;
   p.transition_frames = 3;
   v.push_back(p);
+  Preset pc = p;
+  pc.name = "completo";
+  pc.frames = {{"idle", 8}, {"walk", 8}, {"run", 8}};
+  pc.fps = {{"idle", 6}, {"walk", 11}, {"run", 14}};
+  pc.anim_order = {"walk", "idle", "run"};
+  v.push_back(pc);
   Preset d;
   d.name = "default"; d.size = 32; d.view = "rpg34"; d.dirs = 4;
   d.outline = OutlineMode::Selective; d.shadow = true; d.fill = 0.78; d.transition_frames = 3;
@@ -196,7 +202,18 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   dirs = make_directions(ndirs);
   mirrored = o.mirror;
   name = asset->name;
-  if (renderer->config().real_scale && !o.has_anchor) fit_real_frame();
+  if (renderer->config().real_scale && o.frame_w > 0) {   // marco impuesto (capas alineadas con el cuerpo)
+    RenderConfig rc = renderer->config();
+    rc.width = o.frame_w;
+    rc.height = o.frame_h;
+    rc.has_anchor = true;
+    rc.anchor[0] = o.frame_w / 2.0;
+    rc.anchor[1] = (double)o.frame_ay;
+    rc.anchor_y_int = true;
+    renderer.reset(new Renderer(asset, rc));
+  } else if (renderer->config().real_scale && !o.has_anchor) {
+    fit_real_frame();
+  }
   // renderers alternativos de los clips por etapas (mismo encuadre que el principal)
   for (const Clip& c : clips) {
     if (c.stage_key.empty() || stage_renderers.count(c.stage_key)) continue;

@@ -2,6 +2,7 @@
 // Animación procedural: clips paramétricos de la fase t en [0,1), marcha por IK de 2 huesos,
 // transiciones sincronizadas en fase. Réplica de generator/anim/*.py.
 #pragma once
+#include <array>
 #include <functional>
 #include <map>
 #include <memory>
@@ -32,6 +33,8 @@ struct Clip {
   bool loop = true;
   std::string kind = "idle";   // idle | gait | static | transition
   std::vector<ClipEvent> events;
+  std::vector<int> smear;                              // fotogramas con estela de golpe (arma)
+  std::vector<std::array<double, 2>> root_motion;      // {arriba_m, adelante_m} que el juego aplica por fotograma
   // metadatos
   bool has_speed = false;
   double speed = 0, stride = 0, beta = 0.5;

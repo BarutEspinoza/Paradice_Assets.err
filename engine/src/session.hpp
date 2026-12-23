@@ -65,6 +65,7 @@ struct SessionOptions {
   double fill = 0;                   // 0 = preset
   bool has_anchor = false;
   double anchor[2] = {0, 0};
+  int frame_w = 0, frame_h = 0, frame_ay = 0;   // escala real: marco fijo en vez de ajustado
   bool has_light = false;
   double light[3] = {-0.5, 0.7, 0.55};
   bool pixel = false;                // "style": "pixel"

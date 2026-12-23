@@ -89,5 +89,12 @@ m["placeholder"] = False
 # rol "rock" de cada bioma: una roca del propio pack
 for b in m.get("biomes", []):
     b.setdefault("roles", {})["rock"] = "nat_rock_grey"
+# hojas de personaje indexadas: recompresión sin pérdida (mitad de tamaño)
+for root, _, files in os.walk(os.path.join(d, "characters")):
+    for f in files:
+        p = os.path.join(root, f)
+        im = Image.open(p)
+        if im.mode == "P":
+            im.save(p, optimize=True)
 json.dump(m, open(mp, "w"), indent=1, ensure_ascii=False)
 print("manifest ajustado:", len(m["sprites"]), "sprites,", len(m["characters"]), "personajes")

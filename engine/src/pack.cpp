@@ -8,6 +8,11 @@
 #include <set>
 #include "archetypes.hpp"
 #include "export.hpp"
+#include "persona.hpp"
+#include "pixelart.hpp"
+#include "palette.hpp"
+#include <map>
+#include <cstdlib>
 #include "session.hpp"
 
 namespace pm {
@@ -457,6 +462,287 @@ Json cliff_json(const std::string& kind, const std::string& out, uint64_t seed, 
   return j;
 }
 
+// ---------------------------------------------------------------- personajes "persona": cuerpo + capas de equipamiento
+struct EqItem { const char* slot; const char* id; };
+const EqItem kEquipment[] = {
+    {"main_hand", "sword"}, {"main_hand", "pickaxe"}, {"main_hand", "axe"}, {"main_hand", "hammer"}, {"main_hand", "staff"},
+    {"main_hand", "torch"}, {"main_hand", "hoe"}, {"main_hand", "spear"},
+    {"off_hand", "shield_round"}, {"off_hand", "shield_heater"}, {"off_hand", "shield_tower"},
+    {"head", "helmet"}, {"head", "miner"}, {"head", "hood"}, {"head", "cap"}, {"head", "straw"}, {"head", "wizard"},
+    {"body", "leather"}, {"body", "chain"}, {"body", "plate"},
+    {"back", "cape"}, {"back", "backpack"}};
+const char* const kSlots[] = {"main_hand", "off_hand", "head", "body", "back"};
+
+std::string* slot_of(PersonaEquip& e, const std::string& s) {
+  return s == "main_hand" ? &e.main_hand : s == "off_hand" ? &e.off_hand : s == "head" ? &e.head : s == "body" ? &e.body : &e.back;
+}
+
+// Colocación de los clips en la hoja: walk/idle/run empiezan en la columna 0; el resto comparte bloques de 8 filas.
+struct Placed { int row, col; };
+std::vector<Placed> layout_clips(const Session& s, int cols, int& rows) {
+  std::vector<Placed> out;
+  int block = 0, col = 0;
+  for (size_t ci = 0; ci < s.clip_count(); ci++) {
+    const Clip& c = s.clip(ci);
+    const bool own = c.name == "walk" || c.name == "idle" || c.name == "run";
+    if (col > 0 && (own || col + c.frames > cols)) { block++; col = 0; }
+    out.push_back({block * 8, col});
+    col += c.frames;
+    if (own) { block++; col = 0; }
+  }
+  rows = (block + (col > 0 ? 1 : 0)) * 8;
+  return out;
+}
+
+size_t write_sheet(const std::string& path, const Image& im) {
+  const std::vector<uint8_t> png = encode_png_indexed(im.rgba.data(), im.w, im.h);
+  write_bytes(path, png.data(), png.size());
+  return png.size();
+}
+
+std::shared_ptr<Asset> equipped_asset(const Json& params, const PersonaEquip& eq) {
+  std::shared_ptr<Asset> a = std::make_shared<Asset>(persona_build_equipped(params, eq));
+  a->real_scale = 1.0 / a->data.get("meta").get("units_per_m").num();
+  return a;
+}
+
+// Devuelve la entrada de manifest del personaje y escribe cuerpo, combinación por defecto y capas.
+Json persona_character(const std::string& id, const std::string& label, const Json& params, const PackRequest& req, size_t& bytes,
+                       const std::function<void(const std::string&)>& say) {
+  SessionOptions so;
+  so.preset = "completo";
+  so.size = req.res;
+  so.jobs = req.jobs;
+  so.pixel = req.pixel;
+  so.real_scale = true;
+  so.ndirs = 8;
+  const PersonaEquip def = persona_default_loadout(params);
+  struct Var { std::string slot, id; PersonaEquip eq; std::shared_ptr<Asset> asset; };
+  std::vector<Var> vars;
+  {
+    Var base;
+    base.eq.material = def.material;
+    base.asset = equipped_asset(params, base.eq);
+    vars.push_back(base);
+    std::vector<std::pair<std::string, std::string>> items;
+    for (const EqItem& it : kEquipment) items.push_back({it.slot, it.id});
+    PersonaEquip d = def;
+    for (const char* sl : kSlots) {   // lo propio del personaje siempre está entre las capas
+      const std::string v = *slot_of(d, sl);
+      if (!v.empty() && std::find(items.begin(), items.end(), std::make_pair(std::string(sl), v)) == items.end()) items.push_back({sl, v});
+    }
+    for (const auto& it : items) {
+      Var v;
+      v.slot = it.first; v.id = it.second;
+      v.eq.material = def.material;
+      *slot_of(v.eq, v.slot) = v.id;
+      v.asset = equipped_asset(params, v.eq);
+      vars.push_back(v);
+    }
+  }
+  const Json clip_list = asset_animations(*vars[0].asset);
+  for (const Json& a : clip_list.items()) so.anims.push_back(a.get("name").str());   // sin transiciones
+  double size_m[3] = {0, 0, 0};
+  // marco común: el mayor de todas las variantes, para que todas las capas compartan rejilla y ancla
+  for (const Var& v : vars) {
+    Session s(v.asset, false, 0, so);
+    const int ay = (int)s.renderer->config().anchor[1];
+    so.frame_w = std::max(so.frame_w, s.width());
+    so.frame_h = std::max(so.frame_h, s.height() - ay);   // provisional: parte bajo el ancla
+    so.frame_ay = std::max(so.frame_ay, ay);
+    if (&v == &vars[0]) for (int i = 0; i < 3; i++) size_m[i] = s.size_m[i];
+  }
+  so.frame_h += so.frame_ay;
+  Session base(vars[0].asset, false, 0, so);
+  const FrameSet bf = base.render_all(so.jobs);
+  const int fw = base.width(), fh = base.height(), cols = 16;
+  int rows = 0;
+  const std::vector<Placed> place = layout_clips(base, cols, rows);
+  auto blank = [&] {
+    Image im;
+    im.w = fw * cols; im.h = fh * rows;
+    im.rgba.assign((size_t)im.w * (size_t)im.h * 4, 0);
+    return im;
+  };
+  auto at = [&](Image& im, size_t ci, size_t dir, int f) {
+    return &im.rgba[((size_t)((place[ci].row + (int)dir) * fh) * (size_t)im.w + (size_t)(place[ci].col + f) * (size_t)fw) * 4];
+  };
+  Image body = blank();
+  for (size_t ci = 0; ci < base.clip_count(); ci++)
+    for (size_t k = 0; k < 8; k++)
+      for (int f = 0; f < base.clip(ci).frames; f++)
+        for (int y = 0; y < fh; y++) std::memcpy(at(body, ci, k, f) + (size_t)y * body.w * 4, &bf.data[ci][k][(size_t)f][(size_t)y * fw * 4], (size_t)fw * 4);
+
+  const std::string dir = "characters/" + id;
+  Json layers = Json::array();
+  std::map<std::string, Image> dflt;              // capas de la combinación por defecto
+  std::map<std::string, std::shared_ptr<Asset>> order_asset;   // una variante por ranura para el orden de dibujo
+  PersonaEquip d = def;
+  for (size_t vi = 1; vi < vars.size(); vi++) {
+    const Var& v = vars[vi];
+    Session s(v.asset, false, 0, so);
+    const FrameSet fs = s.render_all(so.jobs);
+    Image lay = blank();
+    Scratch sc;
+    std::vector<uint8_t> a((size_t)fw * fh * 4), b((size_t)fw * fh * 4);
+    for (size_t ci = 0; ci < s.clip_count(); ci++) {
+      const Clip& c = s.clip(ci);
+      for (size_t k = 0; k < 8; k++)
+        for (int f = 0; f < c.frames; f++) {
+          uint8_t* out = at(lay, ci, k, f);
+          const uint8_t* with = fs.data[ci][k][(size_t)f].data();
+          const uint8_t* without = bf.data[ci][k][(size_t)f].data();
+          for (int y = 0; y < fh; y++)
+            for (int x = 0; x < fw; x++) {
+              const size_t p = ((size_t)y * fw + x) * 4;
+              if (with[p + 3] == 255 && std::memcmp(with + p, without + p, 4) != 0) std::memcpy(out + ((size_t)y * lay.w + x) * 4, with + p, 4);
+            }
+          if (v.slot != "main_hand" || std::find(c.smear.begin(), c.smear.end(), f) == c.smear.end()) continue;
+          // estela: el arma en instantes intermedios, clara y translúcida, detrás de su posición actual
+          for (int step = 1; step <= 18; step++) {
+            const double ph = ((double)f - 0.036 * step) / c.frames;
+            s.draw(c, -1, ph, s.dirs[k].azimuth, kNaN, sc, a.data());
+            base.draw(base.clip(ci), -1, ph, base.dirs[k].azimuth, kNaN, sc, b.data());
+            for (int y = 0; y < fh; y++)
+              for (int x = 0; x < fw; x++) {
+                const size_t p = ((size_t)y * fw + x) * 4;
+                uint8_t* o = out + ((size_t)y * lay.w + x) * 4;
+                if (o[3] != 0 || a[p + 3] != 255 || std::memcmp(&a[p], &b[p], 4) == 0) continue;
+                o[0] = 226; o[1] = 236; o[2] = 250;   // color fijo (hojas indexadas)
+                o[3] = (uint8_t)(step <= 5 ? 170 : (step <= 11 ? 115 : 65));
+              }
+          }
+        }
+    }
+    const std::string rel = dir + "/" + v.slot + "_" + v.id + ".png";
+    bytes += write_sheet(req.out + "/" + rel, lay);
+    Json l = Json::object();
+    l.set("slot", v.slot); l.set("id", v.id); l.set("material", v.eq.material); l.set("png", rel);
+    layers.push(l);
+    if (*slot_of(d, v.slot) == v.id) dflt[v.slot] = std::move(lay);
+    if (!order_asset.count(v.slot)) order_asset[v.slot] = v.asset;
+    say("  " + id + ": " + v.slot + "/" + v.id);
+  }
+
+  // orden de dibujo por animación y vista (de atrás hacia delante) según la profundidad media de cada ranura
+  std::map<std::string, std::unique_ptr<Session>> order_session;
+  for (const char* sl : kSlots) order_session[sl].reset(new Session(order_asset.at(sl), false, 0, so));
+  Json order = Json::object();
+  std::map<std::string, std::vector<std::string>> ord;   // "anim/vista" -> ranuras
+  const double um = 0.47, pitch = base.renderer->config().pitch;
+  for (size_t ci = 0; ci < base.clip_count(); ci++) {
+    const Clip& c = base.clip(ci);
+    Json views = Json::array();
+    for (size_t k = 0; k < 8; k++) {
+      const Camera cam(base.dirs[k].azimuth, pitch, 1.0, req.res, 0.0, 0.0, 1);
+      const Camera front(0.0, pitch, 1.0, req.res, 0.0, 0.0, 1);
+      const double toward = front.d[2] < 0 ? -1.0 : 1.0;
+      std::vector<std::pair<double, std::string>> depth;
+      for (const char* sl : kSlots) {
+        const std::shared_ptr<Asset>& a = order_asset.at(sl);
+        const Skeleton& sk = *a->skeleton;
+        const std::string slot = sl;
+        const int bone = sk.require(slot == "main_hand" ? "item_r" : slot == "off_hand" ? "item_l" : slot == "head" ? "head" : "spine");
+        const V3 off = slot == "main_hand" ? v3(0, 0.25 * um, 0) : slot == "off_hand" ? v3(0, 0, 0.08 * um) : slot == "head" ? v3(0, 0.22 * um, 0)
+                       : slot == "body" ? v3(0, 0.22 * um, 0.05 * um) : v3(0, 0.20 * um, -0.28 * um);
+        const Session& s = *order_session[slot];   // mismas poses, con el agarre propio de la ranura
+        double sum = 0;
+        for (int f = 0; f < c.frames; f++) {
+          const Pose pose = s.clip(ci).pose_at_frame(f);
+          std::vector<BoneXf> fk;
+          sk.fk(&pose, fk);
+          const V3 q = mulv(fk[(size_t)bone].R, off) + fk[(size_t)bone].t;
+          sum += toward * (q[0] * cam.d[0] + q[1] * cam.d[1] + q[2] * cam.d[2]);
+        }
+        depth.push_back({sum / c.frames, slot});
+      }
+      std::stable_sort(depth.begin(), depth.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+      Json row = Json::array();
+      for (const auto& p : depth) { row.push(p.second); ord[c.name + "/" + std::to_string(k)].push_back(p.second); }
+      views.push(row);
+    }
+    order.set(c.name, views);
+  }
+  Image baked = body;
+  for (size_t ci = 0; ci < base.clip_count(); ci++)
+    for (size_t k = 0; k < 8; k++)
+      for (const std::string& sl : ord[base.clip(ci).name + "/" + std::to_string(k)]) {
+        auto it = dflt.find(sl);
+        if (it == dflt.end()) continue;
+        for (int f = 0; f < base.clip(ci).frames; f++)
+          for (int y = 0; y < fh; y++)
+            for (int x = 0; x < fw; x++)
+            {   // la estela sobre el cuerpo se aplana (sin mezclas nuevas: la hoja sigue siendo indexable)
+              uint8_t* dst = at(baked, ci, k, f) + ((size_t)y * baked.w + x) * 4;
+              const uint8_t* src = at(it->second, ci, k, f) + ((size_t)y * baked.w + x) * 4;
+              if (src[3] == 255 || (src[3] > 0 && dst[3] == 0) || (src[3] >= 100 && dst[3] == 255)) std::memcpy(dst, src, 4);
+            }
+      }
+  const std::string rel = "characters/" + id + ".png", rel_base = dir + "/base.png";
+  bytes += write_sheet(req.out + "/" + rel, baked);
+  bytes += write_sheet(req.out + "/" + rel_base, body);
+
+  Json anims = Json::object();
+  for (size_t ci = 0; ci < base.clip_count(); ci++) {
+    const Clip& c = base.clip(ci);
+    Json e = Json::object();
+    e.set("row", place[ci].row); e.set("col", place[ci].col); e.set("frames", c.frames);
+    e.set("fps", c.fps_int ? Json((int64_t)c.fps) : Json(c.fps));
+    e.set("loop", c.loop);
+    if (!c.events.empty()) {
+      Json ev = Json::array();
+      for (const ClipEvent& x : c.events) { Json o = Json::object(); o.set("frame", x.frame); o.set("name", x.name); ev.push(o); }
+      e.set("events", ev);
+    }
+    if (!c.root_motion.empty()) {
+      Json rm = Json::array();
+      for (const auto& m : c.root_motion) { Json o = Json::array(); o.push(m[0]); o.push(m[1]); rm.push(o); }
+      e.set("root_motion_m", rm);
+    }
+    anims.set(c.name, e);
+  }
+  SpriteSheet sh;
+  sh.fw = fw; sh.fh = fh; sh.views = 8;
+  for (int k = 0; k < 8; k++) sh.view_map.push_back(k);
+  sh.anims = anims;
+  sh.info = Json::object();
+  {
+    Json sm = Json::array();
+    for (int i = 0; i < 3; i++) sm.push(py_round_digits(size_m[i], 3));
+    sh.info.set("size_m", sm);
+    Json ap = Json::array(); ap.push(base.renderer->config().anchor[0]); ap.push(base.renderer->config().anchor[1]);
+    sh.info.set("anchor_px", ap);
+  }
+  Json cj = sprite_json(id, label, "personajes", rel, sh, {"personaje", "persona", params.get("role").str()});
+  cj.set("base_png", rel_base);
+  cj.set("equipment", layers);
+  Json lo = Json::object();
+  for (const char* sl : kSlots) if (!slot_of(d, sl)->empty()) lo.set(sl, *slot_of(d, sl));
+  cj.set("loadout", lo);
+  cj.set("draw_order", order);
+  return cj;
+}
+
+// Colores exactos (5 tonos + contorno) de cada material, para recolorear capas en el juego por sustitución.
+Json material_table() {
+  Json t = Json::object();
+  for (const char* m : {"wood", "iron", "steel", "gold"}) {
+    std::vector<Rgb> ramp;
+    const Json hexes = persona_material_ramp(m);
+    for (const Json& h : hexes.items()) {
+      const long v = std::strtol(h.str().c_str() + 1, nullptr, 16);
+      ramp.push_back(Rgb{{(int)((v >> 16) & 255), (int)((v >> 8) & 255), (int)(v & 255)}});
+    }
+    Rgb c[5], line;
+    pixel_ramp(ramp, c, line);
+    Json a = Json::array();
+    for (const Rgb& x : c) a.push(hex_string(x));
+    a.push(hex_string(line));
+    t.set(m, a);
+  }
+  return t;
+}
+
 }  // namespace
 
 PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRequest& req, const std::function<void(const std::string&)>& log) {
@@ -479,7 +765,7 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
   manifest.set("camera_pitch_deg", cat.real_table().camera_pitch_deg());
   manifest.set("view_step_deg", 45);
   manifest.set("view_order", "k = índice de la dirección: azimut de cámara -45*k grados (0 frente/abajo, 1 abajo-derecha, 2 derecha, 3 arriba-derecha, 4 arriba/espalda, 5 arriba-izquierda, 6 izquierda, 7 abajo-izquierda)");
-  manifest.set("sheet_layout", "fila = indice_anim*views + vista_almacenada (la vista lógica k usa view_map[k]); columnas = fotogramas; celdas de frame_w x frame_h; el suelo (anchor_px) es el mismo en todas las celdas");
+  manifest.set("sheet_layout", "fila = anim.row + view_map[k]; columna = anim.col (0 si falta) + fotograma; celdas de frame_w x frame_h; el suelo (anchor_px) es el mismo en todas las celdas. Capas de equipamiento: misma rejilla que base_png, se pintan encima en el orden draw_order[anim][k]");
 
   // ---- sprites del catálogo
   std::vector<const CatalogEntry*> sel;
@@ -542,6 +828,15 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     }
     Json extra = Json::object();
     if (!role.empty()) extra.set("role", role);
+    if (name == "persona") {
+      Json params = has_seed ? archetype_sample(name, seed) : Json::object();
+      for (const auto& m : extra.members()) params.set(m.first, m.second);
+      Json cj = persona_character(safe_id(spec), spec, archetype_normalize(name, params), req, sum.bytes, say);
+      cj.set("directions", [] { Json d = Json::array(); for (const Direction& x : make_directions(8)) d.push(x.name); return d; }());
+      chars.push(cj);
+      sum.characters++;
+      continue;
+    }
     std::shared_ptr<Asset> asset = cat.build_archetype(name, has_seed, seed, extra);
     SessionOptions so;
     so.preset = "paradice";
@@ -559,6 +854,7 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     sum.characters++;
   }
   manifest.set("characters", chars);
+  if (sum.characters > 0) manifest.set("equipment_materials", material_table());
 
   // ---- tiles y biomas
   Json tiles = Json::array();

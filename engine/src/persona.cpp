@@ -742,9 +742,141 @@ Json persona_sample(PCG32& rng) {
   return p;
 }
 
-// ------------------------------------------------------------------ construcción del asset
-Json persona_build(const Json& p) {
+// ------------------------------------------------------------------ equipamiento
+namespace {
+// armas y herramientas en el espacio del hueso de objeto: origen = puño, +y = mango/hoja, +z = filo
+void add_main_item(Builder& B, const std::string& id, const std::string& tier) {
+  const std::string hb = "item_r";
+  B.mat("eq_metal", "metal");
+  B.mats.set("eq_metal", persona_material_ramp(tier));
+  B.mats.set("eq_wood", persona_material_ramp("wood"));
+  B.mat("eq_grip", "c_leather");
+  auto handle = [&](double y0, double y1) { B.taper("eq_handle", hb, 0, y0, 0, 0, y1, 0, 0.028, 0.028, "eq_wood"); };
+  if (id == "sword") {
+    B.taper("eq_grip", hb, 0, -0.09, 0, 0, 0.07, 0, 0.028, 0.028, "eq_grip");
+    B.ell("eq_pommel", hb, 0, -0.11, 0, 0.036, 0.036, 0.036, "eq_metal");
+    B.box("eq_guard", hb, 0, 0.09, 0, 0.032, 0.026, 0.105, 0.010, "eq_metal");
+    B.box("eq_blade", hb, 0, 0.38, 0, 0.024, 0.27, 0.046, 0.010, "eq_metal");
+    B.taper("eq_tip", hb, 0, 0.64, 0, 0, 0.77, 0, 0.040, 0.004, "eq_metal");
+  } else if (id == "pickaxe") {
+    handle(-0.14, 0.50);
+    B.taper("eq_pick", hb, 0, 0.53, 0, 0, 0.47, 0.25, 0.048, 0.014, "eq_metal");
+    B.taper("eq_pick", hb, 0, 0.53, 0, 0, 0.47, -0.22, 0.048, 0.014, "eq_metal");
+    B.ell("eq_eye", hb, 0, 0.53, 0, 0.042, 0.055, 0.055, "eq_metal");
+  } else if (id == "axe") {
+    handle(-0.14, 0.50);
+    B.box("eq_axe", hb, 0, 0.42, 0.075, 0.025, 0.070, 0.070, 0.012, "eq_metal");
+    B.box("eq_axe_edge", hb, 0, 0.42, 0.155, 0.022, 0.115, 0.028, 0.018, "eq_metal");
+    B.ell("eq_axe_back", hb, 0, 0.42, -0.04, 0.032, 0.045, 0.045, "eq_metal");
+  } else if (id == "hammer") {
+    handle(-0.12, 0.36);
+    B.box("eq_head", hb, 0, 0.40, 0, 0.062, 0.070, 0.130, 0.018, "eq_metal");
+  } else if (id == "staff") {
+    handle(-0.55, 0.62);
+    B.ell("eq_orb", hb, 0, 0.70, 0, 0.065, 0.072, 0.065, "eq_metal");
+    B.taper("eq_claw", hb, 0, 0.58, 0.02, 0, 0.66, 0.065, 0.026, 0.014, "eq_wood");
+    B.taper("eq_claw", hb, 0, 0.58, -0.02, 0, 0.66, -0.065, 0.026, 0.014, "eq_wood");
+  } else if (id == "torch") {
+    handle(-0.12, 0.28);
+    B.mat("eq_fire", "c_orange");
+    B.ell("eq_wrap", hb, 0, 0.29, 0, 0.048, 0.050, 0.048, "eq_grip");
+    B.ell("eq_fire", hb, 0, 0.39, 0, 0.066, 0.095, 0.066, "eq_fire");
+    B.taper("eq_fire_tip", hb, 0, 0.42, 0, 0, 0.55, -0.02, 0.040, 0.004, "gold");
+    B.ell("eq_fire_core", hb, 0, 0.37, 0.035, 0.032, 0.052, 0.036, "gold");
+  } else if (id == "hoe") {
+    handle(-0.45, 0.62);
+    B.taper("eq_neck", hb, 0, 0.62, 0, 0, 0.62, 0.13, 0.030, 0.028, "eq_metal");
+    B.box("eq_blade", hb, 0, 0.56, 0.14, 0.085, 0.062, 0.020, 0.008, "eq_metal");
+  } else if (id == "spear") {
+    handle(-0.55, 0.68);
+    B.taper("eq_tip", hb, 0, 0.68, 0, 0, 0.76, 0, 0.022, 0.055, "eq_metal");
+    B.taper("eq_tip2", hb, 0, 0.76, 0, 0, 0.90, 0, 0.055, 0.003, "eq_metal");
+    B.ell("eq_band", hb, 0, 0.66, 0, 0.040, 0.032, 0.040, "eq_grip");
+  }
+}
+// escudos en el espacio del hueso de la mano izquierda: +z = cara exterior
+void add_off_item(Builder& B, const std::string& id, const std::string& tier, const std::string& paint) {
+  const std::string hb = "item_l";
+  B.mat("eq_metal2", "metal");
+  B.mats.set("eq_metal2", persona_material_ramp(tier));
+  B.mats.set("eq_wood2", persona_material_ramp("wood"));
+  B.mat("eq_paint", paint);
+  if (id == "shield_round") {
+    B.ell("eq_rim", hb, 0, 0.024, 0.065, 0.254, 0.254, 0.033, "eq_metal2");
+    B.ell("eq_face", hb, 0, 0.024, 0.085, 0.201, 0.201, 0.033, "eq_wood2");
+    B.ell("eq_boss", hb, 0, 0.024, 0.118, 0.073, 0.073, 0.047, "eq_metal2");
+  } else if (id == "shield_heater") {
+    B.box("eq_rim", hb, 0, 0.106, 0.065, 0.212, 0.147, 0.026, 0.021, "eq_metal2");
+    B.taper("eq_rim", hb, 0, 0, 0.059, 0, -0.289, 0.059, 0.189, 0.014, "eq_metal2");
+    B.box("eq_face", hb, 0, 0.100, 0.088, 0.165, 0.112, 0.019, 0.014, "eq_paint");
+    B.taper("eq_face", hb, 0, 0, 0.078, 0, -0.201, 0.078, 0.127, 0.007, "eq_paint");
+    B.box("eq_cross", hb, 0, 0.071, 0.111, 0.031, 0.147, 0.009, 0.005, "eq_metal2");
+    B.box("eq_cross", hb, 0, 0.106, 0.111, 0.159, 0.028, 0.009, 0.005, "eq_metal2");
+  } else if (id == "shield_tower") {
+    B.box("eq_rim", hb, 0, -0.024, 0.065, 0.212, 0.378, 0.028, 0.047, "eq_metal2");
+    B.box("eq_face", hb, 0, -0.024, 0.092, 0.165, 0.330, 0.019, 0.035, "eq_paint");
+    B.ell("eq_boss", hb, 0, 0, 0.118, 0.071, 0.085, 0.047, "eq_metal2");
+    B.box("eq_band", hb, 0, 0.224, 0.113, 0.165, 0.026, 0.009, 0.005, "eq_metal2");
+    B.box("eq_band", hb, 0, -0.248, 0.113, 0.165, 0.026, 0.009, 0.005, "eq_metal2");
+  }
+}
+}  // namespace
+
+Json persona_material_ramp(const std::string& m) {
+  static const std::map<std::string, std::array<const char*, 4>> t = {
+      {"wood", {"#4a2c1c", "#6e4428", "#94623a", "#bc8a54"}},
+      {"iron", {"#34343e", "#565664", "#82828e", "#b0b0ba"}},
+      {"steel", {"#333d58", "#53627e", "#7e90ac", "#c0d0e4"}},
+      {"gold", {"#7a4a14", "#b87c1e", "#e8b432", "#fce478"}}};
+  auto it = t.find(m);
+  if (it == t.end()) it = t.find("iron");
+  Json a = Json::array();
+  for (const char* c : it->second) a.push(c);
+  return a;
+}
+
+PersonaEquip persona_default_loadout(const Json& p) {
   const Outfit O = resolve_outfit(p);
+  const std::string role = P_str(p, "role");
+  PersonaEquip e;
+  e.main_hand = O.held == "none" ? "" : O.held;
+  e.head = O.hat == "none" ? "" : O.hat;
+  e.back = O.cloak != "none" ? "cape" : (O.bag == "backpack" ? "backpack" : "");
+  if (role == "guardia") { e.off_hand = "shield_heater"; e.body = "chain"; }
+  static const char* tiers[] = {"iron", "iron", "steel", "steel", "gold"};
+  PCG32 rng((uint64_t)p.get("outfit_seed").as_int() * 131ULL + 7, fnv1a64("persona_tier"));
+  for (int i = 0; i < 4; i++) rng.next_u32();
+  e.material = tiers[rng.next_u32() % 5];
+  if (role == "granjero" || role == "minero" || role == "herrero") e.material = "iron";
+  return e;
+}
+
+// ------------------------------------------------------------------ construcción del asset
+static Json persona_build_impl(const Json& p, const PersonaEquip* eq);
+Json persona_build(const Json& p) { return persona_build_impl(p, nullptr); }
+Json persona_build_equipped(const Json& p, const PersonaEquip& eq) {
+  Json q = p;
+  q.set("lectura", "media");
+  return persona_build_impl(q, &eq);
+}
+static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
+  Outfit O = resolve_outfit(p);
+  const bool full = eq != nullptr;
+  if (full) {   // el cuerpo base va sin sombrero, capa, mochila ni objeto: todo eso son capas
+    const std::string natural = O.hat;
+    O.hat = eq->head.empty() ? "none" : eq->head;
+    O.cloak = eq->back == "cape" ? "long" : "none";
+    if (O.bag == "backpack") O.bag = "none";
+    if (eq->back == "backpack") O.bag = "backpack";
+    O.held = "none";
+    if (O.hat != natural) {
+      if (O.hat == "helmet" || O.hat == "miner") O.c_hat = "metal";
+      else if (O.hat == "crown") O.c_hat = "gold";
+      else if (O.hat == "hood") O.c_hat = O.c_cloak;
+      else if (O.hat == "straw") O.c_hat = "c_tan";
+      else if (O.c_hat == "metal" || O.c_hat == "gold") O.c_hat = O.c_trim;
+    }
+  }
   const double age = P_num(p, "age"), sex = P_num(p, "sex"), hgt = P_num(p, "height"), build = P_num(p, "build");
   const double muscle = P_num(p, "muscle"), belly = P_num(p, "belly"), shf = P_num(p, "shoulders"), legf = P_num(p, "legs");
   const double st = P_num(p, "stylize"), posture = P_num(p, "posture"), handf = P_num(p, "hand"), footf = P_num(p, "foot");
@@ -907,11 +1039,16 @@ Json persona_build(const Json& p) {
     B.bone("forearm_" + s, "arm_" + s, 0, -UA, 0);
   }
   const bool has_cape = O.cloak != "none";
+  if (full) {   // huesos de objeto (el animador los coloca en el puño en cada fotograma)
+    B.bone("item_r", "forearm_r", 0, -FA - hand_c, 0.01);
+    B.bone("item_l", "forearm_l", 0, -FA - hand_c, 0.0);
+  }
   const std::string hs_ = O.hair_style;
   const bool hair_tail = (hs_ == "ponytail" || hs_ == "pigtails" || hs_ == "braids");
   const double Cy = 0.32 * Hh;
   const double rx = (ch ? 0.455 : (md ? 0.445 : (0.355 + 0.06 * st) * facew)) * Hh, ry = 0.5 * Hh, rz = (rd_ ? 0.43 : 0.40 + 0.05 * st) * Hh;
   double cape_len = 0;
+  if (full && !has_cape) B.bone("cape", "spine", 0, sy - waist_y + 0.015, -(ch_hz * 0.85), 6.0, 0, 0);
   if (has_cape) {
     cape_len = O.cloak == "short" ? (sy - hip_y) * 1.05 : (sy - (hip_y - L1 * 0.85));
     B.bone("cape", "spine", 0, sy - waist_y + 0.015, -(ch_hz * 0.85), 6.0, 0, 0);
@@ -1104,7 +1241,13 @@ Json persona_build(const Json& p) {
   if (has_cape) {
     B.mat("cloak", O.c_cloak);
     const double cw = sh_x + 0.05;
-    B.box("cape", "cape", 0, -cape_len * 0.5, -0.012, cw, cape_len * 0.5, 0.013, 0.010, "cloak");
+    if (full) {   // capa con vuelo: estrecha en los hombros, ancha y con pliegues abajo
+      B.frus("cape", "cape", 0, 0.0, -0.012, 0, -cape_len * 0.55, -0.030, cw * 0.78, cw * 0.98, 0.16, "cloak");
+      B.frus("cape_low", "cape", 0, -cape_len * 0.53, -0.030, 0, -cape_len, -0.040, cw * 0.98, cw * 1.12, 0.14, "cloak");
+      for (int i = -1; i <= 1; i++) B.ell("cape_fold", "cape", i * cw * 0.66, -cape_len * 0.96, -0.040, cw * 0.36, 0.055, 0.045, "cloak");
+    } else {
+      B.box("cape", "cape", 0, -cape_len * 0.5, -0.012, cw, cape_len * 0.5, 0.013, 0.010, "cloak");
+    }
     B.ell("cape_top", "cape", 0, 0.0, 0.0, cw, 0.03, 0.030, "cloak");
     B.ell("clasp", "spine", 0, Ys(sy - 0.01), ch_hz + 0.012, 0.016, 0.016, 0.012, "gold");
     B.taper("cape_tie", "spine", -ch_hw * 0.7, Ys(sy), 0.02, ch_hw * 0.7, Ys(sy), 0.02, 0.012, 0.012, "cloak");
@@ -1165,6 +1308,53 @@ Json persona_build(const Json& p) {
       B.taper("scabbard", "pelvis", hi_hw + 0.055, 0.0, -0.01, hi_hw + 0.06, -0.37, -0.20, 0.021, 0.017, "wood");
       B.box("hilt", "pelvis", hi_hw + 0.052, 0.045, 0.02, 0.014, 0.012, 0.045, 0.005, "gold", -25, 0, 0);
       B.taper("scab_tip", "pelvis", hi_hw + 0.060, -0.36, -0.195, hi_hw + 0.06, -0.39, -0.22, 0.019, 0.012, "metal");
+    }
+  }
+
+  if (full) {
+    if (!eq->main_hand.empty()) add_main_item(B, eq->main_hand, eq->material);
+    if (!eq->off_hand.empty()) add_off_item(B, eq->off_hand, eq->material, O.c_top);
+    if (!eq->body.empty()) {   // armaduras sobre la ropa
+      const double a = (layered ? infl : 0.0) + 0.016;
+      const std::string& k2 = eq->body;
+      if (k2 == "leather") B.mat("armor", "c_leather");
+      else {
+        B.mat("armor", "metal");
+        B.mats.set("armor", persona_material_ramp(k2 == "chain" ? "iron" : (eq->material == "wood" ? "iron" : eq->material)));
+      }
+      B.mats.set("armor_trim", persona_material_ramp(k2 == "leather" ? "wood" : (k2 == "plate" ? "gold" : "steel")));
+      B.ell("am_chest", "spine", 0, Ys(cy_), 0, ch_hw + a, 0.40 * T + a * 0.6, ch_hz + a, "armor");
+      B.frus("am_waist", "spine", 0, Ys(hip_y + 0.03), 0, 0, Ys(cy_), 0, wa_hw + a, ch_hw * 0.95 + a, 0.5 * (zr_wa + zr_ch), "armor");
+      B.ell("am_yoke", "spine", 0, Ys(sy - 0.02), -0.005, ch_hw * 0.90 + a, 0.05 * kw, ch_hz * 0.95 + a, "armor");
+      B.frus("am_belt", "spine", 0, -0.035, 0, 0, 0.025, 0, wa_hw + a + 0.012, wa_hw + a + 0.012, wa_hz / wa_hw * 1.03, "armor_trim");
+      for (const SideD& sd : sides) {
+        const std::string arm = std::string("arm_") + sd.s;
+        const double pr = k2 == "plate" ? 1.55 : (k2 == "chain" ? 1.25 : 1.2);
+        B.ell("am_pauldron", arm, sd.sg * 0.012, 0.0, 0, uar * pr, uar * pr * 0.85, uar * pr, k2 == "leather" ? "armor_trim" : "armor");
+        if (k2 == "chain") { Limb u2 = ua; u2.bone = arm; u2.emit(B, "am_sleeve", 0, 0.7, 0.02, "armor"); }
+        if (k2 == "plate") {
+          Limb f2 = fa; f2.bone = std::string("forearm_") + sd.s;
+          f2.emit(B, "am_bracer", 0.45, 0.85, 0.022, "armor");
+          Limb s2 = sh; s2.bone = std::string("shin_") + sd.s;
+          s2.emit(B, "am_greave", 0.0, 0.55, 0.018, "armor");
+        }
+      }
+      if (k2 == "plate") {
+        B.box("am_ridge", "spine", 0, Ys(cy_ + 0.02), ch_hz + a + 0.004, 0.016, 0.30 * T, 0.012, 0.006, "armor_trim");
+        B.ell("am_gorget", "spine", 0, Ys(sy + 0.012), 0.0, neck_r * 1.6, 0.032, neck_r * 1.6, "armor_trim");
+        B.frus("am_fauld", "pelvis", 0, Yp(waist_y - 0.03), 0, 0, Yp(hip_y - L1 * 0.22), 0, wa_hw + a, hi_hw + 0.035, 0.84, "armor");
+      } else if (k2 == "chain") {
+        B.frus("am_skirt", "pelvis", 0, Yp(waist_y - 0.03), 0, 0, Yp(hip_y - L1 * 0.34), 0, wa_hw + a, hi_hw + 0.04, 0.84, "armor");
+      } else {
+        B.taper("am_strap", "spine", -ch_hw * 0.75, Ys(sy - 0.04), ch_hz + a, ch_hw * 0.60, Ys(waist_y + 0.02), wa_hz + a, 0.022, 0.022, "armor_trim");
+      }
+      if (md && k2 == "chain")
+        for (int gy_ = 0; gy_ < 6; gy_++)
+          for (int gx_ = -2; gx_ <= 2; gx_++)
+            for (int fz : {1, -1})
+              B.det("spine", gx_ * 0.055 + (gy_ % 2) * 0.027, Ys(cy_ + 0.14 - gy_ * 0.055), fz * (ch_hz + a + 0.006), 0, 0, (double)fz, {"armor"}, {{0, 0, -1}});
+      if (md && k2 != "chain")
+        for (int sg : {1, -1}) B.det("spine", sg * ch_hw * 0.48, Ys(cy_ + 0.09), ch_hz + a + 0.006, sg * 0.3, 0, 1, {"armor"}, {{0, 0, 2}, {0, 1, 1}});
     }
   }
 
@@ -1296,6 +1486,8 @@ Json persona_build(const Json& p) {
       }
       if (O.hat == "straw") B.mat("hat2", "c_leather");
     }
+    if (full && (O.hat == "helmet" || O.hat == "miner") && eq->material != "iron" && eq->material != "wood")
+      B.mats.set("hat", persona_material_ramp(eq->material));
     const std::string& h = O.hat;
     const double top_y = Cy + ry;
     // sombreros de lectura: casquete alto y retrasado, el ala nunca tapa la línea de los ojos
@@ -1574,7 +1766,13 @@ Json persona_build(const Json& p) {
   };
   if (has_cape) cl("cape", O.cloak == "long" ? 9.0 : 6.0, 0.10);
   if (hair_tail) cl("hairtail", 7.0, 0.18);
+  if (full && !has_cape) cl("cape", 6.0, 0.10);
   if (cloth.size() > 0) an.set("cloth", cloth);
+  if (full) {
+    const std::string& m = eq->main_hand;
+    an.set("moves", "full");
+    an.set("grip", (m == "staff" || m == "spear" || m == "hoe" || m == "torch") ? "long" : "blade");
+  }
   out.set("animator", an);
   return out;
 }

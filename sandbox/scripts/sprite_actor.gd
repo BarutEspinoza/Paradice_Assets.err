@@ -91,12 +91,13 @@ func update(dt: float, cam_yaw: float) -> void:
 		var k := minf(_sink * 1.25 + 0.05, 0.8)
 		spr.position = Vector3(sin(cam_yaw) * cos(pitch), sin(pitch), cos(cam_yaw) * cos(pitch)) * k
 	var row: int = int(a["row"]) + view_index(cam_yaw)
-	var key := row * 1000 + f
+	var col := int(a.get("col", 0))
+	var key := row * 1000 + col + f
 	if key != _key:
 		_key = key
 		var fw: float = info["frame_w"]
 		var fh: float = info["frame_h"]
-		spr.region_rect = Rect2(f * fw, row * fh, fw, fh)
+		spr.region_rect = Rect2((col + f) * fw, row * fh, fw, fh)
 	if fade >= 0.0:
 		fade -= dt
 		spr.modulate.a = clampf(fade / 0.4, 0.0, 1.0)
