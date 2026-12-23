@@ -145,6 +145,12 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
     st->mats.push_back(pm_);
   }
   st->parts = asset.parts;
+  if (!asset.pixel_details.empty()) {
+    st->details = asset.pixel_details;
+    st->group = asset.part_group;
+    for (size_t i = 0; i < asset.materials.size(); i++)
+      if (asset.materials[i].name == "shoes") st->sole_mat = (int)i;
+  }
   if (!stamps) return st;
   uint32_t seed = 977u;
   for (size_t k = 0; k < st->parts.size(); k++) {
@@ -375,6 +381,7 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
           }
         }
       }
+      if (!st.group.empty()) lam = 0.50 + (lam - 0.47) * 1.18;   // personajes: más contraste entre planos
       int lv = clamp_level(level_of(lam) + add);
       if (sf == Surface::Foliage) lv = std::min(lv, 3);
       q.l = (int8_t)lv;
@@ -500,6 +507,37 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
         if (bo) q = *bo;
       }
   }
+  // personajes: contorno interior entre cabeza, torso, brazos y piernas, sombra bajo la barbilla y suela
+  if (!st.group.empty()) {
+    const std::vector<Px> src = px;
+    auto grp = [&](const Px& o) { return o.p >= 0 && (size_t)o.p < st.group.size() ? st.group[(size_t)o.p] : 0; };
+    for (int y = 0; y < h; y++)
+      for (int x = 0; x < w; x++) {
+        Px& q = px[(size_t)y * w + x];
+        if (q.m < 0 || st.mats[(size_t)q.m].keep) continue;
+        const Px& s0 = src[(size_t)y * w + x];
+        const int g = grp(s0);
+        static const int N4[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        bool edge = false;
+        for (const auto& d : N4) {
+          const Px* o = at(src, y + d[0], x + d[1]);
+          if (!o || o->m < 0) continue;
+          const int go = grp(*o);
+          if (go == g) continue;
+          const double front = s0.d - o->d;   // > 0: el vecino está delante
+          const bool limb = go == 2 || go == 3, leg = (g == 4 && go == 5) || (g == 5 && go == 4);
+          if (limb && g != 2 && g != 3 && front > -0.035) edge = true;          // el brazo recorta al torso
+          else if (leg && (front > 0.004 || (front > -0.004 && g == 5))) edge = true;
+          else if (g != 1 && go == 1 && d[0] == -1 && front > -0.06) edge = true;   // barbilla / pelo sobre el cuerpo
+          else if (front > 0.05) edge = true;
+        }
+        if (edge) q.l = 0;
+        if (q.m == st.sole_mat) {
+          const Px* dn = at(src, y + 1, x);
+          if (!dn || dn->m < 0) q.l = 0;
+        }
+      }
+  }
   // 5) color + contorno selectivo coloreado
   std::memset(rgba, 0, n * 4);
   auto put = [&](size_t i, const Rgb& c) {
@@ -568,6 +606,33 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
         }
         if (best != i) std::memcpy(rgba + i * 4, rgba + best * 4, 4);
       }
+  // 7) detalles de personaje (ojos, costuras, pliegues, hebillas, mechones): anclados al hueso, no parpadean
+  if (!st.details.empty()) {
+    const V3 dT0 = v3(cam.d[0] * 8.0, cam.d[1] * 8.0, cam.d[2] * 8.0);
+    for (int pass = 0; pass < 2; pass++)   // los rasgos de la cara van al final: nada se pinta encima
+    for (const PixelDetail& t : st.details) {
+      if (t.face != (pass == 1)) continue;
+      const BoneXf& b = sc.fk[(size_t)t.bone];
+      if (norm(t.n) > 0 && dot(mulv(b.R, t.n), cam.d) / norm(t.n) > -0.22) continue;
+      const V3 wp = mulv(b.R, t.p) + b.t;
+      double sx, sy;
+      cam.project(wp, sx, sy);
+      const double depth = dot(v3(wp[0] + dT0[0], wp[1] + dT0[1], wp[2] + dT0[2]), cam.d);
+      const int bx = ifloor(sx + 0.02), by = ifloor(sy + 0.02);
+      for (const auto& o : t.px) {
+        const int x = bx + o[0], y = by + o[1];
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        const Px& q = px[(size_t)y * w + x];
+        if (q.m < 0 || q.p < 0 || (size_t)q.p >= st.group.size()) continue;
+        if (st.group[(size_t)q.p] != t.group && !(t.face && !t.on)) continue;   // los ojos nunca se tapan
+        if (t.on && (q.m >= 32 || !(t.on & (1u << q.m)))) continue;
+        if (!t.face && q.d < depth - 0.045) continue;
+        const int m = t.paint >= 0 ? t.paint : q.m;
+        const Rgb& c = st.mats[(size_t)m].c[clamp_level(t.paint >= 0 ? o[2] : q.l + o[2])];
+        for (int k = 0; k < 3; k++) rgba[((size_t)y * w + x) * 4 + (size_t)k] = (uint8_t)c.v[k];
+      }
+    }
+  }
 }
 
 int count_orphan_pixels(const uint8_t* rgba, int w, int h, int* opaque) {

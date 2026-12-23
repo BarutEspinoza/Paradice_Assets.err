@@ -1,6 +1,7 @@
 // © 2026 Byleem Codex.
 // Modelo: esqueleto (huesos), pose, cinemática directa, partes (primitivas) y materiales.
 #pragma once
+#include <array>
 #include <map>
 #include <memory>
 #include <string>
@@ -112,6 +113,20 @@ struct Weather {
   double scale = 1.0;                 // extensión del objeto (fit) para normalizar alturas
 };
 
+// Detalle de 1-2 px pegado a un hueso (ojos, costuras, pliegues, hebillas...). Solo lo dibuja el estilo pixel: se
+// proyecta el punto y se pinta si la superficie visible es del grupo y material indicados (estable entre fotogramas).
+struct PixelDetail {
+  int bone = 0;
+  V3 p{{0, 0, 0}}, n{{0, 0, 0}};   // espacio del hueso; n = normal para ocultar lo que mira hacia atrás (0 = siempre)
+  uint32_t on = 0;                 // materiales sobre los que se puede pintar (bits; 0 = cualquiera del grupo)
+  int group = 0;
+  int paint = -1;                  // material a pintar (-1 = el de debajo, con 'level' como incremento)
+  bool face = false;               // rasgo de la cara: ignora la profundidad (el pelo nunca tapa los ojos)
+  std::vector<std::array<int, 3>> px;   // {dx, dy, nivel}
+};
+// Grupo del cuerpo según el hueso: separa cabeza, torso, brazos y piernas (contorno interior y detalles).
+int body_group(const std::string& bone);
+
 struct ShadowSpec {
   double rx = 0.2, rz = 0.2;
   double off[2] = {0, 0};
@@ -125,6 +140,8 @@ class Asset {
   std::unique_ptr<Skeleton> skeleton;
   std::vector<Material> materials;
   std::vector<Part> parts;
+  std::vector<PixelDetail> pixel_details;
+  std::vector<int> part_group;   // solo si hay pixel_details (personajes)
   double fit = 1.0;
   double real_scale = 1.0;  // metros por unidad de modelo (escala real: ppu = px_por_metro * real_scale)
   double icon_roll = 0.0;   // giro de cámara (grados) que aplica el modo icono

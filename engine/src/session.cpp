@@ -107,9 +107,17 @@ Session::Session(std::shared_ptr<Asset> a, bool hs, uint64_t sd, const SessionOp
   view = o.view.empty() ? preset.view : o.view;
   const int size = o.size ? o.size : preset.size;
   // estilización de lectura: a tamaño pequeño el asset puede traer una variante más compacta (misma altura real)
+  // Entre 16 y 32 px/m (base 48) el estilo pixel usa la variante intermedia, con detalles de 1 px.
   const bool small = o.real_scale && o.px_per_m > 0 ? o.px_per_m <= 16.0 : size <= 32;
-  if (small && asset->data.has("reading_variant")) {
-    std::shared_ptr<Asset> v = build_asset(asset->data.get("reading_variant"));
+  const bool mid = !small && o.pixel && (o.real_scale ? (o.px_per_m > 0 ? o.px_per_m : size / 2.0) < 30.0 : size <= 56);
+  if ((small || mid) && asset->data.has("reading_variant")) {
+    Json src = asset->data.get("reading_variant");
+    if (mid) {
+      Json q = src.get("params");
+      q.set("lectura", "media");
+      src.set("params", q);
+    }
+    std::shared_ptr<Asset> v = build_asset(src);
     v->real_scale = asset->real_scale;
     asset = v;
   }

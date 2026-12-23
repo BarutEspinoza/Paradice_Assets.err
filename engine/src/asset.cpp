@@ -157,6 +157,16 @@ static Part make_part(const Json& d, size_t idx, const Skeleton& sk, const std::
   return p;
 }
 
+int body_group(const std::string& b) {
+  if (b == "head" || b == "hairtail") return 1;
+  if (b == "arm_l" || b == "forearm_l") return 2;
+  if (b == "arm_r" || b == "forearm_r") return 3;
+  if (b == "thigh_l" || b == "shin_l" || b == "foot_l") return 4;
+  if (b == "thigh_r" || b == "shin_r" || b == "foot_r") return 5;
+  if (b == "cape") return 6;
+  return 0;
+}
+
 Asset::Asset(const Json& d) : data(d) {
   if (!d.is_object()) throw Error(E_ASSET, "el asset debe ser un objeto JSON");
   name = d.get_str("name", "asset");
@@ -232,6 +242,36 @@ Asset::Asset(const Json& d) : data(d) {
   if (!pj.is_array()) throw Error(E_ASSET, "'parts' debe ser una lista");
   if (pj.size() > 30000 || materials.size() > 30000) throw Error(E_ASSET, "demasiadas partes o materiales");
   for (size_t i = 0; i < pj.size(); i++) parts.push_back(make_part(pj.at(i), i, *skeleton, mid));
+  if (const Json* dj = d.find("pixel_details")) {
+    if (!dj->is_array() || dj->size() > 4000) throw Error(E_ASSET, "'pixel_details' inválido");
+    auto mat_index = [&](const std::string& nm) {
+      auto it = mid.find(nm);
+      return it == mid.end() ? -1 : it->second;
+    };
+    for (const Json& x : dj->items()) {
+      PixelDetail t;
+      const std::string bone = x.get("bone").str();
+      t.bone = skeleton->index(bone);
+      if (t.bone < 0) throw Error(E_ASSET, "pixel_details: hueso inexistente " + bone);
+      t.group = body_group(bone);
+      t.p = read_v3_or(x, "p", v3(0, 0, 0));
+      t.n = read_v3_or(x, "n", v3(0, 0, 0));
+      if (const Json* on = x.find("on"))
+        for (const Json& m : on->items()) {
+          const int i = mat_index(m.str());
+          if (i >= 0 && i < 32) t.on |= 1u << i;
+        }
+      if (x.has("mat")) {
+        t.paint = mat_index(x.get("mat").str());
+        if (t.paint < 0) continue;
+      }
+      t.face = x.has("face");
+      for (const Json& q : x.get("px").items())
+        t.px.push_back({(int)q.at(0).as_int(), (int)q.at(1).as_int(), (int)q.at(2).as_int()});
+      pixel_details.push_back(std::move(t));
+    }
+    for (size_t i = 0; i < pj.size(); i++) part_group.push_back(body_group(pj.at(i).get("bone").str()));
+  }
   fit = d.get_num("fit", 1.0);
   if (!(fit > 0)) throw Error(E_ASSET, "'fit' debe ser > 0");
   real_scale = d.get_num("real_scale", 1.0);

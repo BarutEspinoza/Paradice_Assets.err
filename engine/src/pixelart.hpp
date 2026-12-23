@@ -34,6 +34,10 @@ struct PixelStyle {
   std::vector<PixelMat> mats;
   std::vector<Part> parts;          // copia de asset.parts con el núcleo del follaje encogido
   std::vector<LeafAnchor> anchors;
+  // personajes (asset con pixel_details): detalles, grupo de cada parte y material con suela
+  std::vector<PixelDetail> details;
+  std::vector<int> group;
+  int sole_mat = -1;
 };
 
 std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double ppu, bool stamps);

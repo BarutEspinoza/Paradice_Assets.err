@@ -1,6 +1,7 @@
 // © 2026 Byleem Codex.
 #include "persona.hpp"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdlib>
 #include <map>
@@ -214,7 +215,7 @@ Json build_schema() {
   s.push(fparam("neck", "Largo del cuello", 0.7, 1.5, 0.01, 1.0, "cuerpo"));
   // estilización de lectura: proporciones compactas para tamaños pequeños (la altura en metros no cambia)
   s.push(eparam("lectura", "Estilización de lectura (tamaño pequeño)", "auto",
-                {{"auto", "Automática a 32 px o menos"}, {"si", "Siempre"}, {"no", "Nunca"}}, "cuerpo"));
+                {{"auto", "Automática según el tamaño"}, {"si", "Compacta (32 px)"}, {"media", "Intermedia con detalle (48 px)"}, {"no", "Nunca"}}, "cuerpo"));
   // cara
   {
     std::vector<Opt> sk;
@@ -558,7 +559,7 @@ constexpr double kU = 0.47;   // unidades del motor por metro (1,75 m ~ 0,82 u)
 double rd(double x) { return py_round_digits(x, 5); }
 
 struct Builder {
-  Json bones = Json::object(), parts = Json::array(), mats = Json::object();
+  Json bones = Json::object(), parts = Json::array(), mats = Json::object(), details = Json::array();
   int cnt = 0;
   Json V(double x, double y, double z) const { return Json::vec3(rd(x * kU), rd(y * kU), rd(z * kU)); }
   std::string nm(const char* base) { return std::string(base) + "_" + std::to_string(cnt++); }
@@ -569,6 +570,25 @@ struct Builder {
     if (!parent.empty()) o.set("pos", V(x, y, z));
     if (rx != 0 || ry != 0 || rz != 0) o.set("rot", Json::vec3(rx, ry, rz));
     bones.set(name, o);
+  }
+  // detalle de píxel: punto del hueso (m), normal, materiales sobre los que pinta, píxeles {dx, dy, nivel}
+  void det(const std::string& b, double x, double y, double z, double nx, double ny, double nz, const Strs& on,
+           const std::vector<std::array<int, 3>>& px, const char* paint = nullptr, bool face = false) {
+    Json o = Json::object();
+    o.set("bone", b); o.set("p", V(x, y, z)); o.set("n", Json::vec3(nx, ny, nz));
+    Json a = Json::array();
+    for (const std::string& s : on) a.push(s);
+    o.set("on", a);
+    Json q = Json::array();
+    for (const auto& t : px) {
+      Json e = Json::array();
+      for (int k = 0; k < 3; k++) e.push((int64_t)t[(size_t)k]);
+      q.push(e);
+    }
+    o.set("px", q);
+    if (paint) o.set("mat", paint);
+    if (face) o.set("face", true);
+    details.push(o);
   }
   void ell(const char* n, const std::string& b, double cx, double cy, double cz, double rx, double ry, double rz, const std::string& m) {
     Json o = Json::object();
@@ -732,6 +752,8 @@ Json persona_build(const Json& p) {
   const double eyesz = P_num(p, "eye_size"), brows = P_num(p, "brows"), nosef = P_num(p, "nose");
   const std::string role = P_str(p, "role");
   const bool ch = P_str(p, "lectura") == "si";   // proporciones compactas de lectura (32 px o menos)
+  const bool md = P_str(p, "lectura") == "media";   // base 48 px: ~3,7 cabezas y detalle a píxel
+  const bool rd_ = ch || md;                        // cualquier variante de lectura
 
   // ---- proporciones (metros)
   static const double ages[] = {4, 6, 8, 10, 12, 14, 16, 18};
@@ -744,14 +766,14 @@ Json persona_build(const Json& p) {
   const double adult_h = lerpd(1.62, 1.77, sex) * hgt;
   const double Ht = adult_h * growth * (1.0 - 0.035 * elder);
   const double R = Rreal * (1.0 - 0.5 * st);
-  const double Hh = ch ? Ht / lerpd(2.8, 3.15, mat_t) : Ht / R;
+  const double Hh = ch ? Ht / lerpd(2.8, 3.15, mat_t) : (md ? Ht / lerpd(3.1, 3.7, mat_t) : Ht / R);
   const double k = Ht / 1.75;
   const double kw = std::pow(k, 0.85);
   const double wb = 0.86 + 0.34 * build + 0.05 * belly;
   const double wm = 1.0 + 0.10 * muscle;
   const double y_hb = Ht - Hh;                                   // base de la cabeza (barbilla)
-  const double sy = y_hb - (ch ? 0.27 : 0.50 * neckf) * Hh;       // articulación del hombro
-  const double lr = (ch ? lerpd(0.47, 0.50, mat_t) : lerpd(0.575, 0.65, mat_t)) * legf;
+  const double sy = y_hb - (ch ? 0.27 : (md ? 0.20 * neckf : 0.50 * neckf)) * Hh;       // articulación del hombro
+  const double lr = (ch ? lerpd(0.47, 0.50, mat_t) : (md ? lerpd(0.50, 0.55, mat_t) : lerpd(0.575, 0.65, mat_t))) * legf;
   const double hip_y = lr * sy;
   const double T = sy - hip_y;
   const double waist_y = hip_y + 0.42 * T;
@@ -798,6 +820,26 @@ Json persona_build(const Json& p) {
     armL = 0.46 * sy; UA = 0.53 * armL; FA = 0.47 * armL;
   }
 
+  if (md) {   // base 48: hombros sólidos, miembros de 3-4 px, manos y pies legibles
+    const double cw = std::pow(k, 0.75), g = clampd(0.55 * (wb - 1.0), -0.06, 0.12);
+    sh_x = lerpd(0.212, 0.245, sex) * cw * (1.0 + 0.8 * g) * std::sqrt(shf);
+    ch_hw = lerpd(0.152, 0.182, sex) * cw * (1.0 + g);
+    ch_hz = 0.130 * cw * (1.0 + g);
+    wa_hw = lerpd(0.122, 0.150, sex) * cw * (1.0 + 2.0 * g + 0.15 * belly);
+    wa_hz = 0.112 * cw * (1.0 + g + 0.25 * belly);
+    hi_hw = lerpd(0.180, 0.162, sex) * cw * (1.0 + g);
+    hi_hz = 0.125 * cw * (1.0 + g);
+    hx = 0.100 * cw;
+    thigh_r = 0.088 * cw * (1.0 + 0.5 * g); knee_r = 0.073 * cw; calf_r = 0.076 * cw; ankle_r = 0.064 * cw;
+    uar = lerpd(0.064, 0.073, sex) * cw * (1.0 + 0.5 * g); elb_r = 0.063 * cw; fa_r = 0.065 * cw; wr_r = 0.054 * cw;
+    hs = 1.40 * cw;
+    hand_c = 0.044 * hs;
+    neck_r = 0.072 * cw;
+    ah = 0.090 * cw;
+    legL = hip_y - ah; L1 = 0.495 * legL; L2 = 0.505 * legL;
+    armL = 0.47 * sy; UA = 0.53 * armL; FA = 0.47 * armL;
+  }
+
   Builder B;
   B.mat("skin", P_str(p, "skin"));
   B.mats.set("eye", [] { Json e = Json::object(); e.set("ramp", "eye"); e.set("keep", true); return e; }());
@@ -812,7 +854,7 @@ Json persona_build(const Json& p) {
   B.mat("gold", "gold");
   B.mat("wood", "wood");
   B.mat("hair", P_str(p, "hair"));
-  if (ch) {
+  if (rd_) {
     const bool skin_dark = P_str(p, "skin") == "skin_3";
     const double sk = skin_dark ? 0.58 : 0.77;   // luminosidad aproximada de la piel
     auto get = [&](const char* m) { return B.mats.get(m); };
@@ -826,7 +868,13 @@ Json persona_build(const Json& p) {
         B.mats.set("hair", apart(a, sk, 0.24));
       }
     }
-    Json top = apart(get("shirt"), sk, 0.15);
+    double sk_v = sk;
+    if (md) {   // a 48 se mide la piel real (la estimación dejaba alguna ropa del mismo valor)
+      Json a = Json::array();
+      for (const Rgb& c : ramp_colors(Json(P_str(p, "skin")))) a.push(hex_string(c));
+      sk_v = value_of(a);
+    }
+    Json top = apart(get("shirt"), sk_v, 0.15);
     if (value_of(top) < 0.45) top = with_value(top, 0.47);   // nada de ropa casi negra sobre la hierba
     B.mats.set("shirt", top);
     B.mats.set("jacket", top);
@@ -835,6 +883,10 @@ Json persona_build(const Json& p) {
     if (value_of(pants) < 0.37) pants = with_value(pants, 0.38);
     B.mats.set("pants", pants);
     B.mats.set("shoes", with_value(get("shoes"), 0.30));
+    if (md) {   // detalles (cinturón, botones, remates) siempre distintos de la prenda
+      B.mats.set("belt", value_of(top) > 0.50 ? with_value(get("belt"), 0.30) : with_value(get("belt"), 0.68));
+      B.mats.set("trim", apart(get("trim"), value_of(top), 0.18));
+    }
   }
 
   // ---- esqueleto
@@ -842,7 +894,7 @@ Json persona_build(const Json& p) {
   B.bone("pelvis", "root", 0, hip_y, 0);
   B.bone("spine", "pelvis", 0, waist_y - hip_y, 0, posture * 9.0, 0, 0);
   const double headbone_y = y_hb + 0.18 * Hh;
-  B.bone("head", "spine", 0, headbone_y - waist_y, posture * 0.035, -posture * 7.0, 0, 0);
+  B.bone("head", "spine", 0, headbone_y - waist_y, posture * 0.035, -posture * 7.0 - (md ? 11.0 : 0.0), 0, 0);
   struct SideD { const char* s; int sg; };
   const SideD sides[2] = {{"l", 1}, {"r", -1}};
   for (const SideD& sd : sides) {
@@ -858,7 +910,7 @@ Json persona_build(const Json& p) {
   const std::string hs_ = O.hair_style;
   const bool hair_tail = (hs_ == "ponytail" || hs_ == "pigtails" || hs_ == "braids");
   const double Cy = 0.32 * Hh;
-  const double rx = (ch ? 0.455 : (0.355 + 0.06 * st) * facew) * Hh, ry = 0.5 * Hh, rz = (ch ? 0.43 : 0.40 + 0.05 * st) * Hh;
+  const double rx = (ch ? 0.455 : (md ? 0.445 : (0.355 + 0.06 * st) * facew)) * Hh, ry = 0.5 * Hh, rz = (rd_ ? 0.43 : 0.40 + 0.05 * st) * Hh;
   double cape_len = 0;
   if (has_cape) {
     cape_len = O.cloak == "short" ? (sy - hip_y) * 1.05 : (sy - (hip_y - L1 * 0.85));
@@ -872,8 +924,8 @@ Json persona_build(const Json& p) {
   const bool shorts = O.bottom == "shorts" && !is_robe && !is_dress;
   Limb th{"", {0, 0.01, 0}, {0, -L1, 0}, {{0, thigh_r}, {1, knee_r}}};
   Limb sh{"", {0, 0, 0}, {0, -L2, 0}, {{0, knee_r}, {0.28, calf_r}, {1, ankle_r}}};
-  const double foot_w = (ch ? 0.088 : 0.044 * footf * (0.9 + 0.1 * wb)) * std::pow(k, 0.8);
-  const double foot_len = (ch ? 1.3 : footf) * std::pow(k, 0.8);
+  const double foot_w = (ch ? 0.088 : md ? 0.074 : 0.044 * footf * (0.9 + 0.1 * wb)) * std::pow(k, 0.8);
+  const double foot_len = (ch ? 1.3 : md ? 1.15 : footf) * std::pow(k, 0.8);
   for (const SideD& sd : sides) {
     const std::string s = sd.s;
     th.bone = "thigh_" + s; sh.bone = "shin_" + s;
@@ -957,7 +1009,7 @@ Json persona_build(const Json& p) {
         B.taper("cuff", "forearm_" + s, 0, -FA * 0.9, 0, 0, -FA * 1.0, 0, fa_r + 0.05, fa_r + 0.05, "trim");
       } else {
         fa.emit(B, "sleeve", 0, 1.0, sleeve_infl, sleeve_mat);
-        if (O.top == "shirt_long" || O.top == "jacket" || O.top == "coat" || O.top == "tunic") fa.emit(B, "cuff", 0.86, 0.98, sleeve_infl + 0.004, (O.top == "jacket" || O.top == "coat") ? "trim" : "shirt2");
+        if (O.top == "shirt_long" || O.top == "jacket" || O.top == "coat" || O.top == "tunic") fa.emit(B, "cuff", md ? 0.78 : 0.86, 0.98, sleeve_infl + 0.004, (O.top == "jacket" || O.top == "coat") ? "trim" : "shirt2");
       }
     }
     if (sleeve_up > 0 && sleeve_up < 1.0 && O.top != "dress") ua.emit(B, "hem", sleeve_up - 0.1, sleeve_up, sleeve_infl + 0.004, O.top == "vest" ? "shirt2" : "shirt");
@@ -1019,10 +1071,19 @@ Json persona_build(const Json& p) {
   if (O.top == "vest" || O.top == "jacket") {
     if (O.bottom == "skirt" || O.bottom == "long_skirt") { /* falda ya añadida */ }
   }
+  // a 48 el guardia lleva tabardo con su color: se reconoce a primera vista
+  const bool tabard = md && role == "guardia" && !O.apron;
+  if (tabard) {
+    B.mat("tabard", O.c_trim);
+    B.mats.set("tabard", apart(B.mats.get("tabard"), value_of(B.mats.get("shirt")), 0.22));
+    const double z = ch_hz + (layered ? 0.014 : 0.0) + 0.004, top_y = sy - 0.06, bot_y = hip_y - 0.10;
+    B.box("tabard", "spine", 0, Ys((top_y + bot_y) * 0.5), z, ch_hw * 0.52, (top_y - bot_y) * 0.5, 0.012, 0.008, "tabard");
+    B.box("tabard_back", "spine", 0, Ys((top_y + bot_y) * 0.5), -z, ch_hw * 0.52, (top_y - bot_y) * 0.5, 0.012, 0.008, "tabard");
+  }
   // cinturón
   if (O.belt || is_robe) {
     const double bw_ = wa_hw * 1.05 + 0.014;
-    B.frus("belt", "spine", 0, -0.02, 0, 0, 0.02, 0, bw_, bw_, wa_hz / wa_hw * 1.02, "belt");
+    B.frus("belt", "spine", 0, md ? -0.035 : -0.02, 0, 0, md ? 0.03 : 0.02, 0, bw_, bw_, wa_hz / wa_hw * 1.02, "belt");
     B.box("buckle", "spine", 0, 0.0, wa_hz * 1.07 + 0.014, 0.022, 0.018, 0.008, 0.004, "gold");
   }
   // delantal
@@ -1067,19 +1128,19 @@ Json persona_build(const Json& p) {
   }
   // objetos en la mano
   {
-    const double hr = ch ? 0.036 : 0.017, tk = ch ? 1.9 : 1.0;   // grosor de mangos y cabezas de herramienta
-    const double ox = ch ? -(fa_r + 0.050) : 0.0, oz = ch ? 0.050 : 0.0;   // fuera del brazo para que no lo tape
+    const double hr = ch ? 0.036 : (md ? 0.027 : 0.017), tk = ch ? 1.9 : (md ? 1.45 : 1.0);   // grosor de mangos y cabezas de herramienta
+    const double ox = rd_ ? -(fa_r + (md ? 0.095 : 0.050)) : 0.0, oz = rd_ ? 0.050 : 0.0;   // fuera del brazo para que no lo tape
     const std::string hb = "forearm_r";
     const double gy = -FA - hand_c;   // centro de la mano
     if (O.held == "staff" || O.held == "spear" || O.held == "hoe") {
       const double top = std::fmin(Ht + 0.02 - 0.0, 1.0 * Ht + 0.05);
       const double len_up = std::fmin(top - (hip_y - 0.2), 0.95) ;
       (void)len_up;
-      const double ytop = (Ht * 0.97) - (sy - UA - FA - hand_c) * 0.0;   // altura absoluta deseada de la punta
+      const double ytop = (Ht * (md ? 1.10 : 0.97)) - (sy - UA - FA - hand_c) * 0.0;   // altura absoluta deseada de la punta
       // el brazo cuelga con la mano a y_h (absoluto); medimos el bastón en vertical respecto a la mano
       const double y_hand = sy - UA - FA - hand_c;
       const double up = ytop - y_hand, down = y_hand - 0.0;
-      B.taper("staff", hb, ox, gy - down * 0.98, oz, ox, gy + up, oz, hr, hr, "wood");
+      B.taper("staff", hb, ox, gy - down * (md ? 0.90 : 0.98), oz, ox, gy + up, oz, hr, hr, "wood");
       if (O.held == "staff") {
         B.ell("orb", hb, ox, gy + up + 0.025, oz, tk * 0.034, tk * 0.038, tk * 0.034, "gold");
         B.taper("claw", hb, ox, gy + up - 0.05, oz, ox, gy + up, oz, 0.022, 0.012, "wood");
@@ -1092,7 +1153,7 @@ Json persona_build(const Json& p) {
       }
     } else if (O.held == "hammer") {
       B.taper("handle", hb, ox, gy - 0.12, oz, ox, gy + 0.20, oz, hr, hr, "wood");
-      B.box("hammer_head", hb, ox, gy + 0.22, oz, (ch ? 1.45 : 1.0) * 0.04, (ch ? 1.3 : 1.0) * 0.05, (ch ? 1.3 : 1.0) * 0.085, 0.01, "metal");
+      B.box("hammer_head", hb, ox, gy + 0.22, oz, (rd_ ? 1.45 : 1.0) * 0.04, (rd_ ? 1.3 : 1.0) * 0.05, (rd_ ? 1.3 : 1.0) * 0.085, 0.01, "metal");
     } else if (O.held == "pickaxe") {
       B.taper("handle", hb, ox, gy - 0.18, oz, ox, gy + 0.30, oz, hr, hr, "wood");
       B.taper("pick_l", hb, ox, gy + 0.31, oz, ox, gy + 0.27, oz + 0.20, tk * 0.022, 0.012, "metal");
@@ -1111,18 +1172,18 @@ Json persona_build(const Json& p) {
   B.ell("head", "head", 0, Cy, 0.0, rx, ry, rz, "skin");
   // pómulos/mandíbula: ensancha ligeramente la parte baja de la cara según constitución
   B.ell("jaw", "head", 0, Cy - 0.46 * ry, 0.10 * rz, rx * (0.84 + 0.10 * sex), 0.50 * ry, rz * 0.86, "skin");
-  if (!ch) {
+  if (!rd_) {
     B.ell("ear", "head", rx * 0.96, Cy - 0.06 * ry, -0.06 * rz, 0.035 * Hh, 0.085 * Hh, 0.065 * Hh, "skin");
     B.ell("ear", "head", -rx * 0.96, Cy - 0.06 * ry, -0.06 * rz, 0.035 * Hh, 0.085 * Hh, 0.065 * Hh, "skin");
   }
-  if (!ch && nosef > 0.05) B.ell("nose", "head", 0, Cy - 0.22 * ry, rz * 0.95, 0.032 * Hh * (0.6 + 0.6 * nosef), 0.062 * Hh, 0.04 * Hh * (0.4 + 0.9 * nosef), "skin");
+  if (!rd_ && nosef > 0.05) B.ell("nose", "head", 0, Cy - 0.22 * ry, rz * 0.95, 0.032 * Hh * (0.6 + 0.6 * nosef), 0.062 * Hh, 0.04 * Hh * (0.4 + 0.9 * nosef), "skin");
   // ojos: misma representación que humanoid (elipsoides oscuros de rampa 'eye', keep=true)
   if (ch) {
     // mismos ojos, a medida de píxel: 1 px de ancho x 2 de alto, centrados en píxel y con 2 px de separación (16 px/m)
     const double ex = 1.5 / 16.0, ey = Cy - 0.20 * ry;
     const double sf = std::sqrt(std::fmax(0.05, 1.0 - (ex / rx) * (ex / rx) - 0.04));
     for (int sg : {1, -1}) B.ell(sg > 0 ? "eye_l" : "eye_r", "head", sg * ex, ey, rz * sf + 0.006, 0.040, 0.078, 0.048, "eye");
-  } else {
+  } else if (!md) {   // a 48 los ojos son detalles de píxel (ver add_details)
     const double ersc = eyesz * std::fmax(Hh, 0.38);
     const double erx = 0.088 * ersc, ery = 0.13 * ersc, erz = 0.09 * ersc;
     const double ex = 0.50 * rx * eyesp, ey = Cy - 0.08 * ry;
@@ -1151,17 +1212,22 @@ Json persona_build(const Json& p) {
   auto hair_cap = [&](double up, double back, double sc, double ysc) {
     B.ell("hair", "head", 0, Cy + up * ry, -back * rz, rx * (1.045 * sc), ry * ysc, rz * (1.04 * sc), "hair");
   };
+  if (hair_on && md && hs_ != "mohawk" && hs_ != "curly" && hs_ != "buzz") {
+    // casquete alto y retrasado (deja la frente libre) y patillas que enmarcan la cara
+    B.ell("hair", "head", 0, Cy + 0.44 * ry, -0.22 * rz, rx * 1.09, ry * 0.72, rz * 1.02, "hair");
+    for (int sg : {1, -1}) B.ell("sideburn", "head", sg * rx * 0.90, Cy + 0.02 * ry, -0.12 * rz, 0.20 * rx, 0.46 * ry, 0.50 * rz, "hair");
+  }
   if (hair_on) {
     if (hs_ == "buzz") hair_cap(0.30, 0.05, 1.0, 0.80);
     else if (hs_ == "curly") {
       hair_cap(0.26, 0.12, 1.12, 0.88);
       for (int i = 0; i < 7; i++) {
         const double a = (double)i / 7.0 * 2.0 * kPi;
-        B.ell("curl", "head", std::cos(a) * rx * 0.95, Cy + (ch ? 0.55 : 0.45) * ry + 0.18 * ry * std::sin(a * 2), std::sin(a) * rz * 0.9 - (ch ? 0.3 : 0.1) * rz, 0.28 * rx, 0.24 * ry, 0.28 * rz, "hair");
+        B.ell("curl", "head", std::cos(a) * rx * 0.95, Cy + (rd_ ? 0.55 : 0.45) * ry + 0.18 * ry * std::sin(a * 2), std::sin(a) * rz * 0.9 - (rd_ ? 0.3 : 0.1) * rz, 0.28 * rx, 0.24 * ry, 0.28 * rz, "hair");
       }
       B.ell("curl", "head", 0, Cy + 1.0 * ry, -0.1 * rz, 0.4 * rx, 0.22 * ry, 0.4 * rz, "hair");
     } else {
-      hair_cap(0.40, 0.12, 1.0, 0.74);
+      if (!md || hs_ == "mohawk") hair_cap(0.40, 0.12, 1.0, 0.74);
       if (hs_ == "short" || hs_ == "messy" || hs_ == "ponytail" || hs_ == "bun" || hs_ == "braids" || hs_ == "pigtails")
         B.ell("hair_nape", "head", 0, Cy + 0.1 * ry, -0.34 * rz, rx * 1.02, ry * 0.62, rz * 0.70, "hair");
       if (hs_ == "messy") {
@@ -1204,7 +1270,7 @@ Json persona_build(const Json& p) {
     }
   }
   // vello facial
-  if (ch && O.facial != "none") {
+  if (rd_ && O.facial != "none") {
     // barba por debajo de la línea de los ojos; el vello menor no se lee a este tamaño
     if (O.facial == "beard" || O.facial == "long_beard")
       B.ell("beard", "head", 0, Cy - 0.82 * ry, 0.30 * rz, rx * 0.80, 0.34 * ry, rz * 0.74, "hair");
@@ -1222,14 +1288,22 @@ Json persona_build(const Json& p) {
   if (O.hat != "none") {
     B.mat("hat", O.c_hat);
     B.mat("hat2", O.c_trim);
+    if (md) {   // a 48: metal más oscuro (no parece pelo blanco) y cinta de paja en cuero
+      if (O.hat == "helmet" || O.hat == "miner") {
+        Json a = Json::array();
+        for (const Rgb& c : ramp_colors(B.mats.get("hat"))) a.push(hex_string(c));
+        B.mats.set("hat", with_value(a, 0.52));
+      }
+      if (O.hat == "straw") B.mat("hat2", "c_leather");
+    }
     const std::string& h = O.hat;
     const double top_y = Cy + ry;
     // sombreros de lectura: casquete alto y retrasado, el ala nunca tapa la línea de los ojos
     auto dome = [&](const char* n, double r) { B.ell(n, "head", 0, Cy + 0.62 * ry, -0.12 * rz, rx * r, ry * 0.62, rz * r, "hat"); };
-    if (ch && h == "cap") {
+    if (rd_ && h == "cap") {
       dome("cap", 1.10);
       B.box("visor", "head", 0, Cy + 0.60 * ry, rz * 0.92, rx * 0.66, 0.030, 0.09, 0.012, "hat");
-    } else if (ch && (h == "straw" || h == "wizard")) {
+    } else if (rd_ && (h == "straw" || h == "wizard")) {
       const double bt = h == "straw" ? 1.55 : 1.50;
       B.frus("brim", "head", 0, Cy + 0.66 * ry, -0.20 * rz, 0, Cy + 0.80 * ry, -0.20 * rz, rx * bt, rx * (bt - 0.1), rz / rx, "hat");
       if (h == "straw") {
@@ -1240,11 +1314,11 @@ Json persona_build(const Json& p) {
         B.taper("tip", "head", 0.2 * rx, Cy + 1.95 * ry, -0.4 * rz, 0.75 * rx, Cy + 2.15 * ry, -0.6 * rz, 0.16 * rx, 0.08 * rx, "hat");
         B.frus("wband", "head", 0, Cy + 0.78 * ry, -0.2 * rz, 0, Cy + 1.04 * ry, -0.22 * rz, rx * 0.98, rx * 0.84, rz / rx, "hat2");
       }
-    } else if (ch && h == "hood") {
+    } else if (rd_ && h == "hood") {
       B.ell("hood", "head", 0, Cy + 0.12 * ry, -0.34 * rz, rx * 1.22, ry * 1.08, rz * 1.02, "hat");
       B.ell("hood_top", "head", 0, Cy + 0.60 * ry, -0.08 * rz, rx * 1.14, ry * 0.58, rz * 1.06, "hat");
       B.ell("cowl", "spine", 0, Ys(sy + 0.02), -0.015, ch_hw * 1.0, 0.07, ch_hz * 1.05, "hat");
-    } else if (ch && (h == "helmet" || h == "miner")) {
+    } else if (rd_ && (h == "helmet" || h == "miner")) {
       dome("helmet", 1.14);
       B.frus("helm_rim", "head", 0, Cy + 0.44 * ry, -0.10 * rz, 0, Cy + 0.60 * ry, -0.10 * rz, rx * 1.22, rx * 1.18, rz / rx, h == "helmet" ? "hat2" : "hat");
       if (h == "helmet") B.ell("crest", "head", 0, top_y + 0.20 * ry, -0.1 * rz, 0.17 * rx, 0.24 * ry, 0.8 * rz, "hat2");
@@ -1290,6 +1364,159 @@ Json persona_build(const Json& p) {
     }
   }
 
+  // ---- detalles de píxel (base 48): cara, costuras, pliegues, mechones, hebillas y brillos
+  if (md) {
+    const std::vector<std::string> cloth = {"shirt", "shirt2", "jacket"}, legm = {"pants"};
+    PCG32 dr((uint64_t)p.get("outfit_seed").as_int() * 31ULL + 5, fnv1a64("persona_detail"));
+    const double px_m = 1.0 / 24.0;
+    // --- cara: mismos ojos (1 x 2 px oscuros), cejas y boca
+    const double ex = 1.5 * px_m, ey = Cy - 0.14 * ry;
+    auto face_z = [&](double x, double y) {
+      return 0.74 * rz * std::sqrt(std::fmax(0.05, 1.0 - (x / rx) * (x / rx) - ((y - Cy) / ry) * ((y - Cy) / ry)));   // algo hundido: en 3/4 y perfil cae dentro de la cara
+    };
+    for (int sg : {1, -1}) {
+      const double z = face_z(ex, ey);
+      B.det("head", sg * ex, ey, z, sg * 0.34, 0, 0.94, {}, {{0, 0, 2}, {0, 1, 2}}, "eye", true);
+      if (brows > 0.05 || age > 12)
+        B.det("head", sg * ex, ey, z, sg * 0.34, 0, 0.94, {"skin"}, {{0, -2, 1}, {sg, -2, 1}}, "hair", true);
+      if (O.glasses)
+        B.det("head", sg * ex, ey, z, sg * 0.34, 0, 0.94, {"skin", "hair"}, {{sg, 0, 1}, {sg, 1, 1}}, "metal", true);
+    }
+    B.det("head", 0, ey - 3.0 * px_m, face_z(0, ey - 3.0 * px_m), 0, 0, 1, {"skin"}, {{-1, 0, -2}, {0, 0, -2}}, nullptr, true);
+    // --- mechones del pelo (posiciones por semilla, pegadas a la cabeza)
+    if (hs_ != "bald") {
+      static const double locks[][2] = {{0, 62}, {-55, 40}, {55, 40}, {25, 28}, {-25, 70}, {-100, 25}, {100, 25}, {-95, -8},
+                                        {95, -8}, {150, 35}, {-150, 35}, {180, 12}, {140, -15}, {-140, -15}, {180, 55}};
+      for (const auto& lk : locks) {
+        const double az = (lk[0] + 16.0 * (dr.random() - 0.5)) * kDegToRad, el = (lk[1] + 10.0 * (dr.random() - 0.5)) * kDegToRad;
+        const double nx = std::sin(az) * std::cos(el), ny = std::sin(el), nz = std::cos(az) * std::cos(el);
+        const double x = nx * rx * 1.11, y = Cy + 0.44 * ry + ny * ry * 0.76, z = -0.22 * rz + nz * rz * 1.06;
+        const int dir = dr.random() < 0.5 ? 1 : -1;
+        if (lk[1] > 20) B.det("head", x, y, z, nx, ny, nz, {"hair"}, {{0, 0, 1}, {dir, 0, 1}, {dir, 1, 1}});
+        else B.det("head", x, y, z, nx, ny, nz, {"hair"}, {{0, 0, -1}, {0, 1, -1}, {dir, 2, -1}});
+      }
+    }
+    // --- sombrero: brillo del metal o trama
+    if (O.hat == "helmet" || O.hat == "miner" || O.hat == "crown") {
+      for (int sg : {1, -1})
+        B.det("head", sg * rx * 0.62, Cy + 0.86 * ry, rz * 0.66, sg * 0.6, 0.4, 0.7, {"hat", "hat2", "metal"}, {{0, 0, 2}, {0, 1, 1}});
+    } else if (O.hat == "straw") {
+      for (int i = 0; i < 6; i++) {
+        const double a = (i + 0.5) / 6.0 * 2.0 * kPi;
+        B.det("head", std::cos(a) * rx * 1.2, Cy + 0.80 * ry, std::sin(a) * rz * 1.2 - 0.2 * rz, 0, 1, 0, {"hat"}, {{0, 0, -1}, {1, 0, -1}});
+      }
+    }
+    // --- torso
+    const double out_z = (layered ? infl : 0.0) + 0.012;
+    const double z_ch = ch_hz + out_z, z_wa = wa_hz + out_z + 0.012 * belly;
+    const bool collared = !bare && O.top != "tank" && !is_dress;
+    const bool buttons = O.top == "jacket" || O.top == "coat" || O.top == "vest" || O.top == "shirt_long" || O.top == "shirt_short";
+    const char* bright = value_of(B.mats.get("shirt")) > 0.62 ? "belt" : "shirt2";
+    if (collared)
+      B.det("spine", 0, Ys(sy - 0.035), z_ch, 0, 0, 1, cloth, {{-2, 0, 3}, {-1, 1, 3}, {0, 2, 2}, {1, 1, 3}, {2, 0, 3}}, bright);
+    else if (O.top == "tank" || bare)   // pecho: sombra bajo los pectorales
+      B.det("spine", 0, Ys(cy_ - 0.03), z_ch, 0, 0, 1, {"skin", "shirt"}, {{-3, 0, -1}, {-2, 0, -1}, {1, 0, -1}, {2, 0, -1}});
+    if (buttons) {
+      for (int i = 0; i < 3; i++)
+        B.det("spine", 0, Ys(sy - 0.17 - 0.105 * i), i < 2 ? z_ch : z_wa, 0, 0, 1, cloth, {{0, 0, 3}}, "gold");
+      B.det("spine", -1.0 * px_m, Ys(cy_ + 0.02), z_ch, 0, 0, 1, cloth, {{0, 0, -1}, {0, 1, -1}, {0, 2, -1}, {0, 3, -1}, {0, 4, -1}, {0, 5, -1}});
+    }
+    for (int sg : {1, -1}) {
+      if (O.top == "jacket" || O.top == "coat" || O.top == "vest")   // bolsillos
+        B.det("spine", sg * ch_hw * 0.52, Ys(waist_y + 0.085), z_wa, sg * 0.3, 0, 1, cloth, {{-1, 0, -2}, {0, 0, -2}, {1, 0, -2}, {0, 1, 1}});
+      // pliegues del pecho hacia la axila y arrugas sobre el cinturón
+      B.det("spine", sg * ch_hw * 0.62, Ys(cy_ + 0.01), z_ch * 0.9, sg * 0.5, 0, 0.87, cloth, {{0, 0, -1}, {-sg, 1, -1}});
+      B.det("spine", sg * wa_hw * 0.55, Ys(waist_y + (sg > 0 ? 0.06 : 0.04)), z_wa, sg * 0.4, 0, 0.9, cloth, {{0, 0, -1}, {sg, 0, -1}});
+      // costados y hombros por detrás
+      B.det("spine", sg * ch_hw * 0.55, Ys(cy_ + 0.04), -z_ch * 0.92, sg * 0.3, 0, -1, cloth, {{0, 0, -1}, {-sg, 1, -1}, {-sg, 2, -1}});
+      B.det("spine", sg * (wa_hw + out_z), Ys(waist_y + 0.10), 0, (double)sg, 0, 0, cloth, {{0, 0, -1}, {0, 1, -1}, {0, 2, -1}, {0, 3, -1}});
+    }
+    B.det("spine", 0, Ys(sy - 0.10), -z_ch, 0, 0, -1, cloth, {{0, 0, -1}, {0, 1, -1}, {0, 2, -1}, {0, 3, -1}, {0, 4, -1}, {0, 5, -1}, {0, 6, -1}});
+    B.det("spine", 0, Ys(sy - 0.07), -z_ch, 0, 0, -1, cloth, {{-3, 0, 1}, {-2, 0, 1}, {2, 0, 1}, {3, 0, 1}});
+    // hebilla y trabillas
+    B.det("spine", 0, 0.0, wa_hz * 1.07 + 0.022, 0, 0, 1, {"belt", "gold"}, {{-1, 0, 4}, {0, 0, 4}, {-1, 1, 2}, {0, 1, 2}}, "gold");
+    for (int sg : {1, -1}) {
+      B.det("spine", sg * wa_hw * 0.70, 0.0, wa_hz * 0.80 + 0.03, sg * 0.6, 0, 0.8, {"belt"}, {{0, 0, -2}, {0, 1, -2}});
+      B.det("spine", sg * wa_hw * 0.45, 0.0, -(wa_hz + 0.02), sg * 0.3, 0, -1, {"belt"}, {{0, 0, 2}});
+    }
+    // --- brazos
+    const double slv = sleeve_up > 0 ? sleeve_infl : 0.0;
+    for (const SideD& sd : sides) {
+      const int sg = sd.sg;
+      const std::string arm = std::string("arm_") + sd.s, fore = std::string("forearm_") + sd.s;
+      if (sleeve_up > 0) {
+        B.det(arm, sg * (uar + slv), -0.055, 0, (double)sg, 0, 0, cloth, {{-1, 0, -1}, {0, 0, -1}, {1, 0, -1}});
+        B.det(arm, 0, -0.06, uar + slv + 0.008, 0, 0, 1, cloth, {{-1, 0, -1}, {0, 0, -1}});
+      }
+      if (sleeve_fa > 0) {
+        for (int fz : {1, -1})
+          B.det(fore, 0, -0.035, fz * (fa_r + slv + 0.008), 0, 0, (double)fz, cloth, {{-1, 0, -1}, {0, 0, -1}, {0, 1, 1}});
+        B.det(fore, sg * (fa_r + slv), -0.05, 0, (double)sg, 0, 0, cloth, {{0, 0, -1}, {sg, 1, -1}});
+      }
+      // nudillos / separación del pulgar
+      B.det(fore, 0, -FA - hand_c - 0.012, 0.040 * hs + 0.008, 0, 0, 1, {"skin", "gloves"}, {{0, 0, -1}, {0, 1, -1}});
+    }
+    // --- piernas y calzado
+    for (const SideD& sd : sides) {
+      const int sg = sd.sg;
+      const std::string thb = std::string("thigh_") + sd.s, shb = std::string("shin_") + sd.s, ftb = std::string("foot_") + sd.s;
+      for (int fz : {1, -1})
+        B.det(shb, 0, -0.015, fz * (knee_r + 0.008), 0, 0, (double)fz, legm, {{-1, 0, -1}, {0, 0, -1}});
+      B.det(thb, sg * (thigh_r + 0.004), -L1 * 0.22, 0, (double)sg, 0, 0, legm, {{0, 0, -1}, {0, 1, -1}, {0, 2, -1}, {0, 3, -1}, {0, 4, -1}});
+      B.det(thb, sg * thigh_r * 0.3, -L1 * 0.22, thigh_r + 0.008, sg * 0.3, 0, 1, legm, {{-1, 0, -2}, {0, 0, -2}, {sg, 1, -2}});
+      B.det(thb, sg * thigh_r * 0.3, -L1 * 0.15, -(thigh_r + 0.008), 0, 0, -1, legm, {{-1, 0, -2}, {0, 0, -2}, {-1, 1, 1}, {0, 1, 1}});
+      if (O.foot == "boots" || O.foot == "shoes")
+        B.det(ftb, 0, -ah * 0.35, 0.09 * foot_len, 0, 0.5, 0.87, {"shoes"}, {{0, 0, 2}, {-1, 0, 1}});
+      if (O.foot == "boots")
+        B.det(shb, 0, -L2 * 0.63, calf_r + 0.022, 0, 0, 1, {"shoes"}, {{-1, 0, 2}, {0, 0, 2}, {1, 0, 1}});
+    }
+    B.det("pelvis", 0, Yp(hip_y - 0.02), hi_hz + 0.01, 0, 0, 1, legm, {{0, 0, -2}, {0, 1, -2}, {0, 2, -2}});
+    B.det("pelvis", 0, Yp(hip_y + 0.01), -(hi_hz + 0.01), 0, 0, -1, legm, {{0, 0, -2}, {0, 1, -2}, {0, 2, -2}});
+    // --- faldones: pliegues verticales con su arista iluminada
+    {
+      double hem = 0, flare = 0;
+      std::string m;
+      if (is_robe) { hem = ah + 0.07; flare = 0.125 + 0.03 * wb; m = "shirt"; }
+      else if (is_dress) { hem = hip_y - L1 - L2 * 0.12; flare = 0.10; m = "shirt"; }
+      else if (O.bottom == "long_skirt") { hem = hip_y - L1 - L2 * 0.38; flare = 0.10; m = "pants"; }
+      else if (O.bottom == "skirt") { hem = hip_y - L1 * 0.55; flare = 0.07; m = "pants"; }
+      else if (O.top == "tunic") { hem = hip_y - L1 * 0.42; flare = 0.055; m = "shirt"; }
+      else if (O.top == "coat") { hem = hip_y - L1 * 0.92; flare = 0.085; m = "jacket"; }
+      if (!m.empty()) {
+        for (int i = 0; i < 9; i++) {
+          const double a = (i * 40.0 + 20.0 + 14.0 * (dr.random() - 0.5)) * kDegToRad;
+          const double t = 0.55, r = lerpd(wa_hw + 0.014, hi_hw + flare, t) + 0.012, y = lerpd(waist_y, hem, t);
+          const int len = std::max(2, (int)((waist_y - hem) * 24.0 * 0.35));
+          std::vector<std::array<int, 3>> q;
+          for (int j = 0; j < len; j++) q.push_back({0, j, -1});
+          for (int j = 1; j < len; j++) q.push_back({1, j, 1});
+          B.det("pelvis", std::sin(a) * r, Yp(y), std::cos(a) * r * 0.84, std::sin(a), 0, std::cos(a), {m}, q);
+        }
+      }
+    }
+    if (tabard)
+      B.det("spine", 0, Ys(cy_ + 0.03), ch_hz + 0.04, 0, 0, 1, {"tabard"}, {{-1, 0, 4}, {0, 0, 4}, {-1, 1, 3}, {0, 1, 3}, {-2, 0, 2}, {1, 0, 2}}, "gold");
+    if (O.hat == "miner")   // lámpara del casco
+      B.det("head", 0, Cy + 0.80 * ry, rz * 1.06, 0, 0.3, 1, {"hat", "gold", "hat2"}, {{-1, 0, 4}, {0, 0, 4}, {-1, 1, 2}, {0, 1, 2}}, "gold");
+    // --- delantal, capa y mochila
+    if (O.apron) {
+      const double az = ch_hz * 0.85 + 0.05 + 0.04 * belly;
+      B.det("spine", 0, Ys(waist_y - 0.07), az, 0, 0, 1, {"apron"}, {{-3, 0, -2}, {-2, 0, -2}, {-1, 0, -2}, {0, 0, -2}, {1, 0, -2}, {2, 0, -2}, {-3, 1, -1}, {2, 1, -1}, {-3, 2, -1}, {2, 2, -1}});
+      B.det("spine", 0, Ys(cy_ + 0.10), az, 0, 0, 1, {"apron"}, {{-2, 0, 1}, {-1, 0, 1}, {0, 0, 1}, {1, 0, 1}});
+      for (int sg : {1, -1})
+        B.det("spine", sg * ch_hw * 0.50, Ys(cy_ + 0.14), z_ch + 0.01, 0, 0, 1, {"apron"}, {{0, 0, 3}}, "gold");
+    }
+    if (has_cape) {
+      for (int sg : {1, -1})
+        B.det("cape", sg * (sh_x + 0.05) * 0.45, -cape_len * 0.25, -0.035, 0, 0, -1, {"cloak"},
+              {{0, 0, -1}, {0, 1, -1}, {0, 2, -1}, {0, 3, -1}, {sg, 4, -1}, {sg, 5, -1}, {sg, 6, -1}, {sg, 7, -1}, {sg, 8, -1}, {-sg, 2, 1}, {-sg, 3, 1}, {0, 4, 1}, {0, 5, 1}, {0, 6, 1}});
+    }
+    if (O.bag == "backpack") {
+      B.det("spine", 0, Ys(cy_ + 0.06), -(ch_hz + 0.14), 0, 0, -1, {"belt", "bag"}, {{-1, 0, 4}, {0, 0, 4}, {-1, 1, 2}, {0, 1, 2}}, "gold");
+      B.det("spine", 0, Ys(cy_ - 0.10), -(ch_hz + 0.14), 0, 0, -1, {"bag"}, {{-2, 0, -2}, {-1, 0, -2}, {0, 0, -2}, {1, 0, -2}});
+    }
+  }
+
   // ---- ensamblado
   Json out = Json::object();
   out.set("name", "persona");
@@ -1298,6 +1525,7 @@ Json persona_build(const Json& p) {
   out.set("bones", B.bones);
   out.set("parts", B.parts);
   out.set("materials", B.mats);
+  if (md) out.set("pixel_details", B.details);
   Json sh_ = Json::object();
   sh_.set("rx", rd((sh_x + 0.075) * kU)); sh_.set("rz", rd(0.30 * kU));
   out.set("shadow", sh_);
@@ -1330,7 +1558,7 @@ Json persona_build(const Json& p) {
   Json arms = Json::array(); arms.push(arm("l"));
   {   // lectura: el brazo que lleva el bastón o la herramienta casi no se balancea (si no, el objeto gira por todo el cuerpo)
     Json r = arm("r");
-    if (ch && O.held != "none" && O.held != "sword") r.set("swing", 0.2);
+    if (rd_ && O.held != "none" && O.held != "sword") r.set("swing", 0.2);
     arms.push(r);
   }
   an.set("legs", legs);
