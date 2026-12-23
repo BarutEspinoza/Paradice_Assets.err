@@ -238,5 +238,15 @@
  {
   "id": "objetos",
   "label_es": "Objetos varios"
+ },
+ {
+  "id": "construccion",
+  "label_es": "Construcción",
+  "children": [
+   {
+    "id": "bloques",
+    "label_es": "Bloques de construcción"
+   }
+  ]
  }
 ]

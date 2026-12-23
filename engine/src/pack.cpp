@@ -7,6 +7,7 @@
 #include <fstream>
 #include <set>
 #include "archetypes.hpp"
+#include "blocks.hpp"
 #include "export.hpp"
 #include "persona.hpp"
 #include "pixelart.hpp"
@@ -884,8 +885,9 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     std::set<std::string> seen;
     auto add = [&](const CatalogEntry* e) { if (seen.insert(e->id).second) sel.push_back(e); };
     if (req.ids.empty() && req.categories.empty()) for (const CatalogEntry& e : cat.entries()) add(&e);
-    for (const std::string& id : req.ids) add(&cat.entry(id));
+    for (const std::string& id : req.ids) if (!is_block_id(id)) add(&cat.entry(id));
     for (const std::string& c : req.categories) {
+      if (c == "construccion" || c == "construccion/bloques") continue;   // se empaquetan aparte (blocks)
       const auto v = cat.entries_in(c, true);
       if (v.empty()) throw Error(E_NOTFOUND, "no hay entradas en la categoría '" + c + "'");
       for (const CatalogEntry* e : v) add(e);
@@ -921,6 +923,42 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     if (sum.sprites % 25 == 0) say("sprites: " + std::to_string(sum.sprites) + "/" + std::to_string(sel.size()));
   }
   manifest.set("sprites", sprites);
+
+  // ---- bloques de construcción (rejilla 24x16, nivel 18 px: solo existen a res 48)
+  std::vector<std::string> want = req.blocks;
+  for (const std::string& id : req.ids) if (is_block_id(id)) want.push_back(id);
+  const std::vector<BlockDef> defs = req.blocks_dir.empty() ? std::vector<BlockDef>{} : load_blocks(req.blocks_dir);
+  const bool all_blocks = std::find(want.begin(), want.end(), "all") != want.end();
+  for (const std::string& id : want)
+    if (id != "all" && id != "none" && std::none_of(defs.begin(), defs.end(), [&](const BlockDef& d) { return d.id == id; }))
+      throw Error(E_NOTFOUND, "bloque desconocido: " + id);
+  Json blocks = Json::array();
+  for (const BlockDef& d : defs) {
+    if (!all_blocks && std::find(want.begin(), want.end(), d.id) == want.end()) continue;
+    if (req.res != 48) { say("aviso: los bloques de construcción solo existen a res 48; se omiten"); break; }
+    const BlockSheet b = build_block(d);
+    const std::string rel = "blocks/" + d.id + ".png";
+    const size_t n = write_png_file(out + "/" + rel, b.img);
+    Json o = Json::object();
+    o.set("id", d.id); o.set("label_es", d.label_es); o.set("category", "construccion/bloques");
+    o.set("piece", d.piece); o.set("material", d.material); o.set("png", rel);
+    o.set("frame_w", b.fw); o.set("frame_h", b.fh); o.set("cols", b.cols); o.set("rows", b.rows);
+    Json an = Json::array(); an.push(b.fw / 2); an.push(b.fh);
+    o.set("anchor_px", an);
+    Json fr = Json::array(); for (const auto& x : b.frames) fr.push(x);
+    o.set("frames", fr);
+    blocks.push(o);
+    sum.blocks++;
+    sum.bytes += n;
+    sum.block_bytes += n;
+  }
+  if (sum.blocks > 0) {
+    Json g = Json::object();
+    g.set("cell_w", kBlockW); g.set("cell_d", kBlockD); g.set("level_h", kBlockH); g.set("roof_rise", kRoofRise);
+    g.set("mask_bits", "N=1,E=2,S=4,W=8; columna = máscara; fila 0 = normal, fila 1 = apilado");
+    manifest.set("block_grid", g);
+    manifest.set("blocks", blocks);
+  }
 
   // ---- personajes (arquetipos): 8 direcciones y marchas
   Json chars = Json::array();

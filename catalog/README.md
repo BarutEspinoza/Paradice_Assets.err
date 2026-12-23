@@ -466,6 +466,53 @@ Los biomas resuelven sus roles a ids de tile del paquete (`<bioma>.<rol>`).
 `periodo²` filas. `detalles` es una tira de variantes por regla; `densidad` = elementos por tile, `cerca`/`radio`/`impulso`/`solo_cerca` como en las reglas
 `scatter` del bioma. El juego decide dónde colocarlos (conviene hacerlo de forma determinista con su semilla).
 
+## Bloques de construcción (`catalog/blocks/`, categoría `construccion/bloques`)
+
+Piezas para construir casas celda a celda. Datos en `catalog/blocks/*.json` (`id` = `bloque_<pieza>_<material>`, `ramps`
+`main/joint/trim/door`); la geometría pixel art es `engine/src/blocks.cpp` (no usa el trazador 3D, para que encajen al píxel).
+`pixmotor-cli catalog blocks [--ids a,b] [--out DIR]` las lista o exporta; `catalog validate` las comprueba.
+Evidencia: `out_demo/construccion/bloques/` (`python3 catalog/make_demo_bloques.py <dir blocks> <persona_idle.png> <salida>`).
+
+**Rejilla (solo res 48 = 24 px/m).** Celda de 1 m = **24 px de ancho x 16 px de fondo**; nivel = **18 px** (~0,98 m). Es la cámara
+`rpg34` redondeada a enteros (cabeceo ~42° frente a 40°). Un muro son 3 niveles = 54 px (~2,94 m); la puerta ocupa los 3 niveles
+y su hueco con marco mide 24 x 38 px (1 m x ~2,1 m). Muro, murete: grosor 0,5 m centrado en la celda.
+
+**Fotogramas y ancla.** PNG en rejilla de celdas `frame_w` (24) x `frame_h`, índice = `fila*cols + columna`, nombres en `frames`.
+Ancla `[12, frame_h]` = centro del borde SUR de la huella, en el suelo. Una pieza en la celda (cx, cz) a nivel `lvl` px se dibuja con
+su borde inferior en `y = (cz+1)*16 - lvl`, `x = cx*24`. Orden de pintado: filas de norte a sur y, dentro de cada fila, de abajo arriba;
+los tejados se pintan después de los muros.
+
+| pieza | frame_h | fotogramas |
+|---|---|---|
+| `muro` | 34 | 16 columnas = máscara; fila 0 `normal`, fila 1 `apilado` |
+| `murete` / `cerca` | 25 / 34 | 16 columnas = máscara |
+| `poste` | 34 | `normal`, `apilado` |
+| `puerta` | 70 | fila `cerrada_*`, fila `abierta_*`; columnas `s n e o` |
+| `ventana` | 34 | fila `normal_*`, fila `apilado_*`; columnas `s n e o` (va en el nivel 1) |
+| `escalera` | 34 | `sube_n sube_e sube_s sube_o` (dirección hacia donde sube; 1 nivel) |
+| `hastial` | 28 | `oeste este centro lleno` (triángulo de fachada bajo faldones este/oeste) |
+| `suelo` | 24 | fila `textura_0..3` (cenital 24x24, para suelo 3D o tiles); fila `plano_0..3` (24x16 pegado abajo, para 2D) |
+| `tejado` | 34 | `sur norte este oeste cumbrera_eo cumbrera_ns caballete_eo caballete_ns plano`, extremos `sur_o sur_e norte_o norte_e cumbrera_eo_o cumbrera_eo_e`, `sombra_alero` |
+
+**Máscara** (columna 0..15): N=1, E=2, S=4, O=8 = hay muro/murete/cerca (o puerta/ventana) en esa vecina. Así salen aislado, extremos,
+rectos, esquinas, T y cruz. **Apilado:** si hay otro bloque justo encima se usa la fila `apilado` (sin cara superior ni labio de luz);
+el bloque más alto usa `normal`. En tramos puramente norte-sur, `apilado` puede estar vacío (no se ve ninguna cara). Para muros de 3
+niveles: `apilado`, `apilado`, `normal` a `lvl` 0, 18 y 36.
+
+**Tejados.** El nombre es la dirección hacia la que baja el faldón. Cada celda sube 12 px (~0,67 m): la fila k de un faldón va a
+`lvl = 54 + 12*k`. Fondo impar: `sur`..., `cumbrera_eo`, ...`norte`. Fondo par: `sur` y `norte` se encuentran y se añade
+`caballete_eo` en la primera celda norte-del-encuentro (se pinta en su borde norte, `lvl` de la última fila `sur`). Cumbrera norte-sur:
+`oeste`, `cumbrera_ns` (ancho impar), `este`; con ancho par `caballete_ns` en el borde oeste de la primera celda `este`; debajo,
+`hastial` (y `lleno` para las filas de relleno). `sombra_alero` (semitransparente) va en la celda del alero sur a `lvl - 5`,
+antes de pintar el tejado.
+
+**Cámara rotable.** Hay 4 orientaciones cardinales. Con la cámara girada 90·k, el juego rota los bits de máscara y la orientación
+(`s`->`o`->`n`->`e`) antes de elegir fotograma. En los pasos de 45° se usa el cardinal más cercano (no hay sprites isométricos:
+las juntas pueden no casar; conviene fijar la cámara a múltiplos de 90° al construir).
+
+**Paquete.** `pixmotor-cli pack --res 48` incluye todos los bloques (`blocks/<id>.png`, lista `blocks` y `block_grid` en el manifest),
+también con `--ids`. `--blocks none` los omite, `--blocks id1,id2` elige. A otras resoluciones se omiten con aviso.
+
 ## Personajes (arquetipo `persona`)
 
 `persona` es el humano por defecto (el `humanoid` antiguo se conserva sin cambios). Cuerpo generativo con proporciones
