@@ -1027,7 +1027,10 @@ int cmd_pack(const Args& a) {
   Catalog cat = load_catalog(a);
   TileCatalog tc;
   const bool need_tiles = !rq.tiles.empty() || !rq.biomes.empty();
-  if (need_tiles) { tc = load_tiles(a); tc.pixel = opt(a, "--style") == "pixel"; }
+  if (has(a, "--style") && opt(a, "--style") != "pixel" && opt(a, "--style") != "toon") die("--style: toon|pixel");
+  rq.pixel = opt(a, "--style") == "pixel";
+  if (has(a, "--transitions") && opt(a, "--transitions") != "organic" && opt(a, "--transitions") != "blocks") die("--transitions: organic|blocks");
+  if (need_tiles) { tc = load_tiles(a); tc.pixel = rq.pixel; tc.organic = opt(a, "--transitions") == "organic"; }
   const double t0 = now();
   try {
     const PackSummary sm = build_pack(cat, need_tiles ? &tc : nullptr, rq, [](const std::string& m) { std::fprintf(stderr, "%s\n", m.c_str()); });

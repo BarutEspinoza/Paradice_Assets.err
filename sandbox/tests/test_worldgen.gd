@@ -28,6 +28,28 @@ func _initialize() -> void:
 	var c := WorldGen.new()
 	c.setup(778, 62500.0, pack)
 	check(a.gen_chunk(5, -3) != c.gen_chunk(5, -3), "otra semilla -> chunk distinto")
+	# --- suelo organico y detalles: deterministas por semilla (todos los pares ven lo mismo)
+	var g := Ground.new()
+	g.load_pack(pack)
+	check(g.ok, "pack con suelo organico (%d capas)" % (g.layers.size() - 1))
+	var same_g := true
+	var decals := 0
+	var differ := false
+	for cc in [Vector2i(0, 0), Vector2i(5, -3), Vector2i(-40, 22), Vector2i(3900, 10)]:
+		var ga := g.compose(a, a.gen_chunk(cc.x, cc.y))
+		var gb := g.compose(b, b.gen_chunk(cc.x, cc.y))
+		if ga["img"].get_data() != gb["img"].get_data() or ga["wet"] != gb["wet"] or ga["decals"] != gb["decals"]:
+			same_g = false
+		if ga["img"].get_data() != g.compose(c, c.gen_chunk(cc.x, cc.y))["img"].get_data():
+			differ = true
+		decals += ga["decals"]
+	check(same_g, "misma semilla -> mismo suelo, variantes y detalles (4 chunks)")
+	check(differ, "otra semilla -> suelo distinto")
+	check(decals > 40, "hay detalles sueltos (%d en 4 chunks)" % decals)
+	var t0 := Time.get_ticks_msec()
+	for n in 8:
+		g.compose(a, a.gen_chunk(n, 1))
+	print("  info gen+suelo por chunk: %.1f ms" % ((Time.get_ticks_msec() - t0) / 8.0))
 	# la altura continua coincide con los niveles del chunk
 	var d := a.gen_chunk(2, 2)
 	var okh := true

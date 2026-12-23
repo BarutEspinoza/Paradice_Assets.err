@@ -176,6 +176,49 @@ std::string role_kind(const std::string& role) {
   return "floor";
 }
 
+// Atlas orgánicos y detalles de un bioma en tiles/<bioma>.*; devuelve la tabla de reglas con rutas relativas al paquete.
+Json organic_json(const TilePack& p, const std::string& out, const std::string& base, size_t& bytes) {
+  const std::string dir = out + "/tiles";
+  std::filesystem::create_directories(dir);
+  export_organic(p, dir, base);
+  const std::string table = dir + "/" + base + "_organico.json";
+  std::string text, err;
+  {
+    std::ifstream f(table, std::ios::binary);
+    text.assign(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
+  }
+  Json j;
+  if (!Json::parse(text.data(), text.size(), j, err)) throw Error(E_IO, table + ": " + err);
+  std::filesystem::remove(table);   // la tabla va dentro del manifest
+  auto rel = [&](Json& o, const char* key) {
+    if (!o.has(key)) return;
+    const std::string nm = o.get(key).str();
+    bytes += (size_t)std::filesystem::file_size(dir + "/" + nm);
+    o.set(key, "tiles/" + nm);
+  };
+  rel(j, "orilla");
+  rel(j, "interior");
+  Json layers = Json::array();
+  for (const Json& x : j.get("capas").items()) {
+    Json o = x;
+    rel(o, "superbloque");
+    rel(o, "atlas");
+    layers.push(o);
+  }
+  j.set("capas", layers);
+  Json rules = Json::array();
+  const Json& det = j.get("detalles");
+  for (size_t i = 0; i < det.items().size(); i++) {
+    Json o = det.items()[i];
+    rel(o, "atlas");
+    o.set("impulso", p.organic.scatter[i].boost);
+    o.set("solo_cerca", p.organic.scatter[i].only);
+    rules.push(o);
+  }
+  j.set("detalles", rules);
+  return j;
+}
+
 }  // namespace
 
 PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRequest& req, const std::function<void(const std::string&)>& log) {
@@ -220,6 +263,7 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     so.preset = "default";
     so.size = req.res;
     so.jobs = req.jobs;
+    so.pixel = req.pixel;
     SpriteSheet sh = make_sheet(asset, so, 0, req.keep_anims);
     std::vector<uint8_t> png = encode_png(sh.img.rgba.data(), sh.img.w, sh.img.h);
     // tope de tamaño por hoja: se guardan menos vistas (4 y luego 1) en objetos casi simétricos
@@ -265,6 +309,7 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     so.preset = "paradice";
     so.size = req.res;
     so.jobs = req.jobs;
+    so.pixel = req.pixel;
     SpriteSheet sh = make_sheet(asset, so, 0);
     const std::string rel = "characters/" + safe_id(spec) + ".png";
     sum.bytes += write_png_file(out + "/" + rel, sh.img);
@@ -361,6 +406,7 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     Json tr = Json::array();
     for (size_t i = 0; i < p.terrain_roles.size(); i++) tr.push(p.terrain_roles[i]);
     bj.set("terrains", tr);
+    if (p.organic.on) bj.set("organic", organic_json(p, out, safe_id(bid), sum.bytes));
     biomes.push(bj);
     sum.biomes++;
   }

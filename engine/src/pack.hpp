@@ -24,6 +24,8 @@ struct PackRequest {
   uint64_t seed = 1;                     // semilla de tiles y biomas
   int jobs = 1;
   bool with_tiles_catalog = true;
+  bool pixel = false;                    // estilo "pixel" para sprites y personajes (los tiles usan TileCatalog::pixel)
+  // transiciones orgánicas y detalles sueltos: se piden con TileCatalog::organic y van en biomes[].organic
 };
 
 struct PackSummary {

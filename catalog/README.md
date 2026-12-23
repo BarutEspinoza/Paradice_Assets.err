@@ -427,8 +427,10 @@ guardan menos vistas únicas: `views` = 1 (todas idénticas) o 4 (la vista k+4 r
 ## Paquete de juego (`pack`)
 
 ```
-pixmotor-cli pack --catalog catalog --res 32 --out DIR [--ids archivo|a,b] [--categories a,b] [--characters humanoid,dog,persona:7:herrero] [--keep-anims idle,walk] [--max-sheet-kb N] [--tiles id,id] [--biome bosque,desierto] [--state nuevo] [--seed N]
+pixmotor-cli pack --catalog catalog --res 32 --out DIR [--ids archivo|a,b] [--categories a,b] [--characters humanoid,dog,persona:7:herrero] [--keep-anims idle,walk] [--max-sheet-kb N] [--tiles id,id] [--biome bosque,desierto] [--state nuevo] [--seed N] [--style pixel] [--transitions organic]
 ```
+
+`--style pixel` aplica el estilo pixel a sprites, personajes y tiles (a `--res 48` las personas usan además la variante de detalle intermedio).
 
 Sin `--ids` ni `--categories` empaqueta todo el catálogo. Salida: `DIR/manifest.json`, `sprites/<id>.png`, `characters/<id>.png`, `tiles/<id>.png`.
 
@@ -448,6 +450,21 @@ Sin `--ids` ni `--categories` empaqueta todo el catálogo. Salida: `DIR/manifest
 dibuja la celda de modo que ese punto caiga en la posición del mundo. `size_m` = [ancho, fondo, alto] en reposo. Las animaciones de rotura (`stages`/`crack`,
 `shatter`, `fall`) van marcadas con `"break": true` y el sprite con `"breakable": true`. Los frames de entradas con rotura incluyen holgura para los trozos.
 Los biomas resuelven sus roles a ids de tile del paquete (`<bioma>.<rol>`).
+
+**Transiciones orgánicas y detalles (`--transitions organic`).** Cada bioma añade `organic` (rutas relativas al paquete, PNG en `tiles/<bioma>_org_*` y `tiles/<bioma>_det_*`):
+
+```json
+"organic":{"tile_px":24,"periodo":8,"regla":"texto con la regla de la rejilla dual",
+ "capas":[{"indice":0,"rol":"water","borde":"liquid","superbloque":"tiles/bosque_org_water_base.png","frames":6},
+          {"indice":1,"rol":"path","borde":"soft","superbloque":"...","frames":1,"atlas":"tiles/bosque_org_path_bordes.png"}],
+ "orilla":"tiles/bosque_org_orilla.png","interior":"tiles/bosque_org_interior.png",
+ "detalles":[{"tipo":"leaf","atlas":"tiles/bosque_det_2_leaf.png","celda_w":12,"celda_h":11,"variantes":18,"sobre":["floor","path"],
+              "densidad":0.16,"cerca":"stump","radio":2.5,"agrupacion":0.85,"impulso":4,"solo_cerca":false}]}
+```
+
+`capas` va de abajo arriba. El superbloque mide `periodo × periodo` tiles (los frames, en horizontal); el atlas de bordes tiene 16 columnas (máscara) y
+`periodo²` filas. `detalles` es una tira de variantes por regla; `densidad` = elementos por tile, `cerca`/`radio`/`impulso`/`solo_cerca` como en las reglas
+`scatter` del bioma. El juego decide dónde colocarlos (conviene hacerlo de forma determinista con su semilla).
 
 ## Personajes (arquetipo `persona`)
 

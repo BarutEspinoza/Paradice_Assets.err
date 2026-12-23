@@ -43,7 +43,7 @@ for alias, src in ALIAS.items():
         c["tags"] = list(c.get("tags", [])) + ["edificio"]
         m["sprites"].append(c)
 
-# --- tiles de una sola celda a partir de atlas (autotiles) y del muro de castillo del catalogo (el sandbox pinta cada rol con 1 baldosa)
+# --- acantilado: una celda del muro de cada bioma (el suelo se compone con los atlas organicos)
 tiles = {t["id"]: t for t in m["tiles"]}
 TP = m["tile_px"]
 CLIFF_SRC = {"bosque": "t_elev_cliff_montana_pasto", "nieve": "t_elev_cliff_nieve_roca", "playa": "t_elev_cliff_nieve_roca"}
@@ -59,26 +59,8 @@ def add_tile(tid, img, frames, fps, kind):
     return tid
 
 
-def full_cell(t):
-    at = t["atlas"]
-    cells = {c["mask"]: c for c in at["cells"]}
-    c = cells[max(cells)]   # mascara con mas vecinos iguales = interior del terreno; las animaciones intercalan sus frames en x
-    return c["x"], c["y"], at["cols"] * TP, at["rows"] * TP
-
-
 for b in m.get("biomes", []):
     bid, roles = b["id"], b["roles"]
-    for role in ("floor_alt", "path", "water"):
-        t = tiles.get(roles.get(role, ""))
-        if not t or t["type"] != "autotile":
-            continue
-        im = Image.open(os.path.join(d, t["png"])).convert("RGBA")
-        cx, cy, aw, _ = full_cell(t)
-        n = t["frames"]
-        strip = Image.new("RGBA", (TP * n, TP))
-        for f in range(n):
-            strip.paste(im.crop(((cx + f) * TP, cy * TP, (cx + f + 1) * TP, (cy + 1) * TP)), (f * TP, 0))
-        roles[role] = add_tile("%s.%s_sb" % (bid, role), strip, n, t["fps"], t["kind"])
     src = tiles.get(CLIFF_SRC.get(bid, ""))
     if src:   # la hoja del muro se exporta a 3x con 2 px de margen: celda (col 6, fila de muro) -> 32x64 -> mitad inferior
         im = Image.open(os.path.join(d, src["png"])).convert("RGBA")

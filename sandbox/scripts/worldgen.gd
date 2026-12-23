@@ -29,6 +29,7 @@ var n_m: FastNoiseLite
 var n_w: FastNoiseLite
 var n_alt: FastNoiseLite
 var n_p: FastNoiseLite
+var n_sc: FastNoiseLite       # manchas de densidad de los detalles del suelo
 
 const DENSITY := {
 	"bosque": {"tree": 0.045, "bush": 0.022, "rock": 0.009, "ore": 0.004, "flower": 0.05},
@@ -60,6 +61,7 @@ func setup(p_seed: int, p_radius: float, pack: PackDB) -> void:
 	n_w = _mk(5, 0.022)
 	n_alt = _mk(6, 0.05)
 	n_p = _mk(7, 0.012)
+	n_sc = _mk(8, 0.22)
 	pools.clear()
 	if pack != null and pack.ok:
 		biome_ids = pack.biome_ids.duplicate()
@@ -241,20 +243,27 @@ func gen_chunk(cx: int, cz: int) -> Dictionary:
 		for i in range(1, W - 1):
 			var k := i + j * W
 			rp[k] = ramp_of(ox + i, oz + j, lv[k], [lv[k + 1], lv[k - 1], lv[k + W], lv[k - W]], wt[k] == 1)
+	# tipo y bioma incluyen el borde extra: el suelo orgánico mira las celdas vecinas
 	var kind := PackedByteArray()
-	kind.resize(CS * CS)
+	kind.resize(W * W)
 	var bio := PackedByteArray()
-	bio.resize(CS * CS)
+	bio.resize(W * W)
 	var props: Array = []
-	for j in CS:
-		for i in CS:
-			var tx := cx * CS + i
-			var tz := cz * CS + j
-			var k := (i + PAD) + (j + PAD) * W
+	var anchors: Array = []    # [posicion local en casillas, tipo] de arboles y rocas (tambien del borde extra)
+	for j in W:
+		for i in W:
+			var tx := ox + i
+			var tz := oz + j
+			var k := i + j * W
 			var bi := biome_index(tx, tz)
-			bio[i + j * CS] = bi
-			kind[i + j * CS] = surface_kind(tx, tz, wt[k] == 1)
-			var p := prop_choice(tx, tz, bi, wt[k] == 1, rp[k], lv[k])
-			if not p.is_empty():
+			bio[k] = bi
+			kind[k] = surface_kind(tx, tz, wt[k] == 1)
+			var inside := i >= PAD and i < CS + PAD and j >= PAD and j < CS + PAD
+			var p := prop_choice(tx, tz, bi, wt[k] == 1, rp[k], lv[k]) if rp[k] == NONE_RAMP else {}
+			if p.is_empty():
+				continue
+			if inside:
 				props.append(p)
-	return {"cx": cx, "cz": cz, "lv": lv, "rp": rp, "wt": wt, "kind": kind, "bio": bio, "props": props}
+			if p["kind"] in ["tree", "rock", "ore", "bush"]:
+				anchors.append([Vector2(i - PAD + 0.5, j - PAD + 0.5) + p["off"], "tree" if p["kind"] == "tree" else "rock"])
+	return {"cx": cx, "cz": cz, "lv": lv, "rp": rp, "wt": wt, "kind": kind, "bio": bio, "props": props, "anchors": anchors}

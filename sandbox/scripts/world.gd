@@ -43,6 +43,7 @@ signal join_done(peer_id: int)
 signal buildings_changed
 
 var pack: PackDB
+var ground: Ground               # suelo orgánico (null si el pack no lo trae)
 var wg: WorldGen
 var started := false
 var seed_value := 1
@@ -90,6 +91,12 @@ func _ready() -> void:
 func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0) -> void:
 	_clear()
 	pack = PackDB.get_instance()
+	if ground == null:
+		var g := Ground.new()
+		g.load_pack(pack)
+		ground = g if g.ok else null
+	_water_mats.clear()
+	_mats.clear()
 	wg = WorldGen.new()
 	wg.setup(p_seed, p_radius, pack)
 	seed_value = p_seed
@@ -179,10 +186,17 @@ func _job(gid: int, p_seed: int, p_radius: float, p_pools: Dictionary, p_ids: Ar
 	w.pools = p_pools
 	w.biome_ids = p_ids
 	var data := w.gen_chunk(cx, cz)
-	var surfs := ChunkBuilder.build(data)
+	var built := _build_ground(w, data)
 	_mutex.lock()
-	_done.append({"gid": gid, "cc": Vector2i(cx, cz), "data": data, "surfs": surfs})
+	_done.append({"gid": gid, "cc": Vector2i(cx, cz), "data": data, "surfs": built[0], "img": built[1]})
 	_mutex.unlock()
+
+## Mallas y textura de suelo de un chunk (ejecutable en hilo).
+func _build_ground(w: WorldGen, data: Dictionary) -> Array:
+	if ground == null:
+		return [ChunkBuilder.build(data), null]
+	var res := ground.compose(w, data)
+	return [ChunkBuilder.build(data, res, ground, ground.phase(w)), res["img"]]
 
 func update_streaming(fx: float, fz: float) -> void:
 	focus_x = fx
@@ -208,7 +222,7 @@ func update_streaming(fx: float, fz: float) -> void:
 			continue
 		var cc: Vector2i = res["cc"]
 		if maxi(absi(cc.x - ccx), absi(cc.y - ccz)) <= UNLOAD_R and not chunks.has(cc):
-			_instantiate(res["data"], res["surfs"])
+			_instantiate(res["data"], res["surfs"], res["img"])
 			budget -= 1
 	# peticiones
 	_tasks = _tasks.filter(func(id): return not WorkerThreadPool.is_task_completed(id))
@@ -240,7 +254,8 @@ func load_around_sync(fx: float, fz: float, r: int) -> void:
 			var cc := Vector2i(ccx + dx, ccz + dz)
 			if not chunks.has(cc):
 				var data := wg.gen_chunk(cc.x, cc.y)
-				_instantiate(data, ChunkBuilder.build(data))
+				var built := _build_ground(wg, data)
+				_instantiate(data, built[0], built[1])
 
 func _rebase(nx: float, nz: float) -> void:
 	origin_x = nx
@@ -273,7 +288,40 @@ func _material(bi: int, role: String) -> StandardMaterial3D:
 	_mats[key] = m
 	return m
 
-func _instantiate(data: Dictionary, surfs: Array) -> void:
+func _flat_material(tex: Texture2D, alpha: bool) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	m.texture_repeat = false
+	m.vertex_color_use_as_albedo = true
+	m.albedo_texture = tex
+	if alpha:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
+
+func _ground_material(key: String, img: Image, alpha: bool, repeat: bool) -> StandardMaterial3D:
+	if not _mats.has(key):
+		var m := _flat_material(ImageTexture.create_from_image(img), alpha)
+		m.texture_repeat = repeat
+		_mats[key] = m
+	return _mats[key]
+
+## Agua animada del superbloque del bioma (debajo de la textura del chunk).
+func _water_material(bi: int) -> StandardMaterial3D:
+	var key := "%d|agua" % bi
+	if not _mats.has(key):
+		var w: Dictionary = ground.water[bi]
+		var m := _flat_material(ImageTexture.create_from_image(w["base"]), false)
+		var n: int = w["frames"]
+		m.texture_repeat = true
+		m.uv1_scale = Vector3(1.0 / n, 1, 1)
+		if n > 1:
+			_water_mats.append([m, n, pack.tiles.get(pack.role_tile(wg.biome_ids[bi], "water"), {}).get("fps", 6.0)])
+		_mats[key] = m
+	return _mats[key]
+
+func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 	var cc := Vector2i(data["cx"], data["cz"])
 	if chunks.has(cc):
 		return
@@ -281,6 +329,7 @@ func _instantiate(data: Dictionary, surfs: Array) -> void:
 	node.name = "Chunk_%d_%d" % [cc.x, cc.y]
 	node.position = Vector3(cc.x * CS - origin_x, 0, cc.y * CS - origin_z)
 	var mesh := ArrayMesh.new()
+	var tex: ImageTexture = ImageTexture.create_from_image(img) if img != null else null
 	for s in surfs:
 		if s["v"].is_empty():
 			continue
@@ -290,7 +339,18 @@ func _instantiate(data: Dictionary, surfs: Array) -> void:
 		arrays[Mesh.ARRAY_TEX_UV] = s["uv"]
 		arrays[Mesh.ARRAY_COLOR] = s["c"]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, _material(s["bi"], s["role"]))
+		var mat: StandardMaterial3D
+		if String(s["role"]).begins_with("ground"):
+			mat = _flat_material(tex, s["role"] == "ground_alpha")
+		elif s["role"] == "fringe":
+			mat = _ground_material("borde|%d" % s["bi"], ground.layers[s["bi"]]["atlas"], true, false)
+		elif ground != null and s["role"] == "cliff":
+			mat = _ground_material("tierra|%d" % s["bi"], ground.earth[s["bi"]], false, true)
+		elif ground != null and s["role"] == "water":
+			mat = _water_material(s["bi"])
+		else:
+			mat = _material(s["bi"], s["role"])
+		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

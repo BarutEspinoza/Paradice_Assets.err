@@ -38,8 +38,8 @@ var _info_t := 0.0
 
 func _ready() -> void:
 	pack = PackDB.get_instance()
-	# zoom entero: 1 m = px_per_m * zoom px. Pack real (64 px de base = 32 px/m): zoom 1; pack provisional (16 px/m): zoom 2
-	zoom = 1 if pack.px_per_m >= 24.0 else 2
+	# zoom entero: 1 m = px_per_m * zoom px. Pack real (48 px de base = 24 px/m) y provisional (16 px/m): zoom 2
+	zoom = 1 if pack.px_per_m >= 32.0 else 2
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	_setup_input()
 	world = World.new()
@@ -311,7 +311,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.pressed:
 		match ev.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
-				zoom = mini(zoom + 1, 3 if pack.px_per_m >= 24.0 else 5)
+				zoom = mini(zoom + 1, 3 if pack.px_per_m >= 32.0 else 5)
 			MOUSE_BUTTON_WHEEL_DOWN:
 				zoom = maxi(zoom - 1, 1)
 			MOUSE_BUTTON_RIGHT:
@@ -440,6 +440,13 @@ func _update_camera(delta: float) -> void:
 	var pitch := deg_to_rad(pack.pitch_deg)
 	var off := Vector3(sin(cam_yaw) * cos(pitch), sin(pitch), cos(cam_yaw) * cos(pitch)) * DIST
 	cam.look_at_from_position(focus + off, focus, Vector3.UP)
+	# el desplazamiento se ajusta a píxeles de pantalla enteros para que el suelo no parpadee al moverse
+	var s := pack.px_per_m * zoom
+	var right := cam.global_transform.basis.x
+	var up := cam.global_transform.basis.y
+	var fr := focus.dot(right)
+	var fu := focus.dot(up)
+	cam.position += right * (roundf(fr * s) / s - fr) + up * (roundf(fu * s) / s - fu)
 	# 1 m = px_per_m px * zoom (entero): los pixeles de los sprites se mantienen nitidos
 	var h := float(get_viewport().get_visible_rect().size.y)
 	cam.size = h / (pack.px_per_m * zoom)

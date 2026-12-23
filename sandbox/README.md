@@ -43,7 +43,7 @@ pulsación) se ve en isométrico. Cada sprite elige su vista (8, 4 o 1) según `
   (F recoge) y se mejoran con U hasta el nivel 5 con coste creciente (×1,7 por nivel).
 - **Relieve:** terrazas de 1 m con acantilados, rampas naturales, saltos de un nivel y caída libre. Caer más de ~3 m
   hace daño (barra de vida); si mueres reapareces en tu última fogata o en el inicio.
-- **Borde del mundo:** radio de 62 500 m (2 000 000 px a 32 px/m). Sin muro invisible: en la franja final
+- **Borde del mundo:** radio de 62 500 m (3 000 000 px a 24 px/m). Sin muro invisible: en la franja final
   (hasta 5 km) el terreno se vuelve cada vez más montañoso y termina en acantilados de decenas de metros
   imposibles de saltar. Un tope duro más allá del radio solo actúa de salvaguarda.
 
@@ -96,16 +96,24 @@ El juego consume `pack/manifest.json` (formato del pack del motor pixmotor: spri
 `size_m`, `anchor_px`, tiles, biomas con roles `floor`, `floor_alt`, `path`, `water`, `wall`/`cliff`). El cargador
 (`scripts/pack_db.gd`) no cambia cuando el pack real sustituya al provisional: basta con reemplazar la carpeta `pack/`.
 
-Para **regenerar el pack real** (resolución base 64: 32 px/m, tiles de 32 px = 1 m; necesita `pixmotor-cli` compilado):
+Para **regenerar el pack real** (resolución base 48: 24 px/m, tiles de 24 px = 1 m, estilo pixel y transiciones orgánicas; necesita
+`pixmotor-cli` compilado):
 
 ```
 tools/make_pack.sh /ruta/a/pixmotor-cli
 ```
 
-Lee `tools/pack_ids.txt` (sprites del catálogo), genera 4 personas con semilla y rol (herrero, mago, aldeano, guardia), perro, gato, cerdo y
-los biomas bosque, nieve y playa; `tools/pack_post.py` añade etiquetas de bioma y los alias de edificios. La naturaleza alta usa la
-«escala de juego» comprimida del catálogo (árboles de 3,5-9 m). Cada jugador recibe una persona según su nombre. El zoom entero 1 equivale a
-32 px/m (pixel perfecto a 64); con el pack provisional el zoom por defecto es 2.
+Lee `tools/pack_ids.txt` (sprites del catálogo), genera 8 personas (una por rol), perro, gato, cerdo y los biomas bosque, nieve y playa;
+`tools/pack_post.py` añade etiquetas de bioma y los alias de edificios. La naturaleza alta usa la «escala de juego» comprimida del catálogo
+(árboles de 3,5-9 m). Cada jugador recibe una persona según su nombre. El zoom por defecto es 2 (pasos enteros, píxeles nítidos).
+
+### Suelo
+
+`scripts/ground.gd` compone en hilos una textura por chunk: capas de rejilla dual con prioridad por terreno y bioma, variantes periódicas
+desplazadas según la semilla y los detalles sueltos (hojas, ramitas, piedrecitas…) horneados en esa textura, sin colisión, según las reglas
+de cada bioma y nunca sobre agua ni desniveles. A través de un desnivel no se mezclan terrenos: las caras son de tierra con el borde del
+terreno superior. Mismo resultado en todos los pares (solo semilla y coordenadas). Nieve no define detalles en su bioma, así que no los tiene.
+Con un pack sin `organic` (el provisional) se usa el suelo por casillas.
 
 Para **regenerar el pack provisional** (necesita Pillow y el CLI congelado de pixmotor):
 
@@ -119,6 +127,6 @@ El `row` de cada animación es la primera fila de su bloque (`indice_anim × vis
 
 ## Estructura
 
-- `scripts/worldgen.gd` generación determinista · `chunk_builder.gd` malla de terreno y acantilados
+- `scripts/worldgen.gd` generación determinista · `ground.gd` suelo orgánico · `chunk_builder.gd` malla de terreno y acantilados
 - `scripts/world.gd` streaming, diffs, recursos, edificios y RPC · `movement.gd` cinemática y daño por caída
 - `scripts/main.gd` menú, cámara, entrada · `hud.gd` interfaz · `player.gd` jugador · `sprite_actor.gd` billboards

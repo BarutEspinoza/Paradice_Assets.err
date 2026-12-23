@@ -14,6 +14,8 @@ var fixed_frame: int = -1         # >= 0: congelado en ese frame de la animacion
 var _key: int = -1
 var fade: float = -1.0            # >= 0: desvanecimiento en curso (segundos restantes)
 var sprite_id: String = ""
+var _sink: float = 0.0            # metros de dibujo por debajo del punto de apoyo
+var _sink_yaw: float = INF
 
 func setup(p_info: Dictionary, ppm: float, tint: Color = Color.WHITE) -> void:
 	info = p_info
@@ -32,6 +34,7 @@ func setup(p_info: Dictionary, ppm: float, tint: Color = Color.WHITE) -> void:
 	var a: Array = info.get("anchor_px", [fw / 2.0, fh])
 	spr.offset = Vector2(fw / 2.0 - float(a[0]), float(a[1]) - fh / 2.0)
 	spr.modulate = tint
+	_sink = maxf(fh - float(a[1]), 0.0) * spr.pixel_size
 	spr.region_rect = Rect2(0, 0, fw, fh)
 	add_child(spr)
 
@@ -81,6 +84,12 @@ func update(dt: float, cam_yaw: float) -> void:
 		elif f >= n:
 			f = n - 1
 			finished = true
+	# en cámara ortográfica, acercar el billboard a la cámara no lo mueve en pantalla pero evita que el suelo corte su base
+	if cam_yaw != _sink_yaw:
+		_sink_yaw = cam_yaw
+		var pitch := deg_to_rad(PackDB.get_instance().pitch_deg)
+		var k := minf(_sink * 1.25 + 0.05, 0.8)
+		spr.position = Vector3(sin(cam_yaw) * cos(pitch), sin(pitch), cos(cam_yaw) * cos(pitch)) * k
 	var row: int = int(a["row"]) + view_index(cam_yaw)
 	var key := row * 1000 + f
 	if key != _key:

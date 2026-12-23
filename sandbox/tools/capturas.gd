@@ -40,7 +40,6 @@ func _run() -> void:
 	await process_frame
 	var m := make_main("Srv", true)
 	await process_frame
-	m.zoom = 1 if m.pack.px_per_m >= 24.0 else 3
 	m.start_solo(2024, 62500.0, "Byleem", Color(0.95, 0.35, 0.35))
 	await wait_chunks(m, 40)
 	var p: Player = m.local_player
@@ -58,7 +57,16 @@ func _run() -> void:
 				var pr: Dictionary = m.world.wg.prop_at(tx + dx, tz + dz)
 				if not pr.is_empty() and pr["kind"] == "tree":
 					trees += 1
-		var sc: int = lv.size() * 10 + mini(trees, 8)
+		# claro alrededor del jugador (que se vea el personaje) y con algo de agua o relieve
+		var clear := true
+		for dx in range(-3, 4):
+			for dz in range(-2, 7):
+				var pr2: Dictionary = m.world.wg.prop_at(tx + dx, tz + dz)
+				if not pr2.is_empty() and pr2["kind"] == "tree":
+					clear = false
+		if not clear:
+			continue
+		var sc: int = mini(lv.size(), 4) * 10 + mini(trees, 8)
 		if lv.size() >= 3 and sc > best_score and not m.world.wg.is_water_tile(tx, tz, m.world.wg.level(tx, tz)):
 			best_score = sc
 			best = Vector2(tx + 0.5, tz + 0.5)
@@ -66,6 +74,7 @@ func _run() -> void:
 	await wait_chunks(m, 40)
 	for i in 60:
 		await process_frame
+	m.hud.craft_panel.visible = false
 	await shot("01_vista_normal")
 	m.rotate_camera(1)
 	await create_timer(0.6).timeout
@@ -77,6 +86,7 @@ func _run() -> void:
 	m.world.hit_cooldown = 0.0
 	m.world.give(1, "madera", 60, true)
 	m.world.give(1, "piedra", 30, true)
+	m.hud.craft_panel.visible = true
 	m._begin_place("banco")
 	Input.warp_mouse(Vector2(700, 380))
 	await create_timer(0.3).timeout
@@ -98,9 +108,9 @@ func _run() -> void:
 	await wait_chunks(m, 40)
 	await create_timer(0.5).timeout
 	if c.local_player != null:
-		c.local_player.teleport(best.x + 2.2, best.y + 1.0)
-		c.local_player.injected_dir = Vector2(1, 0.4)
+		c.local_player.teleport(best.x - 2.0, best.y + 0.3)
 	await create_timer(0.8).timeout
+	m.hud.craft_panel.visible = false
 	m.rotate_camera(-2)
 	await create_timer(0.6).timeout
 	await shot("05_dos_jugadores")
@@ -114,8 +124,22 @@ func _run() -> void:
 	m.world.apply_radius(300.0)
 	m.cam_target = 0.0
 	m.cam_yaw = 0.0
-	m.zoom = 1 if m.pack.px_per_m >= 24.0 else 2
-	m.local_player.teleport(m.world.wg.d0 - 6.0, 0.5)
+	# junto al borde, donde ningún árbol tape al personaje
+	var wg: WorldGen = m.world.wg
+	var ex := int(wg.d0 - 6.0)
+	var ez := 0
+	for k in 60:
+		var z: int = (k + 1) / 2 * (1 if k % 2 == 1 else -1)
+		var libre := not wg.is_water_tile(ex, z, wg.level(ex, z))
+		for dx in range(-3, 4):
+			for dz in range(-1, 8):
+				var pr3: Dictionary = wg.prop_at(ex + dx, z + dz)
+				if not pr3.is_empty() and pr3["kind"] == "tree":
+					libre = false
+		if libre:
+			ez = z
+			break
+	m.local_player.teleport(ex + 0.5, ez + 0.5)
 	await wait_chunks(m, 30)
 	for i in 30:
 		await process_frame
