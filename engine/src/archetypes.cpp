@@ -1,4 +1,5 @@
 // © 2026 Byleem Codex.
+#include "fauna_corral.hpp"
 #include "archetypes.hpp"
 #include <algorithm>
 #include <cmath>
@@ -902,6 +903,10 @@ const Arch kArch[] = {
     {"pig", pig_sample, pig_b},
     {"tree", tree_sample, tree_build},
     {"cow", cow_sample, cow_build},   // al final: los índices anteriores de la API C no cambian
+    {"rabbit", rabbit_sample, rabbit_build},
+    {"chicken", chicken_sample, chicken_build},
+    {"duck", duck_sample, duck_build},
+    {"horse", horse_sample, horse_build},
 };
 const Arch& find_arch(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return a;
@@ -914,6 +919,12 @@ const Json& schema_of(const std::string& name) {
   static std::map<std::string, Json> cache;
   auto it = cache.find(name);
   if (it != cache.end()) return it->second;
+  if (const char* txt = corral_schema_text(name)) {
+    Json j;
+    std::string err;
+    if (!Json::parse(txt, std::strlen(txt), j, err)) throw Error(E_INTERNAL, "esquema de corral inválido: " + err);
+    return cache.emplace(name, std::move(j)).first->second;
+  }
   for (const SchemaText& t : kSchemaTexts) {
     if (name == t.name) {
       Json j;
@@ -952,6 +963,7 @@ Json archetype_sample(const std::string& name, uint64_t seed) {
 std::string archetype_schema_text(const std::string& name) {
   find_arch(name);
   if (name == "persona") { static const std::string txt = persona_schema().dump(1); return txt; }
+  if (const char* txt = corral_schema_text(name)) return txt;
   for (const SchemaText& t : kSchemaTexts) if (name == t.name) return t.json;
   throw Error(E_ARCH, "arquetipo desconocido: " + name);
 }

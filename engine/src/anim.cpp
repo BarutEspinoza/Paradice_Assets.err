@@ -1,5 +1,6 @@
 // © 2026 Byleem Codex.
 #include "anim.hpp"
+#include "fauna_corral.hpp"
 #include "persona_moves.hpp"
 #include <algorithm>
 #include <cmath>
@@ -618,6 +619,7 @@ std::unique_ptr<Animator> make_animator(const Asset& asset, double upp) {
   if (type == "biped") return std::unique_ptr<Animator>(new Biped(asset, upp));
   if (type == "quadruped") return std::unique_ptr<Animator>(new Quadruped(asset, upp));
   if (type == "cattle") return std::unique_ptr<Animator>(new Cattle(asset, upp));
+  if (type == "corral") return make_corral_animator(asset, upp);
   if (type == "sway" || type == "tree") return std::unique_ptr<Animator>(new Sway(asset, upp));
   if (type == "static") return std::unique_ptr<Animator>(new Static(asset, upp));
   if (type == "recipe") return make_recipe_animator(asset, upp);

@@ -107,6 +107,8 @@ int main() {
   // esquemas de parámetros: texto idéntico al de `python -m generator schema <arquetipo>`
   for (size_t i = 0; i < pm_archetype_count(); i++) {
     const char* an = pm_archetype_name(i);
+    const std::string s = an;
+    if (s == "rabbit" || s == "chicken" || s == "duck" || s == "horse") continue;   // corral (sin referencia Python)
     if (std::string(an) == "persona" || std::string(an) == "cow") continue;   // sin referencia Python
     pm_buffer sb = {nullptr, 0};
     CHECK_OK(pm_archetype_schema(an, &sb));

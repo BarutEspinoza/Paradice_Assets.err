@@ -35,6 +35,7 @@ option(PIXMOTOR_THREADS "Permitir render paralelo de sheets con std::thread" ${P
 set(PM_SOURCES
   src/mathx.cpp src/json.cpp src/palette.cpp src/archetypes.cpp src/persona.cpp src/persona_moves.cpp src/asset.cpp src/primitives.cpp
   src/renderer.cpp src/pixelart.cpp src/expr.cpp src/recipe.cpp src/animators.cpp src/effects.cpp src/catalog.cpp src/escala.cpp src/pack.cpp src/anim.cpp src/session.cpp src/options.cpp src/export.cpp src/png.cpp src/tile_core.cpp src/tile_pixel.cpp src/tile_gens.cpp src/tile_gens2.cpp src/tile_entries.cpp src/tile_util.cpp src/tile_auto.cpp src/tile_wall.cpp src/tile_map.cpp src/tile_recipe.cpp src/tile_biome.cpp src/tile_layers.cpp src/tile_scatter.cpp src/capi.cpp
+  src/fauna_corral.cpp
   src/audio/dsp.cpp src/audio/synth.cpp src/audio/io.cpp)
 
 if(PIXMOTOR_SHARED)
