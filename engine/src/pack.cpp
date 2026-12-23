@@ -615,6 +615,42 @@ Json persona_character(const std::string& id, const std::string& label, const Js
     }
   }
 
+  // comida (pan) o bebida (frasco) en el puño derecho, pintada en el cuerpo
+  for (size_t ci = 0; ci < base.clip_count(); ci++) {
+    const Clip& c = base.clip(ci);
+    if (c.food == 0) continue;
+    const double ppu = req.res / 2.0 / vars[0].asset->data.get("meta").get("units_per_m").num();
+    const double ax = base.renderer->config().anchor[0], ay = base.renderer->config().anchor[1];
+    const Skeleton& sk = *vars[0].asset->skeleton;
+    static const char* const kBread[4] = {".ooo.", "oLLLo", "oBBBo", ".ooo."};
+    static const char* const kFlask[5] = {".oo..", ".ww..", "oLBo.", "oBBo.", ".oo.."};
+    for (size_t k = 0; k < 8; k++) {
+      const Camera cam(base.dirs[k].azimuth, base.renderer->config().pitch, 1.0, req.res, 0.0, 0.0, 1);
+      for (int f = 1; f + 1 < c.frames; f++) {
+        std::vector<BoneXf> fk;
+        const Pose pose = c.pose_at_frame(f);
+        sk.fk(&pose, fk);
+        const V3 q = fk[(size_t)sk.require("item_r")].t;
+        const int px = (int)std::lround(ax + (q[0] * cam.right[0] + q[1] * cam.right[1] + q[2] * cam.right[2]) * ppu);
+        const int py = (int)std::lround(ay - (q[0] * cam.up[0] + q[1] * cam.up[1] + q[2] * cam.up[2]) * ppu);
+        const bool behind = k >= 3 && k <= 5;   // de espaldas solo asoma por fuera de la silueta
+        const int h = c.food == 1 ? 4 : 5;
+        for (int y = 0; y < h; y++)
+          for (int x = 0; x < 5; x++) {
+            const char ch = (c.food == 1 ? kBread[y] : kFlask[y])[x];
+            const int xx = px - 2 + x, yy = py - h / 2 + y;
+            if (ch == '.' || xx < 0 || yy < 0 || xx >= fw || yy >= fh) continue;
+            uint8_t* o = at(body, ci, k, f) + ((size_t)yy * body.w + (size_t)xx) * 4;
+            if (behind && o[3] != 0) continue;
+            const Rgb col = ch == 'o' ? Rgb{{58, 34, 24}} : ch == 'w' ? Rgb{{232, 222, 196}}
+                            : c.food == 1 ? (ch == 'L' ? Rgb{{236, 190, 108}} : Rgb{{186, 122, 58}})
+                                          : (ch == 'L' ? Rgb{{232, 104, 96}} : Rgb{{170, 46, 58}});
+            o[0] = (uint8_t)col.v[0]; o[1] = (uint8_t)col.v[1]; o[2] = (uint8_t)col.v[2]; o[3] = 255;
+          }
+      }
+    }
+  }
+
   const std::string dir = "characters/" + id;
   Json layers = Json::array();
   std::map<std::string, Image> dflt;              // capas de la combinación por defecto
@@ -631,6 +667,7 @@ Json persona_character(const std::string& id, const std::string& label, const Js
       const Clip& c = s.clip(ci);
       for (size_t k = 0; k < 8; k++)
         for (int f = 0; f < c.frames; f++) {
+          if ((c.hide_main && v.slot == "main_hand") || (c.hide_off && v.slot == "off_hand")) continue;
           uint8_t* out = at(lay, ci, k, f);
           const uint8_t* with = fs.data[ci][k][(size_t)f].data();
           const uint8_t* without = bf.data[ci][k][(size_t)f].data();
@@ -758,6 +795,21 @@ Json persona_character(const std::string& id, const std::string& label, const Js
       for (const auto& m : c.root_motion) { Json o = Json::array(); o.push(m[0]); o.push(m[1]); rm.push(o); }
       e.set("root_motion_m", rm);
     }
+    if (c.water_y >= 0) {   // fila de la celda donde está la superficie: de ahí hacia abajo queda sumergido
+      const Camera cam(0.0, base.renderer->config().pitch, 1.0, req.res, 0.0, 0.0, 1);
+      const double ppu = req.res / 2.0 / vars[0].asset->data.get("meta").get("units_per_m").num();
+      const int row = (int)std::lround(base.renderer->config().anchor[1] - c.water_y * cam.up[1] * ppu);
+      Json w = Json::array();
+      for (int f = 0; f < c.frames; f++) w.push(row);
+      e.set("waterline_px", w);
+    }
+    if (!c.loco.empty()) {
+      Json o = Json::object();
+      o.set("anim", c.loco); o.set("phase0", c.loco_phase0); o.set("phase_per_frame", py_round_digits(c.loco_step, 5));
+      e.set("loco", o);
+    }
+    if (c.hide_main) e.set("hide_main_hand", true);
+    if (c.hide_off) e.set("hide_off_hand", true);
     anims.set(c.name, e);
   }
   SpriteSheet sh;

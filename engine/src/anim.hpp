@@ -35,6 +35,11 @@ struct Clip {
   std::vector<ClipEvent> events;
   std::vector<int> smear;                              // fotogramas con estela de golpe (arma)
   std::vector<std::array<double, 2>> root_motion;      // {arriba_m, adelante_m} que el juego aplica por fotograma
+  bool hide_main = false, hide_off = false;            // el juego guarda lo que lleva en la mano (capas vacías)
+  int food = 0;                                        // 1 = comida, 2 = bebida, pintada en la mano
+  double water_y = -1.0;                               // altura de la superficie del agua (unidades); < 0 = sin agua
+  std::string loco;                                    // ataque en marcha: ciclo de piernas que sigue
+  double loco_phase0 = 0.0, loco_step = 0.0;           // fase del ciclo = loco_phase0 + fotograma * loco_step
   // metadatos
   bool has_speed = false;
   double speed = 0, stride = 0, beta = 0.5;
