@@ -575,6 +575,46 @@ Json persona_character(const std::string& id, const std::string& label, const Js
       for (int f = 0; f < base.clip(ci).frames; f++)
         for (int y = 0; y < fh; y++) std::memcpy(at(body, ci, k, f) + (size_t)y * body.w * 4, &bf.data[ci][k][(size_t)f][(size_t)y * fw * 4], (size_t)fw * 4);
 
+  // voltereta: polvo al apoyar el hombro y al caer sobre los pies, y dos líneas de velocidad tras el ovillo
+  for (size_t ci = 0; ci < base.clip_count(); ci++) {
+    const Clip& c = base.clip(ci);
+    if (c.name != "roll") continue;
+    const double ppu = req.res / 2.0 / vars[0].asset->data.get("meta").get("units_per_m").num(), um = 0.47;
+    const double ax = base.renderer->config().anchor[0], ay = base.renderer->config().anchor[1];
+    for (size_t k = 0; k < 8; k++) {
+      const Camera cam(base.dirs[k].azimuth, base.renderer->config().pitch, 1.0, req.res, 0.0, 0.0, 1);
+      for (int f = 0; f < c.frames; f++) {
+        uint8_t* cell = at(body, ci, k, f);
+        auto dot = [&](double x, double y, double z, double r, int cr, int cg, int cb, int alpha) {
+          const V3 q = v3(x * um, y * um, z * um);
+          const double px = ax + (q[0] * cam.right[0] + q[1] * cam.right[1] + q[2] * cam.right[2]) * ppu;
+          const double py = ay - (q[0] * cam.up[0] + q[1] * cam.up[1] + q[2] * cam.up[2]) * ppu;
+          for (int yy = (int)(py - r); yy <= (int)(py + r); yy++)
+            for (int xx = (int)(px - r); xx <= (int)(px + r); xx++) {
+              if (xx < 0 || yy < 0 || xx >= fw || yy >= fh || std::hypot(xx + 0.5 - px, yy + 0.5 - py) > r) continue;
+              uint8_t* o = cell + ((size_t)yy * body.w + (size_t)xx) * 4;
+              if (o[3] != 0) continue;
+              o[0] = (uint8_t)cr; o[1] = (uint8_t)cg; o[2] = (uint8_t)cb; o[3] = (uint8_t)alpha;
+            }
+        };
+        for (const int hit : {3, 8}) {
+          const int age = f - hit;
+          if (age < 0 || age > 2) continue;
+          for (int i = 0; i < 6; i++) {
+            const double sd = i % 2 ? 1.0 : -1.0, spread = 0.20 + 0.11 * age + 0.07 * (i / 2);
+            dot(sd * spread, 0.04 + 0.06 * (i / 2) + 0.05 * age, -0.14 * (i / 2) - 0.20 * age, 2.4 - 0.5 * age - 0.2 * (i / 2),
+                i < 2 ? 214 : 176, i < 2 ? 200 : 158, i < 2 ? 168 : 124, 255 - 70 * age);
+          }
+        }
+        if (f >= 3 && f <= 7)
+          for (int i = 0; i < 9; i++) {
+            dot(0.16, 0.62, -0.50 - 0.055 * i, 0.8, 236, 236, 228, 200 - 18 * i);
+            dot(-0.16, 0.30, -0.56 - 0.055 * i, 0.8, 236, 236, 228, 200 - 18 * i);
+          }
+      }
+    }
+  }
+
   const std::string dir = "characters/" + id;
   Json layers = Json::array();
   std::map<std::string, Image> dflt;              // capas de la combinación por defecto
@@ -665,7 +705,7 @@ Json persona_character(const std::string& id, const std::string& label, const Js
           const std::string slot = sl;
           const int bone = sk.require(slot == "main_hand" ? "item_r" : slot == "off_hand" ? "item_l" : slot == "head" ? "head" : "spine");
           const V3 off = slot == "main_hand" ? v3(0, 0.25 * um, 0) : slot == "off_hand" ? v3(0, 0, 0.08 * um) : slot == "head" ? v3(0, 0.22 * um, 0)
-                         : slot == "body" ? v3(0, 0.22 * um, 0.05 * um) : v3(0, 0.20 * um, -0.28 * um);
+                         : slot == "body" ? v3(0, 0.22 * um, 0.05 * um) : v3(0, 0.20 * um, -0.22 * um);
           const Pose pose = order_session[slot]->clip(ci).pose_at_frame(f);   // mismas poses, con el agarre propio
           std::vector<BoneXf> fk;
           sk.fk(&pose, fk);

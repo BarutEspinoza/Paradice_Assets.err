@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <memory>
 
 namespace pm {
 namespace {
@@ -20,6 +21,7 @@ enum F {
   IP, IY, IR, SP2, SY2,               // objeto derecho (IP, IY, IR) y escudo (inclinación, giro)
   CAPE, TAIL, SQ, GND,                // capa, pelo, estiramiento del torso, apoyo automático en el suelo
   CAPE2,                              // curvatura extra del tramo bajo de la capa
+  SBK,                                // 1 = escudo a la espalda
   NF
 };
 using Vec = std::array<double, NF>;
@@ -27,7 +29,7 @@ using Vec = std::array<double, NF>;
 Vec ready() {
   Vec v{};
   v[ASA] = 4; v[BSA] = 4; v[AEL] = 12; v[BEL] = 16;
-  v[IP] = 55; v[IY] = -30; v[SP2] = 0; v[SY2] = 48;
+  v[IP] = 55; v[IY] = -30; v[SP2] = 6; v[SY2] = 74;
   return v;
 }
 
@@ -63,7 +65,7 @@ Vec eval(const std::vector<Key>& k, double t) {
 // ------------------------------------------------------------------ esqueleto
 struct Rig {
   const Skeleton* sk;
-  int pelvis, spine, head, thigh[2], shin[2], foot[2], arm[2], fore[2], cape, cape2, tail, item[2];
+  int pelvis, spine, head, thigh[2], shin[2], foot[2], arm[2], fore[2], cape, cape2, cape3, cape4, tail, item[2];
   double L1, L2, L, ah, z0[2], hip_y;
   bool long_grip;
 
@@ -75,7 +77,7 @@ struct Rig {
       foot[i] = s.require(std::string("foot_") + sd[i]); arm[i] = s.require(std::string("arm_") + sd[i]);
       fore[i] = s.require(std::string("forearm_") + sd[i]); item[i] = s.require(std::string("item_") + sd[i]);
     }
-    cape = s.index("cape"); cape2 = s.index("cape2"); tail = s.index("hairtail");
+    cape = s.index("cape"); cape2 = s.index("cape2"); cape3 = s.index("cape3"); cape4 = s.index("cape4"); tail = s.index("hairtail");
     L1 = norm(s.pos[(size_t)shin[0]]); L2 = norm(s.pos[(size_t)foot[0]]); L = L1 + L2;
     auto fk = s.fk(nullptr);
     ah = fk[(size_t)foot[0]].t[1];
@@ -153,23 +155,54 @@ struct Rig {
     return p;
   }
 
+  // Rotación local (grados XYZ) que deja el hueso 'b' con orientación mundial 'want' bajo un padre 'pr'.
+  static void aim(Pose& p, int b, const M3& pr, const M3& want) {
+    M3 q;
+    for (int i = 0; i < 3; i++)
+      for (int j = 0; j < 3; j++) q.m[i][j] = pr.m[0][i] * want.m[0][j] + pr.m[1][i] * want.m[1][j] + pr.m[2][i] * want.m[2][j];
+    const double ry = std::asin(std::max(-1.0, std::min(1.0, -q.m[2][0])));
+    const double rx = std::atan2(q.m[2][1], q.m[2][2]), rz = std::atan2(q.m[1][0], q.m[0][0]);
+    p.r(b, rx * kRadToDeg, ry * kRadToDeg, rz * kRadToDeg);
+  }
+
   // Orienta los huesos de objeto: objetivo en ejes de la pelvis (así acompaña volteretas y caídas).
-  void hold(Pose& p, double ip, double iy, double ir, double sp, double sy) const {
+  // El escudo (mano izquierda) va embrazado: centrado sobre el antebrazo, por fuera, sin meterse en el torso;
+  // con 'back' se cuelga a la espalda.
+  void hold(Pose& p, double ip, double iy, double ir, double sp, double sy, double back = 0.0) const {
     for (int i = 0; i < 2; i++) {
-      p.has_rot[(size_t)item[i]] = 0;
-      p.rot[(size_t)item[i]] = v3(0, 0, 0);
+      p.has_rot[(size_t)item[i]] = 0; p.rot[(size_t)item[i]] = v3(0, 0, 0);
+      p.has_off[(size_t)item[i]] = 0; p.off[(size_t)item[i]] = v3(0, 0, 0);
     }
     const auto fk = sk->fk(&p);
-    for (int i = 0; i < 2; i++) {
-      const M3 want = mul(fk[(size_t)pelvis].R, i == 0 ? euler_deg(v3(sp, sy, 0)) : mul(rot_y(iy * kDegToRad), mul(rot_x(ip * kDegToRad), rot_y(ir * kDegToRad))));
-      const M3& pr = fk[(size_t)fore[i]].R;
-      M3 q;
-      for (int a = 0; a < 3; a++)
-        for (int b = 0; b < 3; b++) q.m[a][b] = pr.m[0][a] * want.m[0][b] + pr.m[1][a] * want.m[1][b] + pr.m[2][a] * want.m[2][b];
-      const double ry = std::asin(std::max(-1.0, std::min(1.0, -q.m[2][0])));
-      const double rx = std::atan2(q.m[2][1], q.m[2][2]), rz = std::atan2(q.m[1][0], q.m[0][0]);
-      p.r(item[i], rx * kRadToDeg, ry * kRadToDeg, rz * kRadToDeg);
+    const M3& P = fk[(size_t)pelvis].R;
+    aim(p, item[1], fk[(size_t)fore[1]].R, mul(P, mul(rot_y(iy * kDegToRad), mul(rot_x(ip * kDegToRad), rot_y(ir * kDegToRad)))));
+    const M3& fr = fk[(size_t)fore[0]].R;
+    const V3 hand = fk[(size_t)item[0]].t, elbow = fk[(size_t)fore[0]].t;
+    V3 c;
+    M3 want;
+    const double um = 0.47;   // unidades por metro (persona)
+    if (back > 0.5) {
+      const M3& S = fk[(size_t)spine].R;
+      want = mul(S, rot_y(kPi));
+      c = mulv(S, v3(0, sk->pos[(size_t)arm[0]][1] * 0.72, -0.20 * um)) + fk[(size_t)spine].t;
+    } else {
+      want = mul(P, euler_deg(v3(sp, sy, 0)));
+      c = elbow + (hand - elbow) * 0.74;
+      // en ejes de la pelvis: al costado queda por fuera del hombro; en guardia, por delante del pecho
+      M3 Pt;
+      for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++) Pt.m[i][j] = P.m[j][i];
+      V3 l = mulv(Pt, c - fk[(size_t)pelvis].t);
+      const double side = std::min(1.0, std::max(0.0, (sy - 20.0) / 45.0));
+      const double sx = std::fabs(sk->pos[(size_t)arm[0]][0]);
+      l[0] += std::max(0.0, sx + 0.035 * um - l[0]) * side;
+      if (l[2] > -0.04 * um) l[2] += std::max(0.0, 0.21 * um - l[2]) * (1.0 - side);   // con el brazo atrás, lo sigue
+      c = mulv(P, l) + fk[(size_t)pelvis].t;
     }
+    aim(p, item[0], fr, want);
+    const V3 d = c - hand;
+    p.o(item[0], fr.m[0][0] * d[0] + fr.m[1][0] * d[1] + fr.m[2][0] * d[2], fr.m[0][1] * d[0] + fr.m[1][1] * d[1] + fr.m[2][1] * d[2],
+        fr.m[0][2] * d[0] + fr.m[1][2] * d[1] + fr.m[2][2] * d[2]);
   }
 };
 
@@ -181,7 +214,7 @@ Clip make_clip(const Rig& rig, const char* name, int frames, double fps, bool lo
     const double u = loop ? ph - std::floor(ph) : (frames > 1 ? std::min(1.0, std::max(0.0, ph * frames / (frames - 1))) : 0.0);
     const Vec v = f(u);
     Pose p = rig.pose(v);
-    rig.hold(p, v[IP], v[IY], v[IR], v[SP2], v[SY2]);
+    rig.hold(p, v[IP], v[IY], v[IR], v[SP2], v[SY2], v[SBK]);
     return p;
   };
   return c;
@@ -208,6 +241,112 @@ void steps(Vec& v, double ph, double stride, double lift) {
   }
 }
 double wave(double u) { return std::sin(2 * kPi * u); }
+
+
+// ------------------------------------------------------------------ capa: cadena de 4 tramos con muelles
+// Cada tramo persigue un ángulo (caída, arrastre por la velocidad e intención del clip) con inercia: la aceleración del
+// cuerpo la empuja al revés y los tramos bajos llegan tarde. Se integra una vez por clip (determinista) y se muestrea.
+struct CapeTable {
+  int n = 1;
+  std::vector<std::array<double, 8>> a;   // {rx1..rx4, rz1..rz4} en grados, locales
+};
+
+void simulate_cape(const Rig& rig, Clip& c) {
+  if (rig.cape < 0 || rig.cape2 < 0 || rig.cape3 < 0 || rig.cape4 < 0) return;
+  const int frames = std::max(1, c.frames), sub = 8, n = frames * sub;
+  const double dt = 1.0 / (std::max(1.0, c.fps) * sub), dur = frames / std::max(1.0, c.fps), um = 0.47;
+  const auto base = c.fn;
+  auto rm = [&](double f, int k) {
+    if (c.root_motion.empty()) return 0.0;
+    const int last = (int)c.root_motion.size() - 1;
+    const int i = std::min(last, std::max(0, (int)f));
+    const double w = std::min(1.0, std::max(0.0, f - i));
+    return c.root_motion[(size_t)i][(size_t)k] * (1 - w) + c.root_motion[(size_t)std::min(last, i + 1)][(size_t)k] * w;
+  };
+  struct S { double z, y, x, lean, wind, wind2, side; };
+  std::vector<S> in((size_t)n);
+  for (int s = 0; s < n; s++) {
+    const double ph = (double)s / n;
+    const Pose p = base(ph);
+    const auto fk = rig.sk->fk(&p);
+    const V3 q = fk[(size_t)rig.cape].t;
+    double lean = p.rot[(size_t)rig.pelvis][0] + p.rot[(size_t)rig.spine][0];
+    lean -= 360.0 * std::floor((lean + 180.0) / 360.0);
+    in[(size_t)s] = {q[2] / um + rm(ph * frames, 1), q[1] / um + rm(ph * frames, 0), q[0] / um, lean, p.rot[(size_t)rig.cape][0],
+                     p.rot[(size_t)rig.cape2][0], p.rot[(size_t)rig.cape][2]};
+  }
+  const double speed = c.has_speed ? c.speed / um : 0.0;
+  auto clampd = [](double v, double lo, double hi) { return std::min(hi, std::max(lo, v)); };
+  std::vector<std::array<double, 3>> vel((size_t)n);
+  auto at = [&](int i) { return c.loop ? (i % n + n) % n : std::min(n - 1, std::max(0, i)); };
+  for (int s = 0; s < n; s++) {
+    const int h = sub;   // diferencia centrada de ±1 fotograma
+    const int i0 = at(s - h), i1 = at(s + h);
+    const double span = (c.loop ? 2 * h : std::max(1, i1 - i0)) * dt;
+    vel[(size_t)s] = {(in[(size_t)i1].z - in[(size_t)i0].z) / span + speed, (in[(size_t)i1].y - in[(size_t)i0].y) / span,
+                      (in[(size_t)i1].x - in[(size_t)i0].x) / span};
+  }
+  auto T = std::make_shared<CapeTable>();
+  T->n = n;
+  T->a.resize((size_t)n);
+  double th[4], om[4] = {0, 0, 0, 0}, lt[4] = {0, 0, 0, 0}, lo[4] = {0, 0, 0, 0};
+  const int cycles = c.loop ? 6 : 2;
+  const int flut = std::max(1, (int)std::lround(2.6 * dur));
+  for (int i = 0; i < 4; i++) th[i] = std::max(2.0, in[0].lean * (1.0 - 0.25 * i)) + 3.0 * i;
+  for (int cy = 0; cy < cycles; cy++)
+    for (int s = 0; s < n; s++) {
+      const S& v = in[(size_t)s];
+      const double vz = vel[(size_t)s][0], vy = vel[(size_t)s][1], vx = vel[(size_t)s][2];
+      const double az = clampd((vel[(size_t)s][0] - vel[(size_t)at(s - 1)][0]) / dt, -14.0, 14.0);
+      // la cola del ciclo anterior cuenta para la inercia solo en bucles
+      const double drag = clampd(13.0 * vz - 9.0 * vy, -4.0, 66.0);
+      const double w01 = clampd(std::fabs(vz) / 3.5, 0.0, 1.0);
+      for (int i = 0; i < 4; i++) {
+        double goal = i == 0 ? drag + 0.55 * v.wind : 0.55 * th[i - 1] + 0.45 * (drag + 0.55 * v.wind + 0.6 * v.wind2) + 2.5;
+        goal = std::max(goal, std::max(2.0, v.lean * (1.0 - 0.28 * i)));
+        const double w = 2 * kPi * (2.3 - 0.22 * i), z = 0.42;
+        om[i] += (w * w * (goal - th[i]) - 2 * z * w * om[i] + 5.0 * az * (0.6 + 0.3 * i)) * dt;
+        th[i] += om[i] * dt;
+        const double floor_ = std::max(0.0, v.lean * (1.0 - 0.28 * i)) - (i ? 8.0 : 0.0);
+        if (th[i] < floor_) { th[i] = floor_; om[i] = std::max(0.0, om[i]); }
+        if (th[i] > 84.0) { th[i] = 84.0; om[i] = std::min(0.0, om[i]); }
+        const double lg = i == 0 ? clampd(0.7 * v.side - 10.0 * vx, -16.0, 16.0) : lt[i - 1] * 0.7;
+        lo[i] += (w * w * (lg - lt[i]) - 2 * 0.35 * w * lo[i]) * dt;
+        lt[i] += lo[i] * dt;
+      }
+      if (cy != cycles - 1) continue;
+      const double u = (double)s / n;
+      const double tumble = clampd((std::fabs(v.lean) - 62.0) / 30.0, 0.0, 1.0);
+      double prev = v.lean + 6.0, prevz = 0.0;
+      for (int i = 0; i < 4; i++) {
+        const double amp = (0.8 + 11.0 * w01) * (0.30 + 0.30 * i);
+        const double world = th[i] + amp * std::sin(2 * kPi * (flut * u - 0.29 * i));
+        double rx = clampd(world - prev, -34.0, 42.0);
+        if (i == 0) rx = clampd(world - v.lean - 6.0, -30.0, 70.0);
+        prev = i == 0 ? v.lean + 6.0 + rx : prev + rx;
+        const double hug = i == 0 ? -4.0 : -31.0;   // en la voltereta abraza el ovillo
+        const double rz = lt[i] - prevz + w01 * 1.6 * i * std::sin(2 * kPi * (flut * u * 0.5 - 0.17 * i));
+        prevz = lt[i];
+        T->a[(size_t)s][(size_t)i] = rx * (1 - tumble) + hug * tumble;
+        T->a[(size_t)s][(size_t)(4 + i)] = clampd(rz, -14.0, 14.0) * (1 - tumble);
+      }
+    }
+  const bool loop = c.loop;
+  const std::array<int, 4> bones = {rig.cape, rig.cape2, rig.cape3, rig.cape4};
+  c.fn = [base, T, bones, loop](double ph) {
+    Pose p = base(ph);
+    double x = (loop ? ph - std::floor(ph) : std::min(1.0, std::max(0.0, ph))) * T->n;
+    const int i = std::min(T->n - 1, std::max(0, (int)x));
+    const int j = loop ? (i + 1) % T->n : std::min(T->n - 1, i + 1);
+    const double w = std::min(1.0, std::max(0.0, x - i));
+    for (int b = 0; b < 4; b++) {
+      p.rot[(size_t)bones[(size_t)b]] = v3(T->a[(size_t)i][(size_t)b] * (1 - w) + T->a[(size_t)j][(size_t)b] * w, 0,
+                                           T->a[(size_t)i][(size_t)(4 + b)] * (1 - w) + T->a[(size_t)j][(size_t)(4 + b)] * w);
+      p.has_rot[(size_t)bones[(size_t)b]] = 1;
+    }
+    return p;
+  };
+}
 
 }  // namespace
 
@@ -237,7 +376,7 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
       for (int i = 0; i < 2; i++) {
         const double sg = i == 0 ? 1 : -1;
         const double q = ph + (i == 0 ? 0.5 : 0.0);             // brazo contrario a la pierna adelantada
-        const double w = i == 1 ? 0.72 : 1.0;                    // la mano armada balancea algo menos
+        const double w = i == 1 ? 0.72 : 0.45;                   // la armada y la del escudo balancean menos
         const double fwd = w * A[k] * std::cos(2 * kPi * (q - 0.03)) + (k ? 6 : 2);
         const double bend = BEND0[k] + BEND1[k] * (0.5 + 0.5 * std::cos(2 * kPi * (q - 0.10))) + (i == 1 && k == 0 ? 6 : 0);
         p.r(rig.arm[i], -fwd, -sg * (k ? 6 : 2), sg * ABD[k]);
@@ -248,13 +387,13 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
       if (rig.cape >= 0) p.r(rig.cape, CB[k] + CA[k] * flap, 0, 3.5 * std::cos(2 * kPi * (ph - 0.15)));
       if (rig.cape2 >= 0) p.r(rig.cape2, C2B[k] + C2A[k] * flap2, 0, 5.0 * std::cos(2 * kPi * (ph - 0.30)));
       if (rig.tail >= 0) p.r(rig.tail, CB[k] * 0.7 + 10 * flap2, 0, 6 * std::cos(2 * kPi * (ph - 0.25)));
-      const double ip = lg ? (k == 2 ? 55 : (k == 1 ? 32 : 6)) : (k == 2 ? 108 : (k == 1 ? 122 : 142));
-      rig.hold(p, ip + (k ? 7.0 : 6.0) * std::sin(2 * kPi * (ph - 0.12)), -20, 0, 0, 52);
+      const double ip = lg ? (k == 2 ? 55 : (k == 1 ? 32 : 6)) : (k == 2 ? 68 : (k == 1 ? 62 : 112));   // perpendicular al antebrazo
+      rig.hold(p, ip + (k ? 7.0 : 6.0) * std::sin(2 * kPi * (ph - 0.12)), -20, 0, 6, 74);
       return p;
     };
   }
-  const Vec R = with(ready(), {{IP, lg ? 6.0 : 40.0}});
-  const double carry = lg ? 6.0 : 40.0;
+  const Vec R = with(ready(), {{IP, lg ? 6.0 : 58.0}});
+  const double carry = lg ? 6.0 : 58.0;
 
   // ---- reposo: respiración de 1 px con cabeza, brazos y capa a destiempo, pies quietos
   for (Clip& c : out) {
@@ -321,29 +460,36 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
     return v;
   }));
 
-  // ---- voltereta: se lanza, se hace un ovillo, gira y sale de pie
-  const Vec tuck = with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 122}, {LKN, 142}, {RTP, 112}, {RKN, 136}, {CP, 58}, {HP, 46}, {ASP, 68}, {BSP, 56}, {AEL, 108}, {BEL, 104}, {ASA, -4}, {BSA, -4}, {GND, 1}, {IP, 168}, {SY2, 30}, {CAPE, -4}, {CAPE2, -46}, {SQ, -0.10}});
-  out.push_back(keyed(rig, "roll", 10, 18, false, {
-      {0.00, with(low, {{HY, -0.42}, {CP, 36}, {ASP, -30}, {BSP, -20}, {CAPE, 18}, {SQ, -0.08}}), LIN},
-      {0.11, with(low, {{HY, -0.28}, {PP, 46}, {CP, 40}, {HP, 24}, {ASP, 125}, {BSP, 108}, {AEL, 14}, {BEL, 20}, {CAPE, 30}, {CAPE2, 24}, {GND, 0.6}, {LZ, -0.10}, {RZ, -0.34}, {SQ, 0.08}}), IN},
-      {0.24, with(tuck, {{PP, 105}, {CAPE, 4}, {CAPE2, -30}, {TAIL, 30}}), LIN},
-      {0.38, with(tuck, {{PP, 172}}), LIN},
-      {0.52, with(tuck, {{PP, 236}, {TAIL, -20}}), LIN},
-      {0.66, with(tuck, {{PP, 300}, {CAPE, 2}, {CAPE2, -34}}), LIN},
-      {0.78, with(low, {{PP, 360}, {HY, -0.46}, {CP, 40}, {ASP, 48}, {BSP, 30}, {ASA, 34}, {CAPE, 46}, {CAPE2, 34}, {TAIL, 28}, {GND, 0}, {LZ, 0.26}, {SQ, -0.10}}), OUT},
-      {0.90, with(low, {{PP, 360}, {HY, -0.22}, {CP, 20}, {CAPE, 30}, {CAPE2, -12}}), SMOOTH},
-      {1.00, with(R, {{PP, 360}}), BACK}}));
+  // ---- voltereta de combate: se lanza con los brazos por delante, apoya el hombro, gira hecha un ovillo,
+  // desenrolla en cuclillas y sale corriendo
+  const Vec tuck = with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 108}, {LKN, 128}, {RTP, 96}, {RKN, 118}, {CP, 52}, {HP, 44}, {ASP, 64}, {BSP, 52}, {AEL, 104}, {BEL, 100}, {ASA, -2}, {BSA, -2}, {GND, 1}, {IP, 172}, {SQ, -0.10}, {SBK, 1}});
+  out.push_back(keyed(rig, "roll", 12, 18, false, {
+      {0.000, with(low, {{HY, -0.26}, {PP, 14}, {CP, 24}, {ASP, 78}, {BSP, 70}, {AEL, 16}, {BEL, 20}, {LZ, 0.20}, {RZ, -0.30}, {SBK, 1}}), LIN},
+      {0.091, with(low, {{HY, -0.20}, {PP, 52}, {CP, 30}, {HP, -14}, {ASP, 152}, {BSP, 142}, {AEL, 6}, {BEL, 8}, {LZ, -0.34}, {RZ, -0.56}, {GND, 0.55}, {SQ, 0.10}, {SBK, 1}}), LIN},
+      {0.182, with(tuck, {{PP, 96}, {CP, 30}, {HP, 14}, {ASP, 138}, {BSP, 126}, {AEL, 30}, {BEL, 34}, {LTP, 22}, {LKN, 40}, {RTP, 62}, {RKN, 72}}), LIN},
+      {0.273, with(tuck, {{PP, 138}, {CP, 44}, {HP, 52}, {ASP, 92}, {BSP, 62}, {AEL, 60}, {LTP, 54}, {LKN, 62}, {RTP, 76}, {RKN, 92}}), LIN},
+      {0.364, with(tuck, {{PP, 178}, {LTP, 76}, {LKN, 80}, {RTP, 96}, {RKN, 104}}), LIN},
+      {0.455, with(tuck, {{PP, 222}}), LIN},
+      {0.545, with(tuck, {{PP, 266}}), LIN},
+      {0.636, with(tuck, {{PP, 310}}), LIN},
+      {0.727, with(low, {{PP, 352}, {HY, -0.46}, {CP, 40}, {HP, -6}, {ASP, 56}, {BSP, 40}, {ASA, 30}, {LZ, 0.30}, {RZ, -0.04}, {GND, 0.35}, {SQ, -0.12}, {SBK, 1}}), LIN},
+      {0.818, with(low, {{PP, 360}, {HY, -0.40}, {CP, 30}, {ASP, 30}, {BSP, 16}, {ASA, 24}, {LZ, 0.34}, {RZ, -0.22}, {SQ, -0.06}, {SBK, 1}}), OUT},
+      {0.909, with(low, {{PP, 360}, {HY, -0.20}, {CP, 18}, {ASP, -24}, {BSP, 34}, {LZ, 0.30}, {RZ, -0.34}}), SMOOTH},
+      {1.000, with(R, {{PP, 360}, {CP, 10}, {ASP, -18}, {BSP, 20}, {AEL, 60}, {BEL, 60}, {LZ, 0.22}, {RZ, -0.22}}), SMOOTH}}));
   out.back().root_motion.clear();
-  for (int f = 0; f < 10; f++) out.back().root_motion.push_back({0.0, py_round_digits(2.2 * curve(SMOOTH, f / 9.0), 3)});
+  {
+    static const double fw[12] = {0.0, 0.22, 0.50, 0.82, 1.14, 1.46, 1.78, 2.08, 2.34, 2.50, 2.63, 2.75};
+    for (int f = 0; f < 12; f++) out.back().root_motion.push_back({0.0, fw[f]});
+  }
 
   // ---- trepar a una terraza de 1 m (el juego desplaza al personaje con root_motion)
   out.push_back(keyed(rig, "climb_ledge", 10, 10, false, {
-      {0.00, with(R, {{HY, -0.16}, {CP, 8}, {HP, -18}, {ASP, 115}, {BSP, 110}, {AEL, 18}, {BEL, 20}, {IP, 150}}), LIN},
-      {0.12, with(R, {{HY, -0.32}, {CP, 16}, {HP, -16}, {ASP, 95}, {BSP, 92}, {AEL, 30}, {BEL, 32}, {IP, 150}}), SMOOTH},
-      {0.30, with(R, {{LAIR, 1}, {RAIR, 1}, {LKN, 35}, {RKN, 55}, {CP, 14}, {HP, -8}, {ASP, 62}, {BSP, 60}, {AEL, 78}, {BEL, 80}, {CAPE, -4}, {SQ, 0.08}, {IP, 150}}), OUT},
-      {0.48, with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 10}, {LKN, 45}, {RTP, 70}, {RKN, 100}, {CP, 30}, {ASP, 18}, {BSP, 16}, {AEL, 62}, {BEL, 62}, {CAPE, 10}, {IP, 140}}), SMOOTH},
-      {0.64, with(R, {{LAIR, 1}, {LTP, -5}, {LKN, 30}, {RAIR, 1}, {RTP, 108}, {RKN, 115}, {CP, 44}, {HP, -4}, {ASP, 8}, {BSP, 6}, {AEL, 20}, {BEL, 22}, {CAPE, 20}, {IP, 130}}), SMOOTH},
-      {0.80, with(low, {{HY, -0.40}, {CP, 34}, {LZ, 0.0}, {RZ, 0.16}, {CAPE, 14}}), SMOOTH},
+      {0.00, with(R, {{SBK, 1}, {HY, -0.16}, {CP, 8}, {HP, -18}, {ASP, 115}, {BSP, 110}, {AEL, 18}, {BEL, 20}, {IP, 150}}), LIN},
+      {0.12, with(R, {{SBK, 1}, {HY, -0.32}, {CP, 16}, {HP, -16}, {ASP, 95}, {BSP, 92}, {AEL, 30}, {BEL, 32}, {IP, 150}}), SMOOTH},
+      {0.30, with(R, {{SBK, 1}, {LAIR, 1}, {RAIR, 1}, {LKN, 35}, {RKN, 55}, {CP, 14}, {HP, -8}, {ASP, 62}, {BSP, 60}, {AEL, 78}, {BEL, 80}, {CAPE, -4}, {SQ, 0.08}, {IP, 150}}), OUT},
+      {0.48, with(R, {{SBK, 1}, {LAIR, 1}, {RAIR, 1}, {LTP, 10}, {LKN, 45}, {RTP, 70}, {RKN, 100}, {CP, 30}, {ASP, 18}, {BSP, 16}, {AEL, 62}, {BEL, 62}, {CAPE, 10}, {IP, 140}}), SMOOTH},
+      {0.64, with(R, {{SBK, 1}, {LAIR, 1}, {LTP, -5}, {LKN, 30}, {RAIR, 1}, {RTP, 108}, {RKN, 115}, {CP, 44}, {HP, -4}, {ASP, 8}, {BSP, 6}, {AEL, 20}, {BEL, 22}, {CAPE, 20}, {IP, 130}}), SMOOTH},
+      {0.80, with(low, {{SBK, 1}, {HY, -0.40}, {CP, 34}, {LZ, 0.0}, {RZ, 0.16}, {CAPE, 14}}), SMOOTH},
       {1.00, R, BACK}}));
   {
     static const double up[10] = {0, 0, 0.08, 0.30, 0.55, 0.78, 0.94, 1, 1, 1};
@@ -408,21 +554,21 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
       {0.750, follow2, OUT}, {0.875, with(follow2, {{CY, -30}, {HY, -0.17}, {CAPE, 8}, {CAPE2, 6}}), SMOOTH}, {1.000, guard, SMOOTH}}));
   out.back().smear = {4};
   out.back().events.push_back({4, "hit", ""});
-  const Vec over = with(guard, {{CP, -20}, {HY, -0.02}, {HZ, -0.06}, {BSP, 164}, {ASP, 152}, {BSA, 10}, {ASA, 2}, {ASY, 20}, {BSY, 6}, {BEL, 36}, {AEL, 46}, {IP, -28}, {HP, -10}, {CY, -6}, {CAPE, -6}, {CAPE2, -10}, {SQ, 0.11}});
-  const Vec smash = with(guard, {{CP, 48}, {HY, -0.42}, {HZ, 0.16}, {LZ, 0.48}, {RZ, -0.30}, {BSP, 54}, {ASP, 50}, {BSY, 22}, {ASY, 30}, {ASA, 0}, {BSA, 0}, {BEL, 8}, {AEL, 24}, {IP, 120}, {IY, -58}, {HP, 8}, {CY, 6}, {CAPE, 28}, {CAPE2, -6}, {TAIL, 36}, {SQ, -0.13}});
+  const Vec over = with(guard, {{SBK, 1}, {CP, -20}, {HY, -0.02}, {HZ, -0.06}, {BSP, 164}, {ASP, 152}, {BSA, 10}, {ASA, 2}, {ASY, 20}, {BSY, 6}, {BEL, 36}, {AEL, 46}, {IP, -28}, {HP, -10}, {CY, -6}, {CAPE, -6}, {CAPE2, -10}, {SQ, 0.11}});
+  const Vec smash = with(guard, {{SBK, 1}, {CP, 48}, {HY, -0.42}, {HZ, 0.16}, {LZ, 0.48}, {RZ, -0.30}, {BSP, 54}, {ASP, 50}, {BSY, 22}, {ASY, 30}, {ASA, 0}, {BSA, 0}, {BEL, 8}, {AEL, 24}, {IP, 120}, {IY, -58}, {HP, 8}, {CY, 6}, {CAPE, 28}, {CAPE2, -6}, {TAIL, 36}, {SQ, -0.13}});
   out.push_back(keyed(rig, "attack_heavy", 12, 15, false, {
-      {0.000, guard, LIN}, {0.091, with(guard, {{HY, -0.28}, {CP, 30}, {BSP, 16}, {ASP, 20}, {BSY, 25}, {ASY, 25}, {SQ, -0.08}, {IP, 110}}), SMOOTH},
-      {0.182, with(guard, {{HY, -0.14}, {CP, 0}, {BSP, 100}, {ASP, 92}, {BEL, 60}, {AEL, 66}, {IP, 20}}), IN},
+      {0.000, with(guard, {{SBK, 1}}), LIN}, {0.091, with(guard, {{SBK, 1}, {HY, -0.28}, {CP, 30}, {BSP, 16}, {ASP, 20}, {BSY, 25}, {ASY, 25}, {SQ, -0.08}, {IP, 110}}), SMOOTH},
+      {0.182, with(guard, {{SBK, 1}, {HY, -0.14}, {CP, 0}, {BSP, 100}, {ASP, 92}, {BEL, 60}, {AEL, 66}, {IP, 20}}), IN},
       {0.273, over, OUT}, {0.364, with(over, {{BSP, 170}, {IP, -52}, {CP, -26}}), OUT}, {0.455, with(over, {{BSP, 172}, {IP, -60}, {CP, -27}, {HY, -0.04}}), LIN},
       {0.545, smash, IN}, {0.636, with(smash, {{HY, -0.46}, {CP, 52}, {IP, 128}, {CAPE, 16}, {CAPE2, 30}, {TAIL, -18}}), OUT},
       {0.727, with(smash, {{HY, -0.43}, {IP, 126}, {CAPE, 8}, {CAPE2, 14}, {TAIL, 6}, {SQ, -0.08}}), LIN},
       {0.818, with(smash, {{HY, -0.34}, {CP, 34}, {CAPE, 6}, {SQ, -0.03}}), SMOOTH},
-      {0.909, with(guard, {{HY, -0.16}, {CP, 18}, {BSP, 40}, {IP, 78}}), SMOOTH}, {1.000, guard, SMOOTH}}));
+      {0.909, with(guard, {{SBK, 1}, {HY, -0.16}, {CP, 18}, {BSP, 40}, {IP, 78}}), SMOOTH}, {1.000, with(guard, {{SBK, 1}}), SMOOTH}}));
   out.back().smear = {6};
   out.back().events.push_back({6, "hit", ""});
 
   // ---- bloqueo con escudo
-  const Vec shield = with(guard, {{HY, -0.18}, {CP, 16}, {CY, -14}, {HP, -4}, {ASP, 62}, {ASA, 2}, {ASY, 30}, {AEL, 72}, {SP2, 2}, {SY2, -6}, {BSP, -8}, {BSA, 22}, {BEL, 70}, {IP, lg ? 30.0 : 105.0}, {LZ, 0.24}, {RZ, -0.24}});
+  const Vec shield = with(guard, {{HY, -0.18}, {CP, 16}, {CY, -14}, {HP, -4}, {ASP, 62}, {ASA, 2}, {ASY, 30}, {AEL, 72}, {SP2, 2}, {SY2, 12}, {BSP, -8}, {BSA, 22}, {BEL, 70}, {IP, lg ? 30.0 : 105.0}, {LZ, 0.24}, {RZ, -0.24}});
   out.push_back(make_clip(rig, "block", 4, 6, true, [shield](double u) {
     Vec v = shield;
     const double br = 0.5 - 0.5 * std::cos(2 * kPi * u);
@@ -437,7 +583,7 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
   }));
 
   // ---- herramientas: pico (de arriba abajo), hacha (lateral), genérica
-  const Vec stance = with(R, {{HY, -0.12}, {LZ, 0.22}, {RZ, -0.18}, {CP, 10}});
+  const Vec stance = with(R, {{SBK, 1}, {HY, -0.12}, {LZ, 0.22}, {RZ, -0.18}, {CP, 10}});
   const Vec pick_up_ = with(stance, {{CP, -16}, {HY, -0.02}, {HZ, -0.05}, {BSP, 150}, {ASP, 140}, {BSY, 6}, {ASY, 24}, {BSA, 16}, {BEL, 46}, {AEL, 55}, {IP, -22}, {HP, -8}, {SQ, 0.09}, {CAPE, -4}, {CAPE2, -10}});
   const Vec pick_dn = with(stance, {{CP, 44}, {HY, -0.36}, {HZ, 0.10}, {LZ, 0.32}, {BSP, 52}, {ASP, 46}, {BSY, 18}, {ASY, 34}, {BEL, 12}, {AEL, 28}, {IP, 132}, {HP, 6}, {SQ, -0.10}, {CAPE, 34}, {CAPE2, -8}, {TAIL, 24}});
   const Vec pick_mid = with(stance, {{CP, 12}, {BSP, 76}, {ASP, 68}, {BEL, 46}, {AEL, 56}, {BSY, 14}, {ASY, 30}, {IP, 64}});
@@ -468,6 +614,8 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
       {0.000, with(tool_dn, {{BSP, 56}, {IP, 70}, {BEL, 50}}), LIN}, {0.375, tool_up, OUT}, {0.500, with(tool_up, {{IP, -28}}), LIN},
       {0.625, tool_dn, IN}, {0.750, with(tool_dn, {{IP, 98}, {BEL, 34}, {CP, 20}}), OUT}, {1.000, with(tool_dn, {{BSP, 56}, {IP, 70}, {BEL, 50}}), SMOOTH}}));
   out.back().events.push_back({5, "hit", ""});
+
+  for (Clip& c : out) simulate_cape(rig, c);
 }
 
 }  // namespace pm

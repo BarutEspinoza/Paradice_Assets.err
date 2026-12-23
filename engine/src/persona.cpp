@@ -745,8 +745,10 @@ Json persona_sample(PCG32& rng) {
 // ------------------------------------------------------------------ equipamiento
 namespace {
 // armas y herramientas en el espacio del hueso de objeto: origen = puño, +y = mango/hoja, +z = filo
-void add_main_item(Builder& B, const std::string& id, const std::string& tier) {
+void add_main_item(Builder& B, const std::string& id, const std::string& tier, const std::string& hand_mat) {
   const std::string hb = "item_r";
+  // puño cerrado alrededor del mango: el mango sale por arriba y por abajo, los dedos pasan por delante
+  B.ell("eq_fist", hb, 0, -0.004, 0.004, 0.048, 0.046, 0.054, hand_mat);
   B.mat("eq_metal", "metal");
   B.mats.set("eq_metal", persona_material_ramp(tier));
   B.mats.set("eq_wood", persona_material_ramp("wood"));
@@ -806,12 +808,21 @@ void add_main_item(Builder& B, const std::string& id, const std::string& tier) {
   }
 }
 // escudos en el espacio del hueso de la mano izquierda: +z = cara exterior
-void add_off_item(Builder& B, const std::string& id, const std::string& tier, const std::string& paint) {
+void add_off_item(Builder& B, const std::string& id, const std::string& tier, const std::string& paint, const std::string& hand_mat,
+                  double FA, double hand_c) {
   const std::string hb = "item_l";
+  // correa en el antebrazo, asa interior y puño que la agarra
+  B.mat("eq_strap", "c_leather");
+  B.taper("eq_strap", "forearm_l", 0, -FA * 0.52, 0, 0, -FA * 0.70, 0, 0.042, 0.042, "eq_strap");
+  B.taper("eq_handle_l", "forearm_l", 0, -FA - hand_c, -0.075, 0, -FA - hand_c, 0.075, 0.018, 0.018, "eq_strap");
+  B.ell("eq_fist_l", "forearm_l", 0, -FA - hand_c, 0.004, 0.044, 0.050, 0.048, hand_mat);
   B.mat("eq_metal2", "metal");
   B.mats.set("eq_metal2", persona_material_ramp(tier));
   B.mats.set("eq_wood2", persona_material_ramp("wood"));
-  B.mat("eq_paint", paint);
+  {   // cara pintada con luminosidad suficiente para distinguirse de la armadura y la ropa
+    const Json ramp = ramp_json(paint);
+    B.mats.set("eq_paint", ramp.is_array() ? with_value(ramp, std::max(0.48, value_of(ramp))) : ramp);
+  }
   B.mat("eq_emblem", "gold");
   // remaches claros en el borde y brillo del emblema (anclados al escudo: no parpadean)
   auto stud = [&](double x, double y, double z) { B.det(hb, x, y, z, 0, 0, 1, {"eq_metal2", "eq_emblem"}, {{0, 0, 2}}); };
@@ -824,9 +835,9 @@ void add_off_item(Builder& B, const std::string& id, const std::string& tier, co
     stud(-0.03, 0.055, 0.185);
   } else if (id == "shield_heater") {
     B.box("eq_rim", hb, 0, 0.106, 0.065, 0.225, 0.157, 0.028, 0.021, "eq_metal2");
-    B.taper("eq_rim", hb, 0, 0, 0.059, 0, -0.310, 0.059, 0.205, 0.018, "eq_metal2");
+    B.frus("eq_rim", hb, 0, 0.0, 0.065, 0, -0.310, 0.065, 0.225, 0.030, 0.13, "eq_metal2");
     B.box("eq_face", hb, 0, 0.100, 0.092, 0.180, 0.118, 0.019, 0.014, "eq_paint");
-    B.taper("eq_face", hb, 0, 0, 0.082, 0, -0.230, 0.082, 0.150, 0.010, "eq_paint");
+    B.frus("eq_face", hb, 0, 0.005, 0.092, 0, -0.250, 0.092, 0.180, 0.018, 0.11, "eq_paint");
     B.box("eq_cross", hb, 0, 0.030, 0.118, 0.040, 0.170, 0.010, 0.006, "eq_emblem");
     B.box("eq_cross", hb, 0, 0.100, 0.118, 0.140, 0.040, 0.010, 0.006, "eq_emblem");
     for (int sg : {1, -1}) stud(sg * 0.19, 0.22, 0.10);
@@ -1077,7 +1088,12 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
     cape_len = O.cloak == "short" ? (sy - hip_y) * 1.05 : (sy - (hip_y - L1 * 0.85));
     B.bone("cape", "spine", 0, sy - waist_y + 0.015, -(ch_hz * 0.85), 6.0, 0, 0);
   }
-  if (full) B.bone("cape2", "cape", 0, -(has_cape ? cape_len : sy - hip_y) * 0.50, -0.026);
+  if (full) {   // capa en 4 tramos articulados (la simulación de persona_moves los mueve)
+    const double seg = (has_cape ? cape_len : sy - hip_y) * 0.25;
+    B.bone("cape2", "cape", 0, -seg, -0.008);
+    B.bone("cape3", "cape2", 0, -seg, -0.006);
+    B.bone("cape4", "cape3", 0, -seg, -0.004);
+  }
   if (hair_tail) B.bone("hairtail", "head", 0, Cy + 0.1 * ry, -rz * 0.8, 8.0, 0, 0);
 
   // ---- piernas
@@ -1266,10 +1282,28 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
   if (has_cape) {
     B.mat("cloak", O.c_cloak);
     const double cw = sh_x + 0.05;
-    if (full) {   // capa con vuelo: estrecha en los hombros, ancha y con pliegues abajo
-      B.frus("cape", "cape", 0, 0.0, -0.012, 0, -cape_len * 0.55, -0.030, cw * 0.78, cw * 0.98, 0.16, "cloak");
-      B.frus("cape_low", "cape2", 0, -cape_len * 0.02, -0.004, 0, -cape_len * 0.50, -0.014, cw * 0.98, cw * 1.12, 0.14, "cloak");
-      for (int i = -1; i <= 1; i++) B.ell("cape_fold", "cape2", i * cw * 0.66, -cape_len * 0.46, -0.014, cw * 0.36, 0.055, 0.045, "cloak");
+    if (full) {   // capa con vuelo: 4 tramos que se ensanchan, con pliegues y surcos en sombra
+      {
+        const Json base = ramp_json(O.c_cloak);
+        B.mats.set("cloak_fold", base.is_array() ? with_value(base, value_of(base) * 0.66) : base);
+      }
+      const double seg = cape_len * 0.25;
+      const char* bn[4] = {"cape", "cape2", "cape3", "cape4"};
+      for (int k = 0; k < 4; k++) {
+        const double w0 = cw * (0.80 + 0.105 * k), w1 = cw * (0.80 + 0.105 * (k + 1));
+        B.frus(bn[k], bn[k], 0, 0.012, -0.012, 0, -seg * 1.05, -0.014, w0, w1, 0.12, "cloak");
+        for (int i = -1; i <= 1; i++)   // lomos del pliegue
+          B.taper("cape_rib", bn[k], i * w0 * 0.62, 0.0, -0.022, i * w1 * 0.66, -seg, -0.024, 0.014 + 0.003 * k, 0.017 + 0.003 * k, "cloak");
+        for (int sg : {1, -1})          // surcos
+          B.taper("cape_groove", bn[k], sg * w0 * 0.32, 0.0, -0.034, sg * w1 * 0.34, -seg, -0.036, 0.015 + 0.003 * k, 0.018 + 0.003 * k, "cloak_fold");
+      }
+      for (int i = -2; i <= 2; i++)   // bajo ondulado
+        B.ell("cape_hem", "cape4", i * cw * 0.5, -seg - (i % 2 == 0 ? 0.018 : -0.004), -0.018, cw * 0.27, 0.035, 0.028, i % 2 == 0 ? "cloak" : "cloak_fold");
+      // la capa cae sobre los hombros y cierra con un cuello
+      for (int sg : {1, -1}) {
+        B.ell("cape_drape", "spine", sg * sh_x * 0.78, Ys(sy - 0.004), -0.028, 0.070, 0.036, ch_hz * 0.80, "cloak");
+        B.taper("cape_collar", "spine", sg * sh_x * 0.70, Ys(sy + 0.012), -0.015, 0, Ys(sy + 0.042), -ch_hz * 0.80, 0.022, 0.030, "cloak_fold");
+      }
     } else {
       B.box("cape", "cape", 0, -cape_len * 0.5, -0.012, cw, cape_len * 0.5, 0.013, 0.010, "cloak");
     }
@@ -1337,8 +1371,9 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
   }
 
   if (full) {
-    if (!eq->main_hand.empty()) add_main_item(B, eq->main_hand, eq->material);
-    if (!eq->off_hand.empty()) add_off_item(B, eq->off_hand, eq->material, (O.c_top == "c_grey" || O.c_top == "c_charcoal" || O.c_top == "c_white") ? std::string("c_crimson") : O.c_top);
+    if (!eq->main_hand.empty()) add_main_item(B, eq->main_hand, eq->material, O.gloves ? "gloves" : "skin");
+    if (!eq->off_hand.empty()) add_off_item(B, eq->off_hand, eq->material, (O.c_top == "c_grey" || O.c_top == "c_charcoal" || O.c_top == "c_white") ? std::string("c_crimson") : O.c_top,
+                                               O.gloves ? "gloves" : "skin", FA, hand_c);
     if (!eq->body.empty()) {   // armaduras sobre la ropa
       const double a = (layered ? infl : 0.0) + 0.016;
       const std::string& k2 = eq->body;
@@ -1723,7 +1758,7 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
       for (int sg : {1, -1})
         B.det("spine", sg * ch_hw * 0.50, Ys(cy_ + 0.14), z_ch + 0.01, 0, 0, 1, {"apron"}, {{0, 0, 3}}, "gold");
     }
-    if (has_cape) {
+    if (has_cape && !full) {
       for (int sg : {1, -1})
         B.det("cape", sg * (sh_x + 0.05) * 0.45, -cape_len * 0.25, -0.035, 0, 0, -1, {"cloak"},
               {{0, 0, -1}, {0, 1, -1}, {0, 2, -1}, {0, 3, -1}, {sg, 4, -1}, {sg, 5, -1}, {sg, 6, -1}, {sg, 7, -1}, {sg, 8, -1}, {-sg, 2, 1}, {-sg, 3, 1}, {0, 4, 1}, {0, 5, 1}, {0, 6, 1}});
