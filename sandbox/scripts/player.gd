@@ -16,6 +16,10 @@ var hp: float = 100.0
 var stamina: float = 100.0        # aguante (replicado y guardado)
 var exhausted := false            # al llegar a 0: sin esprintar ni rodar hasta recuperarse un poco
 var stamina_regen_mult := 1.0     # gancho para el hambre (< 1 recupera mas despacio)
+var food: float = 100.0           # comida 0-100 (replicada y guardada); poca comida: no se recupera aguante
+var _hp_seen := -1.0
+var _heal_t := 0.0
+var _starve_t := 0.0
 var _rest_t := 10.0               # s sin gastar aguante
 # animacion y equipo (replicados)
 var anim: String = "idle"
@@ -71,7 +75,6 @@ const LIGHT_FALL := 20.0
 const KNOCK_SPEED := 3.5
 const KNOCK_TIME := 0.14
 const WADE_PX := 7.0              # filas sumergidas al vadear
-const FOOD := {"bayas": {"hp": 8.0, "stamina": 5.0}}
 const DRINK_STAMINA := 30.0
 
 var info: Dictionary = {}
@@ -118,6 +121,7 @@ static func make(data: Dictionary, p_world: World) -> Player:
 	p.st.hp = p.hp
 	p.stamina = data.get("stamina", STAMINA_MAX)
 	p.exhausted = p.stamina <= 0.0
+	p.food = data.get("food", 100.0)
 	p.loadout = data.get("loadout", "")
 	p.dx = p.px
 	p.dz = p.pz
@@ -129,7 +133,7 @@ static func make(data: Dictionary, p_world: World) -> Player:
 	var sync := MultiplayerSynchronizer.new()
 	sync.name = "Sync"
 	var cfg := SceneReplicationConfig.new()
-	for prop in ["px", "pz", "py", "facing", "moving", "hp", "stamina", "anim", "anim_seq", "anim_speed", "anim_start", "loadout"]:
+	for prop in ["px", "pz", "py", "facing", "moving", "hp", "stamina", "food", "anim", "anim_seq", "anim_speed", "anim_start", "loadout"]:
 		var path := NodePath(".:" + prop)
 		cfg.add_property(path)
 		cfg.property_set_spawn(path, true)
@@ -385,10 +389,34 @@ func _event_time_of(n: String, event: String) -> float:
 
 ## El servidor confirma que habia comida: aqui se aplica su efecto.
 func apply_food(item: String) -> void:
-	var f: Dictionary = FOOD.get(item, {})
-	hp = minf(100.0, hp + float(f.get("hp", 0.0)))
+	var f: Dictionary = Economy.food_of(item)
+	food = minf(float(Economy.data["hambre"]["max"]), food + float(f.get("hambre", 0.0)))
+	hp = minf(100.0, hp + float(f.get("salud", 0.0)))
 	st.hp = hp
-	stamina = minf(STAMINA_MAX, stamina + float(f.get("stamina", 0.0)))
+	if randf() < float(f.get("riesgo", 0.0)):
+		take_damage(float(f["dano"]))
+
+## Hambre suave: baja con el tiempo; con poca no se recupera aguante, con bastante vuelve la salud. Nunca mata.
+func tick_food(delta: float) -> void:
+	var h: Dictionary = Economy.data["hambre"]
+	food = maxf(0.0, food - float(h["por_min"]) / 60.0 * delta)
+	stamina_regen_mult = 0.0 if food < float(h["sin_aguante_bajo"]) else 1.0
+	if st.hp != _hp_seen:
+		_heal_t = 0.0
+	if food > float(h["salud_sobre"]) and st.hp > 0.0 and st.hp < 100.0:
+		_heal_t += delta
+		if _heal_t >= float(h["salud_cada_s"]):
+			_heal_t = 0.0
+			st.hp = minf(100.0, st.hp + 1.0)
+			hp = st.hp
+	_hp_seen = st.hp
+	if food > 0.0 or action == "death":
+		_starve_t = 0.0
+		return
+	_starve_t += delta
+	if _starve_t >= float(h["inanicion_cada_s"]):
+		_starve_t -= float(h["inanicion_cada_s"])
+		take_damage(float(h["inanicion_dano"]))
 
 ## Daño de cualquier origen. `from`: posicion (x, z) del atacante, Vector2.INF si no lo hay (caidas).
 func take_damage(amount: float, from: Vector2 = Vector2.INF, lower_hp: bool = true) -> void:
@@ -564,6 +592,8 @@ func _physics_process(delta: float) -> void:
 	_roll_wait = maxf(0.0, _roll_wait - delta)
 	if world.building != null and not st.floor_fn.is_valid():
 		st.floor_fn = world.building.floor_h
+	if input_enabled:
+		tick_food(delta)
 	if not swimming:
 		_regen(delta)
 	var dead := action == "death"
@@ -790,6 +820,7 @@ func respawn(x: float, z: float) -> void:
 	st.hp = 100.0
 	hp = 100.0
 	stamina = STAMINA_MAX
+	food = maxf(food, 50.0)
 	exhausted = false
 	action = ""
 	anim = "idle"

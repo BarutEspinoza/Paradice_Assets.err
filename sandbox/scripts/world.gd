@@ -18,31 +18,33 @@ const DROP_DELAY := 0.45       # s que se ve en el suelo antes de poder recogerl
 const MAX_DROPS := 500
 const REGROW_MARGIN := 0.6     # los recursos no vuelven a crecer junto a construcciones
 const PLAYER_MARGIN := 1.5     # ni junto a jugadores
-const DROP_ICONS := {"madera": ["mat_log_oak", 0.55], "piedra": ["mat_stone_rock", 1.8], "metal": ["mat_ingot_iron", 1.8]}
+const DROP_ICONS := {"tronco": ["mat_log_oak", 0.55], "piedra": ["mat_stone_rock", 1.8], "lingote_hierro": ["mat_ingot_iron", 1.8]}
 
-const ITEM_NAMES := {"madera": "Madera", "piedra": "Piedra", "bayas": "Bayas", "metal": "Metal", "hacha": "Hacha", "pico": "Pico"}
+## Lo que se puede recoger. Cantidades y probabilidades en data/economia.json ("recursos").
 const HARV := {
-	"tree": {"item": "madera", "n": [4, 6], "tool": "hacha", "need": false, "regrow": 240.0, "label": "árbol"},
-	"rock": {"item": "piedra", "n": [2, 4], "tool": "pico", "need": false, "regrow": 300.0, "label": "roca"},
-	"bush": {"item": "bayas", "n": [2, 4], "tool": "", "need": false, "regrow": 120.0, "label": "arbusto"},
-	"ore": {"item": "metal", "n": [1, 3], "tool": "pico", "need": true, "regrow": 420.0, "label": "mena"},
-	"pebble": {"item": "piedra", "n": [1, 1], "tool": "", "need": false, "regrow": 300.0, "label": "piedra suelta"},
-	"twig": {"item": "madera", "n": [1, 2], "tool": "", "need": false, "regrow": 180.0, "label": "ramas secas"},
+	"tree": {"tool": "hacha", "regrow": 240.0, "label": "árbol"},
+	"rock": {"tool": "pico", "regrow": 300.0, "label": "roca"},
+	"bush": {"tool": "", "regrow": 120.0, "label": "arbusto"},
+	"ore": {"tool": "pico", "regrow": 420.0, "label": "mena"},
+	"pebble": {"tool": "", "regrow": 300.0, "label": "piedra suelta"},
+	"twig": {"tool": "", "regrow": 180.0, "label": "ramas secas"},
+	"flower": {"tool": "", "regrow": 120.0, "label": "hierbas"},
 }
-const TOOLS := {
-	"hacha": {"cost": {"madera": 3, "piedra": 2}, "desc": "Tala árboles con muchos menos golpes"},
-	"pico": {"cost": {"madera": 3, "piedra": 3}, "desc": "Necesario para menas; pica piedra con menos golpes"},
-}
+## Lo que se coloca en el mundo desde el objeto del mismo id.
 const BUILD := {
-	"fogata": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Fogata", "sprite": "edif_fogata", "cost": {"madera": 4, "piedra": 2}, "req": "", "desc": "Punto de reaparición"},
-	"cofre": {"half": Vector2(0.45, 0.33), "solid": true, "label": "Cofre", "sprite": "edif_cofre", "cost": {"madera": 8}, "req": "", "desc": "E: guardar/sacar recursos"},
-	"banco": {"half": Vector2(0.5, 0.42), "solid": true, "label": "Banco de trabajo", "sprite": "edif_banco", "cost": {"madera": 10, "piedra": 4}, "req": "", "desc": "Desbloquea los edificios automáticos"},
-	"aserradero": {"half": Vector2(0.45, 0.45), "solid": true, "label": "Aserradero", "sprite": "edif_aserradero", "cost": {"madera": 20, "piedra": 10}, "req": "banco",
-		"prod": {"item": "madera", "rate": 0.25, "cap": 30}, "desc": "Produce madera sola"},
-	"cantera": {"half": Vector2(0.47, 0.47), "solid": true, "label": "Cantera", "sprite": "edif_cantera", "cost": {"madera": 30, "piedra": 15}, "req": "banco",
-		"prod": {"item": "piedra", "rate": 0.18, "cap": 30}, "desc": "Produce piedra sola"},
-	"huerto": {"half": Vector2(0.5, 0.5), "solid": false, "label": "Huerto", "sprite": "edif_huerto", "cost": {"madera": 15, "bayas": 5}, "req": "banco",
-		"prod": {"item": "bayas", "rate": 0.12, "cap": 30}, "desc": "Cultiva bayas"},
+	"fogata": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Fogata", "sprite": "edif_fogata"},
+	"cofre": {"half": Vector2(0.45, 0.33), "solid": true, "label": "Cofre", "sprite": "edif_cofre"},
+	"mesa_trabajo": {"half": Vector2(0.5, 0.42), "solid": true, "label": "Mesa de trabajo", "sprite": "edif_banco"},
+	"horno": {"half": Vector2(0.47, 0.42), "solid": true, "label": "Horno", "sprite": "eco_horno"},
+	"fundicion": {"half": Vector2(0.47, 0.42), "solid": true, "label": "Fundición", "sprite": "eco_fundicion"},
+	"yunque": {"half": Vector2(0.4, 0.3), "solid": true, "label": "Yunque", "sprite": "mob_anvil_smith"},
+	"telar": {"half": Vector2(0.47, 0.35), "solid": true, "label": "Telar", "sprite": "mob_loom_floor"},
+	"cocina": {"half": Vector2(0.45, 0.42), "solid": true, "label": "Cocina de leña", "sprite": "lit_campfire_pot"},
+	"curtidor": {"half": Vector2(0.4, 0.4), "solid": true, "label": "Tina de curtido", "sprite": "cnt_barrel_wood"},
+	"mesa_cantero": {"half": Vector2(0.45, 0.4), "solid": true, "label": "Mesa de cantero", "sprite": "mob_butcher_block"},
+	"aserradero": {"half": Vector2(0.45, 0.45), "solid": true, "label": "Aserradero", "sprite": "edif_aserradero", "prod": true},
+	"mina": {"half": Vector2(0.47, 0.47), "solid": true, "label": "Mina", "sprite": "edif_cantera", "prod": true},
+	"huerto": {"half": Vector2(0.5, 0.5), "solid": false, "label": "Huerto", "sprite": "edif_huerto", "prod": true},
 }
 const MAX_LEVEL := 5
 
@@ -55,6 +57,7 @@ signal consumed(item: String)     # el servidor confirmo que se comio algo
 
 var pack: PackDB
 var building: Building           # construcción por bloques
+var eco: Eco                     # inventario, fabricación, pala, producción e hitos
 var ground: Ground               # suelo orgánico (null si el pack no lo trae)
 var wg: WorldGen
 var started := false
@@ -64,7 +67,7 @@ var radius := 62500.0
 var game_time := 0.0
 var diffs: Dictionary = {}
 var inv: Dictionary = {}          # servidor: peer -> inventario
-var my_inv: Dictionary = {}       # copia local del inventario propio
+var my_inv: Dictionary = {}       # copia local del inventario propio (ver Inv)
 var names: Dictionary = {}
 var colors: Dictionary = {}
 var players_root: Node
@@ -110,6 +113,13 @@ func _ready() -> void:
 	building.name = "Building"
 	building.world = self
 	add_child(building)
+	eco = Eco.new()
+	eco.name = "Eco"
+	eco.world = self
+	add_child(eco)
+	for k in ["horno", "fundicion"]:
+		if not pack.sprites.has("eco_" + k):
+			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
 
 # ------------------------------------------------------------------ inicio / estado
 func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0, p_drops: Dictionary = {}, p_gen: int = WorldGen.GEN) -> void:
@@ -140,6 +150,9 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 
 func _clear() -> void:
 	building.clear()
+	eco.jobs.clear()
+	eco.my_job = {}
+	eco.gather_mult = 1.0
 	for cc in chunks:
 		chunks[cc]["node"].queue_free()
 	chunks.clear()
@@ -175,13 +188,21 @@ func chunk_of(t: Vector2i) -> Vector2i:
 # ------------------------------------------------------------------ guardado
 func _player_data(id: int) -> Dictionary:
 	var d: Dictionary = saved_players.get(names.get(id, "?"), {}).duplicate(true)
-	d["inv"] = inv.get(id, {}).duplicate(true)
+	var pinv: Dictionary = inv.get(id, {}).duplicate(true)
+	if eco.jobs.has(id):      # lo cobrado por la fabricación a medias vuelve al inventario
+		var cost: Dictionary = Economy.recipes[eco.jobs[id]["r"]]["ingredientes"]
+		for k in cost:
+			var left := Inv.add(pinv, k, cost[k])
+			if left > 0:
+				pinv["res"][k] = int(pinv["res"].get(k, 0)) + left
+	d["inv"] = pinv
 	var p: Node = players_root.get_node_or_null(str(id)) if players_root != null else null
 	if p != null:
 		d["x"] = p.px
 		d["z"] = p.pz
 		d["hp"] = p.hp if p.hp > 0.0 else 100.0
 		d["stamina"] = p.stamina
+		d["food"] = p.food
 		if p.loadout != "":
 			d["loadout"] = p.loadout
 	return d
@@ -190,6 +211,7 @@ func _player_data(id: int) -> Dictionary:
 func forget_peer(id: int) -> void:
 	if inv.has(id) and names.has(id):
 		saved_players[names[id]] = _player_data(id)
+	eco.jobs.erase(id)
 	inv.erase(id)
 
 ## Estado guardado de un jugador (el anfitrion lo recupera aunque cambie de nombre).
@@ -339,12 +361,17 @@ func solids_near(x: float, z: float) -> Array:
 	return res
 
 # ------------------------------------------------------------------ objetos en el suelo
-func spawn_drop(item: String, n: int, pos: Vector2) -> int:
+func spawn_drop(item: String, n: int, pos: Vector2, dur: int = -1, wait: float = 0.0) -> int:
 	while drops.size() >= MAX_DROPS:
 		_bc("cl_drop_del", [drops.keys()[0], 0])
 	var id := _next_drop
 	_next_drop += 1
-	_bc("cl_drop_add", [id, {"item": item, "n": n, "x": pos.x, "z": pos.y, "t": game_time}])
+	var d := {"item": item, "n": n, "x": pos.x, "z": pos.y, "t": game_time}
+	if dur > 0:
+		d["d"] = dur
+	if wait > 0.0:
+		d["w"] = game_time + wait
+	_bc("cl_drop_add", [id, d])
 	return id
 
 ## Reparte lo que suelta un recurso en hasta 3 montoncitos alrededor de su sitio.
@@ -365,21 +392,27 @@ func _tick_drops() -> void:
 		if age >= DROP_TTL:
 			_bc("cl_drop_del", [id, 0])
 			continue
-		if age < DROP_DELAY or players_root == null:
+		if age < DROP_DELAY or game_time < float(d.get("w", 0.0)) or players_root == null:
 			continue
 		var best := 0
 		var bd := PICK_R
 		var pos := Vector2(d["x"], d["z"])
 		for p in players_root.get_children():
-			if p.hp <= 0.0 or not inv.has(p.peer_id):
+			if p.hp <= 0.0 or not inv.has(p.peer_id) or Inv.room(inv[p.peer_id], d["item"]) <= 0:
 				continue
 			var dist := pos.distance_to(Vector2(p.px, p.pz))
 			if dist <= bd and absf(wg.ground_h(pos.x, pos.y) - p.py) < 1.6:
 				bd = dist
 				best = p.peer_id
 		if best != 0:
-			_bc("cl_drop_del", [id, best])
-			give(best, d["item"], d["n"])
+			var n := mini(int(d["n"]), Inv.room(inv[best], d["item"]))
+			if n >= int(d["n"]):
+				_bc("cl_drop_del", [id, best])
+			else:       # no cabe todo: el resto se queda en el suelo
+				var rest := d.duplicate()
+				rest["n"] = int(d["n"]) - n
+				_bc("cl_drop_add", [id, rest])
+			give(best, d["item"], n, false, int(d.get("d", -1)))
 
 func _drop_node(item: String) -> Node3D:
 	var icon: Array = DROP_ICONS.get(item, [])
@@ -387,19 +420,13 @@ func _drop_node(item: String) -> Node3D:
 		var a := _new_actor(icon[0], self)
 		a.spr.pixel_size *= float(icon[1])
 		return a
-	# sin icono en el pack: unas bayas de 8x8
-	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
-	for c in [Vector2i(2, 5), Vector2i(5, 5), Vector2i(4, 2)]:
-		for y in range(-1, 2):
-			for x in range(-1, 2):
-				img.set_pixel(c.x + x, c.y + y, Color(0.75, 0.1, 0.25))
-		img.set_pixel(c.x, c.y - 1, Color(1.0, 0.55, 0.65))
+	# sin icono en el pack: el del inventario, a media casilla
 	var s := Sprite3D.new()
-	s.texture = ImageTexture.create_from_image(img)
+	s.texture = ItemIcons.icon(item)
 	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	s.shaded = false
-	s.pixel_size = 1.0 / 20.0
+	s.pixel_size = 1.0 / 56.0
 	add_child(s)
 	return s
 
@@ -778,9 +805,10 @@ func _process(delta: float) -> void:
 	if multiplayer.is_server():
 		game_time += delta
 		_acc_prod += delta
+		eco.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
-			_tick_production(_acc_prod)
+			eco.produce(_acc_prod)
 			_acc_prod = 0.0
 		_acc_drop += delta
 		if _acc_drop >= 0.1:
@@ -868,17 +896,10 @@ func can_place(type: String, t: Vector2i) -> String:
 	return ""
 
 func has_items(peer_inv: Dictionary, cost: Dictionary) -> bool:
-	for k in cost:
-		if int(peer_inv.get(k, 0)) < int(cost[k]):
-			return false
-	return true
+	return Inv.has(peer_inv, cost)
 
 func upgrade_cost(b: Dictionary) -> Dictionary:
-	var def: Dictionary = BUILD[b["type"]]
-	var res := {}
-	for k in def["cost"]:
-		res[k] = int(ceil(float(def["cost"][k]) * 0.8 * pow(1.7, float(b["level"]))))
-	return res
+	return Eco.upgrade_cost(b)
 
 func respawn_point(id: int, pname: String = "") -> Vector2:
 	var home: Variant = building.home_point()
@@ -932,19 +953,30 @@ func _in_range(id: int, tx: int, tz: int, r: float) -> bool:
 		return false
 	return Vector2(tx + 0.5 - pp.x, tz + 0.5 - pp.y).length() <= r
 
-func give(id: int, item: String, n: int, silent: bool = false) -> void:
-	var i: Dictionary = inv.get(id, {})
-	i[item] = int(i.get(item, 0)) + n
-	inv[id] = i
-	_to(id, "cl_inv", [i])
-	if not silent and n > 0:
-		_to(id, "cl_msg", ["+%d %s" % [n, ITEM_NAMES.get(item, item)]])
+func give(id: int, item: String, n: int, silent: bool = false, dur: int = -1) -> void:
+	if not inv.has(id):
+		inv[id] = {}
+	var i: Dictionary = inv[id]
+	var left := Inv.add(i, item, n, dur)
+	Inv.auto_bag(i)
+	if left > 0:      # no cabe: al suelo, a los pies (o en reserva si no hay jugador)
+		var p: Variant = _player_pos(id)
+		if p != null:
+			spawn_drop(item, left, p, dur, 4.0)
+			_to(id, "cl_msg", ["Inventario lleno: %d %s al suelo." % [left, Economy.name_of(item).to_lower()]])
+		else:
+			i["res"][item] = int(i["res"].get(item, 0)) + left
+	send_inv(id)
+	if not silent and n - left > 0:
+		_to(id, "cl_msg", ["+%d %s" % [n - left, Economy.name_of(item)]])
+	eco.check_milestones(id)
+
+func send_inv(id: int) -> void:
+	_to(id, "cl_inv", [Inv.norm(inv[id])])
 
 func take(id: int, cost: Dictionary) -> void:
-	var i: Dictionary = inv[id]
-	for k in cost:
-		i[k] = int(i.get(k, 0)) - int(cost[k])
-	_to(id, "cl_inv", [i])
+	Inv.remove(inv[id], cost)
+	send_inv(id)
 
 # ------------------------------------------------------------------ bloques
 ## Peticiones de construcción por bloques (las atiende el nodo Building del servidor).
@@ -974,9 +1006,10 @@ func srv_join(pname: String, color_html: String) -> void:
 	names[id] = pname
 	colors[id] = Color.html(color_html)
 	if not inv.has(id):
-		inv[id] = saved_player(pname, id).get("inv", {}).duplicate(true)
+		inv[id] = Inv.from_old(saved_player(pname, id).get("inv", {}).duplicate(true))
+	Inv.norm(inv[id])
 	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops, gen])
-	_to(id, "cl_inv", [inv[id]])
+	send_inv(id)
 	building.send_home(id)
 	join_done.emit(id)
 
@@ -997,20 +1030,30 @@ func srv_harvest(tx: int, tz: int) -> void:
 	if p.is_empty() or not HARV.has(p["kind"]):
 		return
 	_last_hit[id] = now
-	var h: Dictionary = HARV[p["kind"]]
-	var pinv: Dictionary = inv.get(id, {})
-	var dmg := ToolTiers.damage(pinv, p["kind"])
+	var kind: String = p["kind"]
+	var h: Dictionary = HARV[kind]
+	var pinv: Dictionary = Inv.norm(inv.get_or_add(id, {}))
+	var dmg := ToolTiers.damage(pinv, kind)
 	if dmg <= 0:
-		_to(id, "cl_msg", ["Necesitas un %s." % ITEM_NAMES[h["tool"]].to_lower()])
+		_to(id, "cl_msg", ["Necesitas un pico de piedra o mejor."])
 		return
-	var hits := get_hits(t) + dmg
+	var table: Array = Economy.data["recursos"].get(p["id"] if kind == "ore" else kind, Economy.data["recursos"].get(kind, []))
+	var hits := get_hits(t) + ceili(dmg * eco.gather_mult)
 	var cc := chunk_of(t)
 	var d: Dictionary = _d(cc, true)
+	if h["tool"] != "":
+		var slot := Inv.best_tool(pinv, h["tool"])
+		if slot >= 0:
+			eco.wear(id, slot)
 	if hits >= ToolTiers.HP:
 		d["rm"][t] = game_time
 		d["hits"].erase(t)
 		_bc("cl_hit", [tx, tz, hits, true])
-		_scatter(h["item"], randi_range(h["n"][0], h["n"][1]), prop_pos(p))
+		for e in table:
+			if randf() < float(e["p"]):
+				var n := randi_range(int(e["min"]), int(e["max"]))
+				if n > 0:
+					_scatter(e["id"], n, prop_pos(p))
 	else:
 		d["hits"][t] = hits
 		_bc("cl_hit", [tx, tz, hits, false])
@@ -1020,7 +1063,7 @@ func srv_consume(item: String) -> void:
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
-	if not Player.FOOD.has(item) or not has_items(inv.get(id, {}), {item: 1}):
+	if Economy.food_of(item).is_empty() or not has_items(inv.get(id, {}), {item: 1}):
 		return
 	take(id, {item: 1})
 	_to(id, "cl_consumed", [item])
@@ -1029,24 +1072,7 @@ func srv_consume(item: String) -> void:
 func cl_consumed(item: String) -> void:
 	consumed.emit(item)
 
-@rpc("any_peer", "call_remote", "reliable")
-func srv_craft(item: String) -> void:
-	if not multiplayer.is_server():
-		return
-	var id := _sender()
-	if not TOOLS.has(item):
-		return
-	var pinv: Dictionary = inv.get(id, {})
-	if int(pinv.get(item, 0)) > 0:
-		_to(id, "cl_msg", ["Ya tienes %s." % ITEM_NAMES[item].to_lower()])
-		return
-	if not has_items(pinv, TOOLS[item]["cost"]):
-		_to(id, "cl_msg", ["Faltan materiales."])
-		return
-	take(id, TOOLS[item]["cost"])
-	give(id, item, 1, true)
-	_to(id, "cl_msg", ["Has fabricado: %s" % ITEM_NAMES[item]])
-
+## Coloca una estación o edificio: gasta el objeto fabricado.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_place(type: String, tx: int, tz: int) -> void:
 	if not multiplayer.is_server():
@@ -1054,7 +1080,6 @@ func srv_place(type: String, tx: int, tz: int) -> void:
 	var id := _sender()
 	if not BUILD.has(type):
 		return
-	var def: Dictionary = BUILD[type]
 	var t := Vector2i(tx, tz)
 	if not _in_range(id, tx, tz, 10.0):
 		_to(id, "cl_msg", ["Demasiado lejos."])
@@ -1063,18 +1088,16 @@ func srv_place(type: String, tx: int, tz: int) -> void:
 	if why != "":
 		_to(id, "cl_msg", [why])
 		return
-	if def["req"] != "" and count_buildings(def["req"]) == 0:
-		_to(id, "cl_msg", ["Necesitas un %s." % BUILD[def["req"]]["label"].to_lower()])
+	if not has_items(inv.get(id, {}), {type: 1}):
+		_to(id, "cl_msg", ["No tienes: %s." % BUILD[type]["label"].to_lower()])
 		return
-	if not has_items(inv.get(id, {}), def["cost"]):
-		_to(id, "cl_msg", ["Faltan materiales."])
-		return
-	take(id, def["cost"])
-	var b := {"type": type, "level": 1, "owner": id, "owner_name": names.get(id, ""), "stock": 0.0, "items": {}}
+	take(id, {type: 1})
+	var b := {"type": type, "level": 1, "owner": id, "owner_name": names.get(id, ""), "stock": 0.0, "items": {}, "buf": {}}
 	_d(chunk_of(t), true)["bld"][t] = b
 	_bc("cl_bld", [tx, tz, b])
-	_to(id, "cl_msg", ["Construido: %s" % def["label"]])
+	_to(id, "cl_msg", ["Colocado: %s" % BUILD[type]["label"]])
 
+## Mejora un edificio de producción; en una estación (o cofre vacío) la desmonta y devuelve el objeto.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_upgrade(tx: int, tz: int) -> void:
 	if not multiplayer.is_server():
@@ -1082,19 +1105,28 @@ func srv_upgrade(tx: int, tz: int) -> void:
 	var id := _sender()
 	var t := Vector2i(tx, tz)
 	var b := get_bld(t)
-	if b.is_empty() or not BUILD[b["type"]].has("prod") or not _in_range(id, tx, tz, 6.0):
+	if b.is_empty() or not _in_range(id, tx, tz, 6.0):
 		return
-	if b["level"] >= MAX_LEVEL:
-		_to(id, "cl_msg", ["Nivel máximo."])
+	var label: String = BUILD[b["type"]]["label"]
+	if not BUILD[b["type"]].has("prod"):
+		if not b.get("items", {}).is_empty():
+			_to(id, "cl_msg", ["Vacía el cofre antes de desmontarlo."])
+			return
+		_d(chunk_of(t))["bld"].erase(t)
+		_bc("cl_bld", [tx, tz, {}])
+		give(id, b["type"], 1)
 		return
 	var cost := upgrade_cost(b)
+	if cost.is_empty():
+		_to(id, "cl_msg", ["Nivel máximo."])
+		return
 	if not has_items(inv.get(id, {}), cost):
-		_to(id, "cl_msg", ["Faltan materiales para mejorar."])
+		_to(id, "cl_msg", ["Para mejorar faltan: " + Economy.ingredients_text(cost)])
 		return
 	take(id, cost)
 	b["level"] += 1
 	_bc("cl_bld", [tx, tz, b])
-	_to(id, "cl_msg", ["%s mejorado al nivel %d" % [BUILD[b["type"]]["label"], b["level"]]])
+	_to(id, "cl_msg", ["%s mejorado al nivel %d" % [label, b["level"]]])
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_interact(tx: int, tz: int) -> void:
@@ -1107,38 +1139,36 @@ func srv_interact(tx: int, tz: int) -> void:
 		return
 	var def: Dictionary = BUILD[b["type"]]
 	if def.has("prod"):
-		var n := int(b["stock"])
-		if n <= 0:
-			_to(id, "cl_msg", ["Aún no hay nada que recoger."])
-			return
-		b["stock"] = float(b["stock"]) - n
-		give(id, def["prod"]["item"], n)
-		_bc("cl_bld", [tx, tz, b])
+		eco.collect(id, t, b)
 	elif b["type"] == "cofre":
-		var pinv: Dictionary = inv[id]
-		var moved := 0
-		var chest: Dictionary = b["items"]
-		var has_res := false
-		for k in ["madera", "piedra", "bayas", "metal"]:
-			if int(pinv.get(k, 0)) > 0:
-				has_res = true
-		if has_res:
-			for k in ["madera", "piedra", "bayas", "metal"]:
-				var n2 := int(pinv.get(k, 0))
-				if n2 > 0:
-					chest[k] = int(chest.get(k, 0)) + n2
-					pinv[k] = 0
-					moved += n2
-			_to(id, "cl_inv", [pinv])
-			_to(id, "cl_msg", ["Guardado en el cofre: %d" % moved])
-		else:
-			for k in chest:
-				pinv[k] = int(pinv.get(k, 0)) + int(chest[k])
-				moved += int(chest[k])
-			b["items"] = {}
-			_to(id, "cl_inv", [pinv])
-			_to(id, "cl_msg", ["Sacado del cofre: %d" % moved])
-		_bc("cl_bld", [tx, tz, b])
+		_use_chest(id, t, b)
+
+## Guarda los materiales de los huecos (no la barra rápida, ni herramientas); si no hay, los saca.
+func _use_chest(id: int, t: Vector2i, b: Dictionary) -> void:
+	var pinv: Dictionary = Inv.norm(inv.get_or_add(id, {}))
+	var chest: Dictionary = b["items"]
+	var moved := 0
+	for i in range(Inv.HOTBAR, pinv["s"].size()):
+		var sl: Variant = pinv["s"][i]
+		if sl != null and Economy.stack_of(sl["id"]) > 1:
+			chest[sl["id"]] = int(chest.get(sl["id"], 0)) + int(sl["n"])
+			moved += int(sl["n"])
+			pinv["s"][i] = null
+	if moved > 0:
+		Inv.refill(pinv)
+		send_inv(id)
+		_to(id, "cl_msg", ["Guardado en el cofre: %d" % moved])
+	else:
+		for k in chest.keys():
+			var n := mini(int(chest[k]), Inv.room(pinv, k))
+			if n > 0:
+				give(id, k, n, true)
+				chest[k] = int(chest[k]) - n
+				moved += n
+				if chest[k] <= 0:
+					chest.erase(k)
+		_to(id, "cl_msg", ["Sacado del cofre: %d" % moved])
+	_bc("cl_bld", [t.x, t.y, b])
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_set_radius(r: float) -> void:
@@ -1146,24 +1176,13 @@ func srv_set_radius(r: float) -> void:
 		return
 	_bc("cl_radius", [r])
 
-func _tick_production(dt: float) -> void:
-	for e in all_buildings():
-		var b: Dictionary = e[1]
-		var def: Dictionary = BUILD.get(b["type"], {})
-		if not def.has("prod"):
-			continue
-		var cap := float(def["prod"]["cap"]) * int(b["level"])
-		var before := int(b["stock"])
-		b["stock"] = minf(cap, float(b["stock"]) + float(def["prod"]["rate"]) * int(b["level"]) * dt)
-		if int(b["stock"]) != before:
-			_bc("cl_bld", [e[0].x, e[0].y, b])
-
 func _tick_regrow() -> void:
 	for cc in diffs.keys():
 		var rm: Dictionary = diffs[cc]["rm"]
 		for t in rm.keys():
 			var p := prop_info(t)
-			if not p.is_empty() and (not WorldGen.respawns(p) or _regrow_blocked(p)):
+			# solo los mundos nuevos (gen 2) dejan sin volver árboles, rocas grandes y vetas
+			if not p.is_empty() and ((gen >= 2 and not WorldGen.respawns(p)) or _regrow_blocked(p)):
 				continue
 			var rg: float = 240.0
 			if not p.is_empty() and HARV.has(p["kind"]):
@@ -1231,6 +1250,9 @@ func cl_bld(tx: int, tz: int, b: Dictionary) -> void:
 		_spawn_bld(e, t, b)
 	if not b.is_empty():
 		_hide_covered(t)
+	elif not e.is_empty() and e["blds"].has(t):
+		e["blds"][t].queue_free()
+		e["blds"].erase(t)
 	buildings_changed.emit()
 
 ## Quita de la vista lo que quede debajo de una construccion nueva.

@@ -2,30 +2,25 @@
 class_name ToolTiers
 extends RefCounted
 ## Golpes necesarios para romper cada recurso según el nivel de la herramienta (0 = imposible).
-## Para añadir herramientas de madera, piedra o metal basta con registrarlas en TOOLS.
+## Los números están en data/economia.json ("golpes" y "herramientas").
 
 const HP := 1000      # puntos de vida de un recurso; cada golpe quita ceil(HP / golpes)
-const TIERS := ["mano", "madera", "piedra", "metal"]     # de peor a mejor
-const HITS := {
-	"tree": {"mano": 14, "madera": 11, "piedra": 8, "metal": 4},
-	"rock": {"mano": 14, "madera": 11, "piedra": 8, "metal": 4},
-	"ore": {"mano": 0, "madera": 0, "piedra": 10, "metal": 5},
-	"bush": {"mano": 1, "madera": 1, "piedra": 1, "metal": 1},
-	"pebble": {"mano": 1, "madera": 1, "piedra": 1, "metal": 1},
-	"twig": {"mano": 1, "madera": 1, "piedra": 1, "metal": 1},
-}
-## objeto del inventario -> nivel y recursos para los que sirve (las actuales cuentan como de piedra)
-const TOOLS := {
-	"hacha": {"tier": "piedra", "kinds": ["tree"]},
-	"pico": {"tier": "piedra", "kinds": ["rock", "ore"]},
-}
+const TIERS := ["mano", "madera", "piedra", "hierro"]     # de peor a mejor
+const TOOL_FOR := {"tree": "hacha", "rock": "pico", "ore": "pico", "cavar": "pala"}
+static var HITS: Dictionary = _load()
+
+static func _load() -> Dictionary:
+	var res := {}
+	for k in Economy.data["golpes"]:
+		var row := {}
+		for i in TIERS.size():
+			row[TIERS[i]] = int(Economy.data["golpes"][k][i])
+		res[k] = row
+	return res
 
 static func best_tier(inv: Dictionary, kind: String) -> String:
-	var best := 0
-	for item in TOOLS:
-		if int(inv.get(item, 0)) > 0 and kind in TOOLS[item]["kinds"]:
-			best = maxi(best, TIERS.find(TOOLS[item]["tier"]))
-	return TIERS[best]
+	var i := Inv.best_tool(inv, TOOL_FOR.get(kind, "-"))
+	return "mano" if i < 0 else String(Economy.tool_of(inv["s"][i]["id"])["nivel"])
 
 ## Daño por golpe con lo que se lleve en el inventario (0 = no se puede).
 static func damage(inv: Dictionary, kind: String) -> int:

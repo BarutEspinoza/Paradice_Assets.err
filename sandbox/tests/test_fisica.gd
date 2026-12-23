@@ -167,9 +167,8 @@ func _run() -> void:
 	# ---- construir (junto al inicio no hay recursos)
 	p.teleport(0.5, 2.5)
 	await frames(30)
-	w.give(1, "madera", 200, true)
-	w.give(1, "piedra", 100, true)
-	w.give(1, "bayas", 20, true)
+	for item in ["cofre", "mesa_trabajo", "huerto"]:
+		w.give(1, item, 1, true)
 	check(w.can_place("cofre", Vector2i(0, 2)).contains("jugador"), "no se construye encima de un jugador")
 	var at := Vector2i(2, 2)
 	w.ask("srv_place", ["cofre", at.x, at.y])
@@ -179,7 +178,7 @@ func _run() -> void:
 	var crop := Vector2i(-3, 2)
 	p.teleport(-1.0, 2.5)
 	await frames(30)
-	w.ask("srv_place", ["banco", -3, 0])
+	w.ask("srv_place", ["mesa_trabajo", -3, 0])
 	w.ask("srv_place", ["huerto", crop.x, crop.y])
 	check(not w.get_bld(crop).is_empty(), "huerto construido")
 	await walk(Vector2(-1, 0), 60)
@@ -217,13 +216,15 @@ func _run() -> void:
 
 	# ---- golpes según la herramienta y objetos en el suelo
 	var used: Array = []
-	for case in [["mano", "", 14], ["piedra", "hacha", 8]]:
+	for case in [["mano", "", 14], ["piedra", "hacha_piedra", 8]]:
 		var tree := find_prop("tree", used)
 		var tt: Vector2i = tree["t"]
 		used.append(tt)
 		p.teleport(tt.x + 0.5, tt.y + 2.6)
 		await frames(10)
-		w.inv[1] = {case[1]: 1} if case[1] != "" else {}
+		w.inv[1] = {}
+		if case[1] != "":
+			Inv.add(w.inv[1], case[1], 1)
 		w.drops.clear()
 		var hits := 0
 		while not w.is_removed(tt) and hits < 40:
@@ -236,19 +237,19 @@ func _run() -> void:
 			var h: int = ToolTiers.HITS[k][tier]
 			if h > 0 and ceili(float(ToolTiers.HP) / ceili(float(ToolTiers.HP) / h)) != h:
 				check(false, "golpes inexactos %s %s" % [k, tier])
-	check(int(w.inv[1].get("madera", 0)) == 0 and not w.drops.is_empty(), "la madera queda en el suelo, no en el inventario")
+	check(Inv.count(w.inv[1], "tronco") == 0 and not w.drops.is_empty(), "la madera queda en el suelo, no en el inventario")
 	p.teleport(100.5, 100.5)
 	w.drops.clear()
 	w.inv[1] = {}
 	p.teleport(0.5, 3.5)
 	await frames(30)
-	var far_id := w.spawn_drop("madera", 2, Vector2(3.0, 3.5))
+	var far_id := w.spawn_drop("tronco", 2, Vector2(3.0, 3.5))
 	var near_id := w.spawn_drop("piedra", 3, Vector2(1.5, 3.5))
 	await frames(60)
-	check(w.drops.has(far_id) and not w.drops.has(near_id) and w.inv[1].get("piedra", 0) == 3, "se recoge solo lo cercano")
+	check(w.drops.has(far_id) and not w.drops.has(near_id) and Inv.count(w.inv[1], "piedra") == 3, "se recoge solo lo cercano")
 	w.game_time += World.DROP_TTL
 	await frames(20)
-	check(w.drops.is_empty() and w.inv[1].get("madera", 0) == 0, "desaparece a los 5 minutos")
+	check(w.drops.is_empty() and Inv.count(w.inv[1], "tronco") == 0, "desaparece a los 5 minutos")
 
 	# ---- aguante
 	p.teleport(0.5, 3.5)

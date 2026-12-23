@@ -175,9 +175,9 @@ func _run() -> void:
 	check(p.anim == "crouch", "B se agacha (%s)" % p.anim)
 	await button(JOY_BUTTON_B, false)
 	await tap(JOY_BUTTON_BACK)
-	check(main.hud.equip_panel.visible, "View abre el equipo")
+	check(main.ui.inv_panel.visible, "View abre el inventario")
 	await tap(JOY_BUTTON_B)
-	check(not main.hud.equip_panel.visible, "B lo cierra")
+	check(not main.ui.inv_panel.visible, "B lo cierra")
 	print("RESULTADO: ", "OK" if fails == 0 else "FALLOS=%d" % fails)
 	main.queue_free()
 	for i in 3:

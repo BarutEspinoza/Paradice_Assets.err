@@ -212,7 +212,7 @@ func _check() -> String:
 	if Vector2(target.x + 0.5 - p.px, target.z + 0.5 - p.pz).length() > Building.REACH - 1.0:
 		return "Demasiado lejos"
 	var r: String = w.building.can_place(piece_id(), target, rot)
-	if r == "" and not w.has_items(w.my_inv, Building.cost_of(piece_id(), Building.MATERIALS[mat])):
+	if r == "" and Building.payment(w.my_inv, piece_id(), Building.MATERIALS[mat]).is_empty():
 		r = "Faltan materiales"
 	return r
 
@@ -293,12 +293,17 @@ func _update_bar() -> void:
 	for i in _buttons.size():
 		_buttons[i].set_pressed_no_signal(i == piece)
 	var m: String = Building.MATERIALS[mat]
-	var cost := Building.cost_of(piece_id(), m)
+	var rid := Economy.block_recipe(piece_id(), m)
+	var inv: Dictionary = main.world.my_inv
 	var parts: Array = []
+	var cost := Building.cost_of(piece_id(), m)
 	for k in cost:
-		parts.append("%d %s (tienes %d)" % [cost[k], World.ITEM_NAMES[k].to_lower(), int(main.world.my_inv.get(k, 0))])
+		parts.append("%d %s (tienes %d)" % [cost[k], Economy.name_of(k).to_lower(), Inv.count(inv, k)])
 	var lay := "auto" if layer < 0 else str(layer + 1)
-	_info.text = "%s de %s · cuesta %s · capa %s%s" % [Building.PIECE_NAMES[piece_id()], Building.MATERIAL_NAMES[m].to_lower(),
-		", ".join(parts), lay, "" if why == "" or not has_target else "  —  " + why]
+	var made := Inv.count(inv, Economy.recipes[rid]["resultado"])
+	var n: int = Economy.recipes[rid]["cantidad"]
+	var price := "tienes %d piezas" % made if made > 0 else "cuesta %s%s" % [", ".join(parts), " (da %d)" % n if n > 1 else ""]
+	_info.text = "%s · %s · capa %s%s" % [Economy.recipes[rid]["nombre"], price, lay,
+		"" if why == "" or not has_target else "  —  " + why]
 	_hint.text = InputHints.pick("1-0 pieza · M material · T girar · V capa · clic colocar · mantener clic der. quitar · F puerta · B salir",
 		"D-pad pieza/material · R3 girar · X capa/puerta · RT colocar · mantener LT quitar · B salir")

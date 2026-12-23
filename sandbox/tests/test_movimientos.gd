@@ -165,15 +165,16 @@ func _run() -> void:
 	# ---- comer
 	await rest()
 	p.hp = 60.0
+	p.food = 40.0
 	main._eat()
 	check(p.action == "", "sin bayas no se come")
 	w.give(1, "bayas", 2, true)
 	main._eat()
 	check(p.anim == "eat", "comer: animacion")
 	await frames(10)
-	check(p.hp == 60.0 and int(w.my_inv["bayas"]) == 2, "no cura antes del bocado")
-	check(await until(func(): return p.hp > 60.0), "cura en el fotograma de consumo (%.0f)" % p.hp)
-	check(int(w.my_inv["bayas"]) == 1, "gasta una baya")
+	check(p.food <= 40.0 and Inv.count(w.my_inv, "bayas") == 2, "no alimenta antes del bocado")
+	check(await until(func(): return p.food > 44.0), "alimenta en el fotograma de consumo (%.0f)" % p.food)
+	check(Inv.count(w.my_inv, "bayas") == 1, "gasta una baya")
 
 	# ---- heridas
 	await rest()
