@@ -4,7 +4,7 @@ extends Node
 ## Todo usa `multiplayer` del propio nodo, asi que se pueden instanciar varios Main en un mismo proceso (pruebas).
 
 const PORT := 7777
-const SAVE_PATH := "user://guardado.dat"
+const AUTOSAVE_S := 120.0
 const DIST := 300.0
 const CAM_STICK_SPEED := 2.0   # rad/s con el stick derecho a tope
 
@@ -34,7 +34,8 @@ var join_ip := ""
 var _tween: Tween
 var _auto_t := 0.0
 var _save_t := 0.0
-var _pending_load := {}
+var world_name := ""              # carpeta del mundo en curso ("" = sin guardado)
+var _dialog: FileDialog
 var _info_t := 0.0
 
 func _ready() -> void:
@@ -81,11 +82,18 @@ func _ready() -> void:
 	hud.exit_pressed.connect(back_to_menu)
 	hud.resume_pressed.connect(_set_pause.bind(false))
 	hud.save_pressed.connect(save_game)
+	hud.continue_pressed.connect(_menu_continue)
+	hud.export_pressed.connect(_export)
+	hud.import_pressed.connect(_open_import)
+	hud.quit_pressed.connect(quit_game)
 	world.inventory_changed.connect(_on_inventory)
 	hud.equip_cycle.connect(_cycle_equip)
 	world.message.connect(hud.push_message)
 	world.join_done.connect(_on_join_done)
 	world.init_received.connect(_on_init)
+	if show_menu:
+		SaveStore.import_legacy()
+		hud.refresh_worlds()
 	hud.show_menu(show_menu)
 	if not render_enabled:
 		hud.visible = false
@@ -184,43 +192,59 @@ func _read_menu() -> void:
 
 func _menu_solo() -> void:
 	_read_menu()
-	start_solo(seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, hud.load_check.button_pressed)
+	start_solo(seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, SaveStore.safe_name(hud.world_edit.text))
 
 func _menu_host() -> void:
 	_read_menu()
-	host_game(PORT, seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, hud.load_check.button_pressed)
+	host_game(PORT, seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, SaveStore.safe_name(hud.world_edit.text))
 
 func _menu_join() -> void:
 	_read_menu()
 	join_game(hud.ip_edit.text.strip_edges(), PORT, my_name, my_color)
 
-func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, load_saved: bool) -> void:
-	var diffs := {}
-	var t := 0.0
-	var saved := {}
-	if load_saved and FileAccess.file_exists(SAVE_PATH):
-		var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-		var d: Variant = f.get_var()
-		if d is Dictionary and d.get("version", 0) == 1:
-			p_seed = d["seed"]
-			p_radius = d["radius"]
-			diffs = d["diffs"]
-			t = d["time"]
-			saved = d["inv"]
-	world.saved_inv = saved
-	world.start(p_seed, p_radius, diffs, t)
+func _menu_continue() -> void:
+	var list := SaveStore.list_worlds()
+	if not list.is_empty():
+		hud.world_edit.text = list[0]["name"]
+		_menu_solo()
+
+## Si el mundo ya existe se carga; si no, se crea con la semilla dada.
+func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, data: Dictionary) -> void:
+	world.load_state(data)
+	if data.is_empty():
+		world.start(p_seed, p_radius)
+	else:
+		world.start(data["seed"], data["radius"], data["diffs"], data["time"], data.get("drops", {}))
 	my_name = pname
 	my_color = color
 	world.local_id = multiplayer.get_unique_id()
 	world.srv_join(pname, "#" + color.to_html(false))
 
-func start_solo(p_seed: int, p_radius: float, pname: String, color: Color, load_saved: bool = false) -> void:
-	_stop_net()
-	is_host = false
-	_begin_world(p_seed, p_radius, pname, color, load_saved)
+## false = el mundo existe pero no se puede leer: no se arranca para no pisarlo.
+func _load_data(wname: String, out: Dictionary) -> bool:
+	if wname == "" or not SaveStore.exists(wname):
+		return true
+	out.merge(SaveStore.load_world(wname))
+	if out.is_empty():
+		hud.set_status("El mundo «%s» está dañado; elige otro nombre." % wname)
+		return false
+	return true
 
-func host_game(port: int, p_seed: int, p_radius: float, pname: String, color: Color, load_saved: bool = false) -> Error:
+func start_solo(p_seed: int, p_radius: float, pname: String, color: Color, wname: String = "") -> void:
 	_stop_net()
+	var data := {}
+	if not _load_data(wname, data):
+		return
+	is_host = false
+	world_name = wname
+	_save_t = 0.0
+	_begin_world(p_seed, p_radius, pname, color, data)
+
+func host_game(port: int, p_seed: int, p_radius: float, pname: String, color: Color, wname: String = "") -> Error:
+	_stop_net()
+	var data := {}
+	if not _load_data(wname, data):
+		return ERR_FILE_CORRUPT
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_server(port, 3)
 	if err != OK:
@@ -228,7 +252,9 @@ func host_game(port: int, p_seed: int, p_radius: float, pname: String, color: Co
 		return err
 	multiplayer.multiplayer_peer = peer
 	is_host = true
-	_begin_world(p_seed, p_radius, pname, color, load_saved)
+	world_name = wname
+	_save_t = 0.0
+	_begin_world(p_seed, p_radius, pname, color, data)
 	return OK
 
 func join_game(ip: String, port: int, pname: String, color: Color) -> Error:
@@ -239,6 +265,7 @@ func join_game(ip: String, port: int, pname: String, color: Color) -> Error:
 		hud.set_status("No se pudo crear el cliente.")
 		return err
 	multiplayer.multiplayer_peer = peer
+	world_name = ""
 	my_name = pname
 	my_color = color
 	hud.set_status("Conectando a %s:%d ..." % [ip, port])
@@ -250,7 +277,9 @@ func _stop_net() -> void:
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 
 func back_to_menu(reason: String = "") -> void:
+	_autosave()
 	playing = false
+	world_name = ""
 	_set_pause(false)
 	_clear_players()
 	world.started = false
@@ -259,6 +288,7 @@ func back_to_menu(reason: String = "") -> void:
 	cancel_place()
 	hud.equip_panel.visible = false
 	_had_tools = {}
+	hud.refresh_worlds()
 	hud.show_menu(true)
 	hud.set_status(reason)
 
@@ -279,9 +309,12 @@ func _on_join_done(id: int) -> void:
 	if not multiplayer.is_server():
 		return
 	var n := players.get_child_count()
-	spawner.spawn({"id": id, "name": world.names[id], "tint": world.colors[id], "x": 0.5 + (n % 4) * 1.6, "z": 3.0})
+	var st := world.saved_player(world.names[id], id)
+	spawner.spawn({"id": id, "name": world.names[id], "tint": world.colors[id], "x": st.get("x", 0.5 + (n % 4) * 1.6),
+		"z": st.get("z", 3.0), "hp": st.get("hp", 100.0), "stamina": st.get("stamina", 100.0), "loadout": st.get("loadout", "")})
 	if id == 1:
 		_on_init()
+		_autosave()
 
 func _spawn_player(data: Variant) -> Node:
 	return Player.make(data, world)
@@ -301,12 +334,13 @@ func _on_player_added(n: Node) -> void:
 func _on_peer_left(id: int) -> void:
 	if multiplayer.is_server():
 		var p := players.get_node_or_null(str(id))
+		world.forget_peer(id)
 		if p != null:
 			p.queue_free()
 		world.message.emit("%s se ha desconectado." % world.names.get(id, "Un jugador"))
 
 func _on_died() -> void:
-	var rp := world.respawn_point(multiplayer.get_unique_id())
+	var rp := world.respawn_point(multiplayer.get_unique_id(), my_name)
 	world.message.emit("Has muerto. Reapareces en %s." % ("tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
 	local_player.respawn(rp.x, rp.y)
 
@@ -422,6 +456,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			_set_pause(false)
 		elif hud.craft_panel.visible:
 			hud.craft_panel.visible = false
+		elif ev is InputEventKey:      # B del mando no abre la pausa (es agacharse); Start sí
+			_set_pause(true)
 	elif ev.is_action_pressed("inventario"):
 		_toggle_equipment()
 	elif ev.is_action_pressed("panel"):
@@ -521,13 +557,81 @@ func _act_nearest() -> bool:
 	_act(list[0])
 	return true
 
+# ------------------------------------------------------------------ guardado
+func _can_save() -> bool:
+	return playing and world.started and world_name != "" and multiplayer.has_multiplayer_peer() and multiplayer.is_server()
+
+func _write_save() -> bool:
+	return SaveStore.save(world_name, world.save_dict())
+
 func save_game() -> void:
 	if not multiplayer.is_server():
 		world.message.emit("Solo el anfitrión puede guardar.")
+	elif not _can_save():
+		world.message.emit("Esta partida no tiene mundo donde guardar.")
+	elif _write_save():
+		_save_t = 0.0
+		world.message.emit("Partida guardada.")
+	else:
+		world.message.emit("No se pudo guardar la partida.")
+
+func _autosave() -> void:
+	if not _can_save():
 		return
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	f.store_var(world.save_dict())
-	world.message.emit("Partida guardada.")
+	_save_t = 0.0
+	world.message.emit("Guardado automático" if _write_save() else "No se pudo guardar la partida.")
+
+func quit_game() -> void:
+	_autosave()
+	get_tree().quit()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and world != null:
+		_autosave()
+
+## Exporta el mundo en curso (o el elegido en el menú) a un archivo .paradice.
+func _export() -> void:
+	var name := world_name
+	if playing:
+		if not _can_save() or not _write_save():
+			world.message.emit("Solo el anfitrión puede exportar el mundo.")
+			return
+	else:
+		name = SaveStore.safe_name(hud.world_edit.text)
+	var path := SaveStore.export_world(name)
+	var text := "No hay un mundo guardado que exportar."
+	if path != "":
+		text = "Mundo exportado a: %s" % ProjectSettings.globalize_path(path)
+	print(text)
+	_tell(text)
+
+func _tell(text: String) -> void:
+	if playing:
+		world.message.emit(text)
+	else:
+		hud.set_status(text)
+
+func _open_import() -> void:
+	if _dialog == null:
+		_dialog = FileDialog.new()
+		_dialog.access = FileDialog.ACCESS_FILESYSTEM
+		_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+		_dialog.use_native_dialog = true
+		_dialog.title = "Importar mundo"
+		_dialog.filters = PackedStringArray(["*.paradice, *.zip ; Mundos"])
+		_dialog.file_selected.connect(import_file)
+		add_child(_dialog)
+	_dialog.current_dir = SaveStore.export_dir()
+	_dialog.popup_centered(Vector2i(800, 500))
+
+func import_file(path: String) -> void:
+	var name := SaveStore.import_world(path)
+	if name == "":
+		_tell("Ese archivo no es un mundo válido.")
+		return
+	hud.refresh_worlds()
+	hud.world_edit.text = name
+	_tell("Mundo importado como «%s»." % name)
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
@@ -549,6 +653,8 @@ func _process(delta: float) -> void:
 		local_player.request_attack()
 	hud.name_lbl.text = "%s%s" % [my_name, "  (anfitrión)" if is_host else ""]
 	hud.hp_bar.value = local_player.hp
+	hud.stamina_bar.value = local_player.stamina
+	hud.stamina_bar.modulate = Color(1, 0.6, 0.4) if local_player.exhausted else Color.WHITE
 	if hud.game.visible:
 		_hud_info(delta)
 	# mantener el boton de accion pulsado repite el golpe
@@ -563,9 +669,9 @@ func _process(delta: float) -> void:
 	else:
 		_auto_t = 0.3
 	_save_t += delta
-	if is_host and _save_t > 90.0:
+	if _save_t > AUTOSAVE_S:
 		_save_t = 0.0
-		save_game()
+		_autosave()
 	if _cli_radius > 0.0 and absf(world.radius - _cli_radius) > 1.0 and multiplayer.is_server():
 		world.ask("srv_set_radius", [_cli_radius])
 

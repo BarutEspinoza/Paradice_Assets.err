@@ -13,6 +13,10 @@ var py: float = 1.0
 var facing: float = 0.0
 var moving: bool = false
 var hp: float = 100.0
+var stamina: float = 100.0        # aguante (replicado y guardado)
+var exhausted := false            # al llegar a 0: sin esprintar ni rodar hasta recuperarse un poco
+var stamina_regen_mult := 1.0     # gancho para el hambre (< 1 recupera mas despacio)
+var _rest_t := 10.0               # s sin gastar aguante
 # animacion y equipo (replicados)
 var anim: String = "idle"
 var anim_seq: int = 0             # cambia cada vez que empieza una accion (reinicia la animacion remota)
@@ -42,6 +46,15 @@ const CROUCH_SPEED := 1.6
 const NATURAL := {"walk": 1.9, "run": 4.2, "sprint": 6.4, "crouch_walk": 1.6, "block_walk": 1.6}
 const HEAVY_HOLD := 0.35
 const ROLL_COOLDOWN := 0.2
+const STAMINA_MAX := 100.0
+const SPRINT_DRAIN := 10.0        # por segundo
+const COST_ROLL := 20.0
+const COST_HEAVY := 25.0
+const COST_JUMP := 6.0
+const REGEN_DELAY := 1.0
+const REGEN_RATE := 22.0          # por segundo
+const RECOVERED := 25.0           # se deja de estar agotado
+const TIRED_SPEED := 0.7
 
 var info: Dictionary = {}
 var action := ""                  # accion en curso ("" = locomocion)
@@ -65,6 +78,7 @@ var _roll_wait := 0.0
 var _air_t := 0.0
 var _idle_t := 0.0
 var _jump_was := false
+var _push_t := 0.0                # tiempo empujando contra un escalon
 var _jump_buf := 0.0              # pulsacion de salto recordada un instante (antes de tocar suelo)
 var _last_air := 0.0
 var _shown_seq := -1
@@ -77,6 +91,11 @@ static func make(data: Dictionary, p_world: World) -> Player:
 	p.tint = data["tint"]
 	p.px = data["x"]
 	p.pz = data["z"]
+	p.hp = data.get("hp", 100.0)
+	p.st.hp = p.hp
+	p.stamina = data.get("stamina", STAMINA_MAX)
+	p.exhausted = p.stamina <= 0.0
+	p.loadout = data.get("loadout", "")
 	p.dx = p.px
 	p.dz = p.pz
 	p.spawn_x = p.px
@@ -86,7 +105,7 @@ static func make(data: Dictionary, p_world: World) -> Player:
 	var sync := MultiplayerSynchronizer.new()
 	sync.name = "Sync"
 	var cfg := SceneReplicationConfig.new()
-	for prop in ["px", "pz", "py", "facing", "moving", "hp", "anim", "anim_seq", "anim_speed", "loadout"]:
+	for prop in ["px", "pz", "py", "facing", "moving", "hp", "stamina", "anim", "anim_seq", "anim_speed", "loadout"]:
 		var path := NodePath(".:" + prop)
 		cfg.add_property(path)
 		cfg.property_set_spawn(path, true)
@@ -266,6 +285,19 @@ func request_gather(e: Dictionary) -> bool:
 	_event_t = _event_time(n, spd)
 	return true
 
+func spend(cost: float) -> void:
+	stamina = maxf(0.0, stamina - cost)
+	_rest_t = 0.0
+	if stamina <= 0.0:
+		exhausted = true
+
+func _regen(delta: float) -> void:
+	_rest_t += delta
+	if _rest_t >= REGEN_DELAY:
+		stamina = minf(STAMINA_MAX, stamina + REGEN_RATE * stamina_regen_mult * delta)
+	if exhausted and stamina >= RECOVERED:
+		exhausted = false
+
 func _held(a: String) -> bool:
 	return input_enabled and (Input.is_action_pressed(a) or injected.get(a, false))
 
@@ -296,6 +328,11 @@ func _root(n: String, t: float, spd: float, c: int) -> float:
 	var i := int(f)
 	return lerpf(float(rm[i][c]), float(rm[mini(i + 1, rm.size() - 1)][c]), f - i)
 
+func _climb_to_ledge(ledge: Dictionary) -> void:
+	var to: Vector3 = ledge["pos"]
+	face_to(to.x, to.z)
+	_start_climb(ledge)
+
 func _climb_step() -> void:
 	var a := _anim_info("climb_ledge")
 	var rm: Array = a.get("root_motion_m", [])
@@ -315,8 +352,9 @@ func _end_action() -> void:
 	var done := action
 	action = ""
 	if done in ["attack_slash1", "attack_slash2"]:
-		if _attack_held() and _hold_t >= HEAVY_HOLD and not _heavy_done:
+		if _attack_held() and _hold_t >= HEAVY_HOLD and not _heavy_done and not exhausted:
 			_heavy_done = true
+			spend(COST_HEAVY)
 			_start("attack_heavy")
 		elif _combo:
 			_start("attack_slash2" if done == "attack_slash1" else "attack_slash1")
@@ -337,6 +375,7 @@ func _physics_process(delta: float) -> void:
 		py = st.y
 		dy = py
 	_roll_wait = maxf(0.0, _roll_wait - delta)
+	_regen(delta)
 	var dead := action == "death"
 	var dir := Vector2.ZERO
 	var jump := false
@@ -358,7 +397,8 @@ func _physics_process(delta: float) -> void:
 		var roll: bool = Input.is_action_just_pressed("rodar") or injected.get("rodar", false)
 		if Input.is_action_just_pressed("agacharse") and InputHints.gamepad and moving and dir.length() > 0.5 and not b_blocked:
 			roll = true
-		if roll and st.grounded and _roll_wait <= 0.0 and not action in ["roll", "climb_ledge", "hurt"]:
+		if roll and st.grounded and _roll_wait <= 0.0 and not exhausted and not action in ["roll", "climb_ledge", "hurt"]:
+			spend(COST_ROLL)
 			_start_roll(dir)
 	st.hp = hp
 
@@ -371,7 +411,10 @@ func _physics_process(delta: float) -> void:
 	# velocidad deseada
 	var push := dir.length()
 	var run := sprint_lock or Input.is_action_pressed("correr") or (InputHints.gamepad and push > 0.9)
+	run = run and not exhausted
 	var spd := Movement.RUN_SPEED if run else (WALK_SPEED if walk_toggle else Movement.SPEED)
+	if exhausted:
+		spd *= TIRED_SPEED
 	if block or crouch:
 		spd = CROUCH_SPEED
 		if push > 0.0:
@@ -404,19 +447,31 @@ func _physics_process(delta: float) -> void:
 
 	# saltar contra una terraza de un nivel: trepar
 	if jump_press and st.grounded and not _busy() and not crouch and not block:
-		var ledge := Movement.ledge_ahead(world.wg, st, dir if dir != Vector2.ZERO else Vector2(sin(facing), cos(facing)))
+		var ledge := Movement.ledge_ahead(world.wg, st, dir if dir != Vector2.ZERO else Vector2(sin(facing), cos(facing)), world.solids_near)
 		if not ledge.is_empty():
-			var to: Vector3 = ledge["pos"]
-			face_to(to.x, to.z)
-			_start_climb(ledge)
+			_climb_to_ledge(ledge)
+			return
+	# caminar contra un escalon de un nivel lo sube solo; saltando se alcanza uno de dos niveles
+	var walking := push > 0.3 and action in ["", "land"] and st.grounded and not crouch and not block
+	_push_t = _push_t + delta if walking and Movement.wall_ahead(world.wg, st, dir) else 0.0
+	var grab := not st.grounded and push > 0.3 and action in ["", "jump_start"] and st.vy < 2.0 and st.apex - st.y < 1.5
+	if _push_t > 0.08 or (grab and Movement.wall_ahead(world.wg, st, dir)):
+		var auto := Movement.ledge_ahead(world.wg, st, dir, world.solids_near)
+		if not auto.is_empty():
+			_push_t = 0.0
+			_climb_to_ledge(auto)
 			return
 	var was_grounded := st.grounded
 	var x0 := st.x
 	var z0 := st.z
-	Movement.step(world.wg, st, dir, jump_press, delta, spd)
+	Movement.step(world.wg, st, dir, jump_press, delta, spd, world.solids_near)
 	if was_grounded and not st.grounded and st.vy > 0.0:
 		_jump_buf = 0.0
 	var v := Vector2(st.x - x0, st.z - z0).length() / delta
+	if was_grounded and not st.grounded and st.vy > 0.0:
+		spend(COST_JUMP)
+	elif run and st.grounded and action in ["", "land"] and v > Movement.SPEED * 0.8:
+		spend(SPRINT_DRAIN * delta)
 	px = st.x
 	pz = st.z
 	py = st.y
@@ -495,6 +550,8 @@ func _publish() -> void:
 func respawn(x: float, z: float) -> void:
 	st.hp = 100.0
 	hp = 100.0
+	stamina = STAMINA_MAX
+	exhausted = false
 	action = ""
 	anim = "idle"
 	_target = {}

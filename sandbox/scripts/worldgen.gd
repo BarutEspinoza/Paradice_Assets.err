@@ -38,8 +38,8 @@ var n_wx: FastNoiseLite       # deformación del contorno de las terrazas
 var n_wz: FastNoiseLite
 var n_hh: FastNoiseLite       # ondulación de altura
 var n_mt: FastNoiseLite       # repisas y picos de la montaña
-var _win_key := Vector2i(1 << 30, 0)   # ventana 7x7 en caché de ground_h (solo hilo principal)
-var _win: Array = []
+# ventanas 7x7 en caché de ground_h (solo hilo principal)
+var _wins: Dictionary = {}      # últimas ventanas calculadas (colisiones consultan varias casillas por fotograma)
 
 const DENSITY := {
 	"bosque": {"tree": 0.045, "bush": 0.022, "rock": 0.009, "ore": 0.004, "flower": 0.05},
@@ -76,7 +76,7 @@ func setup(p_seed: int, p_radius: float, pack: PackDB) -> void:
 	n_wz = _mk(10, 0.45, 2)
 	n_hh = _mk(11, 0.07)
 	n_mt = _mk(12, 0.05)
-	_win_key = Vector2i(1 << 30, 0)
+	_wins.clear()
 	pools.clear()
 	if pack != null and pack.ok:
 		biome_ids = pack.biome_ids.duplicate()
@@ -92,7 +92,7 @@ func set_radius(r: float) -> void:
 	radius = r
 	band = clampf(r * 0.08, 40.0, 5000.0)
 	d0 = r - band
-	_win_key = Vector2i(1 << 30, 0)
+	_wins.clear()
 
 func hsh(x: int, z: int, salt: int) -> int:
 	var v: int = (x * 73856093) ^ (z * 19349663) ^ (salt * 83492791) ^ (seed_value * 2654435761)
@@ -266,8 +266,8 @@ func ramp_h(lv: int, r: int, tx: int, tz: int, x: float, z: float) -> float:
 
 func _window(tx: int, tz: int) -> Array:
 	var key := Vector2i(tx, tz)
-	if key == _win_key:
-		return _win
+	if _wins.has(key):
+		return _wins[key]
 	const N := 7
 	var ox := tx - 3
 	var oz := tz - 3
@@ -286,9 +286,10 @@ func _window(tx: int, tz: int) -> Array:
 		for i in range(1, N - 1):
 			var k := i + j * N
 			rp[k] = ramp_of(ox + i, oz + j, lv[k], [lv[k + 1], lv[k - 1], lv[k + N], lv[k - N]], wt[k] == 1)
-	_win_key = key
-	_win = [lv, rp, wt, ox, oz]
-	return _win
+	if _wins.size() >= 128:
+		_wins.clear()
+	_wins[key] = [lv, rp, wt, ox, oz]
+	return _wins[key]
 
 ## Altura del suelo en metros para una posicion continua (float64).
 func ground_h(x: float, z: float) -> float:

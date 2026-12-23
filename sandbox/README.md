@@ -27,11 +27,11 @@ Autor: **Byleem Codex**.
 | Panel de equipamiento | I / Tab | View (Back) |
 | Panel de fabricación y construcción | C | Y |
 | Mejorar el edificio automático cercano | U | D-pad arriba |
-| Cancelar, cerrar paneles, cancelar colocación | Esc / clic derecho | B |
+| Cerrar paneles, cancelar colocación; sin nada abierto, pausa | Esc (clic derecho cancela) | B (no abre la pausa) |
 | Girar cámara | Q / E (45°) | LB / RB (45°) · stick derecho (continuo) |
 | Zoom (pasos enteros) | rueda del ratón | D-pad izquierda / derecha |
 | Ayuda | F1 | D-pad abajo |
-| Pausa | P | Start |
+| Pausa | Esc o P | Start |
 | Guardar (anfitrión / solo) | F5 | menú de pausa |
 | Depuración: radio 300 m / ir al borde | F3 / F4 | — |
 
@@ -56,13 +56,19 @@ cabeza, armadura y espalda (capa, mochila). Es estético: se combina libremente 
 
 ## Juego
 
-- **Recoger:** árboles (madera; el hacha es 3 veces más rápida), rocas (piedra; se agrietan por fases con el pico),
-  arbustos (bayas) y menas de metal (solo con pico). Los recursos vuelven a crecer con el tiempo.
+- **Recoger:** árboles (madera), rocas (piedra), arbustos (bayas) y menas (solo con pico). Golpes necesarios en
+  `scripts/tool_tiers.gd` (árbol o roca: mano 14, madera 11, piedra 8, metal 4; hacha y pico actuales cuentan como piedra).
+  Lo que se rompe cae al suelo, se recoge solo a menos de 1,5 m y desaparece a los 5 minutos.
+  Los recursos vuelven a crecer, pero nunca dentro o junto a una construcción o un jugador.
+- **Obstáculos:** troncos, rocas, menas, arbustos y edificios frenan; flores, hierbas y huertos se pisan.
+- **Aguante:** esprintar, rodar, el golpe fuerte y saltar lo gastan; vuelve tras 1 s. A cero no se esprinta ni se rueda
+  y se anda más lento hasta recuperar un cuarto.
 - **Fabricar:** hacha, pico. **Construir:** fogata (punto de reaparición), cofre (F guarda/saca recursos),
   banco de trabajo (desbloquea los automáticos).
 - **Incrementales:** aserradero (madera), cantera (piedra) y huerto (bayas) producen solos, acumulan en su almacén
   (F recoge) y se mejoran con U hasta el nivel 5 con coste creciente (×1,7 por nivel).
-- **Relieve:** terrazas de 1 m con acantilados, rampas naturales, saltos de un nivel y caída libre. Caer más de ~3 m
+- **Relieve:** terrazas de 1 m con acantilados y rampas naturales. Andar contra un escalón de un nivel lo sube solo;
+  dos niveles se alcanzan saltando contra ellos; más, no. Caer más de ~3 m
   hace daño (barra de vida); si mueres reapareces en tu última fogata o en el inicio.
 - **Borde del mundo:** radio de 62 500 m (3 000 000 px a 24 px/m). Sin muro invisible: en la franja final
   (hasta 5 km) el terreno se vuelve cada vez más montañoso y termina en acantilados de decenas de metros
@@ -94,7 +100,13 @@ La posición, orientación, animación y vida de cada jugador se replican con `M
 4. Para probarlo en un solo PC, abre dos instancias: `godot --path sandbox -- --anfitrion` y
    `godot --path sandbox -- --unirse --ip=127.0.0.1 --nombre=Ana`.
 
-El anfitrión guarda con F5 (y cada 90 s) en `user://guardado.dat`; marca «Cargar partida guardada» para reanudar.
+## Guardado
+
+Cada mundo (campo «Mundo» del menú) vive en `user://mundos/<nombre>/mundo.dat`, con respaldo `mundo.bak`. En Windows:
+`%APPDATA%\Godot\app_userdata\Claro Incremental (boceto)\mundos\`. Se guarda al crear el mundo, cada 2 minutos,
+al cerrar la ventana, al salir (menú o juego) y con F5; solo en modo solo o como anfitrión. «Continuar» abre el último.
+«Exportar mundo» crea un `.paradice` (zip) en `mundos_exportados/` junto al ejecutable (o en Documentos) e «Importar
+mundo» lo añade sin sobrescribir. La partida antigua `user://guardado.dat` aparece como «Mi mundo».
 
 ## Pruebas (sin cabeza)
 
@@ -103,6 +115,8 @@ godot --headless --path sandbox -s tests/test_smoke_solo.gd     # modo solo
 godot --headless --path sandbox -s tests/test_multiplayer.gd    # servidor + clientes en localhost
 godot --headless --path sandbox -s tests/test_worldgen.gd       # determinismo, borde infranqueable, daño por caída
 godot --headless --path sandbox -s tests/test_mando.gd          # mando: stick, zona muerta, correr, salto, camara, pausa
+godot --headless --path sandbox -s tests/test_fisica.gd         # escalones, obstáculos, objetos tirados, aguante, Esc
+godot --headless --path sandbox -s tests/test_guardado.gd       # guardar, recargar, migrar, exportar e importar
 ```
 
 La prueba multijugador arranca un anfitrión y tres clientes en el mismo proceso, tala un árbol, construye un banco y

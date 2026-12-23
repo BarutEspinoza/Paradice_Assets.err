@@ -57,10 +57,17 @@ func _run() -> void:
 	p.teleport(tree["t"].x + 0.5, tree["t"].y + 2.0)
 	for i in 3:
 		await process_frame
-	for i in 6:
+	for i in 14:
 		w.ask("srv_harvest", [tree["t"].x, tree["t"].y])
 		await process_frame
 	check(w.is_removed(tree["t"]), "el arbol se talo (diff del servidor)")
+	check(not w.drops.is_empty(), "la madera cae al suelo")
+	var t2 := Time.get_ticks_msec()
+	while not w.drops.is_empty() and Time.get_ticks_msec() - t2 < 8000:
+		var d: Dictionary = w.drops.values()[0]
+		p.teleport(d["x"], d["z"])
+		for i in 20:
+			await process_frame
 	check(int(w.my_inv.get("madera", 0)) >= 4, "madera en el inventario: %d" % int(w.my_inv.get("madera", 0)))
 	# caminar unos frames
 	p.injected_dir = Vector2(1, 0)

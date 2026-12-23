@@ -11,6 +11,8 @@ const JUMP_V := 6.5            # apice ~1.17 m: sube 1 nivel, no 2
 const STEP := 0.3              # desnivel que se sube andando (rampas)
 const LEDGE_MAX := 1.45        # desnivel maximo que se trepa (un nivel de terraza mas la ondulacion)
 const RAD := 0.25
+const STEP_EDGE := 0.5         # margen en el borde del cuerpo: deja subir rampas sin pasar escalones (>= 0.76 m)
+const SOLID_REACH := 1.5       # un obstaculo solo frena si esta a una altura parecida
 const SAFE_FALL := 3.35        # metros; mas de 3 niveles hace dano (cada desnivel ondula +-0.24 m)
 const DMG_PER_M := 25.0
 
@@ -33,37 +35,105 @@ static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 	s.grounded = true
 	s.apex = s.y
 
-static func _blocked(wg: WorldGen, s: State, px: float, pz: float) -> bool:
+static func _blocked(wg: WorldGen, s: State, px: float, pz: float, limit: float = STEP) -> bool:
 	if wg.tile_is_water(px, pz):
 		return true
-	return wg.ground_h(px, pz) > s.y + STEP
+	return wg.ground_h(px, pz) > s.y + limit
 
-## Borde de una terraza (un nivel) justo delante: {"pos": Vector3 donde acaba de pie} o vacio.
-static func ledge_ahead(wg: WorldGen, s: State, dir: Vector2) -> Dictionary:
+## Empuje para sacar el cuerpo de los obstaculos (cajas redondeadas [cx, cz, medio_x, medio_z, radio]).
+static func push_out(wg: WorldGen, y: float, x: float, z: float, solids: Callable) -> Vector2:
+	var p := Vector2(x, z)
+	if not solids.is_valid():
+		return Vector2.ZERO
+	var list: Array = solids.call(x, z)
+	for i in 2:
+		for o in list:
+			var near := Vector2(clampf(p.x, o[0] - o[2], o[0] + o[2]), clampf(p.y, o[1] - o[3], o[1] + o[3]))
+			var v := p - near
+			var need: float = RAD + o[4]
+			var dist := v.length()
+			if dist >= need or absf(wg.ground_h(o[0], o[1]) - y) > SOLID_REACH:
+				continue
+			if dist > 0.0001:
+				p = near + v / dist * need
+			else:            # el centro dentro de la caja: salir por el lado mas cercano
+				var d := p - Vector2(o[0], o[1])
+				var ex: float = o[2] + need - absf(d.x)
+				var ez: float = o[3] + need - absf(d.y)
+				if ex < ez:
+					p.x += ex if d.x >= 0.0 else -ex
+				else:
+					p.y += ez if d.y >= 0.0 else -ez
+	return p - Vector2(x, z)
+
+## Hay una pared (escalon) justo delante en la direccion pedida.
+static func wall_ahead(wg: WorldGen, s: State, dir: Vector2) -> bool:
 	var u := dir.normalized()
+	for d in [RAD + 0.05, RAD + 0.15]:
+		if wg.ground_h(s.x + u.x * d, s.z + u.y * d) - s.y > STEP_EDGE:
+			return true
+	return false
+
+## Borde de una terraza (un nivel) delante: {"pos": Vector3 donde acaba de pie} o vacio. Prueba tambien
+## angulos cercanos para que los entrantes del contorno organico no dejen al jugador atascado.
+static func ledge_ahead(wg: WorldGen, s: State, dir: Vector2, solids: Callable = Callable()) -> Dictionary:
+	for ang in [0.0, 0.35, -0.35, 0.7, -0.7]:
+		var r := _ledge_dir(wg, s, dir.normalized().rotated(ang), solids)
+		if not r.is_empty():
+			return r
+	return {}
+
+static func _ledge_dir(wg: WorldGen, s: State, u: Vector2, solids: Callable) -> Dictionary:
 	for i in range(1, 8):
 		var d := RAD + 0.07 * i
 		var gh := wg.ground_h(s.x + u.x * d, s.z + u.y * d)
-		if gh - s.y <= STEP:
+		if gh - s.y <= STEP_EDGE:
 			continue
-		var tx := s.x + u.x * (d + 0.35)
-		var tz := s.z + u.y * (d + 0.35)
-		var top := wg.ground_h(tx, tz)
-		if gh - s.y > LEDGE_MAX or top - s.y > LEDGE_MAX or top - s.y <= STEP or wg.tile_is_water(tx, tz):
+		if gh - s.y > LEDGE_MAX:
 			return {}
-		return {"pos": Vector3(tx, top, tz)}
+		for depth in [0.35, 0.55, 0.2, 0.75]:
+			var tx: float = s.x + u.x * (d + depth)
+			var tz: float = s.z + u.y * (d + depth)
+			var top := wg.ground_h(tx, tz)
+			if top - s.y > LEDGE_MAX or top - s.y <= STEP or wg.tile_is_water(tx, tz):
+				continue
+			if push_out(wg, top, tx, tz, solids).length() > 0.01:
+				continue
+			return {"pos": Vector3(tx, top, tz)}
+		return {}
 	return {}
 
+static func _move(wg: WorldGen, s: State, dx: float, dz: float) -> void:
+	# se mira el borde del cuerpo y también el centro: los contornos orgánicos tienen entrantes finos
+	if dx != 0.0 and not _blocked(wg, s, s.x + dx + signf(dx) * RAD, s.z, STEP_EDGE) and not _blocked(wg, s, s.x + dx, s.z):
+		s.x += dx
+	if dz != 0.0 and not _blocked(wg, s, s.x, s.z + dz + signf(dz) * RAD, STEP_EDGE) and not _blocked(wg, s, s.x, s.z + dz):
+		s.z += dz
+
 ## dir: direccion en el plano; su longitud (0..1) escala la velocidad (stick analogico). speed: m/s a tope.
-static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, speed: float = SPEED) -> void:
+static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, speed: float = SPEED,
+		solids: Callable = Callable()) -> void:
 	s.last_damage = 0.0
 	var dx := dir.x * speed * dt
 	var dz := dir.y * speed * dt
-	# se mira el borde del cuerpo y también el centro: los contornos orgánicos tienen entrantes finos
-	if dx != 0.0 and not _blocked(wg, s, s.x + dx + signf(dx) * RAD, s.z) and not _blocked(wg, s, s.x + dx, s.z):
-		s.x += dx
-	if dz != 0.0 and not _blocked(wg, s, s.x, s.z + dz + signf(dz) * RAD) and not _blocked(wg, s, s.x, s.z + dz):
-		s.z += dz
+	var x0 := s.x
+	var z0 := s.z
+	_move(wg, s, dx, dz)
+	# atascado en una esquina del contorno: deslizar probando direcciones vecinas
+	if (dx != 0.0 or dz != 0.0) and Vector2(s.x - x0, s.z - z0).length() < 0.1 * speed * dt:
+		for ang in [0.6, -0.6, 1.1, -1.1]:
+			var v := Vector2(dx, dz).rotated(ang) * cos(ang)
+			_move(wg, s, v.x, v.y)
+			if Vector2(s.x - x0, s.z - z0).length() >= 0.1 * speed * dt:
+				break
+	var out := push_out(wg, s.y, s.x, s.z, solids)
+	if out != Vector2.ZERO:
+		if _blocked(wg, s, s.x + out.x, s.z + out.y):
+			s.x = x0
+			s.z = z0
+		else:
+			s.x += out.x
+			s.z += out.y
 	# parche de seguridad: tope duro mas alla del radio (la franja de picos ya lo hace infranqueable)
 	var d := sqrt(s.x * s.x + s.z * s.z)
 	if d > wg.radius - 1.0:

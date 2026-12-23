@@ -12,6 +12,10 @@ signal exit_pressed
 signal resume_pressed
 signal save_pressed
 signal equip_cycle(slot: String, step: int)
+signal continue_pressed
+signal export_pressed
+signal import_pressed
+signal quit_pressed
 
 const SLOT_NAMES := {"main_hand": "Mano principal", "off_hand": "Escudo", "head": "Cabeza", "body": "Armadura", "back": "Espalda"}
 const EQUIP_NAMES := {"": "(nada)", "sword": "Espada", "pickaxe": "Pico", "axe": "Hacha", "hammer": "Martillo", "staff": "Báculo",
@@ -27,10 +31,13 @@ var name_edit: LineEdit
 var color_opt: OptionButton
 var seed_edit: LineEdit
 var ip_edit: LineEdit
-var load_check: CheckBox
+var world_edit: LineEdit
+var world_list: ItemList
+var continue_btn: Button
 var status: Label
 var game: Control
 var hp_bar: ProgressBar
+var stamina_bar: ProgressBar
 var name_lbl: Label
 var inv_lbl: Label
 var info_lbl: Label
@@ -49,6 +56,7 @@ var _inv: Dictionary = {}
 var _craft_btns: Array[Button] = []
 var _craft_header: Label
 var _menu_first: Button
+var _solo_btn: Button
 var _pause_first: Button
 var _pad_hints := false
 
@@ -91,6 +99,18 @@ func _build_menu() -> void:
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.modulate = Color(1, 1, 1, 0.65)
 	v.add_child(sub)
+	continue_btn = Button.new()
+	continue_btn.pressed.connect(func(): emit_signal("continue_pressed"))
+	v.add_child(continue_btn)
+	_menu_first = continue_btn
+	world_list = ItemList.new()
+	world_list.custom_minimum_size = Vector2(0, 76)
+	world_list.item_selected.connect(func(i): world_edit.text = world_list.get_item_metadata(i))
+	v.add_child(world_list)
+	world_edit = _row(v, "Mundo", LineEdit.new())
+	world_edit.max_length = 32
+	world_edit.placeholder_text = "un nombre nuevo crea otro mundo"
+	world_edit.tooltip_text = "Si el mundo ya existe se carga; un nombre nuevo crea otro con la semilla indicada."
 	name_edit = _row(v, "Nombre", LineEdit.new())
 	name_edit.text = "Viajero"
 	name_edit.max_length = 14
@@ -101,20 +121,41 @@ func _build_menu() -> void:
 	seed_edit.text = str(randi() % 1000000)
 	ip_edit = _row(v, "IP (unirse)", LineEdit.new())
 	ip_edit.text = "127.0.0.1"
-	load_check = CheckBox.new()
-	load_check.text = "Cargar partida guardada (solo / anfitrión)"
-	v.add_child(load_check)
 	for def in [["Jugar solo", "solo_pressed"], ["Crear partida (puerto 7777)", "host_pressed"], ["Unirse", "join_pressed"]]:
 		var b := Button.new()
 		b.text = def[0]
 		b.pressed.connect(func(): emit_signal(def[1]))
 		v.add_child(b)
-		if _menu_first == null:
-			_menu_first = b
+		if _solo_btn == null:
+			_solo_btn = b
+	var files := HBoxContainer.new()
+	v.add_child(files)
+	for def in [["Exportar mundo", "export_pressed"], ["Importar mundo", "import_pressed"], ["Salir del juego", "quit_pressed"]]:
+		var b := Button.new()
+		b.text = def[0]
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func(): emit_signal(def[1]))
+		files.add_child(b)
 	status = Label.new()
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD
 	status.modulate = Color(1, 0.8, 0.5)
 	v.add_child(status)
+
+## Lista de mundos guardados (el más reciente primero) y nombre propuesto.
+func refresh_worlds() -> void:
+	var list := SaveStore.list_worlds()
+	world_list.clear()
+	for w in list:
+		var i := world_list.add_item("%s  ·  %s" % [w["name"], SaveStore.when_text(w["saved_at"])])
+		world_list.set_item_metadata(i, w["name"])
+	continue_btn.visible = not list.is_empty()
+	world_list.visible = not list.is_empty()
+	if list.is_empty():
+		world_edit.text = SaveStore.LEGACY_WORLD
+	else:
+		continue_btn.text = "Continuar «%s»" % list[0]["name"]
+		world_edit.text = list[0]["name"]
+		world_list.select(0)
 
 func _row(parent: Node, text: String, ctrl: Control) -> Variant:
 	var h := HBoxContainer.new()
@@ -151,6 +192,12 @@ func _build_game() -> void:
 	back.bg_color = Color(0.2, 0.05, 0.05, 0.8)
 	hp_bar.add_theme_stylebox_override("background", back)
 	v.add_child(hp_bar)
+	stamina_bar = hp_bar.duplicate()
+	stamina_bar.custom_minimum_size = Vector2(190, 9)
+	var green := StyleBoxFlat.new()
+	green.bg_color = Color(0.3, 0.8, 0.3)
+	stamina_bar.add_theme_stylebox_override("fill", green)
+	v.add_child(stamina_bar)
 	inv_lbl = Label.new()
 	v.add_child(inv_lbl)
 	help_lbl = Label.new()
@@ -271,10 +318,13 @@ func _build_pause() -> void:
 	t.add_theme_font_size_override("font_size", 24)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	for def in [["Continuar", "resume_pressed"], ["Guardar partida (F5)", "save_pressed"], ["Salir al menú", "exit_pressed"]]:
+	for def in [["Continuar", "resume_pressed"], ["Ajustes (próximamente)", ""], ["Guardar partida (F5)", "save_pressed"],
+			["Exportar mundo", "export_pressed"], ["Importar mundo", "import_pressed"], ["Salir al menú", "exit_pressed"], ["Salir del juego", "quit_pressed"]]:
 		var b := Button.new()
 		b.text = def[0]
-		b.pressed.connect(func(): emit_signal(def[1]))
+		b.disabled = def[1] == ""
+		if def[1] != "":
+			b.pressed.connect(func(): emit_signal(def[1]))
 		v.add_child(b)
 		if _pause_first == null:
 			_pause_first = b
@@ -299,11 +349,11 @@ func focus_default() -> void:
 	elif craft_panel.visible:
 		_craft_btns[0].grab_focus()
 	elif menu.visible:
-		_menu_first.grab_focus()
+		(_menu_first if _menu_first.visible else _solo_btn).grab_focus()
 
 const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar/trepar · Ctrl agacharse · R o Alt rodar\n" \
 	+ "Clic: recoger lo apuntado o atacar (mantener = golpe fuerte) · J atacar · clic der. o K bloquear · F recoger/usar\n" \
-	+ "I equipo · C fabricar · U mejorar · Q/E girar · Rueda zoom · F5 guardar · P pausa · F1 ayuda\n" \
+	+ "I equipo · C fabricar · U mejorar · Q/E girar · Rueda zoom · F5 guardar · Esc o P pausa · F1 ayuda\n" \
 	+ "Mando: stick izq. mover (a tope = esprintar; L3 lo fija) · A saltar/trepar · B agacharse (en carrera: rodar) · R3 rodar\n" \
 	+ "X recoger/usar o atacar · RT atacar · LT bloquear · View equipo · Y fabricar · LB/RB y stick der. girar · D-pad: izq./der. zoom, arriba mejorar, abajo ayuda · Start pausa"
 
