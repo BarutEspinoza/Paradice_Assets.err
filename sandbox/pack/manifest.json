@@ -66,8 +66,7 @@
     "árbol",
     "abeto",
     "conífera",
-    "bosque",
-    "nieve"
+    "bosque"
    ]
   },
   {
@@ -644,7 +643,7 @@
    },
    "size_m": [
     2.475,
-    2.226,
+    2.235,
     4.97
    ],
    "anchor_px": [
@@ -720,7 +719,6 @@
     "árbol",
     "pino",
     "conífera",
-    "nieve",
     "bosque"
    ]
   },
@@ -5379,8 +5377,7 @@
     "árbol",
     "abeto",
     "conífera",
-    "bosque",
-    "nieve"
+    "bosque"
    ]
   },
   {
@@ -5441,8 +5438,7 @@
     "pino",
     "abeto",
     "conífera",
-    "bosque",
-    "nieve"
+    "bosque"
    ]
   },
   {
@@ -5627,8 +5623,8 @@
    "label_es": "Cedro nevado",
    "category": "naturaleza/arboles",
    "png": "sprites/nat_cedar_snowy.png",
-   "frame_w": 202,
-   "frame_h": 221,
+   "frame_w": 184,
+   "frame_h": 222,
    "views": 1,
    "view_map": [
     0,
@@ -5662,13 +5658,13 @@
     }
    },
    "size_m": [
-    6.305,
-    6.146,
+    5.696,
+    5.553,
     6.5
    ],
    "anchor_px": [
-    101.0,
-    137.0
+    92.0,
+    138.0
    ],
    "breakable": true,
    "break_anims": [
@@ -5678,6 +5674,187 @@
     "cedro",
     "árbol",
     "pino parasol",
+    "nieve"
+   ]
+  },
+  {
+   "id": "nat_pine_snowy",
+   "label_es": "Pino nevado",
+   "category": "naturaleza/arboles",
+   "png": "sprites/nat_pine_snowy.png",
+   "frame_w": 208,
+   "frame_h": 216,
+   "views": 1,
+   "view_map": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "shake": {
+     "row": 1,
+     "frames": 8,
+     "fps": 14.0,
+     "loop": false
+    },
+    "fall": {
+     "row": 2,
+     "frames": 10,
+     "fps": 10.0,
+     "loop": false,
+     "break": true
+    }
+   },
+   "size_m": [
+    4.425,
+    4.425,
+    6.632
+   ],
+   "anchor_px": [
+    104.0,
+    149.0
+   ],
+   "breakable": true,
+   "break_anims": [
+    "fall"
+   ],
+   "tags": [
+    "pino",
+    "árbol",
+    "abeto",
+    "conífera",
+    "nieve"
+   ]
+  },
+  {
+   "id": "nat_spruce_snowy",
+   "label_es": "Pícea nevada",
+   "category": "naturaleza/arboles",
+   "png": "sprites/nat_spruce_snowy.png",
+   "frame_w": 230,
+   "frame_h": 233,
+   "views": 4,
+   "view_map": [
+    0,
+    1,
+    2,
+    3,
+    0,
+    1,
+    2,
+    3
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "shake": {
+     "row": 4,
+     "frames": 8,
+     "fps": 14.0,
+     "loop": false
+    },
+    "fall": {
+     "row": 8,
+     "frames": 10,
+     "fps": 10.0,
+     "loop": false,
+     "break": true
+    }
+   },
+   "size_m": [
+    2.365,
+    2.365,
+    7.5
+   ],
+   "anchor_px": [
+    115.0,
+    165.0
+   ],
+   "breakable": true,
+   "break_anims": [
+    "fall"
+   ],
+   "tags": [
+    "pícea",
+    "árbol",
+    "pino",
+    "abeto",
+    "conífera",
+    "nieve"
+   ]
+  },
+  {
+   "id": "nat_fir_snowy",
+   "label_es": "Abeto nevado",
+   "category": "naturaleza/arboles",
+   "png": "sprites/nat_fir_snowy.png",
+   "frame_w": 220,
+   "frame_h": 232,
+   "views": 1,
+   "view_map": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8,
+     "fps": 6.0,
+     "loop": true
+    },
+    "shake": {
+     "row": 1,
+     "frames": 8,
+     "fps": 14.0,
+     "loop": false
+    },
+    "fall": {
+     "row": 2,
+     "frames": 10,
+     "fps": 10.0,
+     "loop": false,
+     "break": true
+    }
+   },
+   "size_m": [
+    4.425,
+    4.425,
+    7.376
+   ],
+   "anchor_px": [
+    110.0,
+    163.0
+   ],
+   "breakable": true,
+   "break_anims": [
+    "fall"
+   ],
+   "tags": [
+    "abeto",
+    "árbol",
+    "pino",
+    "conífera",
     "nieve"
    ]
   },

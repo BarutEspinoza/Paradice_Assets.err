@@ -205,6 +205,12 @@ func _run() -> void:
 		await shot_zoom(m, "11_acantilado_45_" + bname, 0.7)
 		m.rotate_camera(-1)
 		await create_timer(0.6).timeout
+	var beach := find_terrace(wg, "playa")
+	m.local_player.teleport(beach.x, beach.y)
+	await wait_chunks(m, 45)
+	for i in 30:
+		await process_frame
+	await shot_zoom(m, "12_playa", 0.8)
 	m.queue_free()
 	await process_frame
 	quit(0)

@@ -225,5 +225,51 @@
    "gap": 0.05,
    "droop": 0.15
   }
+ },
+ {
+  "id": "nat_pine_snowy",
+  "recipe": "tree.conifer",
+  "label_es": "Pino nevado",
+  "tags": [
+   "pino",
+   "nieve"
+  ],
+  "params": {
+   "tiers": 4,
+   "gap": 0.12,
+   "snow": true
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
+ },
+ {
+  "id": "nat_spruce_snowy",
+  "recipe": "tree.conifer",
+  "label_es": "Pícea nevada",
+  "tags": [
+   "pícea",
+   "nieve"
+  ],
+  "params": {
+   "tiers": 7,
+   "width": 0.7,
+   "height": 1.5,
+   "droop": 0.9,
+   "leaf": "leaf_dark",
+   "leaf_shade": "leaf_green",
+   "snow": true
+  },
+  "variation": {
+   "height": 0.12,
+   "tiers": 1.0,
+   "width": 0.1,
+   "gap": 0.05,
+   "droop": 0.15
+  }
  }
 ]

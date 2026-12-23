@@ -318,6 +318,14 @@ func _ao_material() -> StandardMaterial3D:
 func _cliff_material(bi: int, part: String) -> StandardMaterial3D:
 	var key := "cl|%d|%s" % [bi, part]
 	if not _mats.has(key):
+		if part == "slope":   # ladera nevada: la misma textura del suelo del bioma
+			for c in pack.biomes[wg.biome_ids[bi]].get("organic", {}).get("capas", []):
+				if c["rol"] == "floor":
+					var ms := _flat_material(pack._load_tex(c["superbloque"]), false)
+					ms.texture_repeat = true
+					_mats[key] = ms
+					return ms
+			return _material(bi, "floor")
 		var d: Dictionary = {}
 		if bi >= 0:
 			d = pack.biomes[wg.biome_ids[bi]].get("cliff", {})
@@ -328,7 +336,7 @@ func _cliff_material(bi: int, part: String) -> StandardMaterial3D:
 		var m := _flat_material(pack._load_tex(d[part]), part != "body" and part != "top")
 		m.texture_repeat = true
 		if part != "body" and part != "top":
-			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR if part != "foot" else BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR if part != "foot" and not (part == "lip" and bi >= 0 and wg.biome_ids[bi] == "nieve") else BaseMaterial3D.TRANSPARENCY_ALPHA
 			m.alpha_scissor_threshold = 0.45
 		_mats[key] = m
 	return _mats[key]

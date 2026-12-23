@@ -8,7 +8,8 @@ import json, os, sys
 from PIL import Image
 
 BIOME = {  # etiqueta de bioma por sprite (sin etiqueta = aparece en todos)
-    "nat_pine": ["bosque", "nieve"], "nat_pine_tall": ["bosque", "nieve"], "nat_spruce": ["bosque", "nieve"], "nat_fir_young": ["nieve", "bosque"],
+    "nat_pine": ["bosque"], "nat_pine_tall": ["bosque"], "nat_spruce": ["bosque"], "nat_fir_young": ["bosque"],
+    "nat_pine_snowy": ["nieve"], "nat_spruce_snowy": ["nieve"], "nat_fir_snowy": ["nieve"],
     "nat_birch": ["bosque"], "nat_oak": ["bosque"], "nat_oak_old": ["bosque"], "nat_beech": ["bosque"], "nat_maple": ["bosque"],
     "nat_poplar": ["bosque"], "nat_apple": ["bosque"], "nat_sequoia": ["bosque"], "nat_willow": ["bosque"], "nat_jungle_tree": ["bosque"],
     "nat_birch_snowy": ["nieve"], "nat_oak_snowy": ["nieve"], "nat_oak_bare_snowy": ["nieve"], "nat_cedar_snowy": ["nieve"],

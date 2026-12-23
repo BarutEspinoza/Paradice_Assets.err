@@ -30,6 +30,36 @@ static func _quad(s: Dictionary, p: Array, uv: Array, col: Color, col2: Variant 
 		s["uv"].append(uv[k])
 		s["c"].append(col if k < 2 else low)
 
+## Recolorea los 6 vértices del último quad de suelo.
+static func _tint_flat(s: Dictionary, tint: float) -> void:
+	var c: PackedColorArray = s["c"]
+	for k in 6:
+		c[c.size() - 6 + k] = Color(tint, tint, tint)
+	s["c"] = c
+
+## Nieve: niveles bajos en penumbra azul y altos blancos. Se interpola por vértice para que el cambio de bioma no marque casillas.
+static func _tint_ground(s: Dictionary, wg: WorldGen, data: Dictionary, pts: Array, sl: int, tint: float) -> void:
+	var nb := wg.biome_ids.find("nieve")
+	var hi := clampf(sl / 6.0, 0.0, 1.0)
+	var cold := Color(0.74 + 0.26 * hi, 0.80 + 0.20 * hi, 0.92 + 0.08 * hi)
+	var c: PackedColorArray = s["c"]
+	var order := [0, 1, 2, 1, 3, 2]
+	for k in 6:
+		var p: Vector3 = pts[order[k]]
+		var gx := p.x + WorldGen.PAD - 0.5
+		var gz := p.z + WorldGen.PAD - 0.5
+		var ix := floori(gx)
+		var iz := floori(gz)
+		var fx := gx - ix
+		var fz := gz - iz
+		var w := 0.0
+		for q in 4:
+			var cell := ix + (q & 1) + (iz + (q >> 1)) * WorldGen.W
+			if data["bio"][cell] == nb:
+				w += (fx if q & 1 else 1.0 - fx) * (fz if q >> 1 else 1.0 - fz)
+		c[c.size() - 6 + k] = Color(tint, tint, tint).lerp(cold, w)
+	s["c"] = c
+
 ## ground: resultado de Ground.compose (o vacio: suelo por casillas). phase: fase del superbloque de agua.
 static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: Ground = null, phase: Vector2i = Vector2i.ZERO) -> Array:
 	var surfs := {}
@@ -92,7 +122,8 @@ static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: G
 			if wet:
 				var cell := Vector2(posmod(ox + i + phase.x, period), posmod(oz + j + phase.y, period))
 				var under := [Vector3(i, wy - 0.02, j), Vector3(i + 1, wy - 0.02, j), Vector3(i, wy - 0.02, j + 1), Vector3(i + 1, wy - 0.02, j + 1)]
-				_quad(_surf(surfs, bi, "water"), under, [cell / period, (cell + Vector2(1, 0)) / period,
+				var wbi: int = ground["liq_bi"] if ground["liq"][i + j * CS] == 1 else bi
+				_quad(_surf(surfs, wbi, "water"), under, [cell / period, (cell + Vector2(1, 0)) / period,
 					(cell + Vector2(0, 1)) / period, (cell + Vector2(1, 1)) / period], Color.WHITE)
 			var n_sub := S if split[(i + 1) + (j + 1) * (CS + 2)] == 1 else 1
 			var step := 1.0 / n_sub
@@ -134,7 +165,11 @@ static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: G
 						var uv: Array = []
 						for n in 4:
 							uv.append(pl[n] / float(CS))
-						_quad(_surf(surfs, 0, "ground_alpha" if wet else "ground"), pts, uv, Color(tint, tint, tint))
+						_quad(_surf(surfs, 0, "ground_alpha" if wet else "ground"), pts, uv, Color.WHITE)
+						if not water and ramp == WorldGen.NONE_RAMP:
+							_tint_ground(surfs[("0|ground_alpha" if wet else "0|ground")], wg, data, pts, sl, tint)
+						else:
+							_tint_flat(surfs[("0|ground_alpha" if wet else "0|ground")], tint)
 					else:
 						var uvl: Array = []
 						for n in 4:
@@ -241,6 +276,23 @@ static func _side(surfs: Dictionary, wg: WorldGen, data: Dictionary, i: int, j: 
 	var q1 := Vector3(p1.x, b1, p1.z)
 	var tone := Color(sh, sh, sh)
 	var dark := Color(sh * 0.72, sh * 0.72, sh * 0.78)
+	var snow_biome: bool = style >= 0 and wg.biome_ids[bi] == "nieve"
+	# costado de rampa en la nieve: ladera nevada en sombra, no una pared triangular
+	var sandy: bool = style >= 0 and wg.biome_ids[bi] == "playa"
+	if (snow_biome or sandy) and (own != WorldGen.NONE_RAMP or ramp != WorldGen.NONE_RAMP) and absf(h0 - h1) > 0.12:
+		var v0s := Vector2(u0, p0.y / 8.0)
+		var v1s := Vector2(u1, p1.y / 8.0)
+		var hi := Color(0.80, 0.86, 0.98) if side != 2 else Color(0.90, 0.94, 1.0)
+		var lo := Color(0.56, 0.66, 0.88)
+		if sandy:
+			hi = Color(0.84, 0.76, 0.66) if side != 2 else Color(0.94, 0.86, 0.74)
+			lo = Color(0.62, 0.50, 0.42)
+		_quad(_surf(surfs, style, "cl:slope"), [p0, p1, q0, q1], [v0s, v1s, Vector2(u0, b0 / 8.0 + 0.1), Vector2(u1, b1 / 8.0 + 0.1)], hi, lo)
+		var edge_o := out * 0.012
+		var thick := Vector3(0, 0.07, 0)
+		_quad(_surf(surfs, style, "cl:slope"), [p0 + edge_o, p1 + edge_o, p0 - thick + edge_o, p1 - thick + edge_o],
+			[v0s, v1s, v0s, v1s], Color.WHITE)
+		return
 	# cuerpo de roca (estratos alineados con la altura del mundo)
 	_quad(_surf(surfs, style, "cl:body"), [p0, p1, q0, q1], [Vector2(u0, -p0.y / 2.0), Vector2(u1, -p1.y / 2.0),
 		Vector2(u0, -b0 / 2.0), Vector2(u1, -b1 / 2.0)], tone, dark if maxf(h0, h1) > 0.6 else tone)
@@ -265,10 +317,20 @@ static func _side(surfs: Dictionary, wg: WorldGen, data: Dictionary, i: int, j: 
 	var v0 := 1.1 / 7.0 if side == 2 else 0.01    # de frente el labio ya marca el borde
 	_quad(_surf(surfs, style, "cl:rim"), [p0 + up, p1 + up, p0 + inw + up, p1 + inw + up],
 		[Vector2(u0, v0), Vector2(u1, v0), Vector2(u0, 0.99), Vector2(u1, 0.99)], Color.WHITE)
+	# nieve: en los bordes que miran hacia otro lado no se ve la pared; un contorno azul y un filo blanco marcan el escalón
+	if snow_biome and side != 2 and big > 0.3:
+		var w1 := -out * 0.09
+		var w2 := -out * 0.22
+		var u2 := Vector3(0, 0.012, 0)
+		var z2 := [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
+		_quad(_surf(surfs, 0, "ao"), [p0 + u2, p1 + u2, p0 + w1 + u2, p1 + w1 + u2], z2, Color(0.22, 0.34, 0.66, 0.85))
+		_quad(_surf(surfs, 0, "ao"), [p0 + w1 + u2, p1 + w1 + u2, p0 + w2 + u2, p1 + w2 + u2], z2,
+			Color(1, 1, 1, 0.95), Color(1, 1, 1, 0.0))
 	# sombra de contacto sobre el suelo de abajo
 	if not water and big > 0.3:
 		var a0 := q0 + up
 		var a1 := q1 + up
-		var far := out * AO
+		var far := out * (AO * 1.6 if snow_biome else AO)
+		var near_col := Color(0.12, 0.22, 0.52, 0.45) if snow_biome else Color(0.06, 0.04, 0.12, 0.42)
 		_quad(_surf(surfs, 0, "ao"), [a0, a1, a0 + far, a1 + far], [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO],
-			Color(0.06, 0.04, 0.12, 0.42), Color(0.06, 0.04, 0.12, 0.0))
+			near_col, Color(near_col.r, near_col.g, near_col.b, 0.0))

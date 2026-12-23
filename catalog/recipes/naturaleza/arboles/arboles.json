@@ -515,6 +515,7 @@
     ],
     "material": "snowm"
    },
+   {"if": "snow&&bare", "repeat": 6, "as": "i", "bone": "top", "shape": "ellipsoid", "pos": ["sin(i*60+10)*0.2*c", "h*0.16+0.07*c*(i%2)+0.012", "cos(i*60+10)*0.2*c"], "size": [0.022, 0.012, 0.022], "material": "snowm"},
    {
     "if": "fruit&&!bare",
     "repeat": "fruit_count",
@@ -1692,7 +1693,7 @@
     "shape": "ellipsoid",
     "pos": [
      "sin(i*140)*0.05*s",
-     "h*(-0.12+0.8*i/pads*0.4)",
+     "h*(-0.2+0.56*i/pads)",
      "cos(i*140)*0.05*s"
     ],
     "size": [
@@ -1712,7 +1713,7 @@
     "shape": "ellipsoid",
     "pos": [
      0,
-     "h*0.26",
+     "h*0.34",
      0
     ],
     "size": [
@@ -1730,7 +1731,7 @@
     "shape": "ellipsoid",
     "pos": [
      "sin(i*140)*0.05*s",
-     "h*(-0.12+0.8*i/pads*0.4)+0.04",
+     "h*(-0.2+0.56*i/pads)+0.035",
      "cos(i*140)*0.05*s"
     ],
     "size": [

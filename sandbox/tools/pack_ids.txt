@@ -122,4 +122,7 @@ nat_sequoia
 nat_baobab
 nat_willow
 nat_cedar_snowy
+nat_pine_snowy
+nat_spruce_snowy
+nat_fir_snowy
 nat_jungle_tree

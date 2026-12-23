@@ -10,8 +10,8 @@
 
 namespace pm {
 
-enum class Surface : uint8_t { Plain, Foliage, Bark, Rock, Wood };
-enum class Stamp : uint8_t { Leaf, LeafSmall, Needle, Strand };
+enum class Surface : uint8_t { Plain, Foliage, Bark, Rock, Wood, Birch, Snow };
+enum class Stamp : uint8_t { Leaf, LeafSmall, Needle, Strand, Snow };
 
 struct PixelMat {
   Rgb c[5];               // sombra profunda, sombra, base, luz, brillo
@@ -28,6 +28,7 @@ struct LeafAnchor {
   bool has_cl = false;
   Stamp stamp = Stamp::Leaf;
   uint8_t var = 0;
+  int mat = -1;                    // material propio (nieve sobre el follaje); -1 = el de la parte
 };
 
 struct PixelStyle {

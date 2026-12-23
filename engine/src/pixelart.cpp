@@ -61,6 +61,7 @@ bool starts(const std::string& s, const char* p) { return s.compare(0, std::strl
 Surface classify(const Material& m) {
   const std::string &r = m.ramp_name, &n = m.name;
   const bool leafy_name = n == "m_0" || n == "m_1" || n == "leaf" || n == "leaf2" || n == "pad0" || n == "pad1";
+  if (n == "snowm") return Surface::Snow;
   if (starts(r, "leaf_") || r == "moss" || n == "__moss") return Surface::Foliage;
   if (r == "stone" || n == "stone" || n == "stone2" || n == "rock") return Surface::Rock;
   if (n == "bark" || n == "trunk" || r == "bark") return Surface::Bark;
@@ -141,6 +142,7 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
     PixelMat pm_;
     pixel_ramp(m.ramp, pm_.c, pm_.line, starts(m.ramp_name, "skin"));
     pm_.surface = classify(m);
+    if (pm_.surface == Surface::Bark && pm_.c[2].v[0] + pm_.c[2].v[1] + pm_.c[2].v[2] > 540) pm_.surface = Surface::Birch;
     pm_.keep = m.keep;
     st->mats.push_back(pm_);
   }
@@ -153,6 +155,19 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
   }
   if (!stamps) return st;
   uint32_t seed = 977u;
+  int snow_mat = -1;
+  for (size_t i = 0; i < asset.materials.size(); i++)
+    if (asset.materials[i].name == "snowm")
+      for (const Part& p : asset.parts)
+        if (p.mat == (int)i) { snow_mat = (int)i; break; }   // solo si el árbol está nevado
+  std::vector<LeafAnchor> snow;   // manojos de nieve que se apoyan en ramas y copas
+  auto add_snow = [&](LeafAnchor a) {
+    a.stamp = Stamp::Snow;
+    a.mat = snow_mat;
+    a.has_cl = false;
+    a.bias = 0;
+    snow.push_back(a);
+  };
   for (size_t k = 0; k < st->parts.size(); k++) {
     Part& p = st->parts[k];
     if (st->mats[(size_t)p.mat].surface != Surface::Foliage) continue;
@@ -169,18 +184,21 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
     }
     Stamp kind;
     double spacing;
+    double mid = thin;
+    if (p.kind == Shape::Ellipsoid) mid = (p.size[0] + p.size[1] + p.size[2]) * ppu - thin - thick;
     if (p.kind == Shape::Frustum && p.r1 < 0.5 * p.r0 && thin >= 5) { kind = Stamp::Needle; spacing = 5.0; }
     else if (p.kind == Shape::Capsule && thick > 2.5 * thin && thin < 6) {
       if (std::fabs(p.R.m[1][1]) < 0.7) continue;   // solo colgantes (sauce); los raquis de palma se quedan limpios
-      kind = Stamp::Strand; spacing = 3.8;
+      kind = Stamp::Strand; spacing = 3.0;
     }
-    else if (p.kind == Shape::Ellipsoid && thick > 2.2 * thin) {
+    else if (p.kind == Shape::Ellipsoid && thick > 2.2 * mid) {
       const bool hanging = p.size[1] > 2.2 * std::max(p.size[0], p.size[2]) && thin >= 2.0;
       if (!hanging) continue;   // hojas alargadas (palma): se detallan por píxel
       kind = Stamp::Strand; spacing = 3.8;
     }
     else if (thin >= 9) { kind = Stamp::Leaf; spacing = 5.0; }
     else if (thin >= 3.2) { kind = Stamp::LeafSmall; spacing = 3.6; }
+    else if (p.kind == Shape::Ellipsoid && mid >= 4.0) { kind = Stamp::LeafSmall; spacing = 3.4; }   // almohadillas planas (cedro)
     else continue;
     int count = (int)std::lround(part_surface_area_px(p, ppu) / (spacing * spacing));
     count = std::min(std::max(count, 6), 900);
@@ -222,20 +240,68 @@ std::shared_ptr<const PixelStyle> build_pixel_style(const Asset& asset, double p
         a.p = v3(a.n[0] * p.radius * 0.8, y, a.n[2] * p.radius * 0.8);
       } else {
         const double t = 1 - std::sqrt(1 - u * 0.97);   // más anclas donde el cono es ancho (abajo)
-        const double rad = p.r0 + (p.r1 - p.r0) * t;
-        a.p = v3(std::cos(ang) * rad * p.sx * inset, -p.half + 2 * p.half * t, std::sin(ang) * rad * p.sz * inset);
+        // ramas: el piso se reparte en lóbulos cuyas puntas sobresalen y caen
+        const int lobes = std::max(5, std::min(9, (int)std::lround(p.r0 * ppu / 3.0)));
+        const double f = std::cos(ang * lobes + 6.28 * h01((int)k, 3, 5, seed));
+        const double out = t < 0.45 ? 0.82 + 0.30 * std::fmax(0.0, f) : 1.0;
+        const double droop = t < 0.3 ? 0.22 * p.half * std::fmax(0.0, f) : 0.0;
+        const double rad = (p.r0 + (p.r1 - p.r0) * t) * out;
+        a.p = v3(std::cos(ang) * rad * p.sx * inset, -p.half + 2 * p.half * t - droop, std::sin(ang) * rad * p.sz * inset);
         a.n = v3(std::cos(ang) / p.sx, (p.r0 - p.r1) / (2 * p.half), std::sin(ang) / p.sz);
-        a.bias = (int8_t)(t < 0.13 ? 1 : (t > 0.46 ? -2 : (t > 0.28 ? -1 : 0)));   // borde del piso claro, bajo el piso siguiente oscuro
+        int bias = t < 0.13 ? 1 : (t > 0.46 ? -2 : (t > 0.28 ? -1 : 0));   // borde del piso claro, bajo el piso siguiente oscuro
+        if (t < 0.3) bias += f > 0.6 ? 1 : (f < -0.35 ? -2 : 0);          // punta iluminada, hueco entre ramas oscuro
+        a.bias = (int8_t)bias;
+        if (snow_mat >= 0 && t < 0.42) {   // grumos irregulares de nieve sobre cada rama
+          const int sector = ifloor((std::fmod(ang, 6.283185307) / 6.283185307) * lobes * 2);
+          if (h01(sector, (int)k, 11, seed) < 0.62 && h01(i, (int)k, 12, seed) < (t < 0.3 ? 0.75 : 0.4)) {
+            LeafAnchor s = a;
+            s.p[1] += 1.0 / ppu;
+            add_snow(s);
+          }
+        }
       }
       const double nn = std::fmax(norm(a.n), 1e-12);
       a.n = v3(a.n[0] / nn, a.n[1] / nn, a.n[2] / nn);
       st->anchors.push_back(a);
+      if (snow_mat >= 0 && kind != Stamp::Needle && kind != Stamp::Strand && a.n[1] > 0.25) {
+        const double cell = 8.0 / ppu;
+        const double h = h01(ifloor(a.p[0] / cell), ifloor(a.p[1] / cell) + 31 * (int)k, ifloor(a.p[2] / cell), seed + 5);
+        if (h < std::fmin(0.5, (a.n[1] - 0.2) * 0.9) && h01(i, (int)k, 13, seed) < 0.8) add_snow(a);
+      }
     }
     // núcleo encogido: la silueta la dibujan los racimos
-    const double s = kind == Stamp::Strand ? 0.55 : 0.84;
+    const double s = kind == Stamp::Strand ? 0.4 : (kind == Stamp::Needle ? 0.76 : 0.84);
     if (p.kind == Shape::Ellipsoid) for (int c = 0; c < 3; c++) p.size[c] *= s;
     else if (p.kind == Shape::Capsule) p.radius *= s;
     else { p.r0 *= s; p.r1 *= s; }
+  }
+  // ramas desnudas: nieve a lo largo del lomo
+  if (snow_mat >= 0)
+    for (size_t k = 0; k < st->parts.size(); k++) {
+      const Part& p = st->parts[k];
+      const Surface sf = st->mats[(size_t)p.mat].surface;
+      if (p.kind != Shape::Capsule || (sf != Surface::Bark && sf != Surface::Birch) || p.radius * ppu > 3.0) continue;
+      V3 up = v3(p.R.m[1][0], p.R.m[1][1], p.R.m[1][2]);
+      if (std::fabs(up[1]) > 0.93) continue;   // rama casi vertical: no acumula
+      up[1] = 0.0;                              // perpendicular al eje de la rama
+      const double nn = std::fmax(norm(up), 1e-12);
+      up = v3(up[0] / nn, up[1] / nn, up[2] / nn);
+      const int cnt = std::max(2, (int)std::lround(2 * p.half * ppu / 3.0));
+      for (int i = 0; i < cnt; i++) {
+        if (h01(i / 2, (int)k, 15, seed) > 0.6) continue;
+        LeafAnchor a;
+        a.part = (int)k;
+        a.var = (uint8_t)(h01(i, (int)k, 16, seed) * 250);
+        const double y = -p.half + 2 * p.half * (i + 0.5) / cnt, r = p.radius + 0.6 / ppu;
+        a.p = v3(up[0] * r, y + up[1] * r, up[2] * r);
+        a.n = up;
+        add_snow(a);
+      }
+    }
+  if (!snow.empty()) {   // la nieve apoyada sustituye a los elipsoides blancos
+    for (Part& p : st->parts)
+      if (p.mat == snow_mat) { p.size = v3(1e-5, 1e-5, 1e-5); p.radius = p.r0 = p.r1 = 1e-5; p.half = 1e-5; p.bound = 1e-4; }
+    st->anchors.insert(st->anchors.end(), snow.begin(), snow.end());
   }
   return st;
 }
@@ -258,12 +324,18 @@ static const char* const kStrand[2][7] = {
   {"lH", "lm", ".l", "lm", "md", ".m", ".d"},
   {".l", "lH", "lm", "m.", "lm", "md", "d."}};
 
+static const char* const kSnow[3][4] = {
+  {"..HH...", ".HHHHl.", "llHHlmm", ".dmddm."},
+  {".HHl.", "HHHll", "lmlmd", "..d.."},
+  {"...HH.", ".lHHHl", "lHHlmm", "dm.md."}};
+
 struct StampDef { const char* const* rows; int w, h; };
 static StampDef stamp_def(Stamp s, int var) {
   switch (s) {
     case Stamp::Leaf: return {kLeaf[var % 3], 7, 6};
     case Stamp::LeafSmall: return {kLeafSmall[var % 3], 5, 4};
     case Stamp::Needle: return {kNeedle[var % 3], 7, 5};
+    case Stamp::Snow: return var % 3 == 1 ? StampDef{kSnow[1], 5, 4} : StampDef{kSnow[var % 3], var % 3 ? 6 : 7, 4};
     default: return {kStrand[var % 2], 2, 7};
   }
 }
@@ -322,7 +394,7 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
         const V3 pl = pw.gen ? mulv(pw.Li, o) : vmul(o, pw.R);   // punto en píxeles locales
         const double X = pl[0] * ppu, Y = pl[1] * ppu, Z = pl[2] * ppu;
         const uint32_t sd = 4001u + (uint32_t)part;
-        if (sf == Surface::Bark) {
+        if (sf == Surface::Bark || sf == Surface::Birch) {
           const double r = std::max(pt.radius, std::max(pt.r0, pt.r1)) * ppu;
           const double u = std::atan2(pl[2], pl[0]) * std::max(r, 2.0) / 2.2;
           const int cu = ifloor(u);
@@ -331,6 +403,13 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
           if (k < 0.34) add = -1;
           else if (k > 0.80) add = 1;
           if (h01(cu, ifloor(Y / 2.0), 2, sd) < 0.05) add = -2;   // nudos
+          if (sf == Surface::Birch) {   // lentejuelas oscuras horizontales
+            if (add < 0) add = 0;
+            if (h01(ifloor(u / 2.4), ifloor(Y / 2.6 + 0.4 * h01(cu, 0, 3, sd)), 4, sd) < 0.2) add = -4;
+          } else if (r > 5.5) {          // surcos verticales en troncos gruesos
+            const double fu = u * 0.8 + 0.6 * h01(ifloor(Y / 7.0), 0, 5, sd);
+            if (fu - std::floor(fu) < 0.2) add = -2;
+          }
         } else if (sf == Surface::Wood) {
           // veta: líneas a lo largo del eje mayor, cada ~4 px en el eje transversal
           int major = 1;
@@ -362,8 +441,9 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
           if (sp < 0.02) add -= 1;
           else if (sp > 0.985) add += 1;
         } else if (sf == Surface::Foliage) {
-          if (pt.kind == Shape::Ellipsoid && std::max(pt.size[0], std::max(pt.size[1], pt.size[2])) >
-                                                 3.0 * std::min(pt.size[0], std::min(pt.size[1], pt.size[2]))) {
+          const double smax = std::max(pt.size[0], std::max(pt.size[1], pt.size[2]));
+          const double smin = std::min(pt.size[0], std::min(pt.size[1], pt.size[2]));
+          if (pt.kind == Shape::Ellipsoid && smax > 2.2 * (pt.size[0] + pt.size[1] + pt.size[2] - smax - smin)) {
             // hoja alargada (palma): nervio central claro y folíolos en espiga
             int major = pt.size[0] >= pt.size[1] && pt.size[0] >= pt.size[2] ? 0 : (pt.size[1] >= pt.size[2] ? 1 : 2);
             const double along = major == 0 ? X : (major == 1 ? Y : Z);
@@ -423,6 +503,11 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
         lam = 0.70 * lam + 0.38 * rel * std::fmin(1.0, dn * ppu / 4.0);
       }
       int lv = lam < -0.05 ? 0 : (lam < 0.42 ? 1 : (lam < 0.80 ? 2 : 3));
+      if (a.stamp == Stamp::Snow) {   // blanco en la cara iluminada, gris azulado en la sombra
+        const double depth = dot(v3(wp[0] + dT[0], wp[1] + dT[1], wp[2] + dT[2]), cam.d);
+        vis.push_back({depth - 0.05, (int)std::floor(sx), (int)std::floor(sy), lam < 0.05 ? 1 : (lam < 0.55 ? 2 : 3), &a});
+        continue;
+      }
       if (yhi > ylo && (wp[1] - ylo) / (yhi - ylo) < 0.22) lv -= 1;
       if (a.stamp == Stamp::Needle) lv = std::min(lv, 2);   // coníferas: el brillo lo marca el borde de cada piso
       lv += a.bias;
@@ -434,7 +519,7 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
     const std::vector<Px> solid = px;   // profundidades del núcleo (oclusión)
     for (const Proj& v : vis) {
       const StampDef sd = stamp_def(v.a->stamp, v.a->var);
-      const int mat = st.parts[(size_t)v.a->part].mat;
+      const int mat = v.a->mat >= 0 ? v.a->mat : st.parts[(size_t)v.a->part].mat;
       const bool flip = (v.a->var & 8) != 0 && v.a->stamp == Stamp::Needle;
       for (int j = 0; j < sd.h; j++)
         for (int i = 0; i < sd.w; i++) {
@@ -459,7 +544,7 @@ void shade_pixel_art(const PixelStyle& st, const Camera& cam, const V3& light_w,
   auto at = [&](const std::vector<Px>& a, int y, int x) -> const Px* {
     return (x < 0 || y < 0 || x >= w || y >= h) ? nullptr : &a[(size_t)y * w + x];
   };
-  auto solid_surface = [&](int m) { return st.mats[(size_t)m].surface != Surface::Foliage; };
+  auto solid_surface = [&](int m) { return st.mats[(size_t)m].surface != Surface::Foliage && st.mats[(size_t)m].surface != Surface::Snow; };
   // 3) oclusión de contacto (algo más cercano arriba/izquierda) y luz de filo en aristas iluminadas
   {
     const std::vector<Px> src = px;

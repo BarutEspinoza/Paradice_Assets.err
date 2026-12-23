@@ -340,6 +340,7 @@
     "nat_pine_tall": {"h": 8.5},
     "nat_sequoia_giant": {"h": 9.0, "range": {"h": [5, 9.5]}},
     "nat_spruce": {"h": 7.5},
+    "nat_spruce_snowy": {"h": 7.5},
     "nat_ruin_column_fallen": {"l": 3.0, "range": {"l": [1.5, 5.0]}},
     "nat_seedling": {"h": 0.3, "range": {"h": [0.1, 3.0]}},
     "nat_vine_trellis": {"h": 2.2},

@@ -294,6 +294,14 @@ Image cliff_body(const CliffStyle& st, uint32_t seed) {
       else if (at(x, y - 2) != k || at(x - 1, y) != k) lv = std::min(4, lv + 1);
       if (at(x, y + 1) != k || at(x + 1, y) != k) lv = 0;             // junta en sombra
       else if (at(x, y + 2) != k) lv = std::max(0, lv - 1);
+      if (st.snow) {   // roca estratificada: vetas horizontales que ordenan la pared y dan escala a la altura
+        const double wob = (cnoise(x / 24.0, 0.5, W / 24, 1, seed + 12u) - 0.5) * 4.0;
+        const int row = (((int)std::floor(y + wob)) % 16 + 16) % 16;
+        lv = std::min(lv, 3);
+        if (row == 13) lv = 4;
+        else if (row >= 14) lv = 0;
+        else if (row < 3) lv = std::max(0, lv - 1);
+      }
       // bandas de estratos: tono general
       const double band = cnoise(x / 40.0, y / 8.0, 5, H / 8, seed + 9u);
       if (band < 0.36 && lv > 0) lv--;
@@ -310,13 +318,14 @@ Image cliff_body(const CliffStyle& st, uint32_t seed) {
         else if (dy == rh + 1 && std::abs(dx) < rw) c.put(x + dx, y + dy, st.rock[0], 255, true);
       }
   }
-  if (st.snow)   // nieve acumulada sobre algunos cantos
+  if (st.snow)   // nieve posada en tramos de las repisas
     for (int x = 0; x < W; x++)
-      for (int y = 0; y < H; y++)
-        if (at(x, y - 1) != at(x, y) && cnoise(x / 11.0, y / 9.0, W / 11 + 1, H / 9 + 1, seed + 31u) > 0.56) {
-          c.put(x, y, st.lip[3], 255, true);
-          c.put(x, y + 1, st.lip[2], 255, true);
-          if (crnd((uint32_t)x, (uint32_t)y, seed + 32u) & 1) c.put(x, y + 2, st.lip[1], 255, true);
+      for (int y = 13; y < H; y += 16)
+        if (cnoise(x / 9.0, y / 16.0, W / 9 + 1, H / 16, seed + 31u) > 0.55) {
+          const int yy = y - (int)std::lround((cnoise(x / 24.0, 0.5, W / 24, 1, seed + 12u) - 0.5) * 4.0);
+          c.put(x, yy - 1, st.lip[3], 255, true);
+          c.put(x, yy, st.lip[2], 255, true);
+          c.put(x, yy + 1, st.lip[0], 255, true);
         }
   return c.im;
 }
@@ -327,10 +336,18 @@ Image cliff_lip(const CliffStyle& st, uint32_t seed) {
   for (int x = 0; x < W; x++) {
     const double n = cnoise(x / 7.0, 0.5, W / 7 + 1, 1, seed + 50u), m = cnoise(x / 3.0, 2.5, W / 3, 4, seed + 51u);
     int d = 2 + (int)(n * 4.0 + m * 2.0);
-    if (st.snow) d = 2 + (int)(n * 4.0 + m * 1.5);
+    if (st.snow) d = 4 + (int)(n * 3.5 + m * 1.5);
     for (int y = 0; y < d; y++) c.put(x, y, st.lip[y == 0 ? 3 : (y >= d - 1 ? 0 : (y < d / 2 ? 2 : 1))]);
-    c.put(x, d, st.rock[0], 150);   // sombra bajo el labio
-    c.put(x, d + 1, st.rock[0], 80);
+    if (st.snow) {   // cornisa: filo blanco grueso y sombra azul suave debajo
+      c.put(x, 1, st.lip[3]);
+      c.put(x, d, 0x3a5290, 200);
+      c.put(x, d + 1, 0x2c3c70, 140);
+      c.put(x, d + 2, 0x2c3c70, 80);
+      c.put(x, d + 3, 0x2c3c70, 40);
+    } else {
+      c.put(x, d, st.rock[0], 150);   // sombra bajo el labio
+      c.put(x, d + 1, st.rock[0], 80);
+    }
     // matas y gotas colgantes / carámbanos
     if (st.snow && crnd((uint32_t)x, 1, seed + 52u) % 9 == 0) {
       const int len = 2 + (int)(crnd((uint32_t)x, 2, seed + 52u) % 5);
@@ -377,7 +394,7 @@ Image cliff_rim(const CliffStyle& st, uint32_t seed) {
   for (int x = 0; x < W; x++) {
     const double n = cnoise(x / 5.0, 0.5, W / 5 + 1, 1, seed + 70u);
     const int d = 3 + (int)(n * 3.5);
-    c.put(x, 0, st.rock[st.snow ? 2 : 0]);
+    c.put(x, 0, st.rock[st.snow ? 1 : 0]);
     c.put(x, 1, st.lip[3]);
     for (int y = 2; y < d && y < H; y++) c.put(x, y, st.lip[y == 2 ? 2 : 1], y == d - 1 ? 170 : 255);
     if (crnd((uint32_t)x, 5, seed + 71u) % 4 == 0 && d < H) c.put(x, d, st.lip[0], 200);
@@ -411,7 +428,7 @@ Image mountain_top(const CliffStyle& st, bool snowy, uint32_t seed) {
 
 CliffStyle cliff_style(const std::string& kind) {
   if (kind == "nieve")
-    return {{0x252c46, 0x3b466a, 0x546188, 0x7080a6, 0x99abca}, {0x343c56, 0x5c6884, 0x8a98b4}, {0x8fb0d8, 0xc4d8f0, 0xe6f1fc, 0xffffff}, 1, 0, 0};
+    return {{0x262f50, 0x3a4a74, 0x50669a, 0x6a82b2, 0x8ea6cc}, {0x343c56, 0x5c6884, 0x8a98b4}, {0x7c9cd0, 0xc4d8f0, 0xe6f1fc, 0xffffff}, 1, 0, 0};
   if (kind == "playa")
     return {{0x7a4a30, 0xa56a3e, 0xc48a52, 0xd9a866, 0xeccb8a}, {0x8c5a38, 0xb98050, 0xe0b878}, {0xb08a50, 0xd8b474, 0xecd296, 0xfae8b6}, 0, 0, 0};
   if (kind == "montana")
