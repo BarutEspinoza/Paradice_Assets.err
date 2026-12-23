@@ -1,0 +1,310 @@
+{
+ "semilla": 0,
+ "sonidos": [
+  {
+   "id": "aterrizaje",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "aterrizaje_01.wav",
+    "aterrizaje_02.wav",
+    "aterrizaje_03.wav",
+    "aterrizaje_04.wav",
+    "aterrizaje_05.wav"
+   ],
+   "segundos": [
+    0.19299319727891157,
+    0.19106575963718822,
+    0.18619047619047618,
+    0.19480725623582767,
+    0.19163265306122448
+   ]
+  },
+  {
+   "id": "chapoteo",
+   "categoria": "agua",
+   "loop": false,
+   "archivos": [
+    "chapoteo_01.wav",
+    "chapoteo_02.wav",
+    "chapoteo_03.wav",
+    "chapoteo_04.wav",
+    "chapoteo_05.wav"
+   ],
+   "segundos": [
+    0.7038548752834467,
+    0.6970068027210884,
+    0.7230839002267574,
+    0.7147165532879819,
+    0.7116553287981859
+   ]
+  },
+  {
+   "id": "escudo_bloqueo",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "escudo_bloqueo_01.wav",
+    "escudo_bloqueo_02.wav",
+    "escudo_bloqueo_03.wav",
+    "escudo_bloqueo_04.wav",
+    "escudo_bloqueo_05.wav",
+    "escudo_bloqueo_06.wav"
+   ],
+   "segundos": [
+    0.3153061224489796,
+    0.33476190476190476,
+    0.36210884353741496,
+    0.4217233560090703,
+    0.36308390022675735,
+    0.3107936507936508
+   ]
+  },
+  {
+   "id": "espada_impacto",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "espada_impacto_01.wav",
+    "espada_impacto_02.wav",
+    "espada_impacto_03.wav",
+    "espada_impacto_04.wav",
+    "espada_impacto_05.wav",
+    "espada_impacto_06.wav"
+   ],
+   "segundos": [
+    0.2584353741496599,
+    0.2566213151927438,
+    0.26852607709750564,
+    0.2435827664399093,
+    0.2543537414965986,
+    0.25090702947845805
+   ]
+  },
+  {
+   "id": "espada_swing",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "espada_swing_01.wav",
+    "espada_swing_02.wav",
+    "espada_swing_03.wav",
+    "espada_swing_04.wav",
+    "espada_swing_05.wav",
+    "espada_swing_06.wav"
+   ],
+   "segundos": [
+    0.29090702947845803,
+    0.2931972789115646,
+    0.2864625850340136,
+    0.29505668934240364,
+    0.2887528344671202,
+    0.297891156462585
+   ]
+  },
+  {
+   "id": "fuego_loop",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "fuego_loop_01.wav",
+    "fuego_loop_02.wav",
+    "fuego_loop_03.wav",
+    "fuego_loop_04.wav"
+   ],
+   "segundos": [
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "id": "golpe_madera",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "golpe_madera_01.wav",
+    "golpe_madera_02.wav",
+    "golpe_madera_03.wav",
+    "golpe_madera_04.wav",
+    "golpe_madera_05.wav",
+    "golpe_madera_06.wav"
+   ],
+   "segundos": [
+    0.2741269841269841,
+    0.24927437641723357,
+    0.2840362811791383,
+    0.25308390022675736,
+    0.2399092970521542,
+    0.2630839002267574
+   ]
+  },
+  {
+   "id": "golpe_piedra",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "golpe_piedra_01.wav",
+    "golpe_piedra_02.wav",
+    "golpe_piedra_03.wav",
+    "golpe_piedra_04.wav",
+    "golpe_piedra_05.wav",
+    "golpe_piedra_06.wav"
+   ],
+   "segundos": [
+    0.2505895691609977,
+    0.2582312925170068,
+    0.2531972789115646,
+    0.2545124716553288,
+    0.262108843537415,
+    0.2701133786848073
+   ]
+  },
+  {
+   "id": "paso_hierba",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_hierba_01.wav",
+    "paso_hierba_02.wav",
+    "paso_hierba_03.wav",
+    "paso_hierba_04.wav",
+    "paso_hierba_05.wav",
+    "paso_hierba_06.wav",
+    "paso_hierba_07.wav",
+    "paso_hierba_08.wav"
+   ],
+   "segundos": [
+    0.22834467120181406,
+    0.228140589569161,
+    0.22691609977324262,
+    0.22913832199546486,
+    0.2276643990929705,
+    0.22918367346938776,
+    0.22891156462585033,
+    0.22947845804988662
+   ]
+  },
+  {
+   "id": "paso_nieve",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_nieve_01.wav",
+    "paso_nieve_02.wav",
+    "paso_nieve_03.wav",
+    "paso_nieve_04.wav",
+    "paso_nieve_05.wav",
+    "paso_nieve_06.wav",
+    "paso_nieve_07.wav",
+    "paso_nieve_08.wav"
+   ],
+   "segundos": [
+    0.28888888888888886,
+    0.2892517006802721,
+    0.28997732426303857,
+    0.28913832199546485,
+    0.2894557823129252,
+    0.28993197278911564,
+    0.28922902494331065,
+    0.28947845804988664
+   ]
+  },
+  {
+   "id": "paso_piedra",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_piedra_01.wav",
+    "paso_piedra_02.wav",
+    "paso_piedra_03.wav",
+    "paso_piedra_04.wav",
+    "paso_piedra_05.wav",
+    "paso_piedra_06.wav",
+    "paso_piedra_07.wav",
+    "paso_piedra_08.wav"
+   ],
+   "segundos": [
+    0.16421768707482992,
+    0.1527437641723356,
+    0.17145124716553287,
+    0.1539002267573696,
+    0.17126984126984127,
+    0.16517006802721088,
+    0.1518140589569161,
+    0.16519274376417234
+   ]
+  },
+  {
+   "id": "recoger_objeto",
+   "categoria": "objetos",
+   "loop": false,
+   "archivos": [
+    "recoger_objeto_01.wav",
+    "recoger_objeto_02.wav",
+    "recoger_objeto_03.wav",
+    "recoger_objeto_04.wav",
+    "recoger_objeto_05.wav"
+   ],
+   "segundos": [
+    0.3172562358276644,
+    0.31732426303854877,
+    0.32,
+    0.3146031746031746,
+    0.31351473922902495
+   ]
+  },
+  {
+   "id": "salto",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "salto_01.wav",
+    "salto_02.wav",
+    "salto_03.wav",
+    "salto_04.wav"
+   ],
+   "segundos": [
+    0.20975056689342403,
+    0.20965986394557823,
+    0.20938775510204083,
+    0.20975056689342403
+   ]
+  },
+  {
+   "id": "ui_abrir",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "ui_abrir_01.wav",
+    "ui_abrir_02.wav",
+    "ui_abrir_03.wav",
+    "ui_abrir_04.wav"
+   ],
+   "segundos": [
+    0.40766439909297053,
+    0.4160544217687075,
+    0.4121541950113379,
+    0.40997732426303857
+   ]
+  },
+  {
+   "id": "ui_click",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "ui_click_01.wav",
+    "ui_click_02.wav",
+    "ui_click_03.wav",
+    "ui_click_04.wav"
+   ],
+   "segundos": [
+    0.05988662131519274,
+    0.059727891156462584,
+    0.059750566893424034,
+    0.05988662131519274
+   ]
+  }
+ ]
+}

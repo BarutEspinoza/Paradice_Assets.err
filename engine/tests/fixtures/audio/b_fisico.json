@@ -1,0 +1,10 @@
+{"id":"b_fisico","categoria":"prueba","duracion":0.5,"variantes":2,"canales":2,"sonoridad_db":-14,"capas":[
+ {"tipo":"modal","material":"metal","freq":[300,500],"pan":-0.5},
+ {"tipo":"modal","modos":[[1,1,0.2],[2.3,0.5,0.1]],"freq":220,"ganancia_db":-6},
+ {"tipo":"cuerda","freq":[180,260],"pan":0.5},
+ {"tipo":"clic","ganancia_db":-6},
+ {"tipo":"granos","grano":"burbuja","densidad":60,"freq_grano":[300,900]},
+ {"tipo":"granos","grano":"tono","densidad":40,"freq_grano":[900,2000],"ganancia_db":-12},
+ {"tipo":"ruido","color":"marron","ganancia_db":-12,"env":{"puntos":[[0,0],[0.1,1],[0.4,0]],"curva":"exp"}}],
+ "fx":[{"tipo":"filtro","modo":"hp","corte":80},{"tipo":"filtro","modo":"notch","corte":1000,"lfo":{"hz":3,"octavas":1}},
+  {"tipo":"tremolo","hz":8,"prof":0.3},{"tipo":"anillo","freq":30,"mezcla":0.2},{"tipo":"reverb","sala":0.5,"mezcla":0.3},{"tipo":"ganancia","db":-2}]}

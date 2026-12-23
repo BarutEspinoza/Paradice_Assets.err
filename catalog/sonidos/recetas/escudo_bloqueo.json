@@ -1,0 +1,19 @@
+{
+ "id": "escudo_bloqueo",
+ "categoria": "combate",
+ "descripcion": "Bloqueo con escudo de madera reforzado con hierro",
+ "duracion": 0.6,
+ "variantes": 6,
+ "pico_db": -3,
+ "capas": [
+  {"tipo": "clic", "freq": [1500, 2500], "dur_ms": 4, "ganancia_db": -8},
+  {"tipo": "modal", "material": "madera_hueca", "freq": [115, 145], "decaimiento": [0.9, 1.2], "golpe_ms": [2.5, 4], "rugosidad": 0.4},
+  {"tipo": "modal", "material": "metal", "freq": [480, 600], "decaimiento": [0.35, 0.5], "brillo": 0.7, "ganancia_db": [-11, -8], "golpe_ms": 1, "dispersion": 0.05},
+  {"tipo": "osc", "forma": "sine", "freq": {"de": 130, "a": 55, "t": 0.08}, "env": {"a": 0.002, "caida": 0.12}, "ganancia_db": -5}
+ ],
+ "fx": [
+  {"tipo": "saturar", "drive": 1.5},
+  {"tipo": "filtro", "modo": "lp", "corte": 7000, "q": 0.707},
+  {"tipo": "reverb", "sala": 0.25, "mezcla": 0.1}
+ ]
+}

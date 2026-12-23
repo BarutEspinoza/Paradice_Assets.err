@@ -1,0 +1,4 @@
+{"id":"c_bucle","categoria":"prueba","duracion":1.5,"loop":true,"crossfade":0.4,"capas":[
+ {"tipo":"ruido","color":"rosa","fx":[{"tipo":"filtro","modo":"bp","corte":800,"q":2,"lfo":{"hz":0.7,"octavas":1,"azar":true}}]},
+ {"tipo":"granos","densidad":20,"inicio":false,"ganancia_db":-6},
+ {"tipo":"osc","freq":110,"ganancia_db":-18}]}

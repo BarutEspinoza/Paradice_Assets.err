@@ -1,0 +1,17 @@
+{
+ "id": "aterrizaje",
+ "categoria": "movimiento",
+ "descripcion": "Aterrizaje: golpe de botas, polvo y correas",
+ "duracion": 0.38,
+ "variantes": 5,
+ "pico_db": -6,
+ "capas": [
+  {"tipo": "osc", "forma": "sine", "freq": {"de": [120, 145], "a": [48, 56], "t": 0.1}, "env": {"a": 0.003, "caida": 0.17}},
+  {"tipo": "ruido", "color": "marron", "env": {"a": 0.004, "caida": [0.12, 0.16]}, "ganancia_db": -3, "fx": [{"tipo": "filtro", "modo": "lp", "corte": [420, 600], "q": 0.707}]},
+  {"tipo": "ruido", "color": "rosa", "env": {"a": 0.002, "caida": 0.05}, "ganancia_db": -9, "fx": [{"tipo": "filtro", "modo": "bp", "corte": [900, 1400], "q": 0.8}]},
+  {"tipo": "granos", "t": 0.02, "dur": 0.2, "densidad": [220, 350], "freq_grano": [1200, 4500], "dur_grano_ms": [2, 7], "inicio": false, "env": {"a": 0.008, "caida": 0.15}, "ganancia_db": [-16, -12]}
+ ],
+ "fx": [
+  {"tipo": "reverb", "sala": 0.12, "mezcla": 0.07}
+ ]
+}

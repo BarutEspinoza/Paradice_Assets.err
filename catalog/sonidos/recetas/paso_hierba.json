@@ -1,0 +1,13 @@
+{
+ "id": "paso_hierba",
+ "categoria": "pasos",
+ "descripcion": "Paso sobre hierba: roce de briznas y apoyo suave",
+ "duracion": [0.24, 0.3],
+ "variantes": 8,
+ "pico_db": -9,
+ "capas": [
+  {"tipo": "granos", "densidad": [520, 750], "freq_grano": [1800, 6500], "dur_grano_ms": [2, 8], "q": 1.1, "env": {"puntos": [[0, 0.1], [0.018, 1], [[0.055, 0.075], 0.3], [[0.09, 0.13], [0.45, 0.8]], [0.22, 0]]}, "fx": [{"tipo": "filtro", "modo": "lp", "corte": [6000, 8500], "q": 0.707}]},
+  {"tipo": "ruido", "color": "marron", "ganancia_db": [-5, -2], "env": {"a": 0.006, "caida": [0.06, 0.09]}, "fx": [{"tipo": "filtro", "modo": "lp", "corte": [220, 340], "q": 0.707}]},
+  {"tipo": "ruido", "color": "rosa", "ganancia_db": [-16, -12], "env": {"puntos": [[0, 0], [0.03, 1], [0.18, 0]]}, "fx": [{"tipo": "filtro", "modo": "bp", "corte": [2200, 3400], "q": 0.8}]}
+ ]
+}

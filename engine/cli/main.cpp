@@ -17,6 +17,7 @@
 #endif
 #include "../include/pixmotor.h"
 #include "archetypes.hpp"
+#include "audio_cli.hpp"
 #include "catalog.hpp"
 #include "export.hpp"
 #include "options.hpp"
@@ -78,6 +79,8 @@ void usage() {
       "      tiles entries list [--category C] | info <id> | render <id> [--size N] [--seed S] [--param K=V] [--gif] --out F.png\n"
       "      tiles entries sheet <categoría|all> [--size 16|32] [--scale N] [--cols N] [--seed S] --out hoja.png   (muestras 2x2 etiquetadas)\n"
       "      tiles validate [--jobs N]                                       (recetas, entradas y biomas a 16/32/64 px; hilos en nativo)\n\n"
+      "  pixmotor-cli audio render <receta|id> --out DIR [--seed S] [--variants N]   (sonido procedural; ver catalog/README.md)\n"
+      "      audio batch <dir> --out DIR [--seed S] [--variants N] [--jobs N] | audio validate [receta|dir]\n\n"
       "Opciones de render/preview/variants:\n"
       "  --view rpg34|side|iso|top|<grados>  --dirs 1|4|8|N  --size PX  --preset paradice|default|icon  --icon  --roll DEG  --seed S\n"
       "  --anim a,b|all  --frames ANIM=N (repetible)  --param K=V (repetible)  --mirror  --jobs N  --ss N\n"
@@ -113,7 +116,7 @@ Args parse_args(int argc, char** argv) {
     } else {
       a.pos.push_back(k);
       if (a.target.empty()) a.target = k;
-      else if (a.cmd != "catalog" && a.cmd != "tiles" && a.pos.size() > 1) die("argumento inesperado: " + k);
+      else if (a.cmd != "catalog" && a.cmd != "tiles" && a.cmd != "audio" && a.pos.size() > 1) die("argumento inesperado: " + k);
     }
   }
   return a;
@@ -1050,6 +1053,15 @@ int main(int argc, char** argv) {
     if (a.cmd == "bench") return cmd_bench(a);
     if (a.cmd == "catalog") return cmd_catalog(a);
     if (a.cmd == "tiles") return cmd_tiles(a);
+    if (a.cmd == "audio") {
+      AudioOptions o;
+      o.catalog = catalog_dir(a);
+      o.out = opt(a, "--out");
+      if (has(a, "--seed")) o.seed = to_seed(opt(a, "--seed"));
+      if (has(a, "--variants")) o.variants = (int)to_long(opt(a, "--variants"), "--variants");
+      if (has(a, "--jobs")) o.jobs = (int)to_long(opt(a, "--jobs"), "--jobs");
+      return cmd_audio(a.pos.empty() ? "" : a.pos[0], a.pos.size() > 1 ? a.pos[1] : "", o);
+    }
     if (a.cmd == "sizes") return cmd_sizes(a);
     if (a.cmd == "pack") return cmd_pack(a);
     if (a.cmd == "schema") {

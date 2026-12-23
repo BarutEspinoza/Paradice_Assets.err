@@ -1,0 +1,13 @@
+{
+ "id": "paso_nieve",
+ "categoria": "pasos",
+ "descripcion": "Paso en nieve: crujido compacto y hundimiento",
+ "duracion": [0.3, 0.36],
+ "variantes": 8,
+ "pico_db": -9,
+ "capas": [
+  {"tipo": "granos", "densidad": [900, 1300], "freq_grano": [700, 3600], "dur_grano_ms": [2, 7], "q": 1.8, "env": {"puntos": [[0, 0], [0.035, 0.8], [[0.08, 0.1], 0.5], [[0.13, 0.17], 1], [0.27, 0]]}, "fx": [{"tipo": "filtro", "modo": "lp", "corte": [4200, 5500], "q": 0.707}]},
+  {"tipo": "ruido", "color": "rosa", "ganancia_db": [-9, -6], "env": {"puntos": [[0, 0], [0.04, 1], [0.13, 0.4], [0.17, 0.7], [0.28, 0]]}, "fx": [{"tipo": "filtro", "modo": "bp", "corte": [900, 1300], "q": 0.9}]},
+  {"tipo": "ruido", "color": "marron", "ganancia_db": -6, "env": {"a": 0.012, "caida": 0.11}, "fx": [{"tipo": "filtro", "modo": "lp", "corte": 200, "q": 0.707}]}
+ ]
+}

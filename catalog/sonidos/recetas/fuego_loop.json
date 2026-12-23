@@ -1,0 +1,22 @@
+{
+ "id": "fuego_loop",
+ "categoria": "ambiente",
+ "descripcion": "Hoguera: rugido grave, siseo y chisporroteo (bucle)",
+ "duracion": 8,
+ "variantes": 4,
+ "loop": true,
+ "crossfade": 1.0,
+ "canales": 2,
+ "pico_db": -6,
+ "capas": [
+  {"tipo": "ruido", "color": "marron", "ganancia_db": -13, "fx": [{"tipo": "filtro", "modo": "lp", "corte": [380, 520], "q": 0.707}, {"tipo": "tremolo", "hz": [3, 4.5], "prof": 0.5, "azar": true}]},
+  {"tipo": "ruido", "color": "rosa", "ganancia_db": -26, "fx": [{"tipo": "filtro", "modo": "bp", "corte": [1800, 2600], "q": 0.6}, {"tipo": "tremolo", "hz": [1.5, 2.5], "prof": 0.7, "azar": true}]},
+  {"tipo": "granos", "densidad": [9, 14], "freq_grano": [1200, 6500], "dur_grano_ms": [1, 7], "q": 1.6, "amp_grano": [0.15, 1], "inicio": false, "ganancia_db": -4, "pan": -0.3},
+  {"tipo": "granos", "densidad": [14, 22], "freq_grano": [2500, 8000], "dur_grano_ms": [0.5, 3], "q": 2.5, "inicio": false, "ganancia_db": -12, "pan": 0.35},
+  {"tipo": "granos", "densidad": [1, 1.8], "freq_grano": [300, 900], "dur_grano_ms": [10, 28], "q": 4, "inicio": false, "ganancia_db": -7, "pan": 0.1}
+ ],
+ "fx": [
+  {"tipo": "filtro", "modo": "lp", "corte": 9500, "q": 0.707},
+  {"tipo": "reverb", "sala": 0.15, "mezcla": 0.05}
+ ]
+}
