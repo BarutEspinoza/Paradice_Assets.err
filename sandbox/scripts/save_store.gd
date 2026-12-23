@@ -1,0 +1,191 @@
+# © 2026 Byleem Codex.
+class_name SaveStore
+extends RefCounted
+## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con una copia de respaldo,
+## formato versionado (con migración) y exportar/importar a un archivo .paradice (un zip).
+
+const VERSION := 2
+const FILE := "mundo.dat"
+const BAK := "mundo.bak"
+const TMP := "mundo.tmp"
+const EXT := "paradice"
+const EXPORT_FOLDER := "mundos_exportados"
+const LEGACY_WORLD := "Mi mundo"
+
+# variables (no constantes) para que las pruebas no toquen las partidas reales
+static var root := "user://mundos"
+static var legacy_path := "user://guardado.dat"
+static var export_override := ""
+
+## Nombre válido como carpeta (también en Windows).
+static func safe_name(t: String) -> String:
+	var res := ""
+	for c in t.strip_edges():
+		if c.unicode_at(0) >= 32 and not c in "<>:\"/\\|?*":
+			res += c
+	res = res.left(32).strip_edges()
+	while res.ends_with("."):
+		res = res.left(-1).strip_edges()
+	var up := res.get_slice(".", 0).to_upper()
+	if up in ["CON", "PRN", "AUX", "NUL"] or (up.length() == 4 and up.left(3) in ["COM", "LPT"] and up.right(1).is_valid_int()):
+		res = "_" + res
+	return res if res != "" else LEGACY_WORLD
+
+static func dir_of(name: String) -> String:
+	return root.path_join(safe_name(name))
+
+static func exists(name: String) -> bool:
+	for f in [FILE, BAK, TMP]:
+		if FileAccess.file_exists(dir_of(name).path_join(f)):
+			return true
+	return false
+
+static func free_name(base: String) -> String:
+	var n := safe_name(base)
+	var i := 2
+	while exists(n):
+		n = "%s (%d)" % [safe_name(base).left(27), i]
+		i += 1
+	return n
+
+static func save(name: String, data: Dictionary) -> bool:
+	var d := dir_of(name)
+	if DirAccess.make_dir_recursive_absolute(d) != OK:
+		return false
+	data["version"] = VERSION
+	data["name"] = safe_name(name)
+	data["saved_at"] = int(Time.get_unix_time_from_system())
+	var f := FileAccess.open(d.path_join(TMP), FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_var(data)
+	var err := f.get_error()
+	f.close()
+	if err != OK or _read(d.path_join(TMP)).is_empty():
+		return false
+	# el respaldo solo se sustituye por un archivo que se pueda leer
+	if not _read(d.path_join(FILE)).is_empty():
+		DirAccess.rename_absolute(d.path_join(FILE), d.path_join(BAK))
+	return DirAccess.rename_absolute(d.path_join(TMP), d.path_join(FILE)) == OK
+
+static func _read(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null or f.get_length() < 8:
+		return {}
+	var size := f.get_32()
+	if size != f.get_length() - 4:      # archivo truncado
+		return {}
+	f.seek(0)
+	return migrate(f.get_var())
+
+## Datos del mundo ya migrados, o {} si no existe o está dañado (se prueba también el respaldo).
+static func load_world(name: String) -> Dictionary:
+	for file in [FILE, TMP, BAK]:
+		var d := _read(dir_of(name).path_join(file))
+		if not d.is_empty():
+			return d
+	return {}
+
+static func migrate(raw: Variant) -> Dictionary:
+	if not raw is Dictionary or not raw.has("seed") or not raw.has("diffs"):
+		return {}
+	var d: Dictionary = raw
+	var v := int(d.get("version", 0))
+	if v == 1:
+		var players := {}
+		for n in d.get("inv", {}):
+			players[n] = {"inv": d["inv"][n]}
+		for cc in d["diffs"]:
+			d["diffs"][cc]["hits"] = {}     # la escala de golpes cambió
+		d.erase("inv")
+		d["players"] = players
+		d["drops"] = {}
+		d["version"] = VERSION
+	elif v != VERSION:
+		return {}
+	return d
+
+## Trae la partida antigua (user://guardado.dat) como mundo «Mi mundo». El archivo original no se toca.
+static func import_legacy() -> void:
+	if exists(LEGACY_WORLD):
+		return
+	var d := {}
+	if FileAccess.file_exists(legacy_path):
+		var f := FileAccess.open(legacy_path, FileAccess.READ)
+		if f != null:
+			d = migrate(f.get_var())
+	if not d.is_empty():
+		save(LEGACY_WORLD, d)
+
+## [{name, saved_at}] del más reciente al más antiguo.
+static func list_worlds() -> Array:
+	var res: Array = []
+	if not DirAccess.dir_exists_absolute(root):
+		return res
+	for n in DirAccess.get_directories_at(root):
+		var d := load_world(n)
+		if not d.is_empty():
+			res.append({"name": n, "saved_at": int(d.get("saved_at", 0))})
+	res.sort_custom(func(a, b): return a["saved_at"] > b["saved_at"])
+	return res
+
+static func when_text(unix: int) -> String:
+	var bias := int(Time.get_time_zone_from_system()["bias"]) * 60
+	return Time.get_datetime_string_from_unix_time(unix + bias, true).left(16)
+
+## Carpeta visible junto al juego; si no se puede escribir, en Documentos.
+static func export_dir() -> String:
+	if export_override != "":
+		DirAccess.make_dir_recursive_absolute(export_override)
+		return export_override
+	for base in [OS.get_executable_path().get_base_dir(), OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)]:
+		if base == "":
+			continue
+		var d: String = base.path_join(EXPORT_FOLDER)
+		if DirAccess.make_dir_recursive_absolute(d) != OK:
+			continue
+		var probe := d.path_join(".prueba")
+		var f := FileAccess.open(probe, FileAccess.WRITE)
+		if f != null:
+			f.close()
+			DirAccess.remove_absolute(probe)
+			return d
+	return ProjectSettings.globalize_path("user://" + EXPORT_FOLDER)
+
+## Devuelve la ruta del archivo creado o "".
+static func export_world(name: String) -> String:
+	var src := FileAccess.get_file_as_bytes(dir_of(name).path_join(FILE))
+	if src.is_empty():
+		return ""
+	var dir := export_dir()
+	DirAccess.make_dir_recursive_absolute(dir)
+	var path := dir.path_join(safe_name(name) + "." + EXT)
+	var z := ZIPPacker.new()
+	if z.open(path) != OK:
+		return ""
+	z.start_file(FILE)
+	var err := z.write_file(src)
+	z.close_file()
+	z.close()
+	return path if err == OK else ""
+
+## Importa un .paradice/.zip como mundo nuevo (nunca sobrescribe). Devuelve el nombre o "".
+static func import_world(path: String) -> String:
+	var z := ZIPReader.new()
+	if z.open(path) != OK:
+		return ""
+	var entry := ""
+	for f in z.get_files():
+		if f.get_file() == FILE:
+			entry = f
+	var bytes := z.read_file(entry) if entry != "" else PackedByteArray()
+	z.close()
+	if bytes.size() < 8 or bytes.decode_u32(0) != bytes.size() - 4:
+		return ""
+	var d := migrate(bytes_to_var(bytes.slice(4)))
+	if d.is_empty():
+		return ""
+	var name := free_name(str(d.get("name", path.get_file().get_basename())))
+	return name if save(name, d) else ""

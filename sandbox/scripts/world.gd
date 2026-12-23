@@ -11,27 +11,35 @@ const ANIM_R := 2
 const MAX_JOBS := 3
 const ACTIVE_CHUNK_LIMIT := 1
 const REBASE_DIST := 160.0
+const PICK_R := 1.5            # recogida automatica de objetos del suelo
+const FLY_R := 0.25
+const DROP_TTL := 300.0        # s hasta que desaparece un objeto tirado
+const DROP_DELAY := 0.45       # s que se ve en el suelo antes de poder recogerlo
+const MAX_DROPS := 500
+const REGROW_MARGIN := 0.6     # los recursos no vuelven a crecer junto a construcciones
+const PLAYER_MARGIN := 1.5     # ni junto a jugadores
+const DROP_ICONS := {"madera": ["mat_log_oak", 0.55], "piedra": ["mat_stone_rock", 1.8], "metal": ["mat_ingot_iron", 1.8]}
 
 const ITEM_NAMES := {"madera": "Madera", "piedra": "Piedra", "bayas": "Bayas", "metal": "Metal", "hacha": "Hacha", "pico": "Pico"}
 const HARV := {
-	"tree": {"hp": 6, "item": "madera", "n": [4, 6], "tool": "hacha", "need": false, "regrow": 240.0, "label": "árbol"},
-	"rock": {"hp": 8, "item": "piedra", "n": [2, 4], "tool": "pico", "need": false, "regrow": 300.0, "label": "roca"},
-	"bush": {"hp": 1, "item": "bayas", "n": [2, 4], "tool": "", "need": false, "regrow": 120.0, "label": "arbusto"},
-	"ore": {"hp": 8, "item": "metal", "n": [1, 3], "tool": "pico", "need": true, "regrow": 420.0, "label": "mena"},
+	"tree": {"item": "madera", "n": [4, 6], "tool": "hacha", "need": false, "regrow": 240.0, "label": "árbol"},
+	"rock": {"item": "piedra", "n": [2, 4], "tool": "pico", "need": false, "regrow": 300.0, "label": "roca"},
+	"bush": {"item": "bayas", "n": [2, 4], "tool": "", "need": false, "regrow": 120.0, "label": "arbusto"},
+	"ore": {"item": "metal", "n": [1, 3], "tool": "pico", "need": true, "regrow": 420.0, "label": "mena"},
 }
 const TOOLS := {
-	"hacha": {"cost": {"madera": 3, "piedra": 2}, "desc": "Corta madera 3 veces más rápido"},
-	"pico": {"cost": {"madera": 3, "piedra": 3}, "desc": "Necesario para menas; pica piedra más rápido"},
+	"hacha": {"cost": {"madera": 3, "piedra": 2}, "desc": "Tala árboles con muchos menos golpes"},
+	"pico": {"cost": {"madera": 3, "piedra": 3}, "desc": "Necesario para menas; pica piedra con menos golpes"},
 }
 const BUILD := {
-	"fogata": {"label": "Fogata", "sprite": "edif_fogata", "cost": {"madera": 4, "piedra": 2}, "req": "", "desc": "Punto de reaparición"},
-	"cofre": {"label": "Cofre", "sprite": "edif_cofre", "cost": {"madera": 8}, "req": "", "desc": "E: guardar/sacar recursos"},
-	"banco": {"label": "Banco de trabajo", "sprite": "edif_banco", "cost": {"madera": 10, "piedra": 4}, "req": "", "desc": "Desbloquea los edificios automáticos"},
-	"aserradero": {"label": "Aserradero", "sprite": "edif_aserradero", "cost": {"madera": 20, "piedra": 10}, "req": "banco",
+	"fogata": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Fogata", "sprite": "edif_fogata", "cost": {"madera": 4, "piedra": 2}, "req": "", "desc": "Punto de reaparición"},
+	"cofre": {"half": Vector2(0.45, 0.33), "solid": true, "label": "Cofre", "sprite": "edif_cofre", "cost": {"madera": 8}, "req": "", "desc": "E: guardar/sacar recursos"},
+	"banco": {"half": Vector2(0.5, 0.42), "solid": true, "label": "Banco de trabajo", "sprite": "edif_banco", "cost": {"madera": 10, "piedra": 4}, "req": "", "desc": "Desbloquea los edificios automáticos"},
+	"aserradero": {"half": Vector2(0.45, 0.45), "solid": true, "label": "Aserradero", "sprite": "edif_aserradero", "cost": {"madera": 20, "piedra": 10}, "req": "banco",
 		"prod": {"item": "madera", "rate": 0.25, "cap": 30}, "desc": "Produce madera sola"},
-	"cantera": {"label": "Cantera", "sprite": "edif_cantera", "cost": {"madera": 30, "piedra": 15}, "req": "banco",
+	"cantera": {"half": Vector2(0.47, 0.47), "solid": true, "label": "Cantera", "sprite": "edif_cantera", "cost": {"madera": 30, "piedra": 15}, "req": "banco",
 		"prod": {"item": "piedra", "rate": 0.18, "cap": 30}, "desc": "Produce piedra sola"},
-	"huerto": {"label": "Huerto", "sprite": "edif_huerto", "cost": {"madera": 15, "bayas": 5}, "req": "banco",
+	"huerto": {"half": Vector2(0.5, 0.5), "solid": false, "label": "Huerto", "sprite": "edif_huerto", "cost": {"madera": 15, "bayas": 5}, "req": "banco",
 		"prod": {"item": "bayas", "rate": 0.12, "cap": 30}, "desc": "Cultiva bayas"},
 }
 const MAX_LEVEL := 5
@@ -51,7 +59,6 @@ var radius := 62500.0
 var game_time := 0.0
 var diffs: Dictionary = {}
 var inv: Dictionary = {}          # servidor: peer -> inventario
-var saved_inv: Dictionary = {}    # nombre -> inventario (guardado)
 var my_inv: Dictionary = {}       # copia local del inventario propio
 var names: Dictionary = {}
 var colors: Dictionary = {}
@@ -65,6 +72,14 @@ var focus_x := 0.0
 var focus_z := 0.0
 var hit_cooldown := 0.3
 var load_budget := 1
+var drops: Dictionary = {}        # id -> {item, n, x, z, t}
+var saved_players: Dictionary = {}  # nombre -> {inv, x, z, hp, loadout}
+var host_name := ""               # nombre guardado del anfitrion
+var _next_drop := 1
+var _drop_nodes: Dictionary = {}
+var _flying: Array = []           # [nodo, id de jugador, t]
+var _acc_drop := 0.0
+var _prop_cache: Dictionary = {}
 
 var _mats: Dictionary = {}
 var _water_mats: Array = []
@@ -88,8 +103,13 @@ func _ready() -> void:
 	pack = PackDB.get_instance()
 
 # ------------------------------------------------------------------ inicio / estado
-func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0) -> void:
+func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0, p_drops: Dictionary = {}) -> void:
 	_clear()
+	_prop_cache.clear()
+	drops = p_drops
+	_next_drop = 1
+	for id in drops:
+		_next_drop = maxi(_next_drop, int(id) + 1)
 	pack = PackDB.get_instance()
 	if ground == null:
 		var g := Ground.new()
@@ -120,6 +140,12 @@ func _clear() -> void:
 		if is_instance_valid(a):
 			a.queue_free()
 	_dying.clear()
+	for id in _drop_nodes:
+		_drop_nodes[id].queue_free()
+	_drop_nodes.clear()
+	for f in _flying:
+		f[0].queue_free()
+	_flying.clear()
 
 func apply_radius(r: float) -> void:
 	radius = r
@@ -129,17 +155,50 @@ func apply_radius(r: float) -> void:
 		var s := seed_value
 		var df := diffs
 		var gt := game_time
-		start(s, r, df, gt)
+		start(s, r, df, gt, drops)
 		_gen_id = gid
 
 func chunk_of(t: Vector2i) -> Vector2i:
 	return Vector2i(floori(float(t.x) / CS), floori(float(t.y) / CS))
 
+# ------------------------------------------------------------------ guardado
+func _player_data(id: int) -> Dictionary:
+	var d: Dictionary = saved_players.get(names.get(id, "?"), {}).duplicate(true)
+	d["inv"] = inv.get(id, {}).duplicate(true)
+	var p: Node = players_root.get_node_or_null(str(id)) if players_root != null else null
+	if p != null:
+		d["x"] = p.px
+		d["z"] = p.pz
+		d["hp"] = p.hp if p.hp > 0.0 else 100.0
+		d["stamina"] = p.stamina
+		if p.loadout != "":
+			d["loadout"] = p.loadout
+	return d
+
+## Un jugador que se va conserva sus cosas por nombre.
+func forget_peer(id: int) -> void:
+	if inv.has(id) and names.has(id):
+		saved_players[names[id]] = _player_data(id)
+	inv.erase(id)
+
+## Estado guardado de un jugador (el anfitrion lo recupera aunque cambie de nombre).
+func saved_player(pname: String, id: int) -> Dictionary:
+	if saved_players.has(pname):
+		return saved_players[pname]
+	return saved_players.get(host_name, {}) if id == 1 else {}
+
+func load_state(data: Dictionary) -> void:
+	saved_players = data.get("players", {}).duplicate(true)
+	host_name = data.get("host", "")
+	inv.clear()
+	names.clear()
+
 func save_dict() -> Dictionary:
-	var by_name := saved_inv.duplicate(true)
+	var players := saved_players.duplicate(true)
 	for id in inv:
-		by_name[names.get(id, "?")] = inv[id].duplicate(true)
-	return {"version": 1, "seed": seed_value, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true), "inv": by_name}
+		players[names.get(id, "?")] = _player_data(id)
+	return {"seed": seed_value, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
+		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true)}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -177,6 +236,197 @@ func count_buildings(type: String) -> int:
 		if e[1]["type"] == type:
 			n += 1
 	return n
+
+# ------------------------------------------------------------------ recursos presentes y obstaculos
+## Recurso generado en la casilla (cacheado; no mira los diffs).
+func prop_info(t: Vector2i) -> Dictionary:
+	if not _prop_cache.has(t):
+		if _prop_cache.size() > 20000:
+			_prop_cache.clear()
+		_prop_cache[t] = wg.prop_at(t.x, t.y)
+	return _prop_cache[t]
+
+static func prop_pos(p: Dictionary) -> Vector2:
+	return Vector2(p["t"].x + 0.5 + p["off"].x, p["t"].y + 0.5 + p["off"].y)
+
+## Categoria del sprite: "tree", "rock" (rocas y menas), "bush" o "" (flores y hierbas, se pisan).
+func _prop_class(p: Dictionary) -> String:
+	var cat := String(pack.sprites.get(p["id"], {}).get("category", ""))
+	if cat == "naturaleza/arboles":
+		return "tree"
+	if cat == "naturaleza/rocas" or cat == "naturaleza/minerales":
+		return "rock"
+	return "bush" if cat == "naturaleza/arbustos" else ""
+
+## Radio que frena al caminar (solo el tronco en los arboles, no la copa).
+func prop_solid_r(p: Dictionary) -> float:
+	var sz: Array = pack.sprites.get(p["id"], {}).get("size_m", [1.0])
+	match _prop_class(p):
+		"tree":
+			return clampf(float(sz[0]) * 0.07, 0.22, 0.38)
+		"rock":
+			return clampf(float(sz[0]) * 0.34, 0.25, 0.95)
+		"bush":
+			return clampf(float(sz[0]) * 0.27, 0.35, 0.6)
+	return 0.0
+
+## Radio que ocupa en el suelo: nada construido puede quedar dentro.
+func prop_area_r(p: Dictionary) -> float:
+	var c := _prop_class(p)
+	if c == "rock" or c == "bush":
+		return float(pack.sprites[p["id"]].get("size_m", [1.0])[0]) * 0.5
+	return prop_solid_r(p) if c == "tree" else 0.05
+
+static func rect_dist(p: Vector2, t: Vector2i, half: Vector2) -> float:
+	var c := Vector2(t.x + 0.5, t.y + 0.5)
+	return p.distance_to(p.clamp(c - half, c + half))
+
+## Hay una construccion (cultivos incluidos) donde estaria el recurso.
+func covered(p: Dictionary, margin: float = 0.0) -> bool:
+	var pos := prop_pos(p)
+	var r := prop_area_r(p) + margin
+	var t: Vector2i = p["t"]
+	for dz in range(-2, 3):
+		for dx in range(-2, 3):
+			var bt := t + Vector2i(dx, dz)
+			var b := get_bld(bt)
+			if not b.is_empty() and BUILD.has(b["type"]) and rect_dist(pos, bt, BUILD[b["type"]]["half"]) < r:
+				return true
+	return false
+
+## El recurso que existe ahora mismo en la casilla, o {}.
+func prop_present(t: Vector2i) -> Dictionary:
+	if is_removed(t):
+		return {}
+	var p := prop_info(t)
+	return {} if p.is_empty() or covered(p) else p
+
+## Obstaculos cercanos a un punto: [cx, cz, medio_x, medio_z, radio]. Sale de la semilla y los diffs del servidor.
+func solids_near(x: float, z: float) -> Array:
+	var res: Array = []
+	var base := Vector2i(floori(x), floori(z))
+	for dz in range(-2, 3):
+		for dx in range(-2, 3):
+			var t := base + Vector2i(dx, dz)
+			var b := get_bld(t)
+			if not b.is_empty() and BUILD.get(b["type"], {}).get("solid", false):
+				var h: Vector2 = BUILD[b["type"]]["half"]
+				res.append([t.x + 0.5, t.y + 0.5, h.x, h.y, 0.0])
+			var p := prop_present(t)
+			if not p.is_empty():
+				var r := prop_solid_r(p)
+				if r > 0.0:
+					var pos := prop_pos(p)
+					res.append([pos.x, pos.y, 0.0, 0.0, r])
+	return res
+
+# ------------------------------------------------------------------ objetos en el suelo
+func spawn_drop(item: String, n: int, pos: Vector2) -> int:
+	while drops.size() >= MAX_DROPS:
+		_bc("cl_drop_del", [drops.keys()[0], 0])
+	var id := _next_drop
+	_next_drop += 1
+	_bc("cl_drop_add", [id, {"item": item, "n": n, "x": pos.x, "z": pos.y, "t": game_time}])
+	return id
+
+## Reparte lo que suelta un recurso en hasta 3 montoncitos alrededor de su sitio.
+func _scatter(item: String, total: int, center: Vector2) -> void:
+	var piles := mini(total, 3)
+	var a0 := randf() * TAU
+	for i in piles:
+		var n := total / piles + (1 if i < total % piles else 0)
+		var pos := center + Vector2.from_angle(a0 + TAU * i / piles) * randf_range(0.2, 0.55)
+		if wg.tile_is_water(pos.x, pos.y) or absf(wg.ground_h(pos.x, pos.y) - wg.ground_h(center.x, center.y)) > 0.4:
+			pos = center
+		spawn_drop(item, n, pos)
+
+func _tick_drops() -> void:
+	for id in drops.keys():
+		var d: Dictionary = drops[id]
+		var age := game_time - float(d["t"])
+		if age >= DROP_TTL:
+			_bc("cl_drop_del", [id, 0])
+			continue
+		if age < DROP_DELAY or players_root == null:
+			continue
+		var best := 0
+		var bd := PICK_R
+		var pos := Vector2(d["x"], d["z"])
+		for p in players_root.get_children():
+			if p.hp <= 0.0 or not inv.has(p.peer_id):
+				continue
+			var dist := pos.distance_to(Vector2(p.px, p.pz))
+			if dist <= bd and absf(wg.ground_h(pos.x, pos.y) - p.py) < 1.6:
+				bd = dist
+				best = p.peer_id
+		if best != 0:
+			_bc("cl_drop_del", [id, best])
+			give(best, d["item"], d["n"])
+
+func _drop_node(item: String) -> Node3D:
+	var icon: Array = DROP_ICONS.get(item, [])
+	if not icon.is_empty() and pack.sprites.has(icon[0]):
+		var a := _new_actor(icon[0], self)
+		a.spr.pixel_size *= float(icon[1])
+		return a
+	# sin icono en el pack: unas bayas de 8x8
+	var img := Image.create(8, 8, false, Image.FORMAT_RGBA8)
+	for c in [Vector2i(2, 5), Vector2i(5, 5), Vector2i(4, 2)]:
+		for y in range(-1, 2):
+			for x in range(-1, 2):
+				img.set_pixel(c.x + x, c.y + y, Color(0.75, 0.1, 0.25))
+		img.set_pixel(c.x, c.y - 1, Color(1.0, 0.55, 0.65))
+	var s := Sprite3D.new()
+	s.texture = ImageTexture.create_from_image(img)
+	s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	s.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	s.shaded = false
+	s.pixel_size = 1.0 / 20.0
+	add_child(s)
+	return s
+
+func _update_drops(delta: float) -> void:
+	for id in drops:
+		var d: Dictionary = drops[id]
+		if Vector2(d["x"] - focus_x, d["z"] - focus_z).length() > CS * ANIM_R:
+			if _drop_nodes.has(id):
+				_drop_nodes[id].queue_free()
+				_drop_nodes.erase(id)
+			continue
+		if not _drop_nodes.has(id):
+			var made := _drop_node(d["item"])
+			made.set_meta("y", wg.ground_h(d["x"], d["z"]))
+			_drop_nodes[id] = made
+		var node: Node3D = _drop_nodes[id]
+		var bob := 0.3 + 0.08 * sin(_clock * 3.0 + float(int(id) % 7))
+		node.position = Vector3(d["x"] - origin_x, float(node.get_meta("y")) + bob, d["z"] - origin_z)
+		if node is SpriteActor:
+			node.update(0.0, cam_yaw)
+	for f in _flying.duplicate():
+		f[2] += delta
+		var p: Node = players_root.get_node_or_null(str(f[1])) if players_root != null else null
+		var target: Vector3 = f[0].position
+		if p != null:
+			target = p.position + Vector3(0, 0.9, 0)
+		f[0].position = f[0].position.lerp(target, minf(1.0, delta * 14.0))
+		if f[2] > 0.3 or p == null or f[0].position.distance_to(target) < FLY_R:
+			f[0].queue_free()
+			_flying.erase(f)
+
+@rpc("authority", "call_remote", "reliable")
+func cl_drop_add(id: int, d: Dictionary) -> void:
+	drops[id] = d
+
+@rpc("authority", "call_remote", "reliable")
+func cl_drop_del(id: int, taker: int) -> void:
+	drops.erase(id)
+	if _drop_nodes.has(id):
+		var node: Node3D = _drop_nodes[id]
+		_drop_nodes.erase(id)
+		if taker != 0:
+			_flying.append([node, taker, 0.0])
+		else:
+			node.queue_free()
 
 # ------------------------------------------------------------------ streaming de chunks
 func _job(gid: int, p_seed: int, p_radius: float, p_pools: Dictionary, p_ids: Array, cx: int, cz: int) -> void:
@@ -394,7 +644,7 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 	var entry := {"node": node, "props": {}, "blds": {}, "data": data}
 	chunks[cc] = entry
 	for p in data["props"]:
-		if not is_removed(p["t"]):
+		if not is_removed(p["t"]) and not covered(p):
 			_spawn_prop(entry, p)
 	var d: Variant = _d(cc)
 	if d != null:
@@ -439,7 +689,7 @@ func _spawn_bld(entry: Dictionary, t: Vector2i, b: Dictionary) -> void:
 ## Estado visual estatico de un prop segun los golpes recibidos.
 func _settle(a: SpriteActor, hits: int) -> void:
 	var kind: String = a.get_meta("kind")
-	var hp: int = HARV[kind]["hp"] if HARV.has(kind) else 1
+	var hp: int = ToolTiers.HP
 	if hits > 0 and a.has_anim("cracking") and float(hits) / hp >= 0.4:
 		a.show_frame("cracking", clampi(int(float(hits) / hp * 4.0), 0, 3))
 	else:
@@ -479,6 +729,7 @@ func _process(delta: float) -> void:
 	for wm in _water_mats:
 		var f := int(_clock * float(wm[2])) % int(wm[1])
 		wm[0].uv1_offset = Vector3(float(f) / float(wm[1]), 0, 0)
+	_update_drops(delta)
 	var ccx := floori(focus_x / CS)
 	var ccz := floori(focus_z / CS)
 	for cc in chunks:
@@ -511,6 +762,10 @@ func _process(delta: float) -> void:
 		if _acc_prod >= 1.0:
 			_tick_production(_acc_prod)
 			_acc_prod = 0.0
+		_acc_drop += delta
+		if _acc_drop >= 0.1:
+			_acc_drop = 0.0
+			_tick_drops()
 		if _acc_regrow >= 5.0:
 			_tick_regrow()
 			_acc_regrow = 0.0
@@ -576,9 +831,18 @@ func can_place(type: String, t: Vector2i) -> String:
 		return "Terreno inclinado"
 	if not get_bld(t).is_empty():
 		return "Casilla ocupada"
-	var p := wg.prop_at(t.x, t.y)
-	if not p.is_empty() and not is_removed(t) and HARV.has(p["kind"]):
-		return "Hay un recurso en la casilla"
+	var half: Vector2 = BUILD[type]["half"]
+	for dz in range(-2, 3):
+		for dx in range(-2, 3):
+			var p := prop_present(t + Vector2i(dx, dz))
+			if p.is_empty() or _prop_class(p) == "":
+				continue
+			if (dx == 0 and dz == 0) or rect_dist(prop_pos(p), t, half) < prop_area_r(p):
+				return "Hay un obstáculo en la casilla"
+	if players_root != null:
+		for pl in players_root.get_children():
+			if rect_dist(Vector2(pl.px, pl.pz), t, half) < Movement.RAD:
+				return "Hay un jugador en la casilla"
 	if wg.dist0(t.x, t.y) < 2.0:
 		return "Demasiado cerca del inicio"
 	return ""
@@ -596,9 +860,11 @@ func upgrade_cost(b: Dictionary) -> Dictionary:
 		res[k] = int(ceil(float(def["cost"][k]) * 0.8 * pow(1.7, float(b["level"]))))
 	return res
 
-func respawn_point(id: int) -> Vector2:
+func respawn_point(id: int, pname: String = "") -> Vector2:
 	for e in all_buildings():
-		if e[1]["type"] == "fogata" and e[1]["owner"] == id:
+		var b: Dictionary = e[1]
+		var mine: bool = b["owner_name"] == pname if b.get("owner_name", "") != "" and pname != "" else b["owner"] == id
+		if b["type"] == "fogata" and mine:
 			return Vector2(e[0].x + 0.5, e[0].y + 1.6)
 	return Vector2(0.5, 0.5)
 
@@ -666,8 +932,8 @@ func srv_join(pname: String, color_html: String) -> void:
 	names[id] = pname
 	colors[id] = Color.html(color_html)
 	if not inv.has(id):
-		inv[id] = saved_inv.get(pname, {}).duplicate(true)
-	_to(id, "cl_init", [seed_value, radius, diffs, game_time])
+		inv[id] = saved_player(pname, id).get("inv", {}).duplicate(true)
+	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops])
 	_to(id, "cl_inv", [inv[id]])
 	join_done.emit(id)
 
@@ -684,24 +950,24 @@ func srv_harvest(tx: int, tz: int) -> void:
 	var t := Vector2i(tx, tz)
 	if is_removed(t):
 		return
-	var p := wg.prop_at(tx, tz)
+	var p := prop_present(t)
 	if p.is_empty() or not HARV.has(p["kind"]):
 		return
 	_last_hit[id] = now
 	var h: Dictionary = HARV[p["kind"]]
 	var pinv: Dictionary = inv.get(id, {})
-	var has_tool: bool = h["tool"] != "" and int(pinv.get(h["tool"], 0)) > 0
-	if h["need"] and not has_tool:
+	var dmg := ToolTiers.damage(pinv, p["kind"])
+	if dmg <= 0:
 		_to(id, "cl_msg", ["Necesitas un %s." % ITEM_NAMES[h["tool"]].to_lower()])
 		return
-	var hits := get_hits(t) + (3 if has_tool else 1)
+	var hits := get_hits(t) + dmg
 	var cc := chunk_of(t)
 	var d: Dictionary = _d(cc, true)
-	if hits >= int(h["hp"]):
+	if hits >= ToolTiers.HP:
 		d["rm"][t] = game_time
 		d["hits"].erase(t)
 		_bc("cl_hit", [tx, tz, hits, true])
-		give(id, h["item"], randi_range(h["n"][0], h["n"][1]))
+		_scatter(h["item"], randi_range(h["n"][0], h["n"][1]), prop_pos(p))
 	else:
 		d["hits"][t] = hits
 		_bc("cl_hit", [tx, tz, hits, false])
@@ -747,7 +1013,7 @@ func srv_place(type: String, tx: int, tz: int) -> void:
 		_to(id, "cl_msg", ["Faltan materiales."])
 		return
 	take(id, def["cost"])
-	var b := {"type": type, "level": 1, "owner": id, "stock": 0.0, "items": {}}
+	var b := {"type": type, "level": 1, "owner": id, "owner_name": names.get(id, ""), "stock": 0.0, "items": {}}
 	_d(chunk_of(t), true)["bld"][t] = b
 	_bc("cl_bld", [tx, tz, b])
 	_to(id, "cl_msg", ["Construido: %s" % def["label"]])
@@ -839,7 +1105,9 @@ func _tick_regrow() -> void:
 	for cc in diffs.keys():
 		var rm: Dictionary = diffs[cc]["rm"]
 		for t in rm.keys():
-			var p := wg.prop_at(t.x, t.y)
+			var p := prop_info(t)
+			if not p.is_empty() and _regrow_blocked(p):
+				continue
 			var rg: float = 240.0
 			if not p.is_empty() and HARV.has(p["kind"]):
 				rg = HARV[p["kind"]]["regrow"]
@@ -848,13 +1116,22 @@ func _tick_regrow() -> void:
 				diffs[cc]["hits"].erase(t)
 				_bc("cl_regrow", [t.x, t.y])
 
+func _regrow_blocked(p: Dictionary) -> bool:
+	if covered(p, REGROW_MARGIN):
+		return true
+	if players_root != null:
+		for pl in players_root.get_children():
+			if prop_pos(p).distance_to(Vector2(pl.px, pl.pz)) < prop_area_r(p) + PLAYER_MARGIN:
+				return true
+	return false
+
 # ------------------------------------------------------------------ red: clientes
 @rpc("authority", "call_remote", "reliable")
-func cl_init(p_seed: int, p_radius: float, p_diffs: Dictionary, p_time: float) -> void:
+func cl_init(p_seed: int, p_radius: float, p_diffs: Dictionary, p_time: float, p_drops: Dictionary) -> void:
 	if multiplayer.is_server():
 		init_received.emit()
 		return
-	start(p_seed, p_radius, p_diffs, p_time)
+	start(p_seed, p_radius, p_diffs, p_time, p_drops)
 	init_received.emit()
 
 @rpc("authority", "call_remote", "reliable")
@@ -879,7 +1156,7 @@ func cl_regrow(tx: int, tz: int) -> void:
 			d["hits"].erase(t)
 	var e := _prop_entry(t)
 	if not e.is_empty() and not e["props"].has(t):
-		var p := wg.prop_at(tx, tz)
+		var p := prop_present(t)
 		if not p.is_empty():
 			_spawn_prop(e, p)
 
@@ -895,7 +1172,19 @@ func cl_bld(tx: int, tz: int, b: Dictionary) -> void:
 	var e := _prop_entry(t)
 	if not e.is_empty() and not b.is_empty():
 		_spawn_bld(e, t, b)
+	if not b.is_empty():
+		_hide_covered(t)
 	buildings_changed.emit()
+
+## Quita de la vista lo que quede debajo de una construccion nueva.
+func _hide_covered(t: Vector2i) -> void:
+	for dz in range(-2, 3):
+		for dx in range(-2, 3):
+			var pt := t + Vector2i(dx, dz)
+			var e := _prop_entry(pt)
+			if not e.is_empty() and e["props"].has(pt) and covered(prop_info(pt)):
+				e["props"][pt].queue_free()
+				e["props"].erase(pt)
 
 @rpc("authority", "call_remote", "reliable")
 func cl_inv(i: Dictionary) -> void:

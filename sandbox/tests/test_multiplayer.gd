@@ -44,7 +44,8 @@ func _run() -> void:
 	var c2 := make_main("Cli2")
 	await process_frame
 	var sw: World = srv.world
-	srv.host_game(PORT, 99, 62500.0, "Anfitrion", Color.RED)
+	SaveStore.root = "user://pruebas_lan_%d" % Time.get_ticks_usec()
+	srv.host_game(PORT, 99, 62500.0, "Anfitrion", Color.RED, "Prueba LAN")
 	await wait_secs(0.3)
 	c1.join_game("127.0.0.1", PORT, "Cliente", Color.BLUE)
 	c2.join_game("127.0.0.1", PORT, "Observador", Color.GREEN)
@@ -81,6 +82,13 @@ func _run() -> void:
 		n += 1
 	check(sw.is_removed(t), "el servidor registra el arbol talado tras %d golpes" % n)
 	check(await wait_until(func(): return c2.world.is_removed(t) and c1.world.is_removed(t), 5.0), "el otro cliente y el propio ven el diff")
+	check(await wait_until(func(): return not sw.drops.is_empty() and c2.world.drops.size() == sw.drops.size(), 5.0), "los objetos tirados se ven en los otros pares")
+	var t1 := Time.get_ticks_msec()
+	while not sw.drops.is_empty() and Time.get_ticks_msec() - t1 < 10000:
+		var dd: Dictionary = sw.drops.values()[0]
+		c1.local_player.teleport(dd["x"], dd["z"])
+		await wait_secs(0.4)
+	check(await wait_until(func(): return c2.world.drops.is_empty(), 5.0), "al recogerlos desaparecen en todos")
 	check(int(sw.inv[cid].get("madera", 0)) >= 4, "madera en el inventario del servidor (%d)" % int(sw.inv[cid].get("madera", 0)))
 	check(await wait_until(func(): return int(c1.world.my_inv.get("madera", 0)) >= 4, 5.0), "el cliente recibe su inventario")
 	# fuera de alcance: no debe poder recoger
@@ -151,7 +159,8 @@ func _run() -> void:
 	sw.ask("srv_set_radius", [300.0])
 	check(await wait_until(func(): return int(c1.world.radius) == 300 and int(c2.world.radius) == 300, 5.0), "radio de prueba propagado")
 	srv.save_game()
-	check(FileAccess.file_exists("user://guardado.dat"), "guardado escrito")
+	var saved := SaveStore.load_world("Prueba LAN")
+	check(saved.get("players", {}).has("Cliente") and saved["players"]["Cliente"].get("loadout", "") == want, "guardado con los datos del cliente")
 	print("RESULTADO: ", "OK" if fails == 0 else "FALLOS=%d" % fails)
 	for m in [c3, c2, c1, srv]:
 		m._stop_net()
