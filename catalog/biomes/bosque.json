@@ -77,5 +77,18 @@
    "plantas"
   ],
   "density": 0.1
- }
+ },
+ "transitions": {"stumps": 4, "params": {"floor_alt": {"litter": 3}, "floor_in": {"litter": 4}}},
+ "scatter": [
+  {"kind": "root", "on": ["floor", "floor_alt"], "density": 0.7, "near": "stump", "radius": 1.7, "only": 1, "cluster": 0, "boost": 1},
+  {"kind": "mushroom", "on": ["floor", "floor_alt"], "density": 0.03, "near": "stump", "radius": 2, "boost": 10, "cluster": 0.6},
+  {"kind": "leaf", "on": ["floor", "floor_alt", "path"], "density": 0.16, "near": "stump", "radius": 2.5, "boost": 4, "cluster": 0.85, "variants": 18},
+  {"kind": "twig", "on": ["floor", "floor_alt", "path"], "density": 0.07, "near": "stump", "radius": 2.5, "boost": 3, "cluster": 0.5},
+  {"kind": "tuft", "on": ["floor_alt", "path"], "density": 0.25, "near": "edge", "radius": 0.8, "boost": 3, "cluster": 0.3, "colors": ["#5c9444", "#467c3a", "#72a64a"]},
+  {"kind": "pebble", "on": ["floor", "floor_alt", "path"], "density": 0.05, "near": "edge", "radius": 0.7, "boost": 5, "cluster": 0.4},
+  {"kind": "moss", "on": ["floor_alt", "path", "floor_in"], "density": 0.1, "near": "edge", "radius": 0.8, "boost": 4, "cluster": 0.6},
+  {"kind": "clover", "on": ["floor"], "density": 0.1, "cluster": 0.9},
+  {"kind": "flower", "on": ["floor"], "density": 0.07, "cluster": 0.95},
+  {"kind": "puddle", "on": ["floor_alt", "path"], "density": 0.02, "cluster": 0.6}
+ ]
 }

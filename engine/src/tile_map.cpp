@@ -121,10 +121,39 @@ std::vector<Image> preview_map_frames(const TilePack& p, uint64_t seed, int mw, 
     const Image& floor_t = *pick(p, "floor", f);
     const bool has_in = p.singles.count("floor_in") > 0;
     const Image& floor_in = has_in ? *pick(p, "floor_in", f) : floor_t;
+    std::vector<uint8_t> owner;
+    if (p.organic.on) {
+      std::vector<int> cell((size_t)mw * (size_t)mh, 0);
+      auto layer_of = [&](const char* r) {
+        for (size_t i = 0; i < p.organic.layers.size(); i++) if (p.organic.layers[i].role == r) return (int)i;
+        return -1;
+      };
+      const int lf = layer_of("floor");
+      for (int y = 0; y < mh; y++)
+        for (int x = 0; x < mw; x++) {
+          int l = -1;
+          if (water.get(x, y)) l = layer_of("water");
+          else if (path.get(x, y)) l = layer_of("path");
+          else if (edge.get(x, y)) l = layer_of("edge");
+          else if (alt.get(x, y)) l = layer_of("floor_alt");
+          cell[(size_t)y * (size_t)mw + (size_t)x] = l < 0 ? lf : l;
+        }
+      im = organic_ground(p, cell, mw, mh, f, &owner);
+      if (!p.organic.inner.empty()) {
+        const Image& in = frame_of(p.organic.inner, f);
+        for (int y = 0; y < mh * px; y++)
+          for (int x = 0; x < mw * px; x++)
+            if (interior.get(x / px, y / px)) {
+              std::memcpy(&im.rgba[((size_t)y * (size_t)im.w + (size_t)x) * 4], &in.rgba[((size_t)(y % in.h) * (size_t)in.w + (size_t)(x % in.w)) * 4], 4);
+              owner[(size_t)y * (size_t)im.w + (size_t)x] = 254;
+            }
+      }
+    } else
     for (int y = 0; y < mh; y++)
       for (int x = 0; x < mw; x++) blit_over(im, interior.get(x, y) ? floor_in : floor_t, x * px, y * px);
     for (int y = 0; y < mh; y++)
       for (int x = 0; x < mw; x++) {
+        if (p.organic.on) break;
         if (has_alt) draw_auto(im, p.autos.at("floor_alt"), alt, x, y, f, px);
         if (has_edge) draw_auto(im, p.autos.at("edge"), edge, x, y, f, px);
         if (has_path) draw_auto(im, p.autos.at("path"), path, x, y, f, px);
@@ -139,6 +168,33 @@ std::vector<Image> preview_map_frames(const TilePack& p, uint64_t seed, int mw, 
           const double r = drng.random();
           if (r < kv.second && !blocked.get(x, y) && !path.get(x, y) && !water.get(x, y) && !edge.get(x, y)) blit_over(im, d, x * px, y * px);
         }
+    }
+    // detalles sueltos (solo con transiciones orgánicas); las rocas se prevén antes para agrupar alrededor
+    if (p.organic.on) {
+      std::vector<std::pair<int, int>> rock_at, stump_at;
+      PCG32 r2(seed, fnv1a64("rocks"));
+      int placed = 0, tries = 0;
+      while (p.singles.count("rock_stage0") && placed < 6 && tries < 400) {
+        tries++;
+        const int x = (int)(r2.random() * mw), y = (int)(r2.random() * mh);
+        if (blocked.get(x, y) || path.get(x, y) || water.get(x, y) || edge.get(x, y) || interior.get(x, y) || y >= 11) continue;
+        r2.random();
+        rock_at.push_back({x * px + px / 2, y * px + px / 2});
+        placed++;
+      }
+      PCG32 sr(seed, fnv1a64("stumps"));
+      tries = 0;
+      while ((int)stump_at.size() < p.organic.stumps && tries < 600) {
+        tries++;
+        const int x = 1 + (int)(sr.random() * (mw - 2)), y = 1 + (int)(sr.random() * (mh - 2));
+        bool ok = true;
+        for (int dy = -1; dy <= 1; dy++)
+          for (int dx = -1; dx <= 1; dx++) ok = ok && !blocked.get(x + dx, y + dy) && !path.get(x + dx, y + dy) && !water.get(x + dx, y + dy) && !interior.get(x + dx, y + dy);
+        for (const auto& o : rock_at) ok = ok && std::abs(o.first / px - x) + std::abs(o.second / px - y) > 2;
+        for (const auto& o : stump_at) ok = ok && std::abs(o.first / px - x) + std::abs(o.second / px - y) > 6;
+        if (ok) stump_at.push_back({x * px + px / 2, y * px + px / 2});
+      }
+      scatter_details(im, p, owner, blocked.v, interior.v, mw, mh, rock_at, stump_at, seed);
     }
     // rocas rompibles y escombros
     PCG32 rr(seed, fnv1a64("rocks"));
@@ -252,6 +308,7 @@ void export_pack(const TilePack& p, const std::string& dir, const std::string& r
   const std::string base = p.biome + "_" + p.state + "_" + std::to_string(p.px);
   write_text(dir + "/" + base + ".tres", godot_tileset_tres(p.ts_sources, p.terrains, res_path, p.px, true));
   write_text(dir + "/" + base + ".json", p.meta.dump(1) + "\n");
+  if (p.organic.on) export_organic(p, dir, base);
 }
 
 // ---------------------------------------------------------------- comprobaciones
@@ -315,7 +372,7 @@ Json TileCatalog::validate(int* errors_out) const {
     issues.push(j);
     if (warn) warnings++; else errors++;
   };
-  static const int sizes[3] = {16, 32, 64};
+  static const int sizes[4] = {16, 24, 32, 64};
   struct Iss { std::string where, msg; };
   struct Res { std::vector<Iss> v; int builds = 0; };
 

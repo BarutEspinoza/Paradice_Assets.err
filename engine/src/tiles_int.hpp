@@ -43,6 +43,10 @@ struct GenCtx {
   double upx() const { return 1.0 / px; }        // un píxel en tiles
   int dw() const { return px * N.W; }
   int dh() const { return px * N.H; }
+  // coordenada del dominio para calcular u, v: con px no potencia de 2 (24) se envuelve antes de dividir, así el
+  // redondeo es idéntico a ambos lados de la costura
+  int wx(int x) const { return (px & (px - 1)) ? pmod(x + ox, dw()) : x + ox; }
+  int wy(int y) const { return (px & (px - 1)) ? pmod(y + oy, dh()) : y + oy; }
   double rnd(int x, int y, uint32_t salt = 0) const { return N.rnd((uint32_t)pmod(x, dw()), (uint32_t)pmod(y, dh()), 0, salt); }
 };
 
@@ -78,7 +82,8 @@ inline uint32_t tile_noise_seed(const std::string& id, uint64_t seed) { return (
 
 // Pipeline completo: campo de un frame (generador + desgaste)
 Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSet& rs, int px, int W, int H, uint32_t seed, double t,
-                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where, int wall_rows = 0);
+                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where, int wall_rows = 0,
+                 bool tile_units = false);
 Image resolve_field(const Field& f, const RampSet& rs, int ox, int oy, double dither);
 void apply_weather(Field& f, RampSet& rs, const Noise& N, const TileWeather& w, int px, int ox, int oy, int moss_r, int dirt_r, int hole_r,
                    bool keep_alpha, int wall_rows = 0);

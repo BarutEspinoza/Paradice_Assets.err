@@ -11,7 +11,7 @@
 namespace pm {
 
 struct PackRequest {
-  int res = 32;                          // modo de resolución: 16, 32 o 64 (px_per_m = res/2, tile_px = res/2 con mínimo 16)
+  int res = 32;                          // modo de resolución: 16, 32, 48 o 64 (px_per_m = res/2, tile_px = res/2 con mínimo 16)
   std::string out;                       // directorio de salida
   std::vector<std::string> ids;          // ids de entradas del catálogo (vacío + sin categorías = todas)
   std::vector<std::string> categories;   // categorías (recursivas)

@@ -308,7 +308,7 @@ TileWeather weather_from(const Json& values) {
 }
 
 TileOut TileCatalog::render(const std::string& id, const Json& overrides, uint64_t seed, int px, int ox, int oy, double t_offset) const {
-  if (px != 16 && px != 32 && px != 64) throw Error(E_ARG, "el tamaño de tile debe ser 16, 32 o 64");
+  if (!tile_px_ok(px)) throw Error(E_ARG, "el tamaño de tile debe ser 16, 24, 32 o 64");
   const TileStyleScope style(pixel);
   const TileRecipe& R = recipe(id);
   if (R.kind == "feature") throw Error(E_ASSET, id + ": las recetas 'feature' no son texturas");
@@ -329,6 +329,32 @@ TileOut TileCatalog::render(const std::string& id, const Json& overrides, uint64
     double dither = 0;
     if (R.body.has("dither") && !tile_style_pixel()) dither = R.body.get_num("dither", 0);
     out.frames.push_back(resolve_field(f, rs, ox, oy, dither));
+    for (const Rgb& c : rs.palette()) pal.insert(c);
+  }
+  out.palette.assign(pal.begin(), pal.end());
+  return out;
+}
+
+TileOut TileCatalog::render_super(const std::string& id, const Json& overrides, uint64_t seed, int px, int period) const {
+  const TileStyleScope style(pixel);
+  const TileRecipe& R = recipe(id);
+  if (R.kind == "feature") throw Error(E_ASSET, id + ": las recetas 'feature' no son texturas");
+  const Json values = normalize(id, overrides);
+  TileOut out;
+  out.px = px;
+  out.fps = R.fps;
+  const uint32_t ns = tile_noise_seed(id, seed);
+  const Json* wr = R.body.find("weather_ramps");
+  std::set<Rgb> pal;
+  for (int fr = 0; fr < R.frames; fr++) {
+    EnvHolder H(seed, id);
+    tile_build_env(R, values, seed, px, H);
+    RampSet rs;
+    Field f = make_field(R.body.get("gen"), H.env, H.cache, H.rng, rs, px, period, period, ns, (double)fr / R.frames, fr, R.frames, 0, 0,
+                         weather_from(values), wr ? *wr : Json(), R.source + ":" + id + ".gen", 0, true);
+    double dither = 0;
+    if (R.body.has("dither") && !tile_style_pixel()) dither = R.body.get_num("dither", 0);
+    out.frames.push_back(resolve_field(f, rs, 0, 0, dither));
     for (const Rgb& c : rs.palette()) pal.insert(c);
   }
   out.palette.assign(pal.begin(), pal.end());

@@ -76,5 +76,18 @@
    "aldea"
   ],
   "density": 0.1
- }
+ },
+ "transitions": {"stumps": 2},
+ "scatter": [
+  {"kind": "root", "on": ["floor"], "density": 0.6, "near": "stump", "radius": 1.6, "only": 1, "cluster": 0, "boost": 1},
+  {"kind": "tuft", "on": ["floor_alt", "path"], "density": 0.12, "near": "edge", "radius": 0.8, "boost": 5, "cluster": 0.3},
+  {"kind": "tuft", "on": ["floor"], "density": 0.08, "near": "wall", "radius": 0.8, "boost": 8, "cluster": 0.6},
+  {"kind": "pebble", "on": ["floor_alt", "path", "floor"], "density": 0.08, "near": "edge", "radius": 0.8, "boost": 3, "cluster": 0.5},
+  {"kind": "flower", "on": ["floor"], "density": 0.08, "near": "wall", "radius": 1.2, "boost": 4, "cluster": 0.9},
+  {"kind": "clover", "on": ["floor"], "density": 0.08, "cluster": 0.9},
+  {"kind": "twig", "on": ["floor", "floor_alt"], "density": 0.03, "cluster": 0.6},
+  {"kind": "leaf", "on": ["floor", "floor_alt"], "density": 0.04, "near": "stump", "radius": 2.5, "boost": 8, "cluster": 0.8, "colors": ["#8f9a34", "#c8a838", "#a8782a"]},
+  {"kind": "petal", "on": ["floor", "path"], "density": 0.03, "cluster": 0.9},
+  {"kind": "puddle", "on": ["path", "floor_alt"], "density": 0.025, "cluster": 0.5}
+ ]
 }

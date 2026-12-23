@@ -73,6 +73,7 @@ void usage() {
       "      tiles wall <receta> [--height 1..3] [--size N] [--scale N] --out hoja.png\n"
       "      tiles biome <bioma> [--state S] [--size N] [--seed S] --out DIR      (atlas PNG + TileSet .tres + JSON)\n"
       "      (todos los subcomandos de tiles admiten --style pixel: píxel art con relieve; autotile además --art pixel)\n"
+      "      tiles preview-map|biome ... [--transitions organic] (bordes orgánicos y detalles); tiles scatter --out F.png\n"
       "      tiles preview-map <bioma> [--state S] [--size N] [--seed S] [--scale N] [--gif] --out F.png\n"
       "      tiles entries list [--category C] | info <id> | render <id> [--size N] [--seed S] [--param K=V] [--gif] --out F.png\n"
       "      tiles entries sheet <categoría|all> [--size 16|32] [--scale N] [--cols N] [--seed S] --out hoja.png   (muestras 2x2 etiquetadas)\n"
@@ -88,7 +89,7 @@ bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
                             "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes",
-                            "--state", "--style", "--art", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
+                            "--transitions", "--state", "--style", "--art", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -761,9 +762,9 @@ int cmd_tile_entries(const Args& a, TileCatalog& cat) {
   }
   if (sub == "sheet") {
     if (!has(a, "--out")) die("falta --out");
-    if (px != 16 && px != 32) die("tiles entries sheet admite --size 16 o 32");
+    if (px != 16 && px != 24 && px != 32) die("tiles entries sheet admite --size 16, 24 o 32");
     const double t0 = now();
-    const int sc = scale ? scale : (px == 16 ? 3 : 2);
+    const int sc = scale ? scale : (px <= 24 ? 3 : 2);
     const Image sh = cat.entries_sheet(arg == "all" ? "" : arg, px, seed, sc, has(a, "--cols") ? (int)to_long(opt(a, "--cols"), "--cols") : 0);
     ensure_dir(dir_of(opt(a, "--out")));
     write_png_image(opt(a, "--out"), sh);
@@ -780,7 +781,7 @@ int cmd_tile_entries(const Args& a, TileCatalog& cat) {
     }
     const double t0 = now();
     const EntryBuild b = cat.entry_build(arg, ov, seed, px);
-    const int sc = scale ? scale : (px == 16 ? 8 : (px == 32 ? 4 : 2));
+    const int sc = scale ? scale : (px == 16 ? 8 : (px <= 32 ? 4 : 2));
     ensure_dir(dir_of(opt(a, "--out")));
     if (b.type == "tile") {
       std::vector<Image> items;
@@ -833,6 +834,19 @@ int cmd_tiles(const Args& a) {
   // --style pixel|toon es el estilo gráfico; en autotile los demás valores son el preajuste de borde (--art pixel también vale)
   cat.pixel = opt(a, "--style") == "pixel" || opt(a, "--art") == "pixel";
   if (sub != "autotile" && has(a, "--style") && opt(a, "--style") != "pixel" && opt(a, "--style") != "toon") die("--style: toon|pixel");
+  if (has(a, "--transitions")) {
+    const std::string tr = opt(a, "--transitions");
+    if (tr != "organic" && tr != "blocks") die("--transitions: organic|blocks");
+    cat.organic = tr == "organic";
+  }
+  if (sub == "scatter") {
+    if (!has(a, "--out")) die("falta --out");
+    if (!tile_px_ok(px)) die("--size: 16, 24, 32 o 64");
+    ensure_dir(dir_of(opt(a, "--out")));
+    write_png_image(opt(a, "--out"), scatter_sheet(px, seed, 10, scale ? scale : 4));
+    std::printf("hoja de detalles a %d px -> %s\n", px, opt(a, "--out").c_str());
+    return 0;
+  }
   if (has(a, "--jobs")) cat.jobs = (int)to_long(opt(a, "--jobs"), "--jobs");
   if (sub == "entries") return cmd_tile_entries(a, cat);
   if (sub == "list") {
@@ -866,7 +880,7 @@ int cmd_tiles(const Args& a) {
     }
     const double t0 = now();
     const TileOut o = cat.render(arg, ov, seed, px);
-    const int sc = scale ? scale : (px == 16 ? 8 : (px == 32 ? 4 : 2));
+    const int sc = scale ? scale : (px == 16 ? 8 : (px <= 32 ? 4 : 2));
     // hoja: frames sueltos y un mosaico 3x3 del primero (comprueba que no hay costuras)
     std::vector<Image> items;
     for (const Image& f : o.frames) items.push_back(f);
@@ -902,7 +916,7 @@ int cmd_tiles(const Args& a) {
     Json ova = state_overrides(opt(a, "--state"));
     const std::string b = a.pos[2] == "none" ? "" : a.pos[2];
     const AutoSet as = cat.autotile(arg, b, ova, ova, spec, seed, px);
-    const int sc = scale ? scale : (px == 16 ? 4 : (px == 32 ? 2 : 1));
+    const int sc = scale ? scale : (px == 16 ? 4 : (px <= 32 ? 2 : 1));
     ensure_dir(dir_of(opt(a, "--out")));
     write_png_image(opt(a, "--out"), autoset_sheet(as, sc));
     if (has(a, "--tres")) {
@@ -958,7 +972,7 @@ int cmd_tiles(const Args& a) {
                   p.palette.size(), tb * 1000, opt(a, "--out").c_str());
       return 0;
     }
-    const int sc = scale ? scale : (px == 16 ? 3 : (px == 32 ? 2 : 1));
+    const int sc = scale ? scale : (px <= 24 ? 3 : (px == 32 ? 2 : 1));
     ensure_dir(dir_of(opt(a, "--out")));
     write_png_image(opt(a, "--out"), upscale(preview_map(p, seed), sc));
     if (flag(a, "--gif")) {

@@ -33,7 +33,7 @@ int rampd(GenCtx& c, const char* k, const char* name, std::initializer_list<cons
 template <class F>
 void each_px(GenCtx& c, Field& f, F fn) {
   for (int y = 0; y < f.h; y++)
-    for (int x = 0; x < f.w; x++) fn(x, y, (x + c.ox + 0.5) / c.px, (y + c.oy + 0.5) / c.px, f.at(x, y));
+    for (int x = 0; x < f.w; x++) fn(x, y, (c.wx(x) + 0.5) / c.px, (c.wy(y) + 0.5) / c.px, f.at(x, y));
 }
 void clear_field(Field& f) {
   for (size_t i = 0; i < f.rid.size(); i++) { f.rid[i] = 255; f.alpha[i] = 0; f.tone[i] = 0.5f; f.gap[i] = 0; f.edge[i] = 1; f.pid[i] = 0; }

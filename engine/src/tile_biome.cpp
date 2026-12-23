@@ -247,11 +247,11 @@ Rgb avg_color(const Image& im) {
 }  // namespace
 
 TilePack TileCatalog::build_pack(const std::string& biome_id, const std::string& state_id, int px, uint64_t seed) const {
-  if (px != 16 && px != 32 && px != 64) throw Error(E_ARG, "el tamaño de tile debe ser 16, 32 o 64");
+  if (!tile_px_ok(px)) throw Error(E_ARG, "el tamaño de tile debe ser 16, 24, 32 o 64");
   const auto t0 = std::chrono::steady_clock::now();
   const Biome& bio = biome(biome_id);
   if (!bio.body.has("tiles") || !bio.body.get("tiles").is_object()) throw Error(E_ASSET, bio.source + ":" + bio.id + ": falta el objeto 'tiles'");
-  static const char* bkeys[] = {"id", "label_es", "tags", "tiles", "props", "states", "terrain_names", "description", "style"};
+  static const char* bkeys[] = {"id", "label_es", "tags", "tiles", "props", "states", "terrain_names", "description", "style", "transitions", "scatter"};
   for (const auto& m : bio.body.members()) {
     bool ok = false;
     for (const char* k : bkeys) ok = ok || m.first == k;
@@ -546,6 +546,21 @@ TilePack TileCatalog::build_pack(const std::string& biome_id, const std::string&
   Json pal_j = Json::array();
   for (const Rgb& c : P.palette) pal_j.push(hex_string(c));
   meta.set("palette", pal_j);
+  if (organic) {
+    std::vector<std::string> roles, recs;
+    std::vector<Json> pars;
+    std::vector<uint64_t> seeds;
+    for (const char* r : {"floor", "floor_alt", "path", "water", "edge", "floor_in"}) {
+      if (!B.has_role(r)) continue;
+      if (std::string(r) != "floor" && std::string(r) != "floor_in" && !T.get(r).has("autotile")) continue;
+      roles.push_back(r); recs.push_back(B.source(r).recipe); pars.push_back(B.overrides(r)); seeds.push_back(B.role_seed(r));
+      // ajustes solo para el modo orgánico (p. ej. menos hojarasca horneada: ya la pone la capa de detalles)
+      const Json* tr = bio.body.find("transitions");
+      if (tr && tr->has("params") && tr->get("params").has(r))
+        for (const auto& m : tr->get("params").get(r).members()) pars.back().set(m.first, m.second);
+    }
+    build_organic(*this, bio, P, seed, roles, recs, pars, seeds);
+  }
   P.meta = meta;
   P.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
   return P;

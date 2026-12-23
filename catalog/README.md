@@ -240,7 +240,8 @@ Todo sprite debe poder generarse a 16, 32 y 64 px (`--size`, o `px` en `pm_catal
 
 El sistema de tiles (hito 5a) comparte carpeta con el catálogo pero es independiente de él: `catalog/tiles/<categoría>/*.json`
 (recetas de tile, muro y roca) y `catalog/biomes/*.json` (biomas). `pixmotor-cli catalog validate` no los toca;
-`pixmotor-cli tiles validate` construye todo a 16, 32 y 64 px y los 4 estados de cada bioma.
+`pixmotor-cli tiles validate` construye todo a 16, 24, 32 y 64 px y los 4 estados de cada bioma.
+A la resolución base 48 (24 px por metro) un tile mide 24 px = 1 m (`--size 24`).
 
 ### Estilo "pixel" (opcional)
 
@@ -248,6 +249,21 @@ El sistema de tiles (hito 5a) comparte carpeta con el catálogo pero es independ
 tiles como píxel art: rampas con giro de tono, matas, guijarros, biseles, estratos, tejas, olas y limpieza de píxeles
 sueltos sin romper la continuidad (`tiles validate --style pixel`). En `tiles autotile`, `--style` sigue siendo también el
 preajuste de borde; para combinar ambos se usa `--style grass --art pixel`. Sin la opción la salida no cambia.
+
+### Transiciones orgánicas y detalles sueltos (opcional)
+
+`--transitions organic` en `tiles preview-map` y `tiles biome` (sin la opción la salida no cambia). `tiles scatter --size 24 --out hoja.png`
+dibuja todas las variantes de detalles.
+
+- **Bordes**: rejilla dual (medio tile desplazada) con 16 máscaras de esquina y 64 variantes por posición (periodo 8). El terreno
+  superior solapa al inferior con labio, sombra, briznas o granos según su tipo (`grass`, `soft`, `hard`); el agua recibe orilla.
+- **Antirrepetición**: cada suelo se genera como superbloque de 8x8 tiles sin costuras y con manchas suaves de tono.
+- **Claves de bioma**: `transitions` = `{"order":[de abajo arriba], "edges":{rol:tipo}, "params":{rol:{...}}, "stumps":n, "macro":0.055}`
+  (orden por defecto: water, edge, path, floor_alt, floor) y `scatter` = lista de reglas
+  `{"kind", "on":[roles], "density", "near":"edge|water|wall|stump|rock", "radius", "boost", "only", "cluster", "variants", "colors"}`.
+  Tipos: twig, leaf, petal, pebble, tuft, clover, mushroom, flower, root, puddle, crack, moss, ripple, shell, stump.
+- **Godot**: `tiles biome ... --transitions organic` añade los PNG `*_org_*`, `*_det_*` y la tabla de reglas `*_organico.json`
+  (atlas: columna = máscara, fila = posición del vértice módulo 8).
 
 ### Receta de tile
 

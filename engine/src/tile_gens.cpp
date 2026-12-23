@@ -65,7 +65,7 @@ template <class F>
 void each_px(GenCtx& c, Field& f, F fn) {
   for (int y = 0; y < f.h; y++)
     for (int x = 0; x < f.w; x++) {
-      const double u = (x + c.ox + 0.5) / c.px, v = (y + c.oy + 0.5) / c.px;
+      const double u = (c.wx(x) + 0.5) / c.px, v = (c.wy(y) + 0.5) / c.px;
       fn(x, y, u, v, f.at(x, y));
     }
 }
@@ -681,7 +681,7 @@ std::vector<std::string> gen_names() {
 }
 
 Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSet& rs, int px, int W, int H, uint32_t seed, double t,
-                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where, int wall_rows) {
+                 int frame, int nframes, int ox, int oy, const TileWeather& wx, const Json& weather_ramps, const std::string& where, int wall_rows, bool tile_units) {
   if (!gen.is_object() || !gen.has("type") || !gen.get("type").is_string()) throw Error(E_ASSET, where + ": 'gen' debe ser un objeto con 'type'");
   const std::string type = gen.get("type").str();
   const GenDef* gd = find_gen(type);
@@ -694,7 +694,7 @@ Field make_field(const Json& gen, Env& env, ExprCache& cache, PCG32& rng, RampSe
   f.init(px * W, px * H);
   GenCtx c;
   c.g = &gen; c.env = &env; c.cache = &cache; c.rng = &rng; c.rs = &rs;
-  c.N.W = W; c.N.H = H; c.N.seed = seed;
+  c.N.W = W; c.N.H = H; c.N.seed = seed; c.N.tile_units = tile_units;
   c.px = px; c.ox = ox; c.oy = oy; c.t = t; c.frame = frame; c.nframes = nframes; c.where = where;
   c.used.insert("type");
   gd->fn(c, f);   // en estilo pixel también se ejecuta: valida las claves antes de repintar
