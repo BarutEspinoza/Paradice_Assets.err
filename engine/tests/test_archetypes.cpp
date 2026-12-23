@@ -46,6 +46,8 @@ int main() {
   // 1) defaults == assets/*.json de la referencia (orden de claves incluido)
   for (const std::string& n : archetype_names()) {
     if (n == "persona" || n == "cow" || n == "calf" || n == "swine" || n == "sheep" || n == "goat") continue;   // arquetipos propios de C++ (sin referencia Python)
+    if (n == "rabbit" || n == "chicken" || n == "duck" || n == "horse") continue;   // corral (sin referencia Python)
+    if (n == "persona" || n == "cow") continue;   // arquetipos propios de C++ (sin referencia Python)
     Json want = read_json(std::string(PM_ASSETS_DIR) + "/" + n + ".json");
     Json got = archetype_build(n, Json::object());
     std::string where;

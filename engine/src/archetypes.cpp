@@ -1,4 +1,5 @@
 // © 2026 Byleem Codex.
+#include "fauna_corral.hpp"
 #include "archetypes.hpp"
 #include <algorithm>
 #include <cmath>
@@ -907,6 +908,10 @@ const Arch kArch[] = {
     {"swine", granja_swine_sample, granja_swine_build},
     {"sheep", granja_sheep_sample, granja_sheep_build},
     {"goat", granja_goat_sample, granja_goat_build},
+    {"rabbit", rabbit_sample, rabbit_build},
+    {"chicken", chicken_sample, chicken_build},
+    {"duck", duck_sample, duck_build},
+    {"horse", horse_sample, horse_build},
 };
 const Arch& find_arch(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return a;
@@ -920,6 +925,7 @@ const Json& schema_of(const std::string& name) {
   auto it = cache.find(name);
   if (it != cache.end()) return it->second;
   const char* granja = granja_schema_text(name);
+  if (!granja) granja = corral_schema_text(name);
   if (granja) {
     Json j;
     std::string err;
@@ -965,6 +971,7 @@ std::string archetype_schema_text(const std::string& name) {
   find_arch(name);
   if (name == "persona") { static const std::string txt = persona_schema().dump(1); return txt; }
   if (const char* g = granja_schema_text(name)) return g;
+  if (const char* txt = corral_schema_text(name)) return txt;
   for (const SchemaText& t : kSchemaTexts) if (name == t.name) return t.json;
   throw Error(E_ARCH, "arquetipo desconocido: " + name);
 }

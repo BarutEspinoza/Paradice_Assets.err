@@ -610,3 +610,18 @@ pixmotor-abejas --out DIR --kind abejas|abejorros|avispas --pattern enjambre|flo
 Salida: tira PNG + JSON (`frame_w`, `frame_h`, `frames`, `fps`, `anchor_px`). El juego dibuja la celda con el ancla sobre
 el nido. Con `flores` usa `--frames 48` o más para que el vuelo sea pausado. Aún no forma parte de `pack`.
 Demo: `python3 catalog/tools/gen_colmenas/demo.py --build <build>` -> `catalog/out_demo/animales/abejas/`.
+
+## Fauna de corral (`rabbit`, `chicken`, `duck`, `horse`) y tamaño mínimo legible
+
+Modelos en metros (1 unidad = 1 m, sin entrada en `escala_real.json`), código en `engine/src/fauna_corral.cpp`.
+Parámetros: `kind` (hembra, macho o cría), `breed`, `size`, `pattern`, `readable`. Evidencia: `out_demo/animales/corral/`.
+
+**Regla de tamaño mínimo** (base 24 px/m): un animal se dibuja a tamaño real salvo que su alto real quede por debajo
+de 8 px; entonces se amplía por `k = clamp(8 px / alto_px, 1,0, 1,5)`. Nunca más de x1,5.
+Afecta a conejo adulto, gazapo, pollito y patito (x1,5); gallina, gallo, pato y caballo van a x1,0.
+Además, lo diminuto lleva el contorno selectivo de 1 px, colores más claros en las crías y ojo oscuro de radio mínimo.
+`readable=false` lo desactiva (tamaño estrictamente real). El factor aplicado queda en `meta.readable_scale`.
+
+Animaciones: conejo `idle walk(salto) run alert eat groom rest`; gallina `idle walk run peck scratch flap sit`
+(el nido aparece al empollar); pato `idle walk run swim dabble` (el agua y la línea de flotación van en el sprite);
+caballo `idle walk run(trote) gallop graze`.

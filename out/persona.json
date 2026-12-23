@@ -1,0 +1,371 @@
+{
+ "generator": "paradice-motor",
+ "version": 1,
+ "name": "persona",
+ "seed": null,
+ "preset": "default",
+ "view": {
+  "name": "rpg34",
+  "pitch_deg": 40.0,
+  "yaw_offset_deg": 0.0,
+  "pixels_per_unit": 30.1311,
+  "mirrored_dirs": false
+ },
+ "frame": {
+  "width": 32,
+  "height": 32
+ },
+ "anchor": {
+  "x": 16.0,
+  "y": 27
+ },
+ "directions": [
+  {
+   "name": "down",
+   "azimuth": 0,
+   "row": 0
+  },
+  {
+   "name": "up",
+   "azimuth": 180,
+   "row": 1
+  },
+  {
+   "name": "left",
+   "azimuth": 90,
+   "row": 2
+  },
+  {
+   "name": "right",
+   "azimuth": -90,
+   "row": 3
+  }
+ ],
+ "animations": {
+  "idle": {
+   "frames": 4,
+   "fps": 4,
+   "loop": true,
+   "kind": "idle",
+   "events": [],
+   "sheet": "persona_idle.png",
+   "combined_row_start": 0,
+   "rows": {
+    "down": 0,
+    "up": 1,
+    "left": 2,
+    "right": 3
+   }
+  },
+  "walk": {
+   "frames": 8,
+   "fps": 10,
+   "loop": true,
+   "kind": "gait",
+   "events": [
+    {
+     "frame": 0,
+     "name": "footstep",
+     "foot": "l"
+    },
+    {
+     "frame": 4,
+     "name": "footstep",
+     "foot": "r"
+    }
+   ],
+   "sheet": "persona_walk.png",
+   "combined_row_start": 4,
+   "rows": {
+    "down": 4,
+    "up": 5,
+    "left": 6,
+    "right": 7
+   },
+   "speed_px_per_s": 12.831,
+   "stride_px": 10.265
+  },
+  "run": {
+   "frames": 8,
+   "fps": 14,
+   "loop": true,
+   "kind": "gait",
+   "events": [
+    {
+     "frame": 0,
+     "name": "footstep",
+     "foot": "l"
+    },
+    {
+     "frame": 4,
+     "name": "footstep",
+     "foot": "r"
+    }
+   ],
+   "sheet": "persona_run.png",
+   "combined_row_start": 8,
+   "rows": {
+    "down": 8,
+    "up": 9,
+    "left": 10,
+    "right": 11
+   },
+   "speed_px_per_s": 31.436,
+   "stride_px": 17.963
+  },
+  "idle_to_walk": {
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "persona_idle_to_walk.png",
+   "combined_row_start": 12,
+   "rows": {
+    "down": 12,
+    "up": 13,
+    "left": 14,
+    "right": 15
+   },
+   "from": "idle",
+   "to": "walk",
+   "from_frame": 0,
+   "to_frame": 0
+  },
+  "walk_to_idle": {
+   "frames": 3,
+   "fps": 10,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "persona_walk_to_idle.png",
+   "combined_row_start": 16,
+   "rows": {
+    "down": 16,
+    "up": 17,
+    "left": 18,
+    "right": 19
+   },
+   "from": "walk",
+   "to": "idle",
+   "from_frame": 2,
+   "to_frame": 0
+  },
+  "walk_to_run": {
+   "frames": 3,
+   "fps": 14,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "persona_walk_to_run.png",
+   "combined_row_start": 20,
+   "rows": {
+    "down": 20,
+    "up": 21,
+    "left": 22,
+    "right": 23
+   },
+   "from": "walk",
+   "to": "run",
+   "from_frame": 4,
+   "to_frame": 0
+  },
+  "run_to_walk": {
+   "frames": 3,
+   "fps": 14,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "persona_run_to_walk.png",
+   "combined_row_start": 24,
+   "rows": {
+    "down": 24,
+    "up": 25,
+    "left": 26,
+    "right": 27
+   },
+   "from": "run",
+   "to": "walk",
+   "from_frame": 4,
+   "to_frame": 0
+  },
+  "run_to_idle": {
+   "frames": 3,
+   "fps": 14,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "persona_run_to_idle.png",
+   "combined_row_start": 28,
+   "rows": {
+    "down": 28,
+    "up": 29,
+    "left": 30,
+    "right": 31
+   },
+   "from": "run",
+   "to": "idle",
+   "from_frame": 1,
+   "to_frame": 0
+  },
+  "idle_to_run": {
+   "frames": 3,
+   "fps": 14,
+   "loop": false,
+   "kind": "transition",
+   "events": [],
+   "sheet": "persona_idle_to_run.png",
+   "combined_row_start": 32,
+   "rows": {
+    "down": 32,
+    "up": 33,
+    "left": 34,
+    "right": 35
+   },
+   "from": "idle",
+   "to": "run",
+   "from_frame": 0,
+   "to_frame": 0
+  }
+ },
+ "transitions": [
+  {
+   "name": "idle_to_walk",
+   "from": "idle",
+   "to": "walk",
+   "from_frame": 0,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  },
+  {
+   "name": "walk_to_idle",
+   "from": "walk",
+   "to": "idle",
+   "from_frame": 2,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  },
+  {
+   "name": "walk_to_run",
+   "from": "walk",
+   "to": "run",
+   "from_frame": 4,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  },
+  {
+   "name": "run_to_walk",
+   "from": "run",
+   "to": "walk",
+   "from_frame": 4,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  },
+  {
+   "name": "run_to_idle",
+   "from": "run",
+   "to": "idle",
+   "from_frame": 1,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  },
+  {
+   "name": "idle_to_run",
+   "from": "idle",
+   "to": "run",
+   "from_frame": 0,
+   "to_frame": 0,
+   "frames": 3,
+   "note": "reproducir 'from' hasta from_frame, luego esta transición, luego 'to' desde to_frame"
+  }
+ ],
+ "combined_sheet": "persona_sheet.png",
+ "palette": [
+  "#16161a",
+  "#1a1218",
+  "#1a1318",
+  "#1c1218",
+  "#222227",
+  "#291414",
+  "#2a1516",
+  "#2b1918",
+  "#2d1b16",
+  "#351811",
+  "#353438",
+  "#381a14",
+  "#383643",
+  "#3a2218",
+  "#3d2514",
+  "#411b17",
+  "#4a4e60",
+  "#502f1d",
+  "#543221",
+  "#543e23",
+  "#554d45",
+  "#5a3822",
+  "#5a5a5a",
+  "#5d595f",
+  "#5f2317",
+  "#5f3b20",
+  "#603e13",
+  "#704f2f",
+  "#713f36",
+  "#755236",
+  "#75592a",
+  "#7c7766",
+  "#7d5230",
+  "#7e849a",
+  "#85572e",
+  "#88898f",
+  "#8a5a10",
+  "#8f4b28",
+  "#98967a",
+  "#a0723f",
+  "#a0a0a6",
+  "#a85d4a",
+  "#a88858",
+  "#aa7a46",
+  "#ad8c61",
+  "#af9a46",
+  "#b6b693",
+  "#b8c0d4",
+  "#bebdc0",
+  "#c07a41",
+  "#d09a1c",
+  "#d98e6a",
+  "#d9debd",
+  "#e2e2e2",
+  "#e3ac64",
+  "#ebe06c",
+  "#efb58c",
+  "#f2c93a",
+  "#f2f6ff",
+  "#f4f78b",
+  "#fbd9b3",
+  "#fff0a0"
+ ],
+ "outline": {
+  "mode": "selective",
+  "global_color": "#1e1218"
+ },
+ "shadow": {
+  "enabled": true,
+  "core": [
+   60,
+   56,
+   66,
+   90
+  ],
+  "edge": [
+   60,
+   56,
+   66,
+   48
+  ]
+ }
+}
