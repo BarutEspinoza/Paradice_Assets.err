@@ -94,5 +94,15 @@
     "moss": 0.0
    }
   }
- }
+ },
+ "transitions": {"order": ["water", "floor", "floor_alt", "path"]},
+ "scatter": [
+  {"kind": "ripple", "on": ["floor", "floor_alt"], "density": 0.14, "cluster": 0.7},
+  {"kind": "shell", "on": ["floor", "floor_alt"], "density": 0.025, "near": "water", "radius": 2.2, "boost": 10, "cluster": 0.4, "variants": 12},
+  {"kind": "pebble", "on": ["floor", "floor_alt"], "density": 0.03, "near": "water", "radius": 1.2, "boost": 8, "cluster": 0.6, "colors": ["#b4a890", "#9a8c7c", "#c8b8a0"]},
+  {"kind": "twig", "on": ["floor", "floor_alt"], "density": 0.02, "near": "water", "radius": 2.0, "boost": 5, "cluster": 0.6, "colors": ["#a88c68", "#8c7458"]},
+  {"kind": "tuft", "on": ["floor", "floor_alt"], "density": 0.03, "near": "wall", "radius": 1.2, "boost": 6, "cluster": 0.85, "colors": ["#a8a848", "#8c9a44", "#bcae58"]},
+  {"kind": "leaf", "on": ["floor", "floor_alt"], "density": 0.015, "near": "water", "radius": 1.5, "boost": 4, "cluster": 0.8, "colors": ["#5c7a34", "#48683a"]},
+  {"kind": "puddle", "on": ["floor"], "density": 0.008, "near": "water", "radius": 1.0, "boost": 5, "only": 1, "cluster": 0.3}
+ ]
 }

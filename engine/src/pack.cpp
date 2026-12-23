@@ -179,7 +179,7 @@ std::string role_kind(const std::string& role) {
 }  // namespace
 
 PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRequest& req, const std::function<void(const std::string&)>& log) {
-  if (req.res != 16 && req.res != 32 && req.res != 64) throw Error(E_ARG, "res debe ser 16, 32 o 64");
+  if (req.res != 16 && req.res != 32 && req.res != 48 && req.res != 64) throw Error(E_ARG, "res debe ser 16, 32, 48 o 64");
   if (req.out.empty()) throw Error(E_ARG, "falta el directorio de salida");
   if (!cat.real_table().loaded()) throw Error(E_ASSET, "falta catalog/escala_real.json: el paquete necesita la tabla de escala real");
   PackSummary sum;

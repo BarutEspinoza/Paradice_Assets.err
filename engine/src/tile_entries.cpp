@@ -418,7 +418,7 @@ Json TileCatalog::entry_params(const std::string& id, const Json& overrides, boo
 
 // ---------------------------------------------------------------- construcción
 EntryBuild TileCatalog::entry_build(const std::string& id, const Json& overrides, uint64_t seed, int px, int ox, int oy, double t_offset) const {
-  if (px != 16 && px != 32 && px != 64) throw Error(E_ARG, "el tamaño de tile debe ser 16, 32 o 64");
+  if (!tile_px_ok(px)) throw Error(E_ARG, "el tamaño de tile debe ser 16, 24, 32 o 64");
   entries_prepare();
   const TileStyleScope style(pixel);
   const TileEntry& e = entry(id);
@@ -597,7 +597,7 @@ void TileCatalog::validate_entries(Json& issues, int& errors, int& warnings, int
   const size_t n = entry_order.size();
   std::vector<std::vector<EntryIssue>> res(n);
   std::vector<int> nb(n, 0);
-  static const int sizes[3] = {16, 32, 64};
+  static const int sizes[4] = {16, 24, 32, 64};
   auto check = [&](size_t idx) {
     const std::string& id = entry_order[idx];
     const TileEntry& e = entries.at(id);

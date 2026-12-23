@@ -72,5 +72,13 @@
    "roca"
   ],
   "density": 0.1
- }
+ },
+ "transitions": {},
+ "scatter": [
+  {"kind": "pebble", "on": ["floor", "floor_alt", "path"], "density": 0.14, "near": "wall", "radius": 1.2, "boost": 4, "cluster": 0.6, "colors": ["#5b5868", "#737082", "#464452"]},
+  {"kind": "crack", "on": ["floor", "floor_alt", "path"], "density": 0.08, "cluster": 0.6},
+  {"kind": "moss", "on": ["floor", "floor_alt"], "density": 0.02, "near": "water", "radius": 1.0, "boost": 14, "cluster": 0.4},
+  {"kind": "mushroom", "on": ["floor", "floor_alt"], "density": 0.02, "near": "wall", "radius": 1.0, "boost": 8, "cluster": 0.8, "colors": ["#d8b080", "#a8b8d0", "#9a70b8"]},
+  {"kind": "puddle", "on": ["floor"], "density": 0.03, "cluster": 0.6}
+ ]
 }

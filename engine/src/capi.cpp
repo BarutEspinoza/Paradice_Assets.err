@@ -120,7 +120,7 @@ pm::Json palette_json(const std::vector<pm::Rgb>& pal) {
   return a;
 }
 pm_status check_px(int px) {
-  if (px != 16 && px != 32 && px != 64) return fail(PM_ERR_INVALID_ARG, "px debe ser 16, 32 o 64");
+  if (px != 16 && px != 24 && px != 32 && px != 64) return fail(PM_ERR_INVALID_ARG, "px debe ser 16, 24, 32 o 64");
   return PM_OK;
 }
 

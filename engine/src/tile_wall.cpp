@@ -277,7 +277,7 @@ int ramp_of(const Json& v, const std::string& dflt, RampSet& rs, EnvHolder& H, c
 }  // namespace
 
 WallPieces build_wall(const TileCatalog& cat, const std::string& recipe_id, const Json& overrides, uint64_t seed, int px, int height) {
-  if (px != 16 && px != 32 && px != 64) throw Error(E_ARG, "el tamaño de tile debe ser 16, 32 o 64");
+  if (!tile_px_ok(px)) throw Error(E_ARG, "el tamaño de tile debe ser 16, 24, 32 o 64");
   if (height < 1 || height > 3) throw Error(E_ARG, "la altura del frente debe estar entre 1 y 3 tiles");
   const TileStyleScope style(cat.pixel);
   const TileRecipe& R = cat.recipe(recipe_id);

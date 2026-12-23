@@ -152,7 +152,7 @@ static inline double fade(double t) { return t * t * t * (t * (t * 6 - 15) + 10)
 
 double Noise::value(double u, double v, int fx, int fy, uint32_t salt) const {
   const int NX = std::max(1, fx * W), NY = std::max(1, fy * H);
-  const double x = u * NX, y = v * NY;
+  const double x = (tile_units ? u / W : u) * NX, y = (tile_units ? v / H : v) * NY;
   const double fxl = std::floor(x), fyl = std::floor(y);
   const int ix = (int)fxl, iy = (int)fyl;
   const double tx = fade(x - fxl), ty = fade(y - fyl);
@@ -171,7 +171,7 @@ double Noise::fbm(double u, double v, int fx, int fy, int oct, uint32_t salt) co
 }
 Noise::Cell Noise::worley(double u, double v, int cx, int cy, double jitter, uint32_t salt) const {
   const int NX = std::max(1, cx * W), NY = std::max(1, cy * H);
-  const double x = u * NX, y = v * NY;
+  const double x = (tile_units ? u / W : u) * NX, y = (tile_units ? v / H : v) * NY;
   const int ix = (int)std::floor(x), iy = (int)std::floor(y);
   Cell best;
   best.f1 = best.f2 = 1e9;

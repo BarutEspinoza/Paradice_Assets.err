@@ -63,6 +63,7 @@ struct Noise {
   uint32_t seed = 0;
   double value(double u, double v, int fx, int fy, uint32_t salt = 0) const;               // 0..1
   double fbm(double u, double v, int fx, int fy, int oct, uint32_t salt = 0) const;        // 0..1
+  bool tile_units = false;   // u, v en tiles (no normalizados): densidad por tile y periodo W x H (superbloques)
   struct Cell { double f1 = 0, f2 = 0; uint32_t id = 0, id2 = 0; double dx = 0, dy = 0; };
   Cell worley(double u, double v, int cx, int cy, double jitter, uint32_t salt = 0) const; // distancias en tiles
   double rnd(uint32_t a, uint32_t b = 0, uint32_t c = 0, uint32_t salt = 0) const;         // hash 0..1
@@ -273,6 +274,57 @@ struct PackSource {
   int frames = 1;
   double fps = 6;
 };
+// ---------------------------------------------------------------- transiciones orgánicas y detalles sueltos (opt-in)
+// Rejilla dual: la pieza del vértice (vx, vy) se dibuja desplazada medio tile y su máscara son las 4 celdas vecinas
+// (TL=1, TR=2, BL=4, BR=8). Cada capa se dibuja sobre las de rango inferior con borde irregular propio.
+struct OrganicLayer {
+  std::string role;                 // floor, floor_alt, path, water, edge
+  std::string edge = "soft";        // grass | soft | hard | liquid
+  std::vector<Image> super;         // superbloque de period x period tiles (una imagen por frame): variantes sin costuras
+  Image atlas;                      // 16 máscaras (columnas) x period*period posiciones (filas); vacío en la capa base
+  double amp = 0.2, fine = 0.07, bias = 0;
+};
+struct ScatterRule {
+  std::string kind;
+  std::vector<std::string> on;      // roles donde puede caer
+  std::string near;                 // "" | edge | water | wall | stump | rock
+  std::vector<Rgb> colors;
+  double density = 0.1;             // elementos por tile
+  double radius = 1.0;              // alcance de 'near' en tiles
+  double boost = 3.0;               // multiplicador cerca de 'near'
+  double cluster = 0.5;             // 0 = uniforme, 1 = solo en manchas
+  bool only = false;                // solo cerca de 'near'
+  int variants = 10;
+};
+struct Organic {
+  bool on = false;
+  int period = 8;
+  std::vector<OrganicLayer> layers;   // de abajo arriba
+  Image shore;                        // orilla (espuma y agua somera), 16 x period*period; vacío si la base no es líquida
+  std::vector<Image> inner;           // superbloque del suelo interior
+  std::vector<ScatterRule> scatter;
+  int stumps = 0;                     // tocones de ejemplo (atraen raíces, hojas y setas)
+  uint64_t seed = 1;
+};
+struct TilePack;
+struct TileCatalog;
+struct Biome;
+// Construye las capas, los atlas y las reglas (lo llama build_pack si el catálogo pide transiciones orgánicas).
+void build_organic(const TileCatalog& cat, const Biome& bio, TilePack& p, uint64_t seed, const std::vector<std::string>& roles,
+                   const std::vector<std::string>& recipes, const std::vector<Json>& params, const std::vector<uint64_t>& seeds);
+// Compone el suelo de un mapa: 'cell' es el índice de capa de cada celda. owner (opcional) recibe la capa visible por píxel.
+Image organic_ground(const TilePack& p, const std::vector<int>& cell, int mw, int mh, int frame, std::vector<uint8_t>* owner);
+// Reparte los detalles sobre 'im'. blocked/interior por celda; rocks/stumps en píxeles.
+void scatter_details(Image& im, const TilePack& p, const std::vector<uint8_t>& owner, const std::vector<uint8_t>& blocked,
+                     const std::vector<uint8_t>& interior, int mw, int mh, const std::vector<std::pair<int, int>>& rocks,
+                     const std::vector<std::pair<int, int>>& stumps, uint64_t seed);
+std::vector<std::string> scatter_kinds();
+Image scatter_sprite(const std::string& kind, int variant, int px, uint64_t seed, const std::vector<Rgb>& colors);
+Image scatter_sheet(int px, uint64_t seed, int variants, int scale);
+void export_organic(const TilePack& p, const std::string& dir, const std::string& base);
+// Tamaños de tile admitidos (24 px = 1 m a la resolución base 48).
+inline bool tile_px_ok(int px) { return px == 16 || px == 24 || px == 32 || px == 64; }
+
 struct TilePack {
   std::string biome, state;
   int px = 16;
@@ -294,6 +346,7 @@ struct TilePack {
   std::vector<Rgb> palette;
   Json meta = Json::object();
   double seconds = 0;
+  Organic organic;
 };
 
 BiomeState biome_default_state(const std::string& id);   // nuevo | gastado | musgoso | ruinas
@@ -309,6 +362,7 @@ struct TileCatalog {
   mutable std::map<std::string, std::string> entry_errors;        // entradas que no se pueden construir (id -> mensaje con archivo:id)
   mutable bool entries_ready = false;
   bool pixel = false;                                             // estilo "pixel" (o "style":"pixel" en el bioma)
+  bool organic = false;                                           // transiciones orgánicas y detalles (--transitions organic)
   int jobs = 0;                                                   // hilos de la validación (0 = automático; solo nativo)
 
   void load_dir(const std::string& root);      // root/tiles/**.json y root/biomes/*.json
@@ -327,6 +381,8 @@ struct TileCatalog {
 
   // Una textura (todos los frames). ox/oy desplazan el origen de muestreo (pruebas de continuidad).
   TileOut render(const std::string& id, const Json& overrides, uint64_t seed, int px, int ox = 0, int oy = 0, double t_offset = 0) const;
+  // Superbloque de period x period tiles (variantes sin costuras entre sí), periódico en period.
+  TileOut render_super(const std::string& id, const Json& overrides, uint64_t seed, int px, int period) const;
   // Autotile: A sobre B (b_id vacío = transparente).
   AutoSet autotile(const std::string& a_id, const std::string& b_id, const Json& a_over, const Json& b_over, const Json& spec,
                    uint64_t seed, int px) const;
@@ -334,7 +390,7 @@ struct TileCatalog {
   Breakable breakable(const std::string& id, const Json& overrides, const std::string& rubble_id, uint64_t seed, int px, int shatter_frames = 6) const;
   // Paquete completo de un bioma en un estado.
   TilePack build_pack(const std::string& biome, const std::string& state, int px, uint64_t seed) const;
-  Json validate(int* errors = nullptr) const;   // construye todo a 16/32/64 y estados
+  Json validate(int* errors = nullptr) const;   // construye todo a 16/24/32/64 y estados
 
   // ---- entradas de tile
   // collect = true: los errores de estructura de cada entrada se anotan en load_issues y se sigue; false: se lanza el primero.

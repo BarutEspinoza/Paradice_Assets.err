@@ -1,5 +1,5 @@
 // © 2026 Byleem Codex.
-// Sistema de tiles: continuidad (costura), bucle del agua, determinismo, paleta cerrada, 16/32/64, autotiles
+// Sistema de tiles: continuidad (costura), bucle del agua, determinismo, paleta cerrada, 16/24/32/64, autotiles
 // (adyacencia, picos de terreno del .tres, mapas aleatorios), piezas de muro, rotura, biomas y API C.
 #include <cstring>
 #include <set>
@@ -16,7 +16,7 @@ static TileCatalog& cat() {
   if (!loaded) { c.load_dir(PM_CATALOG_DIR); loaded = true; }
   return c;
 }
-static const int kSizes[3] = {16, 32, 64};
+static const int kSizes[4] = {16, 24, 32, 64};
 
 static bool same(const Image& a, const Image& b) { return a.w == b.w && a.h == b.h && a.rgba == b.rgba; }
 
@@ -387,7 +387,33 @@ static void test_capi_entries() {
   pm_tiles_free(t);
 }
 
+// transiciones orgánicas (opt-in): deterministas, a todos los tamaños, y sin cambiar nada cuando no se piden
+static void test_organic() {
+  TileCatalog c;
+  c.load_dir(PM_CATALOG_DIR);
+  const TilePack plain = c.build_pack("castillo", "nuevo", 16, 1);
+  CHECK(!plain.organic.on);
+  const Image before = preview_map(plain, 1);
+  c.organic = true;
+  for (int px : kSizes) {
+    const TilePack a = c.build_pack("castillo", "nuevo", px, 1), b = c.build_pack("castillo", "nuevo", px, 1);
+    CHECK(a.organic.on && a.organic.layers.size() >= 3);
+    for (size_t i = 1; i < a.organic.layers.size(); i++) {
+      CHECK(a.organic.layers[i].atlas.w == 16 * px);
+      CHECK(a.organic.layers[i].atlas.h == a.organic.period * a.organic.period * px);
+    }
+    const Image m = preview_map(a, 1);
+    CHECK(m.w == 24 * px && m.h == 16 * px);
+    CHECK(same(m, preview_map(b, 1)));
+  }
+  for (const std::string& k : scatter_kinds())
+    for (int v = 0; v < 6; v++) CHECK_MSG(same(scatter_sprite(k, v, 24, 3, {}), scatter_sprite(k, v, 24, 3, {})), k);
+  c.organic = false;
+  CHECK(same(before, preview_map(c.build_pack("castillo", "nuevo", 16, 1), 1)));
+}
+
 int main() {
+  test_organic();
   test_catalog_content();
   test_entries();
   test_capi_entries();

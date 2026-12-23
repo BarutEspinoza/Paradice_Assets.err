@@ -76,5 +76,18 @@
    "madera"
   ],
   "density": 0.1
- }
+ },
+ "transitions": {},
+ "scatter": [
+  {"kind": "moss", "on": ["floor", "floor_alt", "path"], "density": 0.05, "near": "wall", "radius": 0.9, "boost": 10, "cluster": 0.5},
+  {"kind": "moss", "on": ["path"], "density": 0.08, "near": "edge", "radius": 0.6, "boost": 5, "cluster": 0.6},
+  {"kind": "moss", "on": ["floor"], "density": 0.05, "near": "water", "radius": 0.8, "boost": 10, "cluster": 0.3},
+  {"kind": "crack", "on": ["path", "floor_in"], "density": 0.09, "cluster": 0.6},
+  {"kind": "tuft", "on": ["path", "floor_alt"], "density": 0.08, "near": "edge", "radius": 0.7, "boost": 6, "cluster": 0.4},
+  {"kind": "pebble", "on": ["floor", "floor_alt", "path"], "density": 0.05, "near": "wall", "radius": 1.0, "boost": 6, "cluster": 0.6},
+  {"kind": "flower", "on": ["floor"], "density": 0.05, "cluster": 0.95},
+  {"kind": "clover", "on": ["floor"], "density": 0.08, "cluster": 0.9},
+  {"kind": "leaf", "on": ["floor", "path"], "density": 0.03, "near": "wall", "radius": 1.0, "boost": 6, "cluster": 0.9},
+  {"kind": "puddle", "on": ["path"], "density": 0.02, "cluster": 0.5}
+ ]
 }
