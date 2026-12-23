@@ -4,7 +4,8 @@ extends RefCounted
 ## Cinematica de personaje sobre el campo de alturas del mundo (sin colisionadores fisicos).
 ## Pura y determinista: la usan el jugador y las pruebas sin cabeza.
 
-const SPEED := 4.2
+const SPEED := 4.2             # andar a tope (m/s)
+const RUN_SPEED := 6.8         # correr (m/s)
 const GRAV := 18.0
 const JUMP_V := 6.5            # apice ~1.17 m: sube 1 nivel, no 2
 const STEP := 0.3              # desnivel que se sube andando (rampas)
@@ -36,10 +37,11 @@ static func _blocked(wg: WorldGen, s: State, px: float, pz: float) -> bool:
 		return true
 	return wg.ground_h(px, pz) > s.y + STEP
 
-static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float) -> void:
+## dir: direccion en el plano; su longitud (0..1) escala la velocidad (stick analogico). speed: m/s a tope.
+static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, speed: float = SPEED) -> void:
 	s.last_damage = 0.0
-	var dx := dir.x * SPEED * dt
-	var dz := dir.y * SPEED * dt
+	var dx := dir.x * speed * dt
+	var dz := dir.y * speed * dt
 	# se mira el borde del cuerpo y también el centro: los contornos orgánicos tienen entrantes finos
 	if dx != 0.0 and not _blocked(wg, s, s.x + dx + signf(dx) * RAD, s.z) and not _blocked(wg, s, s.x + dx, s.z):
 		s.x += dx

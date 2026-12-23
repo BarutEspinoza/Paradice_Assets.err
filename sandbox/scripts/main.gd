@@ -6,6 +6,7 @@ extends Node
 const PORT := 7777
 const SAVE_PATH := "user://guardado.dat"
 const DIST := 300.0
+const CAM_STICK_SPEED := 2.0   # rad/s con el stick derecho a tope
 
 @export var show_menu := true
 @export var render_enabled := true
@@ -78,6 +79,8 @@ func _ready() -> void:
 	hud.craft_pressed.connect(func(i): world.ask("srv_craft", [i]))
 	hud.build_pressed.connect(_begin_place)
 	hud.exit_pressed.connect(back_to_menu)
+	hud.resume_pressed.connect(_set_pause.bind(false))
+	hud.save_pressed.connect(save_game)
 	world.inventory_changed.connect(hud.set_inventory)
 	world.message.connect(hud.push_message)
 	world.join_done.connect(_on_join_done)
@@ -91,17 +94,43 @@ func _ready() -> void:
 	multiplayer.peer_disconnected.connect(_on_peer_left)
 	_apply_cmdline()
 
+## Teclado y mando (Xbox: A/B/X/Y, LB/RB, LT/RT, stick izquierdo L3, View = BACK, Menu = START).
 func _setup_input() -> void:
-	var map := {"mov_adelante": [KEY_W, KEY_UP], "mov_atras": [KEY_S, KEY_DOWN], "mov_izq": [KEY_A, KEY_LEFT], "mov_der": [KEY_D, KEY_RIGHT],
+	var keys := {"mov_adelante": [KEY_W, KEY_UP], "mov_atras": [KEY_S, KEY_DOWN], "mov_izq": [KEY_A, KEY_LEFT], "mov_der": [KEY_D, KEY_RIGHT],
 		"saltar": [KEY_SPACE], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "mejorar": [KEY_U], "panel": [KEY_C],
-		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "dbg_radio": [KEY_F3], "dbg_borde": [KEY_F4]}
-	for a in map:
-		if not InputMap.has_action(a):
-			InputMap.add_action(a)
-			for k in map[a]:
-				var ev := InputEventKey.new()
-				ev.physical_keycode = k
-				InputMap.action_add_event(a, ev)
+		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "dbg_radio": [KEY_F3], "dbg_borde": [KEY_F4],
+		"correr": [KEY_SHIFT], "pausa": [KEY_P]}
+	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
+		"ayuda": [JOY_BUTTON_BACK], "pausa": [JOY_BUTTON_START], "rot_izq": [JOY_BUTTON_LEFT_SHOULDER], "rot_der": [JOY_BUTTON_RIGHT_SHOULDER],
+		"mejorar": [JOY_BUTTON_DPAD_UP], "correr": [JOY_BUTTON_LEFT_STICK]}
+	# eje, sentido: stick izquierdo para mover, derecho para girar la camara (continuo), gatillos para zoom por pasos
+	var axes := {"mov_izq": [JOY_AXIS_LEFT_X, -1.0], "mov_der": [JOY_AXIS_LEFT_X, 1.0], "mov_adelante": [JOY_AXIS_LEFT_Y, -1.0],
+		"mov_atras": [JOY_AXIS_LEFT_Y, 1.0], "cam_izq": [JOY_AXIS_RIGHT_X, -1.0], "cam_der": [JOY_AXIS_RIGHT_X, 1.0],
+		"zoom_menos": [JOY_AXIS_TRIGGER_LEFT, 1.0], "zoom_mas": [JOY_AXIS_TRIGGER_RIGHT, 1.0]}
+	var names := {}
+	for a in keys: names[a] = true
+	for a in buttons: names[a] = true
+	for a in axes: names[a] = true
+	for a in names:
+		if InputMap.has_action(a):
+			continue
+		InputMap.add_action(a)
+		for k in keys.get(a, []):
+			var ev := InputEventKey.new()
+			ev.physical_keycode = k
+			InputMap.action_add_event(a, ev)
+		for b in buttons.get(a, []):
+			var jb := InputEventJoypadButton.new()
+			jb.button_index = b
+			InputMap.action_add_event(a, jb)
+		if axes.has(a):
+			var jm := InputEventJoypadMotion.new()
+			jm.axis = axes[a][0]
+			jm.axis_value = axes[a][1]
+			InputMap.action_add_event(a, jm)
+		# zona muerta del stick: 0.2 para movimiento y camara; los gatillos usan el umbral por defecto
+		if a.begins_with("mov_") or a.begins_with("cam_"):
+			InputMap.action_set_deadzone(a, 0.2)
 
 func _apply_cmdline() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -212,6 +241,7 @@ func _stop_net() -> void:
 
 func back_to_menu(reason: String = "") -> void:
 	playing = false
+	_set_pause(false)
 	_clear_players()
 	world.started = false
 	world._clear()
@@ -275,7 +305,8 @@ func _begin_place(type: String) -> void:
 	ghost = SpriteActor.new()
 	add_child(ghost)
 	ghost.setup(pack.sprites[def["sprite"]], pack.px_per_m, Color(1, 1, 1, 0.6))
-	hud.push_message("Colocando %s: clic izquierdo para construir, Esc/clic derecho para cancelar" % def["label"])
+	hud.push_message("Colocando %s: %s construir, %s cancelar" % [def["label"], InputHints.pick("clic izquierdo", "A"),
+		InputHints.pick("Esc / clic derecho", "B")])
 
 func cancel_place() -> void:
 	placing = ""
@@ -305,15 +336,24 @@ func _update_ghost(dt: float) -> void:
 	hud.info_lbl.text = "" if ghost_ok else why
 
 # ------------------------------------------------------------------ entrada
+func _input(ev: InputEvent) -> void:
+	InputHints.observe(ev)
+
 func _unhandled_input(ev: InputEvent) -> void:
 	if not playing:
+		return
+	# con el menu de pausa abierto solo responden pausa, cancelar y los botones de la interfaz
+	if hud.pause_box.visible and not (ev.is_action_pressed("pausa") or ev.is_action_pressed("cancelar")):
+		return
+	if ev is InputEventJoypadButton and ev.is_action_pressed("correr") and local_player != null:
+		local_player.sprint_lock = not local_player.sprint_lock
 		return
 	if ev is InputEventMouseButton and ev.pressed:
 		match ev.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
-				zoom = mini(zoom + 1, 3 if pack.px_per_m >= 32.0 else 5)
+				_zoom(1)
 			MOUSE_BUTTON_WHEEL_DOWN:
-				zoom = maxi(zoom - 1, 1)
+				_zoom(-1)
 			MOUSE_BUTTON_RIGHT:
 				cancel_place()
 			MOUSE_BUTTON_LEFT:
@@ -322,10 +362,22 @@ func _unhandled_input(ev: InputEvent) -> void:
 		rotate_camera(-1)
 	elif ev.is_action_pressed("rot_der"):
 		rotate_camera(1)
+	elif ev.is_action_pressed("zoom_mas"):
+		_zoom(1)
+	elif ev.is_action_pressed("zoom_menos"):
+		_zoom(-1)
+	elif ev.is_action_pressed("pausa"):
+		_set_pause(not hud.pause_box.visible)
 	elif ev.is_action_pressed("cancelar"):
-		cancel_place()
+		if placing != "":
+			cancel_place()
+		elif hud.pause_box.visible:
+			_set_pause(false)
+		elif hud.craft_panel.visible:
+			hud.craft_panel.visible = false
 	elif ev.is_action_pressed("panel"):
 		hud.craft_panel.visible = not hud.craft_panel.visible
+		hud.focus_default()
 	elif ev.is_action_pressed("ayuda"):
 		hud.help_lbl.visible = not hud.help_lbl.visible
 	elif ev.is_action_pressed("guardar"):
@@ -341,6 +393,17 @@ func _unhandled_input(ev: InputEvent) -> void:
 			world.ask("srv_upgrade", [near["tile"].x, near["tile"].y])
 	elif ev.is_action_pressed("accion"):
 		_act_nearest()
+
+func _zoom(d: int) -> void:
+	zoom = clampi(zoom + d, 1, 3 if pack.px_per_m >= 32.0 else 5)
+
+func _set_pause(on: bool) -> void:
+	hud.pause_box.visible = on
+	hud.craft_panel.visible = hud.craft_panel.visible and not on
+	if local_player != null:
+		local_player.input_enabled = not on
+	if on:
+		hud.focus_default()
 
 ## Gira la camara +-45 grados con una interpolacion corta. Los pasos de 90 dan el encuadre 3/4; los de 45, el isometrico.
 func rotate_camera(dir: int) -> void:
@@ -403,6 +466,14 @@ func save_game() -> void:
 func _process(delta: float) -> void:
 	if not playing or local_player == null or not world.started:
 		return
+	# stick derecho: giro continuo de la camara
+	if not hud.pause_box.visible:
+		var rx := Input.get_axis("cam_izq", "cam_der")
+		if rx != 0.0:
+			if _tween != null and _tween.is_valid():
+				_tween.kill()
+			cam_yaw += rx * CAM_STICK_SPEED * delta
+			cam_target = cam_yaw
 	world.cam_yaw = cam_yaw
 	world.update_streaming(local_player.dx, local_player.dz)
 	_update_camera(delta)
@@ -412,7 +483,7 @@ func _process(delta: float) -> void:
 	if hud.game.visible:
 		_hud_info(delta)
 	# mantener el boton de accion pulsado repite el golpe
-	if (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
+	if not hud.pause_box.visible and (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
 		_auto_t += delta
 		if _auto_t > 0.35:
 			_auto_t = 0.0
@@ -464,7 +535,7 @@ func _hud_info(delta: float) -> void:
 		var e: Dictionary = near[0]
 		if e["type"] == "prop":
 			var h: Dictionary = World.HARV[e["kind"]]
-			info = "[Clic / F] recoger %s" % h["label"]
+			info = "%s recoger %s" % [InputHints.tag("Clic / F", "X"), h["label"]]
 			if h["need"] and int(world.my_inv.get("pico", 0)) == 0:
 				info += " (necesitas pico)"
 		else:
@@ -472,8 +543,9 @@ func _hud_info(delta: float) -> void:
 			var def: Dictionary = World.BUILD[b["type"]]
 			info = "%s · nivel %d" % [def["label"], b["level"]]
 			if def.has("prod"):
-				info += " · almacén %d/%d %s\n[F] recoger · [U] mejorar (%s)" % [int(b["stock"]), int(def["prod"]["cap"]) * b["level"],
-					World.ITEM_NAMES[def["prod"]["item"]].to_lower(), hud._cost_text(world.upgrade_cost(b)) if b["level"] < World.MAX_LEVEL else "máximo"]
+				info += " · almacén %d/%d %s\n%s recoger · %s mejorar (%s)" % [int(b["stock"]), int(def["prod"]["cap"]) * b["level"],
+					World.ITEM_NAMES[def["prod"]["item"]].to_lower(), InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba"),
+					hud._cost_text(world.upgrade_cost(b)) if b["level"] < World.MAX_LEVEL else "máximo"]
 			elif b["type"] == "cofre":
-				info += "\n[F] guardar / sacar recursos"
+				info += "\n%s guardar / sacar recursos" % InputHints.tag("F", "X")
 	hud.info_lbl.text = info

@@ -23,6 +23,7 @@ var dz: float = 0.0
 var dy: float = 1.0
 var input_enabled: bool = true
 var injected_dir: Vector2 = Vector2.ZERO   # para pruebas/automatizacion
+var sprint_lock := false                  # L3 alterna correr sin mantener el boton
 var _placed := false
 var spawn_x: float = 0.0
 var spawn_z: float = 0.0
@@ -110,16 +111,16 @@ func teleport(x: float, z: float) -> void:
 		py = st.y
 		dy = py
 
+## Devuelve la direccion relativa a la camara con longitud 0..1 (el stick analogico da longitudes intermedias).
 func _read_dir(cam_yaw: float) -> Vector2:
-	var f := Input.get_axis("mov_atras", "mov_adelante")
-	var r := Input.get_axis("mov_izq", "mov_der")
+	# get_vector ya normaliza el teclado (diagonales) y aplica la zona muerta 0.2 del stick
+	var v := Input.get_vector("mov_izq", "mov_der", "mov_atras", "mov_adelante", 0.2)
 	if injected_dir != Vector2.ZERO:
-		f = -injected_dir.y
-		r = injected_dir.x
+		v = Vector2(injected_dir.x, -injected_dir.y)
 	var fw := Vector2(-sin(cam_yaw), -cos(cam_yaw))
 	var rt := Vector2(cos(cam_yaw), -sin(cam_yaw))
-	var d := fw * f + rt * r
-	return d.normalized() if d.length() > 0.01 else Vector2.ZERO
+	var d := fw * v.y + rt * v.x
+	return d if d.length() > 0.01 else Vector2.ZERO
 
 func _physics_process(delta: float) -> void:
 	if not is_local() or world == null or world.wg == null or not world.started:
@@ -134,8 +135,10 @@ func _physics_process(delta: float) -> void:
 	if input_enabled:
 		dir = _read_dir(world.cam_yaw)
 		jump = Input.is_action_pressed("saltar")
+	# correr: Shift, L3 (alterna) o inclinar el stick a tope con el mando
+	var run := sprint_lock or Input.is_action_pressed("correr") or (InputHints.gamepad and dir.length() > 0.9)
 	st.hp = hp
-	Movement.step(world.wg, st, dir, jump, delta)
+	Movement.step(world.wg, st, dir, jump, delta, Movement.RUN_SPEED if run else Movement.SPEED)
 	px = st.x
 	pz = st.z
 	py = st.y

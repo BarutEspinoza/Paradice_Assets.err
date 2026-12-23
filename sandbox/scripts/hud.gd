@@ -9,6 +9,8 @@ signal join_pressed
 signal craft_pressed(item: String)
 signal build_pressed(type: String)
 signal exit_pressed
+signal resume_pressed
+signal save_pressed
 
 const COLORS := {"Rojo": Color(0.95, 0.35, 0.35), "Azul": Color(0.4, 0.6, 1.0), "Verde": Color(0.45, 0.9, 0.5),
 	"Amarillo": Color(1.0, 0.9, 0.4), "Violeta": Color(0.75, 0.5, 0.95), "Naranja": Color(1.0, 0.65, 0.3), "Blanco": Color(1, 1, 1)}
@@ -30,9 +32,15 @@ var dbg_lbl: Label
 var help_lbl: Label
 var craft_box: VBoxContainer
 var craft_panel: PanelContainer
+var pause_box: CenterContainer
 var buttons: Dictionary = {}
 var _msgs: Array = []
 var _inv: Dictionary = {}
+var _craft_btns: Array[Button] = []
+var _craft_header: Label
+var _menu_first: Button
+var _pause_first: Button
+var _pad_hints := false
 
 func _panel(alpha: float = 0.72) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -48,7 +56,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_menu()
 	_build_game()
+	_build_pause()
 	show_menu(true)
+	refresh_hints()
 
 func _build_menu() -> void:
 	menu = _panel(0.9)
@@ -89,6 +99,8 @@ func _build_menu() -> void:
 		b.text = def[0]
 		b.pressed.connect(func(): emit_signal(def[1]))
 		v.add_child(b)
+		if _menu_first == null:
+			_menu_first = b
 	status = Label.new()
 	status.autowrap_mode = TextServer.AUTOWRAP_WORD
 	status.modulate = Color(1, 0.8, 0.5)
@@ -132,7 +144,9 @@ func _build_game() -> void:
 	inv_lbl = Label.new()
 	v.add_child(inv_lbl)
 	help_lbl = Label.new()
-	help_lbl.text = "WASD mover · Espacio saltar · Q/E girar cámara · Rueda zoom\nClic/F recoger · U mejorar · C fabricar · F5 guardar · F1 ayuda"
+	help_lbl.text = HELP_TEXT
+	help_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	help_lbl.custom_minimum_size = Vector2(430, 0)
 	help_lbl.modulate = Color(1, 1, 1, 0.7)
 	v.add_child(help_lbl)
 	craft_panel = _panel()
@@ -142,9 +156,8 @@ func _build_game() -> void:
 	game.add_child(craft_panel)
 	craft_box = VBoxContainer.new()
 	craft_panel.add_child(craft_box)
-	var h := Label.new()
-	h.text = "Fabricar / construir (C)"
-	craft_box.add_child(h)
+	_craft_header = Label.new()
+	craft_box.add_child(_craft_header)
 	for item in World.TOOLS:
 		_add_button("t:" + item, "%s  (%s)" % [World.ITEM_NAMES[item], _cost_text(World.TOOLS[item]["cost"])], World.TOOLS[item]["desc"],
 			func(): emit_signal("craft_pressed", item))
@@ -156,6 +169,7 @@ func _build_game() -> void:
 	ex.text = "Salir al menú"
 	ex.pressed.connect(func(): emit_signal("exit_pressed"))
 	craft_box.add_child(ex)
+	_craft_btns.append(ex)
 	info_lbl = Label.new()
 	info_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	info_lbl.position = Vector2(-300, -110)
@@ -176,6 +190,53 @@ func _build_game() -> void:
 	dbg_lbl.modulate = Color(1, 1, 1, 0.6)
 	game.add_child(dbg_lbl)
 
+func _build_pause() -> void:
+	pause_box = CenterContainer.new()
+	pause_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pause_box.visible = false
+	add_child(pause_box)
+	var p := _panel(0.92)
+	p.custom_minimum_size = Vector2(300, 0)
+	pause_box.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var t := Label.new()
+	t.text = "Pausa"
+	t.add_theme_font_size_override("font_size", 24)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	for def in [["Continuar", "resume_pressed"], ["Guardar partida (F5)", "save_pressed"], ["Salir al menú", "exit_pressed"]]:
+		var b := Button.new()
+		b.text = def[0]
+		b.pressed.connect(func(): emit_signal(def[1]))
+		v.add_child(b)
+		if _pause_first == null:
+			_pause_first = b
+
+## Textos de ayuda y cabeceras con la tecla o el boton del ultimo dispositivo usado.
+func refresh_hints() -> void:
+	_pad_hints = InputHints.gamepad
+	_craft_header.text = "Fabricar / construir %s" % InputHints.tag("C", "Y")
+	# los botones solo reciben foco (mando) cuando se usa el mando; con teclado Espacio no debe pulsarlos
+	var fm := Control.FOCUS_ALL if InputHints.gamepad else Control.FOCUS_NONE
+	for b in _craft_btns:
+		b.focus_mode = fm
+
+## Da el foco al primer boton de la capa visible si se usa el mando y nada tiene el foco.
+func focus_default() -> void:
+	if not InputHints.gamepad or get_viewport().gui_get_focus_owner() != null:
+		return
+	if pause_box.visible:
+		_pause_first.grab_focus()
+	elif craft_panel.visible:
+		_craft_btns[0].grab_focus()
+	elif menu.visible:
+		_menu_first.grab_focus()
+
+const HELP_TEXT := "Teclado: WASD mover · Espacio saltar · Shift correr · Q/E girar · Rueda zoom · Clic/F recoger · U mejorar · C fabricar · F5 guardar · P pausa · F1 ayuda\nMando: stick izq. mover (stick a tope = correr; L3 fija correr) · A saltar · X recoger · Y fabricar · B cancelar · LB/RB girar · stick der. girar cámara · LT/RT zoom · D-pad arriba mejorar · Start pausa · View ayuda"
+
 func _cost_text(cost: Dictionary) -> String:
 	var parts: Array = []
 	for k in cost:
@@ -191,11 +252,14 @@ func _add_button(key: String, text: String, tip: String, cb: Callable) -> void:
 	b.pressed.connect(cb)
 	craft_box.add_child(b)
 	buttons[key] = b
+	_craft_btns.append(b)
 
 func show_menu(on: bool) -> void:
 	menu.get_parent().visible = on
 	menu.visible = on
 	game.visible = not on
+	if on:
+		pause_box.visible = false
 
 func set_status(t: String) -> void:
 	status.text = t
@@ -227,6 +291,10 @@ func push_message(t: String) -> void:
 		_msgs.pop_front()
 
 func _process(delta: float) -> void:
+	if InputHints.gamepad != _pad_hints:
+		refresh_hints()
+	if InputHints.gamepad:
+		focus_default()
 	var lines: Array = []
 	for m in _msgs:
 		m[1] -= delta

@@ -28,6 +28,28 @@ Autor: **Byleem Codex**.
 | Ayuda | F1 |
 | Depuración: radio del mundo 300 m ↔ 62 500 m | F3 |
 | Depuración: teletransporte a 12 m del borde | F4 |
+| Correr (mantener) | Shift |
+| Pausa (continuar, guardar, salir al menú) | P |
+
+### Mando (Xbox o compatible)
+
+| Acción | Botón |
+|---|---|
+| Mover (relativo a la cámara; inclinación proporcional, zona muerta 0,2) | Stick izquierdo |
+| Correr: inclinar a tope, o pulsar L3 para fijarlo (vuelve a pulsarlo para andar) | Stick izquierdo a tope / L3 |
+| Saltar (sube 1 nivel; no 2) | A |
+| Recoger / interactuar con lo más cercano | X |
+| Panel de fabricación y construcción | Y |
+| Cancelar, cerrar paneles, cancelar colocación | B |
+| Girar cámara 45° | LB / RB |
+| Girar cámara de forma continua | Stick derecho (izquierda/derecha) |
+| Zoom (pasos enteros) | LT (alejar) / RT (acercar) |
+| Mejorar el edificio automático cercano | D-pad arriba |
+| Menú de pausa | Start (Menu) |
+| Ayuda | View (Back) |
+| Menús y paneles | D-pad o stick izquierdo para moverse, A para elegir, B para volver |
+
+Con el mando los textos de ayuda y las indicaciones muestran el botón (p. ej. `[X] recoger`); con teclado, la tecla.
 
 **Encuadre 3/4 frente a isométrico:** no hay interruptor aparte. Con los giros de 90° (dos pulsaciones de Q/E)
 la cámara queda en el encuadre 3/4 clásico (ejes alineados); en los desplazamientos de 45° intermedios (una
@@ -81,6 +103,7 @@ El anfitrión guarda con F5 (y cada 90 s) en `user://guardado.dat`; marca «Carg
 godot --headless --path sandbox -s tests/test_smoke_solo.gd     # modo solo
 godot --headless --path sandbox -s tests/test_multiplayer.gd    # servidor + clientes en localhost
 godot --headless --path sandbox -s tests/test_worldgen.gd       # determinismo, borde infranqueable, daño por caída
+godot --headless --path sandbox -s tests/test_mando.gd          # mando: stick, zona muerta, correr, salto, camara, pausa
 ```
 
 La prueba multijugador arranca un anfitrión y tres clientes en el mismo proceso, tala un árbol, construye un banco y
@@ -129,4 +152,5 @@ El `row` de cada animación es la primera fila de su bloque (`indice_anim × vis
 
 - `scripts/worldgen.gd` generación determinista · `ground.gd` suelo orgánico · `chunk_builder.gd` malla de terreno y acantilados
 - `scripts/world.gd` streaming, diffs, recursos, edificios y RPC · `movement.gd` cinemática y daño por caída
-- `scripts/main.gd` menú, cámara, entrada · `hud.gd` interfaz · `player.gd` jugador · `sprite_actor.gd` billboards
+- `scripts/main.gd` menú, cámara, entrada (teclado y mando, en `_setup_input`) · `hud.gd` interfaz y pausa · `player.gd` jugador
+  · `input_hints.gd` último dispositivo usado para los textos · `sprite_actor.gd` billboards
