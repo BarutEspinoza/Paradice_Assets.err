@@ -49,6 +49,7 @@ signal message(text: String)
 signal init_received
 signal join_done(peer_id: int)
 signal buildings_changed
+signal consumed(item: String)     # el servidor confirmo que se comio algo
 
 var pack: PackDB
 var ground: Ground               # suelo orgánico (null si el pack no lo trae)
@@ -971,6 +972,20 @@ func srv_harvest(tx: int, tz: int) -> void:
 	else:
 		d["hits"][t] = hits
 		_bc("cl_hit", [tx, tz, hits, false])
+
+@rpc("any_peer", "call_remote", "reliable")
+func srv_consume(item: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _sender()
+	if not Player.FOOD.has(item) or not has_items(inv.get(id, {}), {item: 1}):
+		return
+	take(id, {item: 1})
+	_to(id, "cl_consumed", [item])
+
+@rpc("authority", "call_remote", "reliable")
+func cl_consumed(item: String) -> void:
+	consumed.emit(item)
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_craft(item: String) -> void:

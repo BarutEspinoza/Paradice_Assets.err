@@ -155,6 +155,25 @@ func _run() -> void:
 	me.request_attack()
 	check(await wait_until(func(): return o2.anim == "attack_slash1" and o2.anim_seq != seq, 5.0), "el ataque se replica")
 	check(await wait_until(func(): return (c3.players.get_node(str(cid)) as Player).loadout == want, 5.0), "el cliente tardio recibe el equipo")
+	# estados nuevos: ataque en marcha, comer y heridas
+	await wait_secs(0.8)
+	me.teleport(0.5, 3.5)
+	await wait_secs(0.5)
+	me.injected_dir = Vector2(1, 0)
+	await wait_secs(0.4)
+	me.request_attack()
+	check(await wait_until(func(): return "_attack_" in o2.anim and o2.actor.anim == o2.anim, 5.0), "el ataque en marcha se replica")
+	me.injected_dir = Vector2.ZERO
+	await wait_secs(0.8)
+	sw.give(cid, "bayas", 2, true)
+	await wait_secs(0.3)
+	me.hp = 50.0
+	me.request_eat()
+	check(await wait_until(func(): return o2.anim == "eat", 3.0), "comer se replica")
+	check(await wait_until(func(): return int(sw.inv[cid].get("bayas", 0)) == 1 and me.hp > 50.0 and sp.hp > 50.0, 5.0), "el servidor gasta la baya y cura al cliente")
+	await wait_secs(0.8)
+	sp.rpc_id(cid, "net_damage", 12.0, sp.px, sp.pz + 2.0)
+	check(await wait_until(func(): return o2.anim in ["hurt_front", "hurt_back"], 3.0), "daño enviado por el servidor, visible en otros pares")
 	# radio de prueba global
 	sw.ask("srv_set_radius", [300.0])
 	check(await wait_until(func(): return int(c1.world.radius) == 300 and int(c2.world.radius) == 300, 5.0), "radio de prueba propagado")

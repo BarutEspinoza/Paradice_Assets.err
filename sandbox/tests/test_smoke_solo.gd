@@ -139,7 +139,7 @@ func _run() -> void:
 	p.st.y += 6.0
 	p.st.apex = p.st.y
 	p.st.grounded = false
-	check(await wait_anim(p, "hurt", 3.0) and p.hp < 100.0, "la caida hiere (%.0f)" % p.hp)
+	check(await wait_anim(p, "hurt_front", 3.0) and p.hp < 100.0, "la caida hiere (%.0f)" % p.hp)
 	await wait_anim(p, "idle", 2.0)
 	p.st.y += 12.0
 	p.st.apex = p.st.y

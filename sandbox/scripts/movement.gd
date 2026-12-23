@@ -26,6 +26,7 @@ class State extends RefCounted:
 	var hp: float = 100.0
 	var last_damage: float = 0.0
 	var dead: bool = false
+	var can_swim: bool = false    # el agua deja de ser pared (jugadores)
 
 static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 	s.x = x
@@ -36,7 +37,7 @@ static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 	s.apex = s.y
 
 static func _blocked(wg: WorldGen, s: State, px: float, pz: float, limit: float = STEP) -> bool:
-	if wg.tile_is_water(px, pz):
+	if not s.can_swim and wg.tile_is_water(px, pz):
 		return true
 	return wg.ground_h(px, pz) > s.y + limit
 
@@ -162,7 +163,7 @@ static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, sp
 			s.vy = 0.0
 			s.grounded = true
 			s.apex = gh
-			if fall > SAFE_FALL:
+			if fall > SAFE_FALL and not (s.can_swim and wg.tile_is_water(s.x, s.z)):   # el agua amortigua
 				s.last_damage = (fall - SAFE_FALL) * DMG_PER_M + 10.0
 				s.hp -= s.last_damage
 				if s.hp <= 0.0:

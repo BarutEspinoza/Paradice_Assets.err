@@ -90,6 +90,7 @@ func _ready() -> void:
 	hud.equip_cycle.connect(_cycle_equip)
 	world.message.connect(hud.push_message)
 	world.join_done.connect(_on_join_done)
+	world.consumed.connect(func(item): if local_player != null: local_player.apply_food(item))
 	world.init_received.connect(_on_init)
 	if show_menu:
 		SaveStore.import_legacy()
@@ -107,7 +108,7 @@ func _ready() -> void:
 func _setup_input() -> void:
 	var keys := {"mov_adelante": [KEY_W, KEY_UP], "mov_atras": [KEY_S, KEY_DOWN], "mov_izq": [KEY_A, KEY_LEFT], "mov_der": [KEY_D, KEY_RIGHT],
 		"saltar": [KEY_SPACE], "rodar": [KEY_R, KEY_ALT], "agacharse": [KEY_CTRL], "andar": [KEY_Z], "atacar": [KEY_J], "bloquear": [KEY_K],
-		"inventario": [KEY_I, KEY_TAB], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "mejorar": [KEY_U], "panel": [KEY_C],
+		"inventario": [KEY_I, KEY_TAB], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "comer": [KEY_G], "mejorar": [KEY_U], "panel": [KEY_C],
 		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "dbg_radio": [KEY_F3], "dbg_borde": [KEY_F4],
 		"correr": [KEY_SHIFT], "pausa": [KEY_P]}
 	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
@@ -327,7 +328,8 @@ func _on_player_added(n: Node) -> void:
 		local_player = p
 		p.died.connect(_on_died)
 		p.gather_hit.connect(_send_act)
-		p.hurt.connect(func(a): world.message.emit("Caída: -%d de vida" % int(a)))
+		p.hurt.connect(func(a): world.message.emit("Daño: -%d de vida" % int(a)))
+		p.consume.connect(func(item): world.ask("srv_consume", [item]))
 		if _cli_tp.x != INF:
 			p.teleport.call_deferred(_cli_tp.x, _cli_tp.y)
 
@@ -473,10 +475,14 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("dbg_borde") and local_player != null:
 		var d := world.wg.d0 - 12.0
 		local_player.teleport(d, 0.5)
+	elif ev.is_action_pressed("comer"):
+		_eat()
 	elif ev.is_action_pressed("mejorar"):
 		var near := _nearest_bld()
 		if not near.is_empty():
 			world.ask("srv_upgrade", [near["tile"].x, near["tile"].y])
+		elif ev is InputEventJoypadButton:
+			_eat()      # D-pad arriba sin edificio al lado: comer
 	elif ev.is_action_pressed("accion"):
 		if ev is InputEventJoypadButton:
 			# X: recoger/usar lo que haya al lado; si no hay nada, atacar
@@ -513,7 +519,9 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 		return
 	var best := {}
 	var bd := 90.0
-	for e in world.props_near(local_player.px, local_player.pz, 4.5):
+	# en marcha el clic ataca: recoger se cancelaria al instante
+	var running := attack and local_player.moving
+	for e in ([] if running else world.props_near(local_player.px, local_player.pz, 4.5)):
 		var a: SpriteActor = e["actor"]
 		var sp := cam.unproject_position(a.global_position + Vector3(0, 0.8, 0))
 		var d := sp.distance_to(pos)
@@ -552,10 +560,21 @@ func _act_nearest() -> bool:
 	if local_player == null:
 		return false
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
+	# junto al agua y sin nada pegado: beber
+	if (list.is_empty() or list[0]["dist"] > 1.6) and local_player.request_drink():
+		return true
 	if list.is_empty():
 		return false
 	_act(list[0])
 	return true
+
+func _eat() -> void:
+	if local_player == null:
+		return
+	if int(world.my_inv.get("bayas", 0)) < 1:
+		world.message.emit("No tienes bayas para comer.")
+	else:
+		local_player.request_eat("bayas")
 
 # ------------------------------------------------------------------ guardado
 func _can_save() -> bool:
@@ -724,4 +743,8 @@ func _hud_info(delta: float) -> void:
 					hud._cost_text(world.upgrade_cost(b)) if b["level"] < World.MAX_LEVEL else "máximo"]
 			elif b["type"] == "cofre":
 				info += "\n%s guardar / sacar recursos" % InputHints.tag("F", "X")
+	if info == "" and not lp.swimming and lp.water_in_reach() != Vector2.ZERO:
+		info = "%s beber agua" % InputHints.tag("F", "X")
+	if lp.swimming:
+		info = "Nadando: gasta aguante. Vuelve a la orilla para salir."
 	hud.info_lbl.text = info

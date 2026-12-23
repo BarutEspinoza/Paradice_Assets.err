@@ -352,10 +352,10 @@ func focus_default() -> void:
 		(_menu_first if _menu_first.visible else _solo_btn).grab_focus()
 
 const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar/trepar · Ctrl agacharse · R o Alt rodar\n" \
-	+ "Clic: recoger lo apuntado o atacar (mantener = golpe fuerte) · J atacar · clic der. o K bloquear · F recoger/usar\n" \
+	+ "Clic: recoger lo apuntado o atacar (mantener = golpe fuerte) · J atacar · clic der. o K bloquear · F recoger/usar/beber · G comer bayas\n" \
 	+ "I equipo · C fabricar · U mejorar · Q/E girar · Rueda zoom · F5 guardar · Esc o P pausa · F1 ayuda\n" \
 	+ "Mando: stick izq. mover (a tope = esprintar; L3 lo fija) · A saltar/trepar · B agacharse (en carrera: rodar) · R3 rodar\n" \
-	+ "X recoger/usar o atacar · RT atacar · LT bloquear · View equipo · Y fabricar · LB/RB y stick der. girar · D-pad: izq./der. zoom, arriba mejorar, abajo ayuda · Start pausa"
+	+ "X recoger/usar o atacar · RT atacar · LT bloquear · View equipo · Y fabricar · LB/RB y stick der. girar · D-pad: izq./der. zoom, arriba mejorar o comer, abajo ayuda · Start pausa"
 
 func _cost_text(cost: Dictionary) -> String:
 	var parts: Array = []

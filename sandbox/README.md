@@ -24,6 +24,8 @@ Autor: **Byleem Codex**.
 | Atacar (dos tajos encadenados; mantener = golpe fuerte) | clic izquierdo al vacío · J | RT · X si no hay nada cerca |
 | Bloquear (moviéndose, avanzar cubierto) | clic derecho o K (mantener) | LT |
 | Recoger / usar lo cercano (mantener repite) | F o clic sobre el objeto | X |
+| Comer bayas (recupera vida y algo de aguante) | G | D-pad arriba (sin edificio al lado) |
+| Beber en la orilla (recupera aguante) | F junto al agua | X junto al agua |
 | Panel de equipamiento | I / Tab | View (Back) |
 | Panel de fabricación y construcción | C | Y |
 | Mejorar el edificio automático cercano | U | D-pad arriba |
@@ -53,6 +55,16 @@ picar y talar. El recurso se pide al servidor en el fotograma de impacto. Con **
 
 El panel de equipamiento cambia mano principal (espada, pico, hacha, martillo, báculo, antorcha, azada, lanza), escudo,
 cabeza, armadura y espalda (capa, mochila). Es estético: se combina libremente y los demás jugadores lo ven.
+
+### Agua, golpes y comida
+
+- **Agua:** la franja pegada a tierra se vadea andando; el agua profunda se nada (más lento, gasta aguante, sin
+  saltar ni atacar, con las manos vacías). Para salir, camina contra la orilla: un nivel se trepa solo.
+- **Atacar en marcha:** andando o corriendo se golpea sin frenar (algo más lento); volver a pulsar encadena el
+  segundo golpe. El golpe fuerte solo sale parado.
+- **Heridas:** `hurt_front`/`hurt_back` según de dónde venga el golpe, con un pequeño retroceso; un golpe leve no
+  interrumpe. Con menos de 30 de vida se cojea y no se esprinta. Se puede atacar estando herido.
+  De momento solo hieren las caídas; para enemigos está `Player.take_damage(daño, origen)` (o el RPC `net_damage`).
 
 ## Juego
 
@@ -117,6 +129,7 @@ godot --headless --path sandbox -s tests/test_worldgen.gd       # determinismo, 
 godot --headless --path sandbox -s tests/test_mando.gd          # mando: stick, zona muerta, correr, salto, camara, pausa
 godot --headless --path sandbox -s tests/test_fisica.gd         # escalones, obstáculos, objetos tirados, aguante, Esc
 godot --headless --path sandbox -s tests/test_guardado.gd       # guardar, recargar, migrar, exportar e importar
+godot --headless --path sandbox -s tests/test_movimientos.gd    # nado, ataques en marcha, comer, beber y heridas
 ```
 
 La prueba multijugador arranca un anfitrión y tres clientes en el mismo proceso, tala un árbol, construye un banco y

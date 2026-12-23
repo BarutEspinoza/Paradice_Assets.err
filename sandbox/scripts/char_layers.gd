@@ -73,6 +73,9 @@ static func compose(info: Dictionary, loadout: String, anim: String) -> Image:
 		return out
 	out.blit_rect(base, Rect2i(org, Vector2i(w, views * fh)), Vector2i.ZERO)
 	var lo := decode(loadout)
+	for slot in ["main_hand", "off_hand"]:      # nadar, comer, beber: lo que se lleva en la mano se guarda
+		if a.get("hide_" + slot, false):
+			lo.erase(slot)
 	var layers := {}
 	for e in info["equipment"]:
 		if lo.get(e["slot"], "") == e["id"]:

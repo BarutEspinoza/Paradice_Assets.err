@@ -22,10 +22,12 @@ var anim: String = "idle"
 var anim_seq: int = 0             # cambia cada vez que empieza una accion (reinicia la animacion remota)
 var anim_speed: float = 1.0
 var loadout: String = ""          # CharLayers.encode; "" = el propio del personaje
+var anim_start: float = 0.0       # fraccion de la animacion en la que arranca (fase de las piernas; replicado)
 
 var world: World
 var actor: SpriteActor
 var label: Label3D
+var _label_y := 2.2
 var st := Movement.State.new()
 var dx: float = 0.0   # posicion mostrada (suavizada) para jugadores remotos
 var dz: float = 0.0
@@ -39,11 +41,12 @@ var spawn_z: float = 0.0
 signal died
 signal hurt(amount: float)
 signal gather_hit(entry: Dictionary)   # fotograma de impacto al recoger: aqui se pide al servidor
+signal consume(item: String)            # fotograma "consume" al comer: el servidor quita el objeto
 
 const WALK_SPEED := 1.8
 const CROUCH_SPEED := 1.6
 # velocidad (m/s) a la que cada ciclo no desliza los pies
-const NATURAL := {"walk": 1.9, "run": 4.2, "sprint": 6.4, "crouch_walk": 1.6, "block_walk": 1.6}
+const NATURAL := {"walk": 1.9, "run": 4.2, "sprint": 6.4, "crouch_walk": 1.6, "block_walk": 1.6, "swim": 1.4, "walk_hurt": 0.9}
 const HEAVY_HOLD := 0.35
 const ROLL_COOLDOWN := 0.2
 const STAMINA_MAX := 100.0
@@ -55,6 +58,20 @@ const REGEN_DELAY := 1.0
 const REGEN_RATE := 22.0          # por segundo
 const RECOVERED := 25.0           # se deja de estar agotado
 const TIRED_SPEED := 0.7
+const SWIM_SPEED := 1.6
+const SWIM_DRAIN := 5.0           # por segundo nadando
+const FLOAT_DRAIN := 1.5          # por segundo flotando
+const RUN_ATTACK_FROM := 2.8      # m/s: a partir de aqui el ataque en marcha es el de carrera
+const MOVING_ATTACK_SPEED := 0.85
+const LOW_HP := 30.0              # por debajo: cojea
+const LIMP_SPEED := 1.2
+const HEAVY_DAMAGE := 8.0         # desde aqui el golpe interrumpe (hurt_front/back)
+const LIGHT_FALL := 20.0
+const KNOCK_SPEED := 3.5
+const KNOCK_TIME := 0.14
+const WADE_PX := 7.0              # filas sumergidas al vadear
+const FOOD := {"bayas": {"hp": 8.0, "stamina": 5.0}}
+const DRINK_STAMINA := 30.0
 
 var info: Dictionary = {}
 var action := ""                  # accion en curso ("" = locomocion)
@@ -79,6 +96,11 @@ var _air_t := 0.0
 var _idle_t := 0.0
 var _jump_was := false
 var _push_t := 0.0                # tiempo empujando contra un escalon
+var swimming := false
+var _v := 0.0                     # velocidad horizontal real del ultimo paso
+var _knock := Vector2.ZERO
+var _knock_t := 0.0
+var _food := ""
 var _jump_buf := 0.0              # pulsacion de salto recordada un instante (antes de tocar suelo)
 var _last_air := 0.0
 var _shown_seq := -1
@@ -101,11 +123,12 @@ static func make(data: Dictionary, p_world: World) -> Player:
 	p.spawn_x = p.px
 	p.spawn_z = p.pz
 	p.world = p_world
+	p.st.can_swim = true
 	p.set_multiplayer_authority(p.peer_id)
 	var sync := MultiplayerSynchronizer.new()
 	sync.name = "Sync"
 	var cfg := SceneReplicationConfig.new()
-	for prop in ["px", "pz", "py", "facing", "moving", "hp", "stamina", "anim", "anim_seq", "anim_speed", "loadout"]:
+	for prop in ["px", "pz", "py", "facing", "moving", "hp", "stamina", "anim", "anim_seq", "anim_speed", "anim_start", "loadout"]:
 		var path := NodePath(".:" + prop)
 		cfg.add_property(path)
 		cfg.property_set_spawn(path, true)
@@ -143,7 +166,8 @@ func _ready() -> void:
 	label.font_size = 28
 	label.outline_size = 8
 	label.modulate = tint.lightened(0.4)
-	label.position = Vector3(0, head_m + 0.4, 0)
+	_label_y = head_m + 0.4
+	label.position = Vector3(0, _label_y, 0)
 	add_child(label)
 
 ## Cada jugador recibe una persona del pack segun su nombre e id de par (igual en todos los clientes).
@@ -223,6 +247,7 @@ func _start(n: String, spd: float = 1.0) -> void:
 	action = n
 	action_t = 0.0
 	action_dur = _duration(n, spd)
+	anim_start = 0.0
 	anim = n
 	anim_speed = spd
 	anim_seq += 1
@@ -230,27 +255,180 @@ func _start(n: String, spd: float = 1.0) -> void:
 	_combo = false
 
 func _busy() -> bool:
-	return not action in ["", "land", "jump_start"]
+	return not action in ["", "land", "jump_start", "hurt_light"]
 
 func is_gathering() -> bool:
 	return action != "" and not _target.is_empty()
 
-## Ataque (combo de dos tajos; mantener pulsado = golpe fuerte). src: "raton", "mando" o "".
+## Ataque (combo de dos tajos; en marcha usa walk_attack_*/run_attack_*; parado y manteniendo = golpe fuerte).
+## src: "raton", "mando" o "".
 func request_attack(src: String = "") -> void:
-	if not input_enabled or not st.grounded:
+	if not input_enabled or not st.grounded or swimming:
 		return
-	if action in ["attack_slash1", "attack_slash2"]:
+	if _combo_attack(action):
 		if action_t > action_dur * 0.25:
 			_combo = true
 		return
-	if _busy():
+	if _busy() and not action.begins_with("hurt"):
 		return
 	_atk_mouse = src == "raton"
 	_atk_pad = src == "mando"
 	_hold_t = 0.0
 	_heavy_done = false
 	_target = {}
-	_start("attack_slash1", 1.0)
+	if moving and _v > 0.3:
+		var p := -1.0
+		if actor != null and actor.anim in ["walk", "run", "sprint", "walk_hurt"]:
+			p = actor.phase()
+		_start_moving_attack(0, p)
+	else:
+		_start("attack_slash1", 1.0)
+
+static func _combo_attack(n: String) -> bool:
+	return n.begins_with("attack_slash") or "_attack_" in n
+
+## Ataque sin dejar de avanzar. `part`: 1, 2 o 0 (la que sea); `p`: fase de las piernas (0..1, < 0 = desconocida).
+## Se elige parte y fotograma inicial (antes del impacto) con el menor salto de piernas.
+func _start_moving_attack(part: int, p: float) -> void:
+	var base := "run_attack_" if _v >= RUN_ATTACK_FROM else "walk_attack_"
+	var best_part := maxi(part, 1)
+	var best_f := 0
+	var best := INF
+	if p >= 0.0:
+		for c in ([1, 2] if part == 0 else [part]):
+			var lc: Dictionary = _anim_info(base + str(c)).get("loco", {})
+			for f in 4:
+				var d := absf(fposmod(float(lc.get("phase0", 0.0)) + f * float(lc.get("phase_per_frame", 0.0)) - p + 0.5, 1.0) - 0.5)
+				d += f * 0.002
+				if d < best:
+					best = d
+					best_part = c
+					best_f = f
+	_start(base + str(best_part))
+	_seek_action(best_f)
+
+## Continua la accion desde el fotograma `f` (tambien en los demas pares).
+func _seek_action(f: float) -> void:
+	var a := _anim_info(action)
+	if a.is_empty() or f <= 0.0:
+		return
+	action_t = f / float(a["fps"])
+	anim_start = f / float(a["frames"])
+
+## Fraccion de ciclo de locomocion en la que acaba un ataque en marcha.
+func _end_phase(n: String) -> float:
+	var a := _anim_info(n)
+	var lc: Dictionary = a.get("loco", {})
+	return fposmod(float(lc.get("phase0", 0.0)) + float(a.get("frames", 0)) * float(lc.get("phase_per_frame", 0.0)), 1.0)
+
+## Pasa el ataque en curso de parado a en marcha (o al reves) en el mismo fotograma: ni se corta ni se desliza.
+func _adapt_attack(push: float, spd: float) -> void:
+	var standing := action.begins_with("attack_slash")
+	var part := int(action.right(1))
+	var f := action_t * float(_anim_info(action).get("fps", 18))
+	var n := ""
+	if standing and push > 0.3:
+		n = ("run" if spd * MOVING_ATTACK_SPEED >= RUN_ATTACK_FROM else "walk") + "_attack_%d" % part
+	elif not standing and push < 0.1:
+		n = "attack_slash%d" % part
+	if n == "":
+		return
+	var fired := _fired
+	var combo := _combo
+	_start(n)
+	_seek_action(f)
+	_fired = fired
+	_combo = combo
+
+# ------------------------------------------------------------------ comer, beber, daño
+## Come un objeto del inventario; cura en el fotograma "consume".
+func request_eat(item: String = "bayas") -> bool:
+	if not input_enabled or _busy() or not st.grounded or swimming:
+		return false
+	_target = {}
+	_food = item
+	_start("eat")
+	_event_t = _event_time_of("eat", "consume")
+	return true
+
+## Direccion hacia el agua al alcance de la mano, o cero.
+func water_in_reach() -> Vector2:
+	if world == null or world.wg == null or py > 1.35:
+		return Vector2.ZERO
+	var fw := Vector2(sin(facing), cos(facing))
+	for i in 8:
+		var u := fw.rotated(TAU * ((i + 1) / 2) / 8.0 * (1 if i % 2 == 1 else -1))
+		for d in [0.0, 0.5, 0.8, 1.1]:
+			if world.wg.tile_is_water(px + u.x * d, pz + u.y * d):
+				return u
+	return Vector2.ZERO
+
+func request_drink() -> bool:
+	if not input_enabled or _busy() or not st.grounded or swimming:
+		return false
+	var u := water_in_reach()
+	if u == Vector2.ZERO:
+		return false
+	facing = atan2(u.x, u.y)
+	_target = {}
+	_food = "agua"
+	_start("drink")
+	_event_t = _event_time_of("drink", "consume")
+	return true
+
+func _event_time_of(n: String, event: String) -> float:
+	for e in _anim_info(n).get("events", []):
+		if e["name"] == event:
+			return float(e["frame"]) / float(_anim_info(n)["fps"])
+	return _duration(n) * 0.5
+
+## El servidor confirma que habia comida: aqui se aplica su efecto.
+func apply_food(item: String) -> void:
+	var f: Dictionary = FOOD.get(item, {})
+	hp = minf(100.0, hp + float(f.get("hp", 0.0)))
+	st.hp = hp
+	stamina = minf(STAMINA_MAX, stamina + float(f.get("stamina", 0.0)))
+
+## Daño de cualquier origen. `from`: posicion (x, z) del atacante, Vector2.INF si no lo hay (caidas).
+func take_damage(amount: float, from: Vector2 = Vector2.INF, lower_hp: bool = true) -> void:
+	if action == "death" or amount <= 0.0:
+		return
+	if lower_hp:
+		hp = maxf(0.0, hp - amount)
+		st.hp = hp
+		hurt.emit(amount)
+	if hp <= 0.0:
+		_die()
+		return
+	if from != Vector2.INF:
+		var away := Vector2(px, pz) - from
+		if away.length() > 0.01:
+			_knock = away.normalized() * KNOCK_SPEED
+			_knock_t = KNOCK_TIME
+	if swimming or action == "climb_ledge" or action == "roll":
+		return
+	var front := true
+	if from != Vector2.INF:
+		front = Vector2(sin(facing), cos(facing)).dot(from - Vector2(px, pz)) >= 0.0
+	var light := amount < (LIGHT_FALL if from == Vector2.INF else HEAVY_DAMAGE)
+	# un golpe leve no interrumpe lo que se esta haciendo
+	if light and not action in ["", "land", "jump_start", "hurt_light"]:
+		return
+	_target = {}
+	_start("hurt_light" if light else ("hurt_front" if front else "hurt_back"))
+
+## Daño pedido por el servidor (enemigos futuros): la vida la lleva el cliente propietario.
+@rpc("any_peer", "call_local", "reliable")
+func net_damage(amount: float, from_x: float, from_z: float) -> void:
+	var s := multiplayer.get_remote_sender_id()
+	if is_local() and (s == 1 or s == 0):
+		take_damage(amount, Vector2(from_x, from_z))
+
+func _die() -> void:
+	_target = {}
+	_knock_t = 0.0
+	_start("death")
+	action_dur += 0.6
 
 ## Mirar hacia un punto del mundo.
 func face_to(x: float, z: float) -> void:
@@ -259,7 +437,7 @@ func face_to(x: float, z: float) -> void:
 
 ## Recoger / usar: animacion segun el recurso y lo que se lleve en la mano.
 func request_gather(e: Dictionary) -> bool:
-	if _busy() or not st.grounded:
+	if _busy() or not st.grounded or swimming:
 		return false
 	var t: Vector2i = e["tile"]
 	face_to(t.x + 0.5, t.y + 0.5)
@@ -348,16 +526,24 @@ func _climb_step() -> void:
 		Movement.place(world.wg, st, _climb_to.x, _climb_to.z)
 		action = ""
 
-func _end_action() -> void:
+func _end_action(push: float = 0.0) -> void:
 	var done := action
 	action = ""
-	if done in ["attack_slash1", "attack_slash2"]:
-		if _attack_held() and _hold_t >= HEAVY_HOLD and not _heavy_done and not exhausted:
+	if _combo_attack(done):
+		var standing := done.begins_with("attack_slash")
+		var other := 3 - int(done.right(1))
+		if standing and _attack_held() and _hold_t >= HEAVY_HOLD and not _heavy_done and not exhausted:
 			_heavy_done = true
 			spend(COST_HEAVY)
 			_start("attack_heavy")
 		elif _combo:
-			_start("attack_slash2" if done == "attack_slash1" else "attack_slash1")
+			if push > 0.3 and _v > 0.3:
+				_start_moving_attack(other, -1.0 if standing else _end_phase(done))
+			else:
+				_start("attack_slash%d" % other)
+		elif not standing:      # las piernas siguen donde las dejo el ataque
+			anim_start = _end_phase(done)
+			anim_seq += 1
 	elif done == "death":
 		action = "death"    # se queda tendido hasta reaparecer
 		if not _fired:
@@ -375,7 +561,8 @@ func _physics_process(delta: float) -> void:
 		py = st.y
 		dy = py
 	_roll_wait = maxf(0.0, _roll_wait - delta)
-	_regen(delta)
+	if not swimming:
+		_regen(delta)
 	var dead := action == "death"
 	var dir := Vector2.ZERO
 	var jump := false
@@ -397,10 +584,20 @@ func _physics_process(delta: float) -> void:
 		var roll: bool = Input.is_action_just_pressed("rodar") or injected.get("rodar", false)
 		if Input.is_action_just_pressed("agacharse") and InputHints.gamepad and moving and dir.length() > 0.5 and not b_blocked:
 			roll = true
-		if roll and st.grounded and _roll_wait <= 0.0 and not exhausted and not action in ["roll", "climb_ledge", "hurt"]:
+		if roll and st.grounded and _roll_wait <= 0.0 and not exhausted and not swimming and not action in ["roll", "climb_ledge", "hurt_front", "hurt_back"]:
 			spend(COST_ROLL)
 			_start_roll(dir)
 	st.hp = hp
+	var deep := st.grounded and st.y < 0.3 and world.wg.deep_water(st.x, st.z)
+	if deep != swimming:
+		swimming = deep
+		if swimming and not action in ["", "death", "climb_ledge"]:
+			action = ""
+			_target = {}
+	if swimming:
+		crouch = false
+		block = false
+		jump_press = false
 
 	if action == "climb_ledge":
 		action_t += delta
@@ -415,11 +612,20 @@ func _physics_process(delta: float) -> void:
 	var spd := Movement.RUN_SPEED if run else (WALK_SPEED if walk_toggle else Movement.SPEED)
 	if exhausted:
 		spd *= TIRED_SPEED
+	var low := hp > 0.0 and hp < LOW_HP
+	if low:
+		run = false
+		spd = minf(spd, LIMP_SPEED)
+	if swimming:
+		run = false
+		spd = SWIM_SPEED * (TIRED_SPEED if exhausted else 1.0)
 	if block or crouch:
 		spd = CROUCH_SPEED
 		if push > 0.0:
 			dir = dir.normalized()
-	if push > 0.0 and not _busy():
+	if _combo_attack(action):
+		_adapt_attack(push, spd)
+	if push > 0.0 and (not _busy() or "_attack_" in action):
 		facing = atan2(dir.x, dir.y)
 
 	match action:
@@ -430,14 +636,17 @@ func _physics_process(delta: float) -> void:
 			spd = (_rolled - d0) / delta
 			jump_press = false
 		"attack_slash1", "attack_slash2", "attack_heavy":
-			dir *= 0.2
+			dir = Vector2.ZERO
 			jump_press = false
-		"hurt":
-			dir *= 0.25
+		"walk_attack_1", "walk_attack_2", "run_attack_1", "run_attack_2":
+			spd *= MOVING_ATTACK_SPEED
+			jump_press = false
+		"hurt_front", "hurt_back":
+			dir = Vector2.ZERO
 			jump_press = false
 		"land":
 			dir *= 0.6
-		"interact", "pick_up", "use_axe", "use_pickaxe", "use_tool":
+		"interact", "pick_up", "use_axe", "use_pickaxe", "use_tool", "eat", "drink":
 			if push > 0.3 and (_fired or action_t < 0.1) or jump_press:
 				action = ""   # moverse cancela
 				_target = {}
@@ -461,6 +670,11 @@ func _physics_process(delta: float) -> void:
 			_push_t = 0.0
 			_climb_to_ledge(auto)
 			return
+	if _knock_t > 0.0:     # retroceso: manda sobre la entrada
+		_knock_t -= delta
+		dir = _knock
+		spd = 1.0
+		jump_press = false
 	var was_grounded := st.grounded
 	var x0 := st.x
 	var z0 := st.z
@@ -468,6 +682,7 @@ func _physics_process(delta: float) -> void:
 	if was_grounded and not st.grounded and st.vy > 0.0:
 		_jump_buf = 0.0
 	var v := Vector2(st.x - x0, st.z - z0).length() / delta
+	_v = v
 	if was_grounded and not st.grounded and st.vy > 0.0:
 		spend(COST_JUMP)
 	elif run and st.grounded and action in ["", "land"] and v > Movement.SPEED * 0.8:
@@ -477,6 +692,8 @@ func _physics_process(delta: float) -> void:
 	py = st.y
 	hp = st.hp
 	moving = v > 0.3
+	if swimming:
+		spend((SWIM_DRAIN if moving else FLOAT_DRAIN) * delta)
 
 	if was_grounded and not st.grounded and st.vy > 0.0:
 		_target = {}
@@ -486,45 +703,64 @@ func _physics_process(delta: float) -> void:
 		hurt.emit(st.last_damage)
 	if st.dead:
 		st.dead = false
-		_target = {}
-		_start("death")
-		action_dur += 0.6
+		_die()
 		_publish()
 		return
 	if st.last_damage > 0.0:
-		_start("hurt")
+		take_damage(st.last_damage, Vector2.INF, false)
 	elif st.grounded and not was_grounded and st.y > -1000.0 and _last_air > 0.2 and action in ["", "jump_start"]:
 		_start("land")
 	_last_air = _air_t
 
 	if action != "":
-		action_t += delta
+		if _combo_attack(action):
+			if "_attack_" in action:     # las piernas van al ritmo del suelo
+				var lc: Dictionary = _anim_info(action).get("loco", {})
+				var an := String(lc.get("anim", "walk"))
+				var cycle := float(_anim_info(action).get("fps", 18)) * float(lc.get("phase_per_frame", 0.1))
+				var loco_cycle := float(_anim_info(an).get("fps", 11)) / float(_anim_info(an).get("frames", 8))
+				anim_speed = clampf(v / (float(NATURAL[an]) * cycle / loco_cycle), 0.6, 1.5)
+			action_t += delta * anim_speed
+		else:
+			action_t += delta
 		if not _target.is_empty() and not _fired and action_t >= _event_t:
 			_fired = true
 			gather_hit.emit(_target)
+		if action in ["eat", "drink"] and not _fired and action_t >= _event_t:
+			_fired = true
+			if action == "eat":
+				consume.emit(_food)
+			else:
+				stamina = minf(STAMINA_MAX, stamina + DRINK_STAMINA)
 		if action == "roll" and (not st.grounded and _air_t > 0.15):
 			action = ""
-		elif action == "land" and action_t > 0.12 and push > 0.1:
+		elif action in ["land", "hurt_light"] and action_t > 0.12 and push > 0.1:
+			action = ""
+		elif "_attack_" in action and not st.grounded and _air_t > 0.15:
 			action = ""
 		elif action == "jump_start" and st.grounded:
 			action = ""
 		elif action_t >= action_dur:
 			if action == "roll":
 				_roll_wait = ROLL_COOLDOWN
-			_end_action()
+			_end_action(push)
 
 	# locomocion
 	if action == "":
 		var n := "idle"
 		var k := 1.0
-		if not st.grounded and (_air_t > 0.12 or st.vy > 0.0):
+		if swimming:
+			n = "swim" if moving else "swim_idle"
+		elif not st.grounded and (_air_t > 0.12 or st.vy > 0.0):
 			n = "jump_air" if st.vy > 0.0 else "fall"
 		elif block:
 			n = "block_walk" if moving else "block"
 		elif crouch:
 			n = "crouch_walk" if moving else "crouch"
 		elif moving:
-			n = "walk" if v < 2.8 else ("run" if v < 5.4 else "sprint")
+			n = "walk_hurt" if low else ("walk" if v < RUN_ATTACK_FROM else ("run" if v < 5.4 else "sprint"))
+		elif low:
+			n = "idle_hurt"
 		if n == "idle" and not moving:
 			_idle_t += delta
 			if _idle_t > 7.0:
@@ -554,6 +790,9 @@ func respawn(x: float, z: float) -> void:
 	exhausted = false
 	action = ""
 	anim = "idle"
+	anim_start = 0.0
+	swimming = false
+	_knock_t = 0.0
 	_target = {}
 	teleport(x, z)
 
@@ -581,5 +820,11 @@ func _process(delta: float) -> void:
 		_shown_seq = anim_seq
 		var one_shot: bool = anim in ["use_axe", "use_pickaxe", "use_tool"] or not bool(_anim_info(anim).get("loop", true))
 		actor.play(anim, not one_shot, restart)
+		if restart and anim_start > 0.0:
+			actor.seek(anim_start)
 		actor.speed = anim_speed
+		# vadeando la orilla se ven las piernas bajo el agua
+		var wading := world.wg != null and dy < 0.3 and not anim.begins_with("swim") and anim != "death" and world.wg.tile_is_water(dx, dz)
+		actor.water_row = float(info.get("anchor_px", [0, 0])[1]) - WADE_PX if wading else -1.0
+		label.position.y = _label_y - (0.8 if anim.begins_with("swim") else 0.0)
 		actor.update(delta, world.cam_yaw)

@@ -312,6 +312,15 @@ func tile_is_water(x: float, z: float) -> bool:
 	# la tierra de un escalón puede sobresalir sobre la casilla de al lado, pero nunca sobre el agua
 	return is_water_tile(tx, tz, level(tx, tz))
 
+## Agua profunda: la casilla y sus ocho vecinas son agua. El resto del agua es orilla y se vadea andando.
+func deep_water(x: float, z: float) -> bool:
+	var win := _window(floori(x), floori(z))
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			if win[2][3 + dx + (3 + dz) * 7] == 0:
+				return false
+	return true
+
 ## Esquinas [nw, ne, sw, se] de una baldosa dados nivel y rampa.
 static func corners(lv: int, r: int) -> Array:
 	var c := [float(lv), float(lv), float(lv), float(lv)]
