@@ -17,6 +17,7 @@ trap 'rm -rf "$TMP"' EXIT
   --keep-anims idle,shake,hit,cracking,break,fall,open,close,grow,walk,run \
   --max-sheet-kb 700 --jobs "$(nproc)" --out "$TMP/pack"
 python3 "$AQUI/pack_post.py" "$TMP/pack"
+python3 "$AQUI/pack_split.py" "$TMP/pack"
 rm -rf "$RAIZ/pack"
 mv "$TMP/pack" "$RAIZ/pack"
 du -sh "$RAIZ/pack"

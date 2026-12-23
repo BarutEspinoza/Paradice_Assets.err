@@ -81,7 +81,8 @@ func _ready() -> void:
 	hud.exit_pressed.connect(back_to_menu)
 	hud.resume_pressed.connect(_set_pause.bind(false))
 	hud.save_pressed.connect(save_game)
-	world.inventory_changed.connect(hud.set_inventory)
+	world.inventory_changed.connect(_on_inventory)
+	hud.equip_cycle.connect(_cycle_equip)
 	world.message.connect(hud.push_message)
 	world.join_done.connect(_on_join_done)
 	world.init_received.connect(_on_init)
@@ -97,16 +98,19 @@ func _ready() -> void:
 ## Teclado y mando (Xbox: A/B/X/Y, LB/RB, LT/RT, stick izquierdo L3, View = BACK, Menu = START).
 func _setup_input() -> void:
 	var keys := {"mov_adelante": [KEY_W, KEY_UP], "mov_atras": [KEY_S, KEY_DOWN], "mov_izq": [KEY_A, KEY_LEFT], "mov_der": [KEY_D, KEY_RIGHT],
-		"saltar": [KEY_SPACE], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "mejorar": [KEY_U], "panel": [KEY_C],
+		"saltar": [KEY_SPACE], "rodar": [KEY_R, KEY_ALT], "agacharse": [KEY_CTRL], "andar": [KEY_Z], "atacar": [KEY_J], "bloquear": [KEY_K],
+		"inventario": [KEY_I, KEY_TAB], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "mejorar": [KEY_U], "panel": [KEY_C],
 		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "dbg_radio": [KEY_F3], "dbg_borde": [KEY_F4],
 		"correr": [KEY_SHIFT], "pausa": [KEY_P]}
 	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
-		"ayuda": [JOY_BUTTON_BACK], "pausa": [JOY_BUTTON_START], "rot_izq": [JOY_BUTTON_LEFT_SHOULDER], "rot_der": [JOY_BUTTON_RIGHT_SHOULDER],
+		"agacharse": [JOY_BUTTON_B], "rodar": [JOY_BUTTON_RIGHT_STICK], "inventario": [JOY_BUTTON_BACK],
+		"ayuda": [JOY_BUTTON_DPAD_DOWN], "zoom_menos": [JOY_BUTTON_DPAD_LEFT], "zoom_mas": [JOY_BUTTON_DPAD_RIGHT], "pausa": [JOY_BUTTON_START], "rot_izq": [JOY_BUTTON_LEFT_SHOULDER], "rot_der": [JOY_BUTTON_RIGHT_SHOULDER],
 		"mejorar": [JOY_BUTTON_DPAD_UP], "correr": [JOY_BUTTON_LEFT_STICK]}
 	# eje, sentido: stick izquierdo para mover, derecho para girar la camara (continuo), gatillos para zoom por pasos
 	var axes := {"mov_izq": [JOY_AXIS_LEFT_X, -1.0], "mov_der": [JOY_AXIS_LEFT_X, 1.0], "mov_adelante": [JOY_AXIS_LEFT_Y, -1.0],
 		"mov_atras": [JOY_AXIS_LEFT_Y, 1.0], "cam_izq": [JOY_AXIS_RIGHT_X, -1.0], "cam_der": [JOY_AXIS_RIGHT_X, 1.0],
-		"zoom_menos": [JOY_AXIS_TRIGGER_LEFT, 1.0], "zoom_mas": [JOY_AXIS_TRIGGER_RIGHT, 1.0]}
+		"bloquear": [JOY_AXIS_TRIGGER_LEFT, 1.0], "atacar": [JOY_AXIS_TRIGGER_RIGHT, 1.0]}
+	var mouse := {"bloquear": MOUSE_BUTTON_RIGHT}
 	var names := {}
 	for a in keys: names[a] = true
 	for a in buttons: names[a] = true
@@ -128,9 +132,15 @@ func _setup_input() -> void:
 			jm.axis = axes[a][0]
 			jm.axis_value = axes[a][1]
 			InputMap.action_add_event(a, jm)
+		if mouse.has(a):
+			var mb := InputEventMouseButton.new()
+			mb.button_index = mouse[a]
+			InputMap.action_add_event(a, mb)
 		# zona muerta del stick: 0.2 para movimiento y camara; los gatillos usan el umbral por defecto
 		if a.begins_with("mov_") or a.begins_with("cam_"):
 			InputMap.action_set_deadzone(a, 0.2)
+		elif a in ["atacar", "bloquear"]:
+			InputMap.action_set_deadzone(a, 0.4)
 
 func _apply_cmdline() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -247,6 +257,8 @@ func back_to_menu(reason: String = "") -> void:
 	world._clear()
 	_stop_net()
 	cancel_place()
+	hud.equip_panel.visible = false
+	_had_tools = {}
 	hud.show_menu(true)
 	hud.set_status(reason)
 
@@ -281,6 +293,7 @@ func _on_player_added(n: Node) -> void:
 	if p.peer_id == multiplayer.get_unique_id():
 		local_player = p
 		p.died.connect(_on_died)
+		p.gather_hit.connect(_send_act)
 		p.hurt.connect(func(a): world.message.emit("Caída: -%d de vida" % int(a)))
 		if _cli_tp.x != INF:
 			p.teleport.call_deferred(_cli_tp.x, _cli_tp.y)
@@ -296,6 +309,34 @@ func _on_died() -> void:
 	var rp := world.respawn_point(multiplayer.get_unique_id())
 	world.message.emit("Has muerto. Reapareces en %s." % ("tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
 	local_player.respawn(rp.x, rp.y)
+
+# ------------------------------------------------------------------ equipo
+var _had_tools := {}
+
+func _on_inventory(inv: Dictionary) -> void:
+	hud.set_inventory(inv)
+	# una herramienta recien fabricada se empuña sola
+	for k in [["hacha", "axe"], ["pico", "pickaxe"]]:
+		var has := int(inv.get(k[0], 0)) > 0
+		if has and _had_tools.get(k[0], true) == false and local_player != null:
+			local_player.equip("main_hand", k[1])
+			hud.refresh_equipment(local_player)
+		_had_tools[k[0]] = has
+
+func _toggle_equipment() -> void:
+	hud.equip_panel.visible = not hud.equip_panel.visible
+	if hud.equip_panel.visible:
+		hud.craft_panel.visible = false
+		hud.refresh_equipment(local_player)
+	hud.release_focus_all()
+	hud.focus_default()
+
+func _cycle_equip(slot: String, step: int) -> void:
+	if local_player == null:
+		return
+	local_player.cycle(slot, step)
+	CharLayers.prewarm(local_player.info, local_player.loadout)
+	hud.refresh_equipment(local_player)
 
 # ------------------------------------------------------------------ construccion
 func _begin_place(type: String) -> void:
@@ -362,6 +403,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		rotate_camera(-1)
 	elif ev.is_action_pressed("rot_der"):
 		rotate_camera(1)
+	elif ev is InputEventJoypadButton and (hud.equip_panel.visible or hud.craft_panel.visible) and (ev.is_action_pressed("zoom_mas") or ev.is_action_pressed("zoom_menos") or ev.is_action_pressed("ayuda") or ev.is_action_pressed("mejorar")):
+		return   # el D-pad navega el panel
 	elif ev.is_action_pressed("zoom_mas"):
 		_zoom(1)
 	elif ev.is_action_pressed("zoom_menos"):
@@ -369,14 +412,21 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("pausa"):
 		_set_pause(not hud.pause_box.visible)
 	elif ev.is_action_pressed("cancelar"):
-		if placing != "":
+		if local_player != null and (placing != "" or hud.pause_box.visible or hud.craft_panel.visible or hud.equip_panel.visible):
+			local_player.b_blocked = true
+		if hud.equip_panel.visible:
+			hud.equip_panel.visible = false
+		elif placing != "":
 			cancel_place()
 		elif hud.pause_box.visible:
 			_set_pause(false)
 		elif hud.craft_panel.visible:
 			hud.craft_panel.visible = false
+	elif ev.is_action_pressed("inventario"):
+		_toggle_equipment()
 	elif ev.is_action_pressed("panel"):
 		hud.craft_panel.visible = not hud.craft_panel.visible
+		hud.equip_panel.visible = false
 		hud.focus_default()
 	elif ev.is_action_pressed("ayuda"):
 		hud.help_lbl.visible = not hud.help_lbl.visible
@@ -392,7 +442,12 @@ func _unhandled_input(ev: InputEvent) -> void:
 		if not near.is_empty():
 			world.ask("srv_upgrade", [near["tile"].x, near["tile"].y])
 	elif ev.is_action_pressed("accion"):
-		_act_nearest()
+		if ev is InputEventJoypadButton:
+			# X: recoger/usar lo que haya al lado; si no hay nada, atacar
+			if not _act_nearest() and placing == "" and local_player != null:
+				local_player.request_attack("mando")
+		else:
+			_act_nearest()
 
 func _zoom(d: int) -> void:
 	zoom = clampi(zoom + d, 1, 3 if pack.px_per_m >= 32.0 else 5)
@@ -413,7 +468,7 @@ func rotate_camera(dir: int) -> void:
 	_tween = create_tween()
 	_tween.tween_property(self, "cam_yaw", cam_target, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
-func _click(pos: Vector2) -> void:
+func _click(pos: Vector2, attack: bool = true) -> void:
 	if local_player == null:
 		return
 	if placing != "":
@@ -422,7 +477,7 @@ func _click(pos: Vector2) -> void:
 		return
 	var best := {}
 	var bd := 90.0
-	for e in world.props_near(local_player.px, local_player.pz, 6.0):
+	for e in world.props_near(local_player.px, local_player.pz, 4.5):
 		var a: SpriteActor = e["actor"]
 		var sp := cam.unproject_position(a.global_position + Vector3(0, 0.8, 0))
 		var d := sp.distance_to(pos)
@@ -431,8 +486,18 @@ func _click(pos: Vector2) -> void:
 			best = e
 	if not best.is_empty():
 		_act(best)
+	elif attack:
+		var hit := world.pick_ground(cam.project_ray_origin(pos), cam.project_ray_normal(pos), local_player.py)
+		if not hit.is_empty() and not local_player.moving:
+			local_player.face_to(hit[0], hit[1])
+		local_player.request_attack("raton")
 
+## Empieza la animacion; la peticion al servidor sale en su fotograma de impacto.
 func _act(e: Dictionary) -> void:
+	if not local_player.request_gather(e) and local_player.info.is_empty():
+		_send_act(e)
+
+func _send_act(e: Dictionary) -> void:
 	var t: Vector2i = e["tile"]
 	if e["type"] == "prop":
 		world.ask("srv_harvest", [t.x, t.y])
@@ -447,12 +512,14 @@ func _nearest_bld() -> Dictionary:
 			return e
 	return {}
 
-func _act_nearest() -> void:
+func _act_nearest() -> bool:
 	if local_player == null:
-		return
+		return false
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
-	if not list.is_empty():
-		_act(list[0])
+	if list.is_empty():
+		return false
+	_act(list[0])
+	return true
 
 func save_game() -> void:
 	if not multiplayer.is_server():
@@ -478,6 +545,8 @@ func _process(delta: float) -> void:
 	world.update_streaming(local_player.dx, local_player.dz)
 	_update_camera(delta)
 	_update_ghost(delta)
+	if Input.is_action_just_pressed("atacar") and placing == "" and not hud.pause_box.visible:
+		local_player.request_attack()
 	hud.name_lbl.text = "%s%s" % [my_name, "  (anfitrión)" if is_host else ""]
 	hud.hp_bar.value = local_player.hp
 	if hud.game.visible:
@@ -490,7 +559,7 @@ func _process(delta: float) -> void:
 			if Input.is_action_pressed("accion"):
 				_act_nearest()
 			else:
-				_click(get_viewport().get_mouse_position())
+				_click(get_viewport().get_mouse_position(), false)
 	else:
 		_auto_t = 0.3
 	_save_t += delta
@@ -502,7 +571,8 @@ func _process(delta: float) -> void:
 
 func _over_ui() -> bool:
 	var mp := get_viewport().get_mouse_position()
-	return hud.craft_panel.visible and hud.craft_panel.get_global_rect().has_point(mp)
+	return (hud.craft_panel.visible and hud.craft_panel.get_global_rect().has_point(mp)) \
+		or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp))
 
 func _update_camera(delta: float) -> void:
 	var lp := local_player

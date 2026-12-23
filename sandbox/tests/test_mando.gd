@@ -152,6 +152,32 @@ func _run() -> void:
 	InputHints.observe(kev)
 	check(InputHints.tag("Clic / F", "X") == "[Clic / F]", "con teclado vuelve a [Clic / F]")
 
+	# 9. gatillos, B y View
+	InputHints.gamepad = true
+	p.teleport(0.5, 3.5)
+	for i in 90:
+		await physics_frame
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	for i in 3:
+		await physics_frame
+	check(p.anim.begins_with("attack"), "RT ataca (%s)" % p.anim)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	for i in 90:
+		await physics_frame
+	await axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+	for i in 4:
+		await physics_frame
+	check(p.anim == "block", "LT bloquea (%s)" % p.anim)
+	await axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	await button(JOY_BUTTON_B, true)
+	for i in 4:
+		await physics_frame
+	check(p.anim == "crouch", "B se agacha (%s)" % p.anim)
+	await button(JOY_BUTTON_B, false)
+	await tap(JOY_BUTTON_BACK)
+	check(main.hud.equip_panel.visible, "View abre el equipo")
+	await tap(JOY_BUTTON_B)
+	check(not main.hud.equip_panel.visible, "B lo cierra")
 	print("RESULTADO: ", "OK" if fails == 0 else "FALLOS=%d" % fails)
 	main.queue_free()
 	for i in 3:

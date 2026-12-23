@@ -14,46 +14,45 @@ Autor: **Byleem Codex**.
 
 ## Controles
 
-| Acción | Tecla |
-|---|---|
-| Mover (relativo a la cámara) | WASD / flechas |
-| Saltar (sube 1 nivel; no 2) | Espacio |
-| Girar cámara 45° (con transición corta) | Q / E |
-| Zoom (pasos enteros para mantener los píxeles nítidos) | Rueda del ratón |
-| Recoger / interactuar con lo más cercano | F, o clic izquierdo sobre el objeto (mantener repite) |
-| Mejorar el edificio automático cercano | U |
-| Panel de fabricación y construcción | C |
-| Colocar edificio | clic izquierdo con el fantasma verde; Esc o clic derecho cancela |
-| Guardar (solo anfitrión / solo) | F5 |
-| Ayuda | F1 |
-| Depuración: radio del mundo 300 m ↔ 62 500 m | F3 |
-| Depuración: teletransporte a 12 m del borde | F4 |
-| Correr (mantener) | Shift |
-| Pausa (continuar, guardar, salir al menú) | P |
+| Acción | Teclado y ratón | Mando (Xbox o compatible) |
+|---|---|---|
+| Mover (relativo a la cámara) | WASD / flechas | Stick izquierdo (proporcional, zona muerta 0,2) |
+| Andar / esprintar | Z alterna andar · Shift mantener esprinta | poca inclinación anda · a tope esprinta · L3 fija |
+| Saltar; contra un escalón de un nivel, **trepar** | Espacio | A |
+| Agacharse (mantener; moviéndose, andar agachado) | Ctrl | B mantenido (parado o despacio) |
+| Voltereta | R o Alt | B en carrera, o R3 |
+| Atacar (dos tajos encadenados; mantener = golpe fuerte) | clic izquierdo al vacío · J | RT · X si no hay nada cerca |
+| Bloquear (moviéndose, avanzar cubierto) | clic derecho o K (mantener) | LT |
+| Recoger / usar lo cercano (mantener repite) | F o clic sobre el objeto | X |
+| Panel de equipamiento | I / Tab | View (Back) |
+| Panel de fabricación y construcción | C | Y |
+| Mejorar el edificio automático cercano | U | D-pad arriba |
+| Cancelar, cerrar paneles, cancelar colocación | Esc / clic derecho | B |
+| Girar cámara | Q / E (45°) | LB / RB (45°) · stick derecho (continuo) |
+| Zoom (pasos enteros) | rueda del ratón | D-pad izquierda / derecha |
+| Ayuda | F1 | D-pad abajo |
+| Pausa | P | Start |
+| Guardar (anfitrión / solo) | F5 | menú de pausa |
+| Depuración: radio 300 m / ir al borde | F3 / F4 | — |
 
-### Mando (Xbox o compatible)
-
-| Acción | Botón |
-|---|---|
-| Mover (relativo a la cámara; inclinación proporcional, zona muerta 0,2) | Stick izquierdo |
-| Correr: inclinar a tope, o pulsar L3 para fijarlo (vuelve a pulsarlo para andar) | Stick izquierdo a tope / L3 |
-| Saltar (sube 1 nivel; no 2) | A |
-| Recoger / interactuar con lo más cercano | X |
-| Panel de fabricación y construcción | Y |
-| Cancelar, cerrar paneles, cancelar colocación | B |
-| Girar cámara 45° | LB / RB |
-| Girar cámara de forma continua | Stick derecho (izquierda/derecha) |
-| Zoom (pasos enteros) | LT (alejar) / RT (acercar) |
-| Mejorar el edificio automático cercano | D-pad arriba |
-| Menú de pausa | Start (Menu) |
-| Ayuda | View (Back) |
-| Menús y paneles | D-pad o stick izquierdo para moverse, A para elegir, B para volver |
+En los menús y paneles: D-pad o stick izquierdo para moverse, A para elegir, B para volver.
 
 Con el mando los textos de ayuda y las indicaciones muestran el botón (p. ej. `[X] recoger`); con teclado, la tecla.
 
 **Encuadre 3/4 frente a isométrico:** no hay interruptor aparte. Con los giros de 90° (dos pulsaciones de Q/E)
 la cámara queda en el encuadre 3/4 clásico (ejes alineados); en los desplazamientos de 45° intermedios (una
 pulsación) se ve en isométrico. Cada sprite elige su vista (8, 4 o 1) según `round((yaw_objeto − yaw_cámara)/45°)`.
+
+## Animaciones y equipamiento
+
+El jugador usa las 26 animaciones del pack en 8 direcciones: reposo (y un gesto tras un rato quieto), andar, correr y
+esprintar (el ritmo sigue la velocidad real, sin patinar), salto, caída y aterrizaje, agacharse, voltereta (con el
+desplazamiento de `root_motion_m`), trepar terrazas, herido (daño por caída), muerte, recoger, usar, ataques, bloqueo,
+picar y talar. El recurso se pide al servidor en el fotograma de impacto. Con **pico** se pica roca y mena y con
+**hacha** se talan árboles si van en la mano (al fabricarlos se empuñan solos).
+
+El panel de equipamiento cambia mano principal (espada, pico, hacha, martillo, báculo, antorcha, azada, lanza), escudo,
+cabeza, armadura y espalda (capa, mochila). Es estético: se combina libremente y los demás jugadores lo ven.
 
 ## Juego
 
@@ -148,9 +147,16 @@ El provisional (16 px/m) usa fotogramas cuadrados de 32 px y un campo extra opci
 tenga el tamaño de `size_m` en el mundo (1 m = 16 px, humano ≈ 1,75 m). El pack real puede omitirlo (por defecto 1).
 El `row` de cada animación es la primera fila de su bloque (`indice_anim × vistas + vista`).
 
+### Hojas de personaje
+
+`tools/pack_split.py` (lo llama `make_pack.sh`) reparte las hojas de cada persona en páginas por grupo de animaciones
+(`loco`, `mov`, `comb`, `herr`; ningún lado pasa de 4096 px). El manifest guarda `anims{page,row,col}` y rutas con
+`{p}`. El juego decodifica las páginas del equipo puesto bajo demanda y compone cada animación respetando `draw_order`,
+con las estelas de los golpes translúcidas. Capturas: `tools/capturas_anim.gd`.
+
 ## Estructura
 
 - `scripts/worldgen.gd` generación determinista · `ground.gd` suelo orgánico · `chunk_builder.gd` malla de terreno y acantilados
-- `scripts/world.gd` streaming, diffs, recursos, edificios y RPC · `movement.gd` cinemática y daño por caída
+- `scripts/world.gd` streaming, diffs, recursos, edificios y RPC · `movement.gd` cinemática, trepado y daño por caída
 - `scripts/main.gd` menú, cámara, entrada (teclado y mando, en `_setup_input`) · `hud.gd` interfaz y pausa · `player.gd` jugador
-  · `input_hints.gd` último dispositivo usado para los textos · `sprite_actor.gd` billboards
+  · `input_hints.gd` último dispositivo usado para los textos · `sprite_actor.gd` billboards · `char_layers.gd` composición de cuerpo + equipo · `player.gd` incluye la máquina de estados

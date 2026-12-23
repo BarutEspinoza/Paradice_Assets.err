@@ -6201,7 +6201,6 @@
    "id": "persona_3_herrero",
    "label_es": "persona:3:herrero",
    "category": "personajes",
-   "png": "characters/persona_3_herrero.png",
    "frame_w": 64,
    "frame_h": 64,
    "views": 8,
@@ -6231,17 +6230,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -6255,11 +6256,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -6272,59 +6274,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -6370,10 +6380,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -6419,31 +6430,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -6453,10 +6468,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -6466,23 +6482,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -6492,10 +6496,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -6505,25 +6524,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -6532,11 +6554,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -6545,11 +6568,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -6558,7 +6582,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -6576,145 +6601,145 @@
     "persona",
     "herrero"
    ],
-   "base_png": "characters/persona_3_herrero/base.png",
+   "base_png": "characters/persona_3_herrero/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_sword.png"
+     "png": "characters/persona_3_herrero/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_pickaxe.png"
+     "png": "characters/persona_3_herrero/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_axe.png"
+     "png": "characters/persona_3_herrero/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_hammer.png"
+     "png": "characters/persona_3_herrero/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_staff.png"
+     "png": "characters/persona_3_herrero/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_torch.png"
+     "png": "characters/persona_3_herrero/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_hoe.png"
+     "png": "characters/persona_3_herrero/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "iron",
-     "png": "characters/persona_3_herrero/main_hand_spear.png"
+     "png": "characters/persona_3_herrero/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "iron",
-     "png": "characters/persona_3_herrero/off_hand_shield_round.png"
+     "png": "characters/persona_3_herrero/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "iron",
-     "png": "characters/persona_3_herrero/off_hand_shield_heater.png"
+     "png": "characters/persona_3_herrero/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "iron",
-     "png": "characters/persona_3_herrero/off_hand_shield_tower.png"
+     "png": "characters/persona_3_herrero/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_helmet.png"
+     "png": "characters/persona_3_herrero/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_miner.png"
+     "png": "characters/persona_3_herrero/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_hood.png"
+     "png": "characters/persona_3_herrero/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_cap.png"
+     "png": "characters/persona_3_herrero/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_straw.png"
+     "png": "characters/persona_3_herrero/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_wizard.png"
+     "png": "characters/persona_3_herrero/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "iron",
-     "png": "characters/persona_3_herrero/body_leather.png"
+     "png": "characters/persona_3_herrero/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "iron",
-     "png": "characters/persona_3_herrero/body_chain.png"
+     "png": "characters/persona_3_herrero/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "iron",
-     "png": "characters/persona_3_herrero/body_plate.png"
+     "png": "characters/persona_3_herrero/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "iron",
-     "png": "characters/persona_3_herrero/back_cape.png"
+     "png": "characters/persona_3_herrero/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "iron",
-     "png": "characters/persona_3_herrero/back_backpack.png"
+     "png": "characters/persona_3_herrero/back_backpack_{p}.png"
     },
     {
      "slot": "head",
      "id": "bandana",
      "material": "iron",
-     "png": "characters/persona_3_herrero/head_bandana.png"
+     "png": "characters/persona_3_herrero/head_bandana_{p}.png"
     }
    ],
    "loadout": {
@@ -8240,13 +8265,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_11_mago",
    "label_es": "persona:11:mago",
    "category": "personajes",
-   "png": "characters/persona_11_mago.png",
    "frame_w": 64,
    "frame_h": 65,
    "views": 8,
@@ -8276,17 +8306,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -8300,11 +8332,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -8317,59 +8350,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -8415,10 +8456,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -8464,31 +8506,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -8498,10 +8544,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -8511,23 +8558,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -8537,10 +8572,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -8550,25 +8600,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -8577,11 +8630,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -8590,11 +8644,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -8603,7 +8658,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -8621,139 +8677,139 @@
     "persona",
     "mago"
    ],
-   "base_png": "characters/persona_11_mago/base.png",
+   "base_png": "characters/persona_11_mago/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_sword.png"
+     "png": "characters/persona_11_mago/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_pickaxe.png"
+     "png": "characters/persona_11_mago/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_axe.png"
+     "png": "characters/persona_11_mago/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_hammer.png"
+     "png": "characters/persona_11_mago/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_staff.png"
+     "png": "characters/persona_11_mago/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_torch.png"
+     "png": "characters/persona_11_mago/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_hoe.png"
+     "png": "characters/persona_11_mago/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "iron",
-     "png": "characters/persona_11_mago/main_hand_spear.png"
+     "png": "characters/persona_11_mago/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "iron",
-     "png": "characters/persona_11_mago/off_hand_shield_round.png"
+     "png": "characters/persona_11_mago/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "iron",
-     "png": "characters/persona_11_mago/off_hand_shield_heater.png"
+     "png": "characters/persona_11_mago/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "iron",
-     "png": "characters/persona_11_mago/off_hand_shield_tower.png"
+     "png": "characters/persona_11_mago/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "iron",
-     "png": "characters/persona_11_mago/head_helmet.png"
+     "png": "characters/persona_11_mago/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "iron",
-     "png": "characters/persona_11_mago/head_miner.png"
+     "png": "characters/persona_11_mago/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "iron",
-     "png": "characters/persona_11_mago/head_hood.png"
+     "png": "characters/persona_11_mago/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "iron",
-     "png": "characters/persona_11_mago/head_cap.png"
+     "png": "characters/persona_11_mago/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "iron",
-     "png": "characters/persona_11_mago/head_straw.png"
+     "png": "characters/persona_11_mago/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "iron",
-     "png": "characters/persona_11_mago/head_wizard.png"
+     "png": "characters/persona_11_mago/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "iron",
-     "png": "characters/persona_11_mago/body_leather.png"
+     "png": "characters/persona_11_mago/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "iron",
-     "png": "characters/persona_11_mago/body_chain.png"
+     "png": "characters/persona_11_mago/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "iron",
-     "png": "characters/persona_11_mago/body_plate.png"
+     "png": "characters/persona_11_mago/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "iron",
-     "png": "characters/persona_11_mago/back_cape.png"
+     "png": "characters/persona_11_mago/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "iron",
-     "png": "characters/persona_11_mago/back_backpack.png"
+     "png": "characters/persona_11_mago/back_backpack_{p}.png"
     }
    ],
    "loadout": {
@@ -10280,13 +10336,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_5_aldeano",
    "label_es": "persona:5:aldeano",
    "category": "personajes",
-   "png": "characters/persona_5_aldeano.png",
    "frame_w": 56,
    "frame_h": 58,
    "views": 8,
@@ -10316,17 +10377,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -10340,11 +10403,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -10357,59 +10421,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -10455,10 +10527,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -10504,31 +10577,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -10538,10 +10615,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -10551,23 +10629,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -10577,10 +10643,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -10590,25 +10671,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -10617,11 +10701,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -10630,11 +10715,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -10643,7 +10729,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -10661,139 +10748,139 @@
     "persona",
     "aldeano"
    ],
-   "base_png": "characters/persona_5_aldeano/base.png",
+   "base_png": "characters/persona_5_aldeano/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_sword.png"
+     "png": "characters/persona_5_aldeano/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_pickaxe.png"
+     "png": "characters/persona_5_aldeano/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_axe.png"
+     "png": "characters/persona_5_aldeano/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_hammer.png"
+     "png": "characters/persona_5_aldeano/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_staff.png"
+     "png": "characters/persona_5_aldeano/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_torch.png"
+     "png": "characters/persona_5_aldeano/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_hoe.png"
+     "png": "characters/persona_5_aldeano/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/main_hand_spear.png"
+     "png": "characters/persona_5_aldeano/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/off_hand_shield_round.png"
+     "png": "characters/persona_5_aldeano/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/off_hand_shield_heater.png"
+     "png": "characters/persona_5_aldeano/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/off_hand_shield_tower.png"
+     "png": "characters/persona_5_aldeano/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/head_helmet.png"
+     "png": "characters/persona_5_aldeano/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/head_miner.png"
+     "png": "characters/persona_5_aldeano/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/head_hood.png"
+     "png": "characters/persona_5_aldeano/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/head_cap.png"
+     "png": "characters/persona_5_aldeano/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/head_straw.png"
+     "png": "characters/persona_5_aldeano/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/head_wizard.png"
+     "png": "characters/persona_5_aldeano/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/body_leather.png"
+     "png": "characters/persona_5_aldeano/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/body_chain.png"
+     "png": "characters/persona_5_aldeano/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/body_plate.png"
+     "png": "characters/persona_5_aldeano/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/back_cape.png"
+     "png": "characters/persona_5_aldeano/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "iron",
-     "png": "characters/persona_5_aldeano/back_backpack.png"
+     "png": "characters/persona_5_aldeano/back_backpack_{p}.png"
     }
    ],
    "loadout": {},
@@ -12316,13 +12403,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_8_guardia",
    "label_es": "persona:8:guardia",
    "category": "personajes",
-   "png": "characters/persona_8_guardia.png",
    "frame_w": 66,
    "frame_h": 68,
    "views": 8,
@@ -12352,17 +12444,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -12376,11 +12470,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -12393,59 +12488,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -12491,10 +12594,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -12540,31 +12644,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -12574,10 +12682,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -12587,23 +12696,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -12613,10 +12710,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -12626,25 +12738,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -12653,11 +12768,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -12666,11 +12782,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -12679,7 +12796,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -12697,139 +12815,139 @@
     "persona",
     "guardia"
    ],
-   "base_png": "characters/persona_8_guardia/base.png",
+   "base_png": "characters/persona_8_guardia/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_sword.png"
+     "png": "characters/persona_8_guardia/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_pickaxe.png"
+     "png": "characters/persona_8_guardia/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_axe.png"
+     "png": "characters/persona_8_guardia/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_hammer.png"
+     "png": "characters/persona_8_guardia/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_staff.png"
+     "png": "characters/persona_8_guardia/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_torch.png"
+     "png": "characters/persona_8_guardia/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_hoe.png"
+     "png": "characters/persona_8_guardia/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "steel",
-     "png": "characters/persona_8_guardia/main_hand_spear.png"
+     "png": "characters/persona_8_guardia/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "steel",
-     "png": "characters/persona_8_guardia/off_hand_shield_round.png"
+     "png": "characters/persona_8_guardia/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "steel",
-     "png": "characters/persona_8_guardia/off_hand_shield_heater.png"
+     "png": "characters/persona_8_guardia/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "steel",
-     "png": "characters/persona_8_guardia/off_hand_shield_tower.png"
+     "png": "characters/persona_8_guardia/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "steel",
-     "png": "characters/persona_8_guardia/head_helmet.png"
+     "png": "characters/persona_8_guardia/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "steel",
-     "png": "characters/persona_8_guardia/head_miner.png"
+     "png": "characters/persona_8_guardia/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "steel",
-     "png": "characters/persona_8_guardia/head_hood.png"
+     "png": "characters/persona_8_guardia/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "steel",
-     "png": "characters/persona_8_guardia/head_cap.png"
+     "png": "characters/persona_8_guardia/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "steel",
-     "png": "characters/persona_8_guardia/head_straw.png"
+     "png": "characters/persona_8_guardia/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "steel",
-     "png": "characters/persona_8_guardia/head_wizard.png"
+     "png": "characters/persona_8_guardia/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "steel",
-     "png": "characters/persona_8_guardia/body_leather.png"
+     "png": "characters/persona_8_guardia/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "steel",
-     "png": "characters/persona_8_guardia/body_chain.png"
+     "png": "characters/persona_8_guardia/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "steel",
-     "png": "characters/persona_8_guardia/body_plate.png"
+     "png": "characters/persona_8_guardia/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "steel",
-     "png": "characters/persona_8_guardia/back_cape.png"
+     "png": "characters/persona_8_guardia/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "steel",
-     "png": "characters/persona_8_guardia/back_backpack.png"
+     "png": "characters/persona_8_guardia/back_backpack_{p}.png"
     }
    ],
    "loadout": {
@@ -14357,13 +14475,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_2_granjero",
    "label_es": "persona:2:granjero",
    "category": "personajes",
-   "png": "characters/persona_2_granjero.png",
    "frame_w": 64,
    "frame_h": 66,
    "views": 8,
@@ -14393,17 +14516,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -14417,11 +14542,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -14434,59 +14560,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -14532,10 +14666,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -14581,31 +14716,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -14615,10 +14754,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -14628,23 +14768,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -14654,10 +14782,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -14667,25 +14810,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -14694,11 +14840,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -14707,11 +14854,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -14720,7 +14868,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -14738,139 +14887,139 @@
     "persona",
     "granjero"
    ],
-   "base_png": "characters/persona_2_granjero/base.png",
+   "base_png": "characters/persona_2_granjero/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_sword.png"
+     "png": "characters/persona_2_granjero/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_pickaxe.png"
+     "png": "characters/persona_2_granjero/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_axe.png"
+     "png": "characters/persona_2_granjero/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_hammer.png"
+     "png": "characters/persona_2_granjero/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_staff.png"
+     "png": "characters/persona_2_granjero/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_torch.png"
+     "png": "characters/persona_2_granjero/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_hoe.png"
+     "png": "characters/persona_2_granjero/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "iron",
-     "png": "characters/persona_2_granjero/main_hand_spear.png"
+     "png": "characters/persona_2_granjero/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "iron",
-     "png": "characters/persona_2_granjero/off_hand_shield_round.png"
+     "png": "characters/persona_2_granjero/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "iron",
-     "png": "characters/persona_2_granjero/off_hand_shield_heater.png"
+     "png": "characters/persona_2_granjero/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "iron",
-     "png": "characters/persona_2_granjero/off_hand_shield_tower.png"
+     "png": "characters/persona_2_granjero/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "iron",
-     "png": "characters/persona_2_granjero/head_helmet.png"
+     "png": "characters/persona_2_granjero/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "iron",
-     "png": "characters/persona_2_granjero/head_miner.png"
+     "png": "characters/persona_2_granjero/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "iron",
-     "png": "characters/persona_2_granjero/head_hood.png"
+     "png": "characters/persona_2_granjero/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "iron",
-     "png": "characters/persona_2_granjero/head_cap.png"
+     "png": "characters/persona_2_granjero/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "iron",
-     "png": "characters/persona_2_granjero/head_straw.png"
+     "png": "characters/persona_2_granjero/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "iron",
-     "png": "characters/persona_2_granjero/head_wizard.png"
+     "png": "characters/persona_2_granjero/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "iron",
-     "png": "characters/persona_2_granjero/body_leather.png"
+     "png": "characters/persona_2_granjero/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "iron",
-     "png": "characters/persona_2_granjero/body_chain.png"
+     "png": "characters/persona_2_granjero/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "iron",
-     "png": "characters/persona_2_granjero/body_plate.png"
+     "png": "characters/persona_2_granjero/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "iron",
-     "png": "characters/persona_2_granjero/back_cape.png"
+     "png": "characters/persona_2_granjero/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "iron",
-     "png": "characters/persona_2_granjero/back_backpack.png"
+     "png": "characters/persona_2_granjero/back_backpack_{p}.png"
     }
    ],
    "loadout": {
@@ -16395,13 +16544,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_4_minero",
    "label_es": "persona:4:minero",
    "category": "personajes",
-   "png": "characters/persona_4_minero.png",
    "frame_w": 70,
    "frame_h": 71,
    "views": 8,
@@ -16431,17 +16585,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -16455,11 +16611,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -16472,59 +16629,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -16570,10 +16735,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -16619,31 +16785,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -16653,10 +16823,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -16666,23 +16837,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -16692,10 +16851,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -16705,25 +16879,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -16732,11 +16909,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -16745,11 +16923,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -16758,7 +16937,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -16776,139 +16956,139 @@
     "persona",
     "minero"
    ],
-   "base_png": "characters/persona_4_minero/base.png",
+   "base_png": "characters/persona_4_minero/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_sword.png"
+     "png": "characters/persona_4_minero/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_pickaxe.png"
+     "png": "characters/persona_4_minero/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_axe.png"
+     "png": "characters/persona_4_minero/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_hammer.png"
+     "png": "characters/persona_4_minero/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_staff.png"
+     "png": "characters/persona_4_minero/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_torch.png"
+     "png": "characters/persona_4_minero/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_hoe.png"
+     "png": "characters/persona_4_minero/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "iron",
-     "png": "characters/persona_4_minero/main_hand_spear.png"
+     "png": "characters/persona_4_minero/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "iron",
-     "png": "characters/persona_4_minero/off_hand_shield_round.png"
+     "png": "characters/persona_4_minero/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "iron",
-     "png": "characters/persona_4_minero/off_hand_shield_heater.png"
+     "png": "characters/persona_4_minero/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "iron",
-     "png": "characters/persona_4_minero/off_hand_shield_tower.png"
+     "png": "characters/persona_4_minero/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "iron",
-     "png": "characters/persona_4_minero/head_helmet.png"
+     "png": "characters/persona_4_minero/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "iron",
-     "png": "characters/persona_4_minero/head_miner.png"
+     "png": "characters/persona_4_minero/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "iron",
-     "png": "characters/persona_4_minero/head_hood.png"
+     "png": "characters/persona_4_minero/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "iron",
-     "png": "characters/persona_4_minero/head_cap.png"
+     "png": "characters/persona_4_minero/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "iron",
-     "png": "characters/persona_4_minero/head_straw.png"
+     "png": "characters/persona_4_minero/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "iron",
-     "png": "characters/persona_4_minero/head_wizard.png"
+     "png": "characters/persona_4_minero/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "iron",
-     "png": "characters/persona_4_minero/body_leather.png"
+     "png": "characters/persona_4_minero/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "iron",
-     "png": "characters/persona_4_minero/body_chain.png"
+     "png": "characters/persona_4_minero/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "iron",
-     "png": "characters/persona_4_minero/body_plate.png"
+     "png": "characters/persona_4_minero/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "iron",
-     "png": "characters/persona_4_minero/back_cape.png"
+     "png": "characters/persona_4_minero/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "iron",
-     "png": "characters/persona_4_minero/back_backpack.png"
+     "png": "characters/persona_4_minero/back_backpack_{p}.png"
     }
    ],
    "loadout": {
@@ -18434,13 +18614,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_6_mercader",
    "label_es": "persona:6:mercader",
    "category": "personajes",
-   "png": "characters/persona_6_mercader.png",
    "frame_w": 58,
    "frame_h": 60,
    "views": 8,
@@ -18470,17 +18655,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -18494,11 +18681,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -18511,59 +18699,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -18609,10 +18805,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -18658,31 +18855,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -18692,10 +18893,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -18705,23 +18907,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -18731,10 +18921,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -18744,25 +18949,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -18771,11 +18979,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -18784,11 +18993,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -18797,7 +19007,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -18815,145 +19026,145 @@
     "persona",
     "mercader"
    ],
-   "base_png": "characters/persona_6_mercader/base.png",
+   "base_png": "characters/persona_6_mercader/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_sword.png"
+     "png": "characters/persona_6_mercader/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_pickaxe.png"
+     "png": "characters/persona_6_mercader/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_axe.png"
+     "png": "characters/persona_6_mercader/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_hammer.png"
+     "png": "characters/persona_6_mercader/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_staff.png"
+     "png": "characters/persona_6_mercader/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_torch.png"
+     "png": "characters/persona_6_mercader/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_hoe.png"
+     "png": "characters/persona_6_mercader/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "steel",
-     "png": "characters/persona_6_mercader/main_hand_spear.png"
+     "png": "characters/persona_6_mercader/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "steel",
-     "png": "characters/persona_6_mercader/off_hand_shield_round.png"
+     "png": "characters/persona_6_mercader/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "steel",
-     "png": "characters/persona_6_mercader/off_hand_shield_heater.png"
+     "png": "characters/persona_6_mercader/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "steel",
-     "png": "characters/persona_6_mercader/off_hand_shield_tower.png"
+     "png": "characters/persona_6_mercader/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_helmet.png"
+     "png": "characters/persona_6_mercader/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_miner.png"
+     "png": "characters/persona_6_mercader/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_hood.png"
+     "png": "characters/persona_6_mercader/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_cap.png"
+     "png": "characters/persona_6_mercader/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_straw.png"
+     "png": "characters/persona_6_mercader/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_wizard.png"
+     "png": "characters/persona_6_mercader/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "steel",
-     "png": "characters/persona_6_mercader/body_leather.png"
+     "png": "characters/persona_6_mercader/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "steel",
-     "png": "characters/persona_6_mercader/body_chain.png"
+     "png": "characters/persona_6_mercader/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "steel",
-     "png": "characters/persona_6_mercader/body_plate.png"
+     "png": "characters/persona_6_mercader/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "steel",
-     "png": "characters/persona_6_mercader/back_cape.png"
+     "png": "characters/persona_6_mercader/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "steel",
-     "png": "characters/persona_6_mercader/back_backpack.png"
+     "png": "characters/persona_6_mercader/back_backpack_{p}.png"
     },
     {
      "slot": "head",
      "id": "beret",
      "material": "steel",
-     "png": "characters/persona_6_mercader/head_beret.png"
+     "png": "characters/persona_6_mercader/head_beret_{p}.png"
     }
    ],
    "loadout": {
@@ -20479,13 +20690,18 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {
    "id": "persona_9_aventurero",
    "label_es": "persona:9:aventurero",
    "category": "personajes",
-   "png": "characters/persona_9_aventurero.png",
    "frame_w": 62,
    "frame_h": 63,
    "views": 8,
@@ -20515,17 +20731,19 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle": {
-     "row": 8,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "run": {
-     "row": 16,
+     "row": 8,
      "col": 0,
      "frames": 8,
      "fps": 14,
@@ -20539,11 +20757,12 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "sprint": {
-     "row": 24,
-     "col": 0,
+     "row": 8,
+     "col": 8,
      "frames": 8,
      "fps": 16,
      "loop": true,
@@ -20556,59 +20775,67 @@
        "frame": 4,
        "name": "footstep"
       }
-     ]
+     ],
+     "page": "loco"
     },
     "idle_alt": {
-     "row": 32,
+     "row": 16,
      "col": 0,
      "frames": 12,
      "fps": 7,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "jump_start": {
-     "row": 32,
+     "row": 16,
      "col": 12,
      "frames": 3,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "jump_air": {
-     "row": 40,
+     "row": 24,
      "col": 0,
      "frames": 3,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "fall": {
-     "row": 40,
+     "row": 24,
      "col": 3,
      "frames": 4,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "loco"
     },
     "land": {
-     "row": 40,
+     "row": 24,
      "col": 7,
      "frames": 5,
      "fps": 14,
-     "loop": false
+     "loop": false,
+     "page": "loco"
     },
     "crouch": {
-     "row": 48,
+     "row": 0,
      "col": 0,
      "frames": 6,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "crouch_walk": {
-     "row": 48,
+     "row": 0,
      "col": 6,
      "frames": 8,
      "fps": 10,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "roll": {
-     "row": 56,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 18,
@@ -20654,10 +20881,11 @@
        0.0,
        2.2
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "climb_ledge": {
-     "row": 64,
+     "row": 16,
      "col": 0,
      "frames": 10,
      "fps": 10,
@@ -20703,31 +20931,35 @@
        1.0,
        0.45
       ]
-     ]
+     ],
+     "page": "mov"
     },
     "hurt": {
-     "row": 64,
+     "row": 16,
      "col": 10,
      "frames": 4,
      "fps": 12,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "death": {
-     "row": 72,
+     "row": 24,
      "col": 0,
      "frames": 10,
      "fps": 10,
-     "loop": false
+     "loop": false,
+     "page": "mov"
     },
     "push": {
-     "row": 80,
+     "row": 32,
      "col": 0,
      "frames": 8,
      "fps": 8,
-     "loop": true
+     "loop": true,
+     "page": "mov"
     },
     "pick_up": {
-     "row": 80,
+     "row": 32,
      "col": 8,
      "frames": 7,
      "fps": 10,
@@ -20737,10 +20969,11 @@
        "frame": 3,
        "name": "pick"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "interact": {
-     "row": 88,
+     "row": 40,
      "col": 0,
      "frames": 6,
      "fps": 10,
@@ -20750,23 +20983,11 @@
        "frame": 3,
        "name": "use"
       }
-     ]
+     ],
+     "page": "mov"
     },
     "attack_slash1": {
-     "row": 88,
-     "col": 6,
-     "frames": 7,
-     "fps": 16,
-     "loop": false,
-     "events": [
-      {
-       "frame": 3,
-       "name": "hit"
-      }
-     ]
-    },
-    "attack_slash2": {
-     "row": 96,
+     "row": 0,
      "col": 0,
      "frames": 7,
      "fps": 16,
@@ -20776,10 +20997,25 @@
        "frame": 3,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
+    },
+    "attack_slash2": {
+     "row": 0,
+     "col": 7,
+     "frames": 7,
+     "fps": 16,
+     "loop": false,
+     "events": [
+      {
+       "frame": 3,
+       "name": "hit"
+      }
+     ],
+     "page": "comb"
     },
     "attack_heavy": {
-     "row": 104,
+     "row": 8,
      "col": 0,
      "frames": 10,
      "fps": 14,
@@ -20789,25 +21025,28 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "comb"
     },
     "block": {
-     "row": 104,
+     "row": 8,
      "col": 10,
      "frames": 4,
      "fps": 6,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "block_walk": {
-     "row": 112,
+     "row": 16,
      "col": 0,
      "frames": 8,
      "fps": 9,
-     "loop": true
+     "loop": true,
+     "page": "comb"
     },
     "use_pickaxe": {
-     "row": 112,
-     "col": 8,
+     "row": 0,
+     "col": 0,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -20816,11 +21055,12 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_axe": {
-     "row": 120,
-     "col": 0,
+     "row": 0,
+     "col": 8,
      "frames": 8,
      "fps": 11,
      "loop": true,
@@ -20829,11 +21069,12 @@
        "frame": 4,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     },
     "use_tool": {
-     "row": 120,
-     "col": 8,
+     "row": 8,
+     "col": 0,
      "frames": 8,
      "fps": 10,
      "loop": true,
@@ -20842,7 +21083,8 @@
        "frame": 5,
        "name": "hit"
       }
-     ]
+     ],
+     "page": "herr"
     }
    },
    "size_m": [
@@ -20860,139 +21102,139 @@
     "persona",
     "aventurero"
    ],
-   "base_png": "characters/persona_9_aventurero/base.png",
+   "base_png": "characters/persona_9_aventurero/base_{p}.png",
    "equipment": [
     {
      "slot": "main_hand",
      "id": "sword",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_sword.png"
+     "png": "characters/persona_9_aventurero/main_hand_sword_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "pickaxe",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_pickaxe.png"
+     "png": "characters/persona_9_aventurero/main_hand_pickaxe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "axe",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_axe.png"
+     "png": "characters/persona_9_aventurero/main_hand_axe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hammer",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_hammer.png"
+     "png": "characters/persona_9_aventurero/main_hand_hammer_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "staff",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_staff.png"
+     "png": "characters/persona_9_aventurero/main_hand_staff_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "torch",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_torch.png"
+     "png": "characters/persona_9_aventurero/main_hand_torch_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "hoe",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_hoe.png"
+     "png": "characters/persona_9_aventurero/main_hand_hoe_{p}.png"
     },
     {
      "slot": "main_hand",
      "id": "spear",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/main_hand_spear.png"
+     "png": "characters/persona_9_aventurero/main_hand_spear_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_round",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/off_hand_shield_round.png"
+     "png": "characters/persona_9_aventurero/off_hand_shield_round_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_heater",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/off_hand_shield_heater.png"
+     "png": "characters/persona_9_aventurero/off_hand_shield_heater_{p}.png"
     },
     {
      "slot": "off_hand",
      "id": "shield_tower",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/off_hand_shield_tower.png"
+     "png": "characters/persona_9_aventurero/off_hand_shield_tower_{p}.png"
     },
     {
      "slot": "head",
      "id": "helmet",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/head_helmet.png"
+     "png": "characters/persona_9_aventurero/head_helmet_{p}.png"
     },
     {
      "slot": "head",
      "id": "miner",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/head_miner.png"
+     "png": "characters/persona_9_aventurero/head_miner_{p}.png"
     },
     {
      "slot": "head",
      "id": "hood",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/head_hood.png"
+     "png": "characters/persona_9_aventurero/head_hood_{p}.png"
     },
     {
      "slot": "head",
      "id": "cap",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/head_cap.png"
+     "png": "characters/persona_9_aventurero/head_cap_{p}.png"
     },
     {
      "slot": "head",
      "id": "straw",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/head_straw.png"
+     "png": "characters/persona_9_aventurero/head_straw_{p}.png"
     },
     {
      "slot": "head",
      "id": "wizard",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/head_wizard.png"
+     "png": "characters/persona_9_aventurero/head_wizard_{p}.png"
     },
     {
      "slot": "body",
      "id": "leather",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/body_leather.png"
+     "png": "characters/persona_9_aventurero/body_leather_{p}.png"
     },
     {
      "slot": "body",
      "id": "chain",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/body_chain.png"
+     "png": "characters/persona_9_aventurero/body_chain_{p}.png"
     },
     {
      "slot": "body",
      "id": "plate",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/body_plate.png"
+     "png": "characters/persona_9_aventurero/body_plate_{p}.png"
     },
     {
      "slot": "back",
      "id": "cape",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/back_cape.png"
+     "png": "characters/persona_9_aventurero/back_cape_{p}.png"
     },
     {
      "slot": "back",
      "id": "backpack",
      "material": "iron",
-     "png": "characters/persona_9_aventurero/back_backpack.png"
+     "png": "characters/persona_9_aventurero/back_backpack_{p}.png"
     }
    ],
    "loadout": {
@@ -22519,6 +22761,12 @@
     "up_left",
     "left",
     "down_left"
+   ],
+   "pages": [
+    "loco",
+    "mov",
+    "comb",
+    "herr"
    ]
   },
   {

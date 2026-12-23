@@ -47,7 +47,7 @@ func load_pack() -> void:
 	for key in ["sprites", "characters"]:
 		for s in manifest.get(key, []):
 			var info: Dictionary = s.duplicate(true)
-			info["tex"] = _load_tex(s["png"])
+			info["tex"] = _load_tex(s["png"]) if s.has("png") else null   # persona: se compone (CharLayers)
 			info["views"] = int(s.get("views", 1))
 			var anims: Dictionary = info.get("anims", {})
 			var idx := 0

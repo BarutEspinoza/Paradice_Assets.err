@@ -126,10 +126,27 @@ func _run() -> void:
 	await process_frame
 	c3.join_game("127.0.0.1", PORT, "Tardio", Color.YELLOW)
 	check(await wait_until(func(): return c3.playing, 10.0), "cliente tardio entra")
+	check(await wait_until(func(): return c3.players.has_node(str(cid)), 5.0), "el tardio ve al cliente")
 	check(c3.world.is_removed(t) and c3.world.get_bld(bt).get("type", "") == "banco" and c3.world.get_bld(st).get("level", 1) == 2, "el cliente tardio recibe todos los diffs de chunk")
 	# los chunks se cargan localmente alrededor del jugador y el edificio aparece en su chunk
 	c1.local_player.teleport(bt.x + 0.5, bt.y + 2.0)
 	check(await wait_until(func(): return c1.world.chunks.has(c1.world.chunk_of(bt)) and c1.world.chunks[c1.world.chunk_of(bt)]["blds"].has(bt), 15.0), "el edificio se instancia en el chunk del cliente")
+	# equipo y animacion replicados
+	var me: Player = c1.local_player
+	me.equip("main_hand", "spear")
+	me.equip("off_hand", "shield_tower")
+	me.equip("head", "wizard")
+	var want := me.loadout
+	check(await wait_until(func(): return o2.loadout == want and sp.loadout == want, 5.0), "el equipo del cliente se ve en servidor y otro cliente")
+	check(await wait_until(func(): return o2.actor.loadout == want, 2.0), "el otro cliente compone el mismo equipo")
+	me.injected["bloquear"] = true
+	check(await wait_until(func(): return o2.anim == "block" and o2.actor.anim == "block", 5.0), "el bloqueo se replica")
+	me.injected.clear()
+	await wait_secs(0.4)
+	var seq := o2.anim_seq
+	me.request_attack()
+	check(await wait_until(func(): return o2.anim == "attack_slash1" and o2.anim_seq != seq, 5.0), "el ataque se replica")
+	check(await wait_until(func(): return (c3.players.get_node(str(cid)) as Player).loadout == want, 5.0), "el cliente tardio recibe el equipo")
 	# radio de prueba global
 	sw.ask("srv_set_radius", [300.0])
 	check(await wait_until(func(): return int(c1.world.radius) == 300 and int(c2.world.radius) == 300, 5.0), "radio de prueba propagado")

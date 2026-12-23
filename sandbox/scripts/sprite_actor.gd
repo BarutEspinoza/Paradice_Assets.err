@@ -14,6 +14,10 @@ var fixed_frame: int = -1         # >= 0: congelado en ese frame de la animacion
 var _key: int = -1
 var fade: float = -1.0            # >= 0: desvanecimiento en curso (segundos restantes)
 var sprite_id: String = ""
+var speed: float = 1.0            # factor de velocidad de la animacion (anti deslizamiento)
+var loadout: String = ""          # solo personajes por capas: ver CharLayers.encode
+var layered := false
+var _tex_key := ""
 var _sink: float = 0.0            # metros de dibujo por debajo del punto de apoyo
 var _sink_yaw: float = INF
 
@@ -21,13 +25,19 @@ func setup(p_info: Dictionary, ppm: float, tint: Color = Color.WHITE) -> void:
 	info = p_info
 	sprite_id = info["id"]
 	spr = Sprite3D.new()
-	spr.texture = info["tex"]
+	layered = info.has("equipment") and info.has("pages")
+	if layered:
+		if loadout == "":
+			loadout = CharLayers.encode(info.get("loadout", {}))
+	else:
+		spr.texture = info["tex"]
 	spr.region_enabled = true
 	spr.centered = true
 	spr.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	spr.shaded = false
 	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	# los personajes llevan estelas translucidas en los golpes: solo lo opaco escribe profundidad
+	spr.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS if layered else SpriteBase3D.ALPHA_CUT_DISCARD
 	spr.pixel_size = float(info["scale"]) / ppm
 	var fw: float = info["frame_w"]
 	var fh: float = info["frame_h"]
@@ -92,6 +102,14 @@ func update(dt: float, cam_yaw: float) -> void:
 		spr.position = Vector3(sin(cam_yaw) * cos(pitch), sin(pitch), cos(cam_yaw) * cos(pitch)) * k
 	var row: int = int(a["row"]) + view_index(cam_yaw)
 	var col := int(a.get("col", 0))
+	if layered:
+		var tk := anim + "|" + loadout
+		if tk != _tex_key:
+			_tex_key = tk
+			spr.texture = CharLayers.texture(info, loadout, anim)
+			_key = -1
+		row = view_index(cam_yaw)
+		col = 0
 	var key := row * 1000 + col + f
 	if key != _key:
 		_key = key

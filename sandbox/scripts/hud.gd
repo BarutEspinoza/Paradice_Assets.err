@@ -11,6 +11,13 @@ signal build_pressed(type: String)
 signal exit_pressed
 signal resume_pressed
 signal save_pressed
+signal equip_cycle(slot: String, step: int)
+
+const SLOT_NAMES := {"main_hand": "Mano principal", "off_hand": "Escudo", "head": "Cabeza", "body": "Armadura", "back": "Espalda"}
+const EQUIP_NAMES := {"": "(nada)", "sword": "Espada", "pickaxe": "Pico", "axe": "Hacha", "hammer": "Martillo", "staff": "Báculo",
+	"torch": "Antorcha", "hoe": "Azada", "spear": "Lanza", "shield_round": "Redondo", "shield_heater": "Heráldico", "shield_tower": "De torre",
+	"helmet": "Casco", "miner": "Casco minero", "hood": "Capucha", "cap": "Gorra", "straw": "Sombrero de paja", "wizard": "Sombrero de mago",
+	"bandana": "Pañuelo", "leather": "Cuero", "chain": "Cota de malla", "plate": "Placas", "cape": "Capa", "backpack": "Mochila"}
 
 const COLORS := {"Rojo": Color(0.95, 0.35, 0.35), "Azul": Color(0.4, 0.6, 1.0), "Verde": Color(0.45, 0.9, 0.5),
 	"Amarillo": Color(1.0, 0.9, 0.4), "Violeta": Color(0.75, 0.5, 0.95), "Naranja": Color(1.0, 0.65, 0.3), "Blanco": Color(1, 1, 1)}
@@ -33,6 +40,9 @@ var help_lbl: Label
 var craft_box: VBoxContainer
 var craft_panel: PanelContainer
 var pause_box: CenterContainer
+var equip_panel: PanelContainer
+var equip_labels: Dictionary = {}
+var _equip_btns: Array[Button] = []
 var buttons: Dictionary = {}
 var _msgs: Array = []
 var _inv: Dictionary = {}
@@ -170,6 +180,7 @@ func _build_game() -> void:
 	ex.pressed.connect(func(): emit_signal("exit_pressed"))
 	craft_box.add_child(ex)
 	_craft_btns.append(ex)
+	_build_equipment()
 	info_lbl = Label.new()
 	info_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	info_lbl.position = Vector2(-300, -110)
@@ -189,6 +200,59 @@ func _build_game() -> void:
 	dbg_lbl.position = Vector2(-460, -56)
 	dbg_lbl.modulate = Color(1, 1, 1, 0.6)
 	game.add_child(dbg_lbl)
+
+func _build_equipment() -> void:
+	equip_panel = _panel(0.85)
+	equip_panel.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	equip_panel.position = Vector2(-30, -110)
+	equip_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	equip_panel.visible = false
+	game.add_child(equip_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	equip_panel.add_child(v)
+	var t := Label.new()
+	t.text = "Equipamiento"
+	t.add_theme_font_size_override("font_size", 20)
+	v.add_child(t)
+	for slot in CharLayers.SLOTS:
+		var h := HBoxContainer.new()
+		v.add_child(h)
+		var n := Label.new()
+		n.text = SLOT_NAMES[slot]
+		n.custom_minimum_size = Vector2(130, 0)
+		h.add_child(n)
+		for def in [["<", -1], ["", 0], [">", 1]]:
+			if def[1] == 0:
+				var l := Label.new()
+				l.custom_minimum_size = Vector2(140, 0)
+				l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				h.add_child(l)
+				equip_labels[slot] = l
+				continue
+			var b := Button.new()
+			b.text = def[0]
+			b.custom_minimum_size = Vector2(30, 0)
+			b.focus_mode = Control.FOCUS_NONE
+			b.pressed.connect(func(): emit_signal("equip_cycle", slot, def[1]))
+			h.add_child(b)
+			_equip_btns.append(b)
+	var foot := Label.new()
+	foot.text = "I / View: cerrar"
+	foot.modulate = Color(1, 1, 1, 0.6)
+	v.add_child(foot)
+
+func refresh_equipment(p: Player) -> void:
+	if p == null:
+		return
+	for slot in equip_labels:
+		var id := p.equipped(slot)
+		equip_labels[slot].text = EQUIP_NAMES.get(id, id)
+
+func release_focus_all() -> void:
+	var f := get_viewport().gui_get_focus_owner()
+	if f != null:
+		f.release_focus()
 
 func _build_pause() -> void:
 	pause_box = CenterContainer.new()
@@ -221,7 +285,7 @@ func refresh_hints() -> void:
 	_craft_header.text = "Fabricar / construir %s" % InputHints.tag("C", "Y")
 	# los botones solo reciben foco (mando) cuando se usa el mando; con teclado Espacio no debe pulsarlos
 	var fm := Control.FOCUS_ALL if InputHints.gamepad else Control.FOCUS_NONE
-	for b in _craft_btns:
+	for b in _craft_btns + _equip_btns:
 		b.focus_mode = fm
 
 ## Da el foco al primer boton de la capa visible si se usa el mando y nada tiene el foco.
@@ -230,12 +294,18 @@ func focus_default() -> void:
 		return
 	if pause_box.visible:
 		_pause_first.grab_focus()
+	elif equip_panel.visible:
+		_equip_btns[1].grab_focus()
 	elif craft_panel.visible:
 		_craft_btns[0].grab_focus()
 	elif menu.visible:
 		_menu_first.grab_focus()
 
-const HELP_TEXT := "Teclado: WASD mover · Espacio saltar · Shift correr · Q/E girar · Rueda zoom · Clic/F recoger · U mejorar · C fabricar · F5 guardar · P pausa · F1 ayuda\nMando: stick izq. mover (stick a tope = correr; L3 fija correr) · A saltar · X recoger · Y fabricar · B cancelar · LB/RB girar · stick der. girar cámara · LT/RT zoom · D-pad arriba mejorar · Start pausa · View ayuda"
+const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar/trepar · Ctrl agacharse · R o Alt rodar\n" \
+	+ "Clic: recoger lo apuntado o atacar (mantener = golpe fuerte) · J atacar · clic der. o K bloquear · F recoger/usar\n" \
+	+ "I equipo · C fabricar · U mejorar · Q/E girar · Rueda zoom · F5 guardar · P pausa · F1 ayuda\n" \
+	+ "Mando: stick izq. mover (a tope = esprintar; L3 lo fija) · A saltar/trepar · B agacharse (en carrera: rodar) · R3 rodar\n" \
+	+ "X recoger/usar o atacar · RT atacar · LT bloquear · View equipo · Y fabricar · LB/RB y stick der. girar · D-pad: izq./der. zoom, arriba mejorar, abajo ayuda · Start pausa"
 
 func _cost_text(cost: Dictionary) -> String:
 	var parts: Array = []

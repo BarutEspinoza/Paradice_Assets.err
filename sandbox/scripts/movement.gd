@@ -9,6 +9,7 @@ const RUN_SPEED := 6.8         # correr (m/s)
 const GRAV := 18.0
 const JUMP_V := 6.5            # apice ~1.17 m: sube 1 nivel, no 2
 const STEP := 0.3              # desnivel que se sube andando (rampas)
+const LEDGE_MAX := 1.45        # desnivel maximo que se trepa (un nivel de terraza mas la ondulacion)
 const RAD := 0.25
 const SAFE_FALL := 3.35        # metros; mas de 3 niveles hace dano (cada desnivel ondula +-0.24 m)
 const DMG_PER_M := 25.0
@@ -36,6 +37,22 @@ static func _blocked(wg: WorldGen, s: State, px: float, pz: float) -> bool:
 	if wg.tile_is_water(px, pz):
 		return true
 	return wg.ground_h(px, pz) > s.y + STEP
+
+## Borde de una terraza (un nivel) justo delante: {"pos": Vector3 donde acaba de pie} o vacio.
+static func ledge_ahead(wg: WorldGen, s: State, dir: Vector2) -> Dictionary:
+	var u := dir.normalized()
+	for i in range(1, 8):
+		var d := RAD + 0.07 * i
+		var gh := wg.ground_h(s.x + u.x * d, s.z + u.y * d)
+		if gh - s.y <= STEP:
+			continue
+		var tx := s.x + u.x * (d + 0.35)
+		var tz := s.z + u.y * (d + 0.35)
+		var top := wg.ground_h(tx, tz)
+		if gh - s.y > LEDGE_MAX or top - s.y > LEDGE_MAX or top - s.y <= STEP or wg.tile_is_water(tx, tz):
+			return {}
+		return {"pos": Vector3(tx, top, tz)}
+	return {}
 
 ## dir: direccion en el plano; su longitud (0..1) escala la velocidad (stick analogico). speed: m/s a tope.
 static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, speed: float = SPEED) -> void:
