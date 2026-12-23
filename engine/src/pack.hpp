@@ -25,11 +25,14 @@ struct PackRequest {
   int jobs = 1;
   bool with_tiles_catalog = true;
   bool pixel = false;                    // estilo "pixel" para sprites y personajes (los tiles usan TileCatalog::pixel)
+  std::string blocks_dir;                // carpeta del catálogo de la que leer blocks/ (vacío = sin bloques)
+  std::vector<std::string> blocks = {"all"};   // "all", "none" o ids bloque_*; solo a res 48
   // transiciones orgánicas y detalles sueltos: se piden con TileCatalog::organic y van en biomes[].organic
 };
 
 struct PackSummary {
-  int sprites = 0, characters = 0, tiles = 0, biomes = 0;
+  int sprites = 0, characters = 0, tiles = 0, biomes = 0, blocks = 0;
+  size_t block_bytes = 0;
   size_t bytes = 0;
   std::vector<std::string> warnings;
 };

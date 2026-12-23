@@ -1,7 +1,8 @@
 // © 2026 Byleem Codex.
 // pixmotor-cli: réplica de la CLI de Python (render, variants, preview, export-asset).
-#include <algorithm>
 #include <chrono>
+#include <algorithm>
+#include <filesystem>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -22,6 +23,7 @@
 #include "export.hpp"
 #include "options.hpp"
 #include "pack.hpp"
+#include "blocks.hpp"
 #include "session.hpp"
 #include "tiles.hpp"
 
@@ -542,10 +544,37 @@ int cmd_sizes(const Args& a) {
   return 0;
 }
 
+std::vector<std::string> split_csv(const std::string& s) {
+  std::vector<std::string> v;
+  std::string cur;
+  for (char c : s + ",") { if (c == ',') { if (!cur.empty()) v.push_back(cur); cur.clear(); } else cur += c; }
+  return v;
+}
+
 int cmd_catalog(const Args& a) {
   if (a.pos.empty()) die("catalog espera un subcomando: list, render, sheet, validate, export");
   const std::string sub = a.pos[0];
   const std::string arg = a.pos.size() > 1 ? a.pos[1] : "";
+  if (sub == "blocks") {   // bloques de construcción: sin --out lista; con --out DIR escribe <id>.png y blocks.json
+    try {
+      const std::vector<std::string> ids = split_csv(opt(a, "--ids"));
+      Json rep = Json::array();
+      for (const BlockDef& d : load_blocks(catalog_dir(a))) {
+        if (!ids.empty() && std::find(ids.begin(), ids.end(), d.id) == ids.end()) continue;
+        if (!has(a, "--out")) { std::printf("  %-28s %s\n", d.id.c_str(), d.label_es.c_str()); continue; }
+        const BlockSheet b = build_block(d);
+        std::filesystem::create_directories(opt(a, "--out"));
+        write_png(join(opt(a, "--out"), d.id + ".png"), b.img);
+        Json o = Json::object();
+        o.set("id", d.id); o.set("frame_w", b.fw); o.set("frame_h", b.fh); o.set("cols", b.cols); o.set("rows", b.rows);
+        Json fr = Json::array(); for (const auto& x : b.frames) fr.push(x);
+        o.set("frames", fr);
+        rep.push(o);
+      }
+      if (has(a, "--out")) write_text(join(opt(a, "--out"), "blocks.json"), rep.dump(1));
+    } catch (const Error& e) { die(e.what()); }
+    return 0;
+  }
   Catalog cat = load_catalog(a);
   if (sub == "list") {
     const std::string c = opt(a, "--category");
@@ -622,13 +651,32 @@ int cmd_catalog(const Args& a) {
   }
   if (sub == "validate") {
     ValidationReport r = cat.validate();
+    int blocks = 0, block_errors = 0;
+    try {
+      for (const BlockDef& d : load_blocks(catalog_dir(a))) {
+        blocks++;
+        try {
+          const BlockSheet b = build_block(d);
+          if (b.frames.size() != (size_t)(b.cols * b.rows)) throw Error(E_ASSET, "rejilla de fotogramas incoherente");
+          for (int k = 0; k < b.cols * b.rows; k++) {
+            bool any = false;
+            for (int y = 0; y < b.fh && !any; y++)
+              for (int x = 0; x < b.fw && !any; x++) any = b.img.rgba[((size_t)((k / b.cols) * b.fh + y) * (size_t)b.img.w + (size_t)((k % b.cols) * b.fw + x)) * 4 + 3] != 0;
+            // en "apilado" los tramos puramente norte-sur no tienen cara visible
+            const bool hidden_ok = d.piece == "muro" && k >= 16 && ((k - 16) & 4);
+            if (!any && !hidden_ok) throw Error(E_ASSET, "fotograma vacío: " + b.frames[(size_t)k]);
+          }
+        } catch (const Error& e) { block_errors++; std::printf("ERROR: %s: %s\n", d.id.c_str(), e.what()); }
+      }
+    } catch (const Error& e) { block_errors++; std::printf("ERROR: blocks: %s\n", e.what()); }
     for (const auto& i : r.issues) std::printf("%s: %s: %s\n", i.warning ? "aviso" : "ERROR", i.where.c_str(), i.message.c_str());
     const int per = r.entries + r.recipes > 0 ? 1 : 0;
     (void)per;
     std::printf("%d recetas, %d entradas, %d construcciones, %d renders, %d errores, %d avisos en %.2fs (%.2f ms por entrada)\n", r.recipes,
                 r.entries, r.builds, r.renders, r.errors(), r.warnings(), r.seconds, r.entries ? r.seconds * 1000.0 / r.entries : 0.0);
     if (has(a, "--out")) write_text(opt(a, "--out"), r.to_json().dump(1));
-    return r.errors() ? 1 : 0;
+    std::printf("%d bloques de construcción, %d errores\n", blocks, block_errors);
+    return r.errors() || block_errors ? 1 : 0;
   }
   const bool hs = has(a, "--seed");
   const uint64_t seed = hs ? to_seed(opt(a, "--seed")) : 0;
@@ -993,13 +1041,6 @@ int cmd_tiles(const Args& a) {
 }  // namespace
 
 // ---------------------------------------------------------------- pack
-std::vector<std::string> split_csv(const std::string& s) {
-  std::vector<std::string> v;
-  std::string cur;
-  for (char c : s + ",") { if (c == ',') { if (!cur.empty()) v.push_back(cur); cur.clear(); } else cur += c; }
-  return v;
-}
-
 int cmd_pack(const Args& a) {
   if (!has(a, "--out")) die("pack espera --out DIR");
   PackRequest rq;
@@ -1023,6 +1064,8 @@ int cmd_pack(const Args& a) {
   if (has(a, "--characters")) rq.characters = split_csv(opt(a, "--characters"));
   if (has(a, "--keep-anims")) rq.keep_anims = split_csv(opt(a, "--keep-anims"));
   if (has(a, "--max-sheet-kb")) rq.max_sheet_kb = (int)to_long(opt(a, "--max-sheet-kb"), "--max-sheet-kb");
+  rq.blocks_dir = catalog_dir(a);
+  if (has(a, "--blocks")) rq.blocks = split_csv(opt(a, "--blocks"));
   if (has(a, "--tiles")) rq.tiles = split_csv(opt(a, "--tiles"));
   if (has(a, "--biome")) rq.biomes = split_csv(opt(a, "--biome"));
   const int jobs = has(a, "--jobs") ? (int)to_long(opt(a, "--jobs"), "--jobs") : 0;
@@ -1039,6 +1082,7 @@ int cmd_pack(const Args& a) {
     const PackSummary sm = build_pack(cat, need_tiles ? &tc : nullptr, rq, [](const std::string& m) { std::fprintf(stderr, "%s\n", m.c_str()); });
     std::printf("paquete res %d (%g px/m): %d sprites, %d personajes, %d tiles, %d biomas, %.1f MiB en %.1fs -> %s/manifest.json\n", rq.res, rq.res / 2.0,
                 sm.sprites, sm.characters, sm.tiles, sm.biomes, (double)sm.bytes / 1048576.0, now() - t0, rq.out.c_str());
+    if (sm.blocks) std::printf("bloques de construcción: %d hojas, %.1f KiB\n", sm.blocks, (double)sm.block_bytes / 1024.0);
   } catch (const Error& e) { die(e.what()); }
   return 0;
 }
