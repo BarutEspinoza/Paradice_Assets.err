@@ -552,6 +552,8 @@ Json persona_character(const std::string& id, const std::string& label, const Js
     so.frame_ay = std::max(so.frame_ay, ay);
     if (&v == &vars[0]) for (int i = 0; i < 3; i++) size_m[i] = s.size_m[i];
   }
+  so.frame_w += 8;   // margen para las estelas de los tajos
+  so.frame_ay += 4;
   so.frame_h += so.frame_ay;
   Session base(vars[0].asset, false, 0, so);
   const FrameSet bf = base.render_all(so.jobs);
@@ -598,9 +600,20 @@ Json persona_character(const std::string& id, const std::string& label, const Js
               if (with[p + 3] == 255 && std::memcmp(with + p, without + p, 4) != 0) std::memcpy(out + ((size_t)y * lay.w + x) * 4, with + p, 4);
             }
           if (v.slot != "main_hand" || std::find(c.smear.begin(), c.smear.end(), f) == c.smear.end()) continue;
-          // estela: el arma en instantes intermedios, clara y translúcida, detrás de su posición actual
-          for (int step = 1; step <= 18; step++) {
-            const double ph = ((double)f - 0.036 * step) / c.frames;
+          // estela: media luna que deja la punta del arma en instantes intermedios (lo cercano al puño no deja rastro),
+          // blanca junto al filo y azulada y translúcida en la cola
+          const Camera cam(s.dirs[k].azimuth, s.renderer->config().pitch, 1.0, req.res, 0.0, 0.0, 1);
+          const double ppu = req.res / 2.0 / v.asset->data.get("meta").get("units_per_m").num();
+          const double ax = s.renderer->config().anchor[0], ay = s.renderer->config().anchor[1];
+          const Skeleton& sk = *v.asset->skeleton;
+          for (int step = 1; step <= 36; step++) {
+            const double ph = ((double)f - 0.018 * step) / c.frames;
+            std::vector<BoneXf> fk;
+            const Pose pose = c.pose_at_phase(ph);
+            sk.fk(&pose, fk);
+            const V3 q = fk[(size_t)sk.require("item_r")].t;
+            const double hx = ax + (q[0] * cam.right[0] + q[1] * cam.right[1] + q[2] * cam.right[2]) * ppu;
+            const double hy = ay - (q[0] * cam.up[0] + q[1] * cam.up[1] + q[2] * cam.up[2]) * ppu;
             s.draw(c, -1, ph, s.dirs[k].azimuth, kNaN, sc, a.data());
             base.draw(base.clip(ci), -1, ph, base.dirs[k].azimuth, kNaN, sc, b.data());
             for (int y = 0; y < fh; y++)
@@ -608,8 +621,13 @@ Json persona_character(const std::string& id, const std::string& label, const Js
                 const size_t p = ((size_t)y * fw + x) * 4;
                 uint8_t* o = out + ((size_t)y * lay.w + x) * 4;
                 if (o[3] != 0 || a[p + 3] != 255 || std::memcmp(&a[p], &b[p], 4) == 0) continue;
-                o[0] = 226; o[1] = 236; o[2] = 250;   // color fijo (hojas indexadas)
-                o[3] = (uint8_t)(step <= 5 ? 170 : (step <= 11 ? 115 : 65));
+                const double reach = 8.0 + 0.15 * step;   // la cola se afina hacia la punta
+                if (std::hypot(x + 0.5 - hx, y + 0.5 - hy) < reach) continue;
+                // colores fijos (hojas indexadas)
+                o[0] = (uint8_t)(step <= 10 ? 255 : (step <= 22 ? 208 : 150));
+                o[1] = (uint8_t)(step <= 10 ? 252 : (step <= 22 ? 228 : 186));
+                o[2] = (uint8_t)(step <= 10 ? 236 : 255);
+                o[3] = (uint8_t)(step <= 10 ? 225 : (step <= 22 ? 150 : 80));
               }
           }
         }
@@ -624,11 +642,12 @@ Json persona_character(const std::string& id, const std::string& label, const Js
     say("  " + id + ": " + v.slot + "/" + v.id);
   }
 
-  // orden de dibujo por animación y vista (de atrás hacia delante) según la profundidad media de cada ranura
+  // orden de dibujo por animación, vista y fotograma (de atrás hacia delante) según la profundidad de cada ranura;
+  // si no cambia en toda la animación se guarda una sola lista
   std::map<std::string, std::unique_ptr<Session>> order_session;
   for (const char* sl : kSlots) order_session[sl].reset(new Session(order_asset.at(sl), false, 0, so));
   Json order = Json::object();
-  std::map<std::string, std::vector<std::string>> ord;   // "anim/vista" -> ranuras
+  std::map<std::string, std::vector<std::vector<std::string>>> ord;   // "anim/vista" -> ranuras por fotograma
   const double um = 0.47, pitch = base.renderer->config().pitch;
   for (size_t ci = 0; ci < base.clip_count(); ci++) {
     const Clip& c = base.clip(ci);
@@ -637,39 +656,39 @@ Json persona_character(const std::string& id, const std::string& label, const Js
       const Camera cam(base.dirs[k].azimuth, pitch, 1.0, req.res, 0.0, 0.0, 1);
       const Camera front(0.0, pitch, 1.0, req.res, 0.0, 0.0, 1);
       const double toward = front.d[2] < 0 ? -1.0 : 1.0;
-      std::vector<std::pair<double, std::string>> depth;
-      for (const char* sl : kSlots) {
-        const std::shared_ptr<Asset>& a = order_asset.at(sl);
-        const Skeleton& sk = *a->skeleton;
-        const std::string slot = sl;
-        const int bone = sk.require(slot == "main_hand" ? "item_r" : slot == "off_hand" ? "item_l" : slot == "head" ? "head" : "spine");
-        const V3 off = slot == "main_hand" ? v3(0, 0.25 * um, 0) : slot == "off_hand" ? v3(0, 0, 0.08 * um) : slot == "head" ? v3(0, 0.22 * um, 0)
-                       : slot == "body" ? v3(0, 0.22 * um, 0.05 * um) : v3(0, 0.20 * um, -0.28 * um);
-        const Session& s = *order_session[slot];   // mismas poses, con el agarre propio de la ranura
-        double sum = 0;
-        for (int f = 0; f < c.frames; f++) {
-          const Pose pose = s.clip(ci).pose_at_frame(f);
+      auto& seq = ord[c.name + "/" + std::to_string(k)];
+      for (int f = 0; f < c.frames; f++) {
+        std::vector<std::pair<double, std::string>> depth;
+        for (const char* sl : kSlots) {
+          const std::shared_ptr<Asset>& a = order_asset.at(sl);
+          const Skeleton& sk = *a->skeleton;
+          const std::string slot = sl;
+          const int bone = sk.require(slot == "main_hand" ? "item_r" : slot == "off_hand" ? "item_l" : slot == "head" ? "head" : "spine");
+          const V3 off = slot == "main_hand" ? v3(0, 0.25 * um, 0) : slot == "off_hand" ? v3(0, 0, 0.08 * um) : slot == "head" ? v3(0, 0.22 * um, 0)
+                         : slot == "body" ? v3(0, 0.22 * um, 0.05 * um) : v3(0, 0.20 * um, -0.28 * um);
+          const Pose pose = order_session[slot]->clip(ci).pose_at_frame(f);   // mismas poses, con el agarre propio
           std::vector<BoneXf> fk;
           sk.fk(&pose, fk);
           const V3 q = mulv(fk[(size_t)bone].R, off) + fk[(size_t)bone].t;
-          sum += toward * (q[0] * cam.d[0] + q[1] * cam.d[1] + q[2] * cam.d[2]);
+          depth.push_back({toward * (q[0] * cam.d[0] + q[1] * cam.d[1] + q[2] * cam.d[2]), slot});
         }
-        depth.push_back({sum / c.frames, slot});
+        std::stable_sort(depth.begin(), depth.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
+        seq.emplace_back();
+        for (const auto& p : depth) seq.back().push_back(p.second);
       }
-      std::stable_sort(depth.begin(), depth.end(), [](const auto& x, const auto& y) { return x.first < y.first; });
-      Json row = Json::array();
-      for (const auto& p : depth) { row.push(p.second); ord[c.name + "/" + std::to_string(k)].push_back(p.second); }
-      views.push(row);
+      auto list = [](const std::vector<std::string>& v) { Json r = Json::array(); for (const auto& x : v) r.push(x); return r; };
+      if (std::all_of(seq.begin(), seq.end(), [&](const auto& v) { return v == seq[0]; })) views.push(list(seq[0]));
+      else { Json per = Json::array(); for (const auto& v : seq) per.push(list(v)); views.push(per); }
     }
     order.set(c.name, views);
   }
   Image baked = body;
   for (size_t ci = 0; ci < base.clip_count(); ci++)
     for (size_t k = 0; k < 8; k++)
-      for (const std::string& sl : ord[base.clip(ci).name + "/" + std::to_string(k)]) {
-        auto it = dflt.find(sl);
-        if (it == dflt.end()) continue;
-        for (int f = 0; f < base.clip(ci).frames; f++)
+      for (int f = 0; f < base.clip(ci).frames; f++)
+        for (const std::string& sl : ord[base.clip(ci).name + "/" + std::to_string(k)][(size_t)f]) {
+          auto it = dflt.find(sl);
+          if (it == dflt.end()) continue;
           for (int y = 0; y < fh; y++)
             for (int x = 0; x < fw; x++)
             {   // la estela sobre el cuerpo se aplana (sin mezclas nuevas: la hoja sigue siendo indexable)
@@ -765,7 +784,7 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
   manifest.set("camera_pitch_deg", cat.real_table().camera_pitch_deg());
   manifest.set("view_step_deg", 45);
   manifest.set("view_order", "k = índice de la dirección: azimut de cámara -45*k grados (0 frente/abajo, 1 abajo-derecha, 2 derecha, 3 arriba-derecha, 4 arriba/espalda, 5 arriba-izquierda, 6 izquierda, 7 abajo-izquierda)");
-  manifest.set("sheet_layout", "fila = anim.row + view_map[k]; columna = anim.col (0 si falta) + fotograma; celdas de frame_w x frame_h; el suelo (anchor_px) es el mismo en todas las celdas. Capas de equipamiento: misma rejilla que base_png, se pintan encima en el orden draw_order[anim][k]");
+  manifest.set("sheet_layout", "fila = anim.row + view_map[k]; columna = anim.col (0 si falta) + fotograma; celdas de frame_w x frame_h; el suelo (anchor_px) es el mismo en todas las celdas. Capas de equipamiento: misma rejilla que base_png, se pintan encima en el orden draw_order[anim][k] (lista de ranuras, o una lista por fotograma)");
 
   // ---- sprites del catálogo
   std::vector<const CatalogEntry*> sel;

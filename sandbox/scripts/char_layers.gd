@@ -80,11 +80,17 @@ static func compose(info: Dictionary, loadout: String, anim: String) -> Image:
 			if img != null:
 				layers[e["slot"]] = img
 	var order: Array = info.get("draw_order", {}).get(anim, [])
+	var frames := int(a["frames"])
 	for v in views:
 		var seq: Array = order[v] if v < order.size() else SLOTS
-		for slot in seq:
-			if layers.has(slot):
-				out.blend_rect(layers[slot], Rect2i(org + Vector2i(0, v * fh), Vector2i(w, fh)), Vector2i(0, v * fh))
+		# una sola lista para toda la animación, o una lista por fotograma
+		var per_frame: bool = not seq.is_empty() and seq[0] is Array
+		for f in (frames if per_frame else 1):
+			var dx := f * fw
+			var cw := fw if per_frame else w
+			for slot in (seq[mini(f, seq.size() - 1)] if per_frame else seq):
+				if layers.has(slot):
+					out.blend_rect(layers[slot], Rect2i(org + Vector2i(dx, v * fh), Vector2i(cw, fh)), Vector2i(dx, v * fh))
 	return out
 
 static func texture(info: Dictionary, loadout: String, anim: String) -> ImageTexture:

@@ -19,6 +19,7 @@ enum F {
   BSP, BSA, BSY, BEL,                 // brazo derecho
   IP, IY, IR, SP2, SY2,               // objeto derecho (IP, IY, IR) y escudo (inclinación, giro)
   CAPE, TAIL, SQ, GND,                // capa, pelo, estiramiento del torso, apoyo automático en el suelo
+  CAPE2,                              // curvatura extra del tramo bajo de la capa
   NF
 };
 using Vec = std::array<double, NF>;
@@ -62,7 +63,7 @@ Vec eval(const std::vector<Key>& k, double t) {
 // ------------------------------------------------------------------ esqueleto
 struct Rig {
   const Skeleton* sk;
-  int pelvis, spine, head, thigh[2], shin[2], foot[2], arm[2], fore[2], cape, tail, item[2];
+  int pelvis, spine, head, thigh[2], shin[2], foot[2], arm[2], fore[2], cape, cape2, tail, item[2];
   double L1, L2, L, ah, z0[2], hip_y;
   bool long_grip;
 
@@ -74,7 +75,7 @@ struct Rig {
       foot[i] = s.require(std::string("foot_") + sd[i]); arm[i] = s.require(std::string("arm_") + sd[i]);
       fore[i] = s.require(std::string("forearm_") + sd[i]); item[i] = s.require(std::string("item_") + sd[i]);
     }
-    cape = s.index("cape"); tail = s.index("hairtail");
+    cape = s.index("cape"); cape2 = s.index("cape2"); tail = s.index("hairtail");
     L1 = norm(s.pos[(size_t)shin[0]]); L2 = norm(s.pos[(size_t)foot[0]]); L = L1 + L2;
     auto fk = s.fk(nullptr);
     ah = fk[(size_t)foot[0]].t[1];
@@ -140,6 +141,7 @@ struct Rig {
       p.r(fore[i], -v[(size_t)o + 3]);
     }
     if (cape >= 0) p.r(cape, v[CAPE], 0, -0.3 * v[CY]);
+    if (cape2 >= 0) p.r(cape2, 0.35 * v[CAPE] + v[CAPE2], 0, 0);
     if (tail >= 0) p.r(tail, v[TAIL], 0, -0.4 * v[CY]);
     auto fk = sk->fk(&p);
     for (int i = 0; i < 2; i++)
@@ -212,20 +214,65 @@ double wave(double u) { return std::sin(2 * kPi * u); }
 void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& out) {
   const Rig rig(sk, cfg);
   const bool lg = rig.long_grip;
-  // ---- marchas: el objeto acompaña con un ángulo estable (sin girar con todo el brazo)
+  // ---- marchas: las piernas (IK sin deslizamiento) vienen del animador base; torso, brazos, cabeza, capa y
+  // objeto se rehacen: balanceo contrario marcado, giro de hombros, rebote de 1 px y capa con arrastre.
   for (Clip& c : out) {
     const std::string n = c.name;
-    const double ip = lg ? (n == "sprint" ? 55 : (n == "run" ? 30 : 6)) : (n == "sprint" ? 112 : (n == "run" ? 92 : (n == "walk" ? 62 : 40)));
-    const double sway = n == "idle" ? 3.0 : 7.0;
+    if (n != "walk" && n != "run" && n != "sprint") continue;
+    const int k = n == "walk" ? 0 : (n == "run" ? 1 : 2);
+    const double beta = c.beta;
     auto base = c.fn;
-    c.fn = [rig, base, ip, sway](double ph) {
+    c.fn = [rig, base, k, beta, lg](double ph) {
+      static const double A[3] = {23, 50, 66}, BEND0[3] = {10, 72, 82}, BEND1[3] = {20, 22, 22}, LEAN[3] = {5, 15, 27},
+                          TW[3] = {10, 15, 18}, BOB[3] = {0.050, 0.070, 0.070}, ABD[3] = {5, 9, 10};
       Pose p = base(ph);
-      rig.hold(p, ip + sway * std::sin(2 * kPi * (ph - 0.2)), -30, 0, 0, 48);
+      const double c2 = std::cos(2 * kPi * ph);
+      // paso: contacto = torso abajo, paso de piernas = arriba (al correr, en el aire = arriba)
+      const double step = std::cos(4 * kPi * (ph - (k == 0 ? beta / 2 : beta / 2 + 0.25)));
+      const double bob = BOB[k] * step * rig.L;
+      p.o(rig.spine, 0, bob, 0);
+      p.r(rig.spine, LEAN[k] + (k == 0 ? -1.0 : 2.5) * step, TW[k] * c2, (k == 0 ? 2.5 : 2.0) * std::sin(2 * kPi * ph));
+      p.o(rig.head, 0, 0.25 * BOB[k] * std::cos(4 * kPi * (ph - 0.12 - beta / 2)) * rig.L, 0);
+      p.r(rig.head, -LEAN[k] * 0.75 - 1.5 * step, -0.7 * TW[k] * c2, -(k == 0 ? 2.0 : 1.5) * std::sin(2 * kPi * ph));
+      for (int i = 0; i < 2; i++) {
+        const double sg = i == 0 ? 1 : -1;
+        const double q = ph + (i == 0 ? 0.5 : 0.0);             // brazo contrario a la pierna adelantada
+        const double w = i == 1 ? 0.72 : 1.0;                    // la mano armada balancea algo menos
+        const double fwd = w * A[k] * std::cos(2 * kPi * (q - 0.03)) + (k ? 6 : 2);
+        const double bend = BEND0[k] + BEND1[k] * (0.5 + 0.5 * std::cos(2 * kPi * (q - 0.10))) + (i == 1 && k == 0 ? 6 : 0);
+        p.r(rig.arm[i], -fwd, -sg * (k ? 6 : 2), sg * ABD[k]);
+        p.r(rig.fore[i], -bend);
+      }
+      const double flap = std::cos(4 * kPi * (ph - beta / 2 - 0.10)), flap2 = std::cos(4 * kPi * (ph - beta / 2 - 0.24));
+      static const double CB[3] = {7, 17, 34}, CA[3] = {5, 6, 8}, C2B[3] = {0, -8, -6}, C2A[3] = {9, 13, 15};
+      if (rig.cape >= 0) p.r(rig.cape, CB[k] + CA[k] * flap, 0, 3.5 * std::cos(2 * kPi * (ph - 0.15)));
+      if (rig.cape2 >= 0) p.r(rig.cape2, C2B[k] + C2A[k] * flap2, 0, 5.0 * std::cos(2 * kPi * (ph - 0.30)));
+      if (rig.tail >= 0) p.r(rig.tail, CB[k] * 0.7 + 10 * flap2, 0, 6 * std::cos(2 * kPi * (ph - 0.25)));
+      const double ip = lg ? (k == 2 ? 55 : (k == 1 ? 32 : 6)) : (k == 2 ? 108 : (k == 1 ? 122 : 142));
+      rig.hold(p, ip + (k ? 7.0 : 6.0) * std::sin(2 * kPi * (ph - 0.12)), -20, 0, 0, 52);
       return p;
     };
   }
   const Vec R = with(ready(), {{IP, lg ? 6.0 : 40.0}});
   const double carry = lg ? 6.0 : 40.0;
+
+  // ---- reposo: respiración de 1 px con cabeza, brazos y capa a destiempo, pies quietos
+  for (Clip& c : out) {
+    if (c.name != "idle") continue;
+    const Clip b = make_clip(rig, "idle", 8, 6, true, [R](double u) {
+      Vec v = R;
+      auto br = [u](double lag) { return 0.5 - 0.5 * std::cos(2 * kPi * (u - lag)); };
+      v[HY] += -0.035 * (1.0 - br(0.0));
+      v[SQ] = 0.060 * br(0.10);
+      v[CP] += -3.0 * br(0.05); v[HP] += 2.0 * br(0.22);
+      v[HX] = 0.022 * wave(u); v[PR] += -1.2 * wave(u); v[CR] += 1.2 * wave(u);
+      v[ASA] += 4 * br(0.15); v[BSA] += 4 * br(0.15); v[AEL] += 6 * br(0.25); v[BEL] += 6 * br(0.25);
+      v[IP] += 4 * br(0.3);
+      v[CAPE] += 5 * br(0.3); v[CAPE2] += 5 * br(0.45); v[TAIL] += 5 * br(0.35);
+      return v;
+    });
+    c.frames = b.frames; c.fps = b.fps; c.fn = b.fn;
+  }
 
   // ---- reposo alternativo: mira a los lados y cambia el peso
   out.push_back(keyed(rig, "idle_alt", 12, 7, true, {
@@ -238,24 +285,24 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
       {1.00, R, BACK}}));
 
   // ---- salto en cuatro partes (el juego mueve el cuerpo en vertical)
-  const Vec crouched = with(R, {{HY, -0.30}, {CP, 28}, {ASP, -40}, {BSP, -40}, {AEL, 35}, {BEL, 35}, {HP, -10}, {SQ, -0.06}, {IP, carry + 40}, {CAPE, 4}});
-  const Vec takeoff = with(R, {{HY, 0.0}, {CP, -4}, {ASP, 105}, {BSP, 95}, {AEL, 25}, {BEL, 30}, {ASA, 14}, {BSA, 14}, {LA, 30}, {RA, 30}, {SQ, 0.08}, {CAPE, 0}, {TAIL, -8}, {IP, carry - 20}});
-  const Vec rising = with(takeoff, {{LAIR, 1}, {RAIR, 1}, {LTP, 70}, {LKN, 100}, {RTP, 5}, {RKN, 45}, {HY, 0.04}, {ASP, 125}, {BSP, 75}, {CP, 4}, {SQ, 0.04}, {CAPE, 10}, {TAIL, 12}});
-  const Vec apex = with(rising, {{LTP, 58}, {LKN, 85}, {RTP, 30}, {RKN, 70}, {ASP, 70}, {BSP, 55}, {ASA, 38}, {BSA, 34}, {SQ, 0}, {CAPE, 28}, {TAIL, 20}});
-  const Vec falling = with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 28}, {LKN, 45}, {RTP, 2}, {RKN, 22}, {HY, 0.02}, {CP, 8}, {HP, 8}, {ASP, 40}, {BSP, 35}, {ASA, 72}, {BSA, 66}, {AEL, 30}, {BEL, 30}, {CAPE, 68}, {TAIL, 48}, {SQ, 0.05}, {IP, carry + 15}, {SY2, 75}});
+  const Vec crouched = with(R, {{HY, -0.38}, {CP, 36}, {ASP, -52}, {BSP, -48}, {AEL, 35}, {BEL, 35}, {HP, -10}, {SQ, -0.11}, {IP, carry + 40}, {CAPE, 4}, {TAIL, 10}});
+  const Vec takeoff = with(R, {{HY, 0.0}, {CP, -4}, {ASP, 105}, {BSP, 95}, {AEL, 25}, {BEL, 30}, {ASA, 14}, {BSA, 14}, {LA, 30}, {RA, 30}, {SQ, 0.13}, {CAPE, -4}, {CAPE2, -8}, {TAIL, -14}, {HP, -12}, {IP, carry - 20}});
+  const Vec rising = with(takeoff, {{LAIR, 1}, {RAIR, 1}, {LTP, 70}, {LKN, 100}, {RTP, 5}, {RKN, 45}, {HY, 0.04}, {ASP, 125}, {BSP, 75}, {CP, 4}, {SQ, 0.08}, {CAPE, 16}, {CAPE2, -14}, {TAIL, 12}});
+  const Vec apex = with(rising, {{LTP, 82}, {LKN, 115}, {RTP, 42}, {RKN, 100}, {ASP, 70}, {BSP, 55}, {ASA, 38}, {BSA, 34}, {SQ, -0.02}, {CAPE, 34}, {CAPE2, 14}, {TAIL, 20}});
+  const Vec falling = with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 28}, {LKN, 45}, {RTP, 2}, {RKN, 22}, {HY, 0.02}, {CP, 8}, {HP, 8}, {ASP, 40}, {BSP, 35}, {ASA, 72}, {BSA, 66}, {AEL, 30}, {BEL, 30}, {CAPE, 42}, {CAPE2, 16}, {TAIL, 48}, {SQ, 0.05}, {IP, carry + 15}, {SY2, 75}});
   out.push_back(keyed(rig, "jump_start", 3, 14, false, {{0, with(R, {{HY, -0.14}, {CP, 14}, {ASP, -15}, {BSP, -15}}), LIN}, {0.5, crouched, OUT}, {1, takeoff, IN}}));
   out.push_back(keyed(rig, "jump_air", 3, 10, false, {{0, takeoff, LIN}, {0.5, rising, OUT}, {1, apex, SMOOTH}}));
   out.push_back(make_clip(rig, "fall", 4, 10, true, [falling](double u) {
     Vec v = falling;
-    v[CAPE] += 9 * wave(2 * u); v[TAIL] += 8 * wave(2 * u - 0.2);
+    v[CAPE] += 9 * wave(2 * u); v[CAPE2] += 16 * wave(2 * u - 0.2); v[TAIL] += 8 * wave(2 * u - 0.2);
     v[ASA] += 7 * wave(u); v[BSA] += 7 * wave(u + 0.25);
     v[LKN] += 8 * wave(u); v[RKN] -= 8 * wave(u);
     return v;
   }));
   out.push_back(keyed(rig, "land", 5, 14, false, {
-      {0.00, with(R, {{HY, -0.10}, {CP, 8}, {ASA, 50}, {BSA, 46}, {CAPE, 55}, {TAIL, 30}}), LIN},
-      {0.25, with(crouched, {{HY, -0.38}, {CP, 36}, {ASP, 25}, {BSP, 20}, {ASA, 30}, {BSA, 26}, {SQ, -0.09}, {CAPE, 40}, {TAIL, -14}, {LZ, 0.08}, {RZ, -0.08}}), OUT},
-      {0.50, with(crouched, {{HY, -0.28}, {CP, 24}, {ASP, 8}, {BSP, 8}, {CAPE, 14}, {TAIL, -6}, {LZ, 0.08}, {RZ, -0.08}}), SMOOTH},
+      {0.00, with(R, {{HY, -0.10}, {CP, 8}, {ASA, 50}, {BSA, 46}, {CAPE, 30}, {TAIL, 30}}), LIN},
+      {0.25, with(crouched, {{HY, -0.48}, {CP, 42}, {HP, 6}, {ASP, 34}, {BSP, 28}, {ASA, 44}, {BSA, 40}, {SQ, -0.15}, {CAPE, 24}, {CAPE2, 18}, {TAIL, -14}, {LZ, 0.08}, {RZ, -0.08}}), OUT},
+      {0.50, with(crouched, {{HY, -0.30}, {CP, 24}, {ASP, 8}, {BSP, 8}, {SQ, -0.05}, {CAPE, 14}, {CAPE2, -10}, {TAIL, -6}, {LZ, 0.08}, {RZ, -0.08}}), SMOOTH},
       {1.00, R, BACK}}));
 
   // ---- agachado
@@ -275,16 +322,16 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
   }));
 
   // ---- voltereta: se lanza, se hace un ovillo, gira y sale de pie
-  const Vec tuck = with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 108}, {LKN, 128}, {RTP, 96}, {RKN, 120}, {CP, 48}, {HP, 34}, {ASP, 62}, {BSP, 46}, {AEL, 92}, {BEL, 88}, {GND, 1}, {IP, 120}, {SY2, 40}, {CAPE, 14}});
+  const Vec tuck = with(R, {{LAIR, 1}, {RAIR, 1}, {LTP, 122}, {LKN, 142}, {RTP, 112}, {RKN, 136}, {CP, 58}, {HP, 46}, {ASP, 68}, {BSP, 56}, {AEL, 108}, {BEL, 104}, {ASA, -4}, {BSA, -4}, {GND, 1}, {IP, 168}, {SY2, 30}, {CAPE, -4}, {CAPE2, -46}, {SQ, -0.10}});
   out.push_back(keyed(rig, "roll", 10, 18, false, {
-      {0.00, with(low, {{CP, 34}, {ASP, 30}, {BSP, 30}, {CAPE, 20}}), LIN},
-      {0.11, with(low, {{HY, -0.36}, {PP, 38}, {CP, 42}, {HP, 20}, {ASP, 105}, {BSP, 92}, {AEL, 20}, {BEL, 25}, {CAPE, 40}, {GND, 0.7}, {LZ, 0.0}, {RZ, -0.28}}), IN},
-      {0.24, with(tuck, {{PP, 100}, {CAPE, 22}, {TAIL, 30}}), LIN},
-      {0.38, with(tuck, {{PP, 165}, {CAPE, 12}}), LIN},
-      {0.52, with(tuck, {{PP, 230}, {CAPE, 8}, {TAIL, -20}}), LIN},
-      {0.66, with(tuck, {{PP, 300}, {CAPE, 10}}), LIN},
-      {0.78, with(low, {{PP, 360}, {HY, -0.40}, {CP, 38}, {ASP, 40}, {BSP, 30}, {CAPE, 55}, {TAIL, 25}, {GND, 0}, {LZ, 0.22}}), OUT},
-      {0.90, with(low, {{PP, 360}, {HY, -0.22}, {CP, 20}, {CAPE, 30}}), SMOOTH},
+      {0.00, with(low, {{HY, -0.42}, {CP, 36}, {ASP, -30}, {BSP, -20}, {CAPE, 18}, {SQ, -0.08}}), LIN},
+      {0.11, with(low, {{HY, -0.28}, {PP, 46}, {CP, 40}, {HP, 24}, {ASP, 125}, {BSP, 108}, {AEL, 14}, {BEL, 20}, {CAPE, 30}, {CAPE2, 24}, {GND, 0.6}, {LZ, -0.10}, {RZ, -0.34}, {SQ, 0.08}}), IN},
+      {0.24, with(tuck, {{PP, 105}, {CAPE, 4}, {CAPE2, -30}, {TAIL, 30}}), LIN},
+      {0.38, with(tuck, {{PP, 172}}), LIN},
+      {0.52, with(tuck, {{PP, 236}, {TAIL, -20}}), LIN},
+      {0.66, with(tuck, {{PP, 300}, {CAPE, 2}, {CAPE2, -34}}), LIN},
+      {0.78, with(low, {{PP, 360}, {HY, -0.46}, {CP, 40}, {ASP, 48}, {BSP, 30}, {ASA, 34}, {CAPE, 46}, {CAPE2, 34}, {TAIL, 28}, {GND, 0}, {LZ, 0.26}, {SQ, -0.10}}), OUT},
+      {0.90, with(low, {{PP, 360}, {HY, -0.22}, {CP, 20}, {CAPE, 30}, {CAPE2, -12}}), SMOOTH},
       {1.00, with(R, {{PP, 360}}), BACK}}));
   out.back().root_motion.clear();
   for (int f = 0; f < 10; f++) out.back().root_motion.push_back({0.0, py_round_digits(2.2 * curve(SMOOTH, f / 9.0), 3)});
@@ -342,31 +389,37 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
 
   // ---- espada: combo de dos tajos y golpe pesado
   const Vec guard = with(R, {{HY, -0.10}, {LZ, 0.24}, {RZ, -0.22}, {CP, 8}, {CY, -8}, {BSP, 34}, {BEL, 55}, {BSA, 14}, {ASP, 24}, {AEL, 55}, {ASA, 16}, {IP, 40}, {SY2, 40}});
-  const Vec wind1 = with(guard, {{CY, -42}, {CP, -4}, {BSP, 100}, {BSA, 62}, {BSY, -20}, {BEL, 80}, {IP, -28}, {IY, -55}, {ASP, 55}, {AEL, 40}, {HZ, -0.06}, {CAPE, -4}});
-  const Vec strike1 = with(guard, {{CY, 36}, {CP, 20}, {HY, -0.18}, {HZ, 0.08}, {LZ, 0.34}, {BSP, 66}, {BSA, 4}, {BSY, 42}, {BEL, 10}, {IP, 98}, {IY, 30}, {ASP, -30}, {ASA, 30}, {CAPE, 30}, {TAIL, 24}});
-  const Vec follow1 = with(strike1, {{CY, 42}, {BSP, 36}, {BSY, 52}, {BEL, 24}, {IP, 126}, {IY, 46}, {CAPE, 22}, {TAIL, -10}});
-  out.push_back(keyed(rig, "attack_slash1", 7, 16, false, {
-      {0.000, guard, LIN}, {0.167, with(wind1, {{BSP, 80}, {IP, -5}}), SMOOTH}, {0.333, wind1, OUT}, {0.500, strike1, IN},
-      {0.667, follow1, OUT}, {0.833, with(follow1, {{CAPE, 6}, {TAIL, 6}, {CY, 40}}), SMOOTH}, {1.000, guard, SMOOTH}}));
-  out.back().smear = {3, 4};
-  out.back().events.push_back({3, "hit", ""});
-  const Vec wind2 = with(guard, {{CY, 44}, {BSP, 58}, {BSY, 66}, {BEL, 70}, {IP, 70}, {IY, 105}, {CAPE, 10}});
-  const Vec strike2 = with(guard, {{CY, -34}, {CP, 14}, {HY, -0.16}, {HZ, 0.08}, {LZ, 0.32}, {BSP, 84}, {BSA, 46}, {BSY, -12}, {BEL, 6}, {IP, 92}, {IY, -48}, {ASP, 40}, {AEL, 30}, {CAPE, 28}, {TAIL, -20}});
-  const Vec follow2 = with(strike2, {{CY, -46}, {BSP, 70}, {BSA, 70}, {BEL, 30}, {IP, 70}, {IY, -105}, {TAIL, 12}});
-  out.push_back(keyed(rig, "attack_slash2", 7, 16, false, {
-      {0.000, follow1, LIN}, {0.167, with(wind2, {{BSP, 40}, {IP, 115}}), SMOOTH}, {0.333, wind2, OUT}, {0.500, strike2, IN},
-      {0.667, follow2, OUT}, {0.833, with(follow2, {{CAPE, 6}, {CY, -36}}), SMOOTH}, {1.000, guard, SMOOTH}}));
-  out.back().smear = {3, 4};
-  out.back().events.push_back({3, "hit", ""});
-  const Vec over = with(guard, {{CP, -18}, {HY, -0.04}, {BSP, 162}, {ASP, 150}, {BSA, 6}, {ASA, -2}, {ASY, 22}, {BSY, 8}, {BEL, 42}, {AEL, 52}, {IP, -55}, {HP, -8}, {CY, -6}, {CAPE, -6}, {SQ, 0.07}});
-  const Vec smash = with(guard, {{CP, 40}, {HY, -0.32}, {HZ, 0.10}, {LZ, 0.36}, {BSP, 56}, {ASP, 52}, {BSY, 22}, {ASY, 30}, {ASA, 0}, {BSA, 0}, {BEL, 14}, {AEL, 30}, {IP, 122}, {HP, 4}, {CY, 4}, {CAPE, 42}, {TAIL, 34}, {SQ, -0.08}});
-  out.push_back(keyed(rig, "attack_heavy", 10, 14, false, {
-      {0.000, guard, LIN}, {0.110, with(guard, {{HY, -0.22}, {CP, 22}, {BSP, 30}, {ASP, 30}, {BSY, 25}, {ASY, 25}}), SMOOTH},
-      {0.333, over, SMOOTH}, {0.444, with(over, {{BSP, 170}, {IP, -72}, {CP, -22}}), OUT}, {0.556, smash, IN},
-      {0.667, with(smash, {{HY, -0.34}, {IP, 126}, {CAPE, 18}, {TAIL, -16}}), OUT}, {0.778, with(smash, {{CAPE, 4}, {TAIL, 6}, {SQ, 0}}), LIN},
-      {1.000, guard, SMOOTH}}));
-  out.back().smear = {5};
-  out.back().events.push_back({5, "hit", ""});
+  const Vec coil = with(guard, {{HY, -0.17}, {CY, -22}, {CP, 16}, {BSP, 16}, {BSA, 30}, {BEL, 75}, {IP, 70}, {IY, -60}, {HZ, -0.03}});
+  const Vec wind1 = with(guard, {{CY, -50}, {CP, -8}, {HY, -0.08}, {BSP, 112}, {BSA, 74}, {BSY, -24}, {BEL, 62}, {IP, -6}, {IY, -78}, {ASP, 66}, {AEL, 36}, {ASA, 8}, {HZ, -0.10}, {LZ, 0.18}, {CAPE, -4}, {CAPE2, -8}});
+  const Vec strike1 = with(guard, {{CY, 42}, {CP, 28}, {HY, -0.26}, {HZ, 0.16}, {LZ, 0.46}, {RZ, -0.30}, {BSP, 72}, {BSA, 6}, {BSY, 38}, {BEL, 4}, {IP, 96}, {IY, 22}, {ASP, -44}, {ASA, 44}, {AEL, 25}, {CAPE, 38}, {CAPE2, -16}, {TAIL, 28}});
+  const Vec follow1 = with(strike1, {{CY, 52}, {BSP, 34}, {BSY, 56}, {BEL, 20}, {IP, 132}, {IY, 62}, {CAPE, 30}, {CAPE2, 30}, {TAIL, -12}});
+  out.push_back(keyed(rig, "attack_slash1", 9, 18, false, {
+      {0.000, guard, LIN}, {0.125, coil, SMOOTH}, {0.250, with(wind1, {{BSP, 100}, {IP, 10}}), OUT}, {0.375, wind1, OUT},
+      {0.500, strike1, IN}, {0.625, with(strike1, {{CY, 46}, {IY, 34}, {IP, 104}, {CAPE2, 4}}), OUT},
+      {0.750, follow1, OUT}, {0.875, with(follow1, {{CY, 30}, {HY, -0.18}, {BSP, 34}, {CAPE, 8}, {CAPE2, 8}, {TAIL, 6}}), SMOOTH}, {1.000, guard, SMOOTH}}));
+  out.back().smear = {4};
+  out.back().events.push_back({4, "hit", ""});
+  const Vec wind2 = with(guard, {{CY, 54}, {CP, 6}, {HY, -0.14}, {BSP, 66}, {BSY, 72}, {BEL, 82}, {IP, 64}, {IY, 118}, {ASP, -10}, {ASA, 34}, {CAPE, 8}});
+  const Vec strike2 = with(guard, {{CY, -40}, {CP, 20}, {HY, -0.24}, {HZ, 0.14}, {LZ, 0.44}, {RZ, -0.28}, {BSP, 88}, {BSA, 56}, {BSY, -16}, {BEL, 2}, {IP, 90}, {IY, -54}, {ASP, 46}, {AEL, 30}, {ASA, 34}, {CAPE, 36}, {CAPE2, -14}, {TAIL, -24}});
+  const Vec follow2 = with(strike2, {{CY, -54}, {BSP, 66}, {BSA, 80}, {BEL, 34}, {IP, 56}, {IY, -122}, {CAPE2, 30}, {TAIL, 14}});
+  out.push_back(keyed(rig, "attack_slash2", 9, 18, false, {
+      {0.000, follow1, LIN}, {0.125, with(wind2, {{BSP, 36}, {IP, 118}, {CY, 30}}), SMOOTH}, {0.250, with(wind2, {{CY, 46}}), OUT}, {0.375, wind2, OUT},
+      {0.500, strike2, IN}, {0.625, with(strike2, {{CY, -44}, {IY, -68}, {CAPE2, 4}}), OUT},
+      {0.750, follow2, OUT}, {0.875, with(follow2, {{CY, -30}, {HY, -0.17}, {CAPE, 8}, {CAPE2, 6}}), SMOOTH}, {1.000, guard, SMOOTH}}));
+  out.back().smear = {4};
+  out.back().events.push_back({4, "hit", ""});
+  const Vec over = with(guard, {{CP, -20}, {HY, -0.02}, {HZ, -0.06}, {BSP, 164}, {ASP, 152}, {BSA, 10}, {ASA, 2}, {ASY, 20}, {BSY, 6}, {BEL, 36}, {AEL, 46}, {IP, -28}, {HP, -10}, {CY, -6}, {CAPE, -6}, {CAPE2, -10}, {SQ, 0.11}});
+  const Vec smash = with(guard, {{CP, 48}, {HY, -0.42}, {HZ, 0.16}, {LZ, 0.48}, {RZ, -0.30}, {BSP, 54}, {ASP, 50}, {BSY, 22}, {ASY, 30}, {ASA, 0}, {BSA, 0}, {BEL, 8}, {AEL, 24}, {IP, 120}, {IY, -58}, {HP, 8}, {CY, 6}, {CAPE, 28}, {CAPE2, -6}, {TAIL, 36}, {SQ, -0.13}});
+  out.push_back(keyed(rig, "attack_heavy", 12, 15, false, {
+      {0.000, guard, LIN}, {0.091, with(guard, {{HY, -0.28}, {CP, 30}, {BSP, 16}, {ASP, 20}, {BSY, 25}, {ASY, 25}, {SQ, -0.08}, {IP, 110}}), SMOOTH},
+      {0.182, with(guard, {{HY, -0.14}, {CP, 0}, {BSP, 100}, {ASP, 92}, {BEL, 60}, {AEL, 66}, {IP, 20}}), IN},
+      {0.273, over, OUT}, {0.364, with(over, {{BSP, 170}, {IP, -52}, {CP, -26}}), OUT}, {0.455, with(over, {{BSP, 172}, {IP, -60}, {CP, -27}, {HY, -0.04}}), LIN},
+      {0.545, smash, IN}, {0.636, with(smash, {{HY, -0.46}, {CP, 52}, {IP, 128}, {CAPE, 16}, {CAPE2, 30}, {TAIL, -18}}), OUT},
+      {0.727, with(smash, {{HY, -0.43}, {IP, 126}, {CAPE, 8}, {CAPE2, 14}, {TAIL, 6}, {SQ, -0.08}}), LIN},
+      {0.818, with(smash, {{HY, -0.34}, {CP, 34}, {CAPE, 6}, {SQ, -0.03}}), SMOOTH},
+      {0.909, with(guard, {{HY, -0.16}, {CP, 18}, {BSP, 40}, {IP, 78}}), SMOOTH}, {1.000, guard, SMOOTH}}));
+  out.back().smear = {6};
+  out.back().events.push_back({6, "hit", ""});
 
   // ---- bloqueo con escudo
   const Vec shield = with(guard, {{HY, -0.18}, {CP, 16}, {CY, -14}, {HP, -4}, {ASP, 62}, {ASA, 2}, {ASY, 30}, {AEL, 72}, {SP2, 2}, {SY2, -6}, {BSP, -8}, {BSA, 22}, {BEL, 70}, {IP, lg ? 30.0 : 105.0}, {LZ, 0.24}, {RZ, -0.24}});
@@ -385,22 +438,30 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
 
   // ---- herramientas: pico (de arriba abajo), hacha (lateral), genérica
   const Vec stance = with(R, {{HY, -0.12}, {LZ, 0.22}, {RZ, -0.18}, {CP, 10}});
-  const Vec pick_up_ = with(stance, {{CP, -12}, {HY, -0.04}, {BSP, 148}, {ASP, 138}, {BSY, 8}, {ASY, 24}, {BEL, 48}, {AEL, 55}, {IP, -42}, {HP, -6}, {SQ, 0.06}, {CAPE, -4}});
-  const Vec pick_dn = with(stance, {{CP, 36}, {HY, -0.26}, {BSP, 58}, {ASP, 52}, {BSY, 18}, {ASY, 34}, {BEL, 18}, {AEL, 34}, {IP, 128}, {HP, 2}, {SQ, -0.06}, {CAPE, 24}, {TAIL, 22}});
-  out.push_back(keyed(rig, "use_pickaxe", 8, 11, true, {
-      {0.000, with(stance, {{CP, 16}, {BSP, 68}, {ASP, 60}, {BEL, 40}, {AEL, 52}, {BSY, 16}, {ASY, 30}, {IP, 78}}), LIN},
-      {0.250, with(pick_up_, {{BSP, 115}, {ASP, 108}, {IP, 2}}), IN}, {0.375, pick_up_, OUT}, {0.500, with(pick_up_, {{IP, -55}, {BSP, 154}}), SMOOTH},
-      {0.625, pick_dn, IN}, {0.750, with(pick_dn, {{IP, 116}, {CP, 30}, {HY, -0.21}, {TAIL, -10}}), OUT},
-      {1.000, with(stance, {{CP, 16}, {BSP, 68}, {ASP, 60}, {BEL, 40}, {AEL, 52}, {BSY, 16}, {ASY, 30}, {IP, 78}}), SMOOTH}}));
+  const Vec pick_up_ = with(stance, {{CP, -16}, {HY, -0.02}, {HZ, -0.05}, {BSP, 150}, {ASP, 140}, {BSY, 6}, {ASY, 24}, {BSA, 16}, {BEL, 46}, {AEL, 55}, {IP, -22}, {HP, -8}, {SQ, 0.09}, {CAPE, -4}, {CAPE2, -10}});
+  const Vec pick_dn = with(stance, {{CP, 44}, {HY, -0.36}, {HZ, 0.10}, {LZ, 0.32}, {BSP, 52}, {ASP, 46}, {BSY, 18}, {ASY, 34}, {BEL, 12}, {AEL, 28}, {IP, 132}, {HP, 6}, {SQ, -0.10}, {CAPE, 34}, {CAPE2, -8}, {TAIL, 24}});
+  const Vec pick_mid = with(stance, {{CP, 12}, {BSP, 76}, {ASP, 68}, {BEL, 46}, {AEL, 56}, {BSY, 14}, {ASY, 30}, {IP, 64}});
+  out.push_back(keyed(rig, "use_pickaxe", 10, 13, true, {
+      {0.000, pick_mid, LIN},
+      {0.111, with(pick_up_, {{BSP, 108}, {ASP, 100}, {IP, 22}, {CP, 0}}), IN}, {0.222, pick_up_, OUT},
+      {0.333, with(pick_up_, {{IP, -44}, {BSP, 158}, {CP, -20}}), OUT}, {0.444, with(pick_up_, {{IP, -48}, {BSP, 160}, {CP, -20}, {HY, -0.04}}), LIN},
+      {0.556, pick_dn, IN}, {0.667, with(pick_dn, {{IP, 118}, {CP, 36}, {HY, -0.30}, {CAPE, 16}, {CAPE2, 30}, {TAIL, -12}}), OUT},
+      {0.778, with(pick_dn, {{IP, 128}, {HY, -0.33}, {CAPE, 6}, {CAPE2, 10}, {SQ, -0.06}}), SMOOTH},
+      {0.889, with(pick_mid, {{CP, 28}, {HY, -0.22}, {IP, 108}, {BSP, 60}}), SMOOTH},
+      {1.000, pick_mid, SMOOTH}}));
   out.back().events.push_back({5, "hit", ""});
-  const Vec chop_w = with(stance, {{CY, -46}, {CP, 4}, {BSP, 76}, {BSA, 54}, {BSY, -18}, {BEL, 62}, {ASP, 70}, {ASY, 46}, {AEL, 58}, {IP, 34}, {IY, -86}, {CAPE, -4}, {HZ, -0.05}});
-  const Vec chop_s = with(stance, {{CY, 34}, {CP, 20}, {HY, -0.18}, {HZ, 0.08}, {BSP, 68}, {BSA, 2}, {BSY, 36}, {BEL, 12}, {ASP, 48}, {ASY, 8}, {AEL, 26}, {IP, 96}, {IY, 26}, {CAPE, 24}, {TAIL, 24}});
-  out.push_back(keyed(rig, "use_axe", 8, 11, true, {
-      {0.000, with(chop_w, {{CY, -18}, {IY, -40}, {BSP, 56}}), LIN}, {0.250, chop_w, OUT}, {0.375, with(chop_w, {{CY, -52}, {IY, -98}}), SMOOTH},
-      {0.500, chop_s, IN}, {0.625, with(chop_s, {{CY, 38}, {IY, 30}, {TAIL, -12}}), OUT}, {0.750, with(chop_s, {{CY, 28}, {CAPE, 4}}), SMOOTH},
-      {1.000, with(chop_w, {{CY, -18}, {IY, -40}, {BSP, 56}}), SMOOTH}}));
-  out.back().smear = {4};
-  out.back().events.push_back({4, "hit", ""});
+  const Vec chop_w = with(stance, {{CY, -50}, {CP, -2}, {HY, -0.08}, {BSP, 86}, {BSA, 68}, {BSY, -20}, {BEL, 54}, {ASP, 76}, {ASY, 46}, {AEL, 52}, {IP, 24}, {IY, -88}, {CAPE, -4}, {HZ, -0.08}, {SQ, 0.04}});
+  const Vec chop_s = with(stance, {{CY, 40}, {CP, 28}, {HY, -0.26}, {HZ, 0.12}, {LZ, 0.36}, {BSP, 66}, {BSA, 0}, {BSY, 38}, {BEL, 6}, {ASP, 44}, {ASY, 6}, {AEL, 20}, {IP, 96}, {IY, 24}, {CAPE, 32}, {CAPE2, -12}, {TAIL, 28}, {SQ, -0.06}});
+  const Vec chop_m = with(chop_w, {{CY, -14}, {IY, -30}, {BSP, 52}, {BSA, 30}, {IP, 60}, {HY, -0.14}, {CP, 10}});
+  out.push_back(keyed(rig, "use_axe", 10, 13, true, {
+      {0.000, chop_m, LIN}, {0.111, with(chop_w, {{CY, -36}, {BSP, 70}}), SMOOTH}, {0.222, chop_w, OUT},
+      {0.333, with(chop_w, {{CY, -58}, {IY, -104}, {CP, -6}}), OUT}, {0.444, with(chop_w, {{CY, -60}, {IY, -108}, {CP, -6}, {HY, -0.11}}), LIN},
+      {0.556, chop_s, IN}, {0.667, with(chop_s, {{CY, 46}, {IY, 38}, {CAPE, 14}, {CAPE2, 28}, {TAIL, -14}}), OUT},
+      {0.778, with(chop_s, {{CY, 40}, {IY, 30}, {CAPE, 6}, {CAPE2, 8}}), SMOOTH},
+      {0.889, with(chop_s, {{CY, 14}, {HY, -0.18}, {CP, 16}, {IP, 80}, {IY, -6}}), SMOOTH},
+      {1.000, chop_m, SMOOTH}}));
+  out.back().smear = {5};
+  out.back().events.push_back({5, "hit", ""});
   const Vec tool_up = with(stance, {{BSP, 82}, {BEL, 88}, {BSA, 12}, {IP, -18}, {CY, -10}, {CP, 6}, {ASP, 30}, {AEL, 50}});
   const Vec tool_dn = with(stance, {{BSP, 46}, {BEL, 26}, {IP, 108}, {CY, 10}, {CP, 24}, {HY, -0.17}, {ASP, 24}, {AEL, 55}, {TAIL, 12}});
   out.push_back(keyed(rig, "use_tool", 8, 10, true, {

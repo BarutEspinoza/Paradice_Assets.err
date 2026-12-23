@@ -751,47 +751,58 @@ void add_main_item(Builder& B, const std::string& id, const std::string& tier) {
   B.mats.set("eq_metal", persona_material_ramp(tier));
   B.mats.set("eq_wood", persona_material_ramp("wood"));
   B.mat("eq_grip", "c_leather");
-  auto handle = [&](double y0, double y1) { B.taper("eq_handle", hb, 0, y0, 0, 0, y1, 0, 0.028, 0.028, "eq_wood"); };
+  B.mat("eq_guard", "gold");
+  auto handle = [&](double y0, double y1) { B.taper("eq_handle", hb, 0, y0, 0, 0, y1, 0, 0.036, 0.036, "eq_wood"); };
+  // tamaños pensados para 24 px/m: mango de 2 px, hoja de 3 px con nervio claro, cabezas de 4-6 px
+  auto shine = [&](double y0, double y1, int n, double z) {
+    for (int i = 0; i < n; i++) B.det(hb, 0, y0 + (y1 - y0) * i / std::max(1, n - 1), z, 0, 0, 0, {"eq_metal"}, {{0, 0, 2}});
+  };
   if (id == "sword") {
-    B.taper("eq_grip", hb, 0, -0.09, 0, 0, 0.07, 0, 0.028, 0.028, "eq_grip");
-    B.ell("eq_pommel", hb, 0, -0.11, 0, 0.036, 0.036, 0.036, "eq_metal");
-    B.box("eq_guard", hb, 0, 0.09, 0, 0.032, 0.026, 0.105, 0.010, "eq_metal");
-    B.box("eq_blade", hb, 0, 0.38, 0, 0.024, 0.27, 0.046, 0.010, "eq_metal");
-    B.taper("eq_tip", hb, 0, 0.64, 0, 0, 0.77, 0, 0.040, 0.004, "eq_metal");
+    B.taper("eq_grip", hb, 0, -0.10, 0, 0, 0.08, 0, 0.034, 0.034, "eq_grip");
+    B.ell("eq_pommel", hb, 0, -0.13, 0, 0.050, 0.050, 0.050, "eq_guard");
+    B.box("eq_cross", hb, 0, 0.10, 0, 0.060, 0.032, 0.140, 0.012, "eq_guard");
+    B.box("eq_blade", hb, 0, 0.41, 0, 0.038, 0.29, 0.056, 0.012, "eq_metal");
+    B.taper("eq_tip", hb, 0, 0.69, 0, 0, 0.84, 0, 0.052, 0.008, "eq_metal");
+    shine(0.20, 0.76, 9, 0.0);
   } else if (id == "pickaxe") {
-    handle(-0.14, 0.50);
-    B.taper("eq_pick", hb, 0, 0.53, 0, 0, 0.47, 0.25, 0.048, 0.014, "eq_metal");
-    B.taper("eq_pick", hb, 0, 0.53, 0, 0, 0.47, -0.22, 0.048, 0.014, "eq_metal");
-    B.ell("eq_eye", hb, 0, 0.53, 0, 0.042, 0.055, 0.055, "eq_metal");
+    handle(-0.14, 0.52);
+    B.taper("eq_pick", hb, 0, 0.56, 0, 0, 0.46, 0.30, 0.068, 0.022, "eq_metal");
+    B.taper("eq_pick", hb, 0, 0.56, 0, 0, 0.46, -0.26, 0.068, 0.022, "eq_metal");
+    B.ell("eq_eye", hb, 0, 0.56, 0, 0.066, 0.076, 0.076, "eq_metal");
+    shine(0.56, 0.62, 3, 0.02);
   } else if (id == "axe") {
-    handle(-0.14, 0.50);
-    B.box("eq_axe", hb, 0, 0.42, 0.075, 0.025, 0.070, 0.070, 0.012, "eq_metal");
-    B.box("eq_axe_edge", hb, 0, 0.42, 0.155, 0.022, 0.115, 0.028, 0.018, "eq_metal");
-    B.ell("eq_axe_back", hb, 0, 0.42, -0.04, 0.032, 0.045, 0.045, "eq_metal");
+    handle(-0.14, 0.54);
+    B.box("eq_axe", hb, 0, 0.43, 0.085, 0.038, 0.085, 0.085, 0.014, "eq_metal");
+    B.box("eq_axe_edge", hb, 0, 0.43, 0.180, 0.034, 0.150, 0.036, 0.022, "eq_metal");
+    B.ell("eq_axe_back", hb, 0, 0.43, -0.055, 0.048, 0.060, 0.060, "eq_metal");
+    shine(0.32, 0.54, 4, 0.20);
   } else if (id == "hammer") {
-    handle(-0.12, 0.36);
-    B.box("eq_head", hb, 0, 0.40, 0, 0.062, 0.070, 0.130, 0.018, "eq_metal");
+    handle(-0.12, 0.38);
+    B.box("eq_head", hb, 0, 0.43, 0, 0.085, 0.095, 0.160, 0.022, "eq_metal");
+    shine(0.47, 0.49, 2, 0.08);
   } else if (id == "staff") {
     handle(-0.55, 0.62);
-    B.ell("eq_orb", hb, 0, 0.70, 0, 0.065, 0.072, 0.065, "eq_metal");
-    B.taper("eq_claw", hb, 0, 0.58, 0.02, 0, 0.66, 0.065, 0.026, 0.014, "eq_wood");
-    B.taper("eq_claw", hb, 0, 0.58, -0.02, 0, 0.66, -0.065, 0.026, 0.014, "eq_wood");
+    B.ell("eq_orb", hb, 0, 0.71, 0, 0.082, 0.090, 0.082, "eq_metal");
+    B.taper("eq_claw", hb, 0, 0.58, 0.02, 0, 0.66, 0.085, 0.032, 0.018, "eq_wood");
+    B.taper("eq_claw", hb, 0, 0.58, -0.02, 0, 0.66, -0.085, 0.032, 0.018, "eq_wood");
+    shine(0.73, 0.75, 1, 0.05);
   } else if (id == "torch") {
     handle(-0.12, 0.28);
     B.mat("eq_fire", "c_orange");
-    B.ell("eq_wrap", hb, 0, 0.29, 0, 0.048, 0.050, 0.048, "eq_grip");
-    B.ell("eq_fire", hb, 0, 0.39, 0, 0.066, 0.095, 0.066, "eq_fire");
-    B.taper("eq_fire_tip", hb, 0, 0.42, 0, 0, 0.55, -0.02, 0.040, 0.004, "gold");
-    B.ell("eq_fire_core", hb, 0, 0.37, 0.035, 0.032, 0.052, 0.036, "gold");
+    B.ell("eq_wrap", hb, 0, 0.29, 0, 0.055, 0.055, 0.055, "eq_grip");
+    B.ell("eq_fire", hb, 0, 0.40, 0, 0.080, 0.110, 0.080, "eq_fire");
+    B.taper("eq_fire_tip", hb, 0, 0.44, 0, 0, 0.60, -0.02, 0.050, 0.006, "gold");
+    B.ell("eq_fire_core", hb, 0, 0.38, 0.042, 0.040, 0.062, 0.044, "gold");
   } else if (id == "hoe") {
     handle(-0.45, 0.62);
-    B.taper("eq_neck", hb, 0, 0.62, 0, 0, 0.62, 0.13, 0.030, 0.028, "eq_metal");
-    B.box("eq_blade", hb, 0, 0.56, 0.14, 0.085, 0.062, 0.020, 0.008, "eq_metal");
+    B.taper("eq_neck", hb, 0, 0.62, 0, 0, 0.62, 0.15, 0.040, 0.036, "eq_metal");
+    B.box("eq_blade", hb, 0, 0.55, 0.17, 0.105, 0.082, 0.030, 0.010, "eq_metal");
   } else if (id == "spear") {
     handle(-0.55, 0.68);
-    B.taper("eq_tip", hb, 0, 0.68, 0, 0, 0.76, 0, 0.022, 0.055, "eq_metal");
-    B.taper("eq_tip2", hb, 0, 0.76, 0, 0, 0.90, 0, 0.055, 0.003, "eq_metal");
-    B.ell("eq_band", hb, 0, 0.66, 0, 0.040, 0.032, 0.040, "eq_grip");
+    B.taper("eq_tip", hb, 0, 0.68, 0, 0, 0.78, 0, 0.032, 0.072, "eq_metal");
+    B.taper("eq_tip2", hb, 0, 0.78, 0, 0, 0.96, 0, 0.072, 0.006, "eq_metal");
+    B.ell("eq_band", hb, 0, 0.66, 0, 0.050, 0.040, 0.050, "eq_grip");
+    shine(0.76, 0.90, 4, 0.0);
   }
 }
 // escudos en el espacio del hueso de la mano izquierda: +z = cara exterior
@@ -801,23 +812,33 @@ void add_off_item(Builder& B, const std::string& id, const std::string& tier, co
   B.mats.set("eq_metal2", persona_material_ramp(tier));
   B.mats.set("eq_wood2", persona_material_ramp("wood"));
   B.mat("eq_paint", paint);
+  B.mat("eq_emblem", "gold");
+  // remaches claros en el borde y brillo del emblema (anclados al escudo: no parpadean)
+  auto stud = [&](double x, double y, double z) { B.det(hb, x, y, z, 0, 0, 1, {"eq_metal2", "eq_emblem"}, {{0, 0, 2}}); };
   if (id == "shield_round") {
-    B.ell("eq_rim", hb, 0, 0.024, 0.065, 0.254, 0.254, 0.033, "eq_metal2");
-    B.ell("eq_face", hb, 0, 0.024, 0.085, 0.201, 0.201, 0.033, "eq_wood2");
-    B.ell("eq_boss", hb, 0, 0.024, 0.118, 0.073, 0.073, 0.047, "eq_metal2");
+    B.ell("eq_rim", hb, 0, 0.024, 0.065, 0.262, 0.262, 0.036, "eq_metal2");
+    B.ell("eq_face", hb, 0, 0.024, 0.090, 0.205, 0.205, 0.034, "eq_paint");
+    B.box("eq_plank", hb, 0, 0.024, 0.118, 0.036, 0.190, 0.008, 0.004, "eq_wood2");
+    B.ell("eq_boss", hb, 0, 0.024, 0.128, 0.086, 0.086, 0.052, "eq_emblem");
+    for (int i = 0; i < 4; i++) stud((i % 2 ? 1 : -1) * 0.165, 0.024 + (i / 2 ? 1 : -1) * 0.165, 0.10);
+    stud(-0.03, 0.055, 0.185);
   } else if (id == "shield_heater") {
-    B.box("eq_rim", hb, 0, 0.106, 0.065, 0.212, 0.147, 0.026, 0.021, "eq_metal2");
-    B.taper("eq_rim", hb, 0, 0, 0.059, 0, -0.289, 0.059, 0.189, 0.014, "eq_metal2");
-    B.box("eq_face", hb, 0, 0.100, 0.088, 0.165, 0.112, 0.019, 0.014, "eq_paint");
-    B.taper("eq_face", hb, 0, 0, 0.078, 0, -0.201, 0.078, 0.127, 0.007, "eq_paint");
-    B.box("eq_cross", hb, 0, 0.071, 0.111, 0.031, 0.147, 0.009, 0.005, "eq_metal2");
-    B.box("eq_cross", hb, 0, 0.106, 0.111, 0.159, 0.028, 0.009, 0.005, "eq_metal2");
+    B.box("eq_rim", hb, 0, 0.106, 0.065, 0.225, 0.157, 0.028, 0.021, "eq_metal2");
+    B.taper("eq_rim", hb, 0, 0, 0.059, 0, -0.310, 0.059, 0.205, 0.018, "eq_metal2");
+    B.box("eq_face", hb, 0, 0.100, 0.092, 0.180, 0.118, 0.019, 0.014, "eq_paint");
+    B.taper("eq_face", hb, 0, 0, 0.082, 0, -0.230, 0.082, 0.150, 0.010, "eq_paint");
+    B.box("eq_cross", hb, 0, 0.030, 0.118, 0.040, 0.170, 0.010, 0.006, "eq_emblem");
+    B.box("eq_cross", hb, 0, 0.100, 0.118, 0.140, 0.040, 0.010, 0.006, "eq_emblem");
+    for (int sg : {1, -1}) stud(sg * 0.19, 0.22, 0.10);
+    stud(0.0, 0.10, 0.135);
   } else if (id == "shield_tower") {
-    B.box("eq_rim", hb, 0, -0.024, 0.065, 0.212, 0.378, 0.028, 0.047, "eq_metal2");
-    B.box("eq_face", hb, 0, -0.024, 0.092, 0.165, 0.330, 0.019, 0.035, "eq_paint");
-    B.ell("eq_boss", hb, 0, 0, 0.118, 0.071, 0.085, 0.047, "eq_metal2");
-    B.box("eq_band", hb, 0, 0.224, 0.113, 0.165, 0.026, 0.009, 0.005, "eq_metal2");
-    B.box("eq_band", hb, 0, -0.248, 0.113, 0.165, 0.026, 0.009, 0.005, "eq_metal2");
+    B.box("eq_rim", hb, 0, -0.024, 0.065, 0.225, 0.390, 0.030, 0.047, "eq_metal2");
+    B.box("eq_face", hb, 0, -0.024, 0.096, 0.180, 0.345, 0.019, 0.035, "eq_paint");
+    B.ell("eq_boss", hb, 0, 0, 0.125, 0.090, 0.105, 0.052, "eq_emblem");
+    B.box("eq_band", hb, 0, 0.224, 0.118, 0.180, 0.032, 0.009, 0.005, "eq_metal2");
+    B.box("eq_band", hb, 0, -0.248, 0.118, 0.180, 0.032, 0.009, 0.005, "eq_metal2");
+    for (int i = 0; i < 4; i++) stud((i % 2 ? 1 : -1) * 0.16, (i / 2 ? 0.224 : -0.248), 0.135);
+    stud(-0.03, 0.04, 0.18);
   }
 }
 }  // namespace
@@ -1043,7 +1064,10 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
     B.bone("item_r", "forearm_r", 0, -FA - hand_c, 0.01);
     B.bone("item_l", "forearm_l", 0, -FA - hand_c, 0.0);
   }
-  const std::string hs_ = O.hair_style;
+  std::string hs_ = O.hair_style;
+  // casco o capucha: el pelo voluminoso no puede asomar por encima
+  const bool hair_covered = full && (O.hat == "helmet" || O.hat == "miner" || O.hat == "hood");
+  if (hair_covered && (hs_ == "curly" || hs_ == "messy" || hs_ == "mohawk" || hs_ == "bun" || hs_ == "pigtails")) hs_ = "short";
   const bool hair_tail = (hs_ == "ponytail" || hs_ == "pigtails" || hs_ == "braids");
   const double Cy = 0.32 * Hh;
   const double rx = (ch ? 0.455 : (md ? 0.445 : (0.355 + 0.06 * st) * facew)) * Hh, ry = 0.5 * Hh, rz = (rd_ ? 0.43 : 0.40 + 0.05 * st) * Hh;
@@ -1053,6 +1077,7 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
     cape_len = O.cloak == "short" ? (sy - hip_y) * 1.05 : (sy - (hip_y - L1 * 0.85));
     B.bone("cape", "spine", 0, sy - waist_y + 0.015, -(ch_hz * 0.85), 6.0, 0, 0);
   }
+  if (full) B.bone("cape2", "cape", 0, -(has_cape ? cape_len : sy - hip_y) * 0.50, -0.026);
   if (hair_tail) B.bone("hairtail", "head", 0, Cy + 0.1 * ry, -rz * 0.8, 8.0, 0, 0);
 
   // ---- piernas
@@ -1243,8 +1268,8 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
     const double cw = sh_x + 0.05;
     if (full) {   // capa con vuelo: estrecha en los hombros, ancha y con pliegues abajo
       B.frus("cape", "cape", 0, 0.0, -0.012, 0, -cape_len * 0.55, -0.030, cw * 0.78, cw * 0.98, 0.16, "cloak");
-      B.frus("cape_low", "cape", 0, -cape_len * 0.53, -0.030, 0, -cape_len, -0.040, cw * 0.98, cw * 1.12, 0.14, "cloak");
-      for (int i = -1; i <= 1; i++) B.ell("cape_fold", "cape", i * cw * 0.66, -cape_len * 0.96, -0.040, cw * 0.36, 0.055, 0.045, "cloak");
+      B.frus("cape_low", "cape2", 0, -cape_len * 0.02, -0.004, 0, -cape_len * 0.50, -0.014, cw * 0.98, cw * 1.12, 0.14, "cloak");
+      for (int i = -1; i <= 1; i++) B.ell("cape_fold", "cape2", i * cw * 0.66, -cape_len * 0.46, -0.014, cw * 0.36, 0.055, 0.045, "cloak");
     } else {
       B.box("cape", "cape", 0, -cape_len * 0.5, -0.012, cw, cape_len * 0.5, 0.013, 0.010, "cloak");
     }
@@ -1313,7 +1338,7 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
 
   if (full) {
     if (!eq->main_hand.empty()) add_main_item(B, eq->main_hand, eq->material);
-    if (!eq->off_hand.empty()) add_off_item(B, eq->off_hand, eq->material, O.c_top);
+    if (!eq->off_hand.empty()) add_off_item(B, eq->off_hand, eq->material, (O.c_top == "c_grey" || O.c_top == "c_charcoal" || O.c_top == "c_white") ? std::string("c_crimson") : O.c_top);
     if (!eq->body.empty()) {   // armaduras sobre la ropa
       const double a = (layered ? infl : 0.0) + 0.016;
       const std::string& k2 = eq->body;
@@ -1402,7 +1427,7 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
   auto hair_cap = [&](double up, double back, double sc, double ysc) {
     B.ell("hair", "head", 0, Cy + up * ry, -back * rz, rx * (1.045 * sc), ry * ysc, rz * (1.04 * sc), "hair");
   };
-  if (hair_on && md && hs_ != "mohawk" && hs_ != "curly" && hs_ != "buzz") {
+  if (hair_on && md && !hair_covered && hs_ != "mohawk" && hs_ != "curly" && hs_ != "buzz") {
     // casquete alto y retrasado (deja la frente libre) y patillas que enmarcan la cara
     B.ell("hair", "head", 0, Cy + 0.44 * ry, -0.22 * rz, rx * 1.09, ry * 0.72, rz * 1.02, "hair");
     for (int sg : {1, -1}) B.ell("sideburn", "head", sg * rx * 0.90, Cy + 0.02 * ry, -0.12 * rz, 0.20 * rx, 0.46 * ry, 0.50 * rz, "hair");
@@ -1771,6 +1796,10 @@ static Json persona_build_impl(const Json& p, const PersonaEquip* eq) {
   if (full) {
     const std::string& m = eq->main_hand;
     an.set("moves", "full");
+    Json gw = Json::object(), gr = Json::object(), gs = Json::object();
+    gw.set("lift_k", 0.27); gr.set("lift_k", 0.46);
+    gs.set("walk", gw); gs.set("run", gr);
+    an.set("gaits", gs);
     an.set("grip", (m == "staff" || m == "spear" || m == "hoe" || m == "torch") ? "long" : "blade");
   }
   out.set("animator", an);
