@@ -446,7 +446,7 @@ func request_gather(e: Dictionary) -> bool:
 	var spd := 1.2
 	if e["type"] == "prop":
 		var kind: String = e["kind"]
-		if kind == "bush":
+		if kind in ["bush", "pebble", "twig"]:
 			n = "pick_up"
 			spd = 1.4
 		elif kind == "tree" and hand == "axe":

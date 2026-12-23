@@ -4,6 +4,9 @@ extends RefCounted
 ## Generacion determinista del mundo (semilla + coordenadas). Sin estado mutable tras set_seed():
 ## es seguro llamarlo desde hilos de trabajo. Todas las posiciones se manejan como float64 (GDScript)
 ## y como enteros de baldosa, asi que a 62 km del origen no se pierde precision.
+##
+## Hay dos versiones del generador (`gen`): la 1 es la original y se conserva sin cambios para que las partidas
+## ya guardadas sigan viendo el mismo terreno; los mundos nuevos usan la 2 (regiones de varios km, mar, rios).
 
 const CS := 16                 # metros (baldosas) por lado de chunk
 const PAD := 3                 # borde extra de niveles alrededor del chunk
@@ -20,6 +23,98 @@ const K_PATH := 2
 const K_WATER := 3
 const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]  # +x -x +z -z
 
+const GEN := 2
+# regiones de la v2
+const R_MEADOW := 0
+const R_FOREST := 1
+const R_SNOW := 2
+const R_DRY := 3
+const R_DESERT := 4
+const R_SWAMP := 5
+const R_BEACH := 6
+const R_MOUNTAIN := 7
+const R_SEA := 8
+const REGION_NAMES := ["pradera", "bosque", "nieve", "sabana", "desierto", "pantano", "playa", "montaña", "mar"]
+const REGION_ART := ["bosque", "bosque", "nieve", "playa", "playa", "bosque", "playa", "bosque", "playa"]
+# tipos de agua
+const W_NONE := 0
+const W_SEA := 1
+const W_RIVER := 2
+const W_LAKE := 3
+const W_POND := 4
+# suelo que dará la pala (dato; la pala aún no existe)
+const SOILS := ["tierra", "arcilla", "arena", "grava"]
+const S_EARTH := 0
+const S_CLAY := 1
+const S_SAND := 2
+const S_GRAVEL := 3
+const SEA := -0.27             # continentalidad por debajo de la cual hay mar
+const BEACH_W := 0.018         # franja de continentalidad que es playa (~60 m)
+const LAKE_T := 0.66
+## densidad por región: arbol, arbusto, roca, mineral, piedra suelta, ramas, flores
+const DENS2 := [
+	[0.006, 0.012, 0.003, 0.0, 0.010, 0.003, 0.090],
+	[0.085, 0.030, 0.006, 0.0, 0.008, 0.014, 0.035],
+	[0.045, 0.008, 0.012, 0.0, 0.006, 0.004, 0.0],
+	[0.007, 0.010, 0.008, 0.0, 0.006, 0.006, 0.030],
+	[0.001, 0.003, 0.006, 0.0, 0.004, 0.003, 0.003],
+	[0.030, 0.025, 0.002, 0.0, 0.002, 0.010, 0.080],
+	[0.007, 0.002, 0.004, 0.0, 0.012, 0.006, 0.004],
+	[0.012, 0.004, 0.045, 0.002, 0.020, 0.002, 0.004],
+	[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+]
+const KINDS2 := ["tree", "bush", "rock", "ore", "pebble", "twig", "flower"]
+const TREES2 := [
+	["nat_oak", "nat_birch", "nat_apple", "nat_maple"],
+	["nat_oak", "nat_oak_old", "nat_beech", "nat_birch", "nat_maple", "nat_pine", "nat_spruce", "nat_pine_tall", "nat_sequoia", "nat_fir_young"],
+	["nat_pine_snowy", "nat_spruce_snowy", "nat_fir_snowy", "nat_cedar_snowy", "nat_birch_snowy", "nat_oak_bare_snowy"],
+	["nat_baobab", "nat_olive", "nat_olive", "nat_dead_tree"],
+	["nat_dead_tree"],
+	["nat_willow", "nat_willow", "nat_dead_tree", "nat_cypress"],
+	["nat_palm_coconut", "nat_palm_short"],
+	["nat_pine", "nat_spruce", "nat_fir_young", "nat_pine_tall"],
+	[],
+]
+const BUSHES2 := [
+	["nat_bush_green", "nat_bush_round", "nat_bush_berries", "nat_bush_flowering_white"],
+	["nat_bush_green", "nat_bush_round", "nat_bush_berries", "nat_bush_blueberry", "nat_bush_holly", "nat_bramble_berries"],
+	["nat_bush_snowy", "nat_bush_snowy_berries"],
+	["nat_bush_dry", "nat_bush_flowering_white"],
+	["nat_bush_dry"],
+	["nat_bush_round", "nat_bramble_berries"],
+	["nat_bush_dry"],
+	["nat_bush_holly", "nat_bush_blueberry"],
+	[],
+]
+const ROCKS2 := [
+	["nat_rock_grey", "nat_rock_mossy"],
+	["nat_rock_grey", "nat_rock_mossy", "nat_rock_mossy", "nat_rock_big"],
+	["nat_rock_snowy"],
+	["nat_rock_sandstone"],
+	["nat_rock_sandstone"],
+	["nat_rock_mossy"],
+	["nat_rock_sandstone"],
+	["nat_rock_grey", "nat_rock_big", "nat_rock_tall", "nat_rock_pile"],
+	[],
+]
+const FLOWERS2 := [
+	["nat_daisy", "nat_poppy", "nat_cosmos", "nat_tulip_red", "nat_dandelion", "nat_bellflower_blue", "nat_grass_flowers", "nat_grass_tall", "nat_herb_clover"],
+	["nat_fern", "nat_fern", "nat_bellflower_blue", "nat_herb_clover", "nat_grass_tall"],
+	[],
+	["nat_grass_tall", "nat_lavender", "nat_dandelion"],
+	["nat_grass_tall"],
+	["nat_fern", "nat_grass_tall"],
+	["nat_grass_tall"],
+	["nat_grass_tall", "nat_herb_clover"],
+	[],
+]
+## vetas: hierro, cobre, estaño (plata en el pack), carbón y, raras, oro y cuarzo
+const ORES2 := ["nat_ore_iron", "nat_ore_iron", "nat_ore_iron", "nat_ore_copper", "nat_ore_copper", "nat_ore_copper",
+	"nat_ore_silver", "nat_ore_silver", "nat_ore_coal", "nat_ore_coal", "nat_ore_gold", "nat_ore_crystal"]
+const PEBBLES2 := ["nat_pebbles", "nat_pebbles", "nat_rock_small"]
+const TWIGS2 := ["nat_bush_dry"]
+
+var gen: int = GEN
 var seed_value: int = 1
 var radius: float = 62500.0
 var band: float = 5000.0
@@ -38,6 +133,25 @@ var n_wx: FastNoiseLite       # deformación del contorno de las terrazas
 var n_wz: FastNoiseLite
 var n_hh: FastNoiseLite       # ondulación de altura
 var n_mt: FastNoiseLite       # repisas y picos de la montaña
+# v2
+var n_cont: FastNoiseLite
+var n_coast: FastNoiseLite
+var n_temp: FastNoiseLite
+var n_moist: FastNoiseLite
+var n_band: FastNoiseLite      # bandas de transición entre regiones
+var n_range: FastNoiseLite     # cordilleras
+var n_crag: FastNoiseLite      # afloramientos rocosos sueltos
+var n_river: FastNoiseLite
+var n_lake: FastNoiseLite
+var n_pond: FastNoiseLite
+var n_warp: FastNoiseLite
+var n_hill: FastNoiseLite
+var n_peak: FastNoiseLite
+var n_cliff: FastNoiseLite
+var n_ore: FastNoiseLite
+var spawn_forest := Vector2.ZERO   # alrededor del inicio de la v2: bosque, laguna y pedregal garantizados
+var spawn_pond := Vector2.ZERO
+var spawn_rocks := Vector2.ZERO
 # ventanas 7x7 en caché de ground_h (solo hilo principal)
 var _wins: Dictionary = {}      # últimas ventanas calculadas (colisiones consultan varias casillas por fotograma)
 
@@ -61,8 +175,9 @@ func _mk(salt: int, freq: float, octaves: int = 1) -> FastNoiseLite:
 		n.fractal_type = FastNoiseLite.FRACTAL_NONE
 	return n
 
-func setup(p_seed: int, p_radius: float, pack: PackDB) -> void:
+func setup(p_seed: int, p_radius: float, pack: PackDB, p_gen: int = GEN) -> void:
 	seed_value = p_seed
+	gen = p_gen
 	set_radius(p_radius)
 	n_h = _mk(1, 0.014, 3)
 	n_d = _mk(2, 0.07)
@@ -76,6 +191,25 @@ func setup(p_seed: int, p_radius: float, pack: PackDB) -> void:
 	n_wz = _mk(10, 0.45, 2)
 	n_hh = _mk(11, 0.07)
 	n_mt = _mk(12, 0.05)
+	n_cont = _mk(21, 1.0 / 18000.0, 3)
+	n_coast = _mk(22, 1.0 / 220.0, 2)
+	n_temp = _mk(23, 1.0 / 22000.0, 2)
+	n_moist = _mk(24, 1.0 / 20000.0, 2)
+	n_band = _mk(25, 1.0 / 22.0, 2)
+	n_range = _mk(26, 1.0 / 12000.0, 2)
+	n_crag = _mk(27, 1.0 / 450.0)
+	n_river = _mk(28, 1.0 / 2200.0)
+	n_lake = _mk(29, 1.0 / 350.0)
+	n_pond = _mk(30, 1.0 / 22.0)
+	n_warp = _mk(31, 1.0 / 260.0)
+	n_hill = _mk(32, 0.008, 2)
+	n_peak = _mk(33, 0.007, 2)
+	n_cliff = _mk(34, 1.0 / 90.0)
+	n_ore = _mk(35, 0.06)
+	var a := float(hsh(0, 0, 41) % 360) * PI / 180.0
+	spawn_forest = Vector2.from_angle(a) * 95.0
+	spawn_pond = Vector2.from_angle(a + 2.3) * 72.0
+	spawn_rocks = Vector2.from_angle(a + 4.3) * 62.0
 	_wins.clear()
 	pools.clear()
 	if pack != null and pack.ok:
@@ -111,6 +245,8 @@ func level(tx: int, tz: int) -> int:
 		return 1000
 	if d < SPAWN_FLAT:
 		return 1
+	if gen >= 2:
+		return sample2(tx, tz).x
 	var base := _base_level(tx, tz, d)
 	var rise := mount_rise(tx, tz, d)
 	if rise > 0:
@@ -152,10 +288,14 @@ func is_water_tile(tx: int, tz: int, lv: int) -> bool:
 	if lv != 0:
 		return false
 	var d := dist0(tx, tz)
+	if gen >= 2:
+		return d < d0       # en la v2 solo el agua está en el nivel 0
 	return d > 24.0 and d < d0 and n_w.get_noise_2d(tx, tz) > -0.15
 
 func biome_index(tx: int, tz: int) -> int:
 	var bos := maxi(biome_ids.find("bosque"), 0)
+	if gen >= 2:
+		return art_of(sample2(tx, tz))
 	if dist0(tx, tz) < 30.0:
 		return bos
 	var t := n_t.get_noise_2d(tx, tz)
@@ -385,7 +525,237 @@ func _edge_prop(tx: int, tz: int, bname: String, lv: int, d: float) -> Dictionar
 	return {"t": Vector2i(tx, tz), "id": pool[hh % pool.size()], "kind": "scenery" if d >= d0 else kind,
 		"off": Vector2(float((hh >> 8) % 100) / 100.0 * 0.5 - 0.25, float((hh >> 16) % 100) / 100.0 * 0.5 - 0.25)}
 
+# ---------------------------------------------------------------- generador v2
+
+static func _ss(a: float, b: float, v: float) -> float:
+	var t := clampf((v - a) / (b - a), 0.0, 1.0)
+	return t * t * (3.0 - 2.0 * t)
+
+## Casilla de la v2: Vector4i(nivel, tipo de agua, profundidad 0-3 (orilla, media, honda), región).
+## El nivel 0 es siempre agua; la tierra empieza en 1 y sube como mucho un nivel por casilla (salvo acantilados).
+func sample2(tx: int, tz: int) -> Vector4i:
+	var d := dist0(tx, tz)
+	if d > radius + MT_EXTRA:
+		return Vector4i(1000, W_NONE, 0, R_MOUNTAIN)
+	var jit := n_band.get_noise_2d(tx, tz)
+	# continentalidad: el mar y la costa (cerca del inicio siempre hay tierra)
+	var c := n_cont.get_noise_2d(tx, tz) + n_coast.get_noise_2d(tx, tz) * 0.012
+	if d < 2200.0:
+		c = lerpf(maxf(c, 0.06), c, _ss(800.0, 2200.0, d))
+	if c < SEA and d < d0:
+		var deep := 1
+		if c < SEA - 0.035:
+			deep = 3
+		elif c < SEA - 0.008:
+			deep = 2
+		return Vector4i(0, W_SEA, deep, R_SEA)
+	# clima, forzado a templado (pradera) cerca del inicio; el contorno de esa zona también es irregular
+	var t := n_temp.get_noise_2d(tx, tz)
+	var m := n_moist.get_noise_2d(tx, tz)
+	if d < 2000.0:
+		var k := _ss(300.0, 1600.0, d + n_warp.get_noise_2d(tx * 0.5 + 91.0, tz * 0.5) * 220.0)
+		t = lerpf(0.0, t, k)
+		m = lerpf(-0.1, m, k)
+	var mw := 0.0
+	if d > 250.0:
+		mw = maxf(_ss(0.26, 0.48, n_range.get_noise_2d(tx, tz)) * _ss(1200.0, 2500.0, d),
+			_ss(0.56, 0.76, n_crag.get_noise_2d(tx, tz)) * _ss(250.0, 600.0, d))
+	var region := _region2(tx, tz, d, c, t + jit * 0.014, m + n_band.get_noise_2d(tz + 711, tx) * 0.014, mw + jit * 0.08)
+	if d < SPAWN_FLAT:
+		return Vector4i(1, W_NONE, 0, region)
+	# colinas suaves (menos de 1 nivel por casilla) y relieve de montaña
+	var h := 1.0 + maxf(0.0, n_hill.get_noise_2d(tx, tz) + 0.2) * 5.0
+	if mw > 0.0:
+		h += mw * (2.0 + maxf(0.0, n_peak.get_noise_2d(tx, tz) + 0.4) * 12.0)
+	var swamp := _ss(0.17, 0.27, m) * _ss(-0.12, -0.02, t) * (1.0 - _ss(0.2, 0.3, t)) * (1.0 - mw)
+	h = lerpf(h, 1.3, swamp)
+	h = minf(h, 1.0 + maxf(0.0, c - SEA - BEACH_W) * 260.0)
+	var water := W_NONE
+	var depth := 0
+	var wd := 9999.0      # metros aproximados hasta el agua dulce más cercana
+	if d < d0:
+		var rv := river2(tx, tz)
+		wd = maxf(0.0, rv.x - rv.y) / 0.0013
+		rv.y *= _ss(60.0, 220.0, d)      # los ríos se afinan hasta desaparecer junto al inicio
+		if rv.x < rv.y:
+			water = W_RIVER
+			depth = 1 if rv.x > rv.y * 0.35 else 2
+		var lk := n_lake.get_noise_2d(tx, tz)
+		wd = minf(wd, maxf(0.0, LAKE_T - lk) / 0.008)
+		if lk > LAKE_T + (1.0 - _ss(60.0, 220.0, d)):
+			water = W_LAKE
+			depth = 1 if lk < LAKE_T + 0.07 else 2
+		if d < 400.0:
+			var pd := Vector2(tx, tz).distance_to(spawn_pond) - 13.0 - jit * 4.0
+			wd = minf(wd, maxf(0.0, pd))
+			if pd < 0.0:
+				water = W_LAKE
+				depth = 1 if pd > -5.0 else 2
+		h = minf(h, 1.0 + wd / 9.0)
+		if water == W_NONE and swamp > 0.6 and h < 1.6 and n_pond.get_noise_2d(tx, tz) > 0.36:
+			water = W_POND
+			depth = 1
+	if d < 64.0:
+		h = minf(h, 1.0 + (d - SPAWN_FLAT) / 12.0)
+	var lv := maxi(int(h), 1)
+	if water != W_NONE:
+		lv = 0
+	elif mw > 0.6 and wd > 40.0:
+		# acantilado: muros de hasta 3 niveles que se deshacen en escalones junto a los pasos, el agua y el pie de la sierra
+		var room := mini(cliff_room(tx, tz), mini(int(ceilf((wd - 40.0) / 3.0)), int(ceilf((mw - 0.6) * 25.0))))
+		if room > 0:
+			lv = maxi(maxi(lv / 3 * 3, lv - room), 1)
+	# montaña del borde, igual que en la v1
+	var rise := mount_rise(tx, tz, d)
+	if rise > 0:
+		var k2 := (d0 - 1.0) / d
+		var front := sample2(roundi(tx * k2), roundi(tz * k2)).x
+		return Vector4i(maxi(maxi(lv, front), 1) + rise, W_NONE, 0, R_SNOW if t < -0.22 else R_MOUNTAIN)
+	return Vector4i(lv, water, depth, region)
+
+func _region2(tx: int, tz: int, d: float, c: float, t: float, m: float, mw: float) -> int:
+	if c < SEA + BEACH_W:
+		return R_BEACH
+	if d < 400.0:
+		if Vector2(tx, tz).distance_to(spawn_forest) < 52.0 + n_band.get_noise_2d(tx, tz) * 16.0:
+			return R_FOREST
+	if mw > 0.45:
+		return R_MOUNTAIN
+	if t < -0.2:
+		return R_SNOW
+	if t > 0.14 and m < -0.02:
+		return R_DESERT if m < -0.2 else R_DRY
+	if m > 0.22 and t < 0.25:
+		return R_SWAMP
+	return R_FOREST if m > -0.02 else R_MEADOW
+
+## Cuántos niveles puede apartarse el terreno de la pendiente suave en esta casilla (0 = sin acantilado).
+## Vale 0 en los corredores (5 m cada 32 en los dos ejes) y crece de uno en uno al alejarse de ellos: por ahí se
+## sube siempre de nivel en nivel, así que desde cualquier pared hay un paso a menos de 40 m.
+func cliff_room(tx: int, tz: int) -> int:
+	var v := n_cliff.get_noise_2d(tx, tz) - 0.1
+	if v <= 0.0:
+		return 0
+	var wx := int(n_warp.get_noise_2d(tx * 0.7, tz * 0.7) * 12.0)
+	var px := posmod(tx + wx, 32)
+	var pz := posmod(tz + wx, 32)
+	var dx := 0 if px < 5 else mini(px - 4, 32 - px)
+	var dz := 0 if pz < 5 else mini(pz - 4, 32 - pz)
+	return mini(mini(dx, dz), int(ceilf(v * 25.0)))
+
+func in_cliff_zone(tx: int, tz: int) -> bool:
+	return cliff_room(tx, tz) > 0
+
+## Bioma del pack con el que se dibuja una casilla de la v2.
+func art_of(s: Vector4i) -> int:
+	var name: String = REGION_ART[s.w]
+	if s.w == R_MOUNTAIN and s.x >= 14:
+		name = "nieve"
+	return maxi(biome_ids.find(name), 0)
+
+func region_at(tx: int, tz: int) -> int:
+	return sample2(tx, tz).w
+
+## Profundidad del agua: 0 tierra, 1 orilla / poco honda, 2 media, 3 honda (solo v2).
+func water_depth(tx: int, tz: int) -> int:
+	return sample2(tx, tz).z
+
+## Material que hay bajo la casilla: arena en playas y desiertos, grava en el lecho de los ríos,
+## arcilla en sus orillas y en el fondo de los lagos.
+func soil_of(tx: int, tz: int, s: Vector4i) -> int:
+	if s.y == W_RIVER:
+		return S_GRAVEL
+	if s.y == W_LAKE or s.y == W_POND:
+		return S_CLAY
+	if s.w == R_SEA or s.w == R_BEACH or s.w == R_DESERT or s.w == R_DRY:
+		return S_SAND
+	if s.x <= 2 and near_river(tx, tz):
+		return S_CLAY
+	return S_EARTH
+
+## Río en la casilla: x = valor del ruido (0 en el centro del cauce), y = semiancho en las mismas unidades.
+func river2(tx: int, tz: int) -> Vector2:
+	var wx := n_warp.get_noise_2d(tx, tz) * 60.0
+	var wz := n_warp.get_noise_2d(tz + 333, tx) * 60.0
+	return Vector2(absf(n_river.get_noise_2d(tx + wx, tz + wz)), 0.0042 + 0.0030 * n_warp.get_noise_2d(tx * 2.0, tz * 2.0))
+
+## A menos de ~5 m del agua de un río.
+func near_river(tx: int, tz: int) -> bool:
+	if dist0(tx, tz) <= 200.0:
+		return false
+	var rv := river2(tx, tz)
+	return rv.x < rv.y + 0.0065
+
+func _kind2(tx: int, tz: int, s: Vector4i, soil: int) -> int:
+	if s.y != W_NONE:
+		return K_WATER
+	if s.w == R_BEACH or s.w == R_DESERT:
+		return K_ALT if n_alt.get_noise_2d(tx, tz) > 0.5 else K_FLOOR
+	if soil == S_CLAY:
+		return K_ALT
+	if absf(n_p.get_noise_2d(tx, tz)) < 0.022:
+		return K_PATH
+	var a := n_alt.get_noise_2d(tx, tz)
+	if s.w == R_MOUNTAIN and a > 0.2:
+		return K_PATH
+	if a > (-0.05 if s.w == R_SWAMP else 0.42):
+		return K_ALT
+	return K_FLOOR
+
+static func _prop(tx: int, tz: int, id: String, kind: String, hh: int) -> Dictionary:
+	return {"t": Vector2i(tx, tz), "id": id, "kind": kind,
+		"off": Vector2(float((hh >> 8) % 100) / 100.0 * 0.5 - 0.25, float((hh >> 16) % 100) / 100.0 * 0.5 - 0.25)}
+
+## Recursos de la v2: según la región; minerales agrupados en vetas en montañas y al pie de paredones.
+func _prop2(tx: int, tz: int, s: Vector4i, ramp: int) -> Dictionary:
+	var lv := s.x
+	if s.y != W_NONE or ramp != NONE_RAMP or lv >= 1000:
+		return {}
+	var d := dist0(tx, tz)
+	if d < 5.0:
+		return {}
+	if d > d0 - 4.0:
+		var p := _edge_prop(tx, tz, biome_ids[art_of(s)], lv, d)
+		if not p.is_empty() or d >= d0:
+			return p
+	var region := s.w
+	var dens: Array = DENS2[region].duplicate()
+	if region == R_MOUNTAIN:
+		if n_ore.get_noise_2d(tx, tz) > 0.5:
+			dens[3] = 0.22
+	if d < 200.0 and Vector2(tx, tz).distance_to(spawn_rocks) < 16.0:
+		dens = [0.0, 0.004, 0.13, 0.035, 0.09, 0.004, 0.01]    # pedregal del inicio, con alguna veta
+	var r := float(hsh(tx, tz, 21) % 100000) / 100000.0
+	var acc := 0.0
+	for i in 7:
+		acc += float(dens[i])
+		if r < acc:
+			var kind: String = KINDS2[i]
+			var hh := hsh(tx, tz, 22)
+			var pool: Array
+			match i:
+				0: pool = TREES2[region]
+				1: pool = BUSHES2[region]
+				2: pool = ROCKS2[region] if not ROCKS2[region].is_empty() else ROCKS2[R_MEADOW]
+				3: pool = [ORES2[hsh(tx >> 3, tz >> 3, 25) % ORES2.size()]]   # una veta es de un solo mineral
+				4: pool = PEBBLES2
+				5: pool = TWIGS2
+				6: pool = FLOWERS2[region]
+			if pool.is_empty():
+				return {}
+			return _prop(tx, tz, pool[hh % pool.size()], kind, hh)
+	return {}
+
+## ¿Vuelve a aparecer? (ECONOMIA.md): arbustos, piedras y ramas sueltas sí; árboles, rocas grandes y vetas no.
+static func respawns(p: Dictionary) -> bool:
+	return p.get("kind", "") in ["bush", "pebble", "twig", "flower"] or p.get("id", "") in ["nat_rock_small", "nat_pebbles"]
+
 func prop_at(tx: int, tz: int) -> Dictionary:
+	if gen >= 2:
+		var s := sample2(tx, tz)
+		if s.x >= 1000 or s.x == 0:
+			return {}
+		return _prop2(tx, tz, s, ramp_of(tx, tz, s.x, neighbors(tx, tz), false))
 	var lv := level(tx, tz)
 	if lv >= 1000:
 		return {}
@@ -399,9 +769,16 @@ func gen_chunk(cx: int, cz: int) -> Dictionary:
 	var oz := cz * CS - PAD
 	var lv := PackedInt32Array()
 	lv.resize(W * W)
+	var samples: Array = []
+	if gen >= 2:
+		samples.resize(W * W)
 	for j in W:
 		for i in W:
-			lv[i + j * W] = level(ox + i, oz + j)
+			if gen >= 2:
+				samples[i + j * W] = sample2(ox + i, oz + j)
+				lv[i + j * W] = samples[i + j * W].x
+			else:
+				lv[i + j * W] = level(ox + i, oz + j)
 	var wt := PackedByteArray()
 	wt.resize(W * W)
 	for j in W:
@@ -424,6 +801,13 @@ func gen_chunk(cx: int, cz: int) -> Dictionary:
 	kind.resize(W * W)
 	var bio := PackedByteArray()
 	bio.resize(W * W)
+	var reg := PackedByteArray()
+	var dp := PackedByteArray()
+	var soil := PackedByteArray()
+	if gen >= 2:
+		reg.resize(W * W)
+		dp.resize(W * W)
+		soil.resize(W * W)
 	var props: Array = []
 	var anchors: Array = []    # [posicion local en casillas, tipo] de arboles y rocas (tambien del borde extra)
 	for j in W:
@@ -431,11 +815,24 @@ func gen_chunk(cx: int, cz: int) -> Dictionary:
 			var tx := ox + i
 			var tz := oz + j
 			var k := i + j * W
-			var bi := biome_index(tx, tz)
-			bio[k] = bi
-			kind[k] = surface_kind(tx, tz, wt[k] == 1)
 			var inside := i >= PAD and i < CS + PAD and j >= PAD and j < CS + PAD
-			var p := prop_choice(tx, tz, bi, wt[k] == 1, rp[k], lv[k]) if rp[k] == NONE_RAMP else {}
+			var p := {}
+			if gen >= 2:
+				var s: Vector4i = samples[k]
+				bio[k] = art_of(s)
+				reg[k] = s.w
+				dp[k] = s.z
+				# la arcilla de la orilla solo se mira en las casillas bajas (cuesta varias muestras)
+				soil[k] = soil_of(tx, tz, s) if inside else S_EARTH
+				kind[k] = _kind2(tx, tz, s, soil[k])
+				if rp[k] == NONE_RAMP:
+					p = _prop2(tx, tz, s, rp[k])
+			else:
+				var bi := biome_index(tx, tz)
+				bio[k] = bi
+				kind[k] = surface_kind(tx, tz, wt[k] == 1)
+				if rp[k] == NONE_RAMP:
+					p = prop_choice(tx, tz, bi, wt[k] == 1, rp[k], lv[k])
 			if p.is_empty():
 				continue
 			if inside:
@@ -446,4 +843,9 @@ func gen_chunk(cx: int, cz: int) -> Dictionary:
 				props.append(p)
 			if p["kind"] in ["tree", "rock", "ore", "bush"]:
 				anchors.append([Vector2(i - PAD + 0.5, j - PAD + 0.5) + p["off"], "tree" if p["kind"] == "tree" else "rock"])
-	return {"cx": cx, "cz": cz, "mt": mt, "lv": lv, "rp": rp, "wt": wt, "kind": kind, "bio": bio, "props": props, "anchors": anchors}
+	var res := {"cx": cx, "cz": cz, "mt": mt, "lv": lv, "rp": rp, "wt": wt, "kind": kind, "bio": bio, "props": props, "anchors": anchors}
+	if gen >= 2:
+		res["reg"] = reg
+		res["dp"] = dp
+		res["soil"] = soil
+	return res

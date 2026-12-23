@@ -215,7 +215,7 @@ func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, dat
 	if data.is_empty():
 		world.start(p_seed, p_radius)
 	else:
-		world.start(data["seed"], data["radius"], data["diffs"], data["time"], data.get("drops", {}))
+		world.start(data["seed"], data["radius"], data["diffs"], data["time"], data.get("drops", {}), int(data.get("gen", 1)))
 	my_name = pname
 	my_color = color
 	world.local_id = multiplayer.get_unique_id()

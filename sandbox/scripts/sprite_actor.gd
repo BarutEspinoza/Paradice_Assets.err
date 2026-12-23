@@ -14,6 +14,7 @@ var fixed_frame: int = -1         # >= 0: congelado en ese frame de la animacion
 var _key: int = -1
 var fade: float = -1.0            # >= 0: desvanecimiento en curso (segundos restantes)
 var sprite_id: String = ""
+var see_alpha: float = 1.0        # < 1: se transparenta porque tapa al jugador (ver Occlusion)
 var speed: float = 1.0            # factor de velocidad de la animacion (anti deslizamiento)
 var loadout: String = ""          # solo personajes por capas: ver CharLayers.encode
 var layered := false
@@ -55,6 +56,14 @@ func setup(p_info: Dictionary, ppm: float, tint: Color = Color.WHITE) -> void:
 	_sink = maxf(fh - float(a[1]), 0.0) * spr.pixel_size
 	spr.region_rect = Rect2(0, 0, fw, fh)
 	add_child(spr)
+
+## Opacidad de un prop que tapa al jugador. El recorte por alfa se desactiva mientras está translúcido.
+func set_see_alpha(a: float) -> void:
+	if a == see_alpha or spr == null:
+		return
+	see_alpha = a
+	spr.modulate.a = a
+	spr.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD if a >= 1.0 else SpriteBase3D.ALPHA_CUT_DISABLED
 
 func has_anim(n: String) -> bool:
 	return info.get("anims", {}).has(n)

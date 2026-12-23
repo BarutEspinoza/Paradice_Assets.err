@@ -150,7 +150,7 @@ func compose(wg: WorldGen, data: Dictionary) -> Dictionary:
 					if atlas != null:
 						img.blend_rect(atlas, Rect2i(mask * tp + src.x, row * tp + src.y, half, half), dst)
 	_snow_relief(wg, data, img)
-	var liq := _ice_edge(wg, data, img, wet)
+	var liq := _snow_water(wg, data, wet)
 	var decals := _scatter(wg, data, img, rank)
 	return {"img": img, "wet": wet, "liq": liq, "liq_bi": maxi(wg.biome_ids.find("bosque"), 0), "decals": decals}
 
@@ -204,79 +204,18 @@ func _snow_relief(wg: WorldGen, data: Dictionary, img: Image) -> void:
 					if q.x >= 0 and q.y >= 0 and q.x < img.get_width() and q.y < img.get_height():
 						img.set_pixelv(q, Color(0.62, 0.76, 0.95) if hh % 3 > 0 else Color.WHITE)
 
-## Frontera entre el hielo y el agua abierta: borde irregular con filo blanco y témpanos agrietados.
-## Devuelve qué casillas mojadas llevan agua líquida debajo (el hielo se pinta entonces en la textura del chunk).
-func _ice_edge(wg: WorldGen, data: Dictionary, img: Image, wet: PackedByteArray) -> PackedByteArray:
+## El agua de la nieve se dibuja como agua líquida (el pack la trae helada y parecía una pista de hielo).
+## Devuelve qué casillas mojadas usan el agua del bosque.
+func _snow_water(wg: WorldGen, data: Dictionary, wet: PackedByteArray) -> PackedByteArray:
 	var CS := WorldGen.CS
 	var liq := PackedByteArray()
 	liq.resize(CS * CS)
 	var nb := wg.biome_ids.find("nieve")
-	if nb < 0 or water[nb] == null:
-		return liq
-	var ice: Image = water[nb]["base"]
-	var ph := phase(wg)
-	var iw := ice.get_width()
 	for j in CS:
 		for i in CS:
-			if wet[i + j * CS] == 0:
-				continue
-			var tx: int = data["cx"] * CS + i
-			var tz: int = data["cz"] * CS + j
-			var cx := tx + 0.5
-			var cz := tz + 0.5
-			var gx := (wg.n_t.get_noise_2d(cx + 2.0, cz) - wg.n_t.get_noise_2d(cx - 2.0, cz)) / 4.0
-			var gz := (wg.n_t.get_noise_2d(cx, cz + 2.0) - wg.n_t.get_noise_2d(cx, cz - 2.0)) / 4.0
-			var g := maxf(Vector2(gx, gz).length(), 0.0015)
-			var t0 := wg.n_t.get_noise_2d(cx, cz)
-			if absf((-0.2 - t0) / g) > 6.0:
-				continue
-			liq[i + j * CS] = 1
-			for py in range(0, tp, 2):
-				for px in range(0, tp, 2):
-					if img.get_pixel(i * tp + px, j * tp + py).a > 0.6:
-						continue
-					var x := tx + (px + 1.0) / tp
-					var z := tz + (py + 1.0) / tp
-					# distancia con signo a la frontera (casillas, + hacia la nieve), con orilla irregular
-					var s := (-0.2 - (t0 + gx * (x - cx) + gz * (z - cz))) / g
-					s += wg.n_w.get_noise_2d(x * 13.0, z * 13.0) * 1.6 + wg.n_w.get_noise_2d(x * 41.0 + 7.0, z * 41.0) * 0.5
-					var solid := s > 0.3
-					var edge := solid and s < 0.55
-					if not solid and s > -2.8:
-						# témpanos: celdas irregulares; cuanto más lejos, menos y más pequeños
-						var f := _floe(wg, x + wg.n_w.get_noise_2d(x * 30.0, z * 30.0) * 0.18, z + wg.n_w.get_noise_2d(z * 30.0, x * 30.0) * 0.18)
-						if f.y < 0.62 + s * 0.22 and f.x > 0.09:
-							solid = true
-							edge = f.x < 0.19
-					var c: Color
-					if solid:
-						c = Color(0.95, 0.98, 1.0) if edge else ice.get_pixel(posmod((tx + ph.x) * tp + px, iw), posmod((tz + ph.y) * tp + py, iw))
-					elif s > -2.8 and _floe(wg, x, z - 0.17).x > 0.12 and _floe(wg, x, z - 0.17).y < 0.62 + s * 0.22:
-						c = Color(0.08, 0.2, 0.45, 0.55)   # sombra del canto del témpano sobre el agua
-					else:
-						continue
-					img.fill_rect(Rect2i(i * tp + px, j * tp + py, 2, 2), c)
+			if wet[i + j * CS] == 1 and data["bio"][(i + WorldGen.PAD) + (j + WorldGen.PAD) * WorldGen.W] == nb:
+				liq[i + j * CS] = 1
 	return liq
-
-## Celda irregular de 1 m: x = distancia a la grieta vecina, y = azar de la celda.
-func _floe(wg: WorldGen, x: float, z: float) -> Vector2:
-	var ix := floori(x)
-	var iz := floori(z)
-	var f1 := 9.0
-	var f2 := 9.0
-	var id := 0
-	for dz in range(-1, 2):
-		for dx in range(-1, 2):
-			var h := wg.hsh(ix + dx, iz + dz, 61)
-			var p := Vector2(ix + dx + 0.15 + float(h % 100) / 140.0, iz + dz + 0.15 + float((h >> 8) % 100) / 140.0)
-			var d := p.distance_to(Vector2(x, z))
-			if d < f1:
-				f2 = f1
-				f1 = d
-				id = h
-			elif d < f2:
-				f2 = d
-	return Vector2(f2 - f1, float((id >> 16) % 1000) / 1000.0)
 
 ## Casilla local (puede estar en el borde extra) donde puede pisar un detalle de la regla.
 func _fits(data: Dictionary, i: int, j: int, bi: int, on: Array, lv: int) -> bool:

@@ -26,6 +26,8 @@ const HARV := {
 	"rock": {"item": "piedra", "n": [2, 4], "tool": "pico", "need": false, "regrow": 300.0, "label": "roca"},
 	"bush": {"item": "bayas", "n": [2, 4], "tool": "", "need": false, "regrow": 120.0, "label": "arbusto"},
 	"ore": {"item": "metal", "n": [1, 3], "tool": "pico", "need": true, "regrow": 420.0, "label": "mena"},
+	"pebble": {"item": "piedra", "n": [1, 1], "tool": "", "need": false, "regrow": 300.0, "label": "piedra suelta"},
+	"twig": {"item": "madera", "n": [1, 2], "tool": "", "need": false, "regrow": 180.0, "label": "ramas secas"},
 }
 const TOOLS := {
 	"hacha": {"cost": {"madera": 3, "piedra": 2}, "desc": "Tala árboles con muchos menos golpes"},
@@ -56,6 +58,7 @@ var ground: Ground               # suelo orgánico (null si el pack no lo trae)
 var wg: WorldGen
 var started := false
 var seed_value := 1
+var gen := WorldGen.GEN            # versión del generador: las partidas antiguas siguen en la 1
 var radius := 62500.0
 var game_time := 0.0
 var diffs: Dictionary = {}
@@ -104,8 +107,9 @@ func _ready() -> void:
 	pack = PackDB.get_instance()
 
 # ------------------------------------------------------------------ inicio / estado
-func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0, p_drops: Dictionary = {}) -> void:
+func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0, p_drops: Dictionary = {}, p_gen: int = WorldGen.GEN) -> void:
 	_clear()
+	gen = p_gen
 	_prop_cache.clear()
 	drops = p_drops
 	_next_drop = 1
@@ -119,7 +123,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 	_water_mats.clear()
 	_mats.clear()
 	wg = WorldGen.new()
-	wg.setup(p_seed, p_radius, pack)
+	wg.setup(p_seed, p_radius, pack, p_gen)
 	seed_value = p_seed
 	radius = p_radius
 	diffs = p_diffs
@@ -156,7 +160,7 @@ func apply_radius(r: float) -> void:
 		var s := seed_value
 		var df := diffs
 		var gt := game_time
-		start(s, r, df, gt, drops)
+		start(s, r, df, gt, drops, gen)
 		_gen_id = gid
 
 func chunk_of(t: Vector2i) -> Vector2i:
@@ -198,7 +202,7 @@ func save_dict() -> Dictionary:
 	var players := saved_players.duplicate(true)
 	for id in inv:
 		players[names.get(id, "?")] = _player_data(id)
-	return {"seed": seed_value, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
+	return {"seed": seed_value, "gen": gen, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true)}
 
 # ------------------------------------------------------------------ diffs
@@ -430,10 +434,10 @@ func cl_drop_del(id: int, taker: int) -> void:
 			node.queue_free()
 
 # ------------------------------------------------------------------ streaming de chunks
-func _job(gid: int, p_seed: int, p_radius: float, p_pools: Dictionary, p_ids: Array, cx: int, cz: int) -> void:
+func _job(gid: int, p_seed: int, p_radius: float, p_pools: Dictionary, p_ids: Array, cx: int, cz: int, p_gen: int) -> void:
 	# cada tarea usa su propia instancia (los generadores de ruido no se comparten entre hilos)
 	var w := WorldGen.new()
-	w.setup(p_seed, p_radius, null)
+	w.setup(p_seed, p_radius, null, p_gen)
 	w.pools = p_pools
 	w.biome_ids = p_ids
 	var data := w.gen_chunk(cx, cz)
@@ -489,7 +493,7 @@ func update_streaming(fx: float, fz: float) -> void:
 			if _pending.size() >= MAX_JOBS:
 				break
 			_pending[w[1]] = true
-			_tasks.append(WorkerThreadPool.add_task(_job.bind(_gen_id, seed_value, radius, wg.pools.duplicate(true), wg.biome_ids.duplicate(), w[1].x, w[1].y)))
+			_tasks.append(WorkerThreadPool.add_task(_job.bind(_gen_id, seed_value, radius, wg.pools.duplicate(true), wg.biome_ids.duplicate(), w[1].x, w[1].y, gen)))
 	# descarga
 	for cc in chunks.keys():
 		if maxi(absi(cc.x - ccx), absi(cc.y - ccz)) > UNLOAD_R:
@@ -739,6 +743,7 @@ func _process(delta: float) -> void:
 		var e: Dictionary = chunks[cc]
 		for t in e["props"]:
 			var a: SpriteActor = e["props"][t]
+			Occlusion.apply(a, players_root, local_id, cam_yaw, delta)
 			a.update(delta, cam_yaw)
 			if a.finished and a.has_meta("settle_hits"):
 				var h: int = a.get_meta("settle_hits")
@@ -934,7 +939,7 @@ func srv_join(pname: String, color_html: String) -> void:
 	colors[id] = Color.html(color_html)
 	if not inv.has(id):
 		inv[id] = saved_player(pname, id).get("inv", {}).duplicate(true)
-	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops])
+	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops, gen])
 	_to(id, "cl_inv", [inv[id]])
 	join_done.emit(id)
 
@@ -1121,7 +1126,7 @@ func _tick_regrow() -> void:
 		var rm: Dictionary = diffs[cc]["rm"]
 		for t in rm.keys():
 			var p := prop_info(t)
-			if not p.is_empty() and _regrow_blocked(p):
+			if not p.is_empty() and (not WorldGen.respawns(p) or _regrow_blocked(p)):
 				continue
 			var rg: float = 240.0
 			if not p.is_empty() and HARV.has(p["kind"]):
@@ -1142,11 +1147,11 @@ func _regrow_blocked(p: Dictionary) -> bool:
 
 # ------------------------------------------------------------------ red: clientes
 @rpc("authority", "call_remote", "reliable")
-func cl_init(p_seed: int, p_radius: float, p_diffs: Dictionary, p_time: float, p_drops: Dictionary) -> void:
+func cl_init(p_seed: int, p_radius: float, p_diffs: Dictionary, p_time: float, p_drops: Dictionary, p_gen: int) -> void:
 	if multiplayer.is_server():
 		init_received.emit()
 		return
-	start(p_seed, p_radius, p_diffs, p_time, p_drops)
+	start(p_seed, p_radius, p_diffs, p_time, p_drops, p_gen)
 	init_received.emit()
 
 @rpc("authority", "call_remote", "reliable")
