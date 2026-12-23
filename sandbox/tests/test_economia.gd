@@ -376,7 +376,7 @@ func _helper_tests() -> void:
 	m.ui.set_log(false)
 	empty_inv()
 	w.eco.ask("srv_debug", ["kit"])
-	check(count("mesa_trabajo") == 1 and inv()["bag"] == "mochila_basica" and inv()["help"], "el kit de prueba se entrega y marca la partida")
+	check(count("mesa_trabajo") == 1 and inv()["bag"] == "mochila_viajero" and inv()["help"], "el kit de prueba se entrega y marca la partida")
 	check(inv()["ms"].get("herr_piedra", 0.0) == -1.0, "lo que regala el kit no se cronometra")
 	w.eco.ask("srv_debug", ["speed", 5.0])
 	check(w.eco.gather_mult == 5.0, "recolección x5")

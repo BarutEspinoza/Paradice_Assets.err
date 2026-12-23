@@ -173,6 +173,75 @@ func controls(m: Node) -> void:
 	check(m.build.active, "la tecla B entra")
 	m.build.set_active(false)
 
+## Coloca con el mando como lo haría el jugador: se pone delante de la casilla, elige la pieza y aprieta RT.
+func player_place(m: Node, piece: String, c: Vector2i) -> void:
+	var out := Vector2(-1, 0) if c.x == 0 else Vector2(1, 0) if c.x == 3 else Vector2(0, -1) if c.y == 0 else Vector2(0, 1)
+	m.local_player.teleport(o.x + 2 + c.x + 0.5 + out.x * 1.1, o.y + 2 + c.y + 0.5 + out.y * 1.1)
+	m.local_player.facing = atan2(-out.x, -out.y)
+	m.build.piece = Building.PIECES.find(piece)
+	await phys(3)
+	await wait_until(func(): return m.build._place_t <= 0.0 and m.build.has_target, 2.0)
+	await trigger(JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	await phys(2)
+	await trigger(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	await phys(2)
+
+## De punta a punta: kit de prueba (F3) -> casa de 4x4 -> hogar -> guardar y cargar.
+func kit_house() -> void:
+	var m := make_main("Kit")
+	await process_frame
+	m.start_solo(1234, 62500.0, "Ana", Color.RED, "KitCasa")
+	await phys(5)
+	var world: World = m.world
+	var b: Building = world.building
+	var msgs: Array = []
+	world.message.connect(func(t): msgs.append(String(t)))
+	await wait_until(func(): return world.chunks.size() >= 20, 20.0)
+	m.build.set_active(true)
+	InputHints.gamepad = true
+	await player_place(m, "muro", Vector2i(0, 0))
+	check(b.block_count() == 0 and msgs.any(func(t): return "1 mesa de trabajo" in t), "sin mesa de trabajo dice que la fabriques (%s)" % [msgs])
+	Inv.norm(world.inv.get_or_add(1, {}))["known"]["mesa_trabajo"] = true
+	world.send_inv(1)
+	msgs.clear()
+	await player_place(m, "muro", Vector2i(0, 0))
+	check(b.block_count() == 0 and msgs.any(func(t): return "2 tablones" in t), "sin materiales avisa qué falta y cuánto (%s)" % [msgs])
+	world.eco.ask("srv_debug", ["kit"])
+	check(world.drops.is_empty(), "el kit cabe entero en el inventario")
+	var wood := Inv.count(world.my_inv, "tablones")
+	for z in 4:
+		for x in 4:
+			await player_place(m, "suelo", Vector2i(x, z))
+	await player_place(m, "puerta", Vector2i(1, 3))
+	for h in 3:
+		for z in 4:
+			for x in 4:
+				if (x in [0, 3] or z in [0, 3]) and Vector2i(x, z) != Vector2i(1, 3):
+					await player_place(m, "ventana" if h == 1 and Vector2i(x, z) in [Vector2i(2, 3), Vector2i(0, 1)] else "muro", Vector2i(x, z))
+	# primero las hileras apoyadas en los muros y luego el centro
+	for z in 4:
+		for x in 4:
+			if x in [0, 3] or z in [0, 3]:
+				await player_place(m, "tejado", Vector2i(x, z))
+	for c in [Vector2i(1, 1), Vector2i(2, 1), Vector2i(1, 2), Vector2i(2, 2)]:
+		await player_place(m, "tejado", c)
+	check(b.block_count() == 16 + 3 + 33 + 16, "casa de 4x4 puesta desde el kit (%d bloques)" % b.block_count())
+	check(wood - Inv.count(world.my_inv, "tablones") == 16 + 6 + 31 * 2 + 2 * 4, "cuesta 92 tablones")
+	check(Inv.count(world.my_inv, "tablillas") == 99 - 16 * 4, "y 64 tablillas")
+	check(msgs.any(func(t): return t.begins_with("Hogar construido")), "«Hogar construido»")
+	var n := b.block_count()
+	m.save_game()
+	m.queue_free()
+	await phys(3)
+	var m2 := make_main("KitCarga")
+	await process_frame
+	m2.start_solo(0, 62500.0, "Ana", Color.RED, "KitCasa")
+	await phys(5)
+	check(m2.world.building.block_count() == n and m2.world.building.home_point() != null, "al cargar la casa y el hogar siguen")
+	m2.queue_free()
+	InputHints.gamepad = false
+	await phys(3)
+
 func _initialize() -> void:
 	_run()
 
@@ -303,6 +372,7 @@ func _run() -> void:
 	await controls(m3)
 	m3.queue_free()
 	await phys(3)
+	await kit_house()
 
 	# red: servidor + 2 clientes
 	var srv := make_main("Srv")

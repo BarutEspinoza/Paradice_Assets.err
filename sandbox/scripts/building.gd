@@ -295,6 +295,23 @@ static func payment(inv: Dictionary, piece: String, mat: String) -> Dictionary:
 		return {"take": ing, "give": {}, "refund": ing}
 	return {"take": ing, "give": {item: r["cantidad"] - 1}, "refund": {item: 1}}
 
+## Por qué no alcanza para pagar una pieza: qué falta y cuánto, o qué hay que descubrir antes.
+static func shortfall(inv: Dictionary, piece: String, mat: String) -> String:
+	var rid := Economy.block_recipe(piece, mat)
+	var r: Dictionary = Economy.recipes[rid]
+	if not Eco.unlocked(inv, rid):
+		var key: String = r["desbloqueo"]
+		var how: Dictionary = Economy.made_by(key)
+		return "Antes de construir con %s necesitas: 1 %s%s" % [MATERIAL_NAMES[mat].to_lower(), Economy.name_of(key).to_lower(),
+			"" if how.is_empty() else " (se hace con %s)" % Economy.ingredients_text(how["ingredientes"])]
+	var parts: Array = []
+	for k in r["ingredientes"]:
+		var have := Inv.count(inv, k)
+		var need := int(r["ingredientes"][k])
+		if have < need:
+			parts.append("%d %s (tienes %d de %d)" % [need - have, Economy.name_of(k).to_lower(), have, need])
+	return "Te faltan: " + ", ".join(parts)
+
 # ------------------------------------------------------------------ red
 func _near(id: int, t: Vector2i) -> bool:
 	return world._in_range(id, t.x, t.y, REACH)
@@ -317,7 +334,7 @@ func srv_place(piece: String, mat: String, k: Vector3i, rot: int) -> void:
 		return
 	var pay := payment(world.inv.get(id, {}), piece, mat)
 	if pay.is_empty():
-		world._to(id, "cl_msg", ["Faltan materiales: " + Economy.ingredients_text(cost_of(piece, mat))])
+		world._to(id, "cl_msg", [shortfall(world.inv.get(id, {}), piece, mat)])
 		return
 	world.take(id, pay["take"])
 	for item in pay["give"]:
@@ -600,7 +617,10 @@ func _draw_art(mesh: BuildingMesh, k: Vector3i, b: Dictionary, alpha: float, ori
 	if b.has("top"):
 		return true          # la puerta se dibuja entera desde su base
 	var m := art_mask(mask_of(k, b), _view)
-	var above := not get_block(k + Vector3i(0, 1, 0)).is_empty()
+	# lo de encima transparentado (interior) no cuenta: así el muro cortado enseña su cara superior; si no,
+	# los tramos norte-sur «apilados», que en el arte no tienen cara visible, desaparecían del todo
+	var k_up := k + Vector3i(0, 1, 0)
+	var above: bool = not get_block(k_up).is_empty() and float(faded.get(k_up, 1.0)) > 0.5
 	var side := "s" if m & 10 or m == 0 else "e"      # puertas y ventanas: según el eje del muro en pantalla
 	var frame := ""
 	match piece:
@@ -686,7 +706,7 @@ func compute_faded(x: float, z: float, y: float, yaw: float) -> Dictionary:
 				if area.has(t) and piece in ROOFS and base_y(t) + h > y + 0.9:
 					res[k] = 0.16
 				elif area.has(t) and ahead > 0.3 and not piece in ["escalera", "murete", "cerca"]:
-					res[k] = 0.3 if h == 0 else 0.08
+					res[k] = 0.45 if h == 0 else 0.08
 				elif ahead > 0.3 and side < 1.3 and rise > ahead * slope + 0.6:
 					res[k] = 0.3
 	return res

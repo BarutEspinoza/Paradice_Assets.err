@@ -20,11 +20,21 @@ func shot(name: String) -> void:
 func _initialize() -> void:
 	_run()
 
+## Materiales de sobra (en la reserva del inventario, para no llenar huecos) y estaciones conocidas.
+func stock() -> void:
+	var inv := Inv.norm(w.inv.get_or_add(1, {}))
+	for k in ["mesa_trabajo", "mesa_cantero", "horno", "adobe"]:
+		inv["known"][k] = true
+	for k in ["tablones", "tablillas", "palos", "piedra_cortada", "pizarra", "vidrio", "ladrillo", "argamasa", "teja", "adobe", "fibra"]:
+		inv["res"][k] = 900
+	w.send_inv(1)
+
 func put(piece: String, x: int, h: int, z: int, mat: String = "madera", rot: int = 0) -> void:
 	var k := Vector3i(o.x + x, h, o.y + z)
 	w.building_ask("srv_place", [piece, mat, k, rot])
 	if w.building.get_block(k).is_empty():
-		print("no colocado ", piece, " ", Vector3i(x, h, z), " ", w.building.can_place(piece, k, rot))
+		var why := w.building.can_place(piece, k, rot)
+		push_error("no colocado %s %s: %s" % [piece, Vector3i(x, h, z), why if why != "" else Building.shortfall(w.inv[1], piece, mat)])
 
 ## Quita árboles, rocas y matas alrededor de la parcela para que la casa se vea entera.
 func clear_area(c: Vector2i, r: int) -> void:
@@ -84,8 +94,24 @@ func _run() -> void:
 	var t0 := Time.get_ticks_msec()
 	while w.chunks.size() < 40 and Time.get_ticks_msec() - t0 < 30000:
 		await process_frame
-	for k in ["madera", "piedra"]:
-		w.give(1, k, 900, true)
+	# sin materiales: el aviso dice qué falta y cuánto
+	clear_area(o + Vector2i(3, 3), 9)
+	m.hud.help_lbl.visible = false
+	Inv.norm(w.inv.get_or_add(1, {}))["known"]["mesa_trabajo"] = true
+	w.send_inv(1)
+	m.build.set_active(true)
+	m.build.piece = 1
+	InputHints.gamepad = false
+	Input.warp_mouse(m.cam.unproject_position(Vector3(o.x + 2.5, w.building.base_y(o), o.y + 3.5) - Vector3(w.origin_x, 0, w.origin_z)))
+	for i in 20:
+		await process_frame
+	m.build.place()
+	for i in 12:
+		await process_frame
+	root.get_texture().get_image().save_png(ProjectSettings.globalize_path(out + "0_faltan_materiales.png"))
+	print("captura 0_faltan_materiales")
+	m.build.set_active(false)
+	stock()
 	m.hud.help_lbl.visible = false
 	# opcional: probar el arte de bloques de otro paquete (-- --arte=/ruta/del/pack)
 	for a in OS.get_cmdline_user_args():
@@ -118,6 +144,7 @@ func _run() -> void:
 	await shot("3_puerta_ventanas")
 	gable("madera", 5)
 	m.build.set_active(false)
+	m.zoom = 2          # la casa entera, con el tejado, cabe en pantalla
 	await go(2.5, 5.3, PI)
 	for i in 40:
 		await process_frame
@@ -127,6 +154,7 @@ func _run() -> void:
 	await shot("5_girada_45")
 	m.rotate_camera(-1)
 	await create_timer(0.6).timeout
+	m.zoom = 3
 	# interior: el tejado y los muros de delante se transparentan
 	w.building_ask("srv_toggle", [Vector3i(o.x + 2, 0, o.y + 3)])
 	await go(1.5, 1.5, 0.3)

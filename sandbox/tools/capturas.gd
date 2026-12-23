@@ -117,8 +117,9 @@ func _run() -> void:
 	await shot("03_giro_90")
 	# recoger y construir para el HUD
 	m.world.hit_cooldown = 0.0
-	m.world.give(1, "madera", 60, true)
+	m.world.give(1, "tronco", 60, true)
 	m.world.give(1, "piedra", 30, true)
+	m.world.give(1, "mesa_trabajo", 1, true)
 	m.hud.craft_panel.visible = true
 	m._begin_place("mesa_trabajo")
 	Input.warp_mouse(Vector2(700, 380))

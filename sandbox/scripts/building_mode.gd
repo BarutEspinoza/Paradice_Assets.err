@@ -77,6 +77,8 @@ func set_active(on: bool) -> void:
 		main.hud.craft_panel.visible = false
 		main.hud.equip_panel.visible = false
 		main.hud.help_lbl.visible = false
+	else:      # los avisos vuelven a su sitio, abajo a la izquierda
+		main.hud.msg_lbl.position.y = main.hud.game.size.y - 110.0
 
 func _drop_ghost() -> void:
 	if _ghost != null:
@@ -201,8 +203,11 @@ func pick_remove() -> Variant:
 	return hit.get("key", null)
 
 func place() -> void:
-	if has_target and why == "" and _place_t <= 0.0:
+	if has_target and _place_t <= 0.0:
 		_place_t = 0.15
+		if why != "":       # que el clic nunca falle en silencio
+			main.world.message.emit(why)
+			return
 		main.world.building_ask("srv_place", [piece_id(), Building.MATERIALS[mat], target, rot])
 		main.local_player.face_to(target.x + 0.5, target.z + 0.5)
 
@@ -213,7 +218,7 @@ func _check() -> String:
 		return "Demasiado lejos"
 	var r: String = w.building.can_place(piece_id(), target, rot)
 	if r == "" and Building.payment(w.my_inv, piece_id(), Building.MATERIALS[mat]).is_empty():
-		r = "Faltan materiales"
+		r = Building.shortfall(w.my_inv, piece_id(), Building.MATERIALS[mat])
 	return r
 
 func _update_ghost() -> void:
@@ -288,6 +293,9 @@ func update(delta: float) -> void:
 		place()
 	_update_ghost()
 	_update_bar()
+	# la barra de piezas tapaba los avisos: mientras se construye van justo encima de ella
+	var msg: Label = main.hud.msg_lbl
+	msg.position.y = _bar.position.y - msg.get_minimum_size().y - 6.0
 
 func _update_bar() -> void:
 	for i in _buttons.size():
@@ -304,6 +312,6 @@ func _update_bar() -> void:
 	var n: int = Economy.recipes[rid]["cantidad"]
 	var price := "tienes %d piezas" % made if made > 0 else "cuesta %s%s" % [", ".join(parts), " (da %d)" % n if n > 1 else ""]
 	_info.text = "%s · %s · capa %s%s" % [Economy.recipes[rid]["nombre"], price, lay,
-		"" if why == "" or not has_target else "  —  " + why]
+		"" if why == "" or not has_target else "\n" + why]
 	_hint.text = InputHints.pick("1-0 pieza · M material · T girar · V capa · clic colocar · mantener clic der. quitar · F puerta · B salir",
 		"D-pad pieza/material · R3 girar · X capa/puerta · RT colocar · mantener LT quitar · B salir")
