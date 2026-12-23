@@ -6,7 +6,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 R = json.load(open(os.path.join(AQUI, "recetas.json"), encoding="utf-8"))["recetas"]
 EST = {"mano": ("Mano", "#d9d3c4"), "mesa_trabajo": ("Mesa de trabajo", "#c98d4f"), "horno": ("Horno", "#e2643f"),
        "fundicion": ("Fundición", "#b9404a"), "yunque": ("Yunque", "#7f93a8"), "telar": ("Telar", "#9a6fc4"),
-       "curtidor": ("Tina de curtido", "#a3733d"), "cocina": ("Cocina", "#d9a521")}
+       "curtidor": ("Tina de curtido", "#a3733d"), "cocina": ("Cocina", "#d9a521"), "mesa_cantero": ("Mesa de cantero", "#8b8b86")}
 CAT = [("estaciones", "Estaciones"), ("herramientas", "Herramientas"), ("armas", "Armas"), ("armaduras", "Armaduras"),
        ("mochilas", "Mochilas"), ("edificios", "Edificios de producción"), ("construccion", "Construcción y caminos"),
        ("muebles_y_luz", "Muebles y luz"), ("agricultura_y_ganaderia", "Agricultura y ganadería"),
@@ -40,8 +40,8 @@ for r in R:
 def prof(i, visto=()):
     if i not in proc or i in visto: return 0
     return 1 + max(prof(k, visto + (i,)) for k in proc[i][0]["ingredientes"])
-cols = [["tablones", "palos", "cuerda", "forraje", "tela", "carbon", "compost", "tinte_verde", "tinte_rojo", "sal"],
-        ["cal", "lingote_hierro", "lingote_cobre", "lingote_estano", "lingote_oro", "vidrio", "ladrillo", "teja", "vasija"],
+cols = [["tablones", "palos", "cuerda", "forraje", "tela", "carbon", "compost", "tinte_verde", "tinte_rojo", "sal", "tablillas", "adobe"],
+        ["cal", "lingote_hierro", "lingote_cobre", "lingote_estano", "lingote_oro", "vidrio", "ladrillo", "teja", "vasija", "piedra_cortada", "pizarra"],
         ["clavos", "lingote_bronce", "argamasa", "cuero"]]
 assert set(proc) == {x for c in cols for x in c}, set(proc) ^ {x for c in cols for x in c}
 

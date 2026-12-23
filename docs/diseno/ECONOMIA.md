@@ -1,6 +1,6 @@
 # Economía de Paradice (propuesta de equilibrio v1)
 
-Valores de partida para ajustar jugando. Datos: `recetas.json` (127 recetas), `sim_economia.py` (simulación y tablas de edificios), `mapa_fabricacion.png` (árbol visual), `escala_fauna.md`.
+Valores de partida para ajustar jugando. Datos: `recetas.json` (168 recetas), `sim_economia.py` (simulación y tablas de edificios), `mapa_fabricacion.png` (árbol visual), `escala_fauna.md`.
 Parte de lo que ya existe en `sandbox/scripts` (rama wip-fisica: golpes por nivel, reaparición, edificios automáticos) y de los bocetos UX aprobados (mochilas, pico de piedra, aserradero 120→240 y mina 240→480).
 
 ## 1. Recursos
@@ -197,16 +197,29 @@ El "tiro" de la mina es el ciclo: N1 = 1 piedra cada 20 s y 5 % de mineral de hi
 
 **Primeros 10 minutos.** Talar a mano, tablones, herramientas de madera (1 min), mesa y fogata (2 min), hacha y pico de piedra (5 min), cofre, lanza, pala y mochila básica (8 min).
 
-**Primera hora.** Refugio (14 min), horno y antorchas (17), huerto, cocina y pan (28), fundición y primer lingote (36), yunque (43), herramientas de hierro (53).
+**Primera hora.** Cabaña de madera (20 min), horno y antorchas (23), huerto, cocina y pan (34), fundición y primer lingote (41), yunque (46), herramientas de hierro (58).
 
-**Primeras 5 horas.** Mochila intermedia (1 h 5), buey y vivero (1 h 20), mina (1 h 30), armas de hierro (1 h 45), armadura de hierro (2 h 25), mochila de viajero (2 h 40), casa de piedra (3 h 15), vivero y mina N3 (3 h 40). N5 y lámparas de cuarzo: unas 6 h 20.
+**Primeras 5 horas.** Casa de piedra (1 h 30), mochila intermedia (1 h 50), buey y vivero (2 h 5), mina (2 h 10), armas de hierro (2 h 30), armadura de hierro (3 h 5), mochila de viajero (3 h 20), casa de ladrillo (4 h), vivero y mina N3 (4 h 25). N5 y lámparas de cuarzo: unas 7 h 10.
+
+## 5.1 Construcción por bloques
+
+Piezas: suelo, muro, murete, poste, puerta, ventana, tejado (paja, tejas de barro, tablillas, pizarra), escalera y cerca. Materiales: tablones, troncos, piedra cortada (mesa de cantero), ladrillo (horno), adobe (arcilla + fibra + agua, sin estación) y vidrio (horno, ventanas y ventanal). En `recetas.json` llevan los campos `pieza` y `material`. Se conservan los ids anteriores (`pared_madera` = muro de tablas, `pared_piedra`, `pared_ladrillo`, `valla` = cerca de madera).
+
+- Casa de referencia: planta 4×4, 16 suelos, 36 bloques de muro (la puerta ocupa 2), 20 de tejado.
+- Cabaña de madera: en torno al minuto 20 desde el inicio (con cama); unos 11 min de trabajo.
+- Piedra: media partida. La mesa de cantero pide 2 lingotes de hierro, a propósito.
+- Ladrillo: tarde (horno, argamasa, tejas y vidrio).
+- La pizarra se corta de piedra normal en la mesa de cantero (no hay materia prima nueva).
+- Cambian frente a v1: muro de tablas 2 tablones (antes 4), muro de piedra sin argamasa, muro de ladrillo 3 ladrillos (antes 6), suelo de tablas 1 tablón, tejado de paja 4 fibra + 1 tablón, tejado de teja 2 tejas + 1 tablón.
+
+`economia_revision.html` (generada con `python3 gen_revision.py`) es la página para revisar todo esto.
 
 ## 6. Resultado de la simulación
 
-`python3 sim_economia.py` (jugador medio, valores esperados sin azar; los tiempos incluyen un 35 % extra por explorar y ordenar):
+`python3 sim_economia.py` (jugador medio, valores esperados sin azar; los tiempos incluyen un 35 % extra por explorar y ordenar, y 3 s por cada pieza colocada):
 
 ```
-Recetas: 127; fallos de integridad: 0
+Recetas: 168; fallos de integridad: 0
 
 Hito                                                              min  tramo   objetivo  estado
 Hacha y pico de madera                                            0.6    0.6      0.5-3  ok
@@ -214,33 +227,41 @@ Mesa de trabajo y fogata                                          1.7    1.2    
 Hacha y pico de piedra                                            4.9    3.2       3-10  ok
 Cofre y lanza                                                     5.8    0.9       5-15  ok
 Pala, desplantador y mochila básica                               8.3    2.5       8-20  ok
-Refugio (12 paredes, 9 techos, puerta, cama)                     13.6    5.3      12-30  ok
-Horno y antorchas                                                16.6    3.0      15-35  ok
-Huerto, cocina y primer pan                                      27.7   11.1      25-50  ok
-Fundición y primer lingote de hierro                             35.5    7.8      30-65  ok
-Yunque                                                           42.7    7.3      35-75  ok
-Hacha, pico y pala de hierro                                     52.8   10.0     45-100  ok
-Telar, curtidor y mochila intermedia                             65.2   12.4     60-130  ok
-Buey y aserradero-vivero N1                                      81.3   16.2     75-150  ok
-Mina N1 y corral                                                 88.7    7.3     85-170  ok
-Espada y escudo de hierro, armadura de cuero                    106.7   18.1     95-190  ok
-Aserradero N2 y mina N2                                         117.1   10.4    110-220  ok
-Armadura de hierro completa                                     142.6   25.5    130-250  ok
-Mochila de viajero                                              159.3   16.7    150-270  ok
-Casa de piedra y ladrillo (24 paredes, 16 tejas, 4 ventanas)    193.0   33.7    170-290  ok
-Aserradero N3 y mina N3                                         218.6   25.5    200-330  ok
-Largo plazo: aserradero y mina N5                               381.8  163.2    330-900  ok
+Primera casa de madera 4x4 y cama                                19.6   11.3      15-20  ok
+Horno y antorchas                                                22.7    3.0      15-35  ok
+Huerto, cocina y primer pan                                      33.6   11.0      25-50  ok
+Fundición y primer lingote de hierro                             41.4    7.8      30-65  ok
+Yunque                                                           46.0    4.6      35-75  ok
+Hacha, pico y pala de hierro                                     58.1   12.0     45-100  ok
+Casa de piedra 4x4                                               91.0   33.0     55-110  ok
+Telar, curtidor y mochila intermedia                            107.4   16.4     60-130  ok
+Buey y aserradero-vivero N1                                     123.5   16.1     75-150  ok
+Mina N1 y corral                                                130.8    7.3     85-170  ok
+Espada y escudo de hierro, armadura de cuero                    148.9   18.1     95-190  ok
+Aserradero N2 y mina N2                                         159.2   10.4    110-220  ok
+Armadura de hierro completa                                     184.8   25.6    130-250  ok
+Mochila de viajero                                              201.0   16.2    150-270  ok
+Casa de ladrillo 4x4                                            241.1   40.1    170-290  ok
+Aserradero N3 y mina N3                                         267.0   26.0    200-330  ok
+Largo plazo: aserradero y mina N5                               431.9  164.9    330-900  ok
 
-Herramientas rotas y rehechas: {'pico_madera': 2, 'pico_piedra': 10, 'hacha_piedra': 1, 'pico_hierro': 1, 'pala_hierro': 1}
-Dónde se va el tiempo (min): fabricar 144, mineral_hierro 71, arcilla 35, recoger producción 29, mineral_oro 22, fibra 20, piel 19, piedra 18
+Herramientas rotas y rehechas: {'pico_madera': 3, 'pico_piedra': 9, 'hacha_piedra': 1, 'hacha_madera': 1, 'pico_hierro': 2, 'pala_hierro': 1}
+Dónde se va el tiempo (min): fabricar 158, mineral_hierro 73, arcilla 36, piedra 35, recoger producción 30, mineral_oro 24, fibra 20, piel 19
+
+Casas 4x4 (min)          recolectar  fabricar  colocar  total
+  madera                        4.0       3.1      3.5   10.6
+  troncos                       1.9       3.5      3.5    9.0
+  adobe                        12.2       5.4      3.5   21.1
+  piedra                       18.9      10.5      3.5   33.0
+  ladrillo                     15.5      18.0      3.5   37.0
 
 Sensibilidad (min)       experto x0.75   medio x1   tranquilo x1.6
   Hacha y pico de piedra                      4          5            7
-  Fundición y primer lingote de hierro       29         35           50
-  Buey y aserradero-vivero N1                67         81          114
-  Armadura de hierro completa               121        143          195
-  Aserradero N3 y mina N3                   185        219          294
-  Largo plazo: aserradero y mina N5         331        382          505
+  Fundición y primer lingote de hierro       34         41           57
+  Buey y aserradero-vivero N1               104        123          169
+  Armadura de hierro completa               157        185          250
+  Aserradero N3 y mina N3                   230        267          356
+  Largo plazo: aserradero y mina N5         375        432          569
 ```
 
 **Límites del modelo.** No simula hambre, combate, muerte, noche, ni distancias reales entre biomas; el jugador sigue la lista de hitos sin desviarse, así que una partida real será bastante más larga (la columna "tranquilo" es una referencia). "fabricar" incluye esperar la mitad del tiempo de horno, fundición, cocina y curtidor. Hay que validarlo jugando.

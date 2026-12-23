@@ -14,6 +14,16 @@ for x in RECETAS:                      # la primera receta de cada resultado es 
 
 GOLPE_S = 0.6                          # segundos por golpe (animación)
 EXPLORAR = 1.35                        # caminar, buscar, pelear, ordenar inventario
+COLOCAR_S = 3.0                        # segundos por pieza de construcción puesta en el mundo
+
+# Casas de referencia: planta 4x4 (16 suelos), 36 bloques de muro (la puerta ocupa 2) y 20 de tejado.
+CASAS = {
+    "madera":   {"suelo_tablas": 16, "pared_madera": 33, "puerta": 1, "ventana_madera": 1, "techo_paja": 20},
+    "troncos":  {"suelo_troncos": 16, "muro_troncos": 33, "puerta_troncos": 1, "ventana_troncos": 1, "techo_tablillas": 20},
+    "adobe":    {"suelo_adobe": 16, "muro_adobe": 33, "puerta_adobe": 1, "ventana_adobe": 1, "techo_paja": 20},
+    "piedra":   {"suelo_piedra": 16, "pared_piedra": 32, "puerta_piedra": 1, "ventana_piedra": 2, "techo_pizarra": 20},
+    "ladrillo": {"suelo_ladrillo": 16, "pared_ladrillo": 30, "puerta_ladrillo": 1, "ventana_ladrillo": 4, "techo_teja": 20},
+}
 NIVELES = ["mano", "madera", "piedra", "hierro"]
 GOLPES = {"arbol": [14, 11, 8, 4], "roca": [14, 11, 8, 4], "mena": [0, 0, 10, 5], "cavar": [0, 4, 3, 2]}
 DURAB = {"madera": 40, "piedra": 90, "hierro": 300}
@@ -78,8 +88,8 @@ EDIFICIOS = {
 }
 
 class Juego:
-    def __init__(s, factor=1.0):
-        s.t = 0.0; s.f = factor
+    def __init__(s, factor=1.0, fabrica=1.0):
+        s.t = 0.0; s.f = factor; s.fc = fabrica      # fc multiplica los tiempos de fabricación
         s.inv = defaultdict(float); s.hechos = set(); s.dur = {}
         s.edif = {}                     # nombre -> {nivel, buf}
         s.forraje = 0.0; s.ocupado = set(); s.roturas = defaultdict(int); s.gasto = defaultdict(float)
@@ -172,7 +182,7 @@ class Juego:
             if all(s.inv[k] >= v - 1e-9 for k, v in r["ingredientes"].items()): break
         for k, v in r["ingredientes"].items(): s.inv[k] -= v
         ts = r["tiempo_s"]
-        s.pasa(max(3, ts / 2) if r["estacion"] in HORNOS else ts, "fabricar")
+        s.pasa((max(3, ts / 2) if r["estacion"] in HORNOS else ts) * s.fc, "fabricar")
         s.inv[item] += r["cantidad"]; s.hechos.add(item)
         for niv, du in DURAB.items():
             if item.endswith("_" + niv) and item.split("_")[0] in ("hacha", "pico", "pala"): s.dur[item] = du
@@ -212,12 +222,13 @@ HITOS = [
  ("Hacha y pico de piedra", {"hacha_piedra": 1, "pico_piedra": 1}, {}, (3, 10)),
  ("Cofre y lanza", {"cofre": 1, "lanza_piedra": 1}, {}, (5, 15)),
  ("Pala, desplantador y mochila básica", {"pala_piedra": 1, "pala_jardinero": 1, "mochila_basica": 1}, {}, (8, 20)),
- ("Refugio (12 paredes, 9 techos, puerta, cama)", {"pared_madera": 12, "techo_paja": 9, "puerta": 1, "cama": 1}, {}, (12, 30)),
+ ("Primera casa de madera 4x4 y cama", dict(CASAS["madera"], cama=1), {}, (15, 20)),
  ("Horno y antorchas", {"horno": 1, "antorcha": 6}, {}, (15, 35)),
  ("Huerto, cocina y primer pan", {"cocina": 1, "pan": 4}, {"huerto": 1}, (25, 50)),
  ("Fundición y primer lingote de hierro", {"fundicion": 1, "lingote_hierro": 1}, {}, (30, 65)),
  ("Yunque", {"yunque": 1}, {}, (35, 75)),
  ("Hacha, pico y pala de hierro", {"hacha_hierro": 1, "pico_hierro": 1, "pala_hierro": 1}, {}, (45, 100)),
+ ("Casa de piedra 4x4", CASAS["piedra"], {}, (55, 110)),
  ("Telar, curtidor y mochila intermedia", {"mochila_intermedia": 1}, {}, (60, 130)),
  ("Buey y aserradero-vivero N1", {}, {"aserradero": 1}, (75, 150)),
  ("Mina N1 y corral", {}, {"mina": 1, "corral": 1}, (85, 170)),
@@ -225,14 +236,16 @@ HITOS = [
  ("Aserradero N2 y mina N2", {}, {"aserradero": 2, "mina": 2}, (110, 220)),
  ("Armadura de hierro completa", {"casco_hierro": 1, "peto_hierro": 1, "grebas_hierro": 1}, {}, (130, 250)),
  ("Mochila de viajero", {"mochila_viajero": 1}, {}, (150, 270)),
- ("Casa de piedra y ladrillo (24 paredes, 16 tejas, 4 ventanas)", {"pared_piedra": 12, "pared_ladrillo": 12, "techo_teja": 16, "ventana": 4}, {}, (170, 290)),
+ ("Casa de ladrillo 4x4", CASAS["ladrillo"], {}, (170, 290)),
  ("Aserradero N3 y mina N3", {}, {"aserradero": 3, "mina": 3, "huerto": 2, "colmenar": 1}, (200, 330)),
  ("Largo plazo: aserradero y mina N5", {"lampara_cuarzo": 2}, {"aserradero": 5, "mina": 5}, (330, 900)),
 ]
 
-def simular(factor=1.0):
-    j = Juego(factor); filas = []; ant = 0.0
+def simular(factor=1.0, fabrica=1.0, hasta=None):
+    """Recorre los hitos; 'hasta' corta antes del hito cuyo nombre empiece así."""
+    j = Juego(factor, fabrica); filas = []; ant = 0.0
     for nom, objs, edifs, (lo, hi) in HITOS:
+        if hasta and nom.startswith(hasta): break
         for _ in range(10):
             for e, n in edifs.items(): j.mejorar(e, n)
             for k, v in objs.items(): j.alimentar(); j.asegura(k, v)
@@ -240,10 +253,28 @@ def simular(factor=1.0):
         for k, v in objs.items():
             if not k.startswith(("hacha_", "pico_", "pala_", "mochila_")) and k not in REC_ESTACIONES:
                 j.inv[k] -= v      # colocado o consumido
+                if k in PIEZAS: j.pasa(COLOCAR_S * v, "colocar")
         m = j.t / 60
         estado = "rápido" if m < lo else ("lento" if m > hi else "ok")
         filas.append((nom, m, m - ant, lo, hi, estado)); ant = m
     return j, filas
+
+PIEZAS = {x["resultado"] for x in RECETAS if "pieza" in x}
+
+# cada casa se mide construyéndola en su momento de la partida (justo antes del hito indicado)
+ANTES_DE = {"madera": "Primera casa", "troncos": "Primera casa", "adobe": "Fundición", "piedra": "Casa de piedra", "ladrillo": "Casa de ladrillo"}
+
+def casa(nombre, factor=1.0, fabrica=1.0):
+    """Minutos (recolectar, fabricar, colocar) que añade construir una casa."""
+    j, _ = simular(factor, fabrica, hasta=ANTES_DE[nombre])
+    ant = dict(j.gasto); plan = CASAS[nombre]
+    for _ in range(10):
+        for k, v in plan.items(): j.asegura(k, v)
+        if all(j.inv[k] >= v - 1e-9 for k, v in plan.items()): break
+    j.pasa(COLOCAR_S * sum(plan.values()), "colocar")
+    d = {k: (v - ant.get(k, 0)) / 60 for k, v in j.gasto.items()}
+    fab, col = d.pop("fabricar", 0), d.pop("colocar", 0)
+    return sum(d.values()), fab, col
 
 REC_ESTACIONES = {x["resultado"] for x in RECETAS if x["categoria"] == "estaciones"}
 
@@ -291,6 +322,10 @@ if __name__ == "__main__":
     print("\nHerramientas rotas y rehechas:", dict(j.roturas))
     top = sorted(j.gasto.items(), key=lambda x: -x[1])[:8]
     print("Dónde se va el tiempo (min):", ", ".join(f"{k} {v/60:.0f}" for k, v in top))
+    print("\nCasas 4x4 (min)          recolectar  fabricar  colocar  total")
+    for c in CASAS:
+        r_, f_, p_ = casa(c)
+        print(f"  {c:22} {r_:10.1f} {f_:9.1f} {p_:8.1f} {r_ + f_ + p_:6.1f}")
     _, lento = simular(1.6); _, rapido = simular(0.75)
     print("\nSensibilidad (min)       experto x0.75   medio x1   tranquilo x1.6")
     for a_, b_, c_ in zip(rapido, filas, lento):
