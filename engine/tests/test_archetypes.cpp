@@ -3,6 +3,8 @@
 #include <cmath>
 #include "archetypes.hpp"
 #include "asset.hpp"
+#include "renderer.hpp"
+#include "session.hpp"
 #include "testutil.hpp"
 
 using namespace pm;
@@ -43,7 +45,7 @@ static void walk(const Json& o, Fp& f) {
 int main() {
   // 1) defaults == assets/*.json de la referencia (orden de claves incluido)
   for (const std::string& n : archetype_names()) {
-    if (n == "persona") continue;   // arquetipo propio de C++ (sin referencia Python); ver test_persona
+    if (n == "persona" || n == "cow") continue;   // arquetipos propios de C++ (sin referencia Python)
     Json want = read_json(std::string(PM_ASSETS_DIR) + "/" + n + ".json");
     Json got = archetype_build(n, Json::object());
     std::string where;
@@ -101,6 +103,41 @@ int main() {
     Json t = Json::object();
     t.set("blobs", 17);
     CHECK(archetype_normalize("tree", t).get("blobs").as_int() == 5);
+  }
+  // 2d) ganado: medidas reales (modelo en metros), razas, buey y animaciones
+  {
+    auto build = [](const char* kind, const char* breed) {
+      Json q = Json::object();
+      q.set("kind", kind); q.set("breed", breed);
+      return build_asset(archetype_build("cow", q));
+    };
+    auto part_top = [](const Asset& a, const char* name) {
+      Asset one = Asset(a.data);
+      std::vector<Part> keep;
+      for (const Part& p : one.parts) if (p.name == name) keep.push_back(p);
+      one.parts = keep;
+      return asset_bounds(one, nullptr).hi[1];
+    };
+    auto cow = build("cow", "holstein"), ox = build("ox", "brown");
+    const Bounds3 b = asset_bounds(*cow, nullptr);
+    const double w = part_top(*cow, "withers"), wo = part_top(*ox, "withers"), len = b.hi[2] - b.lo[2];
+    std::printf("  vaca: cruz %.2f m, alto %.2f, morro-ancas %.2f, ancho %.2f; buey cruz %.2f m\n", w, b.hi[1], len,
+                b.hi[0] - b.lo[0], wo);
+    CHECK(w > 1.34 && w < 1.46);
+    CHECK(wo > 1.50 && wo < 1.62);
+    CHECK(len > 2.2 && len < 2.75);
+    CHECK(cow->parts.size() > 40);
+    bool udder = false, udder_ox = false;
+    for (const Part& p : cow->parts) udder |= p.name == "udder";
+    for (const Part& p : ox->parts) udder_ox |= p.name == "udder";
+    CHECK(udder && !udder_ox);
+    for (const char* breed : {"holstein", "jersey", "hereford", "angus", "brown"}) build("cow", breed);
+    std::shared_ptr<Asset> a = asset_from_archetype("cow", false, 0, Json::object());
+    SessionOptions o;
+    o.preset = "paradice";
+    o.anims = {"idle", "walk", "graze", "pull", "rest"};
+    Session s(a, false, 0, o);
+    CHECK(s.clip_count() == 5);
   }
   // 3) errores: arquetipo inexistente
   bool threw = false;

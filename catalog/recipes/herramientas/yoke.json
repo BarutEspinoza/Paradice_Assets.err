@@ -1,0 +1,22 @@
+{
+ "id": "tool.yoke",
+ "label_es": "Yugo de buey",
+ "category": "herramientas",
+ "tags": ["granja", "buey", "arreos"],
+ "params": [],
+ "bones": {"root": {}},
+ "parts": [
+  {"id": "bar", "shape": "capsule", "bone": "root", "from": [-0.55, 0.42, 0], "to": [0.55, 0.42, 0], "radius": 0.07, "material": "wood"},
+  {"id": "crest", "shape": "box", "bone": "root", "pos": [0, 0.47, 0], "size": [0.14, 0.05, 0.07], "round": 0.04, "material": "wood"},
+  {"id": "bow_l1", "shape": "capsule", "bone": "root", "from": [-0.43, 0.42, 0], "to": [-0.40, 0.08, 0], "radius": 0.035, "material": "strap"},
+  {"id": "bow_l2", "shape": "capsule", "bone": "root", "from": [-0.17, 0.42, 0], "to": [-0.20, 0.08, 0], "radius": 0.035, "material": "strap"},
+  {"id": "bow_l3", "shape": "capsule", "bone": "root", "from": [-0.40, 0.08, 0], "to": [-0.20, 0.08, 0], "radius": 0.035, "material": "strap"},
+  {"id": "bow_r1", "shape": "capsule", "bone": "root", "from": [0.43, 0.42, 0], "to": [0.40, 0.08, 0], "radius": 0.035, "material": "strap"},
+  {"id": "bow_r2", "shape": "capsule", "bone": "root", "from": [0.17, 0.42, 0], "to": [0.20, 0.08, 0], "radius": 0.035, "material": "strap"},
+  {"id": "bow_r3", "shape": "capsule", "bone": "root", "from": [0.40, 0.08, 0], "to": [0.20, 0.08, 0], "radius": 0.035, "material": "strap"}
+ ],
+ "materials": {"wood": {"ramp": "wood_light"}, "strap": {"ramp": "leather"}},
+ "shadow": {"rx": 0.6, "rz": 0.12},
+ "fit": 1.3,
+ "animations": [{"name": "idle", "animator": "static"}]
+}

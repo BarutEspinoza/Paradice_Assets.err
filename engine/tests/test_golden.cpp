@@ -107,7 +107,7 @@ int main() {
   // esquemas de parámetros: texto idéntico al de `python -m generator schema <arquetipo>`
   for (size_t i = 0; i < pm_archetype_count(); i++) {
     const char* an = pm_archetype_name(i);
-    if (std::string(an) == "persona") continue;   // sin referencia Python (ver test_persona)
+    if (std::string(an) == "persona" || std::string(an) == "cow") continue;   // sin referencia Python
     pm_buffer sb = {nullptr, 0};
     CHECK_OK(pm_archetype_schema(an, &sb));
     std::string want = strip_cr(read_file(std::string(PM_GOLDEN_DIR) + "/schema/" + an + ".json"));

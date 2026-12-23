@@ -281,6 +281,9 @@ void cast_parts(const Asset& asset, const std::vector<Part>& parts, const Camera
   sc.lam.assign(n, 0.0f);
   const V3 dT = v3(cam.d[0] * kT0, cam.d[1] * kT0, cam.d[2] * kT0);
   const Weather& wx = asset.weather;
+  std::vector<BoneXf> rest;   // solo si hay materiales con manchas
+  for (const Material& m : asset.materials)
+    if (m.patch_mat >= 0) { rest = asset.skeleton->fk(nullptr); break; }
   for (size_t k = 0; k < parts.size(); k++) {
     const Part& part = parts[k];
     const M3& R = sc.pw[k].R;
@@ -331,6 +334,15 @@ void cast_parts(const Asset& asset, const std::vector<Part>& parts, const Camera
           if (f & WX_DIRT) mat_here = (int16_t)wx.dirt_mat;
           if (f & WX_MOSS) mat_here = (int16_t)wx.moss_mat;
           crack = (f & WX_CRACK) != 0;
+        }
+        if (!rest.empty() && mat_here == pmat) {
+          const Material& m = asset.materials[(size_t)pmat];
+          if (m.patch_mat >= 0) {   // punto en reposo: las manchas viajan pegadas al cuerpo
+            const V3 pl = v3(ol[0] + tt * dl[0], ol[1] + tt * dl[1], ol[2] + tt * dl[2]);
+            const V3 q = mulv(rest[(size_t)part.bone].R, mulv(part.R, pl) + part.t) + rest[(size_t)part.bone].t;
+            const double f = 1.0 / m.patch_scale;
+            if (fbm(q[0] * f + 7.3, q[1] * f + 3.1, q[2] * f + 5.9, m.patch_seed) > m.patch_cut) mat_here = (int16_t)m.patch_mat;
+          }
         }
         double l = dotv(nw[0], nw[1], nw[2], light_w[0], light_w[1], light_w[2]);
         if (!(l > 0.0)) l = 0.0;
