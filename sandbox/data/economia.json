@@ -17,257 +17,1119 @@
    "armaduras": 1,
    "mochilas": 1
   },
-  "pila_excepciones": {"antorcha": 50, "flechas": 99},
-  "mochilas": {"mochila_basica": 3, "mochila_intermedia": 6, "mochila_viajero": 9}
+  "pila_excepciones": {
+   "antorcha": 50,
+   "flechas": 99
+  },
+  "mochilas": {
+   "mochila_basica": 3,
+   "mochila_intermedia": 6,
+   "mochila_viajero": 9
+  }
  },
  "objetos": {
-  "tronco": {"nombre": "Tronco", "color": "8a5a30", "forma": "tronco", "pila": 99, "sprite": "mat_log_oak"},
-  "resina": {"nombre": "Resina", "color": "e0962a", "forma": "gota", "pila": 99},
-  "semilla_arbol": {"nombre": "Semilla de árbol", "color": "a8763c", "forma": "semillas", "pila": 99},
-  "palos": {"nombre": "Palos", "color": "b98a52", "forma": "palos", "pila": 99},
-  "fibra": {"nombre": "Fibra", "color": "8fc04a", "forma": "fibra", "pila": 99},
-  "bayas": {"nombre": "Bayas", "color": "c8325a", "forma": "bayas", "pila": 20},
-  "piedra": {"nombre": "Piedra", "color": "9aa0a6", "forma": "piedra", "pila": 99, "sprite": "mat_stone_rock"},
-  "mineral_hierro": {"nombre": "Mineral de hierro", "color": "b0643c", "forma": "mineral", "pila": 99},
-  "mineral_cobre": {"nombre": "Mineral de cobre", "color": "3fae8c", "forma": "mineral", "pila": 99},
-  "mineral_estano": {"nombre": "Mineral de estaño", "color": "c9d3dc", "forma": "mineral", "pila": 99},
-  "mineral_oro": {"nombre": "Mineral de oro", "color": "f2c230", "forma": "mineral", "pila": 99},
-  "cuarzo": {"nombre": "Cuarzo", "color": "bfeaf5", "forma": "mineral", "pila": 99},
-  "carbon": {"nombre": "Carbón", "color": "5a5a68", "forma": "piedra", "pila": 99},
-  "tierra": {"nombre": "Tierra", "color": "7a4f2c", "forma": "monton", "pila": 99},
-  "arena": {"nombre": "Arena", "color": "e6d28c", "forma": "monton", "pila": 99},
-  "grava": {"nombre": "Grava", "color": "8c8a86", "forma": "monton", "pila": 99},
-  "arcilla": {"nombre": "Arcilla", "color": "c0704a", "forma": "monton", "pila": 99},
-  "sal": {"nombre": "Sal", "color": "f4f4f0", "forma": "monton", "pila": 99},
-  "musgo": {"nombre": "Musgo", "color": "4f8a3a", "forma": "monton", "pila": 99},
-  "insecto": {"nombre": "Insecto", "color": "6a4a8a", "forma": "bayas", "pila": 99},
-  "caracol": {"nombre": "Caracol", "color": "b08c6a", "forma": "gota", "pila": 99},
-  "lombriz": {"nombre": "Lombriz", "color": "d8807a", "forma": "fibra", "pila": 99},
-  "flor": {"nombre": "Flor", "color": "ff7ab0", "forma": "bayas", "pila": 20},
-  "semilla_cultivo": {"nombre": "Semillas de cultivo", "color": "d8c060", "forma": "semillas", "pila": 99},
-  "trigo": {"nombre": "Trigo", "color": "e8c24a", "forma": "fibra", "pila": 50},
-  "verdura": {"nombre": "Verdura", "color": "58b04a", "forma": "comida", "pila": 50},
-  "piel": {"nombre": "Piel", "color": "b9855a", "forma": "monton", "pila": 20},
-  "carne_cruda": {"nombre": "Carne cruda", "color": "d0505a", "forma": "comida", "pila": 20},
-  "pluma": {"nombre": "Pluma", "color": "e8e8f0", "forma": "fibra", "pila": 99},
-  "pescado": {"nombre": "Pescado", "color": "6aa8d0", "forma": "comida", "pila": 20},
-  "leche": {"nombre": "Leche", "color": "f8f8f8", "forma": "gota", "pila": 20},
-  "huevo": {"nombre": "Huevo", "color": "f0e4c8", "forma": "gota", "pila": 20},
-  "lana": {"nombre": "Lana", "color": "ece8dc", "forma": "monton", "pila": 20},
-  "miel": {"nombre": "Miel", "color": "f0a818", "forma": "gota", "pila": 20},
-  "cera": {"nombre": "Cera", "color": "f6dc7a", "forma": "monton", "pila": 20},
-  "cubo_agua": {"nombre": "Cubo con agua", "color": "4a9ae0", "forma": "cubo", "pila": 1},
-  "cubo_agua_mar": {"nombre": "Cubo con agua de mar", "color": "2f7ab8", "forma": "cubo", "pila": 1},
-  "pienso": {"nombre": "Pienso", "color": "c8a050", "forma": "monton", "pila": 99}
+  "tronco": {
+   "nombre": "Tronco",
+   "color": "8a5a30",
+   "forma": "tronco",
+   "pila": 99,
+   "sprite": "mat_log_oak"
+  },
+  "resina": {
+   "nombre": "Resina",
+   "color": "e0962a",
+   "forma": "gota",
+   "pila": 99
+  },
+  "semilla_arbol": {
+   "nombre": "Semilla de árbol",
+   "color": "a8763c",
+   "forma": "semillas",
+   "pila": 99
+  },
+  "palos": {
+   "nombre": "Palos",
+   "color": "b98a52",
+   "forma": "palos",
+   "pila": 99
+  },
+  "fibra": {
+   "nombre": "Fibra",
+   "color": "8fc04a",
+   "forma": "fibra",
+   "pila": 99
+  },
+  "bayas": {
+   "nombre": "Bayas",
+   "color": "c8325a",
+   "forma": "bayas",
+   "pila": 20
+  },
+  "piedra": {
+   "nombre": "Piedra",
+   "color": "9aa0a6",
+   "forma": "piedra",
+   "pila": 99,
+   "sprite": "mat_stone_rock"
+  },
+  "mineral_hierro": {
+   "nombre": "Mineral de hierro",
+   "color": "b0643c",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "mineral_cobre": {
+   "nombre": "Mineral de cobre",
+   "color": "3fae8c",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "mineral_estano": {
+   "nombre": "Mineral de estaño",
+   "color": "c9d3dc",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "mineral_oro": {
+   "nombre": "Mineral de oro",
+   "color": "f2c230",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "cuarzo": {
+   "nombre": "Cuarzo",
+   "color": "bfeaf5",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "carbon": {
+   "nombre": "Carbón",
+   "color": "5a5a68",
+   "forma": "piedra",
+   "pila": 99
+  },
+  "tierra": {
+   "nombre": "Tierra",
+   "color": "7a4f2c",
+   "forma": "monton",
+   "pila": 99
+  },
+  "arena": {
+   "nombre": "Arena",
+   "color": "e6d28c",
+   "forma": "monton",
+   "pila": 99
+  },
+  "grava": {
+   "nombre": "Grava",
+   "color": "8c8a86",
+   "forma": "monton",
+   "pila": 99
+  },
+  "arcilla": {
+   "nombre": "Arcilla",
+   "color": "c0704a",
+   "forma": "monton",
+   "pila": 99
+  },
+  "sal": {
+   "nombre": "Sal",
+   "color": "f4f4f0",
+   "forma": "monton",
+   "pila": 99
+  },
+  "musgo": {
+   "nombre": "Musgo",
+   "color": "4f8a3a",
+   "forma": "monton",
+   "pila": 99
+  },
+  "insecto": {
+   "nombre": "Insecto",
+   "color": "6a4a8a",
+   "forma": "bayas",
+   "pila": 99
+  },
+  "caracol": {
+   "nombre": "Caracol",
+   "color": "b08c6a",
+   "forma": "gota",
+   "pila": 99
+  },
+  "lombriz": {
+   "nombre": "Lombriz",
+   "color": "d8807a",
+   "forma": "fibra",
+   "pila": 99
+  },
+  "flor": {
+   "nombre": "Flor",
+   "color": "ff7ab0",
+   "forma": "bayas",
+   "pila": 20
+  },
+  "semilla_cultivo": {
+   "nombre": "Semillas de cultivo",
+   "color": "d8c060",
+   "forma": "semillas",
+   "pila": 99
+  },
+  "trigo": {
+   "nombre": "Trigo",
+   "color": "e8c24a",
+   "forma": "fibra",
+   "pila": 50
+  },
+  "verdura": {
+   "nombre": "Verdura",
+   "color": "58b04a",
+   "forma": "comida",
+   "pila": 50
+  },
+  "piel": {
+   "nombre": "Piel",
+   "color": "b9855a",
+   "forma": "monton",
+   "pila": 20
+  },
+  "carne_cruda": {
+   "nombre": "Carne cruda",
+   "color": "d0505a",
+   "forma": "comida",
+   "pila": 20
+  },
+  "pluma": {
+   "nombre": "Pluma",
+   "color": "e8e8f0",
+   "forma": "fibra",
+   "pila": 99
+  },
+  "pescado": {
+   "nombre": "Pescado",
+   "color": "6aa8d0",
+   "forma": "comida",
+   "pila": 20
+  },
+  "leche": {
+   "nombre": "Leche",
+   "color": "f8f8f8",
+   "forma": "gota",
+   "pila": 20
+  },
+  "huevo": {
+   "nombre": "Huevo",
+   "color": "f0e4c8",
+   "forma": "gota",
+   "pila": 20
+  },
+  "lana": {
+   "nombre": "Lana",
+   "color": "ece8dc",
+   "forma": "monton",
+   "pila": 20
+  },
+  "miel": {
+   "nombre": "Miel",
+   "color": "f0a818",
+   "forma": "gota",
+   "pila": 20
+  },
+  "cera": {
+   "nombre": "Cera",
+   "color": "f6dc7a",
+   "forma": "monton",
+   "pila": 20
+  },
+  "cubo_agua": {
+   "nombre": "Cubo con agua",
+   "color": "4a9ae0",
+   "forma": "cubo",
+   "pila": 1
+  },
+  "cubo_agua_mar": {
+   "nombre": "Cubo con agua de mar",
+   "color": "2f7ab8",
+   "forma": "cubo",
+   "pila": 1
+  },
+  "pienso": {
+   "nombre": "Pienso",
+   "color": "c8a050",
+   "forma": "monton",
+   "pila": 99
+  }
  },
  "aspecto": {
-  "tablones": ["c89058", "tabla", "mat_planks_stack"],
-  "cuerda": ["c8a868", "cuerda", "mat_rope_hemp"],
-  "forraje": ["a8b84a", "fibra"],
-  "vidrio": ["a8e0f0", "lingote"],
-  "ladrillo": ["c05038", "ladrillo"],
-  "teja": ["d06038", "ladrillo"],
-  "vasija": ["c07850", "cubo"],
-  "cal": ["eeeee4", "monton"],
-  "argamasa": ["b8b4a8", "monton"],
-  "adobe": ["c09060", "ladrillo"],
-  "piedra_cortada": ["b4bac0", "ladrillo"],
-  "pizarra": ["5c6878", "ladrillo"],
-  "tablillas": ["a87040", "tabla"],
-  "lingote_cobre": ["d8784a", "lingote", "mat_ingot_copper"],
-  "lingote_hierro": ["c0c4cc", "lingote", "mat_ingot_iron"],
-  "lingote_estano": ["d8dee6", "lingote"],
-  "lingote_bronce": ["c8903c", "lingote"],
-  "lingote_oro": ["f8cc30", "lingote"],
-  "clavos": ["a0a4ac", "palos"],
-  "tela": ["d8d0c0", "tabla", "mat_cloth_linen"],
-  "cuero": ["9a6038", "monton", "mat_hide_leather"],
-  "antorcha": ["f09030", "antorcha"],
-  "mesa_trabajo": ["b07840", "mesa", "mob_workbench_carpenter"],
-  "fogata": ["f08020", "antorcha", "lit_campfire"],
-  "horno": ["b86848", "horno"],
-  "fundicion": ["706870", "horno"],
-  "yunque": ["6c7078", "mesa", "mob_anvil_smith"],
-  "telar": ["a87848", "mesa", "mob_loom_floor"],
-  "cocina": ["887068", "mesa", "lit_campfire_pot"],
-  "curtidor": ["8a6a48", "cubo", "cnt_barrel_wood"],
-  "mesa_cantero": ["989ca0", "mesa", "mob_butcher_block"],
-  "cofre": ["a06a30", "cofre", "cnt_chest_wood"],
-  "aserradero": ["b88850", "casa"],
-  "mina": ["808890", "casa"],
-  "huerto": ["6a9a40", "casa", "nat_crop_plot_full"],
-  "cama": ["c04848", "mesa", "mob_bed_single"]
+  "tablones": [
+   "c89058",
+   "tabla",
+   "mat_planks_stack"
+  ],
+  "cuerda": [
+   "c8a868",
+   "cuerda",
+   "mat_rope_hemp"
+  ],
+  "forraje": [
+   "a8b84a",
+   "fibra"
+  ],
+  "vidrio": [
+   "a8e0f0",
+   "lingote"
+  ],
+  "ladrillo": [
+   "c05038",
+   "ladrillo"
+  ],
+  "teja": [
+   "d06038",
+   "ladrillo"
+  ],
+  "vasija": [
+   "c07850",
+   "cubo"
+  ],
+  "cal": [
+   "eeeee4",
+   "monton"
+  ],
+  "argamasa": [
+   "b8b4a8",
+   "monton"
+  ],
+  "adobe": [
+   "c09060",
+   "ladrillo"
+  ],
+  "piedra_cortada": [
+   "b4bac0",
+   "ladrillo"
+  ],
+  "pizarra": [
+   "5c6878",
+   "ladrillo"
+  ],
+  "tablillas": [
+   "a87040",
+   "tabla"
+  ],
+  "lingote_cobre": [
+   "d8784a",
+   "lingote",
+   "mat_ingot_copper"
+  ],
+  "lingote_hierro": [
+   "c0c4cc",
+   "lingote",
+   "mat_ingot_iron"
+  ],
+  "lingote_estano": [
+   "d8dee6",
+   "lingote"
+  ],
+  "lingote_bronce": [
+   "c8903c",
+   "lingote"
+  ],
+  "lingote_oro": [
+   "f8cc30",
+   "lingote"
+  ],
+  "clavos": [
+   "a0a4ac",
+   "palos"
+  ],
+  "tela": [
+   "d8d0c0",
+   "tabla",
+   "mat_cloth_linen"
+  ],
+  "cuero": [
+   "9a6038",
+   "monton",
+   "mat_hide_leather"
+  ],
+  "antorcha": [
+   "f09030",
+   "antorcha"
+  ],
+  "mesa_trabajo": [
+   "b07840",
+   "mesa",
+   "mob_workbench_carpenter"
+  ],
+  "fogata": [
+   "f08020",
+   "antorcha",
+   "lit_campfire"
+  ],
+  "horno": [
+   "b86848",
+   "horno"
+  ],
+  "fundicion": [
+   "706870",
+   "horno"
+  ],
+  "yunque": [
+   "6c7078",
+   "mesa",
+   "mob_anvil_smith"
+  ],
+  "telar": [
+   "a87848",
+   "mesa",
+   "mob_loom_floor"
+  ],
+  "cocina": [
+   "887068",
+   "mesa",
+   "lit_campfire_pot"
+  ],
+  "curtidor": [
+   "8a6a48",
+   "cubo",
+   "cnt_barrel_wood"
+  ],
+  "mesa_cantero": [
+   "989ca0",
+   "mesa",
+   "mob_butcher_block"
+  ],
+  "cofre": [
+   "a06a30",
+   "cofre",
+   "cnt_chest_wood"
+  ],
+  "aserradero": [
+   "b88850",
+   "casa"
+  ],
+  "mina": [
+   "808890",
+   "casa"
+  ],
+  "huerto": [
+   "6a9a40",
+   "casa",
+   "nat_crop_plot_full"
+  ],
+  "cama": [
+   "c04848",
+   "mesa",
+   "mob_bed_single"
+  ]
  },
  "herramientas": {
-  "hacha_madera": {"tipo": "hacha", "nivel": "madera", "durabilidad": 40, "dano": 8},
-  "hacha_piedra": {"tipo": "hacha", "nivel": "piedra", "durabilidad": 90, "dano": 12},
-  "hacha_hierro": {"tipo": "hacha", "nivel": "hierro", "durabilidad": 300, "dano": 18},
-  "pico_madera": {"tipo": "pico", "nivel": "madera", "durabilidad": 40, "dano": 7},
-  "pico_piedra": {"tipo": "pico", "nivel": "piedra", "durabilidad": 90, "dano": 10},
-  "pico_hierro": {"tipo": "pico", "nivel": "hierro", "durabilidad": 300, "dano": 15},
-  "pala_madera": {"tipo": "pala", "nivel": "madera", "durabilidad": 40, "dano": 0},
-  "pala_piedra": {"tipo": "pala", "nivel": "piedra", "durabilidad": 90, "dano": 0},
-  "pala_hierro": {"tipo": "pala", "nivel": "hierro", "durabilidad": 300, "dano": 0},
-  "garrote": {"tipo": "garrote", "nivel": "madera", "durabilidad": 40, "dano": 9},
-  "lanza_piedra": {"tipo": "lanza", "nivel": "piedra", "durabilidad": 60, "dano": 16},
-  "espada_bronce": {"tipo": "espada", "nivel": "piedra", "durabilidad": 200, "dano": 22},
-  "espada_hierro": {"tipo": "espada", "nivel": "hierro", "durabilidad": 350, "dano": 30},
-  "arco": {"tipo": "arco", "nivel": "madera", "durabilidad": 80, "dano": 14},
-  "martillo": {"tipo": "martillo", "nivel": "piedra", "durabilidad": 90, "dano": 0},
-  "azada": {"tipo": "azada", "nivel": "piedra", "durabilidad": 90, "dano": 0},
-  "pala_jardinero": {"tipo": "desplantador", "nivel": "piedra", "durabilidad": 90, "dano": 0},
-  "pala_jardinero_hierro": {"tipo": "desplantador", "nivel": "hierro", "durabilidad": 300, "dano": 0},
-  "cana_pescar": {"tipo": "cana", "nivel": "madera", "durabilidad": 60, "dano": 0},
-  "cubo": {"tipo": "cubo", "nivel": "madera", "durabilidad": 0, "dano": 0},
-  "lazo": {"tipo": "lazo", "nivel": "madera", "durabilidad": 0, "dano": 0},
-  "tijeras": {"tipo": "tijeras", "nivel": "hierro", "durabilidad": 0, "dano": 0},
-  "red_insectos": {"tipo": "red", "nivel": "madera", "durabilidad": 0, "dano": 0}
+  "hacha_madera": {
+   "tipo": "hacha",
+   "nivel": "madera",
+   "durabilidad": 40,
+   "dano": 8
+  },
+  "hacha_piedra": {
+   "tipo": "hacha",
+   "nivel": "piedra",
+   "durabilidad": 90,
+   "dano": 12
+  },
+  "hacha_hierro": {
+   "tipo": "hacha",
+   "nivel": "hierro",
+   "durabilidad": 300,
+   "dano": 18
+  },
+  "pico_madera": {
+   "tipo": "pico",
+   "nivel": "madera",
+   "durabilidad": 40,
+   "dano": 7
+  },
+  "pico_piedra": {
+   "tipo": "pico",
+   "nivel": "piedra",
+   "durabilidad": 90,
+   "dano": 10
+  },
+  "pico_hierro": {
+   "tipo": "pico",
+   "nivel": "hierro",
+   "durabilidad": 300,
+   "dano": 15
+  },
+  "pala_madera": {
+   "tipo": "pala",
+   "nivel": "madera",
+   "durabilidad": 40,
+   "dano": 0
+  },
+  "pala_piedra": {
+   "tipo": "pala",
+   "nivel": "piedra",
+   "durabilidad": 90,
+   "dano": 0
+  },
+  "pala_hierro": {
+   "tipo": "pala",
+   "nivel": "hierro",
+   "durabilidad": 300,
+   "dano": 0
+  },
+  "garrote": {
+   "tipo": "garrote",
+   "nivel": "madera",
+   "durabilidad": 40,
+   "dano": 9
+  },
+  "lanza_piedra": {
+   "tipo": "lanza",
+   "nivel": "piedra",
+   "durabilidad": 60,
+   "dano": 16
+  },
+  "espada_bronce": {
+   "tipo": "espada",
+   "nivel": "piedra",
+   "durabilidad": 200,
+   "dano": 22
+  },
+  "espada_hierro": {
+   "tipo": "espada",
+   "nivel": "hierro",
+   "durabilidad": 350,
+   "dano": 30
+  },
+  "arco": {
+   "tipo": "arco",
+   "nivel": "madera",
+   "durabilidad": 80,
+   "dano": 14
+  },
+  "martillo": {
+   "tipo": "martillo",
+   "nivel": "piedra",
+   "durabilidad": 90,
+   "dano": 0
+  },
+  "azada": {
+   "tipo": "azada",
+   "nivel": "piedra",
+   "durabilidad": 90,
+   "dano": 0
+  },
+  "pala_jardinero": {
+   "tipo": "desplantador",
+   "nivel": "piedra",
+   "durabilidad": 90,
+   "dano": 0
+  },
+  "pala_jardinero_hierro": {
+   "tipo": "desplantador",
+   "nivel": "hierro",
+   "durabilidad": 300,
+   "dano": 0
+  },
+  "cana_pescar": {
+   "tipo": "cana",
+   "nivel": "madera",
+   "durabilidad": 60,
+   "dano": 0
+  },
+  "cubo": {
+   "tipo": "cubo",
+   "nivel": "madera",
+   "durabilidad": 0,
+   "dano": 0
+  },
+  "lazo": {
+   "tipo": "lazo",
+   "nivel": "madera",
+   "durabilidad": 0,
+   "dano": 0
+  },
+  "tijeras": {
+   "tipo": "tijeras",
+   "nivel": "hierro",
+   "durabilidad": 0,
+   "dano": 0
+  },
+  "red_insectos": {
+   "tipo": "red",
+   "nivel": "madera",
+   "durabilidad": 0,
+   "dano": 0
+  }
  },
  "golpes": {
-  "tree": [14, 11, 8, 4],
-  "rock": [14, 11, 8, 4],
-  "ore": [0, 0, 10, 5],
-  "bush": [1, 1, 1, 1],
-  "pebble": [1, 1, 1, 1],
-  "twig": [1, 1, 1, 1],
-  "flower": [1, 1, 1, 1],
-  "cavar": [0, 4, 3, 2]
+  "tree": [
+   14,
+   11,
+   8,
+   4
+  ],
+  "rock": [
+   14,
+   11,
+   8,
+   4
+  ],
+  "ore": [
+   0,
+   0,
+   10,
+   5
+  ],
+  "bush": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "pebble": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "twig": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "flower": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "cavar": [
+   0,
+   4,
+   3,
+   2
+  ]
  },
  "recursos": {
   "tree": [
-   {"id": "tronco", "min": 4, "max": 6, "p": 1.0},
-   {"id": "palos", "min": 1, "max": 2, "p": 0.5},
-   {"id": "resina", "min": 1, "max": 1, "p": 0.3},
-   {"id": "semilla_arbol", "min": 0, "max": 2, "p": 1.0}
+   {
+    "id": "tronco",
+    "min": 4,
+    "max": 6,
+    "p": 1.0
+   },
+   {
+    "id": "palos",
+    "min": 1,
+    "max": 2,
+    "p": 0.5
+   },
+   {
+    "id": "resina",
+    "min": 1,
+    "max": 1,
+    "p": 0.3
+   },
+   {
+    "id": "semilla_arbol",
+    "min": 0,
+    "max": 2,
+    "p": 1.0
+   }
   ],
-  "rock": [{"id": "piedra", "min": 2, "max": 4, "p": 1.0}],
-  "pebble": [{"id": "piedra", "min": 1, "max": 1, "p": 1.0}],
-  "twig": [{"id": "palos", "min": 1, "max": 2, "p": 1.0}],
-  "bush": [{"id": "bayas", "min": 2, "max": 4, "p": 1.0}, {"id": "fibra", "min": 3, "max": 3, "p": 1.0}],
-  "flower": [{"id": "fibra", "min": 3, "max": 3, "p": 1.0}, {"id": "semilla_cultivo", "min": 1, "max": 1, "p": 0.25}],
-  "ore": [{"id": "mineral_hierro", "min": 2, "max": 4, "p": 1.0}],
-  "nat_ore_iron": [{"id": "mineral_hierro", "min": 2, "max": 4, "p": 1.0}],
-  "nat_ore_copper": [{"id": "mineral_cobre", "min": 2, "max": 4, "p": 1.0}],
-  "nat_ore_silver": [{"id": "mineral_estano", "min": 2, "max": 4, "p": 1.0}],
-  "nat_ore_coal": [{"id": "carbon", "min": 2, "max": 2, "p": 1.0}],
-  "nat_ore_gold": [{"id": "mineral_oro", "min": 1, "max": 2, "p": 1.0}],
-  "nat_ore_crystal": [{"id": "cuarzo", "min": 1, "max": 2, "p": 1.0}]
+  "rock": [
+   {
+    "id": "piedra",
+    "min": 2,
+    "max": 4,
+    "p": 1.0
+   }
+  ],
+  "pebble": [
+   {
+    "id": "piedra",
+    "min": 1,
+    "max": 1,
+    "p": 1.0
+   }
+  ],
+  "twig": [
+   {
+    "id": "palos",
+    "min": 1,
+    "max": 2,
+    "p": 1.0
+   }
+  ],
+  "bush": [
+   {
+    "id": "bayas",
+    "min": 2,
+    "max": 4,
+    "p": 1.0
+   },
+   {
+    "id": "fibra",
+    "min": 3,
+    "max": 3,
+    "p": 1.0
+   }
+  ],
+  "flower": [
+   {
+    "id": "fibra",
+    "min": 3,
+    "max": 3,
+    "p": 1.0
+   },
+   {
+    "id": "semilla_cultivo",
+    "min": 1,
+    "max": 1,
+    "p": 0.25
+   }
+  ],
+  "ore": [
+   {
+    "id": "mineral_hierro",
+    "min": 2,
+    "max": 4,
+    "p": 1.0
+   }
+  ],
+  "nat_ore_iron": [
+   {
+    "id": "mineral_hierro",
+    "min": 2,
+    "max": 4,
+    "p": 1.0
+   }
+  ],
+  "nat_ore_copper": [
+   {
+    "id": "mineral_cobre",
+    "min": 2,
+    "max": 4,
+    "p": 1.0
+   }
+  ],
+  "nat_ore_silver": [
+   {
+    "id": "mineral_estano",
+    "min": 2,
+    "max": 4,
+    "p": 1.0
+   }
+  ],
+  "nat_ore_coal": [
+   {
+    "id": "carbon",
+    "min": 2,
+    "max": 2,
+    "p": 1.0
+   }
+  ],
+  "nat_ore_gold": [
+   {
+    "id": "mineral_oro",
+    "min": 1,
+    "max": 2,
+    "p": 1.0
+   }
+  ],
+  "nat_ore_crystal": [
+   {
+    "id": "cuarzo",
+    "min": 1,
+    "max": 2,
+    "p": 1.0
+   }
+  ]
  },
  "pala": {
   "capas": 3,
   "cantidad": 2,
-  "extra": {"tierra": {"lombriz": 0.15}, "arena": {"sal": 0.05}},
+  "extra": {
+   "tierra": {
+    "lombriz": 0.15
+   },
+   "arena": {
+    "sal": 0.05
+   }
+  },
   "bosque": [
-   [["tierra", 1.0]],
-   [["tierra", 0.5], ["arcilla", 0.3], ["grava", 0.2]],
-   [["grava", 0.4], ["piedra", 0.5], ["mineral_hierro", 0.1]]
+   [
+    [
+     "tierra",
+     1.0
+    ]
+   ],
+   [
+    [
+     "tierra",
+     0.5
+    ],
+    [
+     "arcilla",
+     0.3
+    ],
+    [
+     "grava",
+     0.2
+    ]
+   ],
+   [
+    [
+     "grava",
+     0.4
+    ],
+    [
+     "piedra",
+     0.5
+    ],
+    [
+     "mineral_hierro",
+     0.1
+    ]
+   ]
   ],
-  "playa": [[["arena", 1.0]], [["arena", 0.6], ["arcilla", 0.4]], [["grava", 0.5], ["piedra", 0.5]]],
-  "arcilla": [[["arcilla", 1.0]], [["arcilla", 1.0]], [["grava", 0.5], ["piedra", 0.5]]],
-  "grava": [[["grava", 1.0]], [["grava", 0.6], ["piedra", 0.4]], [["piedra", 1.0]]],
-  "nieve": [[["tierra", 1.0]], [["grava", 1.0]], [["piedra", 0.97], ["cuarzo", 0.03]]],
-  "nivel_minimo": {"nieve": "piedra"}
+  "playa": [
+   [
+    [
+     "arena",
+     1.0
+    ]
+   ],
+   [
+    [
+     "arena",
+     0.6
+    ],
+    [
+     "arcilla",
+     0.4
+    ]
+   ],
+   [
+    [
+     "grava",
+     0.5
+    ],
+    [
+     "piedra",
+     0.5
+    ]
+   ]
+  ],
+  "arcilla": [
+   [
+    [
+     "arcilla",
+     1.0
+    ]
+   ],
+   [
+    [
+     "arcilla",
+     1.0
+    ]
+   ],
+   [
+    [
+     "grava",
+     0.5
+    ],
+    [
+     "piedra",
+     0.5
+    ]
+   ]
+  ],
+  "grava": [
+   [
+    [
+     "grava",
+     1.0
+    ]
+   ],
+   [
+    [
+     "grava",
+     0.6
+    ],
+    [
+     "piedra",
+     0.4
+    ]
+   ],
+   [
+    [
+     "piedra",
+     1.0
+    ]
+   ]
+  ],
+  "nieve": [
+   [
+    [
+     "tierra",
+     1.0
+    ]
+   ],
+   [
+    [
+     "grava",
+     1.0
+    ]
+   ],
+   [
+    [
+     "piedra",
+     0.97
+    ],
+    [
+     "cuarzo",
+     0.03
+    ]
+   ]
+  ],
+  "nivel_minimo": {
+   "nieve": "piedra"
+  }
  },
- "edificios_nota": "Ritmo elegido por el dueño: 8 por minuto en el nivel 1 (material principal). Niveles en proporción al diseño: aserradero x2 = 8, 12, 15, 20, 24 por minuto; mina x8/3 = 8, 10.67, 13.33, 16, 20. Almacén y probabilidades sin cambio. El huerto sigue como en el diseño.",
+ "edificios_nota": "Ritmo elegido por el dueño: 8 por minuto en el nivel 1 (material principal). Niveles en proporción al diseño: aserradero x2 = 8, 12, 15, 20, 24 por minuto; mina x8/3 = 8, 10.67, 13.33, 16, 20. Almacén y probabilidades sin cambio. Huerto x8 (pedido del dueño): ciclo /8 y almacén x8, 8 por minuto en el nivel 1. Mejoras que pedían bronce piden ahora hierro (bronce solo armas y armadura).",
  "edificios": {
   "aserradero": {
    "niveles": [
-    {"coste": {}, "ciclo": 7.5, "n": 1, "alm": 120, "prob": {"resina": 0.05, "semilla_arbol": 0.08}},
     {
-     "coste": {"tablones": 30, "lingote_hierro": 8, "cuerda": 4},
+     "coste": {},
+     "ciclo": 7.5,
+     "n": 1,
+     "alm": 120,
+     "prob": {
+      "resina": 0.05,
+      "semilla_arbol": 0.08
+     }
+    },
+    {
+     "coste": {
+      "tablones": 30,
+      "lingote_hierro": 8,
+      "cuerda": 4
+     },
      "ciclo": 5,
      "n": 1,
      "alm": 240,
-     "prob": {"resina": 0.07, "semilla_arbol": 0.1}
+     "prob": {
+      "resina": 0.07,
+      "semilla_arbol": 0.1
+     }
     },
     {
-     "coste": {"tablones": 60, "piedra": 40, "lingote_hierro": 14, "clavos": 16},
+     "coste": {
+      "tablones": 60,
+      "piedra": 40,
+      "lingote_hierro": 14,
+      "clavos": 16
+     },
      "ciclo": 4,
      "n": 1,
      "alm": 360,
-     "prob": {"resina": 0.1, "semilla_arbol": 0.12}
+     "prob": {
+      "resina": 0.1,
+      "semilla_arbol": 0.12
+     }
     },
     {
-     "coste": {"tablones": 100, "ladrillo": 40, "lingote_hierro": 20, "clavos": 32},
+     "coste": {
+      "tablones": 100,
+      "ladrillo": 40,
+      "lingote_hierro": 20,
+      "clavos": 32
+     },
      "ciclo": 3,
      "n": 1,
      "alm": 480,
-     "prob": {"resina": 0.13, "semilla_arbol": 0.14}
+     "prob": {
+      "resina": 0.13,
+      "semilla_arbol": 0.14
+     }
     },
     {
-     "coste": {"tablones": 160, "ladrillo": 80, "lingote_hierro": 30, "lingote_bronce": 12, "lingote_oro": 2},
+     "coste": {
+      "tablones": 160,
+      "ladrillo": 80,
+      "lingote_hierro": 42,
+      "lingote_oro": 2
+     },
      "ciclo": 2.5,
      "n": 1,
      "alm": 600,
-     "prob": {"resina": 0.16, "semilla_arbol": 0.16}
+     "prob": {
+      "resina": 0.16,
+      "semilla_arbol": 0.16
+     }
     }
    ],
    "principal": "tronco"
   },
   "mina": {
    "niveles": [
-    {"coste": {}, "ciclo": 7.5, "n": 1, "alm": 240, "prob": {"carbon": 0.1, "mineral_hierro": 0.05}},
     {
-     "coste": {"tablones": 20, "piedra": 60, "lingote_hierro": 6},
+     "coste": {},
+     "ciclo": 7.5,
+     "n": 1,
+     "alm": 240,
+     "prob": {
+      "carbon": 0.1,
+      "mineral_hierro": 0.05
+     }
+    },
+    {
+     "coste": {
+      "tablones": 20,
+      "piedra": 60,
+      "lingote_hierro": 6
+     },
      "ciclo": 5.625,
      "n": 1,
      "alm": 480,
-     "prob": {"carbon": 0.12, "mineral_hierro": 0.07, "mineral_cobre": 0.06, "mineral_estano": 0.03}
+     "prob": {
+      "carbon": 0.12,
+      "mineral_hierro": 0.07,
+      "mineral_cobre": 0.06,
+      "mineral_estano": 0.03
+     }
     },
     {
-     "coste": {"tablones": 50, "piedra": 120, "lingote_hierro": 14, "cuerda": 8},
+     "coste": {
+      "tablones": 50,
+      "piedra": 120,
+      "lingote_hierro": 14,
+      "cuerda": 8
+     },
      "ciclo": 4.5,
      "n": 1,
      "alm": 720,
-     "prob": {"carbon": 0.14, "mineral_hierro": 0.09, "mineral_cobre": 0.07, "mineral_estano": 0.04, "cuarzo": 0.02}
+     "prob": {
+      "carbon": 0.14,
+      "mineral_hierro": 0.09,
+      "mineral_cobre": 0.07,
+      "mineral_estano": 0.04,
+      "cuarzo": 0.02
+     }
     },
     {
-     "coste": {"tablones": 80, "ladrillo": 60, "lingote_hierro": 24, "lingote_bronce": 8},
+     "coste": {
+      "tablones": 80,
+      "ladrillo": 60,
+      "lingote_hierro": 32
+     },
      "ciclo": 3.75,
      "n": 1,
      "alm": 960,
-     "prob": {"carbon": 0.16, "mineral_hierro": 0.11, "mineral_cobre": 0.08, "mineral_estano": 0.05, "cuarzo": 0.03, "mineral_oro": 0.01}
+     "prob": {
+      "carbon": 0.16,
+      "mineral_hierro": 0.11,
+      "mineral_cobre": 0.08,
+      "mineral_estano": 0.05,
+      "cuarzo": 0.03,
+      "mineral_oro": 0.01
+     }
     },
     {
-     "coste": {"tablones": 120, "ladrillo": 100, "lingote_hierro": 32, "lingote_oro": 2},
+     "coste": {
+      "tablones": 120,
+      "ladrillo": 100,
+      "lingote_hierro": 32,
+      "lingote_oro": 2
+     },
      "ciclo": 3,
      "n": 1,
      "alm": 1200,
-     "prob": {"carbon": 0.18, "mineral_hierro": 0.14, "mineral_cobre": 0.1, "mineral_estano": 0.06, "cuarzo": 0.04, "mineral_oro": 0.02}
+     "prob": {
+      "carbon": 0.18,
+      "mineral_hierro": 0.14,
+      "mineral_cobre": 0.1,
+      "mineral_estano": 0.06,
+      "cuarzo": 0.04,
+      "mineral_oro": 0.02
+     }
     }
    ],
    "principal": "piedra"
   },
   "huerto": {
    "niveles": [
-    {"coste": {}, "ciclo": 60, "n": 1, "alm": 30, "prob": {"semilla_cultivo": 0.15, "fibra": 0.5}},
     {
-     "coste": {"tablones": 20, "piedra": 10, "compost": 6},
-     "ciclo": 45,
+     "coste": {},
+     "ciclo": 7.5,
      "n": 1,
-     "alm": 60,
-     "prob": {"semilla_cultivo": 0.18, "fibra": 0.6}
+     "alm": 240,
+     "prob": {
+      "semilla_cultivo": 0.15,
+      "fibra": 0.5
+     }
     },
     {
-     "coste": {"tablones": 40, "piedra": 30, "compost": 12, "vasija": 2},
-     "ciclo": 40,
+     "coste": {
+      "tablones": 20,
+      "piedra": 10,
+      "compost": 6
+     },
+     "ciclo": 5.625,
+     "n": 1,
+     "alm": 480,
+     "prob": {
+      "semilla_cultivo": 0.18,
+      "fibra": 0.6
+     }
+    },
+    {
+     "coste": {
+      "tablones": 40,
+      "piedra": 30,
+      "compost": 12,
+      "vasija": 2
+     },
+     "ciclo": 5.0,
      "n": 2,
-     "alm": 90,
-     "prob": {"semilla_cultivo": 0.2, "fibra": 0.8}
+     "alm": 720,
+     "prob": {
+      "semilla_cultivo": 0.2,
+      "fibra": 0.8
+     }
     },
     {
-     "coste": {"tablones": 60, "ladrillo": 20, "compost": 20, "clavos": 16},
-     "ciclo": 35,
+     "coste": {
+      "tablones": 60,
+      "ladrillo": 20,
+      "compost": 20,
+      "clavos": 16
+     },
+     "ciclo": 4.375,
      "n": 2,
-     "alm": 140,
-     "prob": {"semilla_cultivo": 0.22, "fibra": 1.0}
+     "alm": 1120,
+     "prob": {
+      "semilla_cultivo": 0.22,
+      "fibra": 1.0
+     }
     },
     {
-     "coste": {"tablones": 80, "ladrillo": 40, "compost": 30, "lingote_bronce": 8},
-     "ciclo": 30,
+     "coste": {
+      "tablones": 80,
+      "ladrillo": 40,
+      "compost": 30,
+      "lingote_hierro": 8
+     },
+     "ciclo": 3.75,
      "n": 3,
-     "alm": 200,
-     "prob": {"semilla_cultivo": 0.25, "fibra": 1.2}
+     "alm": 1600,
+     "prob": {
+      "semilla_cultivo": 0.25,
+      "fibra": 1.2
+     }
     }
    ],
    "principal": "trigo"
@@ -275,37 +1137,144 @@
  },
  "requiere_forraje": false,
  "comida": {
-  "bayas": {"hambre": 5},
-  "carne_cruda": {"hambre": 8, "riesgo": 0.25, "dano": 10},
-  "pescado": {"hambre": 8, "riesgo": 0.25, "dano": 10},
-  "huevo": {"hambre": 6},
-  "carne_asada": {"hambre": 25},
-  "pescado_asado": {"hambre": 20},
-  "pan": {"hambre": 22},
-  "tortilla": {"hambre": 28},
-  "carne_curada": {"hambre": 30},
-  "queso": {"hambre": 30},
-  "caracoles": {"hambre": 25},
-  "mermelada": {"hambre": 20},
-  "guiso": {"hambre": 50, "salud": 15},
-  "pastel_miel": {"hambre": 40},
-  "vendaje": {"hambre": 0, "salud": 20},
-  "pocion_salud": {"hambre": 0, "salud": 50}
+  "bayas": {
+   "hambre": 5
+  },
+  "carne_cruda": {
+   "hambre": 8,
+   "riesgo": 0.25,
+   "dano": 10
+  },
+  "pescado": {
+   "hambre": 8,
+   "riesgo": 0.25,
+   "dano": 10
+  },
+  "huevo": {
+   "hambre": 6
+  },
+  "carne_asada": {
+   "hambre": 25
+  },
+  "pescado_asado": {
+   "hambre": 20
+  },
+  "pan": {
+   "hambre": 22
+  },
+  "tortilla": {
+   "hambre": 28
+  },
+  "carne_curada": {
+   "hambre": 30
+  },
+  "queso": {
+   "hambre": 30
+  },
+  "caracoles": {
+   "hambre": 25
+  },
+  "mermelada": {
+   "hambre": 20
+  },
+  "guiso": {
+   "hambre": 50,
+   "salud": 15
+  },
+  "pastel_miel": {
+   "hambre": 40
+  },
+  "vendaje": {
+   "hambre": 0,
+   "salud": 20
+  },
+  "pocion_salud": {
+   "hambre": 0,
+   "salud": 50
+  }
  },
- "hambre": {"max": 100, "por_min": 2.5, "sin_aguante_bajo": 20, "salud_sobre": 60, "salud_cada_s": 3, "inanicion_dano": 1, "inanicion_cada_s": 10},
- "animales": {"_todo": "Aún no hay animales en el sandbox: nada lee esto. Valores provisionales.", "dias_sin_forraje_enfermar": 2, "dias_sin_forraje_morir": 5},
- "estaciones": {"alcance_m": 4.0, "forzadas": {"carne_asada": "fogata", "pescado_asado": "fogata"}},
+ "hambre": {
+  "max": 100,
+  "por_min": 2.5,
+  "sin_aguante_bajo": 20,
+  "salud_sobre": 60,
+  "salud_cada_s": 3,
+  "inanicion_dano": 1,
+  "inanicion_cada_s": 10
+ },
+ "animales": {
+  "_todo": "Aún no hay animales en el sandbox: nada lee esto. Valores provisionales.",
+  "dias_sin_forraje_enfermar": 2,
+  "dias_sin_forraje_morir": 5
+ },
+ "estaciones": {
+  "alcance_m": 4.0,
+  "forzadas": {
+   "carne_asada": "fogata",
+   "pescado_asado": "fogata"
+  }
+ },
  "construccion": {
-  "suelo": {"madera": "suelo_tablas", "piedra": "suelo_piedra", "ladrillo": "suelo_ladrillo", "adobe": "suelo_adobe"},
-  "muro": {"madera": "pared_madera", "piedra": "pared_piedra", "ladrillo": "pared_ladrillo", "adobe": "muro_adobe"},
-  "murete": {"madera": "murete_madera", "piedra": "murete_piedra", "ladrillo": "murete_ladrillo", "adobe": "murete_adobe"},
-  "puerta": {"madera": "puerta", "piedra": "puerta_piedra", "ladrillo": "puerta_ladrillo", "adobe": "puerta_adobe"},
-  "ventana": {"madera": "ventana_madera", "piedra": "ventana_piedra", "ladrillo": "ventana_ladrillo", "adobe": "ventana_adobe"},
-  "tejado": {"madera": "techo_tablillas", "piedra": "techo_pizarra", "ladrillo": "techo_teja", "adobe": "techo_paja"},
-  "escalera": {"madera": "escalera", "piedra": "escalera_piedra", "ladrillo": "escalera_ladrillo", "adobe": "escalera_adobe"},
-  "poste": {"madera": "poste_madera", "piedra": "poste_piedra", "ladrillo": "poste_ladrillo", "adobe": "poste_adobe"},
-  "cerca": {"madera": "valla", "piedra": "cerca_piedra", "ladrillo": "cerca_ladrillo", "adobe": "cerca_adobe"},
-  "tejado_inclinado": {"madera": "techo_tablillas", "piedra": "techo_pizarra", "ladrillo": "techo_teja", "adobe": "techo_paja"}
+  "suelo": {
+   "madera": "suelo_tablas",
+   "piedra": "suelo_piedra",
+   "ladrillo": "suelo_ladrillo",
+   "adobe": "suelo_adobe"
+  },
+  "muro": {
+   "madera": "pared_madera",
+   "piedra": "pared_piedra",
+   "ladrillo": "pared_ladrillo",
+   "adobe": "muro_adobe"
+  },
+  "murete": {
+   "madera": "murete_madera",
+   "piedra": "murete_piedra",
+   "ladrillo": "murete_ladrillo",
+   "adobe": "murete_adobe"
+  },
+  "puerta": {
+   "madera": "puerta",
+   "piedra": "puerta_piedra",
+   "ladrillo": "puerta_ladrillo",
+   "adobe": "puerta_adobe"
+  },
+  "ventana": {
+   "madera": "ventana_madera",
+   "piedra": "ventana_piedra",
+   "ladrillo": "ventana_ladrillo",
+   "adobe": "ventana_adobe"
+  },
+  "tejado": {
+   "madera": "techo_tablillas",
+   "piedra": "techo_pizarra",
+   "ladrillo": "techo_teja",
+   "adobe": "techo_paja"
+  },
+  "escalera": {
+   "madera": "escalera",
+   "piedra": "escalera_piedra",
+   "ladrillo": "escalera_ladrillo",
+   "adobe": "escalera_adobe"
+  },
+  "poste": {
+   "madera": "poste_madera",
+   "piedra": "poste_piedra",
+   "ladrillo": "poste_ladrillo",
+   "adobe": "poste_adobe"
+  },
+  "cerca": {
+   "madera": "valla",
+   "piedra": "cerca_piedra",
+   "ladrillo": "cerca_ladrillo",
+   "adobe": "cerca_adobe"
+  },
+  "tejado_inclinado": {
+   "madera": "techo_tablillas",
+   "piedra": "techo_pizarra",
+   "ladrillo": "techo_teja",
+   "adobe": "techo_paja"
+  }
  },
  "construir_con_materiales": true,
  "recetas_ocultas": [
@@ -320,26 +1289,105 @@
   "muro_vidrio"
  ],
  "hitos": [
-  {"id": "herr_madera", "nombre": "Hacha y pico de madera", "sim_min": 0.6, "tener": ["hacha_madera", "pico_madera"]},
-  {"id": "mesa", "nombre": "Mesa de trabajo y fogata", "sim_min": 1.7, "tener": ["mesa_trabajo", "fogata"]},
-  {"id": "herr_piedra", "nombre": "Hacha y pico de piedra", "sim_min": 4.9, "tener": ["hacha_piedra", "pico_piedra"]},
-  {"id": "cofre", "nombre": "Cofre y lanza", "sim_min": 5.8, "tener": ["cofre", "lanza_piedra"]},
+  {
+   "id": "herr_madera",
+   "nombre": "Hacha y pico de madera",
+   "sim_min": 0.6,
+   "tener": [
+    "hacha_madera",
+    "pico_madera"
+   ]
+  },
+  {
+   "id": "mesa",
+   "nombre": "Mesa de trabajo y fogata",
+   "sim_min": 1.7,
+   "tener": [
+    "mesa_trabajo",
+    "fogata"
+   ]
+  },
+  {
+   "id": "herr_piedra",
+   "nombre": "Hacha y pico de piedra",
+   "sim_min": 4.9,
+   "tener": [
+    "hacha_piedra",
+    "pico_piedra"
+   ]
+  },
+  {
+   "id": "cofre",
+   "nombre": "Cofre y lanza",
+   "sim_min": 5.8,
+   "tener": [
+    "cofre",
+    "lanza_piedra"
+   ]
+  },
   {
    "id": "mochila",
    "nombre": "Pala, desplantador y mochila básica",
    "sim_min": 8.3,
-   "tener": ["pala_piedra", "pala_jardinero", "mochila_basica"]
+   "tener": [
+    "pala_piedra",
+    "pala_jardinero",
+    "mochila_basica"
+   ]
   },
-  {"id": "casa", "nombre": "Primera casa (hogar cerrado)", "sim_min": 19.6, "tener": ["_hogar"]},
-  {"id": "horno", "nombre": "Horno y antorchas", "sim_min": 22.7, "tener": ["horno", "antorcha"]},
-  {"id": "pan", "nombre": "Huerto, cocina y primer pan", "sim_min": 33.6, "tener": ["huerto", "cocina", "pan"]},
-  {"id": "lingote", "nombre": "Fundición y primer lingote de hierro", "sim_min": 41.4, "tener": ["fundicion", "lingote_hierro"]},
-  {"id": "yunque", "nombre": "Yunque", "sim_min": 46.0, "tener": ["yunque"]},
+  {
+   "id": "casa",
+   "nombre": "Primera casa (hogar cerrado)",
+   "sim_min": 19.6,
+   "tener": [
+    "_hogar"
+   ]
+  },
+  {
+   "id": "horno",
+   "nombre": "Horno y antorchas",
+   "sim_min": 22.7,
+   "tener": [
+    "horno",
+    "antorcha"
+   ]
+  },
+  {
+   "id": "pan",
+   "nombre": "Huerto, cocina y primer pan",
+   "sim_min": 33.6,
+   "tener": [
+    "huerto",
+    "cocina",
+    "pan"
+   ]
+  },
+  {
+   "id": "lingote",
+   "nombre": "Fundición y primer lingote de hierro",
+   "sim_min": 41.4,
+   "tener": [
+    "fundicion",
+    "lingote_hierro"
+   ]
+  },
+  {
+   "id": "yunque",
+   "nombre": "Yunque",
+   "sim_min": 46.0,
+   "tener": [
+    "yunque"
+   ]
+  },
   {
    "id": "herr_hierro",
    "nombre": "Hacha, pico y pala de hierro",
    "sim_min": 58.1,
-   "tener": ["hacha_hierro", "pico_hierro", "pala_hierro"]
+   "tener": [
+    "hacha_hierro",
+    "pico_hierro",
+    "pala_hierro"
+   ]
   }
  ],
  "kit": {
