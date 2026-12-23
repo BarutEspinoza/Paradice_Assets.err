@@ -27,6 +27,11 @@ class State extends RefCounted:
 	var last_damage: float = 0.0
 	var dead: bool = false
 	var can_swim: bool = false    # el agua deja de ser pared (jugadores)
+	var floor_fn: Callable         # (x, z, y, suelo) -> suelo contando los bloques construidos
+
+static func _gh(wg: WorldGen, s: State, x: float, z: float) -> float:
+	var h := wg.ground_h(x, z)
+	return s.floor_fn.call(x, z, s.y, h) if s.floor_fn.is_valid() else h
 
 static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 	s.x = x
@@ -39,7 +44,7 @@ static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 static func _blocked(wg: WorldGen, s: State, px: float, pz: float, limit: float = STEP) -> bool:
 	if not s.can_swim and wg.tile_is_water(px, pz):
 		return true
-	return wg.ground_h(px, pz) > s.y + limit
+	return _gh(wg, s, px, pz) > s.y + limit
 
 ## Empuje para sacar el cuerpo de los obstaculos (cajas redondeadas [cx, cz, medio_x, medio_z, radio]).
 static func push_out(wg: WorldGen, y: float, x: float, z: float, solids: Callable) -> Vector2:
@@ -53,7 +58,12 @@ static func push_out(wg: WorldGen, y: float, x: float, z: float, solids: Callabl
 			var v := p - near
 			var need: float = RAD + o[4]
 			var dist := v.length()
-			if dist >= need or absf(wg.ground_h(o[0], o[1]) - y) > SOLID_REACH:
+			if dist >= need:
+				continue
+			if o.size() > 5:      # bloques: [.., y0, y1], frenan si se cruzan con el cuerpo
+				if y + Building.BODY <= o[5] or y >= o[6] - STEP:
+					continue
+			elif absf(wg.ground_h(o[0], o[1]) - y) > SOLID_REACH:
 				continue
 			if dist > 0.0001:
 				p = near + v / dist * need
@@ -71,7 +81,7 @@ static func push_out(wg: WorldGen, y: float, x: float, z: float, solids: Callabl
 static func wall_ahead(wg: WorldGen, s: State, dir: Vector2) -> bool:
 	var u := dir.normalized()
 	for d in [RAD + 0.05, RAD + 0.15]:
-		if wg.ground_h(s.x + u.x * d, s.z + u.y * d) - s.y > STEP_EDGE:
+		if _gh(wg, s, s.x + u.x * d, s.z + u.y * d) - s.y > STEP_EDGE:
 			return true
 	return false
 
@@ -87,7 +97,7 @@ static func ledge_ahead(wg: WorldGen, s: State, dir: Vector2, solids: Callable =
 static func _ledge_dir(wg: WorldGen, s: State, u: Vector2, solids: Callable) -> Dictionary:
 	for i in range(1, 8):
 		var d := RAD + 0.07 * i
-		var gh := wg.ground_h(s.x + u.x * d, s.z + u.y * d)
+		var gh := _gh(wg, s, s.x + u.x * d, s.z + u.y * d)
 		if gh - s.y <= STEP_EDGE:
 			continue
 		if gh - s.y > LEDGE_MAX:
@@ -95,7 +105,7 @@ static func _ledge_dir(wg: WorldGen, s: State, u: Vector2, solids: Callable) -> 
 		for depth in [0.35, 0.55, 0.2, 0.75]:
 			var tx: float = s.x + u.x * (d + depth)
 			var tz: float = s.z + u.y * (d + depth)
-			var top := wg.ground_h(tx, tz)
+			var top := _gh(wg, s, tx, tz)
 			if top - s.y > LEDGE_MAX or top - s.y <= STEP or wg.tile_is_water(tx, tz):
 				continue
 			if push_out(wg, top, tx, tz, solids).length() > 0.01:
@@ -141,7 +151,7 @@ static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, sp
 		var k := (wg.radius - 1.0) / d
 		s.x *= k
 		s.z *= k
-	var gh := wg.ground_h(s.x, s.z)
+	var gh := _gh(wg, s, s.x, s.z)
 	if s.grounded:
 		if jump:
 			s.vy = JUMP_V

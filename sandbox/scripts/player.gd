@@ -33,6 +33,7 @@ var dx: float = 0.0   # posicion mostrada (suavizada) para jugadores remotos
 var dz: float = 0.0
 var dy: float = 1.0
 var input_enabled: bool = true
+var build_mode := false            # construyendo: atacar/bloquear/rodar pasan a colocar/quitar/girar
 var injected_dir: Vector2 = Vector2.ZERO   # para pruebas/automatizacion
 var sprint_lock := false                  # L3 alterna correr sin mantener el boton
 var _placed := false
@@ -263,7 +264,7 @@ func is_gathering() -> bool:
 ## Ataque (combo de dos tajos; en marcha usa walk_attack_*/run_attack_*; parado y manteniendo = golpe fuerte).
 ## src: "raton", "mando" o "".
 func request_attack(src: String = "") -> void:
-	if not input_enabled or not st.grounded or swimming:
+	if build_mode or not input_enabled or not st.grounded or swimming:
 		return
 	if _combo_attack(action):
 		if action_t > action_dur * 0.25:
@@ -480,7 +481,7 @@ func _held(a: String) -> bool:
 	return input_enabled and (Input.is_action_pressed(a) or injected.get(a, false))
 
 func _attack_held() -> bool:
-	return input_enabled and (Input.is_action_pressed("atacar") or injected.get("atacar", false)
+	return not build_mode and input_enabled and (Input.is_action_pressed("atacar") or injected.get("atacar", false)
 		or (_atk_mouse and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)) or (_atk_pad and Input.is_action_pressed("accion")))
 
 func _start_roll(dir: Vector2) -> void:
@@ -561,6 +562,8 @@ func _physics_process(delta: float) -> void:
 		py = st.y
 		dy = py
 	_roll_wait = maxf(0.0, _roll_wait - delta)
+	if world.building != null and not st.floor_fn.is_valid():
+		st.floor_fn = world.building.floor_h
 	if not swimming:
 		_regen(delta)
 	var dead := action == "death"
@@ -575,7 +578,7 @@ func _physics_process(delta: float) -> void:
 	if not Input.is_action_pressed("agacharse"):
 		b_blocked = false
 	var crouch := _held("agacharse") and not b_blocked and st.grounded and not dead
-	var block := _held("bloquear") and st.grounded and not dead
+	var block := _held("bloquear") and not build_mode and st.grounded and not dead
 	if input_enabled and not dead:
 		if Input.is_action_just_pressed("andar"):
 			walk_toggle = not walk_toggle
@@ -584,7 +587,7 @@ func _physics_process(delta: float) -> void:
 		var roll: bool = Input.is_action_just_pressed("rodar") or injected.get("rodar", false)
 		if Input.is_action_just_pressed("agacharse") and InputHints.gamepad and moving and dir.length() > 0.5 and not b_blocked:
 			roll = true
-		if roll and st.grounded and _roll_wait <= 0.0 and not exhausted and not swimming and not action in ["roll", "climb_ledge", "hurt_front", "hurt_back"]:
+		if roll and not build_mode and st.grounded and _roll_wait <= 0.0 and not exhausted and not swimming and not action in ["roll", "climb_ledge", "hurt_front", "hurt_back"]:
 			spend(COST_ROLL)
 			_start_roll(dir)
 	st.hp = hp

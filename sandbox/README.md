@@ -99,6 +99,50 @@ trabajar con él. Las posiciones lógicas son `float` de 64 bits de GDScript y e
 chunk usa coordenadas locales; y la escena usa **origen flotante** (los chunks se recolocan respecto a un origen
 que se reajusta cada ~160 m), de modo que las posiciones reales de render nunca superan unos cientos de metros.
 
+## Construcción por bloques
+
+Modo construcción: **B** (mando: **mantener Y**; Y corto sigue abriendo fabricar). Rejilla de 1 m, capas 0 a 5 (un muro son 3).
+
+| Acción | Teclado/ratón | Mando |
+| --- | --- | --- |
+| Elegir pieza | 1-9 y 0, o clic en la barra | D-pad izq./der. |
+| Material | M | D-pad arriba/abajo |
+| Girar pieza (escalera, tejado inclinado, puerta suelta) | T | R3 |
+| Capa (auto o fija) | V | X (si no hay puerta al lado) |
+| Colocar | clic o J | RT (delante del personaje) |
+| Quitar (mantener) | clic derecho o K | LT |
+| Abrir/cerrar puerta (también fuera del modo) | F | X |
+| Salir | B o Esc | B o mantener Y |
+
+Dentro del modo no se ataca, bloquea ni rueda, y el D-pad deja de hacer zoom.
+
+- **Piezas:** suelo, muro, murete, puerta (3 niveles, se abre), ventana, tejado plano, tejado inclinado, escalera
+  (sube un bloque), poste y cerca. Muros, muretes y cercas se unen solos según los vecinos.
+- **Apoyo:** por encima de la capa 0 hace falta un bloque contiguo (los tejados admiten apoyo en diagonal).
+- **Coste:** 1 unidad por pieza (la puerta 2): madera → madera; piedra → piedra; ladrillo y adobe → 1 piedra + 1 madera
+  (todavía no existen como objetos). Quitar devuelve el 100 %. No se usan aún las recetas de `docs/diseno/recetas.json`.
+- **Hogar:** habitación cerrada (muros, ventanas o puerta en todo el borde, **esquinas incluidas**), con suelo y tejado en
+  todo el interior (máximo 80 casillas) y al menos una puerta. Aparece «Hogar construido» y pasa a ser tu punto de
+  reaparición (sin cama por ahora).
+- Bajo techo se transparentan el tejado y los muros de delante; fuera, los que tapen al personaje.
+- Los bloques se guardan en los diffs del mundo (`diffs[cc]["blk"]`, `homes`); las partidas anteriores cargan igual.
+  En red, el servidor valida y difunde cada cambio.
+
+### Arte de los bloques
+
+El juego lee la lista `blocks` del `manifest.json` (contrato en `../catalog/README.md`, «Bloques de construcción»: hojas
+`bloque_<pieza>_<material>`, celda 24×16 px, nivel 18 px, ancla en el borde sur, máscara N=1 E=2 S=4 O=8). Con la cámara
+girada 90·k se rotan máscara y orientación. Correspondencias:
+
+- `tejado` y `tejado_inclinado` usan `bloque_tejado_{tablilla,pizarra,teja,paja}` para madera, piedra, ladrillo y adobe
+  (fotogramas `plano` y `sur/norte/este/oeste`, con 12 px de subida por hilera a partir del nivel 3).
+- Un muro en la capa 3 o superior usa `bloque_hastial_<material>` (`lleno`). El suelo usa `textura_0..3` sobre la casilla 3D.
+- Sin usar todavía: cumbreras, caballetes, extremos, `sombra_alero`, triángulos de hastial y materiales `troncos`/`alfombra`.
+
+Si el pack no trae bloques (el actual no los trae hasta regenerarlo), o con la cámara a 45°, se dibujan prismas 3D con
+texturas generadas en código (`building_mesh.gd`). Para probar otro pack sin instalarlo:
+`godot --rendering-driver opengl3 --path . -s tools/capturas_construir.gd -- --arte=/ruta/del/pack`.
+
 ## Multijugador (LAN / IP)
 
 ENet con el multijugador de alto nivel de Godot. Servidor autoritativo: el cliente *pide* (RPC) recoger, fabricar,

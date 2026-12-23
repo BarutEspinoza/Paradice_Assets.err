@@ -52,6 +52,7 @@ signal buildings_changed
 signal consumed(item: String)     # el servidor confirmo que se comio algo
 
 var pack: PackDB
+var building: Building           # construcción por bloques
 var ground: Ground               # suelo orgánico (null si el pack no lo trae)
 var wg: WorldGen
 var started := false
@@ -102,6 +103,10 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	pack = PackDB.get_instance()
+	building = Building.new()
+	building.name = "Building"
+	building.world = self
+	add_child(building)
 
 # ------------------------------------------------------------------ inicio / estado
 func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float = 0.0, p_drops: Dictionary = {}) -> void:
@@ -130,6 +135,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 	started = true
 
 func _clear() -> void:
+	building.clear()
 	for cc in chunks:
 		chunks[cc]["node"].queue_free()
 	chunks.clear()
@@ -193,13 +199,15 @@ func load_state(data: Dictionary) -> void:
 	host_name = data.get("host", "")
 	inv.clear()
 	names.clear()
+	building.homes = data.get("homes", {}).duplicate(true)
 
 func save_dict() -> Dictionary:
 	var players := saved_players.duplicate(true)
 	for id in inv:
 		players[names.get(id, "?")] = _player_data(id)
 	return {"seed": seed_value, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
-		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true)}
+		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
+		"homes": building.homes.duplicate(true)}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -287,6 +295,10 @@ func covered(p: Dictionary, margin: float = 0.0) -> bool:
 	var pos := prop_pos(p)
 	var r := prop_area_r(p) + margin
 	var t: Vector2i = p["t"]
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			if building.column_used(t + Vector2i(dx, dz)) and rect_dist(pos, t + Vector2i(dx, dz), Vector2(0.5, 0.5)) < r:
+				return true
 	for dz in range(-2, 3):
 		for dx in range(-2, 3):
 			var bt := t + Vector2i(dx, dz)
@@ -319,6 +331,7 @@ func solids_near(x: float, z: float) -> Array:
 				if r > 0.0:
 					var pos := prop_pos(p)
 					res.append([pos.x, pos.y, 0.0, 0.0, r])
+	res.append_array(building.solids(x, z))
 	return res
 
 # ------------------------------------------------------------------ objetos en el suelo
@@ -644,6 +657,7 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 	add_child(node)
 	var entry := {"node": node, "props": {}, "blds": {}, "data": data}
 	chunks[cc] = entry
+	building.on_chunk(cc)
 	for p in data["props"]:
 		if not is_removed(p["t"]) and not covered(p):
 			_spawn_prop(entry, p)
@@ -830,7 +844,7 @@ func can_place(type: String, t: Vector2i) -> String:
 		return "No se puede construir en el agua"
 	if wg.ramp_at(t.x, t.y, lv) != WorldGen.NONE_RAMP:
 		return "Terreno inclinado"
-	if not get_bld(t).is_empty():
+	if not get_bld(t).is_empty() or building.column_used(t):
 		return "Casilla ocupada"
 	var half: Vector2 = BUILD[type]["half"]
 	for dz in range(-2, 3):
@@ -862,6 +876,9 @@ func upgrade_cost(b: Dictionary) -> Dictionary:
 	return res
 
 func respawn_point(id: int, pname: String = "") -> Vector2:
+	var home: Variant = building.home_point()
+	if home != null:
+		return home
 	for e in all_buildings():
 		var b: Dictionary = e[1]
 		var mine: bool = b["owner_name"] == pname if b.get("owner_name", "") != "" and pname != "" else b["owner"] == id
@@ -924,6 +941,25 @@ func take(id: int, cost: Dictionary) -> void:
 		i[k] = int(i.get(k, 0)) - int(cost[k])
 	_to(id, "cl_inv", [i])
 
+# ------------------------------------------------------------------ bloques
+## Peticiones de construcción por bloques (las atiende el nodo Building del servidor).
+func building_ask(m: String, args: Array) -> void:
+	if multiplayer.is_server():
+		building.callv(m, args)
+	else:
+		building.callv("rpc_id", [1, m] + args)
+
+func _bc_blk(k: Vector3i, b: Dictionary) -> void:
+	_bc("cl_blk", [k, b])
+
+@rpc("authority", "call_remote", "reliable")
+func cl_blk(k: Vector3i, b: Dictionary) -> void:
+	building.apply(k, b)
+
+@rpc("authority", "call_remote", "reliable")
+func cl_home(k: Vector3i) -> void:
+	building.my_home = k
+
 # ------------------------------------------------------------------ red: servidor
 @rpc("any_peer", "call_remote", "reliable")
 func srv_join(pname: String, color_html: String) -> void:
@@ -936,6 +972,7 @@ func srv_join(pname: String, color_html: String) -> void:
 		inv[id] = saved_player(pname, id).get("inv", {}).duplicate(true)
 	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops])
 	_to(id, "cl_inv", [inv[id]])
+	building.send_home(id)
 	join_done.emit(id)
 
 @rpc("any_peer", "call_remote", "reliable")
