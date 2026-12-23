@@ -1,0 +1,13 @@
+{
+ "id": "espada_swing",
+ "categoria": "combate",
+ "descripcion": "Tajo al aire: silbido de la hoja",
+ "duracion": [0.28, 0.34],
+ "variantes": 6,
+ "pico_db": -7,
+ "capas": [
+  {"tipo": "ruido", "color": "rosa", "env": {"puntos": [[0, 0], [[0.07, 0.1], 0.35], [[0.13, 0.16], 1], [[0.19, 0.21], 0.3], [0.28, 0]]}, "fx": [{"tipo": "filtro", "modo": "bp", "corte": {"puntos": [[0, [350, 500]], [0.14, [1900, 2700]], [0.28, [600, 900]]]}, "q": 2.2}]},
+  {"tipo": "ruido", "color": "blanco", "ganancia_db": [-18, -14], "env": {"puntos": [[0, 0], [0.09, 0.1], [0.15, 1], [0.24, 0]]}, "fx": [{"tipo": "filtro", "modo": "bp", "corte": {"de": 2500, "a": 5500, "t": 0.18}, "q": 3}]},
+  {"tipo": "ruido", "color": "marron", "ganancia_db": -10, "env": {"puntos": [[0, 0], [0.13, 1], [0.27, 0]]}, "fx": [{"tipo": "filtro", "modo": "lp", "corte": 420, "q": 0.707}]}
+ ]
+}

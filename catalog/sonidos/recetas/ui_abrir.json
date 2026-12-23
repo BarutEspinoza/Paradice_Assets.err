@@ -1,0 +1,16 @@
+{
+ "id": "ui_abrir",
+ "categoria": "interfaz",
+ "descripcion": "Abrir menú o inventario: roce de cuero y dos notas de marimba",
+ "duracion": 0.5,
+ "variantes": 4,
+ "pico_db": -8,
+ "capas": [
+  {"tipo": "ruido", "color": "rosa", "env": {"puntos": [[0, 0], [0.05, 1], [0.14, 0]]}, "ganancia_db": [-12, -9], "fx": [{"tipo": "filtro", "modo": "bp", "corte": {"de": 700, "a": [2000, 2600], "t": 0.13}, "q": 1.3}]},
+  {"tipo": "modal", "t": 0.03, "modos": [[1, 1, 0.28], [3.93, 0.18, 0.06], [9.2, 0.04, 0.02]], "freq": 523.25, "golpe_ms": 2.5, "rugosidad": 0.05, "dispersion": 0.004},
+  {"tipo": "modal", "t": [0.1, 0.125], "modos": [[1, 1, 0.36], [3.93, 0.18, 0.07], [9.2, 0.04, 0.02]], "freq": 783.99, "golpe_ms": 2.5, "rugosidad": 0.05, "dispersion": 0.004}
+ ],
+ "fx": [
+  {"tipo": "reverb", "sala": 0.3, "mezcla": 0.1}
+ ]
+}

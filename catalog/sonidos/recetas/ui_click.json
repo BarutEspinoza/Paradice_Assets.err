@@ -1,0 +1,15 @@
+{
+ "id": "ui_click",
+ "categoria": "interfaz",
+ "descripcion": "Clic de interfaz: toque corto de madera",
+ "duracion": 0.08,
+ "variantes": 4,
+ "pico_db": -10,
+ "capas": [
+  {"tipo": "modal", "material": "madera", "freq": [760, 860], "decaimiento": 0.3, "brillo": 0.6, "golpe_ms": 1, "rugosidad": 0.15, "dispersion": 0.01},
+  {"tipo": "clic", "freq": 3000, "dur_ms": 2, "ganancia_db": -18}
+ ],
+ "fx": [
+  {"tipo": "filtro", "modo": "lp", "corte": 6000, "q": 0.707}
+ ]
+}

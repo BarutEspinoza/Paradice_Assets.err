@@ -1,0 +1,20 @@
+{
+ "id": "golpe_madera",
+ "categoria": "golpes",
+ "descripcion": "Hachazo en tronco: corte, cuerpo de madera y astillas",
+ "duracion": 0.55,
+ "variantes": 6,
+ "pico_db": -3,
+ "capas": [
+  {"tipo": "clic", "freq": [1200, 2200], "dur_ms": [4, 7], "ganancia_db": -9},
+  {"tipo": "modal", "material": "madera", "freq": [150, 195], "decaimiento": [1.1, 1.5], "brillo": [0.85, 1.05], "golpe_ms": [2, 3.5], "rugosidad": 0.45, "dispersion": 0.05},
+  {"tipo": "modal", "material": "madera", "freq": [390, 470], "decaimiento": 0.7, "ganancia_db": [-10, -7], "rugosidad": 0.6},
+  {"tipo": "osc", "forma": "sine", "freq": {"de": [150, 175], "a": [60, 72], "t": 0.09}, "env": {"a": 0.002, "caida": 0.14}, "ganancia_db": -6},
+  {"tipo": "granos", "t": 0.012, "dur": 0.2, "densidad": [90, 180], "freq_grano": [1500, 5000], "dur_grano_ms": [1, 6], "q": 2, "inicio": false, "env": {"a": 0.005, "caida": 0.14}, "ganancia_db": [-18, -13]}
+ ],
+ "fx": [
+  {"tipo": "saturar", "drive": 1.6},
+  {"tipo": "filtro", "modo": "lp", "corte": 7500, "q": 0.707},
+  {"tipo": "reverb", "sala": 0.2, "mezcla": 0.09, "amortiguacion": 0.55}
+ ]
+}

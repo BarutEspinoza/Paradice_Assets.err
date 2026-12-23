@@ -1,0 +1,18 @@
+{
+ "id": "chapoteo",
+ "categoria": "agua",
+ "descripcion": "Chapoteo: entrada al agua, salpicaduras y burbujas",
+ "duracion": 0.95,
+ "variantes": 5,
+ "pico_db": -5,
+ "capas": [
+  {"tipo": "ruido", "color": "rosa", "env": {"puntos": [[0, 0], [0.012, 1], [0.08, 0.55], [0.25, 0.15], [0.45, 0]]}, "fx": [{"tipo": "filtro", "modo": "lp", "corte": {"de": [5000, 6500], "a": [800, 1100], "t": 0.4}, "q": 0.707}]},
+  {"tipo": "osc", "forma": "sine", "freq": {"de": [210, 260], "a": 80, "t": 0.12}, "env": {"a": 0.004, "caida": 0.14}, "ganancia_db": -7},
+  {"tipo": "granos", "t": 0.05, "dur": 0.6, "densidad": [55, 90], "grano": "burbuja", "freq_grano": [350, 1500], "dur_grano_ms": [8, 35], "inicio": false, "env": {"puntos": [[0, 0.5], [0.08, 1], [0.55, 0]]}, "ganancia_db": [-9, -6]},
+  {"tipo": "granos", "t": 0.1, "dur": 0.65, "densidad": [120, 200], "freq_grano": [1800, 6000], "dur_grano_ms": [2, 8], "q": 3, "inicio": false, "env": {"puntos": [[0, 0], [0.08, 1], [0.6, 0]]}, "ganancia_db": [-13, -10]}
+ ],
+ "fx": [
+  {"tipo": "filtro", "modo": "lp", "corte": 8500, "q": 0.707},
+  {"tipo": "reverb", "sala": 0.22, "mezcla": 0.1}
+ ]
+}

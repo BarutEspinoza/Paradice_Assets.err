@@ -511,3 +511,69 @@ Campos del manifest (dentro de cada entrada de `characters`):
 - Las estelas de golpe son píxeles semitransparentes: en Godot usa mezcla alfa (no `ALPHA_CUT_DISCARD`) para verlas.
 
 Demos en `catalog/out_demo/personajes_v2/animaciones_48/`.
+
+## Sonido
+
+Generador procedural de efectos y ambientes: **receta JSON + semilla → WAV** (16 bits, 44,1 kHz). La misma receta, semilla y
+variante dan siempre las mismas muestras. Recetas en `catalog/sonidos/recetas/` (admite subcarpetas; un `id` único por receta).
+Código en `engine/src/audio/` (API en `audio.hpp`), sin dependencias.
+
+### Uso
+
+```
+pixmotor-cli audio render <receta.json|id> --out DIR [--seed S] [--variants N]
+pixmotor-cli audio batch <dir> --out DIR [--seed S] [--variants N] [--jobs N]
+pixmotor-cli audio validate [receta|dir]                 # por defecto catalog/sonidos/recetas (acepta --catalog DIR)
+python3 catalog/sonidos/tools/analizar.py DIR            # PNG de onda y espectrograma, métricas y demo_mezcla.wav (tras batch)
+```
+
+Salida: `<id>_01.wav`, `<id>_02.wav`... `batch` replica las subcarpetas y escribe `sonidos.json`
+(`{semilla, sonidos: [{id, categoria, loop, archivos, segundos}]}`), pensado para la integración en el juego.
+
+### Receta
+
+| Campo | Significado |
+|---|---|
+| `id`, `categoria`, `descripcion` | `id` es el nombre del archivo y parte de la semilla (renombrar cambia el sonido) |
+| `duracion` | segundos (0,02 a 120). Sin bucle, el silencio final (-60 dB) se recorta |
+| `variantes` | 1 a 64 (pasos: 6 a 8) |
+| `canales` | 1 (por defecto) o 2 |
+| `loop`, `crossfade` | bucle sin costura: la cola se funde con el inicio durante `crossfade` s |
+| `pico_db` | pico final, de -60 a -1 (por defecto -1). Fija el volumen relativo entre sonidos |
+| `sonoridad_db` | opcional: RMS de la ventana de 100 ms más fuerte (el pico nunca supera `pico_db`) |
+| `capas` | lista de generadores que se suman |
+| `fx` | efectos sobre la mezcla (en bucles, después se funde la unión) |
+
+Niveles usados: pasos -9, interfaz -8 a -10, movimiento -6 a -9, combate y golpes -3, ambientes -6.
+
+**Parámetros**: número, `[min,max]` (se sortea una vez por variante), `{"log":[min,max]}` o `{"elegir":[...]}`.
+`freq` (de `osc`, `fm`, `anillo`), `freq2`, `ancho`, `indice` y `corte` admiten además automatización:
+`{"de":500,"a":2000,"t":0.1,"curva":"exp|lin"}` o `{"puntos":[[t,v],...]}`.
+Las claves desconocidas son un error; las que empiezan por `_` y `nota` se ignoran.
+
+**Capa** (comunes): `tipo`, `t` (inicio, s), `dur`, `ganancia_db` (nivel de **pico** de la capa: cada capa se normaliza),
+`pan` (-1..1, solo estéreo), `env`, `fx`, `repetir` `{"veces","cada","decae_db","semitonos"}` (`semitonos` afecta a `osc`,
+`fm`, `anillo`, `modal`, `cuerda` y `clic`).
+
+- `env`: ADSR `{"a","d","s","r"}`, percusiva `{"a","caida"}` (`caida` = segundos hasta -60 dB) o
+  `{"puntos":[[t,nivel],...],"curva":"lin|exp"}`. Los tiempos son relativos al inicio de la capa.
+
+| `tipo` | Parámetros |
+|---|---|
+| `osc` | `forma` (sine, tri, saw, square, tabla + `armonicos`), `freq`, `ancho`, `fase`, `vibrato` `{"hz","semitonos"}` |
+| `fm` | `freq`, `ratio`, `indice`, `vibrato` |
+| `anillo` | `freq`, `freq2`, `vibrato` |
+| `ruido` | `color`: blanco, rosa, marron |
+| `clic` | transitorio: `dur_ms`, `freq` (pasa-altos) |
+| `modal` | impactos: `material` (madera, madera_hueca, piedra, metal, cristal, campana) o `modos` `[[relación,amp,t60],...]`; `freq`, `decaimiento` (multiplica t60), `brillo`, `dispersion`, `golpe_ms`, `rugosidad` |
+| `cuerda` | Karplus-Strong: `freq`, `decaimiento` (s), `brillo` 0..1 |
+| `granos` | texturas: `grano` (ruido, tono, burbuja), `densidad` (granos/s), `q`, `color`, `tono_mult`, `inicio` (primer grano en t=0); `freq_grano`, `dur_grano_ms`, `amp_grano` son `[min,max]` **por grano** |
+
+**Efectos** (`fx`, en serie): `filtro` (`modo` lp|hp|bp|notch, `corte`, `q`, `lfo` `{"hz","octavas","azar"}`), `saturar`
+(`drive`, `mezcla`), `tremolo` (`hz`, `prof`, `azar`, `fase`), `anillo` (`freq`, `mezcla`), `delay` (`tiempo`,
+`realimentacion`, `mezcla`), `reverb` (`sala`, `amortiguacion`, `mezcla`, `predelay`), `compresor` (`umbral_db`, `ratio`,
+`ataque_ms`, `relajacion_ms`, `compensacion_db`; `limitador` = `ratio` alto), `ganancia` (`db`).
+
+Consejos: en bucles omite `dur` y `env` en las capas de fondo; para sonidos suaves, filtra el ruido (`lp` por debajo de
+9 kHz); `validate` avisa de silencio, continua, chasquidos y saltos en el bucle. Las huellas de `engine/tests/test_audio.cpp`
+usan las recetas fijas de `engine/tests/fixtures/audio/`, así que editar el catálogo no las rompe.

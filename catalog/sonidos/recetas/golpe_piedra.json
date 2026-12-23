@@ -1,0 +1,19 @@
+{
+ "id": "golpe_piedra",
+ "categoria": "golpes",
+ "descripcion": "Picotazo en roca: impacto, tintineo del pico y cascotes",
+ "duracion": 0.55,
+ "variantes": 6,
+ "pico_db": -3,
+ "capas": [
+  {"tipo": "clic", "freq": [1800, 2800], "dur_ms": [3, 5], "ganancia_db": -8},
+  {"tipo": "modal", "material": "piedra", "freq": [640, 880], "decaimiento": [1, 1.5], "golpe_ms": [0.8, 1.6], "rugosidad": 0.55, "dispersion": 0.07},
+  {"tipo": "modal", "material": "metal", "freq": [1900, 2400], "decaimiento": [0.18, 0.3], "brillo": 0.6, "ganancia_db": [-17, -13]},
+  {"tipo": "ruido", "color": "marron", "env": {"a": 0.002, "caida": 0.09}, "ganancia_db": -6, "fx": [{"tipo": "filtro", "modo": "lp", "corte": 350, "q": 0.707}]},
+  {"tipo": "granos", "t": [0.025, 0.05], "dur": 0.26, "densidad": [60, 130], "freq_grano": [900, 5200], "dur_grano_ms": [2, 9], "q": 3, "inicio": false, "env": {"a": 0.01, "caida": 0.2}, "ganancia_db": [-15, -10]}
+ ],
+ "fx": [
+  {"tipo": "filtro", "modo": "lp", "corte": 9000, "q": 0.707},
+  {"tipo": "reverb", "sala": 0.25, "mezcla": 0.11, "amortiguacion": 0.45}
+ ]
+}

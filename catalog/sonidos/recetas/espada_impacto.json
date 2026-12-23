@@ -1,0 +1,19 @@
+{
+ "id": "espada_impacto",
+ "categoria": "combate",
+ "descripcion": "Espada que impacta: tajo, golpe sordo y resto metálico",
+ "duracion": 0.45,
+ "variantes": 6,
+ "pico_db": -3,
+ "capas": [
+  {"tipo": "ruido", "color": "blanco", "env": {"a": 0.001, "caida": [0.05, 0.08]}, "ganancia_db": -6, "fx": [{"tipo": "filtro", "modo": "bp", "corte": {"de": [3800, 4600], "a": [1100, 1500], "t": 0.07}, "q": 1.2}]},
+  {"tipo": "osc", "forma": "sine", "freq": {"de": [190, 230], "a": 60, "t": 0.1}, "env": {"a": 0.001, "caida": 0.13}},
+  {"tipo": "ruido", "color": "marron", "env": {"a": 0.002, "caida": 0.1}, "ganancia_db": -4, "fx": [{"tipo": "filtro", "modo": "lp", "corte": [500, 700], "q": 0.707}]},
+  {"tipo": "modal", "material": "metal", "freq": [620, 820], "decaimiento": [0.2, 0.32], "brillo": 0.7, "ganancia_db": [-14, -10], "rugosidad": 0.5}
+ ],
+ "fx": [
+  {"tipo": "saturar", "drive": 2},
+  {"tipo": "filtro", "modo": "lp", "corte": 8000, "q": 0.707},
+  {"tipo": "reverb", "sala": 0.2, "mezcla": 0.08}
+ ]
+}

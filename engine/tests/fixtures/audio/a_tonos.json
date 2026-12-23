@@ -1,0 +1,8 @@
+{"id":"a_tonos","categoria":"prueba","duracion":0.3,"variantes":2,"capas":[
+ {"tipo":"osc","forma":"saw","freq":{"de":[200,240],"a":400},"env":{"a":0.01,"d":0.05,"s":0.5,"r":0.05},"vibrato":{"hz":6,"semitonos":0.5}},
+ {"tipo":"osc","forma":"square","freq":{"elegir":[220,330]},"ancho":0.3,"env":{"a":0.005,"caida":0.2},"ganancia_db":-8},
+ {"tipo":"osc","forma":"tri","freq":500,"repetir":{"veces":3,"cada":0.05,"decae_db":3,"semitonos":4},"dur":0.05,"ganancia_db":-9},
+ {"tipo":"osc","forma":"tabla","armonicos":[1,0.5,0.25],"freq":{"log":[100,200]},"ganancia_db":-12},
+ {"tipo":"fm","freq":600,"ratio":1.41,"indice":{"de":3,"a":0},"ganancia_db":-12},
+ {"tipo":"anillo","freq":300,"freq2":470,"ganancia_db":-15}],
+ "fx":[{"tipo":"saturar","drive":2},{"tipo":"compresor","umbral_db":-12,"ratio":4},{"tipo":"delay","tiempo":0.06,"mezcla":0.3}]}
