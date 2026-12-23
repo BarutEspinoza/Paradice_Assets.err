@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstring>
 #include <map>
+#include "fauna_granja.hpp"
 #include "mathx.hpp"
 #include "palette.hpp"
 #include "persona.hpp"
@@ -902,6 +903,10 @@ const Arch kArch[] = {
     {"pig", pig_sample, pig_b},
     {"tree", tree_sample, tree_build},
     {"cow", cow_sample, cow_build},   // al final: los índices anteriores de la API C no cambian
+    {"calf", granja_calf_sample, granja_calf_build},
+    {"swine", granja_swine_sample, granja_swine_build},
+    {"sheep", granja_sheep_sample, granja_sheep_build},
+    {"goat", granja_goat_sample, granja_goat_build},
 };
 const Arch& find_arch(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return a;
@@ -914,6 +919,13 @@ const Json& schema_of(const std::string& name) {
   static std::map<std::string, Json> cache;
   auto it = cache.find(name);
   if (it != cache.end()) return it->second;
+  const char* granja = granja_schema_text(name);
+  if (granja) {
+    Json j;
+    std::string err;
+    if (!Json::parse(granja, std::strlen(granja), j, err)) throw Error(E_INTERNAL, "esquema incrustado inválido: " + err);
+    return cache.emplace(name, std::move(j)).first->second;
+  }
   for (const SchemaText& t : kSchemaTexts) {
     if (name == t.name) {
       Json j;
@@ -952,6 +964,7 @@ Json archetype_sample(const std::string& name, uint64_t seed) {
 std::string archetype_schema_text(const std::string& name) {
   find_arch(name);
   if (name == "persona") { static const std::string txt = persona_schema().dump(1); return txt; }
+  if (const char* g = granja_schema_text(name)) return g;
   for (const SchemaText& t : kSchemaTexts) if (name == t.name) return t.json;
   throw Error(E_ARCH, "arquetipo desconocido: " + name);
 }
