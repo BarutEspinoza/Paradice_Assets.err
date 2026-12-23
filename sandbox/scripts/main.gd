@@ -21,6 +21,7 @@ var local_player: Player
 var cam_yaw := 0.0
 var cam_target := 0.0
 var zoom := 2
+var build: BuildingMode
 var cam_y := 1.0
 var placing := ""
 var ghost: SpriteActor
@@ -74,6 +75,9 @@ func _ready() -> void:
 	hud = HUD.new()
 	layer.add_child(hud)
 	layer.visible = render_enabled
+	build = BuildingMode.new()
+	add_child(build)
+	build.setup(self)
 	hud.solo_pressed.connect(_menu_solo)
 	hud.host_pressed.connect(_menu_host)
 	hud.join_pressed.connect(_menu_join)
@@ -279,6 +283,7 @@ func _stop_net() -> void:
 
 func back_to_menu(reason: String = "") -> void:
 	_autosave()
+	build.set_active(false)
 	playing = false
 	world_name = ""
 	_set_pause(false)
@@ -343,7 +348,7 @@ func _on_peer_left(id: int) -> void:
 
 func _on_died() -> void:
 	var rp := world.respawn_point(multiplayer.get_unique_id(), my_name)
-	world.message.emit("Has muerto. Reapareces en %s." % ("tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
+	world.message.emit("Has muerto. Reapareces en %s." % ("tu hogar" if world.building.home_point() != null else "tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
 	local_player.respawn(rp.x, rp.y)
 
 # ------------------------------------------------------------------ equipo
@@ -376,6 +381,7 @@ func _cycle_equip(slot: String, step: int) -> void:
 
 # ------------------------------------------------------------------ construccion
 func _begin_place(type: String) -> void:
+	build.set_active(false)
 	cancel_place()
 	placing = type
 	var def: Dictionary = World.BUILD[type]
@@ -425,6 +431,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventJoypadButton and ev.is_action_pressed("correr") and local_player != null:
 		local_player.sprint_lock = not local_player.sprint_lock
 		return
+	if build.handle(ev):
+		return
 	if ev is InputEventMouseButton and ev.pressed:
 		match ev.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
@@ -463,9 +471,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("inventario"):
 		_toggle_equipment()
 	elif ev.is_action_pressed("panel"):
-		hud.craft_panel.visible = not hud.craft_panel.visible
-		hud.equip_panel.visible = false
-		hud.focus_default()
+		toggle_craft()
 	elif ev.is_action_pressed("ayuda"):
 		hud.help_lbl.visible = not hud.help_lbl.visible
 	elif ev.is_action_pressed("guardar"):
@@ -491,6 +497,21 @@ func _unhandled_input(ev: InputEvent) -> void:
 		else:
 			_act_nearest()
 
+func toggle_craft() -> void:
+	hud.craft_panel.visible = not hud.craft_panel.visible
+	hud.equip_panel.visible = false
+	hud.focus_default()
+
+## Abre o cierra la puerta que haya al alcance.
+func try_door() -> bool:
+	if local_player == null:
+		return false
+	var k: Variant = world.building.door_near(local_player.px, local_player.pz, local_player.facing)
+	if k == null:
+		return false
+	world.building_ask("srv_toggle", [k])
+	return true
+
 func _zoom(d: int) -> void:
 	zoom = clampi(zoom + d, 1, 3 if pack.px_per_m >= 32.0 else 5)
 
@@ -512,6 +533,10 @@ func rotate_camera(dir: int) -> void:
 
 func _click(pos: Vector2, attack: bool = true) -> void:
 	if local_player == null:
+		return
+	if build.active:
+		if attack:
+			build.place()
 		return
 	if placing != "":
 		if ghost_ok:
@@ -558,6 +583,10 @@ func _nearest_bld() -> Dictionary:
 
 func _act_nearest() -> bool:
 	if local_player == null:
+		return false
+	if try_door():
+		return true
+	if build.active:
 		return false
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
 	# junto al agua y sin nada pegado: beber
@@ -668,6 +697,8 @@ func _process(delta: float) -> void:
 	world.update_streaming(local_player.dx, local_player.dz)
 	_update_camera(delta)
 	_update_ghost(delta)
+	build.update(delta)
+	world.building.update_view(delta, local_player.px, local_player.pz, local_player.py, cam_yaw)
 	if Input.is_action_just_pressed("atacar") and placing == "" and not hud.pause_box.visible:
 		local_player.request_attack()
 	hud.name_lbl.text = "%s%s" % [my_name, "  (anfitrión)" if is_host else ""]
@@ -677,7 +708,7 @@ func _process(delta: float) -> void:
 	if hud.game.visible:
 		_hud_info(delta)
 	# mantener el boton de accion pulsado repite el golpe
-	if not hud.pause_box.visible and (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
+	if not hud.pause_box.visible and not build.active and (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
 		_auto_t += delta
 		if _auto_t > 0.35:
 			_auto_t = 0.0
@@ -722,6 +753,10 @@ func _hud_info(delta: float) -> void:
 	var d := sqrt(lp.px * lp.px + lp.pz * lp.pz)
 	hud.dbg_lbl.text = "FPS %d · pos %.0f, %.0f · alt %.1f m\nchunks %d · radio %d m · borde a %d m · F3 radio de prueba" % [
 		Engine.get_frames_per_second(), lp.px, lp.pz, lp.py, world.chunks.size(), int(world.radius), int(world.radius - d)]
+	hud.dbg_lbl.visible = not build.active
+	if build.active:
+		hud.info_lbl.text = ""
+		return
 	if placing != "":
 		return
 	var info := ""
@@ -743,6 +778,9 @@ func _hud_info(delta: float) -> void:
 					hud._cost_text(world.upgrade_cost(b)) if b["level"] < World.MAX_LEVEL else "máximo"]
 			elif b["type"] == "cofre":
 				info += "\n%s guardar / sacar recursos" % InputHints.tag("F", "X")
+	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
+	if door != null:
+		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]
 	if info == "" and not lp.swimming and lp.water_in_reach() != Vector2.ZERO:
 		info = "%s beber agua" % InputHints.tag("F", "X")
 	if lp.swimming:
