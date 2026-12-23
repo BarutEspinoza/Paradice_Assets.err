@@ -37,6 +37,19 @@ static func _tint_flat(s: Dictionary, tint: float) -> void:
 		c[c.size() - 6 + k] = Color(tint, tint, tint)
 	s["c"] = c
 
+## Mar y lagos (v2): el agua se oscurece con la profundidad, suavizada entre las casillas de cada esquina.
+static func _tint_depth(s: Dictionary, data: Dictionary, pts: Array) -> void:
+	var dp: PackedByteArray = data["dp"]
+	var c: PackedColorArray = s["c"]
+	var order := [0, 1, 2, 1, 3, 2]
+	for k in 6:
+		var p: Vector3 = pts[order[k]]
+		var cell := int(p.x) + WorldGen.PAD - 1 + (int(p.z) + WorldGen.PAD - 1) * WorldGen.W
+		var sum: int = dp[cell] + dp[cell + 1] + dp[cell + WorldGen.W] + dp[cell + WorldGen.W + 1]
+		var t := clampf((sum / 4.0 - 1.0) / 2.0, 0.0, 1.0)
+		c[c.size() - 6 + k] = Color.WHITE.lerp(Color(0.5, 0.62, 0.82), t)
+	s["c"] = c
+
 ## Nieve: niveles bajos en penumbra azul y altos blancos. Se interpola por vértice para que el cambio de bioma no marque casillas.
 static func _tint_ground(s: Dictionary, wg: WorldGen, data: Dictionary, pts: Array, sl: int, tint: float) -> void:
 	var nb := wg.biome_ids.find("nieve")
@@ -123,8 +136,11 @@ static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: G
 				var cell := Vector2(posmod(ox + i + phase.x, period), posmod(oz + j + phase.y, period))
 				var under := [Vector3(i, wy - 0.02, j), Vector3(i + 1, wy - 0.02, j), Vector3(i, wy - 0.02, j + 1), Vector3(i + 1, wy - 0.02, j + 1)]
 				var wbi: int = ground["liq_bi"] if ground["liq"][i + j * CS] == 1 else bi
-				_quad(_surf(surfs, wbi, "water"), under, [cell / period, (cell + Vector2(1, 0)) / period,
+				var water_surf := _surf(surfs, wbi, "water")
+				_quad(water_surf, under, [cell / period, (cell + Vector2(1, 0)) / period,
 					(cell + Vector2(0, 1)) / period, (cell + Vector2(1, 1)) / period], Color.WHITE)
+				if data.has("dp"):
+					_tint_depth(water_surf, data, under)
 			var n_sub := S if split[(i + 1) + (j + 1) * (CS + 2)] == 1 else 1
 			var step := 1.0 / n_sub
 			var same := true    # toda la casilla al mismo nivel: un solo quad de suelo
@@ -269,6 +285,8 @@ static func _side(surfs: Dictionary, wg: WorldGen, data: Dictionary, i: int, j: 
 	var style := bi
 	if data["mt"][idx] > 0:
 		style = -2 if _snowy(wg, data, idx, bi, sl, ox + p0.x, oz + p0.z) else -1
+	elif data.has("reg") and data["reg"][idx] == WorldGen.R_MOUNTAIN and maxf(h0, h1) > 1.5 and wg.biome_ids[bi] != "nieve":
+		style = -1      # paredones interiores: roca, no la tierra de las terrazas
 	var out := Vector3(d.x, 0, d.y)
 	var down := Vector3(0, 1, 0)
 	var sh: float = SHADE[side]

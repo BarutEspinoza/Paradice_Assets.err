@@ -76,13 +76,26 @@ func ramps(speed: float) -> Vector2i:
 ## Escalón de 'n' niveles desde una casilla plana: [posición de partida, dirección].
 func find_ledge(n: int) -> Array:
 	var wg := w.wg
-	for x in range(-600, 600, 2):
-		for z in range(-300, 300):
+	# los muros de 2 o más niveles solo existen en las montañas (acantilados): se buscan allí
+	var org := Vector2i.ZERO
+	if n > 1:
+		for k in 20000:
+			var o := Vector2i(Vector2.from_angle(k * 0.37) * (3000.0 + k))
+			if wg.region_at(o.x, o.y) == WorldGen.R_MOUNTAIN and wg.in_cliff_zone(o.x, o.y):
+				org = o
+				break
+	for x in range(org.x - 600, org.x + 600, 2):
+		for z in range(org.y - 300, org.y + 300):
 			var lv := wg.level(x, z)
 			for dz in [-1, 1]:
-				if lv < 1 or wg.level(x, z + dz) != lv + n or wg.level(x, z - dz) != lv:
+				var up := wg.level(x, z + dz) - lv
+				if lv < 1 or up != n or wg.level(x, z - dz) != lv:
 					continue
 				var clean := true
+				if n > 1:     # pared recta con repisa ancha arriba (en los acantilados hay dientes de 1 casilla)
+					for i in range(-1, 2):
+						if wg.level(x + i, z) != lv or wg.level(x + i, z + dz) != lv + n or wg.level(x + i, z + 2 * dz) != lv + n:
+							clean = false
 				for j in range(-3, 4):
 					for i in range(-2, 3):
 						var q := Vector2i(x + i, z + j)
@@ -175,7 +188,9 @@ func _run() -> void:
 	check(w.can_place("huerto", rock["t"]) != "", "no se construye sobre una roca")
 
 	# ---- reaparición: nunca dentro de una construcción ni pegado a ella
-	var t: Vector2i = rock["t"]
+	# las rocas grandes y los árboles ya no reaparecen (ECONOMIA.md): se prueba con un arbusto
+	var bush := find_prop("bush", [], 60)
+	var t: Vector2i = bush["t"]
 	p.teleport(t.x + 0.5, t.y + 2.0)
 	await frames(10)
 	w._d(w.chunk_of(t), true)["rm"][t] = -10000.0
@@ -193,6 +208,12 @@ func _run() -> void:
 	await frames(10)
 	w._tick_regrow()
 	check(not w.is_removed(t), "sin nada cerca sí reaparece")
+	var big := find_prop("tree", [], 60)
+	w._d(w.chunk_of(big["t"]), true)["rm"][big["t"]] = -10000.0
+	p.teleport(big["t"].x + 9.0, big["t"].y + 9.0)
+	await frames(10)
+	w._tick_regrow()
+	check(w.is_removed(big["t"]), "un árbol talado no reaparece")
 
 	# ---- golpes según la herramienta y objetos en el suelo
 	var used: Array = []

@@ -11,6 +11,8 @@ const HITS := {
 	"rock": {"mano": 14, "madera": 11, "piedra": 8, "metal": 4},
 	"ore": {"mano": 0, "madera": 0, "piedra": 10, "metal": 5},
 	"bush": {"mano": 1, "madera": 1, "piedra": 1, "metal": 1},
+	"pebble": {"mano": 1, "madera": 1, "piedra": 1, "metal": 1},
+	"twig": {"mano": 1, "madera": 1, "piedra": 1, "metal": 1},
 }
 ## objeto del inventario -> nivel y recursos para los que sirve (las actuales cuentan como de piedra)
 const TOOLS := {

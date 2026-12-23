@@ -1,11 +1,15 @@
 # © 2026 Byleem Codex.
-# Mapa del mundo en PNG (solo lee WorldGen; no toca el juego). Salida: docs/ux/png/mapa_mundo.png y mapa_zona.png
+# Mapa del mundo en PNG (solo lee WorldGen; no toca el juego). Salida: docs/ux/png/mapa_mundo_v2.png y mapa_zona.png
 #   godot --headless --path sandbox --import
 #   godot --headless --path sandbox -s tools/mapa_mundo.gd [-- semilla=2024 radio=62500 zx=0 zz=0]
 extends SceneTree
 
-const BIOME_COL := {"bosque": Color("4f8a3c"), "nieve": Color("dce8ee"), "playa": Color("d9bd7a")}
-const WATER := Color("3a7fc4")
+## colores por región (mismo orden que WorldGen.REGION_NAMES)
+const REGION_COL := [Color("8fbb4e"), Color("3f7a34"), Color("dce8ee"), Color("c9a455"), Color("e8cf88"),
+	Color("647a52"), Color("f3e3a6"), Color("958a7c"), Color("1f5590")]
+const REGION_LABEL := ["Pradera", "Bosque", "Nieve / taiga", "Sabana", "Desierto", "Pantano", "Playa", "Montaña", "Mar (hondo)"]
+const WATER := Color("3a8fd4")
+const SEA_DEPTH := [Color("6fc0e0"), Color("6fc0e0"), Color("3a80c0"), Color("1f5590")]
 const PATH := Color("9a7048")
 const INK := Color("2a1a0e")
 const PAPER := Color("eeddb0")
@@ -25,8 +29,8 @@ func _initialize() -> void:
 	wg.setup(opt["semilla"], opt["radio"], PackDB.get_instance())
 	var out := ProjectSettings.globalize_path("res://").path_join("../docs/ux/png").simplify_path()
 	DirAccess.make_dir_recursive_absolute(out)
-	world_map().save_png(out.path_join("mapa_mundo.png"))
-	print("mapa_mundo.png")
+	world_map().save_png(out.path_join("mapa_mundo_v2.png"))
+	print("mapa_mundo_v2.png")
 	zone_map(opt["zx"], opt["zz"]).save_png(out.path_join("mapa_zona.png"))
 	print("mapa_zona.png")
 	quit()
@@ -34,21 +38,22 @@ func _initialize() -> void:
 # ---------------------------------------------------------------- muestreo
 
 func col_at(tx: int, tz: int, paths: bool) -> Color:
-	var lv := wg.level(tx, tz)
+	var smp := wg.sample2(tx, tz)
+	var lv := smp.x
 	if lv >= 1000:
 		return PAPER
 	var rise := wg.mount_rise(tx, tz, wg.dist0(tx, tz))
-	var name: String = wg.biome_ids[wg.biome_index(tx, tz)]
 	if rise > 0:
 		return ROCK.lerp(Color.WHITE, clampf((rise - 5) / 60.0, 0.0, 0.7))
-	if wg.is_water_tile(tx, tz, lv):
+	if smp.y == WorldGen.W_SEA:
+		return SEA_DEPTH[smp.z]
+	if smp.y != WorldGen.W_NONE:
 		return WATER
-	var c: Color = BIOME_COL.get(name, BIOME_COL["bosque"])
-	if paths and wg.surface_kind(tx, tz, false) == WorldGen.K_PATH:
+	var c: Color = REGION_COL[smp.w]
+	if paths and absf(wg.n_p.get_noise_2d(tx, tz)) < 0.022:
 		c = c.lerp(PATH, 0.65)
-	# sombra por nivel: 0 oscuro, 7 claro
-	var t := clampf(lv / 7.0, 0.0, 1.0)
-	return c.darkened(0.42 * (1.0 - t)) if t < 0.6 else c.lightened((t - 0.6) * 0.55)
+	# sombra por nivel: 1 oscuro, 16 claro
+	return c.darkened(maxf(0.0, 0.22 - lv * 0.05)).lightened(clampf((lv - 5) / 22.0, 0.0, 0.45))
 
 ## Terreno: centro (cx, cz) en metros, `m` metros por píxel, `n` píxeles de lado.
 func terrain(cx: float, cz: float, m: float, n: int, contours: bool, paths: bool, clip_disc: bool = false) -> Image:
@@ -116,16 +121,22 @@ func text(img: Image, x: int, y: int, s: String, size: int = 16, col: Color = IN
 						img.set_pixelv(p, img.get_pixelv(p).lerp(col, a))
 		pen += ts.font_get_glyph_advance(rid, size, g).x
 
+func legend_items() -> Array:
+	var items := []
+	for k in 9:
+		items.append([REGION_LABEL[k], REGION_COL[k]])
+	items.append_array([["Río, lago", WATER], ["Mar poco hondo", SEA_DEPTH[1]], ["Mar medio", SEA_DEPTH[2]]])
+	return items
+
 func legend(img: Image, x: int, y: int) -> void:
-	var items := [["Bosque", BIOME_COL["bosque"]], ["Nieve", BIOME_COL["nieve"]], ["Playa / arena", BIOME_COL["playa"]],
-		["Agua (nivel 0)", WATER], ["Camino", PATH], ["Montaña del borde", ROCK]]
+	var items := legend_items()
 	for k in items.size():
-		var px := x + (k % 3) * 190
-		var py := y + (k / 3) * 28
+		var px := x + (k % 4) * 190
+		var py := y + (k / 4) * 28
 		rect(img, Rect2i(px, py, 20, 20), items[k][1])
 		frame(img, Rect2i(px, py, 20, 20), INK)
 		text(img, px + 28, py, items[k][0], 16)
-	text(img, x, y + 66, "Altura: más oscuro = más bajo (0 m), más claro = más alto (6 m). Línea oscura = escalón de 1 m o más.", 15)
+	text(img, x, y + 90, "Más claro = más alto. Línea oscura (en las zonas pequeñas) = escalón de 1 m o más.", 15)
 
 func paste(img: Image, src: Image, x: int, y: int) -> void:
 	img.blit_rect(src, Rect2i(Vector2i.ZERO, src.get_size()), Vector2i(x, y))
@@ -138,7 +149,7 @@ func world_map() -> Image:
 	img.fill(PAPER)
 	var km := wg.radius / 1000.0
 	text(img, 24, 10, "Paradice: mapa del mundo (semilla %d)" % wg.seed_value, 30)
-	text(img, 24, 50, "Disco de %.1f km de radio. Cada punto = una muestra cada %d m: los biomas miden cientos de metros y aquí se ven como grano." % [km, int(wg.radius * 2.0 / 870.0)], 15)
+	text(img, 24, 50, "Disco de %.1f km de radio, generador v2. Cada punto = una muestra cada %d m (ríos y lagos casi no se ven a esta escala)." % [km, int(wg.radius * 2.0 / 870.0)], 15)
 	var n := 870
 	var m := wg.radius * 2.0 / n
 	var disc := terrain(0, 0, m, n, false, false, true)
@@ -150,15 +161,15 @@ func world_map() -> Image:
 	rect(img, Rect2i(24 + 446, 80 + 423, 100, 26), PAPER)
 	text(img, 24 + 452, 80 + 425, "Inicio (0, 0)", 16, INK)
 	text(img, 24, 960, "Anillo rojo: empieza la montaña (%.1f km). Línea negra: radio (%.1f km). Banda de %.0f km." % [wg.d0 / 1000.0, km, wg.band / 1000.0], 16)
-	legend(img, 24, 990)
+	legend(img, 24, 986)
 
 	var x := 980
-	text(img, x, 80, "Región de 4 x 4 km alrededor del inicio", 18)
-	var reg := terrain(0, 0, 4000.0 / 280.0, 280, false, false)
-	frame(reg, Rect2i(140 - 18, 140 - 18, 36, 36), Color("c0261c"), 2)
+	text(img, x, 80, "Región de 20 x 20 km alrededor del inicio", 18)
+	var reg := terrain(0, 0, 20000.0 / 280.0, 280, false, false)
+	frame(reg, Rect2i(140 - 4, 140 - 4, 8, 8), Color("c0261c"), 2)
 	paste(img, reg, x, 110)
 	text(img, x + 292, 250, "rojo: zona", 14)
-	text(img, x + 292, 268, "de 512 m", 14)
+	text(img, x + 292, 268, "de 512 m (inicio)", 14)
 
 	text(img, x, 408, "Borde del mundo: 192 x 192 m (hacia el este)", 18)
 	var edge := terrain(wg.d0 + 40.0, 0, 192.0 / 280.0, 280, true, false)
@@ -210,22 +221,14 @@ func zone_map(cx: int, cz: int) -> Image:
 
 	var x := 1068
 	text(img, x, 48, "Leyenda", 22)
-	var items := [["Bosque", BIOME_COL["bosque"]], ["Nieve", BIOME_COL["nieve"]], ["Playa / arena", BIOME_COL["playa"]],
-		["Agua", WATER], ["Camino", PATH], ["Rampa (sube 1 m)", Color("ffe27a")], ["Árbol", Color("1f4a26")],
-		["Roca", Color("5a5560")], ["Mineral", Color("d0621f")]]
+	var items := legend_items()
+	items.append_array([["Camino", PATH], ["Rampa (sube 1 m)", Color("ffe27a")], ["Árbol", Color("1f4a26")], ["Roca / piedra", Color("5a5560")], ["Mineral", Color("d0621f")]])
 	for k in items.size():
 		rect(img, Rect2i(x, 90 + k * 28, 20, 20), items[k][1])
 		frame(img, Rect2i(x, 90 + k * 28, 20, 20), INK)
 		text(img, x + 30, 90 + k * 28, items[k][0], 16)
-	text(img, x, 356, "Niveles (bosque)", 18)
-	for lv in 7:
-		var t := lv / 7.0
-		var c: Color = BIOME_COL["bosque"]
-		c = c.darkened(0.42 * (1.0 - t)) if t < 0.6 else c.lightened((t - 0.6) * 0.55)
-		rect(img, Rect2i(x, 556 - lv * 24, 56, 24), c)
-		text(img, x + 66, 558 - lv * 24, "%d m" % lv, 15)
-	var notes := ["Círculo blanco: zona de", "inicio (radio 16 m, plana", "a nivel 1).", "", "Línea oscura: cambio de", "nivel (terraza).", "",
+	var notes := ["Círculo blanco: zona de", "inicio (radio 16 m, plana", "a nivel 1). Alrededor:", "bosque, laguna y pedregal.", "", "Línea oscura: cambio de", "nivel (terraza).", "",
 		"Líneas de puntos: cada", "64 m (4 chunks).", "", "Norte (-Z) arriba.", "", "1 m = 2 px"]
 	for k in notes.size():
-		text(img, x, 610 + k * 22, notes[k], 15)
+		text(img, x, 600 + k * 22, notes[k], 15)
 	return img
