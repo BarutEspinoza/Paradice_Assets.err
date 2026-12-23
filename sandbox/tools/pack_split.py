@@ -15,6 +15,9 @@ GROUPS = [
     ("mov", ["crouch", "crouch_walk", "roll", "climb_ledge", "hurt", "death", "push", "pick_up", "interact"]),
     ("comb", ["attack_slash1", "attack_slash2", "attack_heavy", "block", "block_walk"]),
     ("herr", ["use_pickaxe", "use_axe", "use_tool"]),
+    ("atqm", ["walk_attack_1", "walk_attack_2", "run_attack_1", "run_attack_2"]),
+    ("vida", ["swim_idle", "swim", "eat", "drink"]),
+    ("herido", ["hurt_front", "hurt_back", "hurt_light", "idle_hurt", "walk_hurt"]),
 ]
 
 
@@ -113,7 +116,7 @@ def main(d):
     for c in m["characters"]:
         if c.get("equipment") and "{p}" not in c["base_png"]:
             split_character(d, c)
-    json.dump(m, open(mp, "w"), indent=1, ensure_ascii=False)
+    json.dump(m, open(mp, "w"), separators=(",", ":"), ensure_ascii=False)
     for root, _, files in os.walk(d):
         for f in files:
             p = os.path.join(root, f)
@@ -121,6 +124,14 @@ def main(d):
                 os.remove(p)
             elif f.endswith(".png") and os.path.basename(root) in ("sprites", "tiles"):
                 palettize(p)
+    try:   # recompresión sin pérdida (opcional: pip install pyoxipng; unos 3 MB menos)
+        import oxipng
+        for root, _, files in os.walk(d):
+            for f in files:
+                if f.endswith(".png"):
+                    oxipng.optimize(os.path.join(root, f), level=3)
+    except ImportError:
+        print("aviso: sin pyoxipng, el pack queda unos 3 MB más grande")
     open(os.path.join(d, ".gdignore"), "w").close()
     total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(d) for f in fs)
     print("pack: %.1f MB" % (total / 1e6))

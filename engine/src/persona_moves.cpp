@@ -293,6 +293,8 @@ void simulate_cape(const Rig& rig, Clip& c) {
   const int cycles = c.loop ? 6 : 2;
   const int flut = std::max(1, (int)std::lround(2.6 * dur));
   for (int i = 0; i < 4; i++) th[i] = std::max(2.0, in[0].lean * (1.0 - 0.25 * i)) + 3.0 * i;
+  if (!c.loco.empty())   // ataque en marcha: la capa ya viene arrastrada
+    for (int i = 0; i < 4; i++) th[i] = clampd(13.0 * speed, th[i], 66.0);
   for (int cy = 0; cy < cycles; cy++)
     for (int s = 0; s < n; s++) {
       const S& v = in[(size_t)s];
@@ -346,6 +348,217 @@ void simulate_cape(const Rig& rig, Clip& c) {
     }
     return p;
   };
+}
+
+// ------------------------------------------------------------------ ataques en marcha
+// Cuerpo partido: pelvis y piernas siguen el ciclo de la marcha; torso, brazos, cabeza y arma ejecutan el tajo.
+// Se conservan la inclinación y el rebote de la marcha (el porte). El fotograma f usa la fase phase0 + f * step.
+void add_moving_attacks(const Rig& rig, const std::vector<Key>& s1, const std::vector<Key>& s2, std::vector<Clip>& out) {
+  struct Spec { const char* name; const char* loco; const std::vector<Key>* keys; double phase0, step, lean; };
+  const Spec specs[4] = {{"walk_attack_1", "walk", &s1, 0.0, 1.0 / 12, 5},  {"walk_attack_2", "walk", &s2, 0.75, 1.0 / 12, 5},
+                         {"run_attack_1", "run", &s1, 0.0, 1.0 / 9, 13},    {"run_attack_2", "run", &s2, 0.0, 1.0 / 9, 13}};
+  for (const Spec& s : specs) {
+    const Clip* base = nullptr;
+    for (const Clip& c : out)
+      if (c.name == s.loco) base = &c;
+    if (!base) continue;
+    Clip c;
+    c.name = s.name; c.frames = 9; c.fps = 18; c.loop = false; c.kind = "idle";
+    c.smear = {4};
+    c.events.push_back({4, "hit", ""});
+    for (int f = 0; f < c.frames; f++) {
+      const double a = s.phase0 + f * s.step, b = a + s.step;
+      if (f == 0 && std::fabs(a * 2 - std::round(a * 2)) < 1e-9) c.events.push_back({0, "footstep", ""});
+      else if (std::floor(a * 2 + 1e-9) != std::floor((a - s.step) * 2 + 1e-9) && f > 0 && a < b) c.events.push_back({f, "footstep", ""});
+    }
+    std::stable_sort(c.events.begin(), c.events.end(), [](const ClipEvent& x, const ClipEvent& y) { return x.frame < y.frame; });
+    c.has_speed = base->has_speed; c.speed = base->speed;
+    c.loco = s.loco; c.loco_phase0 = s.phase0; c.loco_step = s.step;
+    const auto legs = base->fn;
+    const std::vector<Key> keys = *s.keys;
+    const double phase0 = s.phase0, step = s.step, lean = s.lean;
+    const int frames = c.frames;
+    c.fn = [rig, legs, keys, phase0, step, lean, frames](double ph) {
+      const double x = std::max(0.0, ph * frames);                     // fotograma (continuo)
+      const double u = std::min(1.0, x / (frames - 1));
+      const Vec v = eval(keys, u);
+      const double q = phase0 + x * step;
+      Pose p = legs(q - std::floor(q));
+      const Pose top = rig.pose(v);
+      std::vector<int> upper = {rig.spine, rig.head, rig.arm[0], rig.arm[1], rig.fore[0], rig.fore[1]};
+      for (int b : upper) {
+        p.has_rot[(size_t)b] = top.has_rot[(size_t)b];
+        p.rot[(size_t)b] = top.rot[(size_t)b];
+      }
+      p.rot[(size_t)rig.spine][0] += lean;
+      p.rot[(size_t)rig.head][0] -= 0.75 * lean;
+      rig.hold(p, v[IP], v[IY], v[IR], v[SP2], v[SY2], v[SBK]);
+      return p;
+    };
+    out.push_back(std::move(c));
+  }
+}
+
+// Ajusta un brazo (flexión, apertura, giro, codo) para que el puño llegue a un punto ligado a un hueso.
+Vec reach(const Rig& rig, Vec v, int side, int bone, const V3& off) {
+  const int o = side == 0 ? ASP : BSP;
+  const double lo[4] = {-40, -10, -30, 0}, hi[4] = {120, 60, 85, 150};
+  auto err = [&](const Vec& w) {
+    const Pose p = rig.pose(w);
+    const auto fk = rig.sk->fk(&p);
+    const V3 d = fk[(size_t)rig.item[side]].t - (mulv(fk[(size_t)bone].R, off) + fk[(size_t)bone].t);
+    double e = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
+    // el codo se queda bajo y pegado al cuerpo
+    return e + 2e-7 * (w[(size_t)o + 1] * w[(size_t)o + 1] + 0.3 * w[(size_t)o] * w[(size_t)o]);
+  };
+  double best = err(v);
+  for (double st = 32; st >= 1.0; st *= 0.5)
+    for (bool more = true; more;) {
+      more = false;
+      for (int i = 0; i < 4; i++)
+        for (const double sg : {1.0, -1.0}) {
+          Vec w = v;
+          w[(size_t)(o + i)] = std::min(hi[i], std::max(lo[i], w[(size_t)(o + i)] + sg * st));
+          const double e = err(w);
+          if (e < best - 1e-9) { best = e; v = w; more = true; }
+        }
+    }
+  return v;
+}
+
+// ------------------------------------------------------------------ nadar, comer, beber, heridas
+void add_vital_moves(const Rig& rig, const Vec& R, std::vector<Clip>& out) {
+  const double um = 0.47;
+  // ---- nado: el juego recorta o tiñe lo que queda bajo waterline_px
+  auto shoulder_y = [&](const Clip& c) {
+    double s = 0;
+    for (int f = 0; f < c.frames; f++) {
+      const Pose p = c.fn((double)f / c.frames);
+      const auto fk = rig.sk->fk(&p);
+      s += 0.5 * (fk[(size_t)rig.arm[0]].t[1] + fk[(size_t)rig.arm[1]].t[1]);
+    }
+    return s / c.frames;
+  };
+  {
+    Clip c = make_clip(rig, "swim_idle", 8, 8, true, [R](double u) {   // flotar: brazos que reman, patada alterna
+      Vec v = R;
+      v[LAIR] = 1; v[RAIR] = 1; v[SBK] = 1;
+      v[LTP] = 30 + 28 * wave(u); v[LKN] = 60 + 35 * wave(u + 0.25); v[LSP_] = 12;
+      v[RTP] = 30 - 28 * wave(u); v[RKN] = 60 - 35 * wave(u + 0.25); v[RSP_] = 12;
+      v[HY] = 0.045 * wave(u); v[CP] = 9; v[HP] = -5;
+      const double s = wave(u), k = std::cos(2 * kPi * u);
+      v[ASP] = 48 + 26 * s; v[BSP] = 48 + 26 * s;
+      v[ASA] = 74 - 16 * s; v[BSA] = 74 - 16 * s;
+      v[ASY] = 8 + 10 * k; v[BSY] = 8 + 10 * k;
+      v[AEL] = 38 + 24 * k; v[BEL] = 38 + 24 * k;
+      return v;
+    });
+    c.hide_main = c.hide_off = true;
+    c.water_y = shoulder_y(c) - 0.13 * um;
+    out.push_back(c);
+  }
+  {
+    const Vec base = with(R, {{SBK, 1}, {LAIR, 1}, {RAIR, 1}, {PP, 40}, {CP, 6}, {HP, -36}, {HZ, -0.42}});
+    // braza: deslizar estirado, abrir, recoger bajo la barbilla y lanzar; las piernas patean al lanzar
+    const Vec glide = with(base, {{ASP, 142}, {BSP, 142}, {ASA, 4}, {BSA, 4}, {ASY, 14}, {BSY, 14}, {AEL, 6}, {BEL, 6}, {LTP, -6}, {RTP, -6}, {LKN, 8}, {RKN, 8}});
+    const Vec open = with(glide, {{ASP, 112}, {BSP, 112}, {ASA, 72}, {BSA, 72}, {ASY, 0}, {BSY, 0}, {AEL, 18}, {BEL, 18}, {PP, 34}, {HY, 0.04}});
+    const Vec gather = with(base, {{ASP, 58}, {BSP, 58}, {ASA, 34}, {BSA, 34}, {ASY, 34}, {BSY, 34}, {AEL, 116}, {BEL, 116}, {PP, 30}, {HY, 0.07},
+                                   {LTP, 34}, {RTP, 34}, {LKN, 108}, {RKN, 108}, {LSP_, 22}, {RSP_, 22}});
+    const Vec shoot = with(glide, {{ASP, 126}, {BSP, 126}, {AEL, 40}, {BEL, 40}, {LTP, 4}, {RTP, 4}, {LKN, 34}, {RKN, 34}, {LSP_, 30}, {RSP_, 30}, {HY, 0.02}});
+    Clip c = keyed(rig, "swim", 8, 9, true,
+                   {{0.000, glide, LIN}, {0.125, glide, LIN}, {0.375, open, SMOOTH}, {0.625, gather, SMOOTH}, {0.750, shoot, IN}, {1.000, glide, OUT}});
+    c.hide_main = c.hide_off = true;
+    c.water_y = shoulder_y(c) - 0.15 * um;
+    out.push_back(c);
+  }
+
+  // ---- comer y beber: la mano derecha llega a la boca (el arma se guarda)
+  const V3 mouth = v3(0, 0.12 * um, 0.17 * um);
+  const Vec hold_food = with(R, {{BSP, 22}, {BEL, 70}, {BSY, 20}, {HP, 8}});
+  const Vec at_mouth = reach(rig, with(R, {{BSP, 40}, {BEL, 125}, {BSY, 45}, {HP, 4}}), 1, rig.head, mouth);
+  const Vec chew_hand = with(at_mouth, {{BEL, at_mouth[BEL] - 28}, {BSP, at_mouth[BSP] - 8}});
+  {
+    Clip c = keyed(rig, "eat", 10, 10, false,
+                   {{0.000, R, LIN}, {0.111, hold_food, SMOOTH}, {0.222, at_mouth, OUT}, {0.333, with(at_mouth, {{HP, 14}, {SQ, -0.03}}), IN},
+                    {0.444, with(chew_hand, {{HP, -6}, {SQ, 0.03}}), SMOOTH}, {0.556, with(chew_hand, {{HP, 9}, {SQ, -0.04}}), SMOOTH},
+                    {0.667, with(chew_hand, {{HP, -6}, {SQ, 0.03}}), SMOOTH}, {0.778, with(at_mouth, {{HP, 12}, {SQ, -0.03}}), SMOOTH},
+                    {0.889, with(hold_food, {{HP, -6}}), SMOOTH}, {1.000, R, SMOOTH}});
+    c.hide_main = true;
+    c.food = 1;
+    c.events.push_back({3, "bite", ""});
+    c.events.push_back({7, "consume", ""});
+    out.push_back(c);
+  }
+  {
+    const Vec tip = with(at_mouth, {{HP, -26}, {CP, -9}, {BSP, at_mouth[BSP] + 16}, {BEL, at_mouth[BEL] - 6}});
+    Clip c = keyed(rig, "drink", 8, 9, false,
+                   {{0.000, R, LIN}, {0.143, hold_food, SMOOTH}, {0.286, at_mouth, OUT}, {0.429, tip, SMOOTH},
+                    {0.571, with(tip, {{HP, -32}, {SQ, 0.03}}), SMOOTH}, {0.714, tip, SMOOTH}, {0.857, with(hold_food, {{HP, 4}}), SMOOTH}, {1.000, R, SMOOTH}});
+    c.hide_main = true;
+    c.food = 2;
+    c.events.push_back({5, "consume", ""});
+    out.push_back(c);
+  }
+
+  // ---- golpes recibidos (hurt, de 4 fotogramas, se conserva)
+  const Vec front = with(R, {{HY, -0.14}, {HZ, -0.20}, {CP, -26}, {HP, -30}, {CY, -14}, {ASP, 58}, {BSP, -24}, {ASA, 56}, {BSA, 50}, {AEL, 44}, {BEL, 40},
+                             {RZ, -0.42}, {LZ, 0.08}, {LA, -18}, {SQ, -0.06}, {TAIL, -30}, {IP, 100}});
+  out.push_back(keyed(rig, "hurt_front", 5, 12, false,
+                      {{0.00, R, LIN}, {0.25, front, OUT}, {0.50, with(front, {{HY, -0.24}, {CP, -12}, {HP, -6}, {HZ, -0.24}, {LZ, 0.20}, {TAIL, 20}}), SMOOTH},
+                       {0.75, with(R, {{HY, -0.17}, {HZ, -0.08}, {CP, 12}, {HP, 14}, {RZ, -0.24}, {LZ, 0.08}}), SMOOTH}, {1.00, R, SMOOTH}}));
+  const Vec back = with(R, {{HY, -0.16}, {HZ, 0.18}, {CP, 30}, {HP, -30}, {CY, 10}, {ASP, -36}, {BSP, -40}, {ASA, 40}, {BSA, 36}, {AEL, 30}, {BEL, 30},
+                            {RZ, 0.38}, {LZ, -0.20}, {SQ, -0.04}, {TAIL, 34}, {IP, 130}});
+  out.push_back(keyed(rig, "hurt_back", 5, 12, false,
+                      {{0.00, R, LIN}, {0.25, with(back, {{CP, -14}, {HP, 24}, {HZ, 0.08}, {RZ, 0.0}, {LZ, 0.0}}), OUT}, {0.50, back, SMOOTH},
+                       {0.75, with(back, {{HY, -0.28}, {CP, 40}, {HP, 4}, {HZ, 0.12}}), SMOOTH}, {1.00, R, SMOOTH}}));
+  const Vec flinch = with(R, {{CP, -12}, {CY, -16}, {HP, -22}, {HYW, -18}, {ASP, 24}, {BSP, -10}, {ASA, 24}, {BSA, 20}, {AEL, 64}, {BEL, 56}, {SQ, -0.07}, {TAIL, -18}});
+  out.push_back(keyed(rig, "hurt_light", 4, 14, false,
+                      {{0.00, R, LIN}, {0.33, flinch, OUT}, {0.66, with(flinch, {{CP, 6}, {HP, 10}, {CY, -8}, {HYW, -8}, {TAIL, 10}}), SMOOTH}, {1.00, R, SMOOTH}}));
+
+  // ---- malherido: la mano izquierda sujeta el costado derecho (el escudo pasa a la espalda)
+  const Vec hunched = with(R, {{SBK, 1}, {HY, -0.13}, {CP, 20}, {CR, -7}, {HP, 13}, {BSP, 10}, {BEL, 22}, {BSA, 9}, {IP, 140}});
+  const Vec clutch = reach(rig, with(hunched, {{ASP, 20}, {AEL, 90}, {ASY, 45}}), 0, rig.spine, v3(-0.09 * um, 0.10 * um, 0.15 * um));
+  {
+    Clip c = make_clip(rig, "idle_hurt", 8, 7, true, [clutch](double u) {
+      Vec v = clutch;
+      const double br = 0.5 - 0.5 * std::cos(2 * kPi * u);
+      v[HY] += 0.035 * (br - 0.5); v[CP] -= 7 * br; v[HP] -= 5 * br; v[SQ] = 0.05 * br;
+      v[HX] = 0.02 * wave(u); v[BSP] += 4 * br; v[BEL] += 8 * br; v[LZ] = 0.08; v[RZ] = -0.02; v[RY] = 0.02;
+      return v;
+    });
+    out.push_back(c);
+  }
+  {
+    // cojera: la pierna derecha apoya poco y arrastra; el torso se hunde al cargarla
+    Clip c = make_clip(rig, "walk_hurt", 8, 8, true, [clutch](double u) {
+      Vec v = clutch;
+      const double stride = 0.52;
+      const double start[2] = {0.0, 0.62}, beta[2] = {0.72, 0.52}, lift[2] = {0.15, 0.04};
+      for (int i = 0; i < 2; i++) {
+        double q = u - start[i];
+        q -= std::floor(q);
+        double z, y = 0;
+        if (q < beta[i]) z = stride * (0.5 - q / beta[i]);
+        else {
+          const double a = (q - beta[i]) / (1 - beta[i]);
+          z = stride * (-0.5 + (0.5 - 0.5 * std::cos(kPi * a)));
+          y = lift[i] * std::sin(kPi * a);
+        }
+        v[(size_t)(i == 0 ? LZ : RZ)] = z;
+        v[(size_t)(i == 0 ? LY : RY)] = y;
+      }
+      double r = u - start[1];
+      r -= std::floor(r);
+      const double load = r < beta[1] ? std::sin(kPi * r / beta[1]) : 0.0;   // peso sobre la pierna herida
+      v[HY] += 0.03 - 0.11 * load;
+      v[CP] += 11 * load; v[CR] -= 8 * load; v[HP] += 8 * load; v[HX] = 0.05 * (0.4 - load);
+      v[PR] = -5 * load;
+      v[BSP] += 12 * wave(u); v[BEL] += 6 * load;
+      return v;
+    });
+    c.has_speed = true; c.speed = 0.52 * rig.L * 8 / (0.72 * 8);
+    out.push_back(c);
+  }
 }
 
 }  // namespace
@@ -539,19 +752,21 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
   const Vec wind1 = with(guard, {{CY, -50}, {CP, -8}, {HY, -0.08}, {BSP, 112}, {BSA, 74}, {BSY, -24}, {BEL, 62}, {IP, -6}, {IY, -78}, {ASP, 66}, {AEL, 36}, {ASA, 8}, {HZ, -0.10}, {LZ, 0.18}, {CAPE, -4}, {CAPE2, -8}});
   const Vec strike1 = with(guard, {{CY, 42}, {CP, 28}, {HY, -0.26}, {HZ, 0.16}, {LZ, 0.46}, {RZ, -0.30}, {BSP, 72}, {BSA, 6}, {BSY, 38}, {BEL, 4}, {IP, 96}, {IY, 22}, {ASP, -44}, {ASA, 44}, {AEL, 25}, {CAPE, 38}, {CAPE2, -16}, {TAIL, 28}});
   const Vec follow1 = with(strike1, {{CY, 52}, {BSP, 34}, {BSY, 56}, {BEL, 20}, {IP, 132}, {IY, 62}, {CAPE, 30}, {CAPE2, 30}, {TAIL, -12}});
-  out.push_back(keyed(rig, "attack_slash1", 9, 18, false, {
+  const std::vector<Key> slash1 = {
       {0.000, guard, LIN}, {0.125, coil, SMOOTH}, {0.250, with(wind1, {{BSP, 100}, {IP, 10}}), OUT}, {0.375, wind1, OUT},
       {0.500, strike1, IN}, {0.625, with(strike1, {{CY, 46}, {IY, 34}, {IP, 104}, {CAPE2, 4}}), OUT},
-      {0.750, follow1, OUT}, {0.875, with(follow1, {{CY, 30}, {HY, -0.18}, {BSP, 34}, {CAPE, 8}, {CAPE2, 8}, {TAIL, 6}}), SMOOTH}, {1.000, guard, SMOOTH}}));
+      {0.750, follow1, OUT}, {0.875, with(follow1, {{CY, 30}, {HY, -0.18}, {BSP, 34}, {CAPE, 8}, {CAPE2, 8}, {TAIL, 6}}), SMOOTH}, {1.000, guard, SMOOTH}};
+  out.push_back(keyed(rig, "attack_slash1", 9, 18, false, slash1));
   out.back().smear = {4};
   out.back().events.push_back({4, "hit", ""});
   const Vec wind2 = with(guard, {{CY, 54}, {CP, 6}, {HY, -0.14}, {BSP, 66}, {BSY, 72}, {BEL, 82}, {IP, 64}, {IY, 118}, {ASP, -10}, {ASA, 34}, {CAPE, 8}});
   const Vec strike2 = with(guard, {{CY, -40}, {CP, 20}, {HY, -0.24}, {HZ, 0.14}, {LZ, 0.44}, {RZ, -0.28}, {BSP, 88}, {BSA, 56}, {BSY, -16}, {BEL, 2}, {IP, 90}, {IY, -54}, {ASP, 46}, {AEL, 30}, {ASA, 34}, {CAPE, 36}, {CAPE2, -14}, {TAIL, -24}});
   const Vec follow2 = with(strike2, {{CY, -54}, {BSP, 66}, {BSA, 80}, {BEL, 34}, {IP, 56}, {IY, -122}, {CAPE2, 30}, {TAIL, 14}});
-  out.push_back(keyed(rig, "attack_slash2", 9, 18, false, {
+  const std::vector<Key> slash2 = {
       {0.000, follow1, LIN}, {0.125, with(wind2, {{BSP, 36}, {IP, 118}, {CY, 30}}), SMOOTH}, {0.250, with(wind2, {{CY, 46}}), OUT}, {0.375, wind2, OUT},
       {0.500, strike2, IN}, {0.625, with(strike2, {{CY, -44}, {IY, -68}, {CAPE2, 4}}), OUT},
-      {0.750, follow2, OUT}, {0.875, with(follow2, {{CY, -30}, {HY, -0.17}, {CAPE, 8}, {CAPE2, 6}}), SMOOTH}, {1.000, guard, SMOOTH}}));
+      {0.750, follow2, OUT}, {0.875, with(follow2, {{CY, -30}, {HY, -0.17}, {CAPE, 8}, {CAPE2, 6}}), SMOOTH}, {1.000, guard, SMOOTH}};
+  out.push_back(keyed(rig, "attack_slash2", 9, 18, false, slash2));
   out.back().smear = {4};
   out.back().events.push_back({4, "hit", ""});
   const Vec over = with(guard, {{SBK, 1}, {CP, -20}, {HY, -0.02}, {HZ, -0.06}, {BSP, 164}, {ASP, 152}, {BSA, 10}, {ASA, 2}, {ASY, 20}, {BSY, 6}, {BEL, 36}, {AEL, 46}, {IP, -28}, {HP, -10}, {CY, -6}, {CAPE, -6}, {CAPE2, -10}, {SQ, 0.11}});
@@ -614,6 +829,9 @@ void add_persona_moves(const Skeleton& sk, const Json& cfg, std::vector<Clip>& o
       {0.000, with(tool_dn, {{BSP, 56}, {IP, 70}, {BEL, 50}}), LIN}, {0.375, tool_up, OUT}, {0.500, with(tool_up, {{IP, -28}}), LIN},
       {0.625, tool_dn, IN}, {0.750, with(tool_dn, {{IP, 98}, {BEL, 34}, {CP, 20}}), OUT}, {1.000, with(tool_dn, {{BSP, 56}, {IP, 70}, {BEL, 50}}), SMOOTH}}));
   out.back().events.push_back({5, "hit", ""});
+
+  add_moving_attacks(rig, slash1, slash2, out);
+  add_vital_moves(rig, R, out);
 
   for (Clip& c : out) simulate_cape(rig, c);
 }
