@@ -38,7 +38,8 @@ set(PM_SOURCES
   src/fauna_abejas.cpp
   src/audio/dsp.cpp src/audio/synth.cpp src/audio/io.cpp
   src/fauna_granja.cpp
-  src/fauna_corral.cpp)
+  src/fauna_corral.cpp
+  src/fauna_peces.cpp)
 
 if(PIXMOTOR_SHARED)
   add_library(pixmotor SHARED ${PM_SOURCES})

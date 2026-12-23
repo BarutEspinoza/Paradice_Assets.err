@@ -8,6 +8,7 @@
 #include "fauna_granja.hpp"
 #include "mathx.hpp"
 #include "palette.hpp"
+#include "fauna_peces.hpp"
 #include "persona.hpp"
 #include "schema_data.hpp"
 
@@ -912,6 +913,7 @@ const Arch kArch[] = {
     {"chicken", chicken_sample, chicken_build},
     {"duck", duck_sample, duck_build},
     {"horse", horse_sample, horse_build},
+    {"fish", fish_sample, fish_build},
 };
 const Arch& find_arch(const std::string& name) {
   for (const Arch& a : kArch) if (name == a.name) return a;
@@ -921,6 +923,7 @@ const Arch& find_arch(const std::string& name) {
 // ---------------------------------------------------------------- esquema (JSON incrustado)
 const Json& schema_of(const std::string& name) {
   if (name == "persona") return persona_schema();
+  if (name == "fish") return fish_schema();
   static std::map<std::string, Json> cache;
   auto it = cache.find(name);
   if (it != cache.end()) return it->second;
@@ -972,6 +975,7 @@ std::string archetype_schema_text(const std::string& name) {
   if (name == "persona") { static const std::string txt = persona_schema().dump(1); return txt; }
   if (const char* g = granja_schema_text(name)) return g;
   if (const char* txt = corral_schema_text(name)) return txt;
+  if (name == "fish") { static const std::string txt = fish_schema().dump(1); return txt; }
   for (const SchemaText& t : kSchemaTexts) if (name == t.name) return t.json;
   throw Error(E_ARCH, "arquetipo desconocido: " + name);
 }

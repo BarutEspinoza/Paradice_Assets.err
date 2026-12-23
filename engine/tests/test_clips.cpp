@@ -46,7 +46,7 @@ int main() {
       }
     }
     // orden de las filas del sheet combinado del preset paradice: walk, idle, run, transiciones
-    if (s.clip_count() >= 3) {
+    if (s.clip_count() >= 3 && arch != "fish") {   // la fauna acuática no camina (swim, idle, dart)
       CHECK(s.clip(0).name == "walk" && s.clip(1).name == "idle" && s.clip(2).name == "run");
     }
   }

@@ -44,6 +44,7 @@ pm_test(test_persona_qa)
 pm_test(test_pixel)
 pm_test(test_audio)
 pm_test(test_abejas)
+pm_test(test_peces)
 
 # API C: se compila como C11 puro para verificar que la cabecera es válida en C
 add_executable(test_capi test_capi.c)

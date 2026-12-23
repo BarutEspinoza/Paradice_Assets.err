@@ -112,6 +112,7 @@ int main() {
     const std::string s = an;
     if (s == "rabbit" || s == "chicken" || s == "duck" || s == "horse") continue;   // corral (sin referencia Python)
     if (std::string(an) == "persona" || std::string(an) == "cow") continue;   // sin referencia Python
+    if (std::string(an) == "persona" || std::string(an) == "cow" || std::string(an) == "fish") continue;   // sin referencia Python
     pm_buffer sb = {nullptr, 0};
     CHECK_OK(pm_archetype_schema(an, &sb));
     std::string want = strip_cr(read_file(std::string(PM_GOLDEN_DIR) + "/schema/" + an + ".json"));
