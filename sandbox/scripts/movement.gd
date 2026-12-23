@@ -9,7 +9,7 @@ const GRAV := 18.0
 const JUMP_V := 6.5            # apice ~1.17 m: sube 1 nivel, no 2
 const STEP := 0.3              # desnivel que se sube andando (rampas)
 const RAD := 0.25
-const SAFE_FALL := 3.05        # metros; mas de ~3 niveles hace dano
+const SAFE_FALL := 3.35        # metros; mas de 3 niveles hace dano (cada desnivel ondula +-0.24 m)
 const DMG_PER_M := 25.0
 
 class State extends RefCounted:
@@ -40,9 +40,10 @@ static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float) ->
 	s.last_damage = 0.0
 	var dx := dir.x * SPEED * dt
 	var dz := dir.y * SPEED * dt
-	if dx != 0.0 and not _blocked(wg, s, s.x + dx + signf(dx) * RAD, s.z):
+	# se mira el borde del cuerpo y también el centro: los contornos orgánicos tienen entrantes finos
+	if dx != 0.0 and not _blocked(wg, s, s.x + dx + signf(dx) * RAD, s.z) and not _blocked(wg, s, s.x + dx, s.z):
 		s.x += dx
-	if dz != 0.0 and not _blocked(wg, s, s.x, s.z + dz + signf(dz) * RAD):
+	if dz != 0.0 and not _blocked(wg, s, s.x, s.z + dz + signf(dz) * RAD) and not _blocked(wg, s, s.x, s.z + dz):
 		s.z += dz
 	# parche de seguridad: tope duro mas alla del radio (la franja de picos ya lo hace infranqueable)
 	var d := sqrt(s.x * s.x + s.z * s.z)

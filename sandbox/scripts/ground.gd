@@ -78,9 +78,6 @@ func load_pack(pack: PackDB) -> void:
 func phase(wg: WorldGen) -> Vector2i:
 	return Vector2i(wg.hsh(0, 0, 31) % period, wg.hsh(0, 0, 32) % period)
 
-static func corner_h(data: Dictionary, k: int, corner: int) -> float:
-	return WorldGen.corners(data["lv"][k], data["rp"][k])[corner]
-
 ## Devuelve {"img": Image (CS*tp de lado, transparente donde se ve el agua), "wet": PackedByteArray por casilla, "decals": n}.
 func compose(wg: WorldGen, data: Dictionary) -> Dictionary:
 	var CS := WorldGen.CS
@@ -110,14 +107,10 @@ func compose(wg: WorldGen, data: Dictionary) -> Dictionary:
 				var qy := q >> 1
 				var vx := i + qx
 				var vz := j + qy
-				var mine_h := corner_h(data, me, qx + 2 * qy)
 				var keys := [0, 0, 0, 0]
 				var cells := [0, 0, 0, 0]
 				for c in 4:
 					var n2: int = (vx + CORNERS[c].x + PAD) + (vz + CORNERS[c].y + PAD) * W
-					# a través de un desnivel no se mezcla: la celda cuenta como la propia
-					if not is_equal_approx(corner_h(data, n2, CORNER_AT[c]), mine_h):
-						n2 = me
 					keys[c] = rank[n2]
 					cells[c] = n2
 				var low: int = mini(keys[0], mini(keys[1], mini(keys[2], keys[3])))
@@ -156,31 +149,45 @@ func compose(wg: WorldGen, data: Dictionary) -> Dictionary:
 					var atlas: Image = layers[nxt]["atlas"]
 					if atlas != null:
 						img.blend_rect(atlas, Rect2i(mask * tp + src.x, row * tp + src.y, half, half), dst)
-	_rims(wg, data, img)
+	_snow_relief(wg, data, img)
 	var decals := _scatter(wg, data, img, rank)
 	return {"img": img, "wet": wet, "decals": decals}
 
-## Contorno irregular en los lados de una casilla que caen a otra más baja (el lado de delante lo cubre la cara).
-func _rims(wg: WorldGen, data: Dictionary, img: Image) -> void:
-	var W := WorldGen.W
-	var shade := Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
-	shade.fill(Color(0.07, 0.05, 0.12, 0.5))
-	for j in WorldGen.CS:
-		for i in WorldGen.CS:
-			var k := (i + WorldGen.PAD) + (j + WorldGen.PAD) * W
-			if data["wt"][k] == 1 or data["rp"][k] != WorldGen.NONE_RAMP:
+## Relieve de la nieve: ventisqueros suaves (sombra azulada abajo, filo claro arriba) para que no sea un plano.
+func _snow_relief(wg: WorldGen, data: Dictionary, img: Image) -> void:
+	var nb := -1
+	for bi in data["bio"]:
+		if wg.biome_ids[bi] == "nieve":
+			nb = bi
+			break
+	if nb < 0:
+		return
+	var h := tp / 2
+	var shade := Image.create_empty(2, 2, false, Image.FORMAT_RGBA8)
+	shade.fill(Color(0.36, 0.5, 0.74, 0.16))
+	var deep := Image.create_empty(2, 2, false, Image.FORMAT_RGBA8)
+	deep.fill(Color(0.3, 0.42, 0.68, 0.3))
+	var light := Image.create_empty(2, 2, false, Image.FORMAT_RGBA8)
+	light.fill(Color(1, 1, 1, 0.55))
+	var n := WorldGen.CS * tp / 2
+	for j in n:
+		for i in n:
+			var k := (i / h + WorldGen.PAD) + (j / h + WorldGen.PAD) * WorldGen.W
+			if data["bio"][k] != nb or data["wt"][k] == 1 or data["kind"][k] == WorldGen.K_PATH:
 				continue
-			for side in 3:    # +x, -x, -z
-				var n: int = k + [1, -1, -W][side]
-				if data["lv"][n] >= data["lv"][k]:
-					continue
-				var tx: int = data["cx"] * WorldGen.CS + i
-				var tz: int = data["cz"] * WorldGen.CS + j
-				for a in tp:
-					var depth := 1 + wg.hsh(tx * tp + (a / 2 if side == 2 else side), tz * tp + (a / 2 if side < 2 else 0), 51) % 3
-					for b in depth:
-						var p := Vector2i(tp - 1 - b, a) if side == 0 else (Vector2i(b, a) if side == 1 else Vector2i(a, b))
-						img.blend_rect(shade, Rect2i(0, 0, 1, 1), Vector2i(i * tp, j * tp) + p)
+			var x: float = data["cx"] * WorldGen.CS + float(i) / h
+			var z: float = data["cz"] * WorldGen.CS + float(j) / h
+			# manchas cortas y alargadas (ventisqueros), con borde difuminado a cuadros
+			var v := wg.n_w.get_noise_2d(x * 9.0 + 900.0, z * 20.0)
+			var t: Image = null
+			if v > 0.5:
+				t = light if v < 0.56 else null
+			elif v < -0.55:
+				t = deep
+			elif v < -0.32 and (v < -0.4 or (i + j) % 2 == 0):
+				t = shade
+			if t != null:
+				img.blend_rect(t, Rect2i(0, 0, 2, 2), Vector2i(i * 2, j * 2))
 
 ## Casilla local (puede estar en el borde extra) donde puede pisar un detalle de la regla.
 func _fits(data: Dictionary, i: int, j: int, bi: int, on: Array, lv: int) -> bool:

@@ -9532,6 +9532,12 @@
       "solo_cerca": false
      }
     ]
+   },
+   "cliff": {
+    "body": "tiles/bosque_acantilado_body.png",
+    "lip": "tiles/bosque_acantilado_lip.png",
+    "foot": "tiles/bosque_acantilado_foot.png",
+    "rim": "tiles/bosque_acantilado_rim.png"
    }
   },
   {
@@ -9613,7 +9619,135 @@
     ],
     "orilla": "tiles/nieve_org_orilla.png",
     "interior": "tiles/nieve_org_interior.png",
-    "detalles": []
+    "detalles": [
+     {
+      "tipo": "ripple",
+      "atlas": "tiles/nieve_det_0_ripple.png",
+      "celda_w": 27,
+      "celda_h": 14,
+      "variantes": 10,
+      "sobre": [
+       "floor",
+       "path"
+      ],
+      "densidad": 0.2,
+      "cerca": "",
+      "radio": 1.0,
+      "agrupacion": 0.6,
+      "impulso": 3.0,
+      "solo_cerca": false
+     },
+     {
+      "tipo": "puddle",
+      "atlas": "tiles/nieve_det_1_puddle.png",
+      "celda_w": 30,
+      "celda_h": 20,
+      "variantes": 10,
+      "sobre": [
+       "floor",
+       "floor_alt",
+       "path"
+      ],
+      "densidad": 0.012,
+      "cerca": "water",
+      "radio": 2.5,
+      "agrupacion": 0.7,
+      "impulso": 5.0,
+      "solo_cerca": false
+     },
+     {
+      "tipo": "clover",
+      "atlas": "tiles/nieve_det_2_clover.png",
+      "celda_w": 17,
+      "celda_h": 14,
+      "variantes": 10,
+      "sobre": [
+       "floor",
+       "path"
+      ],
+      "densidad": 0.05,
+      "cerca": "",
+      "radio": 1.0,
+      "agrupacion": 0.9,
+      "impulso": 3.0,
+      "solo_cerca": false
+     },
+     {
+      "tipo": "pebble",
+      "atlas": "tiles/nieve_det_3_pebble.png",
+      "celda_w": 14,
+      "celda_h": 11,
+      "variantes": 10,
+      "sobre": [
+       "floor",
+       "floor_alt",
+       "path"
+      ],
+      "densidad": 0.035,
+      "cerca": "edge",
+      "radio": 1.0,
+      "agrupacion": 0.5,
+      "impulso": 6.0,
+      "solo_cerca": false
+     },
+     {
+      "tipo": "tuft",
+      "atlas": "tiles/nieve_det_4_tuft.png",
+      "celda_w": 15,
+      "celda_h": 12,
+      "variantes": 10,
+      "sobre": [
+       "floor",
+       "floor_alt"
+      ],
+      "densidad": 0.06,
+      "cerca": "edge",
+      "radio": 1.0,
+      "agrupacion": 0.85,
+      "impulso": 4.0,
+      "solo_cerca": false
+     },
+     {
+      "tipo": "twig",
+      "atlas": "tiles/nieve_det_5_twig.png",
+      "celda_w": 17,
+      "celda_h": 14,
+      "variantes": 10,
+      "sobre": [
+       "floor",
+       "floor_alt"
+      ],
+      "densidad": 0.025,
+      "cerca": "stump",
+      "radio": 2.0,
+      "agrupacion": 0.6,
+      "impulso": 4.0,
+      "solo_cerca": false
+     },
+     {
+      "tipo": "crack",
+      "atlas": "tiles/nieve_det_6_crack.png",
+      "celda_w": 21,
+      "celda_h": 18,
+      "variantes": 10,
+      "sobre": [
+       "path",
+       "floor_alt"
+      ],
+      "densidad": 0.03,
+      "cerca": "",
+      "radio": 1.0,
+      "agrupacion": 0.5,
+      "impulso": 3.0,
+      "solo_cerca": false
+     }
+    ]
+   },
+   "cliff": {
+    "body": "tiles/nieve_acantilado_body.png",
+    "lip": "tiles/nieve_acantilado_lip.png",
+    "foot": "tiles/nieve_acantilado_foot.png",
+    "rim": "tiles/nieve_acantilado_rim.png"
    }
   },
   {
@@ -9819,8 +9953,30 @@
       "solo_cerca": true
      }
     ]
+   },
+   "cliff": {
+    "body": "tiles/playa_acantilado_body.png",
+    "lip": "tiles/playa_acantilado_lip.png",
+    "foot": "tiles/playa_acantilado_foot.png",
+    "rim": "tiles/playa_acantilado_rim.png"
    }
   }
  ],
+ "montana": {
+  "roca": {
+   "body": "tiles/montana_acantilado_body.png",
+   "lip": "tiles/montana_acantilado_lip.png",
+   "foot": "tiles/montana_acantilado_foot.png",
+   "rim": "tiles/montana_acantilado_rim.png",
+   "top": "tiles/montana_acantilado_top.png"
+  },
+  "nieve": {
+   "body": "tiles/montana_nieve_acantilado_body.png",
+   "lip": "tiles/montana_nieve_acantilado_lip.png",
+   "foot": "tiles/montana_nieve_acantilado_foot.png",
+   "rim": "tiles/montana_nieve_acantilado_rim.png",
+   "top": "tiles/montana_nieve_acantilado_top.png"
+  }
+ },
  "placeholder": false
 }

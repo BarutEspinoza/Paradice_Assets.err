@@ -219,6 +219,227 @@ Json organic_json(const TilePack& p, const std::string& out, const std::string& 
   return j;
 }
 
+// ---------------------------------------------------------------- acantilados píxel (terrazas y montañas del borde)
+// Texturas periódicas dibujadas píxel a píxel: cuerpo (estratos, grietas, piedras), labio superior (pasto/nieve que
+// cuelga), pie (sombra, escombros) y borde de la cima. Todo envuelve en X (y el cuerpo también en Y).
+struct CliffStyle {
+  uint32_t rock[5];    // de oscuro a claro
+  uint32_t accent[3];  // piedras incrustadas
+  uint32_t lip[4];     // vegetación o nieve del labio
+  int snow;            // 0 nada, 1 repisas nevadas y carámbanos
+  int roots;
+  int blocky;          // bloques grandes (montaña)
+};
+
+inline uint32_t crnd(uint32_t a, uint32_t b, uint32_t salt) {
+  uint32_t h = a * 374761393u + b * 668265263u + salt * 2246822519u + 12345u;
+  h = (h ^ (h >> 13)) * 1274126177u;
+  return h ^ (h >> 16);
+}
+// ruido de valor periódico (periodo en celdas)
+inline double cnoise(double x, double y, int px, int py, uint32_t salt) {
+  const int x0 = (int)std::floor(x), y0 = (int)std::floor(y);
+  double fx = x - x0, fy = y - y0;
+  fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+  auto v = [&](int i, int j) { return (crnd((uint32_t)(((i % px) + px) % px), (uint32_t)(((j % py) + py) % py), salt) & 0xffff) / 65535.0; };
+  const double a = v(x0, y0) + (v(x0 + 1, y0) - v(x0, y0)) * fx, b = v(x0, y0 + 1) + (v(x0 + 1, y0 + 1) - v(x0, y0 + 1)) * fx;
+  return a + (b - a) * fy;
+}
+
+struct Canvas {
+  Image im;
+  Canvas(int w, int h) { im.w = w; im.h = h; im.rgba.assign((size_t)w * (size_t)h * 4, 0); }
+  void put(int x, int y, uint32_t rgb, int a = 255, bool wrapy = false) {
+    x = ((x % im.w) + im.w) % im.w;
+    if (wrapy) y = ((y % im.h) + im.h) % im.h;
+    if (y < 0 || y >= im.h) return;
+    uint8_t* p = &im.rgba[((size_t)y * (size_t)im.w + (size_t)x) * 4];
+    p[0] = (uint8_t)(rgb >> 16); p[1] = (uint8_t)(rgb >> 8); p[2] = (uint8_t)rgb; p[3] = (uint8_t)a;
+  }
+};
+
+Image cliff_body(const CliffStyle& st, uint32_t seed) {
+  const int W = 192, H = 48;
+  Canvas c(W, H);
+  // rocas irregulares (celdas de Voronoi achatadas y deformadas) agrupadas en estratos
+  const int nx = st.blocky ? 11 : 15, ny = st.blocky ? 4 : 6;
+  const double cw = (double)W / nx, chh = (double)H / ny;
+  std::vector<int> id((size_t)W * H);
+  for (int y = 0; y < H; y++)
+    for (int x = 0; x < W; x++) {
+      const double wx = x + (cnoise(x / 8.0, y / 6.0, W / 8, H / 6, seed + 3u) - 0.5) * 7.0;
+      const double wy = y + (cnoise(x / 6.0, y / 8.0, W / 6, H / 8, seed + 4u) - 0.5) * 4.0;
+      const int gx = (int)std::floor(wx / cw), gy = (int)std::floor(wy / chh);
+      double best = 1e9;
+      int bid = 0;
+      for (int j = gy - 2; j <= gy + 2; j++)
+        for (int i = gx - 1; i <= gx + 1; i++) {
+          const int mi = ((i % nx) + nx) % nx, mj = ((j % ny) + ny) % ny;
+          const double sx = (i + 0.15 + 0.7 * (crnd((uint32_t)mi, (uint32_t)mj, seed + 1u) & 255) / 255.0 + (mj & 1) * 0.5) * cw;
+          const double sy = (j + 0.25 + 0.5 * (crnd((uint32_t)mi, (uint32_t)mj, seed + 2u) & 255) / 255.0) * chh;
+          const double dx = (wx - sx) * 0.55, dy = wy - sy, d = dx * dx + dy * dy;
+          if (d < best) { best = d; bid = mj * nx + mi; }
+        }
+      id[(size_t)y * W + x] = bid;
+    }
+  auto at = [&](int x, int y) { return id[(size_t)(((y % H) + H) % H) * W + (((x % W) + W) % W)]; };
+  for (int y = 0; y < H; y++)
+    for (int x = 0; x < W; x++) {
+      const int k = at(x, y);
+      int lv = 2;
+      const uint32_t r = crnd((uint32_t)k, 3, seed + 5u) % 8;
+      if (r < 3) lv = 1;
+      if (cnoise(x / 5.0, y / 4.0, W / 5, H / 4, seed + 6u) > 0.68) lv++;
+      if (at(x, y - 1) != k) lv = 4;                                  // canto superior iluminado
+      else if (at(x, y - 2) != k || at(x - 1, y) != k) lv = std::min(4, lv + 1);
+      if (at(x, y + 1) != k || at(x + 1, y) != k) lv = 0;             // junta en sombra
+      else if (at(x, y + 2) != k) lv = std::max(0, lv - 1);
+      // bandas de estratos: tono general
+      const double band = cnoise(x / 40.0, y / 8.0, 5, H / 8, seed + 9u);
+      if (band < 0.36 && lv > 0) lv--;
+      c.put(x, y, st.rock[lv]);
+    }
+  // piedras incrustadas
+  for (int i = 0; i < (st.blocky ? 6 : 12); i++) {
+    const int x = (int)(crnd((uint32_t)i, 2, seed + 11u) % W), y = (int)(crnd((uint32_t)i, 3, seed + 11u) % H);
+    const int rw = 2 + (int)(crnd((uint32_t)i, 4, seed) % 2), rh = 1 + (int)(crnd((uint32_t)i, 5, seed) % 2);
+    for (int dy = -rh; dy <= rh + 1; dy++)
+      for (int dx = -rw; dx <= rw; dx++) {
+        const double d = (double)dx * dx / (rw * rw + 0.5) + (double)dy * dy / (rh * rh + 0.5);
+        if (d <= 1.0) c.put(x + dx, y + dy, st.accent[dy < 0 || (dy == 0 && dx < 0) ? 2 : (dy > 0 ? 0 : 1)], 255, true);
+        else if (dy == rh + 1 && std::abs(dx) < rw) c.put(x + dx, y + dy, st.rock[0], 255, true);
+      }
+  }
+  if (st.snow)   // nieve acumulada sobre algunos cantos
+    for (int x = 0; x < W; x++)
+      for (int y = 0; y < H; y++)
+        if (at(x, y - 1) != at(x, y) && cnoise(x / 11.0, y / 9.0, W / 11 + 1, H / 9 + 1, seed + 31u) > 0.56) {
+          c.put(x, y, st.lip[3], 255, true);
+          c.put(x, y + 1, st.lip[2], 255, true);
+          if (crnd((uint32_t)x, (uint32_t)y, seed + 32u) & 1) c.put(x, y + 2, st.lip[1], 255, true);
+        }
+  return c.im;
+}
+
+Image cliff_lip(const CliffStyle& st, uint32_t seed) {
+  const int W = 192, H = 14;
+  Canvas c(W, H);
+  for (int x = 0; x < W; x++) {
+    const double n = cnoise(x / 7.0, 0.5, W / 7 + 1, 1, seed + 50u), m = cnoise(x / 3.0, 2.5, W / 3, 4, seed + 51u);
+    int d = 2 + (int)(n * 4.0 + m * 2.0);
+    if (st.snow) d = 2 + (int)(n * 4.0 + m * 1.5);
+    for (int y = 0; y < d; y++) c.put(x, y, st.lip[y == 0 ? 3 : (y >= d - 1 ? 0 : (y < d / 2 ? 2 : 1))]);
+    c.put(x, d, st.rock[0], 150);   // sombra bajo el labio
+    c.put(x, d + 1, st.rock[0], 80);
+    // matas y gotas colgantes / carámbanos
+    if (st.snow && crnd((uint32_t)x, 1, seed + 52u) % 9 == 0) {
+      const int len = 2 + (int)(crnd((uint32_t)x, 2, seed + 52u) % 5);
+      for (int j = 0; j < len && d + j < H; j++) c.put(x, d + j, j < len - 1 ? 0xbfe0f4 : 0x8fb8dc);
+      if (len > 3) c.put(x + 1, d, 0x9cc4e4);
+    } else if (!st.snow && crnd((uint32_t)x, 1, seed + 52u) % 6 == 0) {
+      const int len = 1 + (int)(crnd((uint32_t)x, 2, seed + 52u) % 4);
+      for (int j = 0; j < len && d + j < H; j++) c.put(x, d + j, st.lip[j == 0 ? 1 : 0]);
+    }
+    if (st.roots && crnd((uint32_t)x, 3, seed + 53u) % 17 == 0) {
+      int rx = x;
+      const int len = 4 + (int)(crnd((uint32_t)x, 4, seed + 53u) % 7);
+      for (int j = 0; j < len && d + j < H; j++) {
+        c.put(rx, d + j, j < len / 2 ? 0x7a5434 : 0x5a3c28);
+        if (crnd((uint32_t)x, (uint32_t)j, seed + 54u) % 3 == 0) rx += (crnd((uint32_t)x, (uint32_t)j, seed + 55u) & 1) ? 1 : -1;
+      }
+    }
+  }
+  return c.im;
+}
+
+Image cliff_foot(const CliffStyle& st, uint32_t seed) {
+  const int W = 192, H = 12;
+  Canvas c(W, H);
+  for (int x = 0; x < W; x++)
+    for (int y = 0; y < H; y++)   // oclusión en bandas
+      c.put(x, y, 0x140f1e, y < 4 ? 30 : (y < 8 ? 75 : 125));
+  for (int i = 0; i < 46; i++) {   // escombros
+    const int x = (int)(crnd((uint32_t)i, 2, seed + 61u) % W), r = 1 + (int)(crnd((uint32_t)i, 3, seed + 61u) % 3);
+    const int y = H - 1 - (int)(crnd((uint32_t)i, 4, seed + 61u) % 3);
+    for (int dy = -r; dy <= 1; dy++)
+      for (int dx = -r; dx <= r; dx++)
+        if (dx * dx + dy * dy * 2 <= r * r + 1) c.put(x + dx, y + dy, st.accent[dy < 0 ? 2 : (dy == 0 ? 1 : 0)]);
+    if (st.snow && i % 2 == 0)
+      for (int dx = -r; dx <= r; dx++) c.put(x + dx, H - 1, st.lip[dx < 0 ? 3 : 2]);
+  }
+  return c.im;
+}
+
+// franja que se apoya sobre la cima: fila 0 = contorno oscuro del escalón, luego canto claro y color hacia dentro
+Image cliff_rim(const CliffStyle& st, uint32_t seed) {
+  const int W = 192, H = 7;
+  Canvas c(W, H);
+  for (int x = 0; x < W; x++) {
+    const double n = cnoise(x / 5.0, 0.5, W / 5 + 1, 1, seed + 70u);
+    const int d = 3 + (int)(n * 3.5);
+    c.put(x, 0, st.rock[st.snow ? 2 : 0]);
+    c.put(x, 1, st.lip[3]);
+    for (int y = 2; y < d && y < H; y++) c.put(x, y, st.lip[y == 2 ? 2 : 1], y == d - 1 ? 170 : 255);
+    if (crnd((uint32_t)x, 5, seed + 71u) % 4 == 0 && d < H) c.put(x, d, st.lip[0], 200);
+  }
+  return c.im;
+}
+
+// cima de montaña: roca con grava o nieve con sombras azules (periódica 96x96)
+Image mountain_top(const CliffStyle& st, bool snowy, uint32_t seed) {
+  const int S = 96;
+  Canvas c(S, S);
+  static const uint32_t snow[5] = {0x9fb8d8, 0xbdd2ea, 0xdbe8f6, 0xeef5fd, 0xffffff};
+  const uint32_t* pal = snowy ? snow : st.rock;
+  for (int y = 0; y < S; y++)
+    for (int x = 0; x < S; x++) {
+      const double n = cnoise(x / 16.0, y / 12.0, 6, 8, seed + 80u) * 0.65 + cnoise(x / 6.0, y / 6.0, 16, 16, seed + 81u) * 0.35;
+      int lv = snowy ? (n < 0.38 ? 2 : (n > 0.66 ? 4 : 3)) : (n < 0.34 ? 1 : (n > 0.62 ? 3 : 2));
+      c.put(x, y, pal[lv]);
+    }
+  for (int i = 0; i < (snowy ? 26 : 90); i++) {
+    const int x = (int)(crnd((uint32_t)i, 2, seed + 82u) % S), y = (int)(crnd((uint32_t)i, 3, seed + 82u) % S);
+    const int r = 1 + (int)(crnd((uint32_t)i, 4, seed + 82u) % (snowy ? 2 : 3));
+    for (int dy = -r; dy <= r; dy++)
+      for (int dx = -r; dx <= r; dx++)
+        if (dx * dx + dy * dy * 2 <= r * r)
+          c.put(x + dx, y + dy, snowy ? (dy < 0 ? st.accent[2] : st.accent[1]) : st.accent[dy < 0 || dx < -1 ? 2 : (dy > 0 ? 0 : 1)], 255, true);
+    for (int dx = -r + 1; dx <= r; dx++) c.put(x + dx, y + r / 2 + 1, snowy ? pal[1] : st.rock[0], 255, true);
+  }
+  return c.im;
+}
+
+CliffStyle cliff_style(const std::string& kind) {
+  if (kind == "nieve")
+    return {{0x252c46, 0x3b466a, 0x546188, 0x7080a6, 0x99abca}, {0x343c56, 0x5c6884, 0x8a98b4}, {0x8fb0d8, 0xc4d8f0, 0xe6f1fc, 0xffffff}, 1, 0, 0};
+  if (kind == "playa")
+    return {{0x7a4a30, 0xa56a3e, 0xc48a52, 0xd9a866, 0xeccb8a}, {0x8c5a38, 0xb98050, 0xe0b878}, {0xb08a50, 0xd8b474, 0xecd296, 0xfae8b6}, 0, 0, 0};
+  if (kind == "montana")
+    return {{0x262634, 0x424254, 0x5c5c6e, 0x78788a, 0xa0a0ae}, {0x34343e, 0x66626a, 0x928e94}, {0x34343e, 0x66626a, 0x8a8a9a, 0xb8b8c4}, 0, 0, 1};
+  if (kind == "montana_nieve")
+    return {{0x262a40, 0x404862, 0x586284, 0x747ea0, 0x9ca8c4}, {0x363c54, 0x646e8a, 0x929cb6}, {0x8fb0d8, 0xcadcf2, 0xeaf3fd, 0xffffff}, 1, 0, 1};
+  return {{0x2e1c18, 0x4e3224, 0x6b462e, 0x875c3a, 0xa87c4e}, {0x4c4a50, 0x6e6a6c, 0x989090}, {0x2c5c30, 0x3e7a38, 0x589a42, 0x82bc52}, 0, 1, 0};
+}
+
+// Atlas de acantilado de un estilo; devuelve {body, lip, foot, rim[, top]} con rutas relativas al paquete.
+Json cliff_json(const std::string& kind, const std::string& out, uint64_t seed, size_t& bytes) {
+  const CliffStyle st = cliff_style(kind);
+  const uint32_t s = (uint32_t)seed * 31u + [&] { uint32_t h = 2166136261u; for (char ch : kind) h = (h ^ (uint8_t)ch) * 16777619u; return h % 100000u; }();
+  Json j = Json::object();
+  auto add = [&](const char* key, const Image& im) {
+    const std::string rel = "tiles/" + kind + "_acantilado_" + key + ".png";
+    bytes += write_png_file(out + "/" + rel, im);
+    j.set(key, rel);
+  };
+  add("body", cliff_body(st, s));
+  add("lip", cliff_lip(st, s));
+  add("foot", cliff_foot(st, s));
+  add("rim", cliff_rim(st, s));
+  if (kind == "montana") add("top", mountain_top(st, false, s));
+  if (kind == "montana_nieve") add("top", mountain_top(st, true, s));
+  return j;
+}
+
 }  // namespace
 
 PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRequest& req, const std::function<void(const std::string&)>& log) {
@@ -407,11 +628,18 @@ PackSummary build_pack(const Catalog& cat, const TileCatalog* tcat, const PackRe
     for (size_t i = 0; i < p.terrain_roles.size(); i++) tr.push(p.terrain_roles[i]);
     bj.set("terrains", tr);
     if (p.organic.on) bj.set("organic", organic_json(p, out, safe_id(bid), sum.bytes));
+    if (req.pixel) bj.set("cliff", cliff_json(bid == "nieve" || bid == "playa" ? bid : "bosque", out, req.seed, sum.bytes));
     biomes.push(bj);
     sum.biomes++;
   }
   manifest.set("tiles", tiles);
   manifest.set("biomes", biomes);
+  if (req.pixel && !req.biomes.empty()) {
+    Json mo = Json::object();
+    mo.set("roca", cliff_json("montana", out, req.seed, sum.bytes));
+    mo.set("nieve", cliff_json("montana_nieve", out, req.seed, sum.bytes));
+    manifest.set("montana", mo);
+  }
   const std::string text = manifest.dump(1) + "\n";
   write_bytes(out + "/manifest.json", text.data(), text.size());
   sum.bytes += text.size();

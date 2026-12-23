@@ -194,9 +194,9 @@ func _job(gid: int, p_seed: int, p_radius: float, p_pools: Dictionary, p_ids: Ar
 ## Mallas y textura de suelo de un chunk (ejecutable en hilo).
 func _build_ground(w: WorldGen, data: Dictionary) -> Array:
 	if ground == null:
-		return [ChunkBuilder.build(data), null]
+		return [ChunkBuilder.build(w, data), null]
 	var res := ground.compose(w, data)
-	return [ChunkBuilder.build(data, res, ground, ground.phase(w)), res["img"]]
+	return [ChunkBuilder.build(w, data, res, ground, ground.phase(w)), res["img"]]
 
 func update_streaming(fx: float, fz: float) -> void:
 	focus_x = fx
@@ -307,6 +307,32 @@ func _ground_material(key: String, img: Image, alpha: bool, repeat: bool) -> Sta
 		_mats[key] = m
 	return _mats[key]
 
+## Sombra de contacto al pie de los acantilados (solo color de vértice).
+func _ao_material() -> StandardMaterial3D:
+	if not _mats.has("ao"):
+		var m := _flat_material(null, true)
+		_mats["ao"] = m
+	return _mats["ao"]
+
+## Acantilados: bi >= 0 estilo del bioma; -1 roca de montaña; -2 montaña nevada.
+func _cliff_material(bi: int, part: String) -> StandardMaterial3D:
+	var key := "cl|%d|%s" % [bi, part]
+	if not _mats.has(key):
+		var d: Dictionary = {}
+		if bi >= 0:
+			d = pack.biomes[wg.biome_ids[bi]].get("cliff", {})
+		else:
+			d = pack.manifest.get("montana", {}).get("roca" if bi == -1 else "nieve", {})
+		if not d.has(part):
+			return _material(maxi(bi, 0), "cliff")
+		var m := _flat_material(pack._load_tex(d[part]), part != "body" and part != "top")
+		m.texture_repeat = true
+		if part != "body" and part != "top":
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR if part != "foot" else BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.alpha_scissor_threshold = 0.45
+		_mats[key] = m
+	return _mats[key]
+
 ## Agua animada del superbloque del bioma (debajo de la textura del chunk).
 func _water_material(bi: int) -> StandardMaterial3D:
 	var key := "%d|agua" % bi
@@ -340,16 +366,17 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 		arrays[Mesh.ARRAY_COLOR] = s["c"]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		var mat: StandardMaterial3D
-		if String(s["role"]).begins_with("ground"):
-			mat = _flat_material(tex, s["role"] == "ground_alpha")
-		elif s["role"] == "fringe":
-			mat = _ground_material("borde|%d" % s["bi"], ground.layers[s["bi"]]["atlas"], true, false)
-		elif ground != null and s["role"] == "cliff":
-			mat = _ground_material("tierra|%d" % s["bi"], ground.earth[s["bi"]], false, true)
-		elif ground != null and s["role"] == "water":
+		var role: String = s["role"]
+		if role.begins_with("ground"):
+			mat = _flat_material(tex, role == "ground_alpha")
+		elif role == "ao":
+			mat = _ao_material()
+		elif role.begins_with("cl:"):
+			mat = _cliff_material(s["bi"], role.substr(3))
+		elif ground != null and role == "water":
 			mat = _water_material(s["bi"])
 		else:
-			mat = _material(s["bi"], s["role"])
+			mat = _material(s["bi"], role)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
@@ -366,11 +393,8 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 		for t in d["bld"]:
 			_spawn_bld(entry, t, d["bld"][t])
 
-func _tile_h(entry: Dictionary, t: Vector2i) -> float:
-	var cc := chunk_of(t)
-	var i := t.x - cc.x * CS + WorldGen.PAD
-	var j := t.y - cc.y * CS + WorldGen.PAD
-	return float(entry["data"]["lv"][i + j * WorldGen.W])
+func _tile_h(_entry: Dictionary, t: Vector2i) -> float:
+	return wg.ground_h(t.x + 0.5, t.y + 0.5)
 
 func _new_actor(id: String, parent: Node3D) -> SpriteActor:
 	var a := SpriteActor.new()
@@ -384,7 +408,8 @@ func _spawn_prop(entry: Dictionary, p: Dictionary) -> void:
 		return
 	var cc := chunk_of(t)
 	var a := _new_actor(p["id"], entry["node"])
-	a.position = Vector3(t.x - cc.x * CS + 0.5 + p["off"].x, _tile_h(entry, t), t.y - cc.y * CS + 0.5 + p["off"].y)
+	var y: float = p["y"] if p.has("y") else wg.ground_h(t.x + 0.5 + p["off"].x, t.y + 0.5 + p["off"].y)
+	a.position = Vector3(t.x - cc.x * CS + 0.5 + p["off"].x, y, t.y - cc.y * CS + 0.5 + p["off"].y)
 	a.yaw = float(wg.hsh(t.x, t.y, 23) % 8) * PI / 4.0
 	a.set_meta("kind", p["kind"])
 	a.set_meta("tile", t)

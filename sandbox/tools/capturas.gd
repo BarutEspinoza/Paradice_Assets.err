@@ -21,6 +21,39 @@ func shot(name: String) -> void:
 	img.save_png(ProjectSettings.globalize_path(OUT + name + ".png"))
 	print("captura ", name, " ", img.get_size())
 
+func shot_zoom(m: Node, name: String, factor: float) -> void:
+	var cam: Camera3D = root.get_camera_3d()
+	var old := cam.size
+	m.set_process(false)
+	cam.size = old * factor
+	await shot(name)
+	cam.size = old
+	m.set_process(true)
+
+## Sitio del bioma pedido con varios niveles cerca y pocos árboles.
+func find_terrace(wg: WorldGen, bname: String) -> Vector2:
+	var want: int = wg.biome_ids.find(bname)
+	var best := Vector2(0.5, 0.5)
+	var best_score := -1000
+	for k in 900:
+		var tx := int(cos(k * 0.71) * (40.0 + k * 0.9))
+		var tz := int(sin(k * 0.71) * (40.0 + k * 0.9))
+		if wg.biome_index(tx, tz) != want or wg.is_water_tile(tx, tz, wg.level(tx, tz)):
+			continue
+		var lv := {}
+		var trees := 0
+		for dx in range(-7, 8):
+			for dz in range(-6, 7):
+				lv[wg.level(tx + dx, tz + dz)] = true
+				var pr: Dictionary = wg.prop_at(tx + dx, tz + dz)
+				if not pr.is_empty() and pr["kind"] == "tree":
+					trees += 1
+		var sc: int = mini(lv.size(), 4) * 8 - trees
+		if sc > best_score:
+			best_score = sc
+			best = Vector2(tx + 0.5, tz + 0.5)
+	return best
+
 func wait_chunks(m: Node, n: int) -> void:
 	var t0 := Time.get_ticks_msec()
 	while m.world.chunks.size() < n and Time.get_ticks_msec() - t0 < 30000:
@@ -144,6 +177,34 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	await shot("06_borde_del_mundo")
+	# borde a lo lejos (zoom abierto) y girado 45°
+	m.local_player.teleport(ex - 10.0, ez + 0.5)
+	await wait_chunks(m, 30)
+	await shot_zoom(m, "07_borde_lejos", 2.0)
+	m.rotate_camera(1)
+	await create_timer(0.6).timeout
+	await shot_zoom(m, "08_borde_45", 1.6)
+	m.rotate_camera(-1)
+	await create_timer(0.6).timeout
+	# terrazas en bosque y en nieve (mundo grande)
+	m.world.apply_radius(62500.0)
+	m._stop_net()
+	m.start_solo(2024, 62500.0, "Byleem", Color(0.95, 0.35, 0.35))
+	await process_frame
+	wg = m.world.wg
+	for bname in ["bosque", "nieve"]:
+		var spot := find_terrace(wg, bname)
+		m.local_player.teleport(spot.x, spot.y)
+		await wait_chunks(m, 45)
+		for i in 30:
+			await process_frame
+		await shot("09_terrazas_" + bname)
+		await shot_zoom(m, "10_detalle_" + bname, 0.55)
+		m.rotate_camera(1)
+		await create_timer(0.6).timeout
+		await shot_zoom(m, "11_acantilado_45_" + bname, 0.7)
+		m.rotate_camera(-1)
+		await create_timer(0.6).timeout
 	m.queue_free()
 	await process_frame
 	quit(0)

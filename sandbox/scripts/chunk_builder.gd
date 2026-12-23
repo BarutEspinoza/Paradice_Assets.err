@@ -1,18 +1,20 @@
 # © 2026 Byleem Codex.
 class_name ChunkBuilder
 extends RefCounted
-## Convierte los datos de un chunk en listas de vertices por (bioma, rol): suelo plano arriba, caras de acantilado.
+## Convierte los datos de un chunk en listas de vértices por (estilo, rol): suelo, acantilados y montaña.
+## Las terrazas se dibujan en subceldas de 1/S m que siguen el mismo contorno orgánico que el movimiento.
 ## Coordenadas locales al chunk (0..16): no dependen del origen del mundo.
 
 const WATER_Y := -0.2          # solo suelo por casillas (pack sin transiciones orgánicas)
 const WATER_TOP := -0.01       # con suelo orgánico la tierra solapa el agua: casi al mismo nivel
 const ROLES := ["floor", "floor_alt", "path", "water"]
-const SHADE := [0.74, 0.66, 0.84, 0.58]   # +x, -x, +z, -z
-
-static func _tile_corners(data: Dictionary, idx: int, wy: float) -> Array:
-	if data["wt"][idx] == 1:
-		return [wy, wy, wy, wy]
-	return WorldGen.corners(data["lv"][idx], data["rp"][idx])
+const SHADE := [0.8, 0.7, 1.0, 0.64]     # +x, -x, +z, -z
+const S := 4                   # subceldas por metro (6 px)
+const LIP := 14.0 / 24.0       # alturas de las franjas, en metros
+const FOOT := 0.5
+const RIM := 7.0 / 24.0
+const AO := 0.45
+const SKIP := 1 << 20
 
 static func _surf(surfs: Dictionary, bi: int, role: String) -> Dictionary:
 	var key := "%d|%s" % [bi, role]
@@ -20,15 +22,16 @@ static func _surf(surfs: Dictionary, bi: int, role: String) -> Dictionary:
 		surfs[key] = {"bi": bi, "role": role, "v": PackedVector3Array(), "uv": PackedVector2Array(), "c": PackedColorArray()}
 	return surfs[key]
 
-static func _quad(s: Dictionary, p: Array, uv: Array, col: Color) -> void:
-	# p, uv: 4 puntos en orden a,b,c,d; dos triangulos (a,b,c) (b,d,c)
+static func _quad(s: Dictionary, p: Array, uv: Array, col: Color, col2: Variant = null) -> void:
+	# p, uv: 4 puntos en orden a,b,c,d; dos triangulos (a,b,c) (b,d,c). col2: color de c y d
+	var low: Color = col if col2 == null else col2
 	for k in [0, 1, 2, 1, 3, 2]:
 		s["v"].append(p[k])
 		s["uv"].append(uv[k])
-		s["c"].append(col)
+		s["c"].append(col if k < 2 else low)
 
 ## ground: resultado de Ground.compose (o vacio: suelo por casillas). phase: fase del superbloque de agua.
-static func build(data: Dictionary, ground: Dictionary = {}, gr: Ground = null, phase: Vector2i = Vector2i.ZERO) -> Array:
+static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: Ground = null, phase: Vector2i = Vector2i.ZERO) -> Array:
 	var surfs := {}
 	var W := WorldGen.W
 	var PAD := WorldGen.PAD
@@ -36,93 +39,236 @@ static func build(data: Dictionary, ground: Dictionary = {}, gr: Ground = null, 
 	var organic := not ground.is_empty()
 	var period := gr.period if organic else 8
 	var wy := WATER_TOP if organic else WATER_Y
+	var lv: PackedInt32Array = data["lv"]
+	var rp: PackedByteArray = data["rp"]
+	var wt: PackedByteArray = data["wt"]
+	var mt: PackedByteArray = data["mt"]
+	var ox: int = data["cx"] * CS
+	var oz: int = data["cz"] * CS
+	var wox := ox - PAD
+	var woz := oz - PAD
+
+	# rejilla de niveles por subcelda, con una casilla de margen
+	var N := (CS + 2) * S
+	var grid := PackedInt32Array()
+	grid.resize(N * N)
+	var split := PackedByteArray()
+	split.resize((CS + 2) * (CS + 2))
+	for tj in range(-1, CS + 1):
+		for ti in range(-1, CS + 1):
+			var k := (ti + PAD) + (tj + PAD) * W
+			var own := lv[k]
+			var flat := true
+			if rp[k] != WorldGen.NONE_RAMP or mt[k] > 0:
+				flat = false
+			else:
+				for dz in range(-1, 2):
+					for dx in range(-1, 2):
+						var n := k + dx + dz * W
+						if lv[n] != own or rp[n] != WorldGen.NONE_RAMP:
+							flat = false
+			split[(ti + 1) + (tj + 1) * (CS + 2)] = 0 if flat else 1
+			for b in S:
+				for a in S:
+					var v := own
+					if own >= 1000:
+						v = SKIP
+					elif not flat and rp[k] == WorldGen.NONE_RAMP and wt[k] == 0:
+						v = wg.sample_lv(ox + ti + (a + 0.5) / S, oz + tj + (b + 0.5) / S, lv, rp, wt, wox, woz, W)
+						if v >= 1000:
+							v = SKIP
+					grid[(ti + 1) * S + a + ((tj + 1) * S + b) * N] = v
+
 	for j in CS:
 		for i in CS:
 			var idx := (i + PAD) + (j + PAD) * W
+			if lv[idx] >= 1000:
+				continue
 			var bi: int = data["bio"][idx]
 			var kind: int = data["kind"][idx]
-			var c := _tile_corners(data, idx, wy)
-			var shade := 0.93 if data["rp"][idx] != WorldGen.NONE_RAMP else 1.0
-			var pts := [Vector3(i, c[0], j), Vector3(i + 1, c[1], j), Vector3(i, c[2], j + 1), Vector3(i + 1, c[3], j + 1)]
-			var unit := [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]
-			if organic:
-				var wet: bool = ground["wet"][i + j * CS] == 1
-				if wet:
-					var under: Array = []
-					var wuv: Array = []
-					var cell := Vector2(posmod(data["cx"] * CS + i + phase.x, period), posmod(data["cz"] * CS + j + phase.y, period))
+			var ramp: int = rp[idx]
+			var shade := 0.95 if ramp != WorldGen.NONE_RAMP else 1.0
+			var wet: bool = organic and ground["wet"][i + j * CS] == 1
+			if wet:
+				var cell := Vector2(posmod(ox + i + phase.x, period), posmod(oz + j + phase.y, period))
+				var under := [Vector3(i, wy - 0.02, j), Vector3(i + 1, wy - 0.02, j), Vector3(i, wy - 0.02, j + 1), Vector3(i + 1, wy - 0.02, j + 1)]
+				_quad(_surf(surfs, bi, "water"), under, [cell / period, (cell + Vector2(1, 0)) / period,
+					(cell + Vector2(0, 1)) / period, (cell + Vector2(1, 1)) / period], Color.WHITE)
+			var n_sub := S if split[(i + 1) + (j + 1) * (CS + 2)] == 1 else 1
+			var step := 1.0 / n_sub
+			var same := true    # toda la casilla al mismo nivel: un solo quad de suelo
+			for b in n_sub:
+				for a in n_sub:
+					if grid[(i + 1) * S + a + ((j + 1) * S + b) * N] != grid[(i + 1) * S + (j + 1) * S * N]:
+						same = false
+			var water := wt[idx] == 1
+			var mountain := mt[idx] > 0 and ramp == WorldGen.NONE_RAMP
+			for b in n_sub:
+				var a := 0
+				while a < n_sub:
+					var sl := grid[(i + 1) * S + a + ((j + 1) * S + b) * N]
+					var run := 1
+					while a + run < n_sub and grid[(i + 1) * S + a + run + ((j + 1) * S + b) * N] == sl:
+						run += 1
+					var x0 := i + a * step
+					var z0 := j + b * step
+					a += run
+					if sl == SKIP or (same and b > 0):
+						continue
+					var w := run * step
+					var d := 1.0 if same else step
+					var pl := [Vector2(x0, z0), Vector2(x0 + w, z0), Vector2(x0, z0 + d), Vector2(x0 + w, z0 + d)]
+					var pts: Array = []
 					for n in 4:
-						under.append(Vector3(pts[n].x, pts[n].y - 0.02, pts[n].z))
-						wuv.append((cell + unit[n]) / float(period))
-					_quad(_surf(surfs, bi, "water"), under, wuv, Color.WHITE)
-				var uv: Array = []
-				for n in 4:
-					uv.append((Vector2(i, j) + unit[n]) / float(CS))
-				_quad(_surf(surfs, 0, "ground_alpha" if wet else "ground"), pts, uv, Color(shade, shade, shade))
-			else:
-				_quad(_surf(surfs, bi, ROLES[kind]), pts, unit, Color(shade, shade, shade))
-			# caras: [vecino idx, esquinas propias (a,b), esquinas vecinas (a,b), puntos]
-			var sides := [
-				[idx + 1, 1, 3, 0, 2, 0],      # +x
-				[idx - 1, 0, 2, 1, 3, 1],      # -x
-				[idx + W, 2, 3, 0, 1, 2],      # +z
-				[idx - W, 0, 1, 2, 3, 3],      # -z
-			]
-			var cliff := _surf(surfs, bi, "cliff")
-			for sd in sides:
-				var nc := _tile_corners(data, sd[0], wy)
-				var a0: float = c[sd[1]]
-				var a1: float = c[sd[2]]
-				var b0: float = minf(a0, nc[sd[3]])
-				var b1: float = minf(a1, nc[sd[4]])
-				if a0 - b0 < 0.05 and a1 - b1 < 0.05:
-					continue
-				var p0: Vector3
-				var p1: Vector3
-				var q0: Vector3
-				var q1: Vector3
-				match sd[5]:
-					0:   # +x: de z=j a z=j+1
-						p0 = Vector3(i + 1, a0, j); p1 = Vector3(i + 1, a1, j + 1)
-						q0 = Vector3(i + 1, b0, j); q1 = Vector3(i + 1, b1, j + 1)
-					1:   # -x
-						p0 = Vector3(i, a0, j); p1 = Vector3(i, a1, j + 1)
-						q0 = Vector3(i, b0, j); q1 = Vector3(i, b1, j + 1)
-					2:   # +z: de x=i a x=i+1
-						p0 = Vector3(i, a0, j + 1); p1 = Vector3(i + 1, a1, j + 1)
-						q0 = Vector3(i, b0, j + 1); q1 = Vector3(i + 1, b1, j + 1)
-					_:   # -z
-						p0 = Vector3(i, a0, j); p1 = Vector3(i + 1, a1, j)
-						q0 = Vector3(i, b0, j); q1 = Vector3(i + 1, b1, j)
-				var sh: float = SHADE[sd[5]]
-				if not organic:
-					_quad(cliff, [p0, p1, q0, q1],
-						[Vector2(0, -p0.y), Vector2(1, -p1.y), Vector2(0, -q0.y), Vector2(1, -q1.y)], Color(sh, sh, sh))
-					continue
-				# cara de tierra (textura del suelo alterno, oscurecida) y, encima, el borde orgánico del terreno de arriba
-				var along_x: bool = sd[5] >= 2
-				var wpos: int = (data["cx"] * CS + i) if along_x else (data["cz"] * CS + j)
-				var cross: int = (data["cz"] * CS + j + (1 if sd[5] == 2 else 0)) if along_x else (data["cx"] * CS + i + (1 if sd[5] == 0 else 0))
-				var u0 := float(posmod(wpos + phase.x, period)) / period
-				var u1 := u0 + 1.0 / period
-				var dk := sh * 0.72
-				_quad(cliff, [p0, p1, q0, q1], [Vector2(u0, -p0.y / period), Vector2(u1, -p1.y / period),
-					Vector2(u0, -q0.y / period), Vector2(u1, -q1.y / period)], Color(dk, dk, dk * 1.04))
-				var rank: int = gr.rank_of[bi][kind]
-				if rank == Ground.WATER_RANK or gr.layers[rank]["atlas"] == null:
-					continue
-				var out: Vector3 = [Vector3(0.004, 0, 0), Vector3(-0.004, 0, 0), Vector3(0, 0, 0.004), Vector3(0, 0, -0.004)][sd[5]]
-				var row := posmod(cross + phase.y, period) * period
-				var fr := _surf(surfs, rank, "fringe")
-				for half in 2:   # mitad derecha de la pieza del vértice inicial y mitad izquierda del siguiente
-					var vr := row + posmod(wpos + half + phase.x, period)
-					var fu0 := (3.0 + (0.5 if half == 0 else 0.0)) / 16.0
-					var fu1 := fu0 + 0.5 / 16.0
-					var fv0 := (vr + 0.5) / float(period * period)
-					var fv1 := (vr + 1.0) / float(period * period)
-					var t0 := half * 0.5
-					var h0 := p0.lerp(p1, t0) + out
-					var h1 := p0.lerp(p1, t0 + 0.5) + out
-					var drop := Vector3(0, -0.5, 0)
-					_quad(fr, [h0, h1, h0 + drop, h1 + drop], [Vector2(fu0, fv0), Vector2(fu1, fv0), Vector2(fu0, fv1), Vector2(fu1, fv1)], Color(sh * 1.1, sh * 1.1, sh * 1.1))
+						pts.append(Vector3(pl[n].x, _h(wg, sl, ramp, water, wy, ox + i, oz + j, ox + pl[n].x, oz + pl[n].y), pl[n].y))
+					# cuanto más alto, más luz: ayuda a leer las terrazas
+					var tint := 1.0 if water else shade * (0.87 + 0.022 * mini(sl, 6))
+					if mountain:
+						var snowy := _snowy(wg, data, idx, bi, sl, ox + x0, oz + z0)
+						var uvm: Array = []
+						for n in 4:
+							uvm.append(Vector2(posmod(ox, 4) + pl[n].x, posmod(oz, 4) + pl[n].y) / 4.0)
+						var lit := clampf(0.86 + (sl - (lv[idx] - mt[idx])) * 0.006, 0.86, 1.05)
+						_quad(_surf(surfs, -2 if snowy else -1, "cl:top"), pts, uvm, Color(lit, lit, lit))
+					elif organic:
+						var uv: Array = []
+						for n in 4:
+							uv.append(pl[n] / float(CS))
+						_quad(_surf(surfs, 0, "ground_alpha" if wet else "ground"), pts, uv, Color(tint, tint, tint))
+					else:
+						var uvl: Array = []
+						for n in 4:
+							uvl.append(pl[n] - Vector2(i, j))
+						_quad(_surf(surfs, bi, "water" if water else ROLES[kind]), pts, uvl, Color(tint, tint, tint))
+			if n_sub == 1:
+				continue    # casilla llana: las vecinas están a la misma altura
+			# caras: tramos de subceldas seguidas del mismo nivel a lo largo de cada lado
+			for side in 4:     # +x, -x, +z, -z
+				var dv: Vector2i = WorldGen.DIRS[side]
+				for line in S:     # línea de subceldas paralela al lado
+					var t := 0
+					while t < S:
+						var g := _cell(i, j, side, line, t, N)
+						var sl2 := grid[g]
+						var nl := grid[g + dv.x + dv.y * N]
+						var run2 := 1
+						while t + run2 < S:
+							var g2 := _cell(i, j, side, line, t + run2, N)
+							if grid[g2] != sl2 or grid[g2 + dv.x + dv.y * N] != nl:
+								break
+							run2 += 1
+						if sl2 != SKIP and nl != SKIP and (sl2 > nl or ramp != WorldGen.NONE_RAMP or _ramp_side(data, i, j, side, line)):
+							_side(surfs, wg, data, i, j, side, line, t, run2, sl2, nl, water)
+						t += run2
 	return surfs.values()
+
+## Índice en la rejilla de la subcelda t de la línea 'line' (paralela al lado side) de la casilla (i, j).
+static func _cell(i: int, j: int, side: int, line: int, t: int, N: int) -> int:
+	if side < 2:
+		return (i + 1) * S + line + ((j + 1) * S + t) * N
+	return (i + 1) * S + t + ((j + 1) * S + line) * N
+
+## ¿La línea toca el borde de la casilla y al otro lado hay una rampa?
+static func _ramp_side(data: Dictionary, i: int, j: int, side: int, line: int) -> bool:
+	if line != (S - 1 if side % 2 == 0 else 0):
+		return false
+	var d: Vector2i = WorldGen.DIRS[side]
+	return data["rp"][(i + d.x + WorldGen.PAD) + (j + d.y + WorldGen.PAD) * WorldGen.W] != WorldGen.NONE_RAMP
+
+static func _h(wg: WorldGen, sl: int, ramp: int, water: bool, wy: float, tx: int, tz: int, x: float, z: float) -> float:
+	if water:
+		return wy
+	if ramp != WorldGen.NONE_RAMP:
+		return wg.ramp_h(sl, ramp, tx, tz, x, z)
+	return sl + wg.lift(sl, x, z)
+
+static func _snowy(wg: WorldGen, data: Dictionary, idx: int, bi: int, sl: int, x: float, z: float) -> bool:
+	if wg.biome_ids[bi] == "nieve":
+		return true
+	var above: int = sl - (data["lv"][idx] - data["mt"][idx])
+	return above + wg.n_mt.get_noise_2d(x * 1.5, z * 1.5 + 77.0) * 9.0 >= 14.0
+
+## Cara, borde de la cima y sombra de contacto de un tramo de 'run' subceldas que cae a otro más bajo.
+static func _side(surfs: Dictionary, wg: WorldGen, data: Dictionary, i: int, j: int, side: int, line: int, t: int, run: int,
+		sl: int, nl: int, water_here: bool) -> void:
+	var W := WorldGen.W
+	var PAD := WorldGen.PAD
+	var ox: int = data["cx"] * WorldGen.CS
+	var oz: int = data["cz"] * WorldGen.CS
+	var idx := (i + PAD) + (j + PAD) * W
+	var bi: int = data["bio"][idx]
+	var d: Vector2i = WorldGen.DIRS[side]
+	# extremos del tramo
+	var step := 1.0 / S
+	var edge := (line + (1 if side % 2 == 0 else 0)) * step
+	var p0 := Vector3(i + edge, 0, j + t * step) if side < 2 else Vector3(i + t * step, 0, j + edge)
+	var p1 := p0 + (Vector3(0, 0, run * step) if side < 2 else Vector3(run * step, 0, 0))
+	# casilla del otro lado
+	var ti := i
+	var tj := j
+	if line == (S - 1 if side % 2 == 0 else 0):
+		ti += d.x
+		tj += d.y
+	var k := (ti + PAD) + (tj + PAD) * W
+	var water: bool = data["wt"][k] == 1
+	var ramp: int = data["rp"][k]
+	var own: int = data["rp"][idx]
+	p0.y = _h(wg, sl, own, water_here, WATER_TOP, ox + i, oz + j, ox + p0.x, oz + p0.z)
+	p1.y = _h(wg, sl, own, water_here, WATER_TOP, ox + i, oz + j, ox + p1.x, oz + p1.z)
+	var b0 := minf(p0.y, _h(wg, nl, ramp, water, WATER_TOP, ox + ti, oz + tj, ox + p0.x, oz + p0.z))
+	var b1 := minf(p1.y, _h(wg, nl, ramp, water, WATER_TOP, ox + ti, oz + tj, ox + p1.x, oz + p1.z))
+	var h0 := p0.y - b0
+	var h1 := p1.y - b1
+	if h0 < 0.05 and h1 < 0.05:
+		return
+	var along0: float
+	var along1: float
+	if side >= 2:
+		along0 = posmod(ox, 8) + p0.x
+		along1 = posmod(ox, 8) + p1.x
+	else:
+		along0 = posmod(oz, 8) + p0.z
+		along1 = posmod(oz, 8) + p1.z
+	var u0 := along0 / 8.0
+	var u1 := along1 / 8.0
+	var style := bi
+	if data["mt"][idx] > 0:
+		style = -2 if _snowy(wg, data, idx, bi, sl, ox + p0.x, oz + p0.z) else -1
+	var out := Vector3(d.x, 0, d.y)
+	var down := Vector3(0, 1, 0)
+	var sh: float = SHADE[side]
+	var q0 := Vector3(p0.x, b0, p0.z)
+	var q1 := Vector3(p1.x, b1, p1.z)
+	var tone := Color(sh, sh, sh)
+	var dark := Color(sh * 0.72, sh * 0.72, sh * 0.78)
+	# cuerpo de roca (estratos alineados con la altura del mundo)
+	_quad(_surf(surfs, style, "cl:body"), [p0, p1, q0, q1], [Vector2(u0, -p0.y / 2.0), Vector2(u1, -p1.y / 2.0),
+		Vector2(u0, -b0 / 2.0), Vector2(u1, -b1 / 2.0)], tone, dark if maxf(h0, h1) > 0.6 else tone)
+	var big := maxf(h0, h1)
+	# sombra y escombros del pie
+	if big > 0.6:
+		var f0 := minf(FOOT, h0)
+		var f1 := minf(FOOT, h1)
+		var o := out * 0.008
+		_quad(_surf(surfs, style, "cl:foot"), [q0 + down * f0 + o, q1 + down * f1 + o, q0 + o, q1 + o],
+			[Vector2(u0, 1.0 - f0 / FOOT + 0.01), Vector2(u1, 1.0 - f1 / FOOT + 0.01), Vector2(u0, 0.99), Vector2(u1, 0.99)], tone)
+	# labio: pasto, raíces o nieve que cuelgan de arriba
+	var l0 := minf(LIP, h0)
+	var l1 := minf(LIP, h1)
+	var o2 := out * 0.016
+	var lit := Color(minf(1.0, sh * 1.12), minf(1.0, sh * 1.12), minf(1.0, sh * 1.12))
+	_quad(_surf(surfs, style, "cl:lip"), [p0 + o2, p1 + o2, p0 - down * l0 + o2, p1 - down * l1 + o2],
+		[Vector2(u0, 0.01), Vector2(u1, 0.01), Vector2(u0, l0 / LIP * 0.99), Vector2(u1, l1 / LIP * 0.99)], lit)
+	# filo de la cima (dibuja el contorno también en los lados que no dan a la cámara)
+	var inw := -out * RIM
+	var up := Vector3(0, 0.006, 0)
+	var v0 := 1.1 / 7.0 if side == 2 else 0.01    # de frente el labio ya marca el borde
+	_quad(_surf(surfs, style, "cl:rim"), [p0 + up, p1 + up, p0 + inw + up, p1 + inw + up],
+		[Vector2(u0, v0), Vector2(u1, v0), Vector2(u0, 0.99), Vector2(u1, 0.99)], Color.WHITE)
+	# sombra de contacto sobre el suelo de abajo
+	if not water and big > 0.3:
+		var a0 := q0 + up
+		var a1 := q1 + up
+		var far := out * AO
+		_quad(_surf(surfs, 0, "ao"), [a0, a1, a0 + far, a1 + far], [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO],
+			Color(0.06, 0.04, 0.12, 0.42), Color(0.06, 0.04, 0.12, 0.0))
