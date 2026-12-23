@@ -577,3 +577,36 @@ Las claves desconocidas son un error; las que empiezan por `_` y `nota` se ignor
 Consejos: en bucles omite `dur` y `env` en las capas de fondo; para sonidos suaves, filtra el ruido (`lp` por debajo de
 9 kHz); `validate` avisa de silencio, continua, chasquidos y saltos en el bucle. Las huellas de `engine/tests/test_audio.cpp`
 usan las recetas fijas de `engine/tests/fixtures/audio/`, así que editar el catálogo no las rompe.
+
+## Apicultura: panales, avisperos y colmenas (`naturaleza/colmenas`)
+
+Recetas en `recipes/naturaleza/colmenas/` y entradas en `entries/naturaleza/colmenas/`, generadas con
+`python3 catalog/tools/gen_colmenas/gen.py` (no las edites a mano). Modeladas en metros, escala real (24 px/m a `--res 48`).
+
+**Anclaje.** Cada entrada colocable lleva `"anclaje"` y la etiqueta `anclaje:<tipo>` (la que viaja en el paquete). El
+`anchor_px` del sprite es el punto que el generador de mundo pega al anfitrión:
+
+| Tipo | Receta | Dónde va el ancla |
+|---|---|---|
+| `arbol_rama` | `hive.comb_branch`, `hive.wasp_paper` (`montaje=rama`) | cara inferior de la rama; el nido cuelga |
+| `tronco_hueco` | `hive.comb_hollow` | centro de la boca, sobre la corteza |
+| `roca` | `hive.comb_rock` | cara inferior del saliente |
+| `pared` | `hive.comb_wall`, `hive.wasp_paper` (`montaje=alero`) | bajo la viga o alero |
+| `suelo` | `hive.burrow`, `hive.skep`, `hive.log`, `hive.box` | base |
+
+`soporte=false` quita la rama, tronco, roca o alero dibujados cuando el nido se pega a un objeto ya existente del mundo.
+Parámetros: `size` (`pequeno`, `mediano`, `grande`), `estado` (`lleno`, `vacio`, `danado`, `abandonado`), `abejas`.
+El rendimiento de miel va en la etiqueta `miel:N` (1, 3 o 6 en silvestres; 3, 4 o 6 en colmenas; 0 si no hay).
+Animaciones: `idle`, `zumbido` (abejas posadas) y `golpe` (recolectar). Iconos de inventario (`catalog render <id> --icon --size 32`):
+`item_abeja`, `item_miel`, `item_panal`, `item_cera`, `item_jalea_real`.
+
+**Enjambres** (motas de 1-2 px con ala que centellea; bucle exacto y deterministas; `engine/src/fauna_abejas.*`):
+
+```
+pixmotor-abejas --out DIR --kind abejas|abejorros|avispas --pattern enjambre|flores [--count N] [--radius M]
+                [--frames N] [--seed S] [--flower X,Y]...      # X,Y en metros de pantalla desde el nido (y hacia abajo)
+```
+
+Salida: tira PNG + JSON (`frame_w`, `frame_h`, `frames`, `fps`, `anchor_px`). El juego dibuja la celda con el ancla sobre
+el nido. Con `flores` usa `--frames 48` o más para que el vuelo sea pausado. Aún no forma parte de `pack`.
+Demo: `python3 catalog/tools/gen_colmenas/demo.py --build <build>` -> `catalog/out_demo/animales/abejas/`.

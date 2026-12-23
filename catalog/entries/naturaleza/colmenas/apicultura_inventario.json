@@ -1,0 +1,7 @@
+[
+{"id":"item_abeja","recipe":"bee.icon","label_es":"Abeja","tags":["apicultura","inventario"],"params":{}},
+{"id":"item_miel","recipe":"bee.honey","label_es":"Miel","tags":["apicultura","inventario"],"params":{}},
+{"id":"item_panal","recipe":"bee.comb_chunk","label_es":"Panal","tags":["apicultura","inventario"],"params":{}},
+{"id":"item_cera","recipe":"bee.wax","label_es":"Cera","tags":["apicultura","inventario"],"params":{}},
+{"id":"item_jalea_real","recipe":"bee.jelly","label_es":"Jalea real","tags":["apicultura","inventario"],"params":{}}
+]

@@ -1,0 +1,14 @@
+[
+{"id":"obj_colmena_paja","recipe":"hive.skep","label_es":"Colmena de paja con miel","tags":["colmena","cultivo","miel:3","anclaje:suelo"],"params":{},"anclaje":"suelo"},
+{"id":"obj_colmena_paja_vacio","recipe":"hive.skep","label_es":"Colmena de paja (vacío)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"vacio"},"anclaje":"suelo"},
+{"id":"obj_colmena_paja_danado","recipe":"hive.skep","label_es":"Colmena de paja (recolectado)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"danado"},"anclaje":"suelo"},
+{"id":"obj_colmena_paja_abandonado","recipe":"hive.skep","label_es":"Colmena de paja (abandonado)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"abandonado"},"anclaje":"suelo"},
+{"id":"obj_colmena_tronco","recipe":"hive.log","label_es":"Colmena de tronco con miel","tags":["colmena","cultivo","miel:4","anclaje:suelo"],"params":{},"anclaje":"suelo"},
+{"id":"obj_colmena_tronco_vacio","recipe":"hive.log","label_es":"Colmena de tronco (vacío)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"vacio"},"anclaje":"suelo"},
+{"id":"obj_colmena_tronco_danado","recipe":"hive.log","label_es":"Colmena de tronco (recolectado)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"danado"},"anclaje":"suelo"},
+{"id":"obj_colmena_tronco_abandonado","recipe":"hive.log","label_es":"Colmena de tronco (abandonado)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"abandonado"},"anclaje":"suelo"},
+{"id":"obj_colmena_cajon","recipe":"hive.box","label_es":"Colmena de cajón con miel","tags":["colmena","cultivo","miel:6","anclaje:suelo"],"params":{},"anclaje":"suelo"},
+{"id":"obj_colmena_cajon_vacio","recipe":"hive.box","label_es":"Colmena de cajón (vacío)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"vacio"},"anclaje":"suelo"},
+{"id":"obj_colmena_cajon_danado","recipe":"hive.box","label_es":"Colmena de cajón (recolectado)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"danado"},"anclaje":"suelo"},
+{"id":"obj_colmena_cajon_abandonado","recipe":"hive.box","label_es":"Colmena de cajón (abandonado)","tags":["colmena","cultivo","miel:0","anclaje:suelo"],"params":{"estado":"abandonado"},"anclaje":"suelo"}
+]

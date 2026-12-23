@@ -38,6 +38,10 @@
    {
     "id": "minerales",
     "label_es": "Menas, cristales y fósiles"
+   },
+   {
+    "id": "colmenas",
+    "label_es": "Panales y colmenas"
    }
   ]
  },
