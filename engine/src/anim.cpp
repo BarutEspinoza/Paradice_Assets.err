@@ -1,5 +1,6 @@
 // © 2026 Byleem Codex.
 #include "anim.hpp"
+#include "persona_moves.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -219,6 +220,8 @@ class Biped : public Animator {
     if (g) { override_spec(walk, g->find("walk")); override_spec(run, g->find("run")); }
     gait_[0] = make_gait(walk, L_, ah_, upp_, build_, sf_, bob, 0.07 * foot_k_, 0.038 * foot_k_, ah_);
     gait_[1] = make_gait(run, L_, ah_, upp_, build_, sf_, 0.8 + 0.2 * build_, 0.07 * foot_k_, 0.038 * foot_k_, ah_);
+    GaitSpec sprint{0.24, 3.4, 0.45, 2.4, 0.70, 0.10, 1.0, 0.20, 0.985, +1, 8.0, 25.0, 1.0};
+    gait_[2] = make_gait(sprint, L_, ah_, upp_, build_, sf_, 0.8 + 0.2 * build_, 0.07 * foot_k_, 0.038 * foot_k_, ah_);
   }
 
   Pose idle_pose(double phi) const {
@@ -242,13 +245,14 @@ class Biped : public Animator {
 
   Pose gait_pose(int kind, double phi) const {
     const Gait& g = gait_[kind];
-    const bool run = kind == 1;
+    const bool sprint = kind == 2;
+    const bool run = kind == 1 || sprint;
     Pose p(skel_.size());
     double hy = g.hip_y(phi);
     double c1 = std::cos(2 * kPi * (phi - g.beta / 2));
     p.o(pelvis_, (run ? 0.12 : 0.25) * hipw_ * c1, hy - hip_rest_);
-    double lean = run ? 14.0 : 2.5;
-    double twist = run ? 12.0 : 6.0;
+    double lean = sprint ? 25.0 : (run ? 14.0 : 2.5);
+    double twist = sprint ? 15.0 : (run ? 12.0 : 6.0);
     double c2 = std::cos(2 * kPi * phi);
     p.r(pelvis_, 0.0, -0.4 * twist * c2, -(run ? 1.5 : 2.5) * c1);
     p.r(chest_, lean + (run ? 2.5 : 0.8) * std::cos(4 * kPi * (phi - g.beta / 2)) * (run ? 1 : -1), twist * c2,
@@ -258,8 +262,8 @@ class Biped : public Animator {
       const double w = std::cos(4 * kPi * (phi - g.beta / 2 - cl.lag));
       p.r(cl.bone, cl.amp * (run ? 1.3 + 0.5 * w : 0.35 + 0.45 * w), 0.0, cl.amp * 0.4 * std::cos(2 * kPi * (phi - cl.lag)));
     }
-    double A = run ? 62.0 : 32.0;
-    double b0 = run ? 80.0 : 12.0, b1 = run ? 20.0 : 20.0;
+    double A = sprint ? 78.0 : (run ? 62.0 : 32.0);
+    double b0 = sprint ? 92.0 : (run ? 80.0 : 12.0), b1 = 20.0;
     double lag = 0.09;
     for (const Arm& a : arms_) {
       const Leg* opp = nullptr;
@@ -302,6 +306,19 @@ class Biped : public Animator {
       c.speed = gait_[k].stride * fps / fr;
       out.push_back(c);
     }
+    if (cfg_.get_str("moves", "") == "full") {
+      Clip c;
+      const int fr = frames_of(frames, "sprint", 8);
+      c.name = "sprint"; c.frames = fr; c.fps = 16; c.loop = true; c.kind = "gait";
+      c.fn = [this](double ph) { return gait_pose(2, ph); };
+      c.events = foot_events(lp, fr);
+      c.has_speed = true;
+      c.stride = gait_[2].stride;
+      c.beta = gait_[2].beta;
+      c.speed = gait_[2].stride * 16 / fr;
+      out.push_back(c);
+      add_persona_moves(skel_, cfg_, out);
+    }
     return out;
   }
 
@@ -313,7 +330,7 @@ class Biped : public Animator {
   double build_, foot_k_ = 1.0, hipw_ = 0.0, ah_, L_, hip_rest_, sf_;
   std::vector<Leg> legs_;
   std::vector<Arm> arms_;
-  Gait gait_[2];
+  Gait gait_[3];
 };
 
 // ================================================================ cuadrúpedo

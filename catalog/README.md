@@ -473,3 +473,41 @@ correlacionadas (edad, constitución, altura, estilización de cabeza; 1 u = 2,1
 en el asset), ropa por capas, peinados, sombreros, accesorios, objetos en mano y roles (`role`: aldeano, granjero, herrero,
 minero, guardia, mercader, aventurero, mago). Los parámetros de ropa valen `auto` = derivado de rol + `outfit_seed`.
 Demos en `catalog/out_demo/personajes_v2/`. Nueva primitiva `taper` (cono redondeado con `radius` y `radius2`).
+
+### Animaciones de juego y equipamiento (paquete)
+
+`pixmotor-cli pack` exporta cada `persona` con el juego completo de animaciones (8 direcciones): walk, idle, run, sprint,
+idle_alt, jump_start, jump_air, fall, land, crouch, crouch_walk, roll, climb_ledge, hurt, death, push, pick_up, interact,
+attack_slash1, attack_slash2 (combo), attack_heavy, block, block_walk, use_pickaxe, use_axe, use_tool. No incluye nado ni arco.
+
+Archivos por personaje:
+
+- `characters/<id>.png`: cuerpo con su equipamiento natural ya compuesto (lo que usa el sandbox actual).
+- `characters/<id>/base.png`: cuerpo sin sombrero, capa, mochila ni objetos.
+- `characters/<id>/<ranura>_<pieza>.png`: capas con la misma rejilla y ancla. Ranuras: `main_hand` (sword, pickaxe, axe,
+  hammer, staff, torch, hoe, spear), `off_hand` (shield_round, shield_heater, shield_tower), `head` (helmet, miner, hood,
+  cap, straw, wizard), `body` (leather, chain, plate), `back` (cape, backpack). El material se decide por semilla.
+
+Campos del manifest (dentro de cada entrada de `characters`):
+
+```json
+{
+  "png": "characters/persona_8_guardia.png", "base_png": "characters/persona_8_guardia/base.png",
+  "frame_w": 66, "frame_h": 69, "views": 8, "anchor_px": [33, 46],
+  "anims": {"roll": {"row": 40, "col": 0, "frames": 10, "fps": 18, "loop": false, "root_motion_m": [[0, 0], [0, 0.08]]},
+            "use_pickaxe": {"row": 80, "col": 0, "frames": 8, "fps": 11, "loop": true, "events": [{"frame": 5, "name": "hit"}]}},
+  "equipment": [{"slot": "main_hand", "id": "sword", "material": "steel", "png": "characters/persona_8_guardia/main_hand_sword.png"}],
+  "loadout": {"main_hand": "spear", "head": "helmet"},
+  "draw_order": {"walk": [["back", "body", "off_hand", "head", "main_hand"], "... una lista por vista (8)"]}
+}
+```
+
+- Celda: fila `row + view_map[k]`, columna `col + fotograma`.
+- Composición: `base_png` y encima las capas puestas, en el orden `draw_order[anim][k]` (de atrás hacia delante). El orden
+  es uno por animación y vista, no por fotograma.
+- `root_motion_m`: `[arriba, adelante]` en metros por fotograma; el juego desplaza el nodo (roll, climb_ledge). En el salto
+  la altura la pone el juego.
+- `equipment_materials` (raíz del manifest): 5 tonos y contorno de wood, iron, steel y gold para recolorear por sustitución.
+- Las estelas de golpe son píxeles semitransparentes: en Godot usa mezcla alfa (no `ALPHA_CUT_DISCARD`) para verlas.
+
+Demos en `catalog/out_demo/personajes_v2/animaciones_48/`.
