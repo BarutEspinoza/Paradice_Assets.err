@@ -283,11 +283,11 @@ func _run() -> void:
 	check(p.stamina <= 100.0 - Player.COST_ROLL + 0.5, "rodar cuesta aguante")
 
 	# ---- Esc
-	main.hud.craft_panel.visible = false
+	main.ui.close_all()
 	await key(KEY_C)
-	check(main.hud.craft_panel.visible, "C abre fabricar")
+	check(main.ui.any_open(), "C abre la estación cercana o fabricar")
 	await key(KEY_ESCAPE)
-	check(not main.hud.craft_panel.visible and not main.hud.pause_box.visible, "Esc cierra el panel")
+	check(not main.ui.any_open() and not main.hud.pause_box.visible, "Esc cierra el panel")
 	await key(KEY_ESCAPE)
 	check(main.hud.pause_box.visible and not p.input_enabled, "Esc abre la pausa")
 	await key(KEY_ESCAPE)

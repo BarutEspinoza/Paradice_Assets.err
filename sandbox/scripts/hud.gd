@@ -1,7 +1,7 @@
 # © 2026 Byleem Codex.
 class_name HUD
 extends Control
-## Menu principal, inventario, panel de fabricación, barra de vida y mensajes. Todo el texto en español.
+## HUD (boceto 08), menú principal (ui/front.gd), pausa (ui/pause_screen.gd) y panel de apariencia. Todo en español.
 
 signal solo_pressed
 signal host_pressed
@@ -26,234 +26,184 @@ const EQUIP_NAMES := {"": "(nada)", "sword": "Espada", "pickaxe": "Pico", "axe":
 const COLORS := {"Rojo": Color(0.95, 0.35, 0.35), "Azul": Color(0.4, 0.6, 1.0), "Verde": Color(0.45, 0.9, 0.5),
 	"Amarillo": Color(1.0, 0.9, 0.4), "Violeta": Color(0.75, 0.5, 0.95), "Naranja": Color(1.0, 0.65, 0.3), "Blanco": Color(1, 1, 1)}
 
-var menu: PanelContainer
-var name_edit: LineEdit
-var color_opt: OptionButton
-var seed_edit: LineEdit
-var ip_edit: LineEdit
-var world_edit: LineEdit
-var world_list: ItemList
-var continue_btn: Button
-var status: Label
+var menu: FrontEnd
 var game: Control
-var hp_bar: ProgressBar
-var stamina_bar: ProgressBar
+var hp_bar: UIPips
+var food_bar: UIPips
+var stamina_bar: UIBar
 var name_lbl: Label
-var food_bar: ProgressBar
 var starve_lbl: Label
 var log_btn: Button
 var eco_ui: EcoUI
-var info_lbl: Label
+var info_lbl: UIPrompt
 var msg_lbl: Label
 var dbg_lbl: Label
-var help_lbl: Label
-var craft_panel: PanelContainer
-var pause_box: CenterContainer
+var help_lbl: Control
+var craft_panel: CraftScreen
+var pause_box: PauseScreen
 var equip_panel: PanelContainer
+var minimap: UIMinimap
+var widgets: Control               # corazones, minimapa, mochila: se ocultan bajo los paneles
+var overlay: Control               # banderas «lleno» sobre los edificios
 var equip_labels: Dictionary = {}
 var _equip_btns: Array[Button] = []
 var _msgs: Array = []
-var _menu_first: Button
-var _solo_btn: Button
-var _pause_first: Button
 var _pad_hints := false
+var _bag_icon: TextureRect
+var _bag_lbl: Label
+var _f1: Control
 
 func _panel(alpha: float = 0.72) -> PanelContainer:
 	var p := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.08, 0.1, 0.08, alpha)
-	sb.set_corner_radius_all(6)
-	sb.set_content_margin_all(10)
+	var sb := UIKit.box("p_oscuro", 2, 12, Vector2(14, 10))
+	sb.modulate_color = Color(1, 1, 1, clampf(alpha + 0.15, 0.0, 1.0))
 	p.add_theme_stylebox_override("panel", sb)
+	p.theme = UIKit.theme()
+	p.add_theme_color_override("font_color", UIKit.LIGHT)
 	return p
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	theme = UIKit.theme()
+	UIKit.ensure_actions()
 	_build_menu()
 	_build_game()
 	_build_pause()
-	show_menu(true)
+	get_viewport().size_changed.connect(apply_scale)
+	apply_scale()
+	menu.visible = false
 	refresh_hints()
 
+## Escala de la interfaz (ajustes): escala la capa y deja el lienzo al tamaño de la ventana dividido por ella.
+func apply_scale() -> void:
+	var view := get_viewport().get_visible_rect().size
+	var k := Settings.ui_scale(view)
+	var layer := get_parent() as CanvasLayer
+	if layer != null:
+		layer.scale = Vector2(k, k)
+	position = Vector2.ZERO
+	size = view / k
+	_layout()
+
+func _layout() -> void:
+	if minimap == null:
+		return
+	minimap.position = Vector2(size.x - 168, 16)
+	var placing: bool = eco_ui != null and eco_ui.main.placing != ""      # al colocar, el aviso no tapa la huella
+	info_lbl.position = Vector2(size.x / 2 - 320, size.y - 190 if placing else size.y / 2 + 2)
+	_f1.position = Vector2(size.x - 130, size.y - 30)
+	starve_lbl.position = Vector2(16, 108)
+	_bag_icon.position = Vector2(size.x / 2 + 108, size.y - 76)
+	_bag_lbl.position = Vector2(size.x / 2 + 150, size.y - 66)
+	dbg_lbl.position = Vector2(size.x - 470, size.y - 80)
+	help_lbl.position = ((size - help_lbl.size) / 2).round()
+	if eco_ui == null or not eco_ui.main.build.active:
+		msg_lbl.position = Vector2(16, size.y - 14 - msg_lbl.get_minimum_size().y)
+
 func _build_menu() -> void:
-	menu = _panel(0.9)
-	menu.custom_minimum_size = Vector2(420, 0)
-	var cc := CenterContainer.new()
-	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(cc)
-	cc.add_child(menu)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	menu.add_child(v)
-	var t := Label.new()
-	t.text = "Claro Incremental"
-	t.add_theme_font_size_override("font_size", 30)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	var sub := Label.new()
-	sub.text = "Boceto de sandbox incremental · por Byleem Codex"
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.modulate = Color(1, 1, 1, 0.65)
-	v.add_child(sub)
-	continue_btn = Button.new()
-	continue_btn.pressed.connect(func(): emit_signal("continue_pressed"))
-	v.add_child(continue_btn)
-	_menu_first = continue_btn
-	world_list = ItemList.new()
-	world_list.custom_minimum_size = Vector2(0, 76)
-	world_list.item_selected.connect(func(i): world_edit.text = world_list.get_item_metadata(i))
-	v.add_child(world_list)
-	world_edit = _row(v, "Mundo", LineEdit.new())
-	world_edit.max_length = 32
-	world_edit.placeholder_text = "un nombre nuevo crea otro mundo"
-	world_edit.tooltip_text = "Si el mundo ya existe se carga; un nombre nuevo crea otro con la semilla indicada."
-	name_edit = _row(v, "Nombre", LineEdit.new())
-	name_edit.text = "Viajero"
-	name_edit.max_length = 14
-	color_opt = _row(v, "Color", OptionButton.new())
-	for c in COLORS:
-		color_opt.add_item(c)
-	seed_edit = _row(v, "Semilla", LineEdit.new())
-	seed_edit.text = str(randi() % 1000000)
-	ip_edit = _row(v, "IP (unirse)", LineEdit.new())
-	ip_edit.text = "127.0.0.1"
-	for def in [["Jugar solo", "solo_pressed"], ["Crear partida (puerto 7777)", "host_pressed"], ["Unirse", "join_pressed"]]:
-		var b := Button.new()
-		b.text = def[0]
-		b.pressed.connect(func(): emit_signal(def[1]))
-		v.add_child(b)
-		if _solo_btn == null:
-			_solo_btn = b
-	var files := HBoxContainer.new()
-	v.add_child(files)
-	for def in [["Exportar mundo", "export_pressed"], ["Importar mundo", "import_pressed"], ["Salir del juego", "quit_pressed"]]:
-		var b := Button.new()
-		b.text = def[0]
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(func(): emit_signal(def[1]))
-		files.add_child(b)
-	status = Label.new()
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD
-	status.modulate = Color(1, 0.8, 0.5)
-	v.add_child(status)
+	menu = FrontEnd.new()
+	add_child(menu)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-## Lista de mundos guardados (el más reciente primero) y nombre propuesto.
 func refresh_worlds() -> void:
-	var list := SaveStore.list_worlds()
-	world_list.clear()
-	for w in list:
-		var i := world_list.add_item("%s  ·  %s" % [w["name"], SaveStore.when_text(w["saved_at"])])
-		world_list.set_item_metadata(i, w["name"])
-	continue_btn.visible = not list.is_empty()
-	world_list.visible = not list.is_empty()
-	if list.is_empty():
-		world_edit.text = SaveStore.LEGACY_WORLD
-	else:
-		continue_btn.text = "Continuar «%s»" % list[0]["name"]
-		world_edit.text = list[0]["name"]
-		world_list.select(0)
-
-func _row(parent: Node, text: String, ctrl: Control) -> Variant:
-	var h := HBoxContainer.new()
-	var l := Label.new()
-	l.text = text
-	l.custom_minimum_size = Vector2(110, 0)
-	h.add_child(l)
-	ctrl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(ctrl)
-	parent.add_child(h)
-	return ctrl
+	if menu.page == "mundos":
+		menu.show_worlds()
 
 func _build_game() -> void:
 	game = Control.new()
-	game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	game.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(game)
-	var tl := _panel()
-	tl.position = Vector2(10, 10)
-	game.add_child(tl)
-	var v := VBoxContainer.new()
-	tl.add_child(v)
-	name_lbl = Label.new()
-	v.add_child(name_lbl)
-	hp_bar = ProgressBar.new()
-	hp_bar.custom_minimum_size = Vector2(190, 16)
-	hp_bar.max_value = 100
-	hp_bar.value = 100
-	hp_bar.show_percentage = false
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color(0.85, 0.2, 0.2)
-	hp_bar.add_theme_stylebox_override("fill", fill)
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.2, 0.05, 0.05, 0.8)
-	hp_bar.add_theme_stylebox_override("background", back)
-	v.add_child(hp_bar)
-	stamina_bar = hp_bar.duplicate()
-	stamina_bar.custom_minimum_size = Vector2(190, 9)
-	var green := StyleBoxFlat.new()
-	green.bg_color = Color(0.3, 0.8, 0.3)
-	stamina_bar.add_theme_stylebox_override("fill", green)
-	v.add_child(stamina_bar)
-	var fr := HBoxContainer.new()
-	v.add_child(fr)
-	var fl := Label.new()
-	fl.text = "Comida"
-	fl.add_theme_font_size_override("font_size", 13)
-	fr.add_child(fl)
-	food_bar = hp_bar.duplicate()
-	food_bar.custom_minimum_size = Vector2(0, 12)
-	food_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	food_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var amber := StyleBoxFlat.new()
-	amber.bg_color = Color(0.92, 0.66, 0.2)
-	food_bar.add_theme_stylebox_override("fill", amber)
-	var fback := StyleBoxFlat.new()
-	fback.bg_color = Color(0.22, 0.15, 0.05, 0.9)
-	food_bar.add_theme_stylebox_override("background", fback)
-	fr.add_child(food_bar)
-	starve_lbl = Label.new()
-	starve_lbl.text = "¡Te mueres de hambre! Come algo."
-	starve_lbl.add_theme_font_size_override("font_size", 14)
-	starve_lbl.add_theme_color_override("font_color", Color(1.0, 0.42, 0.32))
+	game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay = Control.new()
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	game.add_child(overlay)
+	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay.draw.connect(_draw_flags)
+	widgets = Control.new()
+	widgets.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	game.add_child(widgets)
+	widgets.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	hp_bar = UIPips.new()
+	widgets.add_child(hp_bar)
+	UIKit.at(hp_bar, 16, 14, 280, 24)
+	food_bar = UIPips.new()
+	food_bar.full_tex = "comida"
+	food_bar.half_tex = ""
+	food_bar.empty_tex = "comida_vacia"
+	food_bar.pip = Vector2(27, 27)
+	widgets.add_child(food_bar)
+	UIKit.at(food_bar, 16, 41, 280, 27)
+	stamina_bar = UIBar.new()
+	widgets.add_child(stamina_bar)
+	UIKit.at(stamina_bar, 16, 72, 272, 27)
+	starve_lbl = UIKit.label(widgets, "¡Te mueres de hambre! Come algo.", 16, 108, 14, Color(1.0, 0.42, 0.32))
+	UIKit.outline(starve_lbl)
 	starve_lbl.visible = false
-	v.add_child(starve_lbl)
-	help_lbl = Label.new()
-	help_lbl.text = HELP_TEXT
-	help_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
-	help_lbl.custom_minimum_size = Vector2(430, 0)
-	help_lbl.modulate = Color(1, 1, 1, 0.7)
-	v.add_child(help_lbl)
-	craft_panel = _panel(0.92)
-	craft_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	craft_panel.position = Vector2(-10, 10)
-	craft_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	craft_panel.visible = false
-	game.add_child(craft_panel)
-	_build_equipment()
-	info_lbl = Label.new()
-	info_lbl.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	info_lbl.position = Vector2(-300, -190)
-	info_lbl.custom_minimum_size = Vector2(600, 0)
-	info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	info_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
-	info_lbl.add_theme_constant_override("outline_size", 6)
+	name_lbl = Label.new()
+	name_lbl.visible = false
+	widgets.add_child(name_lbl)
+	minimap = UIMinimap.new()
+	widgets.add_child(minimap)
+	minimap.size = Vector2(148, 176)
+	_bag_icon = UIKit.picture(widgets, UIKit.art("ic_mochila"), 0, 0, 40, 40)
+	_bag_lbl = UIKit.label(widgets, "", 0, 0, 14, Color.WHITE)
+	UIKit.outline(_bag_lbl)
+	_f1 = Control.new()
+	_f1.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	widgets.add_child(_f1)
+	_f1.size = Vector2(130, 24)
+	_f1.draw.connect(func():
+		var k := ["gp", "Cruceta"] if InputHints.gamepad else ["k", "F1"]
+		UIKit.draw_parts(_f1, [k, ["t", "Ayuda"]], 0, 0, 14, Color.WHITE))
+	info_lbl = UIPrompt.new()
 	game.add_child(info_lbl)
+	info_lbl.size = Vector2(640, 90)
 	msg_lbl = Label.new()
-	msg_lbl.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	msg_lbl.position = Vector2(14, -110)
-	msg_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
-	msg_lbl.add_theme_constant_override("outline_size", 6)
+	msg_lbl.add_theme_font_size_override("font_size", 14)
+	msg_lbl.add_theme_color_override("font_color", Color.WHITE)
+	UIKit.outline(msg_lbl)
 	game.add_child(msg_lbl)
-	dbg_lbl = Label.new()
-	dbg_lbl.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	dbg_lbl.position = Vector2(-460, -56)
-	dbg_lbl.modulate = Color(1, 1, 1, 0.6)
-	game.add_child(dbg_lbl)
+	dbg_lbl = UIKit.label(game, "", 0, 0, 13, Color.WHITE)
+	UIKit.outline(dbg_lbl)
+	dbg_lbl.visible = false
+	_build_equipment()
+	_build_help()
+
+func _build_help() -> void:
+	help_lbl = UIKit.panel(game, 0, 0, 760, 340, "Ayuda y controles")
+	var l := UIKit.label(help_lbl, HELP_TEXT, 26, 40, 15, UIKit.INK, 708)
+	l.add_theme_constant_override("line_spacing", 4)
+	UIKit.label(help_lbl, "F1 cierra la ayuda", 22, 306, 13, UIKit.MUTED, 716, HORIZONTAL_ALIGNMENT_CENTER)
+	help_lbl.visible = false
+
+## Bandera roja sobre los edificios cercanos con el almacén lleno.
+func _draw_flags() -> void:
+	if eco_ui == null or eco_ui.main.local_player == null or not eco_ui.world.started:
+		return
+	var main := eco_ui.main
+	var w: World = eco_ui.world
+	var k: float = (get_parent() as CanvasLayer).scale.x if get_parent() is CanvasLayer else 1.0
+	var lp: Player = main.local_player
+	for e in w.props_near(lp.px, lp.pz, 14.0):
+		if e["type"] != "bld":
+			continue
+		var b := w.get_bld(e["tile"])
+		if not World.BUILD[b["type"]].has("prod") or Eco.total(b.get("buf", {})) < Eco.capacity_of(b):
+			continue
+		var t: Vector2i = e["tile"]
+		var at: Vector2 = main.cam.unproject_position(Vector3(t.x + 0.9 - w.origin_x, w.wg.level(t.x, t.y) + 2.0, t.y + 0.5 - w.origin_z)) / k
+		overlay.draw_rect(Rect2(at.x - 8, at.y - 2, 8, 70), Color("241409"))
+		overlay.draw_rect(Rect2(at.x - 6, at.y, 4, 66), Color("6d4526"))
+		var pts := PackedVector2Array([at + Vector2(0, 0), at + Vector2(74, 0), at + Vector2(60, 20), at + Vector2(74, 40), at + Vector2(0, 40)])
+		overlay.draw_colored_polygon(pts, Color("d42a20"))
+		pts.append(pts[0])
+		overlay.draw_polyline(pts, Color("3a0c08"), 3.0)
+		var f := UIKit.font()
+		overlay.draw_string(f, at + Vector2(10, 28), "LLENO", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("3a0c08"))
+		overlay.draw_string(f, at + Vector2(8, 26), "LLENO", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
 
 func _build_equipment() -> void:
-	equip_panel = _panel(0.85)
+	equip_panel = _panel(0.95)
 	equip_panel.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 	equip_panel.position = Vector2(-30, -110)
 	equip_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
@@ -290,7 +240,7 @@ func _build_equipment() -> void:
 			_equip_btns.append(b)
 	var foot := Label.new()
 	foot.text = "Tab / Esc: cerrar"
-	foot.modulate = Color(1, 1, 1, 0.6)
+	foot.modulate = Color(1, 1, 1, 0.7)
 	v.add_child(foot)
 
 func refresh_equipment(p: Player) -> void:
@@ -306,78 +256,56 @@ func release_focus_all() -> void:
 		f.release_focus()
 
 func _build_pause() -> void:
-	pause_box = CenterContainer.new()
-	pause_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	pause_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pause_box = PauseScreen.new()
+	pause_box.hud = self
 	pause_box.visible = false
 	add_child(pause_box)
-	var p := _panel(0.92)
-	p.custom_minimum_size = Vector2(300, 0)
-	pause_box.add_child(p)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	p.add_child(v)
-	var t := Label.new()
-	t.text = "Pausa"
-	t.add_theme_font_size_override("font_size", 24)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
-	for def in [["Continuar", "resume_pressed"], ["Ajustes (próximamente)", ""], ["Guardar partida (F5)", "save_pressed"],
-			["Ayudas de prueba (F3)", "debug_pressed"], ["Modo prueba de economía: NO", "log_toggled"],
-			["Exportar mundo", "export_pressed"], ["Importar mundo", "import_pressed"], ["Salir al menú", "exit_pressed"], ["Salir del juego", "quit_pressed"]]:
-		var b := Button.new()
-		b.text = def[0]
-		b.disabled = def[1] == ""
-		if def[1] != "":
-			b.pressed.connect(func(): emit_signal(def[1]))
-		v.add_child(b)
-		if def[1] == "log_toggled":
-			log_btn = b
-		if _pause_first == null:
-			_pause_first = b
+	pause_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-## Textos de ayuda y cabeceras con la tecla o el boton del ultimo dispositivo usado.
+## Los glifos se redibujan solos; el panel de apariencia solo recibe foco con el mando.
 func refresh_hints() -> void:
 	_pad_hints = InputHints.gamepad
-	# los botones solo reciben foco (mando) cuando se usa el mando; con teclado Espacio no debe pulsarlos
 	var fm := Control.FOCUS_ALL if InputHints.gamepad else Control.FOCUS_NONE
 	for b in _equip_btns:
 		b.focus_mode = fm
-	if eco_ui != null:
-		for b in eco_ui.find_children("*", "Button", true, false) + craft_panel.find_children("*", "Button", true, false):
-			b.focus_mode = fm
+	if _f1 != null:
+		_f1.queue_redraw()
+		info_lbl.queue_redraw()
 
-## Da el foco al primer boton de la capa visible si se usa el mando y nada tiene el foco.
+## Da el foco a la capa visible si se usa el mando y nada lo tiene.
 func focus_default() -> void:
 	if not InputHints.gamepad or get_viewport().gui_get_focus_owner() != null:
 		return
 	if pause_box.visible:
-		_pause_first.grab_focus()
+		pause_box.focus_first()
 	elif equip_panel.visible:
 		_equip_btns[1].grab_focus()
-	elif eco_ui != null and eco_ui.any_open():
-		var b := eco_ui.first_button()
-		if b != null and b.is_visible_in_tree():
-			b.grab_focus()
-	elif menu.visible:
-		(_menu_first if _menu_first.visible else _solo_btn).grab_focus()
+	elif eco_ui != null and eco_ui.active_panel() != null:
+		eco_ui.active_panel().focus_first()
+	elif menu.visible and menu.screen != null:
+		menu.screen.focus_first()
 
-const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar/trepar · Ctrl agacharse · R o Alt rodar\n" \
-	+ "Clic: recoger lo apuntado o atacar · J atacar · clic der. o K bloquear · F recoger/usar/beber/cavar · G comer\n" \
-	+ "I inventario · C fabricar · 1-3 barra rápida · B construir por bloques · U mejorar o desmontar · Tab apariencia\n" \
-	+ "Q/E girar · Rueda zoom · F3 ayudas de prueba · F5 guardar · Esc o P pausa · F1 ayuda\n" \
-	+ "Mando: stick izq. mover · A saltar/trepar · B agacharse/rodar · R3 rodar · X recoger/usar o atacar · RT atacar · LT bloquear\n" \
-	+ "View inventario · Y fabricar (mantener: construir) · stick der. arriba/abajo: barra rápida · LB/RB girar · D-pad zoom/mejorar/ayuda · Start pausa"
+const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar y trepar · Ctrl agacharse · R o Alt rodar\n" \
+	+ "Clic: recoger lo apuntado o atacar · J atacar · clic derecho o K bloquear · G comer\n" \
+	+ "F usar o recoger (puertas, cofres, edificios, agua) · C interfaz de la estación cercana o fabricar a mano\n" \
+	+ "I inventario · 1-3 barra rápida · B construir por bloques · U mejorar o desmontar · Tab apariencia\n" \
+	+ "Q/E girar · Rueda zoom · F3 ayudas de prueba · F5 guardar · Esc o P cerrar y pausa · F1 ayuda\n" \
+	+ "Mando: stick izq. mover · A saltar · B agacharse o cerrar · R3 rodar · X usar o atacar · RT atacar · LT bloquear\n" \
+	+ "View inventario · Y fabricar (mantener: construir) · stick derecho: barra rápida · LB/RB girar · cruceta zoom, mejorar, ayuda · Start pausa"
 
 func show_menu(on: bool) -> void:
-	menu.get_parent().visible = on
 	menu.visible = on
 	game.visible = not on
 	if on:
 		pause_box.visible = false
+		menu.open()
+	elif menu.screen != null:
+		menu.screen.queue_free()
+		menu.screen = null
+		menu.page = ""
 
 func set_status(t: String) -> void:
-	status.text = t
+	menu.set_status(t)
 
 func push_message(t: String) -> void:
 	_msgs.append([t, 5.0])
@@ -396,3 +324,19 @@ func _process(delta: float) -> void:
 			lines.append(m[0])
 	_msgs = _msgs.filter(func(m): return m[1] > 0.0)
 	msg_lbl.text = "\n".join(lines)
+	if not game.visible:
+		return
+	var open: bool = eco_ui != null and eco_ui.any_open()
+	widgets.visible = not open or pause_box.visible
+	minimap.visible = not pause_box.visible
+	_f1.visible = not pause_box.visible
+	_layout()
+	overlay.queue_redraw()
+	if eco_ui != null and eco_ui.main.local_player != null:
+		var inv: Dictionary = eco_ui.world.my_inv
+		var s: Array = inv.get("s", [])
+		_bag_lbl.text = "%d/%d" % [Slots.used(s), s.size()]
+		var bag: String = inv.get("bag", "")
+		_bag_icon.texture = UIKit.art("ic_mochila") if bag == "" else UIKit.icon(bag)
+		_bag_icon.visible = not eco_ui.main.build.active and not pause_box.visible
+		_bag_lbl.visible = _bag_icon.visible

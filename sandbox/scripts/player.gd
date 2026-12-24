@@ -6,6 +6,7 @@ extends Node3D
 
 var peer_id: int = 1
 var pname: String = "Jugador"
+var char_id := ""                  # atuendo del personaje elegido ("" = según el nombre)
 var tint: Color = Color.WHITE
 var px: float = 0.0
 var pz: float = 0.0
@@ -115,6 +116,7 @@ static func make(data: Dictionary, p_world: World) -> Player:
 	p.name = str(data["id"])
 	p.pname = data["name"]
 	p.tint = data["tint"]
+	p.char_id = data.get("char", "")
 	p.px = data["x"]
 	p.pz = data["z"]
 	p.hp = data.get("hp", 100.0)
@@ -177,6 +179,8 @@ func _ready() -> void:
 
 ## Cada jugador recibe una persona del pack segun su nombre e id de par (igual en todos los clientes).
 func pick_character(pack: PackDB) -> Dictionary:
+	if pack.sprites.has(char_id):
+		return pack.sprites[char_id]
 	var ids: Array = []
 	for id in pack.sprites:
 		var s: Dictionary = pack.sprites[id]

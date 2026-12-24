@@ -160,9 +160,17 @@ static func list_worlds() -> Array:
 	for n in DirAccess.get_directories_at(root):
 		var d := load_world(n)
 		if not d.is_empty():
-			res.append({"name": n, "saved_at": int(d.get("saved_at", 0))})
+			res.append({"name": n, "saved_at": int(d.get("saved_at", 0)), "seed": int(d["seed"]), "radius": float(d.get("radius", 62500.0))})
 	res.sort_custom(func(a, b): return a["saved_at"] > b["saved_at"])
 	return res
+
+## Borra la carpeta del mundo (partida, respaldo y temporal).
+static func delete_world(name: String) -> void:
+	var d := dir_of(name)
+	for f in [FILE, BAK, TMP]:
+		if FileAccess.file_exists(d.path_join(f)):
+			DirAccess.remove_absolute(d.path_join(f))
+	DirAccess.remove_absolute(d)
 
 static func when_text(unix: int) -> String:
 	var bias := int(Time.get_time_zone_from_system()["bias"]) * 60
