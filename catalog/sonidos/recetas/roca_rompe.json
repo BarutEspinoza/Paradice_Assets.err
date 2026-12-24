@@ -1,0 +1,108 @@
+{
+ "id": "roca_rompe",
+ "categoria": "golpes",
+ "descripcion": "La roca se parte y ruedan cascotes",
+ "duracion": 1.1,
+ "variantes": 4,
+ "pico_db": -4,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.003,
+    "caida": 0.35
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 600,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    190,
+    230
+   ],
+   "decaimiento": 0.9,
+   "ganancia_db": -3,
+   "t": 0,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 0.05,
+   "densidad": [
+    70,
+    110
+   ],
+   "freq_grano": [
+    500,
+    2400
+   ],
+   "dur_grano_ms": [
+    8,
+    24
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0.6
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "dur": 0.8,
+   "q": 4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.002,
+    "caida": 0.12
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1800,
+     "q": 0.8
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -19,6 +19,7 @@ func _id() -> int:
 	return world._sender()
 
 func ask(m: String, args: Array = []) -> void:
+	Sfx.n().pedido(m, args)
 	if multiplayer.is_server():
 		callv(m, args)
 	else:
@@ -465,6 +466,7 @@ func cl_milestone(hid: String, t: float, helped: bool) -> void:
 	world.my_inv.get_or_add("ms", {})[hid] = t
 	world.my_inv["help"] = helped
 	milestone.emit(hid, t)
+	if hid != "casa": Sfx.n().play("nivel_mejora")
 
 func _process(delta: float) -> void:
 	if not my_job.is_empty():

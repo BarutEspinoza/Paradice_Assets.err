@@ -1,0 +1,85 @@
+{
+ "id": "mineral_golpe",
+ "categoria": "golpes",
+ "descripcion": "Pico en veta: piedra con un tintineo metálico",
+ "duracion": 0.6,
+ "variantes": 6,
+ "pico_db": -5,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    330,
+    400
+   ],
+   "decaimiento": 0.45,
+   "ganancia_db": 0,
+   "t": 0,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    1250,
+    1500
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": -13,
+   "t": 0.004,
+   "brillo": 0.35,
+   "golpe_ms": 1,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 0.03,
+   "densidad": [
+    60,
+    100
+   ],
+   "freq_grano": [
+    900,
+    3000
+   ],
+   "dur_grano_ms": [
+    4,
+    12
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "dur": 0.25,
+   "q": 3
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.09,
+   "amortiguacion": 0.55
+  }
+ ]
+}

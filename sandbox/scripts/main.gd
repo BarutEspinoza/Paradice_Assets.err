@@ -809,6 +809,7 @@ func import_file(path: String) -> void:
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
+	Sfx.n().frame(self, delta)
 	if not playing or local_player == null or not world.started:
 		return
 	# stick derecho: giro continuo de la camara

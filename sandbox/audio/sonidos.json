@@ -1,0 +1,989 @@
+{
+ "semilla": 0,
+ "sonidos": [
+  {
+   "id": "ambiente_bosque_dia",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_bosque_dia_01.ogg"
+   ],
+   "segundos": [
+    30.0
+   ]
+  },
+  {
+   "id": "ambiente_noche",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_noche_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "ambiente_playa_olas",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_playa_olas_01.ogg"
+   ],
+   "segundos": [
+    30.0
+   ]
+  },
+  {
+   "id": "ambiente_rio",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_rio_01.ogg"
+   ],
+   "segundos": [
+    16.0
+   ]
+  },
+  {
+   "id": "ambiente_viento_nieve",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_viento_nieve_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "arbol_cae",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "arbol_cae_01.wav",
+    "arbol_cae_02.wav",
+    "arbol_cae_03.wav"
+   ],
+   "segundos": [
+    1.8785260770975056,
+    1.8705668934240363,
+    1.9018367346938776
+   ]
+  },
+  {
+   "id": "arbusto_recoger",
+   "categoria": "objetos",
+   "loop": false,
+   "archivos": [
+    "arbusto_recoger_01.wav",
+    "arbusto_recoger_02.wav",
+    "arbusto_recoger_03.wav",
+    "arbusto_recoger_04.wav",
+    "arbusto_recoger_05.wav"
+   ],
+   "segundos": [
+    0.34922902494331065,
+    0.3489115646258503,
+    0.3497959183673469,
+    0.34834467120181406,
+    0.34226757369614513
+   ]
+  },
+  {
+   "id": "aserradero_loop",
+   "categoria": "estaciones",
+   "loop": true,
+   "archivos": [
+    "aserradero_loop_01.ogg"
+   ],
+   "segundos": [
+    6.4
+   ]
+  },
+  {
+   "id": "aterrizaje",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "aterrizaje_01.wav",
+    "aterrizaje_02.wav",
+    "aterrizaje_03.wav",
+    "aterrizaje_04.wav",
+    "aterrizaje_05.wav"
+   ],
+   "segundos": [
+    0.19299319727891157,
+    0.19106575963718822,
+    0.18619047619047618,
+    0.19480725623582767,
+    0.19163265306122448
+   ]
+  },
+  {
+   "id": "beber",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "beber_01.wav",
+    "beber_02.wav",
+    "beber_03.wav",
+    "beber_04.wav"
+   ],
+   "segundos": [
+    0.8019727891156463,
+    0.8289342403628118,
+    0.7992517006802721,
+    0.8165986394557823
+   ]
+  },
+  {
+   "id": "chapoteo",
+   "categoria": "agua",
+   "loop": false,
+   "archivos": [
+    "chapoteo_01.wav",
+    "chapoteo_02.wav",
+    "chapoteo_03.wav",
+    "chapoteo_04.wav",
+    "chapoteo_05.wav"
+   ],
+   "segundos": [
+    0.7038548752834467,
+    0.6970068027210884,
+    0.7230839002267574,
+    0.7147165532879819,
+    0.7116553287981859
+   ]
+  },
+  {
+   "id": "cofre_abrir",
+   "categoria": "objetos",
+   "loop": false,
+   "archivos": [
+    "cofre_abrir_01.wav",
+    "cofre_abrir_02.wav",
+    "cofre_abrir_03.wav",
+    "cofre_abrir_04.wav"
+   ],
+   "segundos": [
+    0.6,
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": "cofre_cerrar",
+   "categoria": "objetos",
+   "loop": false,
+   "archivos": [
+    "cofre_cerrar_01.wav",
+    "cofre_cerrar_02.wav",
+    "cofre_cerrar_03.wav",
+    "cofre_cerrar_04.wav"
+   ],
+   "segundos": [
+    0.4050113378684807,
+    0.4155328798185941,
+    0.40523809523809523,
+    0.4227437641723356
+   ]
+  },
+  {
+   "id": "comer",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "comer_01.wav",
+    "comer_02.wav",
+    "comer_03.wav",
+    "comer_04.wav"
+   ],
+   "segundos": [
+    0.6794784580498866,
+    0.6743990929705216,
+    0.6780952380952381,
+    0.6794104308390023
+   ]
+  },
+  {
+   "id": "construir_colocar",
+   "categoria": "construccion",
+   "loop": false,
+   "archivos": [
+    "construir_colocar_01.wav",
+    "construir_colocar_02.wav",
+    "construir_colocar_03.wav",
+    "construir_colocar_04.wav",
+    "construir_colocar_05.wav"
+   ],
+   "segundos": [
+    0.21417233560090704,
+    0.22390022675736962,
+    0.2135827664399093,
+    0.2139002267573696,
+    0.22408163265306122
+   ]
+  },
+  {
+   "id": "construir_quitar",
+   "categoria": "construccion",
+   "loop": false,
+   "archivos": [
+    "construir_quitar_01.wav",
+    "construir_quitar_02.wav",
+    "construir_quitar_03.wav",
+    "construir_quitar_04.wav",
+    "construir_quitar_05.wav"
+   ],
+   "segundos": [
+    0.34235827664399093,
+    0.3389115646258503,
+    0.3523356009070295,
+    0.35299319727891154,
+    0.33714285714285713
+   ]
+  },
+  {
+   "id": "escudo_bloqueo",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "escudo_bloqueo_01.wav",
+    "escudo_bloqueo_02.wav",
+    "escudo_bloqueo_03.wav",
+    "escudo_bloqueo_04.wav",
+    "escudo_bloqueo_05.wav",
+    "escudo_bloqueo_06.wav"
+   ],
+   "segundos": [
+    0.3153061224489796,
+    0.33476190476190476,
+    0.36210884353741496,
+    0.4217233560090703,
+    0.36308390022675735,
+    0.3107936507936508
+   ]
+  },
+  {
+   "id": "espada_impacto",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "espada_impacto_01.wav",
+    "espada_impacto_02.wav",
+    "espada_impacto_03.wav",
+    "espada_impacto_04.wav",
+    "espada_impacto_05.wav",
+    "espada_impacto_06.wav"
+   ],
+   "segundos": [
+    0.2584353741496599,
+    0.2566213151927438,
+    0.26852607709750564,
+    0.2435827664399093,
+    0.2543537414965986,
+    0.25090702947845805
+   ]
+  },
+  {
+   "id": "espada_swing",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "espada_swing_01.wav",
+    "espada_swing_02.wav",
+    "espada_swing_03.wav",
+    "espada_swing_04.wav",
+    "espada_swing_05.wav",
+    "espada_swing_06.wav"
+   ],
+   "segundos": [
+    0.29090702947845803,
+    0.2931972789115646,
+    0.2864625850340136,
+    0.29505668934240364,
+    0.2887528344671202,
+    0.297891156462585
+   ]
+  },
+  {
+   "id": "fabricar_listo",
+   "categoria": "fabricacion",
+   "loop": false,
+   "archivos": [
+    "fabricar_listo_01.wav",
+    "fabricar_listo_02.wav",
+    "fabricar_listo_03.wav"
+   ],
+   "segundos": [
+    0.7177097505668935,
+    0.7422222222222222,
+    0.7304761904761905
+   ]
+  },
+  {
+   "id": "fabricar_trabajo",
+   "categoria": "fabricacion",
+   "loop": true,
+   "archivos": [
+    "fabricar_trabajo_01.ogg",
+    "fabricar_trabajo_02.ogg"
+   ],
+   "segundos": [
+    2.08,
+    2.08
+   ]
+  },
+  {
+   "id": "fuego_loop",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "fuego_loop_01.ogg",
+    "fuego_loop_02.ogg",
+    "fuego_loop_03.ogg",
+    "fuego_loop_04.ogg"
+   ],
+   "segundos": [
+    8.0,
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "id": "golpe_madera",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "golpe_madera_01.wav",
+    "golpe_madera_02.wav",
+    "golpe_madera_03.wav",
+    "golpe_madera_04.wav",
+    "golpe_madera_05.wav",
+    "golpe_madera_06.wav"
+   ],
+   "segundos": [
+    0.2741269841269841,
+    0.24927437641723357,
+    0.2840362811791383,
+    0.25308390022675736,
+    0.2399092970521542,
+    0.2630839002267574
+   ]
+  },
+  {
+   "id": "golpe_piedra",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "golpe_piedra_01.wav",
+    "golpe_piedra_02.wav",
+    "golpe_piedra_03.wav",
+    "golpe_piedra_04.wav",
+    "golpe_piedra_05.wav",
+    "golpe_piedra_06.wav"
+   ],
+   "segundos": [
+    0.2505895691609977,
+    0.2582312925170068,
+    0.2531972789115646,
+    0.2545124716553288,
+    0.262108843537415,
+    0.2701133786848073
+   ]
+  },
+  {
+   "id": "hambre_aviso",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "hambre_aviso_01.wav",
+    "hambre_aviso_02.wav",
+    "hambre_aviso_03.wav"
+   ],
+   "segundos": [
+    0.8138548752834467,
+    0.8180272108843537,
+    0.8158276643990929
+   ]
+  },
+  {
+   "id": "herido",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "herido_01.wav",
+    "herido_02.wav",
+    "herido_03.wav",
+    "herido_04.wav"
+   ],
+   "segundos": [
+    0.22981859410430838,
+    0.22891156462585033,
+    0.2299546485260771,
+    0.22913832199546486
+   ]
+  },
+  {
+   "id": "herido_fuerte",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "herido_fuerte_01.wav",
+    "herido_fuerte_02.wav",
+    "herido_fuerte_03.wav",
+    "herido_fuerte_04.wav"
+   ],
+   "segundos": [
+    0.4874603174603175,
+    0.44866213151927437,
+    0.45183673469387753,
+    0.4779138321995465
+   ]
+  },
+  {
+   "id": "herramienta_rompe",
+   "categoria": "objetos",
+   "loop": false,
+   "archivos": [
+    "herramienta_rompe_01.wav",
+    "herramienta_rompe_02.wav",
+    "herramienta_rompe_03.wav"
+   ],
+   "segundos": [
+    0.4561224489795918,
+    0.46034013605442176,
+    0.4676190476190476
+   ]
+  },
+  {
+   "id": "hogar_construido",
+   "categoria": "hitos",
+   "loop": false,
+   "archivos": [
+    "hogar_construido_01.wav"
+   ],
+   "segundos": [
+    2.8753061224489795
+   ]
+  },
+  {
+   "id": "horno_loop",
+   "categoria": "estaciones",
+   "loop": true,
+   "archivos": [
+    "horno_loop_01.ogg"
+   ],
+   "segundos": [
+    8.0
+   ]
+  },
+  {
+   "id": "inventario_mover",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "inventario_mover_01.wav",
+    "inventario_mover_02.wav",
+    "inventario_mover_03.wav",
+    "inventario_mover_04.wav",
+    "inventario_mover_05.wav"
+   ],
+   "segundos": [
+    0.10002267573696146,
+    0.10068027210884353,
+    0.09997732426303856,
+    0.10006802721088436,
+    0.09993197278911564
+   ]
+  },
+  {
+   "id": "mina_loop",
+   "categoria": "estaciones",
+   "loop": true,
+   "archivos": [
+    "mina_loop_01.ogg"
+   ],
+   "segundos": [
+    7.8
+   ]
+  },
+  {
+   "id": "mineral_golpe",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "mineral_golpe_01.wav",
+    "mineral_golpe_02.wav",
+    "mineral_golpe_03.wav",
+    "mineral_golpe_04.wav",
+    "mineral_golpe_05.wav",
+    "mineral_golpe_06.wav"
+   ],
+   "segundos": [
+    0.2727210884353741,
+    0.3075283446712018,
+    0.2785487528344671,
+    0.2847392290249433,
+    0.28156462585034014,
+    0.30643990929705217
+   ]
+  },
+  {
+   "id": "muerte",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "muerte_01.wav",
+    "muerte_02.wav"
+   ],
+   "segundos": [
+    2.4,
+    2.4
+   ]
+  },
+  {
+   "id": "musica_exploracion_dia",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_exploracion_dia_01.ogg"
+   ],
+   "segundos": [
+    76.36195011337868
+   ]
+  },
+  {
+   "id": "musica_exploracion_tarde",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_exploracion_tarde_01.ogg"
+   ],
+   "segundos": [
+    74.88204081632654
+   ]
+  },
+  {
+   "id": "musica_noche",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_noche_01.ogg"
+   ],
+   "segundos": [
+    76.59331065759638
+   ]
+  },
+  {
+   "id": "nado_braza",
+   "categoria": "agua",
+   "loop": false,
+   "archivos": [
+    "nado_braza_01.wav",
+    "nado_braza_02.wav",
+    "nado_braza_03.wav",
+    "nado_braza_04.wav",
+    "nado_braza_05.wav"
+   ],
+   "segundos": [
+    0.703219954648526,
+    0.7023809523809523,
+    0.7000453514739229,
+    0.7139455782312926,
+    0.7156235827664399
+   ]
+  },
+  {
+   "id": "nivel_mejora",
+   "categoria": "hitos",
+   "loop": false,
+   "archivos": [
+    "nivel_mejora_01.wav",
+    "nivel_mejora_02.wav"
+   ],
+   "segundos": [
+    1.0978458049886621,
+    1.126530612244898
+   ]
+  },
+  {
+   "id": "pala_tierra",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "pala_tierra_01.wav",
+    "pala_tierra_02.wav",
+    "pala_tierra_03.wav",
+    "pala_tierra_04.wav",
+    "pala_tierra_05.wav"
+   ],
+   "segundos": [
+    0.5076190476190476,
+    0.506938775510204,
+    0.5045804988662131,
+    0.5011337868480725,
+    0.5039455782312925
+   ]
+  },
+  {
+   "id": "paso_agua_vadeo",
+   "categoria": "agua",
+   "loop": false,
+   "archivos": [
+    "paso_agua_vadeo_01.wav",
+    "paso_agua_vadeo_02.wav",
+    "paso_agua_vadeo_03.wav",
+    "paso_agua_vadeo_04.wav",
+    "paso_agua_vadeo_05.wav",
+    "paso_agua_vadeo_06.wav"
+   ],
+   "segundos": [
+    0.4265986394557823,
+    0.45,
+    0.42158730158730157,
+    0.41435374149659865,
+    0.45,
+    0.4499092970521542
+   ]
+  },
+  {
+   "id": "paso_arena",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_arena_01.wav",
+    "paso_arena_02.wav",
+    "paso_arena_03.wav",
+    "paso_arena_04.wav",
+    "paso_arena_05.wav",
+    "paso_arena_06.wav",
+    "paso_arena_07.wav",
+    "paso_arena_08.wav"
+   ],
+   "segundos": [
+    0.22977324263038548,
+    0.23056689342403627,
+    0.22913832199546486,
+    0.22941043083900226,
+    0.22970521541950115,
+    0.22954648526077098,
+    0.22975056689342405,
+    0.22981859410430838
+   ]
+  },
+  {
+   "id": "paso_hierba",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_hierba_01.wav",
+    "paso_hierba_02.wav",
+    "paso_hierba_03.wav",
+    "paso_hierba_04.wav",
+    "paso_hierba_05.wav",
+    "paso_hierba_06.wav",
+    "paso_hierba_07.wav",
+    "paso_hierba_08.wav"
+   ],
+   "segundos": [
+    0.22834467120181406,
+    0.228140589569161,
+    0.22691609977324262,
+    0.22913832199546486,
+    0.2276643990929705,
+    0.22918367346938776,
+    0.22891156462585033,
+    0.22947845804988662
+   ]
+  },
+  {
+   "id": "paso_madera",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_madera_01.wav",
+    "paso_madera_02.wav",
+    "paso_madera_03.wav",
+    "paso_madera_04.wav",
+    "paso_madera_05.wav",
+    "paso_madera_06.wav",
+    "paso_madera_07.wav",
+    "paso_madera_08.wav"
+   ],
+   "segundos": [
+    0.17621315192743764,
+    0.17612244897959184,
+    0.1690249433106576,
+    0.18,
+    0.1797278911564626,
+    0.17952380952380953,
+    0.18528344671201813,
+    0.17630385487528344
+   ]
+  },
+  {
+   "id": "paso_nieve",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_nieve_01.wav",
+    "paso_nieve_02.wav",
+    "paso_nieve_03.wav",
+    "paso_nieve_04.wav",
+    "paso_nieve_05.wav",
+    "paso_nieve_06.wav",
+    "paso_nieve_07.wav",
+    "paso_nieve_08.wav"
+   ],
+   "segundos": [
+    0.28888888888888886,
+    0.2892517006802721,
+    0.28997732426303857,
+    0.28913832199546485,
+    0.2894557823129252,
+    0.28993197278911564,
+    0.28922902494331065,
+    0.28947845804988664
+   ]
+  },
+  {
+   "id": "paso_piedra",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_piedra_01.wav",
+    "paso_piedra_02.wav",
+    "paso_piedra_03.wav",
+    "paso_piedra_04.wav",
+    "paso_piedra_05.wav",
+    "paso_piedra_06.wav",
+    "paso_piedra_07.wav",
+    "paso_piedra_08.wav"
+   ],
+   "segundos": [
+    0.16421768707482992,
+    0.1527437641723356,
+    0.17145124716553287,
+    0.1539002267573696,
+    0.17126984126984127,
+    0.16517006802721088,
+    0.1518140589569161,
+    0.16519274376417234
+   ]
+  },
+  {
+   "id": "paso_tierra",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_tierra_01.wav",
+    "paso_tierra_02.wav",
+    "paso_tierra_03.wav",
+    "paso_tierra_04.wav",
+    "paso_tierra_05.wav",
+    "paso_tierra_06.wav",
+    "paso_tierra_07.wav",
+    "paso_tierra_08.wav"
+   ],
+   "segundos": [
+    0.14058956916099774,
+    0.14671201814058957,
+    0.138843537414966,
+    0.13941043083900226,
+    0.14931972789115647,
+    0.13922902494331066,
+    0.14086167800453514,
+    0.14761904761904762
+   ]
+  },
+  {
+   "id": "puerta_abrir",
+   "categoria": "construccion",
+   "loop": false,
+   "archivos": [
+    "puerta_abrir_01.wav",
+    "puerta_abrir_02.wav",
+    "puerta_abrir_03.wav",
+    "puerta_abrir_04.wav"
+   ],
+   "segundos": [
+    0.6435147392290249,
+    0.6213151927437641,
+    0.6247392290249433,
+    0.612766439909297
+   ]
+  },
+  {
+   "id": "puerta_cerrar",
+   "categoria": "construccion",
+   "loop": false,
+   "archivos": [
+    "puerta_cerrar_01.wav",
+    "puerta_cerrar_02.wav",
+    "puerta_cerrar_03.wav",
+    "puerta_cerrar_04.wav"
+   ],
+   "segundos": [
+    0.5148526077097506,
+    0.5299319727891156,
+    0.5107256235827664,
+    0.5173922902494331
+   ]
+  },
+  {
+   "id": "recoger_objeto",
+   "categoria": "objetos",
+   "loop": false,
+   "archivos": [
+    "recoger_objeto_01.wav",
+    "recoger_objeto_02.wav",
+    "recoger_objeto_03.wav",
+    "recoger_objeto_04.wav",
+    "recoger_objeto_05.wav"
+   ],
+   "segundos": [
+    0.3172562358276644,
+    0.31732426303854877,
+    0.32,
+    0.3146031746031746,
+    0.31351473922902495
+   ]
+  },
+  {
+   "id": "roca_rompe",
+   "categoria": "golpes",
+   "loop": false,
+   "archivos": [
+    "roca_rompe_01.wav",
+    "roca_rompe_02.wav",
+    "roca_rompe_03.wav",
+    "roca_rompe_04.wav"
+   ],
+   "segundos": [
+    0.7494557823129252,
+    0.7811791383219955,
+    0.7653514739229025,
+    0.7866893424036281
+   ]
+  },
+  {
+   "id": "salto",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "salto_01.wav",
+    "salto_02.wav",
+    "salto_03.wav",
+    "salto_04.wav"
+   ],
+   "segundos": [
+    0.20975056689342403,
+    0.20965986394557823,
+    0.20938775510204083,
+    0.20975056689342403
+   ]
+  },
+  {
+   "id": "trepar",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "trepar_01.wav",
+    "trepar_02.wav",
+    "trepar_03.wav",
+    "trepar_04.wav"
+   ],
+   "segundos": [
+    0.6542403628117914,
+    0.6610430839002267,
+    0.6627664399092971,
+    0.6576190476190477
+   ]
+  },
+  {
+   "id": "ui_abrir",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "ui_abrir_01.wav",
+    "ui_abrir_02.wav",
+    "ui_abrir_03.wav",
+    "ui_abrir_04.wav"
+   ],
+   "segundos": [
+    0.40766439909297053,
+    0.4160544217687075,
+    0.4121541950113379,
+    0.40997732426303857
+   ]
+  },
+  {
+   "id": "ui_atras",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "ui_atras_01.wav",
+    "ui_atras_02.wav",
+    "ui_atras_03.wav"
+   ],
+   "segundos": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "ui_click",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "ui_click_01.wav",
+    "ui_click_02.wav",
+    "ui_click_03.wav",
+    "ui_click_04.wav"
+   ],
+   "segundos": [
+    0.05988662131519274,
+    0.059727891156462584,
+    0.059750566893424034,
+    0.05988662131519274
+   ]
+  },
+  {
+   "id": "ui_error",
+   "categoria": "interfaz",
+   "loop": false,
+   "archivos": [
+    "ui_error_01.wav",
+    "ui_error_02.wav",
+    "ui_error_03.wav"
+   ],
+   "segundos": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  {
+   "id": "voltereta",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "voltereta_01.wav",
+    "voltereta_02.wav",
+    "voltereta_03.wav",
+    "voltereta_04.wav"
+   ],
+   "segundos": [
+    0.45954648526077096,
+    0.46190476190476193,
+    0.4654421768707483,
+    0.46251700680272106
+   ]
+  }
+ ]
+}

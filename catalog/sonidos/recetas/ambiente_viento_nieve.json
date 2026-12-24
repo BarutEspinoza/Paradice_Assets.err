@@ -1,0 +1,114 @@
+{
+ "id": "ambiente_viento_nieve",
+ "categoria": "ambiente",
+ "descripcion": "Nieve y altura: viento frío que sube y baja (bucle)",
+ "duracion": 24,
+ "variantes": 1,
+ "pico_db": -14,
+ "canales": 2,
+ "loop": true,
+ "crossfade": 3,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 420,
+     "q": 2.2,
+     "lfo": {
+      "hz": 0.13,
+      "octavas": 0.8,
+      "azar": 0.8
+     }
+    }
+   ],
+   "pan": -0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 760,
+     "q": 4,
+     "lfo": {
+      "hz": 0.09,
+      "octavas": 0.6,
+      "azar": 0.8
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.17,
+     "prof": 0.7,
+     "azar": 0.8
+    }
+   ],
+   "pan": 0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 260,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.1,
+      "octavas": 0.6,
+      "azar": 0.8
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.17,
+     "prof": 0.3,
+     "azar": 0.8
+    }
+   ],
+   "pan": 0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "paso_agua_vadeo",
+ "categoria": "agua",
+ "descripcion": "Paso vadeando: el agua se aparta y gotea",
+ "duracion": 0.45,
+ "variantes": 6,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.025,
+      1
+     ],
+     [
+      0.12,
+      0.35
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": [
+       2800,
+       3600
+      ],
+      "a": [
+       700,
+       900
+      ],
+      "t": 0.25
+     },
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "t": 0.03,
+   "densidad": [
+    40,
+    70
+   ],
+   "freq_grano": [
+    350,
+    1100
+   ],
+   "dur_grano_ms": [
+    10,
+    35
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "dur": 0.38,
+   "grano": "burbuja",
+   "inicio": false
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ],
+ "sonoridad_db": -22
+}

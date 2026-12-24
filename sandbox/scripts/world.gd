@@ -464,6 +464,7 @@ func cl_drop_add(id: int, d: Dictionary) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func cl_drop_del(id: int, taker: int) -> void:
+	Sfx.n().recogida(self, id, taker)
 	drops.erase(id)
 	if _drop_nodes.has(id):
 		var node: Node3D = _drop_nodes[id]
@@ -991,6 +992,7 @@ func _bc_blk(k: Vector3i, b: Dictionary) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func cl_blk(k: Vector3i, b: Dictionary) -> void:
+	Sfx.n().bloque(self, k, b)
 	building.apply(k, b)
 
 @rpc("authority", "call_remote", "reliable")
@@ -1213,6 +1215,7 @@ func cl_init(p_seed: int, p_radius: float, p_diffs: Dictionary, p_time: float, p
 @rpc("authority", "call_remote", "reliable")
 func cl_hit(tx: int, tz: int, hits: int, removed: bool) -> void:
 	var t := Vector2i(tx, tz)
+	Sfx.n().golpe(self, t, removed)
 	if not multiplayer.is_server():
 		var d: Dictionary = _d(chunk_of(t), true)
 		if removed:
@@ -1239,6 +1242,7 @@ func cl_regrow(tx: int, tz: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func cl_bld(tx: int, tz: int, b: Dictionary) -> void:
 	var t := Vector2i(tx, tz)
+	Sfx.n().edificio(self, t, b)
 	if not multiplayer.is_server():
 		var d: Dictionary = _d(chunk_of(t), true)
 		if b.is_empty():
@@ -1272,6 +1276,7 @@ func cl_inv(i: Dictionary) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func cl_msg(text: String) -> void:
+	Sfx.n().mensaje(text)
 	message.emit(text)
 
 @rpc("authority", "call_remote", "reliable")

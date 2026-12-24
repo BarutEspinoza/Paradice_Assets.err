@@ -1,0 +1,182 @@
+{
+ "id": "muerte",
+ "categoria": "vida",
+ "descripcion": "Caer rendido: cuatro notas suaves que bajan",
+ "duracion": 2.4,
+ "variantes": 2,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 440,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.24750000000000003,
+      0.45
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "t": 0,
+   "dur": 0.55,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 349.23,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.27,
+      0.45
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -1,
+   "t": 0.32,
+   "dur": 0.6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 293.66,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.315,
+      0.45
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "t": 0.66,
+   "dur": 0.7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.54,
+      0.45
+     ],
+     [
+      1.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "t": 1.05,
+   "dur": 1.2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "caida": 0.3
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 300,
+     "q": 0.707
+    }
+   ],
+   "t": 1.05,
+   "dur": 0.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ],
+ "sonoridad_db": -19
+}

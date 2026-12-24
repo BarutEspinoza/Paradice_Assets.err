@@ -1,0 +1,73 @@
+{
+ "id": "paso_madera",
+ "categoria": "pasos",
+ "descripcion": "Paso sobre suelo de tablas: tacón en madera hueca",
+ "duracion": 0.22,
+ "variantes": 8,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    185
+   ],
+   "decaimiento": 0.28,
+   "ganancia_db": 0,
+   "t": 0,
+   "brillo": 0.3,
+   "golpe_ms": 4,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.002,
+    "caida": 0.04
+   },
+   "ganancia_db": -13,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.06
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 300,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.12,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

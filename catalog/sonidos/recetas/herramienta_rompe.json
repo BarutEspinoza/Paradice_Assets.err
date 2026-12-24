@@ -1,0 +1,101 @@
+{
+ "id": "herramienta_rompe",
+ "categoria": "objetos",
+ "descripcion": "Se rompe la herramienta: chasquido y trozos que caen",
+ "duracion": 0.8,
+ "variantes": 3,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    500
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": 0,
+   "t": 0,
+   "brillo": 0.45,
+   "golpe_ms": 1,
+   "rugosidad": 0.7,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.001,
+    "caida": 0.05
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    900,
+    1050
+   ],
+   "decaimiento": 0.3,
+   "ganancia_db": -14,
+   "t": 0.16,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    260,
+    300
+   ],
+   "decaimiento": 0.25,
+   "ganancia_db": -8,
+   "t": 0.27,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    1100,
+    1250
+   ],
+   "decaimiento": 0.2,
+   "ganancia_db": -20,
+   "t": 0.36,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

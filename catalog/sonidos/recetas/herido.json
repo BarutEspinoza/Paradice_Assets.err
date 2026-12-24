@@ -1,0 +1,68 @@
+{
+ "id": "herido",
+ "categoria": "vida",
+ "descripcion": "Daño leve: golpe sordo y nota que cae",
+ "duracion": 0.3,
+ "variantes": 4,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.003,
+    "caida": 0.1
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 600,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "de": [
+     300,
+     330
+    ],
+    "a": [
+     180,
+     200
+    ],
+    "t": 0.18
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1100,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "sonoridad_db": -18
+}

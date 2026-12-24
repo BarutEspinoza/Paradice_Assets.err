@@ -1,0 +1,85 @@
+{
+ "id": "construir_quitar",
+ "categoria": "construccion",
+ "descripcion": "Quitar un bloque: se desencaja y cae algo de polvo",
+ "duracion": 0.45,
+ "variantes": 5,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    310,
+    360
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": -2,
+   "t": 0,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    180,
+    210
+   ],
+   "decaimiento": 0.4,
+   "ganancia_db": 0,
+   "t": 0.08,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 0.08,
+   "densidad": [
+    120,
+    200
+   ],
+   "freq_grano": [
+    900,
+    3000
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "dur": 0.3,
+   "q": 2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

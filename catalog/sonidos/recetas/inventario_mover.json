@@ -1,0 +1,65 @@
+{
+ "id": "inventario_mover",
+ "categoria": "interfaz",
+ "descripcion": "Mover un objeto del inventario: roce de cuero y toque",
+ "duracion": 0.18,
+ "variantes": 5,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      1400,
+      1900
+     ],
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    520,
+    600
+   ],
+   "decaimiento": 0.2,
+   "ganancia_db": 0,
+   "t": 0.05,
+   "brillo": 0.45,
+   "golpe_ms": 1,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  }
+ ]
+}

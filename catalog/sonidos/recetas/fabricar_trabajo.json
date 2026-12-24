@@ -1,0 +1,210 @@
+{
+ "id": "fabricar_trabajo",
+ "categoria": "fabricacion",
+ "descripcion": "Trabajando en una receta: martilleo pausado y lija (bucle)",
+ "duracion": 2.08,
+ "variantes": 2,
+ "pico_db": -11,
+ "loop": true,
+ "crossfade": 0.05,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    260,
+    330
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": 0,
+   "t": 0.1,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 1.0
+    }
+   ],
+   "t": 0.30000000000000004,
+   "dur": 0.24
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    330,
+    420
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": 3,
+   "t": 0.62,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 1.0
+    }
+   ],
+   "t": 0.8200000000000001,
+   "dur": 0.24
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    260,
+    330
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": 0,
+   "t": 1.14,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 1.0
+    }
+   ],
+   "t": 1.3399999999999999,
+   "dur": 0.24
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    330,
+    420
+   ],
+   "decaimiento": 0.35,
+   "ganancia_db": 3,
+   "t": 1.66,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 1.0
+    }
+   ],
+   "t": 1.8599999999999999,
+   "dur": 0.24
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.12,
+   "mezcla": 0.07,
+   "amortiguacion": 0.55
+  }
+ ]
+}

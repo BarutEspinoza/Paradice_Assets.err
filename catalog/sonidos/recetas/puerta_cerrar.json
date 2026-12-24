@@ -1,0 +1,125 @@
+{
+ "id": "puerta_cerrar",
+ "categoria": "construccion",
+ "descripcion": "Puerta que se cierra: bisagra y golpe de marco",
+ "duracion": 0.6,
+ "variantes": 4,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     240,
+     260
+    ],
+    "a": [
+     150,
+     170
+    ],
+    "t": 0.28
+   },
+   "t": 0,
+   "dur": 0.28,
+   "ganancia_db": -9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.084,
+      1
+     ],
+     [
+      0.196,
+      0.7
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 31,
+     "prof": 0.85,
+     "azar": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 850,
+     "q": 3.5
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    140,
+    165
+   ],
+   "decaimiento": 0.45,
+   "ganancia_db": 0,
+   "t": 0.28,
+   "brillo": 0.45,
+   "golpe_ms": 5,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.003,
+    "caida": 0.09
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 400,
+     "q": 0.707
+    }
+   ],
+   "t": 0.28,
+   "dur": 0.14
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    640,
+    720
+   ],
+   "decaimiento": 0.12,
+   "ganancia_db": -9,
+   "t": 0.34,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

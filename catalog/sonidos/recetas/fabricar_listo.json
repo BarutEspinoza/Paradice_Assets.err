@@ -1,0 +1,87 @@
+{
+ "id": "fabricar_listo",
+ "categoria": "fabricacion",
+ "descripcion": "Receta terminada: dos notas de marimba y un brillo",
+ "duracion": 1.0,
+ "variantes": 3,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "modos": [
+    [
+     1,
+     1,
+     0.7
+    ],
+    [
+     3.93,
+     0.18,
+     0.18
+    ],
+    [
+     9.2,
+     0.04,
+     0.06
+    ]
+   ],
+   "freq": 523.25,
+   "t": 0,
+   "ganancia_db": 0,
+   "golpe_ms": 3,
+   "rugosidad": 0.05,
+   "brillo": 0.4
+  },
+  {
+   "tipo": "modal",
+   "modos": [
+    [
+     1,
+     1,
+     0.7
+    ],
+    [
+     3.93,
+     0.18,
+     0.18
+    ],
+    [
+     9.2,
+     0.04,
+     0.06
+    ]
+   ],
+   "freq": 783.99,
+   "t": 0.11,
+   "ganancia_db": 0,
+   "golpe_ms": 3,
+   "rugosidad": 0.05,
+   "brillo": 0.4
+  },
+  {
+   "tipo": "fm",
+   "freq": 1567.98,
+   "ratio": 3.5,
+   "indice": {
+    "de": 0.9,
+    "a": 0.05,
+    "t": 0.4
+   },
+   "t": 0.13,
+   "dur": 0.7,
+   "env": {
+    "a": 0.006,
+    "caida": 0.7
+   },
+   "ganancia_db": -20
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.15,
+   "amortiguacion": 0.55
+  }
+ ]
+}

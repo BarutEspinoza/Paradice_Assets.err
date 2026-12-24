@@ -1,0 +1,108 @@
+{
+ "id": "paso_tierra",
+ "categoria": "pasos",
+ "descripcion": "Paso sobre tierra apisonada: apoyo sordo y algo de grano",
+ "duracion": 0.22,
+ "variantes": 8,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.09
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": [
+      380,
+      480
+     ],
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.05,
+      0.3
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    60,
+    110
+   ],
+   "freq_grano": [
+    1200,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -17,
+   "q": 2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  }
+ ]
+}

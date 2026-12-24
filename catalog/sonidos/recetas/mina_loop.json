@@ -1,0 +1,375 @@
+{
+ "id": "mina_loop",
+ "categoria": "estaciones",
+ "descripcion": "Mina trabajando: picos lejanos en la roca (bucle)",
+ "duracion": 7.8,
+ "variantes": 1,
+ "pico_db": -8,
+ "loop": true,
+ "crossfade": 0.04,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 160,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 420,
+   "decaimiento": 0.4,
+   "ganancia_db": 0,
+   "t": 0.2,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1386.0,
+   "decaimiento": 0.3,
+   "ganancia_db": -15,
+   "t": 0.2,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 0.24000000000000002,
+   "densidad": [
+    50,
+    80
+   ],
+   "freq_grano": [
+    900,
+    2500
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "dur": 0.25,
+   "q": 3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 360,
+   "decaimiento": 0.4,
+   "ganancia_db": -3,
+   "t": 1.35,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1188.0,
+   "decaimiento": 0.3,
+   "ganancia_db": -18,
+   "t": 1.35,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 1.3900000000000001,
+   "densidad": [
+    50,
+    80
+   ],
+   "freq_grano": [
+    900,
+    2500
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18,
+   "dur": 0.25,
+   "q": 3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 450,
+   "decaimiento": 0.4,
+   "ganancia_db": -1,
+   "t": 2.9,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1485.0,
+   "decaimiento": 0.3,
+   "ganancia_db": -16,
+   "t": 2.9,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 2.94,
+   "densidad": [
+    50,
+    80
+   ],
+   "freq_grano": [
+    900,
+    2500
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16,
+   "dur": 0.25,
+   "q": 3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 390,
+   "decaimiento": 0.4,
+   "ganancia_db": -4,
+   "t": 4.1,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1287.0,
+   "decaimiento": 0.3,
+   "ganancia_db": -19,
+   "t": 4.1,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 4.14,
+   "densidad": [
+    50,
+    80
+   ],
+   "freq_grano": [
+    900,
+    2500
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -19,
+   "dur": 0.25,
+   "q": 3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 430,
+   "decaimiento": 0.4,
+   "ganancia_db": -2,
+   "t": 5.3,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1419.0,
+   "decaimiento": 0.3,
+   "ganancia_db": -17,
+   "t": 5.3,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 5.34,
+   "densidad": [
+    50,
+    80
+   ],
+   "freq_grano": [
+    900,
+    2500
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -17,
+   "dur": 0.25,
+   "q": 3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 370,
+   "decaimiento": 0.4,
+   "ganancia_db": -5,
+   "t": 6.6,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1221.0,
+   "decaimiento": 0.3,
+   "ganancia_db": -20,
+   "t": 6.6,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 6.64,
+   "densidad": [
+    50,
+    80
+   ],
+   "freq_grano": [
+    900,
+    2500
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20,
+   "dur": 0.25,
+   "q": 3
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

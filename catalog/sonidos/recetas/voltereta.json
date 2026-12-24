@@ -1,0 +1,107 @@
+{
+ "id": "voltereta",
+ "categoria": "movimiento",
+ "descripcion": "Voltereta: roce de ropa y dos apoyos",
+ "duracion": 0.55,
+ "variantes": 4,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      1
+     ],
+     [
+      0.3,
+      0.5
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        400
+       ],
+       [
+        0.2,
+        [
+         1500,
+         1900
+        ]
+       ],
+       [
+        0.45,
+        500
+       ]
+      ]
+     },
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.09
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 300,
+     "q": 0.707
+    }
+   ],
+   "t": 0.12,
+   "dur": 0.12
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.09
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 280,
+     "q": 0.707
+    }
+   ],
+   "t": 0.36,
+   "dur": 0.12
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  }
+ ]
+}

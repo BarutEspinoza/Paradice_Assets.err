@@ -1,0 +1,111 @@
+{
+ "id": "paso_arena",
+ "categoria": "pasos",
+ "descripcion": "Paso sobre arena: siseo blando que se hunde",
+ "duracion": 0.28,
+ "variantes": 8,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.035,
+      1
+     ],
+     [
+      0.1,
+      0.45
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 500,
+     "q": 0.707
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": [
+      2600,
+      3400
+     ],
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.008,
+    "caida": 0.1
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 260,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    160,
+    240
+   ],
+   "freq_grano": [
+    1500,
+    4200
+   ],
+   "dur_grano_ms": [
+    3,
+    8
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "q": 1.5
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5200,
+   "q": 0.707
+  }
+ ]
+}

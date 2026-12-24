@@ -1,0 +1,223 @@
+{
+ "id": "ambiente_noche",
+ "categoria": "ambiente",
+ "descripcion": "Noche: grillos, aire quieto y un búho lejano (bucle)",
+ "duracion": 24,
+ "variantes": 1,
+ "pico_db": -18,
+ "canales": 2,
+ "loop": true,
+ "crossfade": 2,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 300,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.08,
+      "octavas": 0.6,
+      "azar": 0.8
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.136,
+     "prof": 0.3,
+     "azar": 0.8
+    }
+   ],
+   "pan": 0
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 3900,
+   "pan": -0.6,
+   "ganancia_db": -10,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 28,
+     "prof": 1.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.3,
+     "prof": 1.0,
+     "azar": 0.15
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 4350,
+   "pan": 0.55,
+   "ganancia_db": -13,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 28,
+     "prof": 1.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.7,
+     "prof": 1.0,
+     "azar": 0.15
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 3500,
+   "pan": 0.1,
+   "ganancia_db": -17,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 28,
+     "prof": 1.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.9,
+     "prof": 1.0,
+     "azar": 0.15
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 390,
+    "a": 355,
+    "t": 0.5
+   },
+   "t": 7,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      1
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "pan": -0.3
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 390,
+    "a": 355,
+    "t": 0.5
+   },
+   "t": 7.75,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      1
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "pan": -0.3
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 390,
+    "a": 355,
+    "t": 0.5
+   },
+   "t": 17.5,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      1
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "pan": -0.3
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "id": "comer",
+ "categoria": "vida",
+ "descripcion": "Comer: tres mordiscos suaves",
+ "duracion": 0.85,
+ "variantes": 4,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    220,
+    320
+   ],
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.09,
+      0.3
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "dur": 0.13,
+   "q": 2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.006,
+    "caida": 0.09
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 420,
+     "q": 0.707
+    }
+   ],
+   "t": 0,
+   "dur": 0.14
+  },
+  {
+   "tipo": "granos",
+   "t": 0.27,
+   "densidad": [
+    220,
+    320
+   ],
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.09,
+      0.3
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "dur": 0.13,
+   "q": 2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.006,
+    "caida": 0.09
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 420,
+     "q": 0.707
+    }
+   ],
+   "t": 0.27,
+   "dur": 0.14
+  },
+  {
+   "tipo": "granos",
+   "t": 0.55,
+   "densidad": [
+    220,
+    320
+   ],
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.09,
+      0.3
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "dur": 0.13,
+   "q": 2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.006,
+    "caida": 0.09
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 420,
+     "q": 0.707
+    }
+   ],
+   "t": 0.55,
+   "dur": 0.14
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  }
+ ],
+ "sonoridad_db": -21
+}

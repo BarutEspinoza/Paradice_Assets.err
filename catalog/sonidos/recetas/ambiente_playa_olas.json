@@ -1,0 +1,313 @@
+{
+ "id": "ambiente_playa_olas",
+ "categoria": "ambiente",
+ "descripcion": "Playa: olas que llegan y se retiran (bucle)",
+ "duracion": 30,
+ "variantes": 1,
+ "pico_db": -13,
+ "canales": 2,
+ "loop": true,
+ "crossfade": 3,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      2.66,
+      1
+     ],
+     [
+      3.8500000000000005,
+      0.5
+     ],
+     [
+      7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        400
+       ],
+       [
+        2.8000000000000003,
+        2800
+       ],
+       [
+        7,
+        500
+       ]
+      ]
+     },
+     "q": 0.707
+    }
+   ],
+   "t": 0.5,
+   "dur": 7,
+   "pan": -0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      2.47,
+      1
+     ],
+     [
+      3.575,
+      0.5
+     ],
+     [
+      6.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        400
+       ],
+       [
+        2.6,
+        2800
+       ],
+       [
+        6.5,
+        500
+       ]
+      ]
+     },
+     "q": 0.707
+    }
+   ],
+   "t": 6.2,
+   "dur": 6.5,
+   "pan": 0.45
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      2.85,
+      1
+     ],
+     [
+      4.125,
+      0.5
+     ],
+     [
+      7.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -1,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        400
+       ],
+       [
+        3.0,
+        2800
+       ],
+       [
+        7.5,
+        500
+       ]
+      ]
+     },
+     "q": 0.707
+    }
+   ],
+   "t": 12,
+   "dur": 7.5,
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      2.584,
+      1
+     ],
+     [
+      3.74,
+      0.5
+     ],
+     [
+      6.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        400
+       ],
+       [
+        2.72,
+        2800
+       ],
+       [
+        6.8,
+        500
+       ]
+      ]
+     },
+     "q": 0.707
+    }
+   ],
+   "t": 18.4,
+   "dur": 6.8,
+   "pan": -0.2
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      2.2800000000000002,
+      1
+     ],
+     [
+      3.3000000000000003,
+      0.5
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        400
+       ],
+       [
+        2.4000000000000004,
+        2800
+       ],
+       [
+        6,
+        500
+       ]
+      ]
+     },
+     "q": 0.707
+    }
+   ],
+   "t": 23.8,
+   "dur": 6,
+   "pan": 0.35
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 350,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.1,
+      "octavas": 0.5,
+      "azar": 0.8
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.17,
+     "prof": 0.3,
+     "azar": 0.8
+    }
+   ],
+   "pan": 0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  }
+ ]
+}

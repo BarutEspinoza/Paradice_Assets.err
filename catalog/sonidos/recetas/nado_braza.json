@@ -1,0 +1,139 @@
+{
+ "id": "nado_braza",
+ "categoria": "agua",
+ "descripcion": "Braza al nadar: empuje de agua y burbujas",
+ "duracion": 0.75,
+ "variantes": 5,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.35,
+      0.45
+     ],
+     [
+      0.62,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        500
+       ],
+       [
+        0.2,
+        [
+         1300,
+         1700
+        ]
+       ],
+       [
+        0.6,
+        450
+       ]
+      ]
+     },
+     "q": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 350,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    25,
+    45
+   ],
+   "freq_grano": [
+    300,
+    900
+   ],
+   "dur_grano_ms": [
+    12,
+    40
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "grano": "burbuja",
+   "inicio": false
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

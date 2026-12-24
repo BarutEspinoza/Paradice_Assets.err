@@ -1,0 +1,126 @@
+{
+ "id": "trepar",
+ "categoria": "movimiento",
+ "descripcion": "Trepar: manos en la piedra, ropa y apoyo",
+ "duracion": 0.75,
+ "variantes": 4,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.08
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ],
+   "t": 0,
+   "dur": 0.1
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    120,
+    180
+   ],
+   "freq_grano": [
+    900,
+    2800
+   ],
+   "dur_grano_ms": [
+    3,
+    8
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.1,
+      0.2
+     ],
+     [
+      0.15,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "dur": 0.16,
+   "q": 2
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 500,
+      "a": 1500,
+      "t": 0.3
+     },
+     "q": 1.0
+    }
+   ],
+   "t": 0.18,
+   "dur": 0.36
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.1
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 320,
+     "q": 0.707
+    }
+   ],
+   "t": 0.55,
+   "dur": 0.14
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5200,
+   "q": 0.707
+  }
+ ]
+}

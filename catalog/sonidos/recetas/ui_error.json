@@ -1,0 +1,77 @@
+{
+ "id": "ui_error",
+ "categoria": "interfaz",
+ "descripcion": "Faltan materiales: dos notas graves y amables que bajan",
+ "duracion": 0.45,
+ "variantes": 3,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "modal",
+   "modos": [
+    [
+     1,
+     1,
+     0.7
+    ],
+    [
+     3.93,
+     0.18,
+     0.18
+    ],
+    [
+     9.2,
+     0.04,
+     0.06
+    ]
+   ],
+   "freq": 233.08,
+   "t": 0,
+   "ganancia_db": 0,
+   "golpe_ms": 3,
+   "rugosidad": 0.05,
+   "brillo": 0.4
+  },
+  {
+   "tipo": "modal",
+   "modos": [
+    [
+     1,
+     1,
+     0.7
+    ],
+    [
+     3.93,
+     0.18,
+     0.18
+    ],
+    [
+     9.2,
+     0.04,
+     0.06
+    ]
+   ],
+   "freq": 185,
+   "t": 0.14,
+   "ganancia_db": -1,
+   "golpe_ms": 3,
+   "rugosidad": 0.05,
+   "brillo": 0.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ],
+ "sonoridad_db": -22
+}

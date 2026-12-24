@@ -1,0 +1,85 @@
+{
+ "id": "arbusto_recoger",
+ "categoria": "objetos",
+ "descripcion": "Rebuscar en un arbusto o hierbas: hojas que rozan",
+ "duracion": 0.4,
+ "variantes": 5,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    180,
+    260
+   ],
+   "freq_grano": [
+    1200,
+    3800
+   ],
+   "dur_grano_ms": [
+    4,
+    14
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.18,
+      0.5
+     ],
+     [
+      0.34,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "q": 2
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1600,
+     "q": 0.8
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  }
+ ]
+}

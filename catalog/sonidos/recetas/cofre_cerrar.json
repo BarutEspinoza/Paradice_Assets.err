@@ -1,0 +1,106 @@
+{
+ "id": "cofre_cerrar",
+ "categoria": "objetos",
+ "descripcion": "Cerrar cofre: tapa que cae y herraje",
+ "duracion": 0.45,
+ "variantes": 4,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     200,
+     215
+    ],
+    "a": [
+     140,
+     150
+    ],
+    "t": 0.18
+   },
+   "t": 0,
+   "dur": 0.18,
+   "ganancia_db": -11,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.054,
+      1
+     ],
+     [
+      0.126,
+      0.7
+     ],
+     [
+      0.18,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 31,
+     "prof": 0.85,
+     "azar": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 850,
+     "q": 3.5
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    130,
+    150
+   ],
+   "decaimiento": 0.5,
+   "ganancia_db": 0,
+   "t": 0.17,
+   "brillo": 0.45,
+   "golpe_ms": 5,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    900
+   ],
+   "decaimiento": 0.1,
+   "ganancia_db": -17,
+   "t": 0.2,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

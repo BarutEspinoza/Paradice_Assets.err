@@ -1,0 +1,92 @@
+{
+ "id": "horno_loop",
+ "categoria": "estaciones",
+ "descripcion": "Horno encendido: rugido grave y alguna chispa (bucle)",
+ "duracion": 8,
+ "variantes": 1,
+ "pico_db": -12,
+ "loop": true,
+ "crossfade": 1.5,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 240,
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 3.1,
+     "prof": 0.25,
+     "azar": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -13,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 600,
+     "q": 0.7
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.3,
+     "prof": 0.4,
+     "azar": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": 5,
+   "freq_grano": [
+    1200,
+    4200
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -10,
+   "q": 4,
+   "inicio": false
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  }
+ ]
+}

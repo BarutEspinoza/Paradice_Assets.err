@@ -1,0 +1,110 @@
+{
+ "id": "hambre_aviso",
+ "categoria": "vida",
+ "descripcion": "Tripas: gruñido bajo que avisa del hambre",
+ "duracion": 0.9,
+ "variantes": 3,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "fm",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      95
+     ],
+     [
+      0.2,
+      [
+       130,
+       150
+      ]
+     ],
+     [
+      0.4,
+      85
+     ],
+     [
+      0.6,
+      120
+     ],
+     [
+      0.8,
+      75
+     ]
+    ]
+   },
+   "ratio": 0.5,
+   "indice": 1.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.3,
+      0.25
+     ],
+     [
+      0.45,
+      0.9
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 520,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 17,
+     "prof": 0.5,
+     "azar": 0.5
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 220,
+     "q": 2
+    }
+   ]
+  }
+ ],
+ "sonoridad_db": -21
+}

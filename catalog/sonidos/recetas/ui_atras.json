@@ -1,0 +1,93 @@
+{
+ "id": "ui_atras",
+ "categoria": "interfaz",
+ "descripcion": "Cerrar menú: dos notas de marimba que bajan",
+ "duracion": 0.4,
+ "variantes": 3,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "modal",
+   "modos": [
+    [
+     1,
+     1,
+     0.7
+    ],
+    [
+     3.93,
+     0.18,
+     0.18
+    ],
+    [
+     9.2,
+     0.04,
+     0.06
+    ]
+   ],
+   "freq": 659.25,
+   "t": 0,
+   "ganancia_db": 0,
+   "golpe_ms": 3,
+   "rugosidad": 0.05,
+   "brillo": 0.4
+  },
+  {
+   "tipo": "modal",
+   "modos": [
+    [
+     1,
+     1,
+     0.7
+    ],
+    [
+     3.93,
+     0.18,
+     0.18
+    ],
+    [
+     9.2,
+     0.04,
+     0.06
+    ]
+   ],
+   "freq": 493.88,
+   "t": 0.08,
+   "ganancia_db": -2,
+   "golpe_ms": 3,
+   "rugosidad": 0.05,
+   "brillo": 0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "caida": 0.09
+   },
+   "ganancia_db": -20,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

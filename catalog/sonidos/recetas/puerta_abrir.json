@@ -1,0 +1,110 @@
+{
+ "id": "puerta_abrir",
+ "categoria": "construccion",
+ "descripcion": "Puerta que se abre: pestillo y bisagra suave",
+ "duracion": 0.65,
+ "variantes": 4,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    700,
+    780
+   ],
+   "decaimiento": 0.12,
+   "ganancia_db": -4,
+   "t": 0,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     150,
+     170
+    ],
+    "a": [
+     250,
+     280
+    ],
+    "t": 0.45
+   },
+   "t": 0.06,
+   "dur": 0.45,
+   "ganancia_db": -5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.315,
+      0.7
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 31,
+     "prof": 0.85,
+     "azar": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 850,
+     "q": 3.5
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.01,
+    "caida": 0.12
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 300,
+     "q": 0.707
+    }
+   ],
+   "t": 0.05,
+   "dur": 0.2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

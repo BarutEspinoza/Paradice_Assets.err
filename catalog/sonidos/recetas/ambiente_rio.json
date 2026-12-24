@@ -1,0 +1,131 @@
+{
+ "id": "ambiente_rio",
+ "categoria": "ambiente",
+ "descripcion": "Río o lago: agua que corre y borbotea (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "pico_db": -13,
+ "canales": 2,
+ "loop": true,
+ "crossfade": 2,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 0.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.3,
+     "prof": 0.2,
+     "azar": 0.9
+    }
+   ],
+   "pan": -0.3
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -13,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 0.7
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 3.7,
+     "prof": 0.3,
+     "azar": 0.9
+    }
+   ],
+   "pan": 0.3
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    28,
+    36
+   ],
+   "freq_grano": [
+    280,
+    1100
+   ],
+   "dur_grano_ms": [
+    14,
+    45
+   ],
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -7,
+   "grano": "burbuja",
+   "inicio": false,
+   "pan": -0.2
+  },
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    16,
+    24
+   ],
+   "freq_grano": [
+    500,
+    1700
+   ],
+   "dur_grano_ms": [
+    8,
+    30
+   ],
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -10,
+   "grano": "burbuja",
+   "inicio": false,
+   "pan": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

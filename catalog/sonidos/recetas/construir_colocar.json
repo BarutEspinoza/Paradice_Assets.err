@@ -1,0 +1,71 @@
+{
+ "id": "construir_colocar",
+ "categoria": "construccion",
+ "descripcion": "Colocar un bloque o mueble: madera que encaja",
+ "duracion": 0.35,
+ "variantes": 5,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    240,
+    290
+   ],
+   "decaimiento": 0.55,
+   "ganancia_db": 0,
+   "t": 0,
+   "brillo": 0.45,
+   "golpe_ms": 3,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.003,
+    "caida": 0.08
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 420,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    380,
+    440
+   ],
+   "decaimiento": 0.3,
+   "ganancia_db": -10,
+   "t": 0.075,
+   "brillo": 0.45,
+   "golpe_ms": 2,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.09,
+   "amortiguacion": 0.55
+  }
+ ]
+}

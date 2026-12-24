@@ -1,0 +1,180 @@
+{
+ "id": "arbol_cae",
+ "categoria": "golpes",
+ "descripcion": "El árbol cede: crujido, caída de ramas y golpe en el suelo",
+ "duracion": 2.2,
+ "variantes": 3,
+ "pico_db": -4,
+ "capas": [
+  {
+   "tipo": "granos",
+   "t": 0,
+   "densidad": [
+    18,
+    35
+   ],
+   "freq_grano": [
+    180,
+    900
+   ],
+   "dur_grano_ms": [
+    10,
+    35
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.4,
+      1
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "dur": 0.75,
+   "grano": "ruido",
+   "q": 6,
+   "inicio": true
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    140
+   ],
+   "decaimiento": 0.9,
+   "ganancia_db": -8,
+   "t": 0.05,
+   "brillo": 0.45,
+   "golpe_ms": 12,
+   "rugosidad": 0.6,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      1
+     ],
+     [
+      0.85,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 700,
+      "a": 2400,
+      "t": 0.8
+     },
+     "q": 0.7
+    }
+   ],
+   "t": 0.35,
+   "dur": 0.85
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.006,
+    "caida": 0.6
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 280,
+     "q": 0.707
+    }
+   ],
+   "t": 1.15,
+   "dur": 0.8
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    80,
+    95
+   ],
+   "decaimiento": 0.8,
+   "ganancia_db": -3,
+   "t": 1.15,
+   "brillo": 0.45,
+   "golpe_ms": 8,
+   "rugosidad": 0.25,
+   "dispersion": 0.01
+  },
+  {
+   "tipo": "granos",
+   "t": 1.18,
+   "densidad": [
+    200,
+    320
+   ],
+   "freq_grano": [
+    1200,
+    4200
+   ],
+   "dur_grano_ms": [
+    3,
+    10
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.25,
+      0.35
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "dur": 0.8,
+   "q": 2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

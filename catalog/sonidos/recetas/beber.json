@@ -1,0 +1,184 @@
+{
+ "id": "beber",
+ "categoria": "vida",
+ "descripcion": "Beber: tres tragos redondos",
+ "duracion": 0.9,
+ "variantes": 4,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     230,
+     270
+    ],
+    "a": [
+     480,
+     560
+    ],
+    "t": 0.07
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.11,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "t": 0,
+   "dur": 0.14
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "caida": 0.08
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 1.5
+    }
+   ],
+   "t": 0,
+   "dur": 0.1
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     230,
+     270
+    ],
+    "a": [
+     480,
+     560
+    ],
+    "t": 0.07
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.11,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -1.5,
+   "t": 0.3,
+   "dur": 0.14
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "caida": 0.08
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 1.5
+    }
+   ],
+   "t": 0.3,
+   "dur": 0.1
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     230,
+     270
+    ],
+    "a": [
+     480,
+     560
+    ],
+    "t": 0.07
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.11,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3.0,
+   "t": 0.6,
+   "dur": 0.14
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.01,
+    "caida": 0.08
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 1.5
+    }
+   ],
+   "t": 0.6,
+   "dur": 0.1
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.1,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ],
+ "sonoridad_db": -21
+}
