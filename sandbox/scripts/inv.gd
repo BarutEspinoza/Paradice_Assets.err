@@ -125,7 +125,7 @@ static func auto_bag(inv: Dictionary) -> void:
 	var bags: Dictionary = Economy.data["inventario"]["mochilas"]
 	for i in inv["s"].size():
 		var sl: Variant = inv["s"][i]
-		if sl != null and bags.has(sl["id"]) and int(bags[sl["id"]]) > int(bags.get(inv["bag"], 0)):
+		if sl != null and not inv.get("nobag", false) and bags.has(sl["id"]) and int(bags[sl["id"]]) > int(bags.get(inv["bag"], 0)):
 			var old: String = inv["bag"]
 			inv["bag"] = sl["id"]
 			inv["s"][i] = null if old == "" else {"id": old, "n": 1}

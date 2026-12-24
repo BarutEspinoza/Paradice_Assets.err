@@ -73,8 +73,18 @@ func _ready() -> void:
 	cam.current = render_enabled
 	var layer := CanvasLayer.new()
 	add_child(layer)
+	UIKit.ensure_actions()
+	Settings.ensure_buses()
+	if render_enabled:
+		Settings.load_file()
+		Settings.apply_audio()
+		if show_menu:
+			Settings.apply_video()
 	hud = HUD.new()
 	layer.add_child(hud)
+	hud.menu.setup(self)
+	hud.pause_box.main = self
+	hud.minimap.main = self
 	layer.visible = render_enabled
 	ui = EcoUI.new()
 	hud.game.add_child(ui)
@@ -83,21 +93,16 @@ func _ready() -> void:
 	hud.debug_pressed.connect(func(): _set_pause(false); ui.toggle_debug())
 	hud.log_toggled.connect(func():
 		ui.set_log(not ui.log_on)
-		hud.log_btn.text = "Modo prueba de economía: " + ("SÍ" if ui.log_on else "NO")
+		hud.pause_box.set_log_text(ui.log_on)
 		if ui.log_on:
 			world.message.emit("Los tiempos de los hitos se guardan en %s" % ProjectSettings.globalize_path(EcoUI.log_path)))
 	build = BuildingMode.new()
 	add_child(build)
 	build.setup(self)
-	hud.solo_pressed.connect(_menu_solo)
-	hud.host_pressed.connect(_menu_host)
-	hud.join_pressed.connect(_menu_join)
 	hud.exit_pressed.connect(back_to_menu)
 	hud.resume_pressed.connect(_set_pause.bind(false))
 	hud.save_pressed.connect(save_game)
-	hud.continue_pressed.connect(_menu_continue)
 	hud.export_pressed.connect(_export)
-	hud.import_pressed.connect(_open_import)
 	hud.quit_pressed.connect(quit_game)
 	world.inventory_changed.connect(_on_inventory)
 	hud.equip_cycle.connect(_cycle_equip)
@@ -107,7 +112,6 @@ func _ready() -> void:
 	world.init_received.connect(_on_init)
 	if show_menu:
 		SaveStore.import_legacy()
-		hud.refresh_worlds()
 	hud.show_menu(show_menu)
 	if not render_enabled:
 		hud.visible = false
@@ -168,31 +172,75 @@ func _setup_input() -> void:
 			InputMap.action_set_deadzone(a, 0.4)
 
 func _apply_cmdline() -> void:
-	var args := OS.get_cmdline_user_args()
 	var opts := {}
-	for a in args:
+	for a in OS.get_cmdline_user_args():
 		var kv: PackedStringArray = a.trim_prefix("--").split("=", true, 1)
 		opts[kv[0]] = kv[1] if kv.size() > 1 else "1"
-	if opts.has("nombre"):
-		hud.name_edit.text = opts["nombre"]
-	if opts.has("semilla"):
-		hud.seed_edit.text = opts["semilla"]
-	if opts.has("ip"):
-		hud.ip_edit.text = opts["ip"]
 	if opts.has("radio"):
 		_cli_radius = float(opts["radio"])
+	var nm: String = opts.get("nombre", "Viajero")
+	var sd := seed_from_text(opts.get("semilla", str(randi() % 1000000)))
+	var r := _cli_radius if _cli_radius > 0 else 62500.0
 	if opts.has("solo"):
-		_menu_solo.call_deferred()
+		start_solo.call_deferred(sd, r, nm, Color.WHITE, opts.get("mundo", SaveStore.LEGACY_WORLD))
 	elif opts.has("anfitrion"):
-		_menu_host.call_deferred()
+		host_game.call_deferred(PORT, sd, r, nm, Color.WHITE, opts.get("mundo", SaveStore.LEGACY_WORLD))
 	elif opts.has("unirse"):
-		_menu_join.call_deferred()
+		join_game.call_deferred(opts.get("ip", "127.0.0.1"), PORT, nm, Color.WHITE)
 	if opts.has("tp"):
 		var xz: PackedStringArray = opts["tp"].split(",")
 		_cli_tp = Vector2(float(xz[0]), float(xz[1]))
 
 var _cli_radius := -1.0
 var _cli_tp := Vector2(INF, INF)
+var profile: Dictionary = {}       # personaje en uso ({} = partida sin personaje: pruebas y línea de órdenes)
+var _saved_at := 0                 # ms del último guardado
+var _play_from := 0                # ms desde que corre el tiempo jugado sin apuntar
+
+## Entra en un mundo con un personaje guardado (desde el menú).
+func play(p: Dictionary, wname: String, p_seed: int, p_radius: float, multi: bool = false) -> void:
+	profile = p
+	var color := Color.html(p.get("color", "ffffff"))
+	var pname: String = p.get("name", "Viajero")
+	if multi:
+		host_game(PORT, p_seed, p_radius, pname, color, wname)
+	else:
+		start_solo(p_seed, p_radius, pname, color, wname)
+
+func join(p: Dictionary, ip: String) -> void:
+	profile = p
+	join_game(ip, PORT, p.get("name", "Viajero"), Color.html(p.get("color", "ffffff")))
+
+## Abre la partida en curso a otros jugadores (menú de pausa).
+func open_to_lan() -> void:
+	if is_host or world_name == "":
+		return
+	save_game()
+	var wname := world_name
+	_set_pause(false)
+	playing = false
+	_clear_players()
+	world.started = false
+	world._clear()
+	if host_game(PORT, 0, world.radius, my_name, my_color, wname) != OK:
+		start_solo(0, world.radius, my_name, my_color, wname)
+	world.message.emit("Partida abierta en el puerto %d." % PORT if is_host else "No se pudo abrir el puerto.")
+
+func save_age() -> float:
+	return (Time.get_ticks_msec() - _saved_at) / 1000.0
+
+## Lo que el personaje se lleva a otros mundos.
+func _save_profile() -> void:
+	if profile.is_empty() or not playing or local_player == null or not world.my_inv.has("s"):
+		return
+	var inv: Dictionary = world._player_data(multiplayer.get_unique_id())["inv"] if multiplayer.is_server() else world.my_inv.duplicate(true)
+	profile["inv"] = inv
+	profile["loadout"] = local_player.loadout
+	var now := Time.get_ticks_msec()
+	profile["playtime"] = float(profile.get("playtime", 0.0)) + (now - _play_from) / 1000.0
+	_play_from = now
+	profile["last"] = int(Time.get_unix_time_from_system())
+	Profiles.save(profile)
 
 # ------------------------------------------------------------------ inicio de partidas
 static func seed_from_text(t: String) -> int:
@@ -200,30 +248,6 @@ static func seed_from_text(t: String) -> int:
 	if t.is_valid_int():
 		return int(t)
 	return t.hash() & 0x7fffffff
-
-func _read_menu() -> void:
-	my_name = hud.name_edit.text.strip_edges()
-	if my_name == "":
-		my_name = "Viajero"
-	my_color = HUD.COLORS[hud.color_opt.get_item_text(hud.color_opt.selected)]
-
-func _menu_solo() -> void:
-	_read_menu()
-	start_solo(seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, SaveStore.safe_name(hud.world_edit.text))
-
-func _menu_host() -> void:
-	_read_menu()
-	host_game(PORT, seed_from_text(hud.seed_edit.text), _cli_radius if _cli_radius > 0 else 62500.0, my_name, my_color, SaveStore.safe_name(hud.world_edit.text))
-
-func _menu_join() -> void:
-	_read_menu()
-	join_game(hud.ip_edit.text.strip_edges(), PORT, my_name, my_color)
-
-func _menu_continue() -> void:
-	var list := SaveStore.list_worlds()
-	if not list.is_empty():
-		hud.world_edit.text = list[0]["name"]
-		_menu_solo()
 
 ## Si el mundo ya existe se carga; si no, se crea con la semilla dada.
 func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, data: Dictionary) -> void:
@@ -235,7 +259,8 @@ func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, dat
 	my_name = pname
 	my_color = color
 	world.local_id = multiplayer.get_unique_id()
-	world.srv_join(pname, "#" + color.to_html(false))
+	_saved_at = Time.get_ticks_msec()
+	world.srv_join(pname, "#" + color.to_html(false), profile)
 
 ## false = el mundo existe pero no se puede leer: no se arranca para no pisarlo.
 func _load_data(wname: String, out: Dictionary) -> bool:
@@ -295,6 +320,7 @@ func _stop_net() -> void:
 
 func back_to_menu(reason: String = "") -> void:
 	_autosave()
+	_save_profile()
 	build.set_active(false)
 	playing = false
 	world_name = ""
@@ -306,7 +332,7 @@ func back_to_menu(reason: String = "") -> void:
 	cancel_place()
 	ui.close_all()
 	_had_tools = {}
-	hud.refresh_worlds()
+	profile = {}
 	hud.show_menu(true)
 	hud.set_status(reason)
 
@@ -317,10 +343,11 @@ func _clear_players() -> void:
 
 func _on_connected() -> void:
 	world.local_id = multiplayer.get_unique_id()
-	world.ask("srv_join", [my_name, "#" + my_color.to_html(false)])
+	world.ask("srv_join", [my_name, "#" + my_color.to_html(false), profile])
 
 func _on_init() -> void:
 	playing = true
+	_play_from = Time.get_ticks_msec()
 	hud.show_menu(false)
 
 func _on_join_done(id: int) -> void:
@@ -328,8 +355,12 @@ func _on_join_done(id: int) -> void:
 		return
 	var n := players.get_child_count()
 	var st := world.saved_player(world.names[id], id)
+	var p_load: String = st.get("loadout", "")
+	if id == 1 and not profile.is_empty():
+		p_load = profile.get("loadout", p_load)
 	spawner.spawn({"id": id, "name": world.names[id], "tint": world.colors[id], "x": st.get("x", 0.5 + (n % 4) * 1.6),
-		"z": st.get("z", 3.0), "hp": st.get("hp", 100.0), "stamina": st.get("stamina", 100.0), "loadout": st.get("loadout", "")})
+		"z": st.get("z", 3.0), "hp": st.get("hp", 100.0), "stamina": st.get("stamina", 100.0), "loadout": p_load,
+		"char": world.chars.get(id, "")})
 	if id == 1:
 		_on_init()
 		_autosave()
@@ -437,11 +468,18 @@ func _begin_place(type: String) -> void:
 	ghost = SpriteActor.new()
 	add_child(ghost)
 	ghost.setup(pack.sprites[def["sprite"]], pack.px_per_m, Color(1, 1, 1, 0.6))
+	_footprint = Footprint.new()
+	add_child(_footprint)
 	hud.push_message("Colocando %s: %s colocar, %s cancelar" % [def["label"], InputHints.pick("clic izquierdo o F", "X"),
 		InputHints.pick("Esc / clic derecho", "B")])
 
+var _footprint: Footprint
+
 func cancel_place() -> void:
 	placing = ""
+	if _footprint != null:
+		_footprint.queue_free()
+		_footprint = null
 	if ghost != null:
 		ghost.queue_free()
 		ghost = null
@@ -451,8 +489,12 @@ func _update_ghost(dt: float) -> void:
 		return
 	var mp := get_viewport().get_mouse_position()
 	var hit := world.pick_ground(cam.project_ray_origin(mp), cam.project_ray_normal(mp), local_player.py)
+	if InputHints.gamepad:      # con mando, la casilla de delante
+		var f := dig_tile()
+		hit = [f.x + 0.5, f.y + 0.5]
 	if hit.is_empty():
 		ghost.visible = false
+		_footprint.visible = false
 		return
 	ghost.visible = true
 	ghost_tile = Vector2i(floori(hit[0]), floori(hit[1]))
@@ -465,7 +507,9 @@ func _update_ghost(dt: float) -> void:
 	ghost.position = Vector3(ghost_tile.x + 0.5 - world.origin_x, float(lv), ghost_tile.y + 0.5 - world.origin_z)
 	ghost.spr.modulate = Color(0.6, 1, 0.6, 0.65) if ghost_ok else Color(1, 0.4, 0.4, 0.65)
 	ghost.update(dt, cam_yaw)
-	hud.info_lbl.text = "" if ghost_ok else why
+	_footprint.visible = true
+	_footprint.show_at(ghost.position, World.BUILD[placing]["label"], ghost_ok)
+	hud.info_lbl.text = "%s colocar · %s cancelar" % [InputHints.tag("F", "X"), InputHints.tag("Esc", "B")] if ghost_ok else why
 
 # ------------------------------------------------------------------ entrada
 func _input(ev: InputEvent) -> void:
@@ -474,8 +518,18 @@ func _input(ev: InputEvent) -> void:
 func _unhandled_input(ev: InputEvent) -> void:
 	if not playing:
 		return
-	# con el menu de pausa abierto solo responden pausa, cancelar y los botones de la interfaz
-	if hud.pause_box.visible and not (ev.is_action_pressed("pausa") or ev.is_action_pressed("cancelar")):
+	# pausa: pausa/cancelar cierran el submenú o la pausa; el resto lo atiende la interfaz
+	if hud.pause_box.visible:
+		if (ev.is_action_pressed("pausa") or ev.is_action_pressed("cancelar")) and not hud.pause_box.back():
+			local_player.b_blocked = true
+			_set_pause(false)
+		return
+	if ui.any_open() or hud.equip_panel.visible:
+		_panel_input(ev)
+		return
+	if hud.help_lbl.visible and ev.is_action_pressed("cancelar"):
+		local_player.b_blocked = true
+		hud.help_lbl.visible = false
 		return
 	if ev is InputEventJoypadButton and ev.is_action_pressed("correr") and local_player != null:
 		local_player.sprint_lock = not local_player.sprint_lock
@@ -500,8 +554,6 @@ func _unhandled_input(ev: InputEvent) -> void:
 		rotate_camera(-1)
 	elif ev.is_action_pressed("rot_der"):
 		rotate_camera(1)
-	elif ev is InputEventJoypadButton and (hud.equip_panel.visible or ui.any_open()) and (ev.is_action_pressed("zoom_mas") or ev.is_action_pressed("zoom_menos") or ev.is_action_pressed("ayuda") or ev.is_action_pressed("mejorar")):
-		return   # el D-pad navega el panel
 	elif ev.is_action_pressed("zoom_mas"):
 		_zoom(1)
 	elif ev.is_action_pressed("zoom_menos"):
@@ -509,15 +561,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("pausa"):
 		_set_pause(not hud.pause_box.visible)
 	elif ev.is_action_pressed("cancelar"):
-		var open := hud.equip_panel.visible or ui.any_open()
-		if local_player != null and (placing != "" or hud.pause_box.visible or open):
+		if local_player != null and placing != "":
 			local_player.b_blocked = true
-		if open:
-			ui.close_all()
-		elif placing != "":
+		if placing != "":
 			cancel_place()
-		elif hud.pause_box.visible:
-			_set_pause(false)
 		elif ev is InputEventKey:      # B del mando no abre la pausa (es agacharse); Start sí
 			_set_pause(true)
 	elif ev.is_action_pressed("inventario"):
@@ -554,12 +601,43 @@ func _unhandled_input(ev: InputEvent) -> void:
 		else:
 			_act_nearest()
 
-func toggle_craft() -> void:
-	if hud.craft_panel.visible:
+## Entrada con un panel abierto: primero el panel; luego las teclas que abren o cierran paneles.
+func _panel_input(ev: InputEvent) -> void:
+	if ui.handle(ev):
+		return
+	# Y del mando: construcción (mantener) o fabricar (pulsar), como sin panel
+	if ev is InputEventJoypadButton and ev.button_index == JOY_BUTTON_Y and build.handle(ev):
+		return
+	if ev.is_action_pressed("cancelar") or ev.is_action_pressed("pausa"):
+		if local_player != null:
+			local_player.b_blocked = true
 		ui.close_all()
+	elif ev.is_action_pressed("inventario"):
+		ui.toggle_inventory()
+	elif ev.is_action_pressed("equipo"):
+		toggle_equipment()
+	elif ev.is_action_pressed("panel"):
+		toggle_craft()
+	elif ev.is_action_pressed("depurar"):
+		ui.toggle_debug()
 	else:
-		ui.open_craft()
-	hud.focus_default()
+		for i in Inv.HOTBAR:
+			if ev.is_action_pressed("hot_%d" % (i + 1)):
+				select_hot(i)
+
+## C / Y: cierra lo abierto; si no, la interfaz de lo que haya al lado (cofre, edificio, estación) o fabricar a mano.
+func toggle_craft() -> void:
+	if ui.any_open():
+		ui.close_all()
+		return
+	var near := _nearest_bld()
+	var type: String = "" if near.is_empty() or near["dist"] > 2.5 else world.get_bld(near["tile"])["type"]
+	if type == "cofre":
+		ui.open_chest(near["tile"])
+	elif type != "" and World.BUILD[type].has("prod"):
+		ui.open_building(near["tile"])
+	else:
+		ui.open_craft(type)
 
 ## Mejorar un edificio de producción; una estación se desmonta pulsando dos veces.
 func _upgrade(t: Vector2i) -> void:
@@ -587,13 +665,14 @@ func _zoom(d: int) -> void:
 	zoom = clampi(zoom + d, 1, 3 if pack.px_per_m >= 32.0 else 5)
 
 func _set_pause(on: bool) -> void:
-	hud.pause_box.visible = on
 	if on:
 		ui.close_all()
+		hud.help_lbl.visible = false
+		hud.pause_box.open()
+	else:
+		hud.pause_box.visible = false
 	if local_player != null:
 		local_player.input_enabled = not on
-	if on:
-		hud.focus_default()
 
 ## Gira la camara +-45 grados con una interpolacion corta. Los pasos de 90 dan el encuadre 3/4; los de 45, el isometrico.
 func rotate_camera(dir: int) -> void:
@@ -644,11 +723,13 @@ func _act(e: Dictionary) -> void:
 	if e["type"] == "bld":
 		var type: String = world.get_bld(e["tile"]).get("type", "")
 		var def: Dictionary = World.BUILD.get(type, {})
-		if not def.has("prod") and type != "cofre":
-			if not ui.recipes_of(type).is_empty():
-				ui.open_craft(type)
-				hud.focus_default()
-			return
+		if type == "cofre":
+			ui.open_chest(e["tile"])
+		elif def.has("prod"):
+			ui.open_building(e["tile"])
+		elif not ui.recipes_of(type).is_empty():
+			ui.open_craft(type)
+		return
 	else:
 		# la herramienta adecuada que se lleve se ve en la mano
 		var need: String = World.HARV.get(e["kind"], {}).get("tool", "")
@@ -736,7 +817,11 @@ func _can_save() -> bool:
 	return playing and world.started and world_name != "" and multiplayer.has_multiplayer_peer() and multiplayer.is_server()
 
 func _write_save() -> bool:
-	return SaveStore.save(world_name, world.save_dict())
+	_save_profile()
+	var ok := SaveStore.save(world_name, world.save_dict())
+	if ok:
+		_saved_at = Time.get_ticks_msec()
+	return ok
 
 func save_game() -> void:
 	if not multiplayer.is_server():
@@ -757,55 +842,32 @@ func _autosave() -> void:
 
 func quit_game() -> void:
 	_autosave()
+	_save_profile()
 	get_tree().quit()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and world != null:
 		_autosave()
+		_save_profile()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and Settings.data["audio"]["silenciar_sin_foco"]:
+		AudioServer.set_bus_mute(0, true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN and world != null:
+		AudioServer.set_bus_mute(0, int(Settings.data["audio"]["general"]) <= 0)
 
-## Exporta el mundo en curso (o el elegido en el menú) a un archivo .paradice.
+## Exporta el mundo en curso a un archivo .paradice (desde el menú se exporta en la pantalla de mundos).
 func _export() -> void:
-	var name := world_name
-	if playing:
-		if not _can_save() or not _write_save():
-			world.message.emit("Solo el anfitrión puede exportar el mundo.")
-			return
-	else:
-		name = SaveStore.safe_name(hud.world_edit.text)
-	var path := SaveStore.export_world(name)
+	if not _can_save() or not _write_save():
+		world.message.emit("Solo el anfitrión puede exportar el mundo.")
+		return
+	var path := SaveStore.export_world(world_name)
 	var text := "No hay un mundo guardado que exportar."
 	if path != "":
 		text = "Mundo exportado a: %s" % ProjectSettings.globalize_path(path)
 	print(text)
-	_tell(text)
-
-func _tell(text: String) -> void:
-	if playing:
-		world.message.emit(text)
-	else:
-		hud.set_status(text)
-
-func _open_import() -> void:
-	if _dialog == null:
-		_dialog = FileDialog.new()
-		_dialog.access = FileDialog.ACCESS_FILESYSTEM
-		_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
-		_dialog.use_native_dialog = true
-		_dialog.title = "Importar mundo"
-		_dialog.filters = PackedStringArray(["*.paradice, *.zip ; Mundos"])
-		_dialog.file_selected.connect(import_file)
-		add_child(_dialog)
-	_dialog.current_dir = SaveStore.export_dir()
-	_dialog.popup_centered(Vector2i(800, 500))
+	world.message.emit(text)
 
 func import_file(path: String) -> void:
-	var name := SaveStore.import_world(path)
-	if name == "":
-		_tell("Ese archivo no es un mundo válido.")
-		return
-	hud.refresh_worlds()
-	hud.world_edit.text = name
-	_tell("Mundo importado como «%s»." % name)
+	hud.menu.import_file(path)
 
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
@@ -825,7 +887,12 @@ func _process(delta: float) -> void:
 	_update_ghost(delta)
 	build.update(delta)
 	world.building.update_view(delta, local_player.px, local_player.pz, local_player.py, cam_yaw)
-	if Input.is_action_just_pressed("atacar") and placing == "" and not hud.pause_box.visible:
+	# con un panel abierto el personaje no se mueve (la cruceta y el stick navegan el panel)
+	var blocked := hud.pause_box.visible or ui.any_open()
+	if blocked != _blocked:
+		_blocked = blocked
+		local_player.input_enabled = not blocked
+	if Input.is_action_just_pressed("atacar") and placing == "" and not blocked:
 		local_player.request_attack()
 	hud.name_lbl.text = "%s%s" % [my_name, "  (anfitrión)" if is_host else ""]
 	hud.hp_bar.value = local_player.hp
@@ -841,7 +908,7 @@ func _process(delta: float) -> void:
 	if hud.game.visible:
 		_hud_info(delta)
 	# mantener el boton de accion pulsado repite el golpe
-	if not hud.pause_box.visible and not build.active and (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
+	if not blocked and not build.active and (Input.is_action_pressed("accion") or (Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and placing == "" and not _over_ui())):
 		_auto_t += delta
 		if _auto_t > 0.35:
 			_auto_t = 0.0
@@ -858,13 +925,12 @@ func _process(delta: float) -> void:
 	if _cli_radius > 0.0 and absf(world.radius - _cli_radius) > 1.0 and multiplayer.is_server():
 		world.ask("srv_set_radius", [_cli_radius])
 
+var _blocked := false
+
 func _over_ui() -> bool:
-	var mp := get_viewport().get_mouse_position()
-	return (hud.craft_panel.visible and hud.craft_panel.get_global_rect().has_point(mp)) \
-		or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
-		or (ui.inv_panel.visible and ui.inv_panel.get_global_rect().has_point(mp)) \
-		or (ui.debug_panel.visible and ui.debug_panel.get_global_rect().has_point(mp)) \
-		or (ui.hotbar.visible and ui.hotbar.get_global_rect().has_point(mp))
+	var mp := hud.get_global_mouse_position()
+	return ui.any_open() or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
+		or (ui.hotbar.visible and Rect2(ui.hotbar.global_position, Vector2(184, 56)).has_point(mp))
 
 func _update_camera(delta: float) -> void:
 	var lp := local_player
@@ -889,7 +955,7 @@ func _hud_info(delta: float) -> void:
 	var d := sqrt(lp.px * lp.px + lp.pz * lp.pz)
 	hud.dbg_lbl.text = "FPS %d · pos %.0f, %.0f · alt %.1f m\nchunks %d · radio %d m · borde a %d m" % [
 		Engine.get_frames_per_second(), lp.px, lp.pz, lp.py, world.chunks.size(), int(world.radius), int(world.radius - d)]
-	hud.dbg_lbl.visible = not build.active
+	hud.dbg_lbl.visible = hud.help_lbl.visible and not build.active
 	if build.active:
 		hud.info_lbl.text = ""
 		return
@@ -902,7 +968,7 @@ func _hud_info(delta: float) -> void:
 		var e: Dictionary = near[0]
 		if e["type"] == "prop":
 			var h: Dictionary = World.HARV[e["kind"]]
-			info = "%s recoger %s" % [InputHints.tag("Clic / F", "X"), h["label"]]
+			info = "%s %s Recoger %s" % [InputHints.tag("Clic", "RT"), InputHints.tag("F", "X"), h["label"]] if not InputHints.gamepad else "%s Recoger %s" % [InputHints.tag("F", "X"), h["label"]]
 			if e["kind"] == "ore" and ToolTiers.damage(world.my_inv, "ore") == 0:
 				info += " (necesitas pico de piedra)"
 		else:
@@ -913,12 +979,12 @@ func _hud_info(delta: float) -> void:
 				var stock := int(b["stock"])
 				var cap := Eco.capacity_of(b)
 				var cost := world.upgrade_cost(b)
-				info += " · nivel %d · almacén %d/%d%s\n%s recoger · %s mejorar (%s)" % [b["level"], stock, cap, "  ¡LLENO!" if stock >= cap else "",
-					InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba"), Economy.ingredients_text(cost) if not cost.is_empty() else "máximo"]
+				info = "%s Abrir %s · %d / %d%s\n%s mejorar (%s)" % [InputHints.tag("F", "X"), def["label"].to_lower(), stock, cap, "  ¡LLENO!" if stock >= cap else "",
+					InputHints.tag("U", "Cruceta"), Economy.ingredients_text(cost) if not cost.is_empty() else "máximo"]
 			elif b["type"] == "cofre":
-				info += "\n%s guardar / sacar materiales · %s desmontar" % [InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba")]
+				info = "%s Abrir cofre\n%s desmontar (vacío)" % [InputHints.tag("F", "X"), InputHints.tag("U", "Cruceta")]
 			else:
-				info += "\n%s fabricar · %s dos veces: desmontar" % [InputHints.tag("F", "X"), InputHints.tag("U", "D-pad arriba")]
+				info = "%s Usar %s\n%s dos veces: desmontar" % [InputHints.tag("F", "X"), def["label"].to_lower(), InputHints.tag("U", "Cruceta")]
 	var tool: String = Economy.tool_of(held()).get("tipo", "")
 	if (near.is_empty() or near[0]["dist"] > 1.6) and tool == "pala" and world.eco.can_dig(dig_tile()) == "":
 		info = "%s cavar (%s)" % [InputHints.tag("Clic / F", "X"), world.eco.soil_key(dig_tile())]
@@ -930,4 +996,4 @@ func _hud_info(delta: float) -> void:
 	if lp.swimming:
 		info = "Nadando: gasta aguante. Vuelve a la orilla para salir."
 	# con un panel abierto el texto de cercanía quedaría escrito encima
-	hud.info_lbl.text = "" if ui.any_open() else info
+	hud.info_lbl.text = "" if ui.any_open() or hud.pause_box.visible else info

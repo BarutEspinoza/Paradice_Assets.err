@@ -192,6 +192,39 @@ func srv_slot(op: String, a: int, b: int = -1) -> void:
 			Inv.auto_bag(inv)
 	world.send_inv(id)
 
+## Casillas de la interfaz (inventario, armadura, mochila y cofre). Ver ui/slots.gd.
+## from_w "all": `to_w` es una operación del cofre (take_all, store_all, stack, sort).
+@rpc("any_peer", "call_remote", "reliable")
+func srv_box(tx: int, tz: int, from_w: String, fi: int, to_w: String, ti: int, half: bool = false) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _id()
+	var inv := _inv(id)
+	var t := Vector2i(tx, tz)
+	var b := world.get_bld(t)
+	if b.get("type", "") != "cofre" or not world._in_range(id, tx, tz, 4.5):
+		b = {}
+	else:
+		Slots.box(b)
+	var why := ""
+	if from_w == "all":
+		if b.is_empty() or not to_w in ["take_all", "store_all", "stack", "sort"]:
+			return
+		Slots.bulk(inv, b, to_w)
+	elif (from_w == "box" or to_w == "box") and b.is_empty():
+		return
+	elif to_w == "quick":
+		why = Slots.quick(inv, b, from_w, fi)
+	else:
+		why = Slots.move(inv, b, from_w, fi, to_w, ti, half)
+	if why != "":
+		msg(id, why)
+	if not b.is_empty():
+		Slots.sync(b)
+		world._bc("cl_bld", [tx, tz, b])
+	Inv.refill(inv)
+	world.send_inv(id)
+
 ## Gasta un punto de durabilidad; al llegar a 0 la herramienta se rompe.
 func wear(id: int, slot: int) -> void:
 	var inv := _inv(id)

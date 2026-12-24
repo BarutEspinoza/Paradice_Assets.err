@@ -271,7 +271,7 @@ func update(delta: float) -> void:
 	if not active or main.local_player == null:
 		return
 	var paused: bool = main.hud.pause_box.visible
-	var over: bool = not InputHints.gamepad and _bar.get_global_rect().has_point(get_viewport().get_mouse_position())
+	var over: bool = not InputHints.gamepad and _bar.get_global_rect().has_point(_bar.get_global_mouse_position())
 	var t: Variant = null if over else pick_target()
 	has_target = t != null
 	if has_target:

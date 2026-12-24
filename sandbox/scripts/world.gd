@@ -82,6 +82,8 @@ var hit_cooldown := 0.3
 var load_budget := 1
 var drops: Dictionary = {}        # id -> {item, n, x, z, t}
 var saved_players: Dictionary = {}  # nombre -> {inv, x, z, hp, loadout}
+var chars: Dictionary = {}         # peer -> atuendo (id de persona) del personaje elegido
+var used_profiles := false         # este mundo ya se jugó con personajes: uno nuevo entra con las manos vacías
 var host_name := ""               # nombre guardado del anfitrion
 var _next_drop := 1
 var _drop_nodes: Dictionary = {}
@@ -225,6 +227,8 @@ func load_state(data: Dictionary) -> void:
 	host_name = data.get("host", "")
 	inv.clear()
 	names.clear()
+	chars.clear()
+	used_profiles = data.get("perfiles", false)
 	building.homes = data.get("homes", {}).duplicate(true)
 
 func save_dict() -> Dictionary:
@@ -233,7 +237,7 @@ func save_dict() -> Dictionary:
 		players[names.get(id, "?")] = _player_data(id)
 	return {"seed": seed_value, "gen": gen, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
-		"homes": building.homes.duplicate(true)}
+		"homes": building.homes.duplicate(true), "perfiles": used_profiles}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -999,14 +1003,23 @@ func cl_home(k: Vector3i) -> void:
 
 # ------------------------------------------------------------------ red: servidor
 @rpc("any_peer", "call_remote", "reliable")
-func srv_join(pname: String, color_html: String) -> void:
+func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> void:
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
 	names[id] = pname
 	colors[id] = Color.html(color_html)
+	chars[id] = String(profile.get("role", ""))
 	if not inv.has(id):
-		inv[id] = Inv.from_old(saved_player(pname, id).get("inv", {}).duplicate(true))
+		# el inventario viaja con el personaje; uno sin estrenar recoge lo que el mundo guardara a su nombre
+		if profile.get("inv") is Dictionary:
+			inv[id] = profile["inv"].duplicate(true)
+		elif not profile.is_empty() and used_profiles and not saved_players.has(pname):
+			inv[id] = {}
+		else:
+			inv[id] = Inv.from_old(saved_player(pname, id).get("inv", {}).duplicate(true))
+	if not profile.is_empty():
+		used_profiles = true
 	Inv.norm(inv[id])
 	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops, gen])
 	send_inv(id)
@@ -1143,31 +1156,28 @@ func srv_interact(tx: int, tz: int) -> void:
 	elif b["type"] == "cofre":
 		_use_chest(id, t, b)
 
-## Guarda los materiales de los huecos (no la barra rápida, ni herramientas); si no hay, los saca.
+## Paso rápido sin abrir el cofre: guarda los materiales (no la barra rápida ni las herramientas); si no hay, los saca.
 func _use_chest(id: int, t: Vector2i, b: Dictionary) -> void:
 	var pinv: Dictionary = Inv.norm(inv.get_or_add(id, {}))
-	var chest: Dictionary = b["items"]
+	Slots.box(b)
 	var moved := 0
 	for i in range(Inv.HOTBAR, pinv["s"].size()):
 		var sl: Variant = pinv["s"][i]
 		if sl != null and Economy.stack_of(sl["id"]) > 1:
-			chest[sl["id"]] = int(chest.get(sl["id"], 0)) + int(sl["n"])
-			moved += int(sl["n"])
-			pinv["s"][i] = null
-	if moved > 0:
-		Inv.refill(pinv)
-		send_inv(id)
-		_to(id, "cl_msg", ["Guardado en el cofre: %d" % moved])
-	else:
-		for k in chest.keys():
-			var n := mini(int(chest[k]), Inv.room(pinv, k))
-			if n > 0:
-				give(id, k, n, true)
-				chest[k] = int(chest[k]) - n
-				moved += n
-				if chest[k] <= 0:
-					chest.erase(k)
-		_to(id, "cl_msg", ["Sacado del cofre: %d" % moved])
+			var n := int(sl["n"])
+			var left := Slots.insert(b["s"], 0, b["s"].size(), sl)
+			moved += n - left
+			if left <= 0:
+				pinv["s"][i] = null
+			else:
+				sl["n"] = left
+	var took := moved == 0
+	if took:
+		moved = Slots.bulk(pinv, b, "take_all")
+	Slots.sync(b)
+	Inv.refill(pinv)
+	send_inv(id)
+	_to(id, "cl_msg", ["%s: %d" % ["Sacado del cofre" if took else "Guardado en el cofre", moved]])
 	_bc("cl_bld", [t.x, t.y, b])
 
 @rpc("any_peer", "call_remote", "reliable")
