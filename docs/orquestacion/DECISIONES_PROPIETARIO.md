@@ -33,3 +33,4 @@
 | 2026-12-23 | Mejoras altas (aserradero N5, mina N4, huerto N5) piden hierro en vez de bronce; huerto también a 8 por minuto. | Aplicado en sandbox/data; además la mochila de viajero vuelve a estar activa con hierro en lugar de bronce. |
 | 2026-12-24 | Pide zip completo nuevo (su copia dejó de funcionar), «ya con sonidos»; pregunta por qué no está cargada la UX/UI nueva. | Entregado completo v5. Encargados: UX/UI J2 según bocetos aprobados e integración de audio en el juego. |
 | 2026-12-25 | El aviso de controles (p. ej. «F Usar mesa de trabajo») siempre aparece en medio de la pantalla: moverlo. | Movido abajo, justo encima de la barra rápida. |
+| 2026-12-25 | Boceto de un enemigo muy inteligente, casi como un jugador (p. ej. detecta al jugador con menos vida); pregunta qué habilidades serían buenas. | Encargado: documento de IA de enemigos y simulador interactivo para verlo en acción. |
