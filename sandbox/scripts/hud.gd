@@ -89,8 +89,8 @@ func _layout() -> void:
 	if minimap == null:
 		return
 	minimap.position = Vector2(size.x - 168, 16)
-	var placing: bool = eco_ui != null and eco_ui.main.placing != ""      # al colocar, el aviso no tapa la huella
-	info_lbl.position = Vector2(size.x / 2 - 320, size.y - 190 if placing else size.y / 2 + 2)
+	# el aviso de cercanía va siempre abajo, justo encima de la barra rápida: nunca tapa al personaje
+	info_lbl.position = Vector2(size.x / 2 - 320, size.y - 200)
 	_f1.position = Vector2(size.x - 130, size.y - 30)
 	starve_lbl.position = Vector2(16, 108)
 	_bag_icon.position = Vector2(size.x / 2 + 108, size.y - 76)
