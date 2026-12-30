@@ -5,3 +5,5 @@
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 0: Godot 4.6 en el contenedor, 12 pruebas en verde; el pack reconstruido sale idéntico al del repositorio · sin subagentes (tareas cortas y dependientes) · siguiente: paleta B
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 2: combate (`combat.gd`, `combat_net.gd`, `data/combate.json`, `test_combate.gd`); 13 pruebas en verde, con anfitrión y cliente · sin subagentes · pendiente: nadie lo jugó; no hay arte de arco ni de flecha
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 1: paleta vívida B (`--grade vivid` en el motor) y pack regenerado; 19 pruebas del motor y 13 del juego en verde · sin subagentes · espera la aprobación del propietario (antes/después enviado en el chat). «Sombras levantadas» no tenía número: se usó v + 0,10·(1−v)³
+- 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 3: contrato (`docs/diseno/CONTRATO_ETAPA_1.md`), reloj (`clock.gd`, `test_reloj.gd`) y enganches; 14 pruebas en verde · sin subagentes
+- 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 4 lanzado con 3 subagentes Sonnet, cada uno en copia aparte: luces y reloj en pantalla (1-C), enemigos (1-D), sonidos (1-E) · pendiente de verificar y unir
