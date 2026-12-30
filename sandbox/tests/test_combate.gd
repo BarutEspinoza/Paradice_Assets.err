@@ -211,4 +211,18 @@ func one(w: World, p: Player, m: Node, who: String, id: int) -> void:
 	p.request_attack()
 	await wait_secs(1.5)
 	check(dummy.hits.is_empty() and Inv.count(w.inv[id], "flechas") == 0, "%s: a 13 m no llega" % who)
+	# un muro entre los dos para el golpe
+	await wait_secs(0.7)
+	equip(w, p, id, "garrote", "")
+	await wait_secs(0.7)
+	dummy.hits.clear()
+	dummy.pos = front.call(1.4)
+	var mid: Vector2 = front.call(0.8)
+	var k := Vector3i(floori(mid.x), 0, floori(mid.y))
+	if k.x != floori(sp.px) or k.z != floori(sp.pz):
+		w._bc_blk(k, {"p": "muro", "m": "madera", "r": 0})
+		p.request_attack()
+		await wait_secs(0.7)
+		check(dummy.hits.is_empty(), "%s: un muro detiene el golpe" % who)
+		w._bc_blk(k, {})
 	dummy.queue_free()

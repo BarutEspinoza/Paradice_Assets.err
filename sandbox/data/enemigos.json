@@ -1,0 +1,41 @@
+{
+ "_nota": "Enemigos de la etapa 1. Vida, daño y botín salen de docs/PLAN_JUEGO.md; el resto son valores de partida (supuesto). El aviso nunca baja de 0,45 s aunque se ponga menos aquí.",
+ "ajustes": {
+  "ia_hz": 8, "red_hz": 10, "cupo_global": 12, "cupo_por_jugador": 4, "atacantes_max": 2, "aviso_min_s": 0.45,
+  "gracia_s": 45, "aparece_cada_s": 6, "aparece_min_m": 25, "aparece_max_m": 40, "borrar_m": 70,
+  "inicio_libre_m": 30, "reaccion_s": 0.3, "respiro_s": 0.8, "reaparecido_s": 6, "buscar_s": 6, "olvido_s": 10,
+  "abandono_m": 25, "fuego_m": 3, "patrulla_m": 6, "muerto_s": 1.2, "herido_s": 0.35
+ },
+ "dificultad": {
+  "tranquila": {"agresivos": false, "dano": 1.0, "cupo": 0.6},
+  "normal": {"agresivos": true, "dano": 1.0, "cupo": 1.0},
+  "dura": {"agresivos": true, "dano": 1.3, "cupo": 1.5}
+ },
+ "ruido": {"golpe": 9, "correr": 7, "rodar": 5, "andar": 4, "agachado": 1.5, "tras_muro": 0.6},
+ "especies": {
+  "limo": {
+   "vida": 25, "dano": 6, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 2, "momento": "siempre", "desde_dia": 1,
+   "vel_patrulla": 1.0, "vel": 2.4, "vista_m": 7, "cono_grados": 160, "cerca_m": 2.5, "noche": 1.0,
+   "provoca_m": 4, "advierte_s": 0.0, "encima_m": 4,
+   "aviso_s": 0.6, "golpe_s": 0.3, "recupera_s": 0.8, "cadencia_s": 1.2,
+   "ataque_desde_m": 2.0, "alcance_m": 0.9, "vel_ataque": 5.0, "rodea_m": 2.5,
+   "botin": [{"id": "gelatina", "min": 1, "max": 2}, {"id": "semilla_arbol", "min": 1, "max": 1, "prob": 0.4}]
+  },
+  "jabali": {
+   "vida": 55, "dano": 14, "radio": 0.5, "grupo": [1, 1], "cupo_por_jugador": 2, "momento": "dia", "desde_dia": 2,
+   "vel_patrulla": 1.3, "vel": 4.6, "vista_m": 9, "cono_grados": 120, "cerca_m": 2.0, "noche": 0.5,
+   "provoca_m": 6, "advierte_s": 1.5, "encima_m": 2.5,
+   "aviso_s": 0.8, "golpe_s": 1.1, "recupera_s": 1.1, "cadencia_s": 2.0,
+   "ataque_desde_m": 6.5, "alcance_m": 0.9, "vel_ataque": 8.0, "rodea_m": 4.0, "embiste": true,
+   "botin": [{"id": "carne_cruda", "min": 2, "max": 3}, {"id": "piel", "min": 1, "max": 2}]
+  },
+  "lobo": {
+   "vida": 45, "dano": 11, "radio": 0.4, "grupo": [2, 3], "cupo_por_jugador": 3, "momento": "noche", "desde_dia": 2,
+   "vel_patrulla": 1.6, "vel": 5.3, "vista_m": 10, "cono_grados": 120, "cerca_m": 2.0, "noche": 1.0,
+   "provoca_m": 10, "advierte_s": 0.0, "encima_m": 10,
+   "aviso_s": 0.5, "golpe_s": 0.25, "recupera_s": 0.6, "cadencia_s": 1.8,
+   "ataque_desde_m": 2.2, "alcance_m": 1.0, "vel_ataque": 6.0, "rodea_m": 4.5, "teme_fuego": true,
+   "botin": [{"id": "piel", "min": 1, "max": 2}, {"id": "carne_cruda", "min": 1, "max": 1}]
+  }
+ }
+}

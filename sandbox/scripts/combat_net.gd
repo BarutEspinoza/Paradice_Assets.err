@@ -105,6 +105,8 @@ func srv_swing(yaw: float, heavy: bool) -> void:
 	var best: Node = null
 	var best_d := INF
 	for t in _targets():
+		if not world.enemies.line_clear(from, t.combat_pos()):
+			continue
 		var to: Vector2 = t.combat_pos()
 		var d := from.distance_to(to) - float(t.combat_radius())
 		if d <= float(w["alcance"]) and d < best_d and Combat.in_arc(from, yaw, to, float(c["medio_arco_grados"])):
@@ -148,6 +150,8 @@ func srv_shoot(yaw: float) -> void:
 	var best: Node = null
 	var best_d := INF
 	for t in _targets():
+		if not world.enemies.line_clear(from, t.combat_pos()):
+			continue
 		var d := Combat.arrow_distance(from, yaw, t.combat_pos())
 		if d >= 0.0 and d < best_d:
 			best = t
