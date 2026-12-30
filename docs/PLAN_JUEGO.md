@@ -1148,7 +1148,7 @@ Aviso sobre hemisferios: llegar al sur puede llevar una estación entera. Sirve 
 ### Rumbo y tiempo acelerado
 **Propuesta.** En barco, globo o dirigible marcas un **rumbo** y una **duración** con un reloj de arena («acelerar 2 horas») y el tiempo corre deprisa: hambre, carbón, clima y estaciones avanzan igual.
 
-- **Cuánto se avanza (D21):** con la misma escala que a mano, 2 horas de juego en dirigible son 2,4 km. Para ir lejos se eligen tramos largos: 2 h, 6 h, hasta el amanecer, 1 o 3 días.
+- **Cuánto se avanza (D21, decidida por el propietario: en tiempo de juego):** el reloj adelanta horas del juego, así que acelerando puede llegar a oscurecer; con la misma escala que a mano, 2 horas de juego en dirigible son 2,4 km. Para ir lejos se eligen tramos largos: 2 h, 6 h, hasta el amanecer, 1 o 3 días.
 - **Lo interrumpe** (D22): una tormenta que te desvía (maniobras o aterrizas en plena tormenta), un cambio de viento, combustible casi agotado, piratas del cielo, algo que merece la pena ver o un aviso de asalto en tu casa.
 - **Con amigos** (D23): todos los que van a bordo deben aceptar y el anfitrión decide. Como el reloj es de todo el mundo, quien esté fuera del vehículo también debe aceptar.
 
@@ -1383,6 +1383,7 @@ Por qué: con 250 km caben reinos de verdad y en dirigible se cruza en unas 7 ho
 Por qué: da otro motivo para viajar y cuesta poco si se prevé en la etapa 2.
 
 ### D21. ¿Cuánto se avanza al «acelerar 2 horas»?
+**Decidida por el propietario (2026-12-30): en tiempo de juego.** Acelerar con el reloj adelanta horas del juego; puede llegar a oscurecer.
 - [recomendada] Lo mismo que esperando 2 horas; para ir lejos se eligen tramos de hasta 3 días
 - El viaje acelerado rinde 10 veces más distancia (2 horas en dirigible serían 24 km)
 Por qué: el mundo queda coherente; la segunda opción se siente más rápida, pero el tiempo y la distancia dejan de cuadrar.
