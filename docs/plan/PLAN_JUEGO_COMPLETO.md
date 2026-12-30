@@ -1270,47 +1270,56 @@ Una etapa termina cuando sus pruebas pasan, las anteriores siguen pasando y el p
 
 ## Decisiones pendientes del propietario
 
+**Todas decididas el 2026-12-30:** el propietario tomó las opciones recomendadas; D21, en tiempo de juego.
+
 Marca tu respuesta en `docs/plan/plan_juego_completo.html` y usa «Copiar mis respuestas». También puedes contestar de palabra con el número.
 
 Ya no se preguntan: D8 (máximo de personas), porque no habrá tope fijo y el límite lo ponen casa, comida, paga, comodidad y seguridad; y D16 (Gran Proyecto), porque se aprobó faro y campana juntos.
 
 ### D1. ¿Hasta dónde llega la tecnología?
+**Decidida por el propietario (2026-12-30): A: alta Edad Media (acero, ballesta, molinos, mecanismos simples).**
 - [recomendada] A: alta Edad Media (acero, ballesta, molinos, mecanismos simples)
 - B: añade imprenta, relojería, balistas, trabuquetes y esclusas
 - C: B más automatización con agua y viento
 Por qué: A es la más pequeña y ya tiene máquinas visibles; B se puede añadir después. Los globos y dirigibles ya están aprobados como excepción en las tres.
 
 ### D2. ¿Cuánto dura cada estación?
+**Decidida por el propietario (2026-12-30): 7 días (2 h 48 min).**
 - 5 días (2 horas reales)
 - [recomendada] 7 días (2 h 48 min)
 - 10 días (4 horas)
 Por qué: con 7 se ve un año en unas 11 horas; se podrá elegir al crear el mundo.
 
 ### D3. ¿Cuánto dura un día?
+**Decidida por el propietario (2026-12-30): 24 minutos (14 de luz, 10 de noche).**
 - 18 minutos
 - [recomendada] 24 minutos (14 de luz, 10 de noche)
 - 40 minutos
 Por qué: 1 hora de juego es 1 minuto y la noche no se hace larga.
 
 ### D4. ¿Qué pierdes al morir?
+**Decidida por el propietario (2026-12-30): Lo de la mochila queda en un saco; conservas lo equipado y la barra rápida.**
 - Nada, solo vuelves a la cama
 - [recomendada] Lo de la mochila queda en un saco; conservas lo equipado y la barra rápida
 - Todo queda en el saco
 Por qué: duele lo justo y se puede recuperar.
 
 ### D5. ¿Cada cuánto hay asaltos?
+**Decidida por el propietario (2026-12-30): Cada 5 a 8 días, el primero después del día 7, avisados un día antes.**
 - Raros: cada 10 a 14 días
 - [recomendada] Cada 5 a 8 días, el primero después del día 7, avisados un día antes
 - Frecuentes: cada 3 a 4 días
 Por qué: da tiempo a reparar y prepararse.
 
 ### D6. ¿Qué dureza, y se pueden apagar los asaltos?
+**Decidida por el propietario (2026-12-30): Tres modos (Tranquila, Normal, Dura) y los asaltos se pueden apagar en cualquiera.**
 - [recomendada] Tres modos (Tranquila, Normal, Dura) y los asaltos se pueden apagar en cualquiera
 - Tres modos, sin poder apagar los asaltos en Normal y Dura
 - Una sola dureza
 Por qué: cada grupo juega a su gusto y la dureza nunca sube vida o daño a escondidas.
 
 ### D7. ¿Cómo se paga a los NPC?
+**Decidida por el propietario (2026-12-30): Comida, cama y sueldo diario en monedas (4 a 10 según nivel).**
 - Solo comida y cama
 - [recomendada] Comida, cama y sueldo diario en monedas (4 a 10 según nivel)
 - Parte de lo que producen
@@ -1318,59 +1327,69 @@ Por qué: da sentido al comercio y un límite natural al tamaño del pueblo.
 
 
 ### D9. ¿Tu gente puede morir para siempre?
+**Decidida por el propietario (2026-12-30): En Normal se recuperan; en Dura mueren si nadie los rescata en 60 segundos.**
 - No: caen heridos y se recuperan en cama
 - [recomendada] En Normal se recuperan; en Dura mueren si nadie los rescata en 60 segundos
 - Sí, siempre
 Por qué: el riesgo real queda para quien lo pide.
 
 ### D10. ¿El rayo puede quemar tu casa?
+**Decidida por el propietario (2026-12-30): Sí, solo paja y madera, con tope, pararrayos y nunca si no estás conectado.**
 - [recomendada] Sí, solo paja y madera, con tope, pararrayos y nunca si no estás conectado
 - Solo quema árboles y campo
 - No hay incendios
 Por qué: enseña a construir mejor sin arrasar.
 
 ### D11. ¿El invierno detiene el huerto?
+**Decidida por el propietario (2026-12-30): Sí al aire libre; con invernadero produce la mitad.**
 - [recomendada] Sí al aire libre; con invernadero produce la mitad
 - Produce la mitad sin invernadero
 - El huerto no cambia (8 por minuto todo el año)
 Por qué: obliga a guardar comida. Cambia la cifra de 8 por minuto que ya decidiste, por eso se pregunta.
 
 ### D12. ¿Qué pasa al ahogarte?
+**Decidida por el propietario (2026-12-30): Despiertas en el bote o la playa; lo de la mochila queda en un saco en el fondo.**
 - [recomendada] Despiertas en el bote o la playa; lo de la mochila queda en un saco en el fondo
 - Solo vuelves a la superficie
 - Como cualquier muerte: reapareces en la cama
 Por qué: coherente con la muerte en tierra, sin ser cruel.
 
 ### D13. ¿Los depredadores del mar hacen daño?
+**Decidida por el propietario (2026-12-30): Sí en Normal y Dura; en Tranquila solo estorban.**
 - [recomendada] Sí en Normal y Dura; en Tranquila solo estorban
 - Siempre solo estorban
 - Siempre hacen daño
 Por qué: sigue la misma regla que en tierra.
 
 ### D14. ¿Con qué enemigos empezamos?
+**Decidida por el propietario (2026-12-30): Limo de bosque, jabalí y lobo.**
 - [recomendada] Limo de bosque, jabalí y lobo
 - Solo animales (jabalí, lobo, víbora)
 - Fantasía (limos, hongo, fuego fatuo)
 Por qué: el limo enseña sin asustar y el lobo da miedo de noche.
 
 ### D15. ¿Los mundos que ya tienes reciben el mundo nuevo (capas, ruinas, pueblos, biomas grandes)?
+**Decidida por el propietario (2026-12-30): No: solo mundos nuevos.**
 - [recomendada] No: solo mundos nuevos
 - Solo capas, ruinas y pueblos donde no haya cambios tuyos (puede aparecer algo en un sitio ya visitado)
 Por qué: protege tus partidas; los biomas gigantes no se pueden meter en un mundo ya hecho.
 
 ### D17. ¿Cómo se unen tus amigos por internet?
+**Decidida por el propietario (2026-12-30): Código de invitación (puede requerir un servidor intermediario con coste).**
 - [recomendada] Código de invitación (puede requerir un servidor intermediario con coste)
 - Solo dirección IP, como hoy
 - A través de la tienda donde se publique
 Por qué: es lo más fácil para jugar; el coste se revisa en la etapa 10.
 
 ### D18. ¿Seguimos el orden de etapas?
+**Decidida por el propietario (2026-12-30): Sí, seguir este orden de 10 etapas.**
 - [recomendada] Sí, seguir este orden de 10 etapas
 - Adelantar la granja antes que las estaciones
 - Adelantar pueblos y NPC
 Por qué: cada etapa usa lo de la anterior.
 
 ### D19. ¿De qué tamaño es el mundo nuevo?
+**Decidida por el propietario (2026-12-30): 250 km de radio (biomas de 10 a 40 km, unos 8 reinos).**
 - 125 km de radio
 - [recomendada] 250 km de radio (biomas de 10 a 40 km, unos 8 reinos)
 - 500 km de radio
@@ -1378,6 +1397,7 @@ Por qué: cada etapa usa lo de la anterior.
 Por qué: con 250 km caben reinos de verdad y en dirigible se cruza en unas 7 horas, o en minutos acelerando.
 
 ### D20. ¿Hay hemisferios con estaciones opuestas?
+**Decidida por el propietario (2026-12-30): Sí, en los mundos nuevos.**
 - [recomendada] Sí, en los mundos nuevos
 - No: una sola estación para todo el planeta
 Por qué: da otro motivo para viajar y cuesta poco si se prevé en la etapa 2.
@@ -1389,30 +1409,35 @@ Por qué: da otro motivo para viajar y cuesta poco si se prevé en la etapa 2.
 Por qué: el mundo queda coherente; la segunda opción se siente más rápida, pero el tiempo y la distancia dejan de cuadrar.
 
 ### D22. ¿Cada cuánto se interrumpe un viaje?
+**Decidida por el propietario (2026-12-30): Medio: uno por día de viaje, nunca dos en menos de 6 horas.**
 - Poco: un suceso cada 2 o 3 días de viaje
 - [recomendada] Medio: uno por día de viaje, nunca dos en menos de 6 horas
 - Mucho: varios por día
 Por qué: viajar sigue siendo un juego sin volverse pesado; en Tranquila no hay piratas.
 
 ### D23. Con amigos, ¿quién tiene que aceptar acelerar el tiempo?
+**Decidida por el propietario (2026-12-30): Todos los conectados; los de a bordo lo proponen y el anfitrión decide.**
 - [recomendada] Todos los conectados; los de a bordo lo proponen y el anfitrión decide
 - Solo los de a bordo; a los demás les pasa el tiempo sin preguntar
 - Con más de un jugador no se acelera
 Por qué: el reloj es de todos, igual que al dormir.
 
 ### D24. ¿Qué motivos obligan a viajar lejos?
+**Decidida por el propietario (2026-12-30): Recursos por región, precios, Gran Faro, encargos, jefes y volcanes; después hemisferios y migraciones.**
 - [recomendada] Recursos por región, precios, Gran Faro, encargos, jefes y volcanes; después hemisferios y migraciones
 - Solo recursos por región y precios
 - Todos desde el principio
 Por qué: el conjunto recomendado da motivos sin bloquear a quien prefiere quedarse cerca un tiempo.
 
 ### D25. ¿Qué hacemos con las coordenadas?
+**Decidida por el propietario (2026-12-30): Quitarlas y dejarlas como opción de accesibilidad apagada.**
 - [recomendada] Quitarlas y dejarlas como opción de accesibilidad apagada
 - Quitarlas del todo
 - Dejarlas como hoy
 Por qué: con brújula y mapa explorar tiene sentido, y quien lo necesite puede activarlas.
 
 ### D26. ¿Tu asentamiento puede llegar a reino?
+**Decidida por el propietario (2026-12-30): Sí: aldea, pueblo, ciudad y reino con vasallos.**
 - [recomendada] Sí: aldea, pueblo, ciudad y reino con vasallos
 - Hasta ciudad; los reinos son solo de los rivales
 - Sin categorías

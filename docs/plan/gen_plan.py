@@ -76,6 +76,7 @@ for tit, cuerpo in ds:
     k, preg = tit.split(". ", 1)
     ops = [l[2:] for l in cuerpo.split("\n") if l.startswith("- ")]
     porque = next(l for l in cuerpo.split("\n") if l.startswith("Por qué:"))
+    decidida = next((l.strip("*") for l in cuerpo.split("\n") if l.startswith("**Decidida por el propietario")), "")
     botones = ""
     limpias = []
     for i, o in enumerate(ops):
@@ -85,7 +86,7 @@ for tit, cuerpo in ds:
         botones += '<button type=button data-d="%s" data-i="%d" aria-pressed=false>%s%s</button>' % (
             k, i, inline(o), " <em>recomendada</em>" if rec else "")
     datos.append([k, preg, limpias])
-    decis.append(f'<fieldset class=card><legend><b>{k}.</b> {inline(preg)}</legend>{botones}<p class=nota>{inline(porque)}</p></fieldset>')
+    decis.append(f'<fieldset class=card><legend><b>{k}.</b> {inline(preg)}</legend>{botones}<p class=nota>{inline(porque)}</p>' + (f'<p class=nota><b>{inline(decidida)}</b></p>' if decidida else '') + '</fieldset>')
 
 def seccion(ident, titulo, claves):
     cuerpo = "".join("<h2>%s</h2>%s" % (inline(k.replace(" (transversal)", "")), bloques(D[k])) for k in claves)
@@ -164,7 +165,7 @@ pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta na
 {"".join(etapas)}
 {reparto}
 <div id=temas>{trans}</div>
-<section id=decisiones><h2>Decisiones pendientes</h2><p class=nota>Toca una respuesta (otra vez para quitarla). Se guarda en este navegador. <b id=cuenta></b></p>
+<section id=decisiones><h2>Decisiones (todas tomadas: las recomendadas)</h2><p class=nota>Toca una respuesta (otra vez para quitarla). Se guarda en este navegador. <b id=cuenta></b></p>
 <div class=grid>{"".join(decis)}</div><button id=copiar type=button>Copiar mis respuestas</button> <span id=estado role=status></span>
 <textarea id=resumen hidden readonly aria-label="Mis respuestas"></textarea></section>
 </main><script>{JS.replace("__D__", json.dumps(datos, ensure_ascii=False))}</script></body></html>"""
