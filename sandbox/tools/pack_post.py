@@ -48,7 +48,7 @@ for alias, src in ALIAS.items():
 tiles = {t["id"]: t for t in m["tiles"]}
 TP = m["tile_px"]
 CLIFF_SRC = {"bosque": "t_elev_cliff_montana_pasto", "nieve": "t_elev_cliff_nieve_roca", "playa": "t_elev_cliff_nieve_roca"}
-SAND = (236, 206, 150)
+SAND = (237, 204, 137)   # arena ya con la paleta vívida
 
 
 def add_tile(tid, img, frames, fps, kind):

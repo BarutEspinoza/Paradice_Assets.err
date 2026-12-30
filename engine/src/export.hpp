@@ -26,6 +26,8 @@ Json metadata(const Session& s, const std::string& name);
 std::string godot_tres(const Session& s, const std::string& name, const std::string& res_path);
 
 std::vector<uint8_t> encode_png(const uint8_t* rgba, int w, int h);
+// Color global de todos los PNG que se codifiquen desde ahora (paleta vívida). Apagado por defecto: las pruebas golden no cambian.
+void set_png_vivid(bool on);
 // PNG indexado (paleta + alfa) si la imagen usa 256 colores o menos; si no, RGBA como encode_png. Mismos píxeles visibles.
 std::vector<uint8_t> encode_png_indexed(const uint8_t* rgba, int w, int h);       // lanza Error si falla
 Image decode_png(const uint8_t* data, size_t len);                        // para pruebas y herramientas

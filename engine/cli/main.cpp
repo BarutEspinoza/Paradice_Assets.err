@@ -94,7 +94,7 @@ bool is_value_opt(const std::string& k) {
   static const char* v[] = {"--view", "--dirs", "--size", "--preset", "--seed", "--anim", "--frames", "--param", "--jobs", "--ss",
                             "--outline", "--transition-frames", "--yaw-offset", "--roll", "--ppu", "--fill", "--anchor", "--out", "--name",
                             "--res-path", "--count", "--cols", "--catalog", "--category", "--variants", "--sizes",
-                            "--transitions", "--state", "--style", "--art", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over"};
+                            "--transitions", "--state", "--style", "--art", "--spec", "--height", "--scale", "--res", "--px-per-m", "--ids", "--categories", "--characters", "--keep-anims", "--max-sheet-kb", "--tiles", "--biome", "--views-file", "--tres", "--mode", "--trim-ramp", "--inset", "--over", "--grade"};
   for (const char* s : v) if (k == s) return true;
   return false;
 }
@@ -1090,6 +1090,10 @@ int cmd_pack(const Args& a) {
 int main(int argc, char** argv) {
   try {
     Args a = parse_args(argc, argv);
+    if (has(a, "--grade")) {          // color global de todo lo que se escriba (render, tiles y pack)
+      if (opt(a, "--grade") != "vivid") die("--grade: vivid");
+      set_png_vivid(true);
+    }
     if (a.cmd == "render") return cmd_render(a);
     if (a.cmd == "preview") return cmd_preview(a);
     if (a.cmd == "variants") return cmd_variants(a);

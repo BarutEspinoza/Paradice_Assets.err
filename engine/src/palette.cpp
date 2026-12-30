@@ -1,6 +1,7 @@
 // © 2026 Byleem Codex.
 // Rampas de color (sombra -> base -> luz -> brillo) y familias. Datos idénticos a generator/palette.py.
 #include <algorithm>
+#include <cmath>
 #include "palette.hpp"
 #include <cstdlib>
 
@@ -164,6 +165,38 @@ Rgb outline_of(const std::vector<Rgb>& ramp) {
   return Rgb{{(int)(r.v[0] * (1 - k) + kDefaultOutline.v[0] * k),
               (int)(r.v[1] * (1 - k) + kDefaultOutline.v[1] * k),
               (int)(r.v[2] * (1 - k) + kDefaultOutline.v[2] * k)}};
+}
+
+Rgb vivid(const Rgb& c) {
+  const double r = c.v[0] / 255.0, g = c.v[1] / 255.0, b = c.v[2] / 255.0;
+  double v = std::max({r, g, b});
+  const double d = v - std::min({r, g, b});
+  double s = v > 0 ? d / v : 0, h = 0;
+  if (d > 0) {
+    if (v == r) h = 60.0 * std::fmod((g - b) / d + 6.0, 6.0);
+    else if (v == g) h = 60.0 * ((b - r) / d + 2.0);
+    else h = 60.0 * ((r - g) / d + 4.0);
+  }
+  // cuánto es follaje: 1 entre 75° y 155° de tono, con 10° de transición a cada lado
+  const double leaf = std::clamp(std::min((h - 65.0) / 10.0, (165.0 - h) / 10.0), 0.0, 1.0);
+  s = std::min(1.0, s * (1.15 + (1.32 - 1.15) * leaf));
+  h = std::fmod(h - 8.0 * leaf + 360.0, 360.0);
+  v += 0.10 * (1 - v) * (1 - v) * (1 - v);   // sombras levantadas; las luces casi no cambian
+  const double m = v * (1 - s), k = v * s;
+  auto ch = [&](double n) {
+    const double t = std::fmod(n + h / 60.0, 6.0);
+    return (int)std::lround((m + k - k * std::clamp(std::min(t, 4.0 - t), 0.0, 1.0)) * 255.0);
+  };
+  return Rgb{{ch(5), ch(3), ch(1)}};
+}
+
+void vivid_rgba(uint8_t* rgba, size_t pixels) {
+  for (size_t i = 0; i < pixels; i++) {
+    uint8_t* p = rgba + i * 4;
+    if (p[3] == 0) continue;
+    const Rgb c = vivid(Rgb{{p[0], p[1], p[2]}});
+    for (int j = 0; j < 3; j++) p[j] = (uint8_t)c.v[j];
+  }
 }
 
 }  // namespace pm

@@ -4,3 +4,4 @@
 - 2026-12-22 · propietario elige probar base 32 px (fallback 64) · prueba de legibilidad del sandbox a 32 px · — · E1
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 0: Godot 4.6 en el contenedor, 12 pruebas en verde; el pack reconstruido sale idéntico al del repositorio · sin subagentes (tareas cortas y dependientes) · siguiente: paleta B
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 2: combate (`combat.gd`, `combat_net.gd`, `data/combate.json`, `test_combate.gd`); 13 pruebas en verde, con anfitrión y cliente · sin subagentes · pendiente: nadie lo jugó; no hay arte de arco ni de flecha
+- 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 1: paleta vívida B (`--grade vivid` en el motor) y pack regenerado; 19 pruebas del motor y 13 del juego en verde · sin subagentes · espera la aprobación del propietario (antes/después enviado en el chat). «Sombras levantadas» no tenía número: se usó v + 0,10·(1−v)³

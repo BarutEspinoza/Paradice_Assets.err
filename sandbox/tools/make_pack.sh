@@ -10,7 +10,7 @@ CLI="${1:-${PIXMOTOR_CLI:-pixmotor-cli}}"
 CATALOGO="${PIXMOTOR_CATALOG:-$RAIZ/../catalog}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-"$CLI" pack --catalog "$CATALOGO" --res 48 --style pixel --transitions organic --ids "$AQUI/pack_ids.txt" \
+"$CLI" pack --catalog "$CATALOGO" --res 48 --style pixel --grade vivid --transitions organic --ids "$AQUI/pack_ids.txt" \
   --characters persona:3:herrero,persona:11:mago,persona:5:aldeano,persona:8:guardia,persona:2:granjero,persona:4:minero,persona:6:mercader,persona:9:aventurero,dog,cat,pig \
   --biome bosque,nieve,playa \
   --tiles t_elev_cliff_montana_pasto,t_elev_cliff_nieve_roca \
