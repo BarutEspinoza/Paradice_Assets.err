@@ -48,6 +48,10 @@ signal died
 signal hurt(amount: float)
 signal gather_hit(entry: Dictionary)   # fotograma de impacto al recoger: aqui se pide al servidor
 signal consume(item: String)            # fotograma "consume" al comer: el servidor quita el objeto
+signal rolled                           # empieza a rodar (el servidor abre la ventana sin daño)
+signal swung(heavy: bool)               # impacto de un golpe (el servidor decide a quién y cuánto)
+signal drew                             # empieza a tensar el arco
+signal shot                             # suelta la flecha
 
 const WALK_SPEED := 1.8
 const CROUCH_SPEED := 1.6
@@ -96,6 +100,8 @@ var _event_t := 0.0
 var _climb_from := Vector3.ZERO
 var _climb_to := Vector3.ZERO
 var _rolled := 0.0
+var _bow := false                 # el ataque en curso es tensar el arco
+var _stun_t := 0.0                # guardia rota: sin poder actuar
 var _roll_wait := 0.0
 var _air_t := 0.0
 var _idle_t := 0.0
@@ -262,6 +268,7 @@ func _start(n: String, spd: float = 1.0) -> void:
 	anim_seq += 1
 	_fired = false
 	_combo = false
+	_bow = false
 
 func _busy() -> bool:
 	return not action in ["", "land", "jump_start", "hurt_light"]
@@ -272,7 +279,11 @@ func is_gathering() -> bool:
 ## Ataque (combo de dos tajos; en marcha usa walk_attack_*/run_attack_*; parado y manteniendo = golpe fuerte).
 ## src: "raton", "mando" o "".
 func request_attack(src: String = "") -> void:
-	if build_mode or not input_enabled or not st.grounded or swimming:
+	if build_mode or not input_enabled or not st.grounded or swimming or _stun_t > 0.0 or _bow:
+		return
+	if _holds_bow():
+		if not _busy() or action.begins_with("hurt"):
+			_start_draw()
 		return
 	if _combo_attack(action):
 		if action_t > action_dur * 0.25:
@@ -292,6 +303,31 @@ func request_attack(src: String = "") -> void:
 		_start_moving_attack(0, p)
 	else:
 		_start("attack_slash1", 1.0)
+
+func _holds_bow() -> bool:
+	return world != null and Combat.is_bow(Inv.selected(world.my_inv))
+
+## Tensar y soltar: se usa el gesto del tajo, alargado hasta el tiempo de tensado.
+func _start_draw() -> void:
+	if Inv.count(world.my_inv, Combat.data["arco"]["municion"]) < 1:
+		world.message.emit("No te quedan flechas.")
+		return
+	var t := float(Combat.data["arco"]["tensar_s"])
+	_target = {}
+	_start("attack_slash1", _duration("attack_slash1") / (t * 1.25))
+	_bow = true
+	drew.emit()
+
+static func _attacking(n: String) -> bool:
+	return n == "attack_heavy" or _combo_attack(n)
+
+## Instante del impacto: golpe normal o fuerte (data/combate.json), o soltar la flecha.
+func _impact_time() -> float:
+	if _bow:
+		return float(Combat.data["arco"]["tensar_s"])
+	var heavy := action == "attack_heavy"
+	var t := float(Combat.data["golpe"]["impacto_fuerte_s" if heavy else "impacto_s"])
+	return minf(t, action_dur * 0.9)
 
 static func _combo_attack(n: String) -> bool:
 	return n.begins_with("attack_slash") or "_attack_" in n
@@ -341,6 +377,8 @@ func _adapt_attack(push: float, spd: float) -> void:
 	elif not standing and push < 0.1:
 		n = "attack_slash%d" % part
 	if n == "":
+		return
+	if _bow:
 		return
 	var fired := _fired
 	var combo := _combo
@@ -423,7 +461,7 @@ func tick_food(delta: float) -> void:
 		take_damage(float(h["inanicion_dano"]))
 
 ## Daño de cualquier origen. `from`: posicion (x, z) del atacante, Vector2.INF si no lo hay (caidas).
-func take_damage(amount: float, from: Vector2 = Vector2.INF, lower_hp: bool = true) -> void:
+func take_damage(amount: float, from: Vector2 = Vector2.INF, lower_hp: bool = true, flinch: bool = true) -> void:
 	if action == "death" or amount <= 0.0:
 		return
 	if lower_hp:
@@ -438,7 +476,7 @@ func take_damage(amount: float, from: Vector2 = Vector2.INF, lower_hp: bool = tr
 		if away.length() > 0.01:
 			_knock = away.normalized() * KNOCK_SPEED
 			_knock_t = KNOCK_TIME
-	if swimming or action == "climb_ledge" or action == "roll":
+	if not flinch or swimming or action == "climb_ledge" or action == "roll":
 		return
 	var front := true
 	if from != Vector2.INF:
@@ -450,6 +488,20 @@ func take_damage(amount: float, from: Vector2 = Vector2.INF, lower_hp: bool = tr
 	_target = {}
 	_start("hurt_light" if light else ("hurt_front" if front else "hurt_back"))
 
+## Golpe que el servidor ya ha calculado (escudo y armadura incluidos).
+func receive_hit(dmg: float, from: Vector2, block_cost: float, broken: bool) -> void:
+	if block_cost <= 0.0:
+		take_damage(dmg, from)
+		return
+	spend(block_cost)
+	take_damage(dmg, from, true, false)
+	if broken and action != "death":
+		_stun_t = float(Combat.data["bloqueo"]["guardia_rota_s"])
+		exhausted = true
+		_target = {}
+		_start("hurt_front")
+		action_dur = _stun_t
+
 ## Daño pedido por el servidor (enemigos futuros): la vida la lleva el cliente propietario.
 @rpc("any_peer", "call_local", "reliable")
 func net_damage(amount: float, from_x: float, from_z: float) -> void:
@@ -460,6 +512,7 @@ func net_damage(amount: float, from_x: float, from_z: float) -> void:
 func _die() -> void:
 	_target = {}
 	_knock_t = 0.0
+	_stun_t = 0.0
 	_start("death")
 	action_dur += 0.6
 
@@ -562,7 +615,9 @@ func _climb_step() -> void:
 func _end_action(push: float = 0.0) -> void:
 	var done := action
 	action = ""
-	if _combo_attack(done):
+	if _bow:
+		_bow = false
+	elif _combo_attack(done):
 		var standing := done.begins_with("attack_slash")
 		var other := 3 - int(done.right(1))
 		if standing and _attack_held() and _hold_t >= HEAVY_HOLD and not _heavy_done and not exhausted:
@@ -594,6 +649,7 @@ func _physics_process(delta: float) -> void:
 		py = st.y
 		dy = py
 	_roll_wait = maxf(0.0, _roll_wait - delta)
+	_stun_t = maxf(0.0, _stun_t - delta)
 	if world.building != null and not st.floor_fn.is_valid():
 		st.floor_fn = world.building.floor_h
 	if input_enabled:
@@ -612,7 +668,7 @@ func _physics_process(delta: float) -> void:
 	if not Input.is_action_pressed("agacharse"):
 		b_blocked = false
 	var crouch := _held("agacharse") and not b_blocked and st.grounded and not dead
-	var block := _held("bloquear") and not build_mode and st.grounded and not dead
+	var block := _held("bloquear") and not build_mode and st.grounded and not dead and _stun_t <= 0.0
 	if input_enabled and not dead:
 		if Input.is_action_just_pressed("andar"):
 			walk_toggle = not walk_toggle
@@ -621,9 +677,10 @@ func _physics_process(delta: float) -> void:
 		var roll: bool = Input.is_action_just_pressed("rodar") or injected.get("rodar", false)
 		if Input.is_action_just_pressed("agacharse") and InputHints.gamepad and moving and dir.length() > 0.5 and not b_blocked:
 			roll = true
-		if roll and not build_mode and st.grounded and _roll_wait <= 0.0 and not exhausted and not swimming and not action in ["roll", "climb_ledge", "hurt_front", "hurt_back"]:
+		if roll and not build_mode and st.grounded and _roll_wait <= 0.0 and not exhausted and not swimming and _stun_t <= 0.0 and not action in ["roll", "climb_ledge", "hurt_front", "hurt_back"]:
 			spend(COST_ROLL)
 			_start_roll(dir)
+			rolled.emit()
 	st.hp = hp
 	var deep := st.grounded and st.y < 0.3 and world.wg.deep_water(st.x, st.z)
 	if deep != swimming:
@@ -757,12 +814,18 @@ func _physics_process(delta: float) -> void:
 				var cycle := float(_anim_info(action).get("fps", 18)) * float(lc.get("phase_per_frame", 0.1))
 				var loco_cycle := float(_anim_info(an).get("fps", 11)) / float(_anim_info(an).get("frames", 8))
 				anim_speed = clampf(v / (float(NATURAL[an]) * cycle / loco_cycle), 0.6, 1.5)
-			action_t += delta * anim_speed
+			action_t += delta * (1.0 if _bow else anim_speed)
 		else:
 			action_t += delta
 		if not _target.is_empty() and not _fired and action_t >= _event_t:
 			_fired = true
 			gather_hit.emit(_target)
+		if _attacking(action) and not _fired and action_t >= _impact_time():
+			_fired = true
+			if _bow:
+				shot.emit()
+			else:
+				swung.emit(action == "attack_heavy")
 		if action in ["eat", "drink"] and not _fired and action_t >= _event_t:
 			_fired = true
 			if action == "eat":

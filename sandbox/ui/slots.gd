@@ -28,7 +28,7 @@ static func armor_of(inv: Dictionary) -> Array:
 		inv["arm"] = [null, null, null, null, null]
 	return inv["arm"]
 
-## Puntos de armadura mostrados (cuero 1, bronce 2, hierro 3 por pieza). Aún no reduce el daño.
+## Puntos de armadura mostrados (cuero 1, bronce 2, hierro 3 por pieza). El daño que quitan está en data/combate.json.
 static func armor_points(inv: Dictionary) -> int:
 	var n := 0
 	var a := armor_of(inv)
@@ -307,6 +307,10 @@ static func describe(sl: Dictionary) -> String:
 		if int(tool.get("dano", 0)) > 0:
 			st += " · daño %d" % tool["dano"]
 		lines.append(st)
+	var gear: Dictionary = Combat.data["armadura"].get(id, Combat.data["bloqueo"]["escudos"].get(id, {}))
+	if not gear.is_empty():
+		lines.append("%s %d %% · durabilidad %d/%d" % ["Para" if Combat.data["bloqueo"]["escudos"].has(id) else "Protege",
+			roundi(float(gear["quita"]) * 100.0), sl.get("d", gear["durabilidad"]), gear["durabilidad"]])
 	var f := Economy.food_of(id)
 	if not f.is_empty():
 		lines.append("Comida +%d%s" % [f["hambre"], " · salud +%d" % f["salud"] if f.has("salud") else ""])

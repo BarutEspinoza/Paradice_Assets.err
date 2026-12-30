@@ -2,3 +2,5 @@
 - 2026-12-22 · ORCHESTRATOR_24 recibe la orden de reinicio por etapas · copia de OBJETIVO/ETAPAS · detecta choques con decisiones directas del propietario (ver DECISIONES_PROPIETARIO.md) · E0 pendiente de confirmar escala
 - 2026-12-22 · E0 hecha con ambas escalas (64 y 32 px) · 1204 entradas: 64 px 915 se quedan / 188 se regeneran / 101 se rescatan · docs/orquestacion/e0/ + artefacto «Auditoría E0 de escala» · siguiente: confirmar escala y perspectiva para E1
 - 2026-12-22 · propietario elige probar base 32 px (fallback 64) · prueba de legibilidad del sandbox a 32 px · — · E1
+- 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 0: Godot 4.6 en el contenedor, 12 pruebas en verde; el pack reconstruido sale idéntico al del repositorio · sin subagentes (tareas cortas y dependientes) · siguiente: paleta B
+- 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 2: combate (`combat.gd`, `combat_net.gd`, `data/combate.json`, `test_combate.gd`); 13 pruebas en verde, con anfitrión y cliente · sin subagentes · pendiente: nadie lo jugó; no hay arte de arco ni de flecha

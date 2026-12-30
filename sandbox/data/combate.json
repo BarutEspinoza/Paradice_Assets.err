@@ -1,0 +1,49 @@
+{
+ "_nota": "Números del combate (etapa 1). El daño de cada arma está en economia.json > herramientas > dano. (supuesto) = se ajusta al probar.",
+ "mano": {"dano": 5, "alcance": 1.3},
+ "armas": {
+  "_nota": "alcance en metros desde el centro del jugador",
+  "garrote": {"alcance": 1.5},
+  "espada": {"alcance": 1.6},
+  "lanza": {"alcance": 2.0},
+  "hacha": {"alcance": 1.4},
+  "pico": {"alcance": 1.4}
+ },
+ "golpe": {
+  "impacto_s": 0.22,
+  "impacto_fuerte_s": 0.4,
+  "aguante_fuerte": 25,
+  "multiplicador_fuerte": 1.5,
+  "medio_arco_grados": 60,
+  "cadencia_s": 0.25
+ },
+ "rodar": {"aguante": 20, "invulnerable_s": 0.35, "cadencia_s": 0.6},
+ "bloqueo": {
+  "aguante_por_golpe": 18,
+  "guardia_rota_s": 0.6,
+  "medio_arco_grados": 90,
+  "arma": 0.25,
+  "escudos": {
+   "escudo_madera": {"quita": 0.5, "durabilidad": 60},
+   "escudo_hierro": {"quita": 0.75, "durabilidad": 250}
+  }
+ },
+ "armadura": {
+  "_nota": "Reparto del conjunto: cabeza 25 %, cuerpo 50 %, piernas 25 %. Conjunto: cuero 22 %, bronce 38 %, hierro 53 %. Durabilidad (supuesto).",
+  "gorro_cuero": {"quita": 0.055, "durabilidad": 60},
+  "peto_cuero": {"quita": 0.11, "durabilidad": 80},
+  "piernas_cuero": {"quita": 0.055, "durabilidad": 60},
+  "casco_bronce": {"quita": 0.095, "durabilidad": 150},
+  "peto_bronce": {"quita": 0.19, "durabilidad": 200},
+  "grebas_bronce": {"quita": 0.095, "durabilidad": 150},
+  "casco_hierro": {"quita": 0.1325, "durabilidad": 250},
+  "peto_hierro": {"quita": 0.265, "durabilidad": 320},
+  "grebas_hierro": {"quita": 0.1325, "durabilidad": 250}
+ },
+ "arco": {
+  "municion": "flechas",
+  "tensar_s": 0.6,
+  "alcance": 12.0,
+  "ancho": 0.5
+ }
+}

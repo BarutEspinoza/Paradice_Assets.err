@@ -378,6 +378,10 @@ func _on_player_added(n: Node) -> void:
 		p.gather_hit.connect(_send_act)
 		p.hurt.connect(func(a): world.message.emit("Daño: -%d de vida" % int(a)))
 		p.consume.connect(func(item): world.ask("srv_consume", [item]))
+		p.rolled.connect(func(): world.combat.ask("srv_roll"))
+		p.swung.connect(func(heavy): world.combat.ask("srv_swing", [p.facing, heavy]))
+		p.drew.connect(func(): world.combat.ask("srv_draw"))
+		p.shot.connect(func(): world.combat.ask("srv_shoot", [p.facing]))
 		if _cli_tp.x != INF:
 			p.teleport.call_deferred(_cli_tp.x, _cli_tp.y)
 

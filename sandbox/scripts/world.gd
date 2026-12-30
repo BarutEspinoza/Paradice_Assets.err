@@ -58,6 +58,7 @@ signal consumed(item: String)     # el servidor confirmo que se comio algo
 var pack: PackDB
 var building: Building           # construcción por bloques
 var eco: Eco                     # inventario, fabricación, pala, producción e hitos
+var combat: CombatNet            # golpes, escudo, armadura, flechas (autoridad del servidor)
 var ground: Ground               # suelo orgánico (null si el pack no lo trae)
 var wg: WorldGen
 var started := false
@@ -119,6 +120,10 @@ func _ready() -> void:
 	eco.name = "Eco"
 	eco.world = self
 	add_child(eco)
+	combat = CombatNet.new()
+	combat.name = "Combat"
+	combat.world = self
+	add_child(combat)
 	for k in ["horno", "fundicion"]:
 		if not pack.sprites.has("eco_" + k):
 			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
@@ -811,6 +816,7 @@ func _process(delta: float) -> void:
 		game_time += delta
 		_acc_prod += delta
 		eco.tick(delta)
+		combat.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
 			eco.produce(_acc_prod)
