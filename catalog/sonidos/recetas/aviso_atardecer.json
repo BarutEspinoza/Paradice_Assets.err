@@ -1,0 +1,159 @@
+{
+ "id": "aviso_atardecer",
+ "categoria": "avisos",
+ "descripcion": "Cae la tarde: trompa suave y campana grave",
+ "duracion": 3.2,
+ "variantes": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 392.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.49500000000000005,
+      0.45
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "dur": 1.1,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1100,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 293.66,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      1
+     ],
+     [
+      0.9,
+      0.45
+     ],
+     [
+      2.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "t": 0.75,
+   "dur": 2.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1000,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.9,
+      0.45
+     ],
+     [
+      2.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "t": 0.75,
+   "dur": 2.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": 587.33,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.0,
+   "dur": 2.0,
+   "env": {
+    "a": 0.015,
+    "caida": 2.0
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "fm",
+   "freq": 440.0,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.75,
+   "dur": 2.4,
+   "env": {
+    "a": 0.015,
+    "caida": 2.4
+   },
+   "ganancia_db": -12
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

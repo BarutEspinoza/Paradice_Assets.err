@@ -1,0 +1,119 @@
+{
+ "id": "lobo_aviso",
+ "categoria": "enemigos",
+ "descripcion": "Lobo: gruñido que crece antes de morder",
+ "duracion": 0.75,
+ "variantes": 3,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       78,
+       88
+      ]
+     ],
+     [
+      0.476,
+      [
+       105,
+       118
+      ]
+     ],
+     [
+      0.68,
+      [
+       90,
+       100
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.238,
+      0.6
+     ],
+     [
+      0.544,
+      1
+     ],
+     [
+      0.68,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.68,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 23,
+     "prof": 0.8,
+     "azar": 0.35
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 720,
+     "q": 1.4
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.40800000000000003,
+      1
+     ],
+     [
+      0.68,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "dur": 0.68,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 850,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 23,
+     "prof": 0.8,
+     "azar": 0.35
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

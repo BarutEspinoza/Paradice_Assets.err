@@ -1,0 +1,108 @@
+{
+ "id": "grillos",
+ "categoria": "ambiente",
+ "descripcion": "Grillos cercanos (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "pico_db": -20,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 4150,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 30,
+     "prof": 1.0,
+     "azar": 0.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.1,
+     "prof": 1.0,
+     "azar": 0.2
+    }
+   ],
+   "pan": -0.5
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 3750,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 30,
+     "prof": 1.0,
+     "azar": 0.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.6,
+     "prof": 1.0,
+     "azar": 0.2
+    }
+   ],
+   "pan": 0.45
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 4600,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 30,
+     "prof": 1.0,
+     "azar": 0.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.7,
+     "prof": 1.0,
+     "azar": 0.2
+    }
+   ],
+   "pan": 0.1
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.15,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  }
+ ],
+ "canales": 2,
+ "loop": true,
+ "crossfade": 1.5
+}

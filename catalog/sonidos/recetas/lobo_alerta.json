@@ -1,0 +1,190 @@
+{
+ "id": "lobo_alerta",
+ "categoria": "enemigos",
+ "descripcion": "Lobo: dos ladridos secos",
+ "duracion": 0.5,
+ "variantes": 3,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       250,
+       290
+      ]
+     ],
+     [
+      0.04,
+      [
+       320,
+       360
+      ]
+     ],
+     [
+      0.14,
+      [
+       150,
+       170
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.09,
+      0.5
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "dur": 0.17,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 0.9
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.004,
+    "caida": 0.09
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       270,
+       310
+      ]
+     ],
+     [
+      0.04,
+      [
+       340,
+       380
+      ]
+     ],
+     [
+      0.14,
+      [
+       150,
+       170
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.09,
+      0.5
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "t": 0.22,
+   "dur": 0.17,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 0.9
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.004,
+    "caida": 0.09
+   },
+   "ganancia_db": -8,
+   "t": 0.22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

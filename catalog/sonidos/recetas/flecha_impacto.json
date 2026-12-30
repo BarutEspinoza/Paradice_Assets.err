@@ -1,0 +1,52 @@
+{
+ "id": "flecha_impacto",
+ "categoria": "combate",
+ "descripcion": "La flecha se clava",
+ "duracion": 0.3,
+ "variantes": 4,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    230,
+    300
+   ],
+   "decaimiento": 0.4,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "clic",
+   "freq": [
+    900,
+    1500
+   ],
+   "dur_ms": 4,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 60,
+    "t": 0.05
+   },
+   "env": {
+    "a": 0.002,
+    "caida": 0.08
+   },
+   "ganancia_db": -5
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  }
+ ]
+}

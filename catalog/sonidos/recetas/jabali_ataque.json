@@ -1,0 +1,175 @@
+{
+ "id": "jabali_ataque",
+ "categoria": "enemigos",
+ "descripcion": "Jabalí: gruñido de embestida y pezuñas",
+ "duracion": 0.6,
+ "variantes": 3,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     115,
+     130
+    ],
+    "a": [
+     180,
+     200
+    ],
+    "t": 0.42
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.294,
+      0.7
+     ],
+     [
+      0.42,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.42,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -4,
+   "t": 0.02
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -4,
+   "t": 0.14
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -4,
+   "t": 0.25
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -4,
+   "t": 0.37
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "t": 0.05,
+   "dur": 0.3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      750
+     ],
+     "q": 1.4
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 40,
+     "prof": 0.5,
+     "azar": 0.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

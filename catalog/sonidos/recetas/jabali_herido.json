@@ -1,0 +1,134 @@
+{
+ "id": "jabali_herido",
+ "categoria": "enemigos",
+ "descripcion": "Jabalí: chillido corto",
+ "duracion": 0.4,
+ "variantes": 4,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       330,
+       370
+      ]
+     ],
+     [
+      0.06,
+      [
+       500,
+       560
+      ]
+     ],
+     [
+      0.24,
+      [
+       260,
+       300
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.015,
+      1
+     ],
+     [
+      0.18,
+      0.6
+     ],
+     [
+      0.27,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.28,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 38,
+     "prof": 0.45,
+     "azar": 0.2
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     130,
+     150
+    ],
+    "a": [
+     95,
+     110
+    ],
+    "t": 0.2
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.13999999999999999,
+      0.7
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "dur": 0.2,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

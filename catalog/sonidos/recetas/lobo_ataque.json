@@ -1,0 +1,127 @@
+{
+ "id": "lobo_ataque",
+ "categoria": "enemigos",
+ "descripcion": "Lobo: ladrido y dentellada",
+ "duracion": 0.4,
+ "variantes": 3,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       250,
+       290
+      ]
+     ],
+     [
+      0.04,
+      [
+       320,
+       360
+      ]
+     ],
+     [
+      0.14,
+      [
+       150,
+       170
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.09,
+      0.5
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.17,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 0.9
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.004,
+    "caida": 0.09
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "clic",
+   "freq": [
+    1300,
+    1900
+   ],
+   "dur_ms": 5,
+   "t": 0.17,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "decaimiento": 0.35,
+   "t": 0.17,
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

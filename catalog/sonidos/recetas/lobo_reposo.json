@@ -1,0 +1,181 @@
+{
+ "id": "lobo_reposo",
+ "categoria": "enemigos",
+ "descripcion": "Lobo: gruñido sordo y jadeo",
+ "duracion": 0.9,
+ "variantes": 4,
+ "pico_db": -17,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       78,
+       88
+      ]
+     ],
+     [
+      0.27999999999999997,
+      [
+       105,
+       118
+      ]
+     ],
+     [
+      0.4,
+      [
+       90,
+       100
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.13999999999999999,
+      0.6
+     ],
+     [
+      0.32000000000000006,
+      1
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.4,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 23,
+     "prof": 0.8,
+     "azar": 0.35
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 720,
+     "q": 1.4
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.24,
+      1
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "dur": 0.4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 850,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 23,
+     "prof": 0.8,
+     "azar": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "t": 0.48,
+   "dur": 0.15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1200,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "t": 0.68,
+   "dur": 0.15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1000,
+     "q": 0.9
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2500,
+   "q": 0.707
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+ "id": "dormir",
+ "categoria": "vida",
+ "descripcion": "Acostarse: nana de cuatro campanillas que bajan",
+ "duracion": 3.6,
+ "variantes": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "fm",
+   "freq": 659.25,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.0,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "fm",
+   "freq": 523.25,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.45,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "fm",
+   "freq": 440.0,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.9,
+   "dur": 2.0,
+   "env": {
+    "a": 0.015,
+    "caida": 2.0
+   },
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "fm",
+   "freq": 329.63,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 1.45,
+   "dur": 2.0,
+   "env": {
+    "a": 0.015,
+    "caida": 2.0
+   },
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 130.81,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.8,
+      1
+     ],
+     [
+      1.35,
+      0.45
+     ],
+     [
+      3.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "t": 0.2,
+   "dur": 3.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      1
+     ],
+     [
+      1.305,
+      0.45
+     ],
+     [
+      2.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "t": 0.3,
+   "dur": 2.9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.7,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

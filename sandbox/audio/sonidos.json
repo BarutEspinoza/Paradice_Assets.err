@@ -91,6 +91,21 @@
    ]
   },
   {
+   "id": "arco_tensar",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "arco_tensar_01.wav",
+    "arco_tensar_02.wav",
+    "arco_tensar_03.wav"
+   ],
+   "segundos": [
+    0.5098866213151927,
+    0.5094784580498867,
+    0.5096825396825397
+   ]
+  },
+  {
    "id": "aserradero_loop",
    "categoria": "estaciones",
    "loop": true,
@@ -121,6 +136,32 @@
    ]
   },
   {
+   "id": "aullido",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "aullido_01.wav",
+    "aullido_02.wav",
+    "aullido_03.wav"
+   ],
+   "segundos": [
+    3.2,
+    3.2,
+    3.2
+   ]
+  },
+  {
+   "id": "aviso_atardecer",
+   "categoria": "avisos",
+   "loop": false,
+   "archivos": [
+    "aviso_atardecer_01.wav"
+   ],
+   "segundos": [
+    3.2
+   ]
+  },
+  {
    "id": "beber",
    "categoria": "vida",
    "loop": false,
@@ -135,6 +176,21 @@
     0.8289342403628118,
     0.7992517006802721,
     0.8165986394557823
+   ]
+  },
+  {
+   "id": "buho",
+   "categoria": "ambiente",
+   "loop": false,
+   "archivos": [
+    "buho_01.wav",
+    "buho_02.wav",
+    "buho_03.wav"
+   ],
+   "segundos": [
+    2.0,
+    2.0,
+    2.0
    ]
   },
   {
@@ -246,6 +302,17 @@
    ]
   },
   {
+   "id": "dormir",
+   "categoria": "vida",
+   "loop": false,
+   "archivos": [
+    "dormir_01.wav"
+   ],
+   "segundos": [
+    3.6
+   ]
+  },
+  {
    "id": "escudo_bloqueo",
    "categoria": "combate",
    "loop": false,
@@ -337,6 +404,40 @@
    ]
   },
   {
+   "id": "flecha_disparo",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "flecha_disparo_01.wav",
+    "flecha_disparo_02.wav",
+    "flecha_disparo_03.wav",
+    "flecha_disparo_04.wav"
+   ],
+   "segundos": [
+    0.3713151927437642,
+    0.3726077097505669,
+    0.3715873015873016,
+    0.37786848072562357
+   ]
+  },
+  {
+   "id": "flecha_impacto",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "flecha_impacto_01.wav",
+    "flecha_impacto_02.wav",
+    "flecha_impacto_03.wav",
+    "flecha_impacto_04.wav"
+   ],
+   "segundos": [
+    0.08607709750566893,
+    0.08600907029478458,
+    0.08594104308390023,
+    0.08648526077097506
+   ]
+  },
+  {
    "id": "fuego_loop",
    "categoria": "ambiente",
    "loop": true,
@@ -351,6 +452,38 @@
     8.0,
     8.0,
     8.0
+   ]
+  },
+  {
+   "id": "gallo_amanecer",
+   "categoria": "ambiente",
+   "loop": false,
+   "archivos": [
+    "gallo_amanecer_01.wav",
+    "gallo_amanecer_02.wav"
+   ],
+   "segundos": [
+    2.167437641723356,
+    2.13984126984127
+   ]
+  },
+  {
+   "id": "golpe_armadura",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "golpe_armadura_01.wav",
+    "golpe_armadura_02.wav",
+    "golpe_armadura_03.wav",
+    "golpe_armadura_04.wav",
+    "golpe_armadura_05.wav"
+   ],
+   "segundos": [
+    0.21160997732426304,
+    0.2219501133786848,
+    0.18977324263038547,
+    0.2093424036281179,
+    0.2329705215419501
    ]
   },
   {
@@ -393,6 +526,32 @@
     0.2545124716553288,
     0.262108843537415,
     0.2701133786848073
+   ]
+  },
+  {
+   "id": "grillos",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "grillos_01.ogg"
+   ],
+   "segundos": [
+    16.0
+   ]
+  },
+  {
+   "id": "guardia_rota",
+   "categoria": "combate",
+   "loop": false,
+   "archivos": [
+    "guardia_rota_01.wav",
+    "guardia_rota_02.wav",
+    "guardia_rota_03.wav"
+   ],
+   "segundos": [
+    0.6661451247165533,
+    0.6659410430839002,
+    0.6595238095238095
    ]
   },
   {
@@ -501,6 +660,282 @@
    ]
   },
   {
+   "id": "jabali_alerta",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "jabali_alerta_01.wav",
+    "jabali_alerta_02.wav",
+    "jabali_alerta_03.wav"
+   ],
+   "segundos": [
+    0.2795238095238095,
+    0.2793424036281179,
+    0.2788208616780045
+   ]
+  },
+  {
+   "id": "jabali_ataque",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "jabali_ataque_01.wav",
+    "jabali_ataque_02.wav",
+    "jabali_ataque_03.wav"
+   ],
+   "segundos": [
+    0.5687074829931973,
+    0.5688888888888889,
+    0.5780725623582766
+   ]
+  },
+  {
+   "id": "jabali_aviso",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "jabali_aviso_01.wav",
+    "jabali_aviso_02.wav",
+    "jabali_aviso_03.wav"
+   ],
+   "segundos": [
+    0.6999773242630386,
+    0.6999773242630386,
+    0.6999773242630386
+   ]
+  },
+  {
+   "id": "jabali_herido",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "jabali_herido_01.wav",
+    "jabali_herido_02.wav",
+    "jabali_herido_03.wav",
+    "jabali_herido_04.wav"
+   ],
+   "segundos": [
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "jabali_muerte",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "jabali_muerte_01.wav",
+    "jabali_muerte_02.wav"
+   ],
+   "segundos": [
+    1.1295011337868481,
+    1.176281179138322
+   ]
+  },
+  {
+   "id": "jabali_reposo",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "jabali_reposo_01.wav",
+    "jabali_reposo_02.wav",
+    "jabali_reposo_03.wav",
+    "jabali_reposo_04.wav"
+   ],
+   "segundos": [
+    0.509750566893424,
+    0.5112925170068027,
+    0.5099546485260771,
+    0.5095691609977324
+   ]
+  },
+  {
+   "id": "limo_alerta",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "limo_alerta_01.wav",
+    "limo_alerta_02.wav",
+    "limo_alerta_03.wav"
+   ],
+   "segundos": [
+    0.29861678004535147,
+    0.298140589569161,
+    0.29891156462585033
+   ]
+  },
+  {
+   "id": "limo_ataque",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "limo_ataque_01.wav",
+    "limo_ataque_02.wav",
+    "limo_ataque_03.wav"
+   ],
+   "segundos": [
+    0.2724716553287982,
+    0.29158730158730156,
+    0.27321995464852605
+   ]
+  },
+  {
+   "id": "limo_aviso",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "limo_aviso_01.wav",
+    "limo_aviso_02.wav",
+    "limo_aviso_03.wav"
+   ],
+   "segundos": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  {
+   "id": "limo_herido",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "limo_herido_01.wav",
+    "limo_herido_02.wav",
+    "limo_herido_03.wav",
+    "limo_herido_04.wav"
+   ],
+   "segundos": [
+    0.17598639455782314,
+    0.17482993197278912,
+    0.1754875283446712,
+    0.17621315192743764
+   ]
+  },
+  {
+   "id": "limo_muerte",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "limo_muerte_01.wav",
+    "limo_muerte_02.wav"
+   ],
+   "segundos": [
+    1.0482086167800453,
+    1.0494104308390022
+   ]
+  },
+  {
+   "id": "limo_reposo",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "limo_reposo_01.wav",
+    "limo_reposo_02.wav",
+    "limo_reposo_03.wav",
+    "limo_reposo_04.wav"
+   ],
+   "segundos": [
+    0.4592517006802721,
+    0.4307709750566893,
+    0.38108843537414966,
+    0.4480498866213152
+   ]
+  },
+  {
+   "id": "lobo_alerta",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "lobo_alerta_01.wav",
+    "lobo_alerta_02.wav",
+    "lobo_alerta_03.wav"
+   ],
+   "segundos": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "lobo_ataque",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "lobo_ataque_01.wav",
+    "lobo_ataque_02.wav",
+    "lobo_ataque_03.wav"
+   ],
+   "segundos": [
+    0.3368253968253968,
+    0.33678004535147393,
+    0.33721088435374147
+   ]
+  },
+  {
+   "id": "lobo_aviso",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "lobo_aviso_01.wav",
+    "lobo_aviso_02.wav",
+    "lobo_aviso_03.wav"
+   ],
+   "segundos": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  {
+   "id": "lobo_herido",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "lobo_herido_01.wav",
+    "lobo_herido_02.wav",
+    "lobo_herido_03.wav",
+    "lobo_herido_04.wav"
+   ],
+   "segundos": [
+    0.34997732426303857,
+    0.34997732426303857,
+    0.34997732426303857,
+    0.34997732426303857
+   ]
+  },
+  {
+   "id": "lobo_muerte",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "lobo_muerte_01.wav",
+    "lobo_muerte_02.wav"
+   ],
+   "segundos": [
+    1.3999773242630384,
+    1.3999773242630384
+   ]
+  },
+  {
+   "id": "lobo_reposo",
+   "categoria": "enemigos",
+   "loop": false,
+   "archivos": [
+    "lobo_reposo_01.wav",
+    "lobo_reposo_02.wav",
+    "lobo_reposo_03.wav",
+    "lobo_reposo_04.wav"
+   ],
+   "segundos": [
+    0.8297052154195012,
+    0.8302267573696145,
+    0.8299546485260771,
+    0.829342403628118
+   ]
+  },
+  {
    "id": "mina_loop",
    "categoria": "estaciones",
    "loop": true,
@@ -546,6 +981,17 @@
    ]
   },
   {
+   "id": "musica_combate",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_combate_01.ogg"
+   ],
+   "segundos": [
+    41.98498866213152
+   ]
+  },
+  {
    "id": "musica_exploracion_dia",
    "categoria": "musica",
    "loop": false,
@@ -576,6 +1022,17 @@
    ],
    "segundos": [
     76.59331065759638
+   ]
+  },
+  {
+   "id": "musica_noche_tensa",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_noche_tensa_01.ogg"
+   ],
+   "segundos": [
+    51.07165532879819
    ]
   },
   {

@@ -1,0 +1,109 @@
+{
+ "id": "jabali_alerta",
+ "categoria": "enemigos",
+ "descripcion": "Jabalí: resoplido de sorpresa",
+ "duracion": 0.4,
+ "variantes": 3,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      750
+     ],
+     "q": 1.4
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 40,
+     "prof": 0.5,
+     "azar": 0.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     90,
+     105
+    ],
+    "a": [
+     140,
+     160
+    ],
+    "t": 0.22
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.154,
+      0.7
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "t": 0.05,
+   "dur": 0.22,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  }
+ ]
+}

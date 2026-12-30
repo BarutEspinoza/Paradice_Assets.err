@@ -1,0 +1,68 @@
+{
+ "id": "limo_reposo",
+ "categoria": "enemigos",
+ "descripcion": "Limo: burbujeo tranquilo",
+ "duracion": 0.6,
+ "variantes": 4,
+ "pico_db": -15,
+ "capas": [
+  {
+   "tipo": "granos",
+   "grano": "burbuja",
+   "t": 0.0,
+   "dur": 0.45,
+   "densidad": [
+    8,
+    14
+   ],
+   "freq_grano": [
+    250,
+    650
+   ],
+   "dur_grano_ms": [
+    15,
+    45
+   ],
+   "ganancia_db": 0,
+   "env": {
+    "a": 0.01,
+    "caida": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     170,
+     210
+    ],
+    "a": [
+     230,
+     270
+    ],
+    "t": 0.2
+   },
+   "env": {
+    "a": 0.03,
+    "caida": 0.2
+   },
+   "ganancia_db": -8,
+   "t": 0.1
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "id": "flecha_disparo",
+ "categoria": "combate",
+ "descripcion": "Arco: la cuerda suelta y la flecha silba",
+ "duracion": 0.5,
+ "variantes": 4,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "cuerda",
+   "freq": [
+    105,
+    125
+   ],
+   "dur": 0.3,
+   "decaimiento": 0.25,
+   "brillo": 0.45,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "t": 0.02,
+   "dur": 0.32,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        [
+         1200,
+         1500
+        ]
+       ],
+       [
+        0.28,
+        [
+         2800,
+         3400
+        ]
+       ]
+      ]
+     },
+     "q": 2.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 150,
+    "a": 80,
+    "t": 0.07
+   },
+   "env": {
+    "a": 0.002,
+    "caida": 0.08
+   },
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "id": "lobo_muerte",
+ "categoria": "enemigos",
+ "descripcion": "Lobo: gemido que se apaga",
+ "duracion": 1.4,
+ "variantes": 2,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       620,
+       660
+      ]
+     ],
+     [
+      0.084,
+      [
+       744.0,
+       792.0
+      ]
+     ],
+     [
+      0.42,
+      [
+       400,
+       430
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.015,
+      1
+     ],
+     [
+      0.252,
+      0.55
+     ],
+     [
+      0.42,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.42,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2200,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 11,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       470,
+       500
+      ]
+     ],
+     [
+      0.15000000000000002,
+      [
+       564.0,
+       600.0
+      ]
+     ],
+     [
+      0.75,
+      [
+       200,
+       230
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.015,
+      1
+     ],
+     [
+      0.44999999999999996,
+      0.55
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "t": 0.45,
+   "dur": 0.75,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2200,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 11,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -8,
+   "t": 0.95
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.2
+   },
+   "ganancia_db": -10,
+   "t": 0.95,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "id": "guardia_rota",
+ "categoria": "combate",
+ "descripcion": "Guardia rota: crujido y nota que se hunde",
+ "duracion": 0.8,
+ "variantes": 3,
+ "pico_db": -4,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    140
+   ],
+   "decaimiento": 1.1,
+   "golpe_ms": 3,
+   "rugosidad": 0.7,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    300,
+    360
+   ],
+   "decaimiento": 0.45,
+   "brillo": 0.6,
+   "dispersion": 0.1,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "granos",
+   "dur": 0.18,
+   "densidad": [
+    120,
+    180
+   ],
+   "freq_grano": [
+    800,
+    3000
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2,
+   "ganancia_db": -12,
+   "env": {
+    "a": 0.005,
+    "caida": 0.15
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "de": [
+     330,
+     350
+    ],
+    "a": [
+     110,
+     120
+    ],
+    "t": 0.4
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "t": 0.06,
+   "dur": 0.45,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "saturar",
+   "drive": 1.4
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

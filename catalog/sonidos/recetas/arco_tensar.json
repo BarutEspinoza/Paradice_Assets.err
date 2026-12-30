@@ -1,0 +1,90 @@
+{
+ "id": "arco_tensar",
+ "categoria": "combate",
+ "descripcion": "Arco: madera y cuerda que se tensan",
+ "duracion": 0.6,
+ "variantes": 3,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "granos",
+   "grano": "tono",
+   "dur": 0.5,
+   "densidad": [
+    45,
+    60
+   ],
+   "freq_grano": [
+    260,
+    520
+   ],
+   "dur_grano_ms": [
+    6,
+    14
+   ],
+   "ganancia_db": 0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      0.6
+     ],
+     [
+      0.42,
+      1
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      1
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "dur": 0.5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 350,
+      "a": 900,
+      "t": 0.45
+     },
+     "q": 2.5
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2500,
+   "q": 0.707
+  }
+ ]
+}

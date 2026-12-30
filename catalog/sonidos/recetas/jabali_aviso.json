@@ -1,0 +1,201 @@
+{
+ "id": "jabali_aviso",
+ "categoria": "enemigos",
+ "descripcion": "Jabalí: dos resoplidos y escarba antes de embestir",
+ "duracion": 0.7,
+ "variantes": 3,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "dur": 0.16,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      750
+     ],
+     "q": 1.4
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 40,
+     "prof": 0.5,
+     "azar": 0.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "t": 0.22,
+   "dur": 0.2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      750
+     ],
+     "q": 1.4
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 40,
+     "prof": 0.5,
+     "azar": 0.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     85,
+     95
+    ],
+    "a": [
+     120,
+     135
+    ],
+    "t": 0.36
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.252,
+      0.7
+     ],
+     [
+      0.36,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "t": 0.22,
+   "dur": 0.36,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "t": 0.45,
+   "dur": 0.14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -6,
+   "t": 0.45
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

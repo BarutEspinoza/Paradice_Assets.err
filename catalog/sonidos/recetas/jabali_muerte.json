@@ -1,0 +1,156 @@
+{
+ "id": "jabali_muerte",
+ "categoria": "enemigos",
+ "descripcion": "Jabalí: gruñido que se apaga y cae",
+ "duracion": 1.4,
+ "variantes": 2,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "de": [
+     430,
+     470
+    ],
+    "a": [
+     150,
+     170
+    ],
+    "t": 0.55
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "dur": 0.62,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 26,
+     "prof": 0.5,
+     "azar": 0.2
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1600,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     130,
+     145
+    ],
+    "a": [
+     55,
+     65
+    ],
+    "t": 0.75
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.5249999999999999,
+      0.7
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "t": 0.05,
+   "dur": 0.75,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 120,
+    "a": 48,
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.003,
+    "caida": 0.12
+   },
+   "ganancia_db": -2,
+   "t": 0.82
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.004,
+    "caida": 0.25
+   },
+   "ganancia_db": -5,
+   "t": 0.82,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

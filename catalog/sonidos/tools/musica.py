@@ -70,3 +70,72 @@ pieza("musica_exploracion_tarde", "Exploración de tarde: cuerdas y campanillas,
       [Am, F, C, G, Am, Em, F, C, Dm, G, Am], ["E4", "G4", "A4", "C5", "D5", "E5", "G5"], "campana", 0.7)
 pieza("musica_noche", "Noche: notas muy espaciadas, casi una nana", 5, 8.0,
       [Am, Em, F, C, Dm, Am, F, G, Am], ["A4", "C5", "D5", "E5", "G5"], "campana", 0.8)
+
+
+# ---- Etapa 1: noche tensa y combate (con tambores suaves).
+def tambor(f, t, g, pan=0.0):
+    return {"tipo": "modal", "material": "madera_hueca", "freq": f, "t": round(t, 3), "decaimiento": 1.0, "golpe_ms": 4,
+            "ganancia_db": round(g, 1), "pan": pan}
+
+
+def bombo(t, g):
+    return {"tipo": "osc", "forma": "sine", "freq": {"de": 110, "a": 48, "t": 0.12}, "t": round(t, 3), "dur": 0.4,
+            "env": {"a": 0.006, "caida": 0.38}, "ganancia_db": round(g, 1)}
+
+
+def guardar(nombre, desc, dur, capas, sala):
+    receta = {"id": nombre, "categoria": "musica", "descripcion": desc, "duracion": dur, "variantes": 1, "canales": 2,
+              "pico_db": -6, "capas": capas, "fx": [{"tipo": "filtro", "modo": "lp", "corte": 4800, "q": 0.707},
+                                                    {"tipo": "reverb", "sala": sala, "mezcla": 0.24, "amortiguacion": 0.55}]}
+    (DIR / (nombre + ".json")).write_text(json.dumps(receta, ensure_ascii=False, indent=1) + "\n")
+
+
+def noche_tensa():
+    """La menor con sextas y segundas: pedal grave, latido y campanas sueltas."""
+    r = random.Random(17)
+    capas, compas = [], 6.0
+    acordes = [["A2", "E3", "C4"], ["A2", "F3", "C4"], ["A2", "E3", "B3"], ["G2", "D3", "A3"],
+               ["F2", "C3", "A3"], ["E2", "B2", "G3"], ["A2", "E3", "C4"], ["A2", "E3", "B3"]]
+    for i, ac in enumerate(acordes):
+        t = 0.4 + i * compas
+        for k, n in enumerate(ac):
+            capas.append(colchon(hz(n), t, compas + 2.0, -16 - 2 * k, (0.0, -0.4, 0.4)[k]))
+        for j in range(4):   # latido
+            capas.append(bombo(t + j * 1.5, -13))
+            capas.append(bombo(t + j * 1.5 + 0.28, -17))
+        for j in range(8):   # cuerda que insiste
+            capas.append(cuerda(hz(ac[1]) if j % 4 != 3 else hz(ac[2]), t + j * 0.75, 0.8, -15 + r.uniform(-2, 0), -0.25, 0.2))
+        if i % 2 == 1:
+            for b, n in zip((1.5, 3.7), r.sample(["E5", "F5", "B4", "C5"], 2)):
+                capas.append(campana(hz(n), t + b, 2.6, -16, r.uniform(-0.3, 0.3)))
+    guardar("musica_noche_tensa", "Noche tensa: latido grave, cuerda que insiste y campanas sueltas",
+            round(0.4 + len(acordes) * compas + 3.0, 1), capas, 0.75)
+
+
+def combate():
+    """Mi menor a 116 pulsos: tambores de madera, bajo en corcheas y una melodía corta."""
+    r = random.Random(23)
+    capas, pulso = [], 60.0 / 116
+    compas = pulso * 4
+    acordes = [["E2", "E3", "G3", "B3"], ["E2", "E3", "G3", "B3"], ["C2", "C3", "E3", "G3"], ["D2", "D3", "F3", "A3"]] * 5
+    motivo = [["E4", "G4", "A4", "B4"], ["B4", "A4", "G4", "E4"], ["C5", "B4", "G4", "E4"], ["D5", "B4", "A4", "D4"]]
+    for i, (bajo, *notas) in enumerate(acordes):
+        t = 0.1 + i * compas
+        for k, n in enumerate(notas):
+            capas.append(colchon(hz(n), t, compas + 0.4, -23, (-0.4, 0.0, 0.4)[k]))
+        for j in range(8):
+            capas.append(cuerda(hz(bajo) * (2 if j in (3, 7) else 1), t + j * pulso / 2, 0.5, -9 if j % 2 == 0 else -13, 0.0, 0.3))
+        for j in (0, 2):
+            capas.append(bombo(t + j * pulso, -7))
+        capas.append(bombo(t + 2.5 * pulso, -12))
+        for j, f in ((1, 190), (3, 200), (3.5, 150)):
+            capas.append(tambor(f, t + j * pulso, -13 if j != 3.5 else -17, 0.25 if f > 160 else -0.25))
+        if i >= 4:
+            for j, n in zip((0, 1.5, 2, 3), motivo[i % 4]):
+                capas.append(cuerda(hz(n), t + j * pulso + r.uniform(-0.01, 0.01), 0.9, -9 + r.uniform(-1.5, 0.5),
+                                    0.2 if i % 8 < 4 else -0.2, 0.45))
+    guardar("musica_combate", "Combate: tambores de madera, bajo vivo y arpa corta", round(0.1 + len(acordes) * compas + 1.2, 1), capas, 0.45)
+
+
+noche_tensa()
+combate()

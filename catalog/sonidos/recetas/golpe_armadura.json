@@ -1,0 +1,80 @@
+{
+ "id": "golpe_armadura",
+ "categoria": "combate",
+ "descripcion": "Golpe que para la armadura: placa sorda",
+ "duracion": 0.4,
+ "variantes": 5,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    360,
+    470
+   ],
+   "decaimiento": [
+    0.2,
+    0.3
+   ],
+   "brillo": 0.55,
+   "golpe_ms": 1.5,
+   "dispersion": 0.08,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "clic",
+   "freq": [
+    1200,
+    2000
+   ],
+   "dur_ms": 3,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.003,
+    "caida": 0.08
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 150,
+    "a": 65,
+    "t": 0.07
+   },
+   "env": {
+    "a": 0.002,
+    "caida": 0.11
+   },
+   "ganancia_db": -1
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.07,
+   "amortiguacion": 0.55
+  }
+ ]
+}

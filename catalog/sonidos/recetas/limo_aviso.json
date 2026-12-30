@@ -1,0 +1,87 @@
+{
+ "id": "limo_aviso",
+ "categoria": "enemigos",
+ "descripcion": "Limo: se hincha antes de saltar, burbujeo que sube",
+ "duracion": 0.6,
+ "variantes": 3,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     150,
+     180
+    ],
+    "a": [
+     420,
+     480
+    ],
+    "t": 0.48
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      0.4
+     ],
+     [
+      0.42,
+      1
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "vibrato": {
+    "hz": 14,
+    "semitonos": 0.8
+   }
+  },
+  {
+   "tipo": "granos",
+   "grano": "burbuja",
+   "t": 0.05,
+   "dur": 0.45,
+   "densidad": [
+    25,
+    40
+   ],
+   "freq_grano": [
+    300,
+    900
+   ],
+   "dur_grano_ms": [
+    15,
+    45
+   ],
+   "ganancia_db": -9,
+   "env": {
+    "a": 0.01,
+    "caida": 0.45
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

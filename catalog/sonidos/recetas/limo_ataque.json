@@ -1,0 +1,88 @@
+{
+ "id": "limo_ataque",
+ "categoria": "enemigos",
+ "descripcion": "Limo: salto y chof",
+ "duracion": 0.45,
+ "variantes": 3,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     380,
+     440
+    ],
+    "a": [
+     110,
+     130
+    ],
+    "t": 0.14
+   },
+   "env": {
+    "a": 0.008,
+    "caida": 0.22
+   },
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "env": {
+    "a": 0.004,
+    "caida": 0.16
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 1800,
+      "a": 500,
+      "t": 0.15
+     },
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "grano": "burbuja",
+   "t": 0.02,
+   "dur": 0.25,
+   "densidad": [
+    40,
+    60
+   ],
+   "freq_grano": [
+    250,
+    700
+   ],
+   "dur_grano_ms": [
+    15,
+    45
+   ],
+   "ganancia_db": -10,
+   "env": {
+    "a": 0.01,
+    "caida": 0.2
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

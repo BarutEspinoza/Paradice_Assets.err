@@ -1,5 +1,6 @@
 # © 2026 Byleem Codex.
 # Pasa la salida de `audio batch` a sandbox/audio: efectos en WAV; bucles y música en OGG (ffmpeg).
+# El lote puede ser parcial: se funde con el sonidos.json que ya haya.
 #   python3 catalog/sonidos/tools/exportar_juego.py <salida_batch> sandbox/audio
 import json
 import shutil
@@ -23,4 +24,10 @@ for e in meta["sonidos"]:
             shutil.copyfile(src / a, dst / n)
         nombres.append(n)
     e["archivos"] = nombres
+# Si el destino ya tiene sonidos, se conservan: solo se sustituyen los de este lote.
+previo = dst / "sonidos.json"
+if previo.exists():
+    todos = {e["id"]: e for e in json.loads(previo.read_text())["sonidos"]}
+    todos.update({e["id"]: e for e in meta["sonidos"]})
+    meta["sonidos"] = [todos[i] for i in sorted(todos)]
 (dst / "sonidos.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")

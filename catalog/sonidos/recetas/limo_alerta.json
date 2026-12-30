@@ -1,0 +1,82 @@
+{
+ "id": "limo_alerta",
+ "categoria": "enemigos",
+ "descripcion": "Limo: te ha visto, dos blips que suben",
+ "duracion": 0.4,
+ "variantes": 3,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     260,
+     290
+    ],
+    "a": [
+     390,
+     430
+    ],
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.008,
+    "caida": 0.12
+   },
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     330,
+     360
+    ],
+    "a": [
+     560,
+     620
+    ],
+    "t": 0.08
+   },
+   "env": {
+    "a": 0.008,
+    "caida": 0.14
+   },
+   "ganancia_db": 0,
+   "t": 0.14
+  },
+  {
+   "tipo": "granos",
+   "grano": "burbuja",
+   "t": 0.0,
+   "dur": 0.25,
+   "densidad": [
+    15,
+    25
+   ],
+   "freq_grano": [
+    500,
+    1100
+   ],
+   "dur_grano_ms": [
+    15,
+    45
+   ],
+   "ganancia_db": -14,
+   "env": {
+    "a": 0.01,
+    "caida": 0.25
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  }
+ ]
+}

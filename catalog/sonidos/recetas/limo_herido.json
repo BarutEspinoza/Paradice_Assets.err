@@ -1,0 +1,78 @@
+{
+ "id": "limo_herido",
+ "categoria": "enemigos",
+ "descripcion": "Limo: chapoteo corto y agudo al recibir un golpe",
+ "duracion": 0.3,
+ "variantes": 4,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     620,
+     720
+    ],
+    "a": [
+     240,
+     280
+    ],
+    "t": 0.11
+   },
+   "env": {
+    "a": 0.004,
+    "caida": 0.17
+   },
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "a": 0.003,
+    "caida": 0.09
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "grano": "burbuja",
+   "t": 0.01,
+   "dur": 0.14,
+   "densidad": [
+    30,
+    50
+   ],
+   "freq_grano": [
+    500,
+    1200
+   ],
+   "dur_grano_ms": [
+    15,
+    45
+   ],
+   "ganancia_db": -12,
+   "env": {
+    "a": 0.01,
+    "caida": 0.14
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  }
+ ]
+}

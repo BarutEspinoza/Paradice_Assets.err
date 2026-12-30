@@ -1,0 +1,160 @@
+{
+ "id": "aullido",
+ "categoria": "enemigos",
+ "descripcion": "Aullido de lobo a lo lejos",
+ "duracion": 3.2,
+ "variantes": 3,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       285,
+       305
+      ]
+     ],
+     [
+      0.45,
+      [
+       470,
+       500
+      ]
+     ],
+     [
+      1.7,
+      [
+       455,
+       480
+      ]
+     ],
+     [
+      2.6,
+      [
+       300,
+       325
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.8
+     ],
+     [
+      1.1,
+      1
+     ],
+     [
+      2.0,
+      0.6
+     ],
+     [
+      2.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 2.6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1400,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 5.2,
+    "semitonos": 0.25
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       570,
+       610
+      ]
+     ],
+     [
+      0.45,
+      [
+       940,
+       1000
+      ]
+     ],
+     [
+      1.7,
+      [
+       910,
+       960
+      ]
+     ],
+     [
+      2.6,
+      [
+       600,
+       650
+      ]
+     ]
+    ]
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      0.7
+     ],
+     [
+      1.8,
+      0.5
+     ],
+     [
+      2.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "dur": 2.6,
+   "vibrato": {
+    "hz": 5.2,
+    "semitonos": 0.25
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "jabali_reposo",
+ "categoria": "enemigos",
+ "descripcion": "Jabalí: hozar con gruñidos bajos",
+ "duracion": 0.7,
+ "variantes": 4,
+ "pico_db": -15,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     80,
+     95
+    ],
+    "a": [
+     70,
+     80
+    ],
+    "t": 0.18
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.126,
+      0.7
+     ],
+     [
+      0.18,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "dur": 0.18,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 480,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "de": [
+     75,
+     90
+    ],
+    "a": [
+     95,
+     105
+    ],
+    "t": 0.22
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.154,
+      0.7
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "t": 0.28,
+   "dur": 0.22,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 32,
+     "prof": 0.75,
+     "azar": 0.3
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 480,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "t": 0.12,
+   "dur": 0.2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2500,
+   "q": 0.707
+  }
+ ]
+}

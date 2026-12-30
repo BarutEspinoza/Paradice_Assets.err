@@ -24,12 +24,31 @@ const EFECTOS := {
 	"cofre_abrir": [-7, 2, 16], "cofre_cerrar": [-7, 2, 16], "herramienta_rompe": [-5, 2, 18],
 	"fabricar_listo": [-6, 1, 14], "hogar_construido": [-4, 1, 0], "nivel_mejora": [-6, 1, 0],
 	"ui_abrir": [-9, 2, 0], "ui_atras": [-9, 2, 0], "ui_click": [-9, 3, 0], "ui_error": [-8, 1, 0], "inventario_mover": [-7, 3, 0],
+	# enemigos: <kind>_<aviso|ataque|herido|muerte|alerta|reposo>
+	"limo_aviso": [-4, 2, 24], "limo_ataque": [-5, 2, 22], "limo_herido": [-5, 3, 22], "limo_muerte": [-5, 2, 24],
+	"limo_alerta": [-7, 2, 20], "limo_reposo": [-10, 2, 12],
+	"jabali_aviso": [-3, 2, 26], "jabali_ataque": [-4, 2, 26], "jabali_herido": [-5, 3, 24], "jabali_muerte": [-4, 2, 28],
+	"jabali_alerta": [-6, 2, 24], "jabali_reposo": [-10, 2, 14],
+	"lobo_aviso": [-3, 2, 26], "lobo_ataque": [-4, 2, 26], "lobo_herido": [-5, 3, 24], "lobo_muerte": [-4, 2, 28],
+	"lobo_alerta": [-6, 2, 30], "lobo_reposo": [-10, 2, 14], "aullido": [-7, 1, 70],
+	# combate
+	"flecha_disparo": [-6, 3, 24], "flecha_impacto": [-7, 3, 22], "arco_tensar": [-8, 2, 14],
+	"guardia_rota": [-3, 2, 22], "golpe_armadura": [-6, 3, 20],
+	# noche, amanecer y cama (alcance 0 = aviso sin posición)
+	"buho": [-9, 1, 30], "gallo_amanecer": [-8, 1, 0], "aviso_atardecer": [-7, 1, 0], "dormir": [-7, 1, 0],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
 	"ambiente_bosque_dia": -9.0, "ambiente_noche": -8.0, "ambiente_playa_olas": -7.0, "ambiente_viento_nieve": -9.0,
-	"ambiente_rio": -8.0}
-const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0}
+	"ambiente_rio": -8.0, "grillos": -13.0}
+const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
+	"musica_noche_tensa": -13.0, "musica_combate": -12.0}
+const CLASES_ENEMIGO := ["limo", "jabali", "lobo"]
+## estado del enemigo -> sufijo del sonido que se toca al entrar en él
+const ESTADO_SONIDO := {"windup": "aviso", "attack": "ataque", "hurt": "herido", "dead": "muerte", "alert": "alerta"}
+const PERSIGUEN := ["chase", "windup", "attack"]
+const COMBATE_M := 18.0      # enemigo persiguiendo a esta distancia: música de combate
+const AMENAZA_M := 30.0      # de noche, enemigo vivo a esta distancia: música tensa
 const EDIFICIO_BUCLE := {"fogata": "fuego_loop", "horno": "horno_loop", "fundicion": "horno_loop",
 	"aserradero": "aserradero_loop", "mina": "mina_loop"}
 const AMBIENTES := ["ambiente_bosque_dia", "ambiente_noche", "ambiente_playa_olas", "ambiente_viento_nieve", "ambiente_rio"]
@@ -39,7 +58,8 @@ const MENSAJES := [["Se ha roto:", "herramienta_rompe"], ["Hogar construido", "h
 	["Guardado en el cofre", "cofre_cerrar"], ["Recogido:", "recoger_objeto"], ["altan", "ui_error"], ["No tienes", "ui_error"],
 	["Necesitas", "ui_error"], ["necesitas", "ui_error"], ["Inventario lleno", "ui_error"], ["No se puede", "ui_error"],
 	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"]]
-const SIN_TONO := ["hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso"]
+const SIN_TONO := ["hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
+	"gallo_amanecer", "aviso_atardecer", "dormir"]
 
 var mudo := false                 # sin salida de audio (pruebas sin cabeza); la lógica sigue igual
 var noche_forzada := false
@@ -70,6 +90,15 @@ var _pausa := false
 var _hambre_t := 0.0
 var _pendientes: Array = []      # [instante, id, posición]: sonidos a mitad de una animación
 var _musica_fin := 0.0
+var _clase_antes := ""
+var _enemigos: Dictionary = {}    # instance_id -> {estado, reposo, aullido}
+var _combate_hasta := 0.0
+var _amenaza_hasta := 0.0
+var _hora_antes := -1.0
+var _sonado: Dictionary = {}      # aviso -> instante en que sonó (para no repetirlo)
+var _guardia := [-10.0, Vector2.ZERO]   # último bloqueo oído por la señal de combate
+var _buho_t := 12.0
+var _aullido_libre := 0.0
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -89,7 +118,7 @@ func _ready() -> void:
 		_voces.append({"p": p, "id": "", "hasta": 0.0, "desde": 0.0})
 	_trabajo = _plano("Efectos")
 	_musica = _plano("Musica")
-	for c in ["base", "agua"]:
+	for c in ["base", "agua", "bichos"]:
 		_capas[c] = {"id": "", "i": 0, "p": [_plano("Ambiente"), _plano("Ambiente")]}
 	get_tree().node_added.connect(_on_node)
 
@@ -290,10 +319,12 @@ func frame(main: Node, delta: float) -> void:
 			return
 		_main = main
 		_jugadores.clear()
+		_olvidar()
 	_visto = reloj
 	var lp: Node = main.local_player
 	if not main.playing or lp == null or main.world == null or not main.world.started:
 		hay_oyente = false
+		_olvidar()
 		return
 	var world: Node = main.world
 	oyente = Vector2(lp.dx, lp.dz)
@@ -301,6 +332,9 @@ func frame(main: Node, delta: float) -> void:
 	cam_yaw = main.cam_yaw
 	for p in main.players.get_children():
 		observar(world, p, delta)
+	_conectar(world)
+	_observar_enemigos(world, delta)
+	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
 	_t_entorno -= delta
@@ -356,7 +390,9 @@ func observar(world: Node, p: Node, _delta: float) -> void:
 	if p.hp < float(o["hp"]) - 0.5 and p.hp > 0.0 and reloj >= o["herido_t"]:
 		o["herido_t"] = reloj + 0.4
 		if anim.begins_with("block"):
-			play("escudo_bloqueo", pos)
+			# si la señal de combate ya lo contó (bloqueo o guardia rota), no suena dos veces
+			if not (reloj - float(_guardia[0]) < 0.6 and pos.distance_to(_guardia[1]) < 3.0):
+				play("escudo_bloqueo", pos)
 		else:
 			play("herido_fuerte" if float(o["hp"]) - p.hp >= 8.0 else "herido", pos)
 	o["hp"] = p.hp
@@ -386,7 +422,9 @@ func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
 		# pasar el mismo tajo de parado a andando no lo repite
 		var mismo := ("_attack_" in anim or "_slash" in anim) and ("_attack_" in antes or "_slash" in antes) \
 			and anim.right(1) == antes.right(1) and anim != antes
-		if not mismo:
+		if p.get("_bow") == true:      # solo se sabe del jugador propio
+			play("arco_tensar", pos)
+		elif not mismo:
 			play("espada_swing", pos, 2.0 if anim == "attack_heavy" else 0.0)
 		return
 	if anim == antes and not anim in ["roll", "jump_start", "climb_ledge", "eat", "drink"]:
@@ -402,6 +440,8 @@ func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
 			play("aterrizaje", pos)
 		"death":
 			play("muerte", pos)
+		"sleep":
+			dormir()
 		"eat":
 			play("comer", pos)
 		"drink":
@@ -409,6 +449,118 @@ func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
 		"use_tool":
 			if p.equipped("main_hand") == "hoe":
 				_pendientes.append([reloj + 0.25, "pala_tierra", pos])   # cuando entra la hoja
+
+# ------------------------------------------------------------------ combate y enemigos
+func _conectar(world: Node) -> void:
+	var c: Variant = world.get("combat")
+	if c == null:
+		return
+	if not c.fx.is_connected(_on_fx):
+		c.fx.connect(_on_fx)
+	if not c.arrow_fired.is_connected(_on_flecha):
+		c.arrow_fired.connect(_on_flecha)
+
+func _on_fx(kind: String, pos: Vector2) -> void:
+	match kind:
+		"bloqueo":
+			_guardia = [reloj, pos]
+			play("escudo_bloqueo", pos)
+		"guardia_rota":
+			_guardia = [reloj, pos]
+			play("guardia_rota", pos)
+		"armadura":
+			play("golpe_armadura", pos)
+
+func _on_flecha(desde: Vector2, hasta: Vector2) -> void:
+	play("flecha_disparo", desde)
+	_pendientes.append([reloj + desde.distance_to(hasta) / 35.0, "flecha_impacto", hasta])
+
+## Los enemigos no llaman al audio: se deduce de `kind` y `state`, que son iguales en anfitrión y cliente.
+func _observar_enemigos(world: Node, delta: float) -> void:
+	var vistos: Dictionary = {}
+	var noche := es_noche(world)
+	for n in get_tree().get_nodes_in_group("enemy"):
+		if not world.is_ancestor_of(n):
+			continue
+		var kind := String(n.get("kind"))
+		if not kind in CLASES_ENEMIGO:
+			continue
+		var estado := String(n.get("state"))
+		var pos: Vector2 = n.combat_pos()
+		var key: int = n.get_instance_id()
+		var o: Dictionary = _enemigos.get(key, {})
+		if o.is_empty():          # recién aparecido: sin ruido hasta que cambie
+			o = {"estado": estado, "reposo": randf_range(3.0, 10.0), "aullido": randf_range(8.0, 30.0)}
+		elif estado != o["estado"]:
+			var sufijo: String = ESTADO_SONIDO.get(estado, "")
+			if sufijo != "" and (estado != "alert" or o["estado"] in ["idle", "patrol", "return"]):
+				play(kind + "_" + sufijo, pos)
+			o["estado"] = estado
+		vistos[key] = o
+		if estado == "dead":
+			continue
+		var d := pos.distance_to(oyente)
+		if d <= COMBATE_M and estado in PERSIGUEN:
+			_combate_hasta = reloj + 6.0
+		if d <= AMENAZA_M:
+			_amenaza_hasta = reloj + 10.0
+		if estado in ["idle", "patrol"]:
+			o["reposo"] -= delta
+			if o["reposo"] <= 0.0:
+				o["reposo"] = randf_range(6.0, 14.0)
+				play(kind + "_reposo", pos)
+		if kind == "lobo" and noche and estado in ["idle", "patrol", "alert", "chase", "search"]:
+			o["aullido"] -= delta
+			if o["aullido"] <= 0.0:
+				o["aullido"] = randf_range(25.0, 60.0)
+				if reloj >= _aullido_libre:       # la manada no aúlla toda a la vez
+					_aullido_libre = reloj + 15.0
+					play("aullido", pos)
+	_enemigos = vistos
+
+func _olvidar() -> void:
+	_enemigos.clear()
+	_hora_antes = -1.0
+	_combate_hasta = 0.0
+	_amenaza_hasta = 0.0
+
+# ------------------------------------------------------------------ reloj y cama
+## Sonido de acostarse. Lo dispara la animación "sleep" o el salto de la noche; la cama puede llamarlo.
+func dormir() -> void:
+	_una_vez("dormir", 20.0)
+
+func _una_vez(id: String, espera: float, retraso: float = 0.0) -> void:
+	if reloj - float(_sonado.get(id, -1e9)) < espera:
+		return
+	_sonado[id] = reloj
+	if retraso > 0.0:
+		_pendientes.append([reloj + retraso, id, null])
+	else:
+		play(id)
+
+## Atardecer a las 18:00 y gallo a las 06:00; si la noche se salta (todos duermen), suenan cama y gallo.
+func _reloj_paso(world: Node) -> void:
+	var v: Variant = world.get("hora")
+	if v == null:
+		return
+	var h := float(v)
+	var antes := _hora_antes
+	_hora_antes = h
+	if antes < 0.0:
+		return
+	var paso := fposmod(h - antes, 24.0)
+	if paso > 0.0 and paso < 1.0:
+		if _cruza(antes, paso, Clock.DUSK):
+			_una_vez("aviso_atardecer", 60.0)
+		if _cruza(antes, paso, Clock.DAWN):
+			_una_vez("gallo_amanecer", 60.0)
+	elif paso >= 1.0 and paso < 14.0 and (antes >= Clock.NIGHT or antes < Clock.DAWN) and h >= Clock.DAWN and h < Clock.DAWN + 2.0:
+		dormir()
+		_una_vez("gallo_amanecer", 60.0, 3.0)
+
+static func _cruza(antes: float, paso: float, marca: float) -> bool:
+	var d := fposmod(marca - antes, 24.0)
+	return d > 0.0 and d <= paso
 
 # ------------------------------------------------------------------ superficie
 ## Sonido de paso según el agua, el bloque pisado o el suelo del bioma.
@@ -484,6 +636,15 @@ func _entorno(world: Node, lp: Node) -> void:
 	var agua := agua_cerca(wg, lp.px, lp.pz)
 	_capa("base", base, 0.0)
 	_capa("agua", "" if agua[0] == base else agua[0], agua[1])
+	# de noche, grillos en prado y bosque, y algún búho alrededor
+	var noche := es_noche(world)
+	var monte := noche and ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), true) == "ambiente_noche"
+	_capa("bichos", "grillos" if monte else "", 0.0)
+	if monte:
+		_buho_t -= 0.5
+		if _buho_t <= 0.0:
+			_buho_t = randf_range(30.0, 75.0)
+			play("buho", oyente + Vector2.from_angle(randf() * TAU) * randf_range(8.0, 18.0))
 	# un bucle posicional por tipo, en el edificio más cercano
 	var cerca: Dictionary = {}
 	for e in world.all_buildings():
@@ -529,24 +690,64 @@ func _capa(capa: String, id: String, vol: float) -> void:
 func ambiente_actual(capa: String = "base") -> String:
 	return _capas[capa]["id"]
 
+## Qué toca sonar: combate > noche con amenaza > noche > día (dos piezas que se turnan).
+func _clase_pedida(activa: bool) -> String:
+	if not activa:
+		return ""
+	if reloj < _combate_hasta:
+		return "combate"
+	if es_noche(_main.world):
+		return "tensa" if reloj < _amenaza_hasta else "noche"
+	return "dia"
+
+static func _clase(id: String) -> String:
+	match id:
+		"musica_combate":
+			return "combate"
+		"musica_noche_tensa":
+			return "tensa"
+		"musica_noche":
+			return "noche"
+	return "dia"
+
 func _musica_paso(delta: float, activa: bool) -> void:
-	var noche := activa and es_noche(_main.world)
+	var clase := _clase_pedida(activa)
 	if musica_id != "":
-		var fuera := not activa or (musica_id == "musica_noche") != noche
-		_musica_vol = move_toward(_musica_vol, 0.0 if fuera else 1.0, delta / 4.0)
+		var fuera := clase != _clase(musica_id)
+		# el combate entra y corta deprisa; lo demás, con calma
+		var fundido := 1.0 if clase == "combate" else 4.0
+		_musica_vol = move_toward(_musica_vol, 0.0 if fuera else 1.0, delta / fundido)
 		_musica.volume_db = float(MUSICA[musica_id]) + linear_to_db(maxf(_musica_vol, 0.001))
 		var fin := reloj >= _musica_fin
 		if fin or (fuera and _musica_vol <= 0.0):
 			_musica.stop()
 			musica_id = ""
 			_musica_espera = randf_range(45.0, 110.0) if fin else 10.0
+			if clase == "combate" or (clase == "tensa" and fuera):
+				_musica_espera = 0.0      # la tensión no espera
+			elif clase == "tensa":
+				_musica_espera = randf_range(8.0, 20.0)
 		return
 	if not activa:
 		_musica_espera = 8.0
 		return
 	_musica_espera -= delta
+	if clase == "tensa" and _clase_antes != "tensa":
+		_musica_espera = minf(_musica_espera, 0.0)
+	_clase_antes = clase
+	if clase == "combate":
+		_musica_espera = 0.0
 	if _musica_espera <= 0.0:
-		empezar_musica("musica_noche" if noche else ["musica_exploracion_dia", "musica_exploracion_tarde"][_turno % 2])
+		match clase:
+			"combate":
+				empezar_musica("musica_combate")
+				_musica_vol = 0.5
+			"tensa":
+				empezar_musica("musica_noche_tensa")
+			"noche":
+				empezar_musica("musica_noche")
+			_:
+				empezar_musica(["musica_exploracion_dia", "musica_exploracion_tarde"][_turno % 2])
 		_turno += 1
 
 func empezar_musica(id: String) -> void:
