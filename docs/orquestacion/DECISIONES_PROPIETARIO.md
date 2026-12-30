@@ -34,3 +34,10 @@
 | 2026-12-24 | Pide zip completo nuevo (su copia dejó de funcionar), «ya con sonidos»; pregunta por qué no está cargada la UX/UI nueva. | Entregado completo v5. Encargados: UX/UI J2 según bocetos aprobados e integración de audio en el juego. |
 | 2026-12-25 | El aviso de controles (p. ej. «F Usar mesa de trabajo») siempre aparece en medio de la pantalla: moverlo. | Movido abajo, justo encima de la barra rápida. |
 | 2026-12-25 | Boceto de un enemigo muy inteligente, casi como un jugador (p. ej. detecta al jugador con menos vida); pregunta qué habilidades serían buenas. | Encargado: documento de IA de enemigos y simulador interactivo para verlo en acción. |
+| 2026-12-30 | Paleta: elige la opción vívida (B «Vívido»). | Pendiente aplicar en el motor y regenerar el pack (etapa 1). |
+| 2026-12-30 | Clima por estaciones de un planeta: ciclo de estaciones que se repite para todo el mundo (tormentas eléctricas, tormentas, nevadas…), con excepciones por bioma (zonas siempre nevadas, etc.). | Va al plan por etapas. |
+| 2026-12-30 | Asaltos a tu casa: sí, para que el jugador aprenda a protegerse. | Va al plan (etapa mundo vivo). |
+| 2026-12-30 | NPC contratables: en pueblos hay gente buscando empleo; se llevan a la finca, se les asignan rutinas de trabajo; un vigilante toca la campana en un asalto y todos pasan a modo pelea, como un pueblo realista. IA de NPC realmente inteligente: cubrirse y atacar, buscar mejores posiciones, los de escudo y armadura protegen a los demás, como una batalla real. | Va al plan. |
+| 2026-12-30 | Tecnología: sin armas de fuego; llegar hasta cierto nivel tecnológico y no avanzar más (tope a definir con el dueño). | Va al plan con opciones de tope. |
+| 2026-12-30 | Sonidos de la galería: todos se escuchan bien; faltan muchos más. | Va al plan (biblioteca de audio grande). |
+| 2026-12-30 | Aprueba arrancar la etapa 1 (combate, noche, primeros enemigos), pero primero fijar todo el plan de etapas en un archivo. | Encargado: documento del plan completo. |
