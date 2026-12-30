@@ -13,6 +13,7 @@ const TARGETS := "combat_target"
 const LAG := 0.1
 
 signal arrow_fired(from: Vector2, to: Vector2)   # para dibujar la flecha (en todos los equipos)
+signal fx(kind: String, pos: Vector2)           # "bloqueo" | "guardia_rota" | "armadura" (en todos los equipos)
 
 var world: World
 var _f: Dictionary = {}   # servidor: peer -> {st, rest, roll_until, roll_ready, broken_until, swing_ready, draw_at}
@@ -202,11 +203,19 @@ func hit_player(id: int, base: float, from: Vector2) -> float:
 			world._to(id, "cl_msg", ["Se ha roto: %s." % Economy.name_of(gone)])
 	if changed:
 		world.send_inv(id)
+	var kind := "guardia_rota" if broken else ("bloqueo" if block > 0.0 else ("armadura" if Combat.armor_fraction(arm) > 0.0 else ""))
+	if kind != "":
+		cl_fx(kind, Vector2(p.px, p.pz))
+		cl_fx.rpc(kind, Vector2(p.px, p.pz))
 	if id == multiplayer.get_unique_id():
 		cl_hit(dmg, from, cost, broken)
 	else:
 		cl_hit.rpc_id(id, dmg, from, cost, broken)
 	return dmg
+
+@rpc("authority", "call_remote", "reliable")
+func cl_fx(kind: String, pos: Vector2) -> void:
+	fx.emit(kind, pos)
 
 @rpc("authority", "call_remote", "reliable")
 func cl_hit(dmg: float, from: Vector2, block_cost: float, broken: bool) -> void:

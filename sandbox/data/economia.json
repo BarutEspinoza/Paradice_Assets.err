@@ -28,6 +28,8 @@
   }
  },
  "objetos": {
+  "gelatina": {"nombre": "Gelatina", "color": "7ad06a", "forma": "gota", "pila": 99},
+  "piel": {"nombre": "Piel", "color": "a06a3c", "forma": "monton", "pila": 99},
   "tronco": {
    "nombre": "Tronco",
    "color": "8a5a30",

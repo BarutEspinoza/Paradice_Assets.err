@@ -33,6 +33,9 @@ const HARV := {
 ## Lo que se coloca en el mundo desde el objeto del mismo id.
 const BUILD := {
 	"fogata": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Fogata", "sprite": "edif_fogata"},
+	"antorcha": {"half": Vector2(0.18, 0.18), "solid": true, "label": "Antorcha", "sprite": "lit_torch_post"},
+	"farol": {"half": Vector2(0.2, 0.2), "solid": true, "label": "Farol", "sprite": "lit_lantern_iron"},
+	"cama": {"half": Vector2(0.45, 0.48), "solid": true, "label": "Cama", "sprite": "mob_bed_single"},
 	"cofre": {"half": Vector2(0.45, 0.33), "solid": true, "label": "Cofre", "sprite": "edif_cofre"},
 	"mesa_trabajo": {"half": Vector2(0.5, 0.42), "solid": true, "label": "Mesa de trabajo", "sprite": "edif_banco"},
 	"horno": {"half": Vector2(0.47, 0.42), "solid": true, "label": "Horno", "sprite": "eco_horno"},
@@ -59,6 +62,13 @@ var pack: PackDB
 var building: Building           # construcción por bloques
 var eco: Eco                     # inventario, fabricación, pala, producción e hitos
 var combat: CombatNet            # golpes, escudo, armadura, flechas (autoridad del servidor)
+var clock: Clock                 # hora y día
+var lights: Lights               # oscuridad y alcance de las luces
+var enemies: EnemyDirector       # enemigos (autoridad del servidor)
+var difficulty := "normal"       # "tranquila" | "normal" | "dura"
+var hora: float:                 # 0..24; lo leen audio y luces
+	get:
+		return clock.hour() if clock != null else Clock.START_H
 var ground: Ground               # suelo orgánico (null si el pack no lo trae)
 var wg: WorldGen
 var started := false
@@ -124,6 +134,18 @@ func _ready() -> void:
 	combat.name = "Combat"
 	combat.world = self
 	add_child(combat)
+	clock = Clock.new()
+	clock.name = "Clock"
+	clock.world = self
+	add_child(clock)
+	lights = Lights.new()
+	lights.name = "Lights"
+	lights.world = self
+	add_child(lights)
+	enemies = EnemyDirector.new()
+	enemies.name = "Enemies"
+	enemies.world = self
+	add_child(enemies)
 	for k in ["horno", "fundicion"]:
 		if not pack.sprites.has("eco_" + k):
 			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
@@ -235,6 +257,9 @@ func load_state(data: Dictionary) -> void:
 	chars.clear()
 	used_profiles = data.get("perfiles", false)
 	building.homes = data.get("homes", {}).duplicate(true)
+	# partidas sin reloj: la hora empieza a contar ahora (08:00)
+	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
+	difficulty = String(data.get("difficulty", "normal"))
 
 func save_dict() -> Dictionary:
 	var players := saved_players.duplicate(true)
@@ -242,7 +267,8 @@ func save_dict() -> Dictionary:
 		players[names.get(id, "?")] = _player_data(id)
 	return {"seed": seed_value, "gen": gen, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
-		"homes": building.homes.duplicate(true), "perfiles": used_profiles}
+		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
+		"clock0": clock.zero, "difficulty": difficulty}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -817,6 +843,7 @@ func _process(delta: float) -> void:
 		_acc_prod += delta
 		eco.tick(delta)
 		combat.tick(delta)
+		enemies.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
 			eco.produce(_acc_prod)
@@ -1031,6 +1058,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	Inv.norm(inv[id])
 	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops, gen])
 	send_inv(id)
+	clock.send(id)
 	building.send_home(id)
 	join_done.emit(id)
 

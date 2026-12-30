@@ -22,3 +22,18 @@ Lo que un carril puede dar por hecho del otro. El paso 3 lo amplía (reloj, luz,
 | Reparto de la armadura: cabeza, cuerpo, piernas | 25 · 50 · 25 % |
 | Durabilidad de escudos y armadura | `combate.json` |
 | Bloquear por la espalda | no sirve |
+
+## Reloj, luz y enemigos
+- **Reloj** (hecho, `scripts/clock.gd`): `world.hora` (0–24), `world.clock.day()`, `Clock.is_night(h)`, `Clock.is_dusk(h)`. Empieza a las 08:00; 1 s real = 1 min de juego.
+- **Luz** (`scripts/light.gd`, `world.lights`): `is_lit(pos: Vector2) -> bool`. Luces colocables: `antorcha` 5 m, `fogata` 7 m, `farol` 8 m (ya en `World.BUILD`; números en `data/luz.json`).
+- **Hogar:** dentro = `world.building.room_at(casilla)` no vacío.
+- **Enemigos** (`scripts/enemies/`, `world.enemies`, `data/enemigos.json`): `tick(dt)` en el servidor. Cada enemigo es un nodo bajo `World` en los grupos `enemy` y, en el servidor, `combat_target`, con:
+  - `kind`: `"limo"`, `"jabali"`, `"lobo"`.
+  - `state`: `"idle"`, `"patrol"`, `"alert"`, `"chase"`, `"search"`, `"return"`, `"windup"` (aviso, ≥ 0,45 s), `"attack"`, `"hurt"`, `"dead"`, `"flee"`. Igual en anfitrión y cliente.
+  - `combat_pos()`.
+- **Sonidos:** `audio.gd` deduce de `kind`/`state` y de las señales `world.combat.fx(kind, pos)` y `arrow_fired`. Los enemigos no llaman al audio.
+- **Dificultad:** `world.difficulty` = `"tranquila"` (ningún enemigo agresivo), `"normal"`, `"dura"`.
+- **Botín:** `gelatina`, `semilla_arbol`, `carne_cruda`, `piel`.
+
+## Guardado
+Ya se guardan `clock0` y `difficulty`; una partida sin reloj abre a las 08:00. La versión 4 (con camas y sacos, y respaldo antes de migrar) se cierra en el paso 6.
