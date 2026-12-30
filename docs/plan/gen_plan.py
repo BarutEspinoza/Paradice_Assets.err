@@ -53,8 +53,9 @@ def subs(texto):
 
 etapas, linea = [], []
 peso = {"S": 1, "M": 2, "L": 3, "XL": 4}
+depende = {f[0]: f[3] for f in ([c.strip() for c in l.strip("|").split("|")] for l in D["Las etapas de un vistazo"].split("\n") if l.startswith("|")) if f[0].isdigit()}
 for titulo, cuerpo in secs:
-    m = re.match(r"Etapa (\d)\. (.+)", titulo)
+    m = re.match(r"Etapa (\d+)\. (.+)", titulo)
     if not m:
         continue
     n, nombre = m.group(1), m.group(2)
@@ -66,7 +67,7 @@ for titulo, cuerpo in secs:
     etapas.append(f"""<section class=etapa id=e{n}><h2><span class=num>{n}</span> {inline(nombre)} <span class="tam t{tam}">{tam}</span></h2>
 <p class=meta><b>Meta:</b> {inline(s["Meta"])}</p><h3>Hecho cuando</h3><div class=checks>{bloques(s["Hecho cuando"])}</div>{det}</section>""")
     linea.append(f'<li><a href="#e{n}"><span class=num>{n}</span><span class=nom>{inline(nombre)}</span>'
-                 f'<span class=barra><i class=t{tam} style="width:{peso[tam]*25}%"></i></span><b>{tam}</b></a></li>')
+                 f'<span class=barra><i class=t{tam} style="width:{peso[tam]*25}%"></i></span><b>{tam}</b><small>Depende de: {inline(depende[n])}</small></a></li>')
 
 decis = []
 _, ds = subs(D["Decisiones pendientes del propietario"])
@@ -90,7 +91,7 @@ def seccion(ident, titulo, claves):
     cuerpo = "".join("<h2>%s</h2>%s" % (inline(k.replace(" (transversal)", "")), bloques(D[k])) for k in claves)
     return f'<section id={ident}>{cuerpo}</section>'
 
-intro = seccion("vision", "", ["Visión", "El pilar: «No eres el único que juega en este mundo»", "El ciclo del juego"])
+intro = seccion("vision", "", ["Visión", "El pilar: «No eres el único que juega en este mundo»", "El ciclo del juego", "Novedades: aprobado y propuesto"])
 hoy = seccion("hoy", "", ["Estado real de hoy"])
 reparto = seccion("reparto", "", ["Cómo repartir el trabajo entre equipos"])
 trans = "".join('<section><details class=trans id=x%d><summary>%s</summary>%s</details></section>' % (
@@ -111,7 +112,7 @@ main{max-width:1060px;margin:0 auto;padding:0 10px 40px}
 section{background:var(--perga);border:4px solid var(--tierra);box-shadow:0 0 0 4px var(--madera2),0 0 0 8px var(--tierra);margin:26px 8px;padding:16px;min-width:0}
 h2{margin:14px 0 6px;font-size:clamp(18px,3.2vw,25px);color:var(--madera);border-bottom:4px dotted var(--madera2);padding-bottom:6px}
 h2:first-child{margin-top:0}h3{margin:14px 0 6px;font-size:16px}
-.num{display:inline-block;background:var(--madera);color:var(--perga);padding:0 9px;border:2px solid var(--tierra)}
+.num{display:inline-block;white-space:nowrap;background:var(--madera);color:var(--perga);padding:0 7px;border:2px solid var(--tierra)}
 .etapa>h2{display:flex;gap:10px;align-items:flex-start}.etapa>h2 .tam{margin-left:auto}.tam{font-size:15px;padding:1px 9px;border:2px solid var(--tierra);color:var(--tinta)}
 .tS,.tM{background:var(--pasto)}.tL{background:var(--oro)}.tXL{background:#ef8a5a}
 .meta{background:#dcebb4;border:3px solid var(--hoja);padding:9px 11px;margin:8px 0}
@@ -125,7 +126,7 @@ th,td{border:2px solid var(--madera2);padding:5px 8px;text-align:left;vertical-a
 code{font-size:.88em;background:#fff6df;padding:0 3px;overflow-wrap:anywhere}
 pre{background:var(--tierra);color:var(--perga);padding:10px;overflow-x:auto;font-size:13px}
 .linea{list-style:none;padding:0;margin:8px 0}.linea a{display:grid;grid-template-columns:36px minmax(0,230px) 1fr 30px;gap:8px;align-items:center;color:var(--tinta);text-decoration:none;padding:4px}
-.linea a:hover{background:#ffe9a8}.linea .num{text-align:center}.barra{height:18px;background:#e3c98f;border:2px solid var(--tierra)}
+.linea small{grid-column:2/-1;color:var(--suave);font-size:12px}.linea a:hover{background:#ffe9a8}.linea .num{text-align:center}.barra{height:18px;background:#e3c98f;border:2px solid var(--tierra)}
 .barra i{display:block;height:100%;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 fieldset.card{background:var(--perga2);border:3px solid var(--tierra);padding:10px;margin:0;min-width:0}legend{background:var(--perga);border:2px solid var(--tierra);padding:3px 8px;font-size:14px}
@@ -152,13 +153,13 @@ r.hidden=false;r.value=t;let ok=false;try{await navigator.clipboard.writeText(t)
 $("#estado").textContent=ok?"Copiado. Pégalo en el chat.":"No se pudo copiar solo: selecciona el texto de abajo y cópialo."});
 function abrir(){const e=document.getElementById(location.hash.slice(1));if(e&&e.tagName==="DETAILS"){e.open=true}}addEventListener("hashchange",abrir);abrir();"""
 
-nav = [("vision", "Visión"), ("hoy", "Hoy"), ("linea", "Etapas")] + [("e%d" % i, str(i)) for i in range(1, 10)] + [("reparto", "Equipos"), ("temas", "Sistemas"), ("decisiones", "Decisiones")]
+nav = [("vision", "Visión"), ("hoy", "Hoy"), ("linea", "Etapas")] + [("e%d" % i, str(i)) for i in range(1, len(etapas) + 1)] + [("reparto", "Equipos"), ("temas", "Sistemas"), ("decisiones", "Decisiones")]
 pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paradice · Plan del juego completo</title><link rel="icon" href="data:,"><style>{CSS}</style></head><body>
-<header><h1>PARADICE</h1><p>Plan del juego completo en 9 etapas. No eres el único que juega en este mundo.</p><div class=suelo></div></header>
+<header><h1>PARADICE</h1><p>Plan del juego completo en {len(etapas)} etapas. No eres el único que juega en este mundo.</p><div class=suelo></div></header>
 <nav aria-label="Secciones">{"".join('<a href="#%s">%s</a>' % x for x in nav)}</nav><main>
 {intro}
-<section id=linea><h2>Línea de etapas</h2><p class=nota>El largo de la barra es el tamaño relativo (M, L, XL). No son fechas.</p><ol class=linea>{"".join(linea)}</ol></section>
+<section id=linea><h2>Línea de etapas</h2><p class=nota>El largo de la barra es el tamaño relativo (M, L, XL). Debajo, de qué etapas depende. No son fechas.</p><ol class=linea>{"".join(linea)}</ol></section>
 {hoy}
 {"".join(etapas)}
 {reparto}
