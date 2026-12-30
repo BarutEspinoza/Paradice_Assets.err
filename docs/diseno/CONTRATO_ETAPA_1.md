@@ -37,3 +37,8 @@ Lo que un carril puede dar por hecho del otro. El paso 3 lo amplía (reloj, luz,
 
 ## Guardado
 Ya se guardan `clock0` y `difficulty`; una partida sin reloj abre a las 08:00. La versión 4 (con camas y sacos, y respaldo antes de migrar) se cierra en el paso 6.
+
+## Cama y muerte (hecho, `scripts/rest.gd`, `world.rest`) · valores (supuesto)
+- Dormir no exige hogar; fijar la reaparición sí. Dormir se interrumpe al recibir daño o alejarse 2 m.
+- El saco solo lo recoge su dueño, al pasar a 1,2 m.
+- El guardado es versión 4: `clock0`, `difficulty`, `beds`, `sacks`. Antes de migrar se deja `mundo.v3.bak`.

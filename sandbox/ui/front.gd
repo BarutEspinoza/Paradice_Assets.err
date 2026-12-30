@@ -19,6 +19,7 @@ var view_dir := 1
 var radius := 62500.0
 var _dialog: FileDialog
 
+const DIFFICULTIES := [["tranquila", "Tranquila"], ["normal", "Normal"], ["dura", "Dura"]]
 const RADII := [["Pequeño\n4 km", 4000.0], ["Medio\n16 km", 16000.0], ["Grande\n62,5 km", 62500.0]]
 const NAME_COLORS := ["ffffff", "f25959", "66a0ff", "73e680", "ffe666", "bf80f2", "ffa64d"]
 
@@ -388,11 +389,22 @@ func show_worlds(focus_new: bool = false) -> void:
 				for ch in sizes[j].get_children():
 					ch.queue_free()
 			UIKit.rect(sizes[i], 0, 0, 106, 48, UIKit.ring(3, 2)))
-	var create := UIKit.button(n, "Crear y entrar" if mode == "solo" else "Crear y abrir partida", 22, 280, 330, 40, func(): _create_world(wname.text), "verde")
+	UIKit.label(n, "Dificultad", 22, 278, 13, UIKit.MUTED)
+	var levels: Array = []
+	for i in DIFFICULTIES.size():
+		var d: Array = DIFFICULTIES[i]
+		var b := UIKit.button(n, d[1], 22 + i * 111, 300, 106, 36, Callable(), "" if d[0] == main.new_difficulty else "no", 14)
+		levels.append(b)
+		b.pressed.connect(func():
+			main.new_difficulty = d[0]
+			for j in levels.size():
+				for st in ["normal", "hover", "pressed"]:
+					levels[j].add_theme_stylebox_override(st, UIKit.box("b_normal" if DIFFICULTIES[j][0] == d[0] else "b_no", 2, 8)))
+	var create := UIKit.button(n, "Crear y entrar" if mode == "solo" else "Crear y abrir partida", 22, 342, 330, 40, func(): _create_world(wname.text), "verde")
 	if mode == "multi":
-		UIKit.label(n, "Unirse a otra partida (IP)", 22, 344, 13, UIKit.MUTED)
-		ip_edit = _edit(n, "127.0.0.1", 22, 362, 330, 36)
-		UIKit.button(n, "Unirse", 22, 408, 330, 40, _join)
+		UIKit.label(n, "Unirse a otra partida (IP)", 22, 400, 13, UIKit.MUTED)
+		ip_edit = _edit(n, "127.0.0.1", 22, 418, 330, 36)
+		UIKit.button(n, "Unirse", 22, 464, 330, 40, _join)
 	var prof := Profiles.load_profile(char_name)
 	var info := UIKit.label(c, "Personaje: %s (%s)%s" % [char_name, Profiles.role_name(prof.get("role", "")).to_lower(),
 		" · puerto %d" % main.PORT if mode == "multi" else ""], 120, 645, 14, Color.WHITE)

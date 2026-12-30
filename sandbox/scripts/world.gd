@@ -66,6 +66,7 @@ var clock: Clock                 # hora y día
 var lights: Lights               # oscuridad y alcance de las luces
 var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
+var rest: RestNet                # cama, sueño y saco al morir
 var hora: float:                 # 0..24; lo leen audio y luces
 	get:
 		return clock.hour() if clock != null else Clock.START_H
@@ -146,6 +147,10 @@ func _ready() -> void:
 	enemies.name = "Enemies"
 	enemies.world = self
 	add_child(enemies)
+	rest = RestNet.new()
+	rest.name = "Rest"
+	rest.world = self
+	add_child(rest)
 	for k in ["horno", "fundicion"]:
 		if not pack.sprites.has("eco_" + k):
 			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
@@ -260,6 +265,7 @@ func load_state(data: Dictionary) -> void:
 	# partidas sin reloj: la hora empieza a contar ahora (08:00)
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
+	rest.load_state(data)
 
 func save_dict() -> Dictionary:
 	var players := saved_players.duplicate(true)
@@ -268,7 +274,8 @@ func save_dict() -> Dictionary:
 	return {"seed": seed_value, "gen": gen, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
-		"clock0": clock.zero, "difficulty": difficulty}
+		"clock0": clock.zero, "difficulty": difficulty,
+		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true)}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -844,6 +851,7 @@ func _process(delta: float) -> void:
 		eco.tick(delta)
 		combat.tick(delta)
 		enemies.tick(delta)
+		rest.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
 			eco.produce(_acc_prod)
@@ -940,6 +948,9 @@ func upgrade_cost(b: Dictionary) -> Dictionary:
 	return Eco.upgrade_cost(b)
 
 func respawn_point(id: int, pname: String = "") -> Vector2:
+	var bed: Variant = rest.bed_point()
+	if bed != null:
+		return bed
 	var home: Variant = building.home_point()
 	if home != null:
 		return home
@@ -969,6 +980,13 @@ func _to(peer: int, m: String, args: Array) -> void:
 		callv(m, args)
 	else:
 		callv("rpc_id", [peer, m] + args)
+
+## Como _to, pero hacia un componente hijo (Rest...).
+func _to_node(node: Node, peer: int, m: String, args: Array) -> void:
+	if peer == multiplayer.get_unique_id():
+		node.callv(m, args)
+	else:
+		node.callv("rpc_id", [peer, m] + args)
 
 ## Peticion cliente -> servidor.
 func ask(m: String, args: Array = []) -> void:
@@ -1059,6 +1077,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops, gen])
 	send_inv(id)
 	clock.send(id)
+	rest.join(id)
 	building.send_home(id)
 	join_done.emit(id)
 

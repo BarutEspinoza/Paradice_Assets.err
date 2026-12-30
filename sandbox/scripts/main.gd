@@ -249,10 +249,14 @@ static func seed_from_text(t: String) -> int:
 		return int(t)
 	return t.hash() & 0x7fffffff
 
+## Dificultad elegida para el próximo mundo que se cree.
+var new_difficulty := "normal"
+
 ## Si el mundo ya existe se carga; si no, se crea con la semilla dada.
 func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, data: Dictionary) -> void:
 	world.load_state(data)
 	if data.is_empty():
+		world.difficulty = new_difficulty
 		world.start(p_seed, p_radius)
 	else:
 		world.start(data["seed"], data["radius"], data["diffs"], data["time"], data.get("drops", {}), int(data.get("gen", 1)))
@@ -395,7 +399,9 @@ func _on_peer_left(id: int) -> void:
 
 func _on_died() -> void:
 	var rp := world.respawn_point(multiplayer.get_unique_id(), my_name)
-	world.message.emit("Has muerto. Reapareces en %s." % ("tu hogar" if world.building.home_point() != null else "tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
+	var where := "tu cama" if world.rest.bed_point() != null else ("tu hogar" if world.building.home_point() != null else ("tu fogata" if rp != Vector2(0.5, 0.5) else "el inicio"))
+	world.message.emit("Has muerto. Reapareces en %s." % where)
+	world.rest.ask("srv_died", [Vector2(local_player.px, local_player.pz)])
 	local_player.respawn(rp.x, rp.y)
 
 # ------------------------------------------------------------------ equipo
@@ -727,7 +733,9 @@ func _act(e: Dictionary) -> void:
 	if e["type"] == "bld":
 		var type: String = world.get_bld(e["tile"]).get("type", "")
 		var def: Dictionary = World.BUILD.get(type, {})
-		if type == "cofre":
+		if type == "cama":
+			world.rest.ask("srv_use_bed", [e["tile"]])
+		elif type == "cofre":
 			ui.open_chest(e["tile"])
 		elif def.has("prod"):
 			ui.open_building(e["tile"])

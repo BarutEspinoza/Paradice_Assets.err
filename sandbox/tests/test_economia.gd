@@ -392,7 +392,7 @@ func _migration_tests() -> void:
 			"blk": {Vector3i(1, 0, 1): {"p": "muro", "m": "madera", "c": {"madera": 1}}}}}}
 	var n := SaveStore.migrate(d)
 	var i: Dictionary = n["players"]["Ana"]["inv"]
-	check(n["version"] == 3 and Inv.count(i, "tronco") == 250 and Inv.count(i, "piedra") == 3 and Inv.count(i, "lingote_hierro") == 2
+	check(n["version"] == SaveStore.VERSION and Inv.count(i, "tronco") == 250 and Inv.count(i, "piedra") == 3 and Inv.count(i, "lingote_hierro") == 2
 		and Inv.count(i, "bayas") == 30 and Inv.count(i, "hacha_piedra") == 1 and Inv.count(i, "pico_piedra") == 1, "migra el inventario antiguo")
 	var bld: Dictionary = n["diffs"][cc]["bld"]
 	check(bld[Vector2i(1, 1)]["type"] == "mesa_trabajo" and bld[Vector2i(2, 2)]["type"] == "mina" and bld[Vector2i(2, 2)]["buf"] == {"piedra": 7}

@@ -4,7 +4,7 @@ extends RefCounted
 ## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con una copia de respaldo,
 ## formato versionado (con migración) y exportar/importar a un archivo .paradice (un zip).
 
-const VERSION := 3
+const VERSION := 4
 const FILE := "mundo.dat"
 const BAK := "mundo.bak"
 const TMP := "mundo.tmp"
@@ -78,7 +78,20 @@ static func _read(path: String) -> Dictionary:
 	if size != f.get_length() - 4:      # archivo truncado
 		return {}
 	f.seek(0)
-	return migrate(f.get_var())
+	var raw: Variant = f.get_var()
+	_keep_old(path, raw)
+	return migrate(raw)
+
+## Antes de migrar una partida de una versión anterior se guarda una copia intacta (mundo.vN.bak), una sola vez.
+static func _keep_old(path: String, raw: Variant) -> void:
+	if not raw is Dictionary:
+		return
+	var v := int(raw.get("version", 0))
+	if v <= 0 or v >= VERSION:
+		return
+	var copy := path.get_base_dir().path_join("mundo.v%d.bak" % v)
+	if not FileAccess.file_exists(copy):
+		DirAccess.copy_absolute(path, copy)
 
 ## Datos del mundo ya migrados, o {} si no existe o está dañado (se prueba también el respaldo).
 static func load_world(name: String) -> Dictionary:
@@ -106,10 +119,19 @@ static func migrate(raw: Variant) -> Dictionary:
 	if v == 2:
 		_to_v3(d)
 		v = 3
+	if v == 3:
+		_to_v4(d)
+		v = 4
 	if v != VERSION:
 		return {}
 	d["version"] = VERSION
 	return d
+
+## v3 -> v4: reloj, dificultad, camas y sacos. No se toca nada de lo que había.
+static func _to_v4(d: Dictionary) -> void:
+	for k in [["clock0", float(d.get("time", 0.0))], ["difficulty", "normal"], ["beds", {}], ["sacks", {}]]:
+		if not d.has(k[0]):
+			d[k[0]] = k[1]
 
 ## v2 -> v3: inventario de contadores a huecos, ids de la economía y edificios nuevos.
 static func _to_v3(d: Dictionary) -> void:
