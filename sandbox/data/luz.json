@@ -1,0 +1,26 @@
+{
+	"_nota": "Luces y oscuridad. radio en metros (lo usa is_lit). cielo: [hora, color que multiplica la pantalla]; [1,1,1] es pleno día.",
+	"luces": {
+		"antorcha": {"radio": 5.0, "altura": 0.8, "parpadeo": 0.035},
+		"fogata": {"radio": 7.0, "altura": 0.3, "parpadeo": 0.05},
+		"farol": {"radio": 8.0, "altura": 0.8, "parpadeo": 0.012}
+	},
+	"cielo": [
+		[0.0, [0.19, 0.24, 0.43]],
+		[4.75, [0.19, 0.24, 0.43]],
+		[5.5, [0.36, 0.34, 0.50]],
+		[6.25, [0.80, 0.66, 0.66]],
+		[7.5, [1.0, 1.0, 1.0]],
+		[18.0, [1.0, 1.0, 1.0]],
+		[18.5, [1.0, 0.86, 0.66]],
+		[19.0, [1.0, 0.68, 0.43]],
+		[19.5, [0.62, 0.40, 0.42]],
+		[20.0, [0.19, 0.24, 0.43]]
+	],
+	"halo": {
+		"escala": 1.15,
+		"nucleo": 0.35,
+		"color_centro": [1.0, 0.94, 0.78],
+		"color_borde": [0.96, 0.62, 0.34]
+	}
+}
