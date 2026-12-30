@@ -41,3 +41,4 @@
 | 2026-12-30 | Tecnología: sin armas de fuego; llegar hasta cierto nivel tecnológico y no avanzar más (tope a definir con el dueño). | Va al plan con opciones de tope. |
 | 2026-12-30 | Sonidos de la galería: todos se escuchan bien; faltan muchos más. | Va al plan (biblioteca de audio grande). |
 | 2026-12-30 | Aprueba arrancar la etapa 1 (combate, noche, primeros enemigos), pero primero fijar todo el plan de etapas en un archivo. | Encargado: documento del plan completo. |
+| 2026-12-30 | Pasar el plan a ORCHESTRATOR_X (sesión coordinadora) y que él arranque la etapa 1. | Al terminar el plan: enviar rama, commit y ruta; no arrancar la etapa 1 aquí. |
