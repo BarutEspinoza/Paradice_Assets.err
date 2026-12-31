@@ -56,7 +56,7 @@ func soldiers() -> Array:
 	return res
 
 func count() -> int:
-	return soldiers().size() + expedition.away()
+	return soldiers().size() + expedition.away() + world.air.militia_aboard()
 
 func trained(n: NPC) -> bool:
 	return world.game_time >= float(n.ficha.get("entrenado", 0.0))
@@ -68,7 +68,7 @@ func check() -> void:
 		if n.job != "vecino":
 			discharge(n)
 	for id in kit.keys():
-		if not world.npcs.list.has(id) and not expedition.has(id):
+		if not world.npcs.list.has(id) and not expedition.has(id) and not world.air.holds(id):
 			var at := _home()
 			for slot in kit[id]:
 				_store(kit[id][slot], at)

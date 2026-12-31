@@ -66,7 +66,7 @@ func refresh() -> void:
 	if s["phase"] == "viaje":
 		if _mode != "viaje":
 			_build("viaje", head, false)
-			_button(box.get_child(0), "Parar (Y)", func(): travel.ask("srv_stop"))
+			_button(box.get_child(0), "Parar " + InputHints.tag("Y", "B"), func(): travel.ask("srv_stop"))
 	elif me in s["yes"]:
 		_build("voto", head + "\nEsperando a los demás (%d de %d)." % [s["yes"].size(), s["need"].size()], true)
 		_button(box.get_child(0), "Cancelar", func(): travel.ask("srv_stop")).grab_focus.call_deferred()
@@ -115,7 +115,11 @@ func _unhandled_input(ev: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _input(ev: InputEvent) -> void:
-	if modal() and ev.is_action_pressed("cancelar"):
+	# con mando no hay tecla Y: B para el viaje en marcha
+	if _mode == "viaje" and ev is InputEventJoypadButton and ev.is_action_pressed("cancelar"):
+		travel.ask("srv_stop")
+		get_viewport().set_input_as_handled()
+	elif modal() and ev.is_action_pressed("cancelar"):
 		if _mode == "rumbo":
 			close()
 		else:

@@ -118,3 +118,4 @@
 9. Números sin equilibrar jugando.
 10. Pendiente de probar por el propietario: que en un año de juego pase algo contable sin planearlo.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 8 · globos y vista aérea (~296 mil) y viaje acelerado (~172 mil), Sonnet, unidos; guardado versión 11; 56 pruebas en verde · faltan dirigibles, flotas, arte y audio
+- 2026-12-31 · ORCHESTRATOR_32, etapa 8 · dirigibles y flotas (~253 mil), Sonnet; 57 pruebas en verde · falta arte y audio

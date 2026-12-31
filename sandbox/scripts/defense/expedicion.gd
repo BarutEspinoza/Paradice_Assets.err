@@ -120,6 +120,48 @@ func _ficha(n: NPC) -> Dictionary:
 	f["z"] = n.st.z
 	return f
 
+## Desde un dirigible de asalto: sale la tropa que lleva a bordo, a su velocidad, y vuelve a bordo con el botín
+## en la bodega. El gas de ida y vuelta se gasta al salir; la nave espera anclada.
+func start_air(cid: int, target_id: String, by: String) -> String:
+	var w := world()
+	var c: Dictionary = w.air.craft(cid)
+	if not state.is_empty():
+		return "Ya hay una expedición fuera."
+	if c.is_empty() or not Dirigible.is_ship(c) or c["tipo"] != "asalto":
+		return "Hace falta un dirigible de asalto."
+	if target_id.begins_with("jugador:"):
+		return "No se asalta a otros jugadores."
+	if not w.enemies.rules()["agresivos"]:
+		return "En Tranquila nadie toma las armas."
+	if c["npc"].is_empty() or not c["troop"].any(func(f): return f.get("milicia", false)):
+		return "Hacen falta tripulación y soldados a bordo."
+	if not Dirigible.reachable(c):
+		return "Ancla o amarra antes de desembarcar la expedición."
+	var from: Vector2 = c["pos"]
+	var found := targets(from).filter(func(t): return t["id"] == target_id)
+	if found.is_empty():
+		return "Ese destino no está a tiro."
+	if raided.get(target_id, {}).get("day", -1) == w.clock.day():
+		return "Ya se ha asaltado hoy."
+	var t: Dictionary = found[0]
+	var conf := Dirigible.cfg(c["kind"], c["tipo"])
+	var travel := maxf(cfg("viaje_min_s"), from.distance_to(t["pos"]) / (float(conf["ms"]) * Dirigible.crew_power(c)))
+	var gas := travel * 2.0 * (float(conf["gas_mantener_s"]) + float(conf["gas_avanzar_s"]))
+	if float(c["fuel"]) < gas:
+		return "Falta gas para ir y volver (%d)." % ceili(gas)
+	c["fuel"] = float(c["fuel"]) - gas
+	var troop: Array = c["troop"].filter(func(f): return f.get("milicia", false))
+	c["troop"] = c["troop"].filter(func(f): return not f.get("milicia", false))
+	Dirigible.count(c)
+	c["busy"] = true
+	c["marcha"] = false
+	c["goal"] = 0
+	state = {"target": t, "by": by, "phase": "ida", "t": travel, "travel": travel, "home": w.militia._home(), "troop": troop,
+		"loot": {}, "spots": {}, "air": cid}
+	w.alarm.suena("marcha_salida")
+	w._bc("cl_msg", ["%d soldados salen en dirigible hacia %s (%d s)." % [troop.size(), t["name"], int(travel)]])
+	return ""
+
 ## Dar media vuelta (en la ida) o tocar retirada (en combate).
 func retreat() -> void:
 	if state.is_empty():
@@ -293,11 +335,24 @@ func _home() -> void:
 	var used := {}
 	var home: Vector2 = state["home"]
 	var hours := float(state["travel"]) * 2.0 * 24.0 / Clock.DAY_S
+	var ship: Dictionary = w.air.craft(state.get("air", -1))
 	for f in state["troop"]:
 		var need: Dictionary = f["necesidades"]
 		need["hambre"] = maxf(20.0, float(need["hambre"]) - hours * float(NpcDirector.data["necesidades"]["hambre_h"]))
-		_place(f, _spot(state["spots"].get(f["id"], home), used))
+		if ship.is_empty():
+			_place(f, _spot(state["spots"].get(f["id"], home), used))
+		else:
+			f["embarcado"] = w.game_time
+			ship["troop"].append(f)
 	var left: Dictionary = state["loot"].duplicate()
+	if not ship.is_empty():        # a la bodega; lo que no quepa, a casa
+		for id in left.keys():
+			left[id] = Slots.insert(ship["cargo"], 0, ship["cargo"].size(), {"id": id, "n": int(left[id])})
+			if int(left[id]) <= 0:
+				left.erase(id)
+		Dirigible.count(ship)
+		ship["busy"] = false
+		w.air.share()
 	for t in NpcStore.edificios(w, "cofre", home, Militia.cfg("armeria_m")):
 		NpcStore.meter(w, t, left)
 	for id in left:

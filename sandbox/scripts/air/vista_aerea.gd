@@ -306,7 +306,7 @@ func _update_crafts(cam: Camera3D) -> void:
 	for id in world.air.list:
 		var c: Dictionary = world.air.list[id]
 		if not _crafts.has(id):
-			var made := _sprite(Globo.art(c["kind"]), false)
+			var made := _sprite(Aire.art(c), false)
 			made.render_priority = 2
 			made.no_depth_test = true
 			_crafts[id] = [made, _sprite(_shadow_tex, true)]
@@ -317,7 +317,8 @@ func _update_crafts(cam: Camera3D) -> void:
 		spr.visible = true
 		shadow.visible = true
 		# en pantalla el globo ocupa siempre lo mismo, sea cual sea la altura
-		var tall := cam.size * float(Aire.data["globos"][c["kind"]]["alto_m"]) / 30.0
+		var tall := cam.size * float(Aire.cfg_of(c)["alto_m"]) / 30.0
+		spr.texture = Aire.art(c)      # cambia con el reparto
 		spr.pixel_size = tall / spr.texture.get_height()
 		spr.position = Vector3(at.x - world.origin_x, _lift(float(s[1])), at.y - world.origin_z)
 		shadow.pixel_size = tall * 0.7 / 24.0

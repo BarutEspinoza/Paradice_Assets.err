@@ -3,8 +3,8 @@ extends Node
 ## Rumbo fijo y tiempo acelerado (world.voyage; world.travel() ya es el traslado). Manda el anfitrión. Acelerar es simular lo mismo en menos rato:
 ## se repite world.sim_step en trozos cortos, se mueve el barco como lo haría su timonel y a cada equipo se le
 ## manda el tiempo de más para su hambre y su frío. Solo arranca si aceptan todos los conectados (D23).
-## El aire (world.air) es opcional: avanza solo en su _process y aquí se le pide nada más el tiempo de más,
-## así que su paso NO debe meterse en world.sim_step.
+## El aire (world.air) va dentro de world.sim_step y se pone al día con game_time: no se le adelanta aparte.
+## Solo el doble de las pruebas, que avanza en su _process, recibe aquí el tiempo de más.
 ## Números en data/viaje.json. Sin class_name: se usa con preload.
 
 const Ventana := preload("res://scripts/travel/panel.gd")
@@ -163,6 +163,11 @@ func _start() -> void:
 	if state["kind"] == "barco":
 		world.boats.boats[state["vid"]]["anchored"] = false
 		world.boats.share()
+	elif _ship(state["vid"]):      # el dirigible pone rumbo y sus hélices en marcha
+		var d: Dictionary = air().craft(state["vid"])
+		d["rumbo"] = state["dir"]
+		d["marcha"] = true
+		air().share()
 	_extra = 0.0
 	_publish()
 
@@ -183,12 +188,20 @@ func _blocked(kind: String, vid: int) -> String:
 		var c: Dictionary = a.craft(vid)
 		if c.is_empty() or a.moored(vid) or int(c.get("alt", 0)) <= 0:
 			return "Primero hay que despegar y soltar amarras."
+		if _ship(vid) and int(c["npc_n"]) == 0:
+			return "Sin tripulación no avanza."
+		if _ship(vid) and int(c["goal"]) <= 0:
+			return "Primero hay que despegar y soltar amarras."
 		if float(c.get("fuel", 0.0)) <= float(cfg["combustible_aviso"]):
 			return "Queda muy poco combustible."
 		at = c["pos"]
 	if world.sky.state(at.x, at.y) == "tormenta":
 		return "En plena tormenta no se acelera: hay que maniobrar."
 	return _danger(at)
+
+func _ship(vid: int) -> bool:
+	var a := air()
+	return a != null and Dirigible.is_kind(a.craft(vid).get("kind", ""))
 
 func _danger(at: Vector2) -> String:
 	if world.raids.phase != "":
@@ -246,7 +259,7 @@ func run(delta: float) -> void:
 		base -= real
 		var arrived := not _move(s)
 		var a := air()
-		if a != null and s > real:
+		if a != null and a == air_double and s > real:
 			for cid in a.crafts():
 				a.advance(cid, s - real)
 		world.sim_step(s)

@@ -19,5 +19,22 @@
  "aterrizaje": {"riesgo": 0.3, "dano_min": 8, "dano_max": 22, "claro_m": 6.0},
  "mastil": {"atrae_m": 9.0, "tiron_ms": 3.0, "pueblo_m": 10.0},
  "tormenta": {"cada_s": 6.0, "p_tela": 0.35, "tela": 6, "p_rayo": 0.07, "rayo": 25, "desvio_ms": 4.0, "p_suelo": 0.1, "suelo": 4},
- "vista": {"desde": 0.6, "alto_m": [15.0, 45.0, 75.0, 110.0], "nubes": 9}
+ "vista": {"desde": 0.6, "alto_m": [15.0, 45.0, 75.0, 110.0], "nubes": 9},
+ "_nota_dirigibles": "Carril 8-B: tres cascos y cuatro repartos. El grande es la tabla del plan. gas en unidades por segundo, ms = velocidad máxima con toda la tripulación.",
+ "dirigibles": {
+  "dirigible_pequeno": {"nombre": "Dirigible pequeño", "personas": 2, "alto_m": 4.6, "gas_max": 120, "gas_mantener_s": 0.02, "gas_avanzar_s": 0.05, "gas_subir_s": 0.15, "tipos": {
+   "carguero": {"tripulacion": 2, "tropa": 0, "cofres": 4, "ms": 13}, "pasaje": {"tripulacion": 2, "tropa": 6, "cofres": 1, "ms": 16},
+   "asalto": {"tripulacion": 3, "tropa": 8, "cofres": 1, "ms": 14}, "explorador": {"tripulacion": 1, "tropa": 0, "cofres": 1, "ms": 22}}},
+  "dirigible_mediano": {"nombre": "Dirigible mediano", "personas": 4, "alto_m": 5.8, "gas_max": 240, "gas_mantener_s": 0.035, "gas_avanzar_s": 0.09, "gas_subir_s": 0.25, "tipos": {
+   "carguero": {"tripulacion": 3, "tropa": 0, "cofres": 8, "ms": 14}, "pasaje": {"tripulacion": 3, "tropa": 10, "cofres": 1, "ms": 17},
+   "asalto": {"tripulacion": 4, "tropa": 12, "cofres": 1, "ms": 15}, "explorador": {"tripulacion": 2, "tropa": 0, "cofres": 1, "ms": 24}}},
+  "dirigible_grande": {"nombre": "Dirigible grande", "personas": 6, "alto_m": 7.2, "gas_max": 480, "gas_mantener_s": 0.055, "gas_avanzar_s": 0.15, "gas_subir_s": 0.4, "tipos": {
+   "carguero": {"tripulacion": 4, "tropa": 0, "cofres": 12, "ms": 15}, "pasaje": {"tripulacion": 4, "tropa": 16, "cofres": 2, "ms": 18},
+   "asalto": {"tripulacion": 6, "tropa": 20, "cofres": 2, "ms": 16}, "explorador": {"tripulacion": 3, "tropa": 0, "cofres": 2, "ms": 25}}}
+ },
+ "gas": {"objeto": "gas_pantano", "envase": "barril_vacio", "por_barril": 20, "recoger_m": 1.4},
+ "dirigible": {"viento": 0.3, "gente_m": 16.0},
+ "piratas": {"cada_s": 120.0, "p": 0.06, "dura_s": 60.0, "golpe_s": 8.0, "tela": 5, "gas": 4, "ms": 19},
+ "flotas": {"radio_m": 420.0, "avisa_m": 80.0, "globo_ms": 4.0, "dirigible_ms": 11.0, "facciones": {
+  "rastrojeros": ["asalto", "explorador"], "rio": ["carguero", "pasaje"], "grises": ["explorador", "asalto", "carguero"]}}
 }
