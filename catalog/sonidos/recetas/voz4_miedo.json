@@ -1,0 +1,519 @@
+{
+ "id": "voz4_miedo",
+ "categoria": "gente",
+ "descripcion": "Murmullo sin palabras, voz 4: miedo",
+ "duracion": 0.72,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      367.5
+     ],
+     [
+      0.12,
+      428.75
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.072,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 861,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      367.5
+     ],
+     [
+      0.12,
+      428.75
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.072,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1357,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      367.5
+     ],
+     [
+      0.12,
+      428.75
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.072,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3068,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      367.5
+     ],
+     [
+      0.12,
+      428.75
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.072,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.06,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -28,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1357,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      416.5
+     ],
+     [
+      0.16,
+      453.25
+     ],
+     [
+      0.4,
+      343.0
+     ]
+    ]
+   },
+   "t": 0.17,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.072,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 566,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      416.5
+     ],
+     [
+      0.16,
+      453.25
+     ],
+     [
+      0.4,
+      343.0
+     ]
+    ]
+   },
+   "t": 0.17,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.072,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2065,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      416.5
+     ],
+     [
+      0.16,
+      453.25
+     ],
+     [
+      0.4,
+      343.0
+     ]
+    ]
+   },
+   "t": 0.17,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.072,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3068,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      416.5
+     ],
+     [
+      0.16,
+      453.25
+     ],
+     [
+      0.4,
+      343.0
+     ]
+    ]
+   },
+   "t": 0.17,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.072,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 6.0,
+    "semitonos": 0.75
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.17,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.2,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -28,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2065,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

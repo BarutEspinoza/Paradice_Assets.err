@@ -1,0 +1,108 @@
+{
+ "id": "oficio_cocina",
+ "categoria": "oficios",
+ "descripcion": "Cocina: cuchillo en la tabla y cuchara en la olla",
+ "duracion": 1.1,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "t": 0.0,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 1,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "t": 0.17,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 1,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "t": 0.34,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 1,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    700,
+    950
+   ],
+   "t": 0.62,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    800,
+    1050
+   ],
+   "t": 0.8,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 2,
+   "ganancia_db": -15
+  },
+  {
+   "tipo": "granos",
+   "densidad": 14,
+   "freq_grano": [
+    300,
+    800
+   ],
+   "dur_grano_ms": [
+    20,
+    50
+   ],
+   "q": 6.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.45,
+   "dur": 0.6
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

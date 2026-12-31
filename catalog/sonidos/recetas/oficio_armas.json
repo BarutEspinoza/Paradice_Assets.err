@@ -1,0 +1,86 @@
+{
+ "id": "oficio_armas",
+ "categoria": "oficios",
+ "descripcion": "Guardia: la contera de la lanza y el roce del metal",
+ "duracion": 0.8,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -16,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    140,
+    170
+   ],
+   "t": 0,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 4,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    1300,
+    1700
+   ],
+   "t": 0.28,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 1,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.26,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.088,
+      1
+     ],
+     [
+      0.11,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2400,
+     "q": 2.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

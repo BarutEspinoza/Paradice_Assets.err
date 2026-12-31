@@ -1,0 +1,125 @@
+{
+ "id": "monedas",
+ "categoria": "pueblo",
+ "descripcion": "Monedas que cambian de mano",
+ "duracion": 0.75,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2500,
+    3000
+   ],
+   "t": 0.0,
+   "dur": 0.18,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    3100,
+    3600
+   ],
+   "t": 0.07,
+   "dur": 0.18,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2800,
+    3300
+   ],
+   "t": 0.13,
+   "dur": 0.18,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    3400,
+    3900
+   ],
+   "t": 0.24,
+   "dur": 0.18,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2300,
+    2800
+   ],
+   "t": 0.3,
+   "dur": 0.18,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.34,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.028,
+      1
+     ],
+     [
+      0.056,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1200,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 8000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

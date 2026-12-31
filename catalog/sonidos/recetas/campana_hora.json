@@ -1,0 +1,65 @@
+{
+ "id": "campana_hora",
+ "categoria": "pueblo",
+ "descripcion": "Campana de la hora: dos campanadas suaves a lo lejos",
+ "duracion": 3.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 392,
+   "t": 0.0,
+   "dur": 2.2,
+   "decaimiento": 1.6,
+   "golpe_ms": 4,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 196,
+   "t": 0.0,
+   "dur": 2.0,
+   "decaimiento": 1.4,
+   "golpe_ms": 6,
+   "ganancia_db": -11
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 392,
+   "t": 1.3,
+   "dur": 2.2,
+   "decaimiento": 1.6,
+   "golpe_ms": 4,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 196,
+   "t": 1.3,
+   "dur": 2.0,
+   "decaimiento": 1.4,
+   "golpe_ms": 6,
+   "ganancia_db": -11
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ]
+}

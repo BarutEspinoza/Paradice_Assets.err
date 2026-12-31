@@ -1,0 +1,114 @@
+{
+ "id": "paso_interior",
+ "categoria": "movimiento",
+ "descripcion": "Paso dentro de casa: tarima apagada y eco de cuarto",
+ "duracion": 0.45,
+ "variantes": 6,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    110,
+    165
+   ],
+   "t": 0,
+   "dur": 0.14,
+   "decaimiento": 0.25,
+   "golpe_ms": 5,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": [
+      500,
+      800
+     ],
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.02,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.027,
+      1
+     ],
+     [
+      0.045,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -17,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1400
+     ],
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

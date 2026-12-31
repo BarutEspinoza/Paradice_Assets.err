@@ -61,6 +61,17 @@ const EFECTOS := {
 	# caballo y ruinas
 	"galope": [-6, 4, 34], "caballo_paso": [-10, 3, 22], "silbido": [-7, 1, 0],
 	"losa_pisar": [-6, 2, 30], "losa_apaga": [-6, 1, 30], "losa_sello": [-4, 1, 40], "cofre_ruina": [-5, 1, 30],
+	# etapa 5: el pueblo y los oficios
+	"paso_interior": [-7, 4, 14], "monedas": [-8, 2, 16], "campana_hora": [-9, 1, 150], "yunque_lejano": [-10, 1, 45],
+	"oficio_azada": [-8, 2, 22], "oficio_martillo": [-7, 2, 26], "oficio_serrucho": [-9, 2, 22], "oficio_cocina": [-9, 2, 16],
+	"oficio_vendas": [-9, 1, 12], "oficio_armas": [-10, 1, 16],
+	# murmullos sin palabras: voz<1..6>_<saludo|duda|alegria|queja|miedo>
+	"voz1_saludo": [-10, 1, 16], "voz1_duda": [-10, 1, 16], "voz1_alegria": [-10, 1, 16], "voz1_queja": [-10, 1, 16], "voz1_miedo": [-10, 1, 16],
+	"voz2_saludo": [-10, 1, 16], "voz2_duda": [-10, 1, 16], "voz2_alegria": [-10, 1, 16], "voz2_queja": [-10, 1, 16], "voz2_miedo": [-10, 1, 16],
+	"voz3_saludo": [-10, 1, 16], "voz3_duda": [-10, 1, 16], "voz3_alegria": [-10, 1, 16], "voz3_queja": [-10, 1, 16], "voz3_miedo": [-10, 1, 16],
+	"voz4_saludo": [-10, 1, 16], "voz4_duda": [-10, 1, 16], "voz4_alegria": [-10, 1, 16], "voz4_queja": [-10, 1, 16], "voz4_miedo": [-10, 1, 16],
+	"voz5_saludo": [-10, 1, 16], "voz5_duda": [-10, 1, 16], "voz5_alegria": [-10, 1, 16], "voz5_queja": [-10, 1, 16], "voz5_miedo": [-10, 1, 16],
+	"voz6_saludo": [-10, 1, 16], "voz6_duda": [-10, 1, 16], "voz6_alegria": [-10, 1, 16], "voz6_queja": [-10, 1, 16], "voz6_miedo": [-10, 1, 16],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -73,11 +84,12 @@ const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10
 	"ambiente_invierno_dia": -9.0, "ambiente_invierno_noche": -9.0,
 	"abejas_loop": -11.0, "avispones_loop": -9.0,
 	"ambiente_subsuelo": -9.0, "ambiente_cavernas": -9.0, "ambiente_profundo": -8.0, "ambiente_corazon": -8.0,
-	"ambiente_submarino": -7.0}
+	"ambiente_submarino": -7.0, "mercado_loop": -12.0, "taberna_loop": -11.0}
 const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
 	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
 	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0,
-	"musica_cueva": -12.0, "musica_mar": -12.0}
+	"musica_cueva": -12.0, "musica_mar": -12.0,
+	"musica_pueblo_dia": -12.0, "musica_pueblo_noche": -13.0, "musica_fiesta": -11.0}
 const CLASES_ENEMIGO := ["limo", "jabali", "lobo", "oso"]
 const CLASES_ANIMAL := ["vaca", "buey", "caballo", "cerdo", "oveja", "cabra", "gallina", "pato", "conejo", "zorro"]
 const ENJAMBRE_BUCLE := {"abejas": "abejas_loop", "avispon": "avispones_loop"}
@@ -112,7 +124,8 @@ const PASO_PLANO := {1: "paso_tierra", 2: "paso_piedra", 3: "paso_piedra", 4: "p
 	6: "paso_arena", 7: "paso_arena", 8: "paso_piedra"}
 const GALOPE_MS := 6.0         # a partir de esta velocidad el caballo galopa
 ## fragmento del mensaje del servidor -> sonido (el primero que aparezca)
-const MENSAJES := [["Se ha roto:", "herramienta_rompe"], ["Hogar construido", "hogar_construido"],
+const MENSAJES := [["Compras ", "monedas"], ["Vendes ", "monedas"], ["Encargo cumplido", "monedas"],
+	["te dibuja los alrededores", "monedas"], ["Se ha roto:", "herramienta_rompe"], ["Hogar construido", "hogar_construido"],
 	["mejorado al nivel", "nivel_mejora"], ["Has fabricado", "fabricar_listo"], ["Sacado del cofre", "cofre_abrir"],
 	["Guardado en el cofre", "cofre_cerrar"], ["Recogido:", "recoger_objeto"], ["altan", "ui_error"], ["No tienes", "ui_error"],
 	["Necesitas", "ui_error"], ["necesitas", "ui_error"], ["Inventario lleno", "ui_error"], ["No se puede", "ui_error"],
@@ -120,7 +133,21 @@ const MENSAJES := [["Se ha roto:", "herramienta_rompe"], ["Hogar construido", "h
 	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"], ["Barrenando:", "taladro"], ["Tu caballo viene", "silbido"],
 	["Ningún caballo te oye", "silbido"], ["Has botado", "chapoteo"], ["Has pescado", "pez_sacado"]]
 const SIN_TONO := ["hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
-	"gallo_amanecer", "aviso_atardecer", "dormir"]
+	"gallo_amanecer", "aviso_atardecer", "dormir", "campana_hora"]
+## Gente del pueblo (grupo "npc")
+const GENTE_PAUSA := 4.0       # s entre dos murmullos, sean de quien sean
+const GENTE_PERSONA := 10.0    # s antes de que repita la misma persona
+const GENTE_CADA := [25.0, 55.0]   # s entre murmullos sueltos de una persona
+const SALUDO_M := 3.0          # al acercarte te saludan
+const SALUDO_CADA := 90.0
+const ASUSTADOS := ["refugiarse", "pelear", "herido", "caido"]
+## oficio -> [sonido mientras trabaja, s entre dos]
+const OFICIO_SONIDO := {"agricultor": ["oficio_azada", 1.5], "lenador": ["golpe_madera", 1.3],
+	"minero": ["mineral_golpe", 1.4], "pastor": ["comedero", 3.5], "cocinero": ["oficio_cocina", 2.4],
+	"constructor": ["oficio_martillo", 1.1], "guardia": ["oficio_armas", 7.0], "cazador": ["arco_tensar", 3.0],
+	"comerciante": ["monedas", 6.0], "sanador": ["oficio_vendas", 2.8]}
+const BUCLE_ALCANCE := {"mercado_loop": 24.0, "taberna_loop": 20.0}   # el resto, 16 m
+const CAMPANADAS := [9, 12, 15, 18, 21]   # horas que toca la campana del pueblo
 
 var mudo := false                 # sin salida de audio (pruebas sin cabeza); la lógica sigue igual
 var noche_forzada := false
@@ -183,6 +210,11 @@ var _lanzado := false
 var _picando := false
 var _goteo_t := 4.0
 var _casco_t := 3.0
+var _gente: Dictionary = {}       # instance_id -> estado observado de una persona
+var _gente_libre := 0.0           # instante desde el que puede sonar otro murmullo
+var _gente_urgente := 0.0         # lo mismo para un susto, que espera menos
+var _pueblo: Dictionary = {}      # pueblo en el que está el oyente (world.villages.of), o {}
+var _yunque_t := 8.0
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -266,7 +298,7 @@ func callar() -> void:
 
 ## Toca `id`. `pos` = Vector2(x, z) en metros del mundo, o null (sin posición: interfaz y avisos propios).
 ## Devuelve el número de voz usada, o -1 si no suena (fuera de alcance o id desconocido).
-func play(id: String, pos: Variant = null, vol_db: float = 0.0) -> int:
+func play(id: String, pos: Variant = null, vol_db: float = 0.0, tono_base: float = 1.0) -> int:
 	if not EFECTOS.has(id) or not _meta.has(id):
 		push_warning("Sonido desconocido: " + id)
 		return -1
@@ -303,7 +335,7 @@ func play(id: String, pos: Variant = null, vol_db: float = 0.0) -> int:
 	if s == null:
 		return -1
 	var voz: Dictionary = _voces[k]
-	var tono := 1.0 if id in SIN_TONO else randf_range(0.95, 1.05)
+	var tono := tono_base * (1.0 if id in SIN_TONO else randf_range(0.95, 1.05))
 	voz["id"] = id
 	voz["desde"] = reloj
 	voz["hasta"] = reloj + s.get_length() / tono
@@ -436,6 +468,7 @@ func frame(main: Node, delta: float) -> void:
 	_conectar(world)
 	_observar_enemigos(world, delta)
 	_observar_animales(world, delta)
+	_observar_gente(world, delta)
 	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
@@ -526,7 +559,10 @@ func observar(world: Node, p: Node, delta: float) -> void:
 				play("nado_braza", pos)
 			else:
 				var vol := -6.0 if actor.anim == "crouch_walk" else (1.5 if actor.anim in ["run", "sprint"] else 0.0)
-				play(_con_nieve(world, superficie(world, pos.x, pos.y, p.dy), pos), pos, vol)
+				var suelo := _con_nieve(world, superficie(world, pos.x, pos.y, p.dy), pos)
+				if suelo in ["paso_madera", "paso_piedra"] and _dentro(world, pos, p.dy):
+					suelo = "paso_interior"
+				play(suelo, pos, vol)
 		o["fase"] = fase
 
 func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
@@ -761,6 +797,121 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 					play("aullido", pos)
 	_enemigos = vistos
 
+# ------------------------------------------------------------------ gente y pueblo
+## Las personas no llaman al audio: se deduce de `state`, `job`, `anim`, `moving` y su ficha (todo replicado).
+## Murmullos espaciados: una pausa común y otra por persona.
+func _observar_gente(world: Node, delta: float) -> void:
+	var vistos: Dictionary = {}
+	for n in get_tree().get_nodes_in_group("npc"):
+		if not world.is_ancestor_of(n):
+			continue
+		var estado := String(n.get("state"))
+		var pos: Vector2 = n.combat_pos()
+		var ficha: Variant = n.get("ficha")
+		var problema := String(ficha.get("problema", "")) if ficha is Dictionary else ""
+		var key: int = n.get_instance_id()
+		var o: Dictionary = _gente.get(key, {})
+		if o.is_empty():          # recién vista: callada hasta que le toque
+			o = {"estado": estado, "problema": problema, "t": randf_range(6.0, GENTE_CADA[1]), "libre": 0.0,
+				"saludo": 0.0, "golpe": randf_range(0.3, 1.0), "paso": 0.0}
+		vistos[key] = o
+		if estado != o["estado"]:
+			if estado in ASUSTADOS and not o["estado"] in ASUSTADOS:
+				_voz_gente(n, o, "miedo", true)
+			elif estado == "comer":
+				_voz_gente(n, o, "alegria")
+			o["estado"] = estado
+		if problema != o["problema"]:
+			if problema != "":
+				_voz_gente(n, o, "queja")
+			o["problema"] = problema
+		var moving: bool = n.get("moving") == true
+		if moving:
+			o["paso"] -= delta
+			var cuerpo: Variant = n.get("st")
+			if o["paso"] <= 0.0 and cuerpo != null and _dentro(world, pos, cuerpo.y):
+				o["paso"] = 0.5
+				play("paso_interior", pos, -5.0)
+		if estado == "dormir" or estado == "caido":
+			continue
+		if pos.distance_to(oyente) <= SALUDO_M and reloj >= o["saludo"] and not estado in ASUSTADOS:
+			if _voz_gente(n, o, "queja" if problema != "" else "saludo"):
+				o["saludo"] = reloj + SALUDO_CADA
+		# herramientas: solo en su puesto y haciendo algo (sin materiales se quedan en "idle")
+		if estado == "trabajar" and not moving and String(n.get("anim")) != "idle":
+			o["golpe"] -= delta
+			if o["golpe"] <= 0.0:
+				var oficio := String(n.get("job"))
+				var cfg: Array = OFICIO_SONIDO.get(oficio, [])
+				if not cfg.is_empty():
+					o["golpe"] = float(cfg[1]) * randf_range(0.85, 1.2)
+					var id: String = cfg[0]
+					if oficio == "constructor" and randf() < 0.35:
+						id = "oficio_serrucho"
+					play(id, pos, -3.0)
+		o["t"] -= delta
+		if o["t"] <= 0.0:
+			var emocion := "duda"
+			if problema != "":
+				emocion = "queja"
+			elif estado in ASUSTADOS:
+				emocion = "miedo"
+			elif estado in ["ocio", "comer"]:
+				emocion = ["duda", "alegria", "saludo"][randi() % 3]
+			o["t"] = randf_range(GENTE_CADA[0], GENTE_CADA[1]) if _voz_gente(n, o, emocion) else randf_range(3.0, 9.0)
+	_gente = vistos
+
+## Cada persona tiene siempre la misma voz (una de 6) y su propio tono.
+static func voz_de(npc_id: String) -> Array:
+	return [1 + posmod(hash(npc_id), 6), 0.95 + posmod(hash(npc_id + "tono"), 11) * 0.01]
+
+func _voz_gente(n: Node, o: Dictionary, emocion: String, urgente: bool = false) -> bool:
+	if reloj < (_gente_urgente if urgente else maxf(_gente_libre, float(o["libre"]))) or (not urgente and reloj < _aviso_hasta):
+		return false
+	var v := voz_de(String(n.get("npc_id")))
+	if play("voz%d_%s" % [v[0], emocion], n.combat_pos(), 0.0, v[1]) < 0:
+		return false
+	_gente_libre = reloj + GENTE_PAUSA
+	_gente_urgente = reloj + 1.5
+	o["libre"] = reloj + GENTE_PERSONA
+	return true
+
+func _dentro(world: Node, pos: Vector2, y: float) -> bool:
+	return world.building != null and world.building._roofed(Vector2i(floori(pos.x), floori(pos.y)), y)
+
+## Mercado de día, taberna de tarde y noche, y un yunque a lo lejos. Añade los bucles a `cerca`.
+func _sonar_pueblo(world: Node, estado: String, cerca: Dictionary) -> void:
+	var v: Variant = world.get("hora")
+	if _pueblo.is_empty() or v == null or estado in ["tormenta", "ventisca"]:
+		return
+	var h := float(v)
+	var sitios: Array = []
+	if h >= 7.0 and h < 19.0 and not _pueblo.get("puestos", []).is_empty():
+		var centro := Vector2.ZERO
+		for t in _pueblo["puestos"]:
+			centro += Vector2(t) + Vector2(0.5, 0.5)
+		sitios.append(["mercado_loop", centro / _pueblo["puestos"].size()])
+	if (h >= 18.0 or h < 1.0) and _pueblo.has("taberna"):
+		sitios.append(["taberna_loop", Vector2(_pueblo["taberna"]) + Vector2(0.5, 0.5)])
+	for e in sitios:
+		var d: float = oyente.distance_to(e[1])
+		if d < float(BUCLE_ALCANCE[e[0]]):
+			cerca[e[0]] = [d, e[1]]
+	if h >= 8.0 and h < 18.0:
+		_yunque_t -= 0.5
+		if _yunque_t <= 0.0:
+			_yunque_t = randf_range(12.0, 30.0)
+			play("yunque_lejano", oyente + Vector2.from_angle(randf() * TAU) * randf_range(14.0, 30.0))
+
+## Feria: la tarde del primer día de cada estación.
+func es_fiesta(world: Node) -> bool:
+	var calendario: Variant = world.get("clock")
+	var sky: Variant = world.get("sky")
+	var v: Variant = world.get("hora")
+	if calendario == null or sky == null or v == null:
+		return false
+	return (int(calendario.day()) - 1) % int(sky.season_days) == 0 and float(v) >= 17.0 and float(v) < 23.0
+
 # ------------------------------------------------------------------ granja
 ## Los animales no llaman al audio: se deduce de `kind`, `young`, `state` y `health` (grupo "animal").
 ## Voces espaciadas: cada animal espera lo suyo y además hay una pausa común y otra por especie.
@@ -838,6 +989,8 @@ func _vagon(tile: Vector2i, stock: int) -> void:
 func _olvidar() -> void:
 	_enemigos.clear()
 	_animales.clear()
+	_gente.clear()
+	_pueblo = {}
 	_minas.clear()
 	_hora_antes = -1.0
 	_combate_hasta = 0.0
@@ -880,6 +1033,10 @@ func _reloj_paso(world: Node) -> void:
 			_una_vez("aviso_atardecer", 60.0)
 		if _cruza(antes, paso, Clock.DAWN):
 			_una_vez("gallo_amanecer", 60.0)
+		if not _pueblo.is_empty():
+			for c in CAMPANADAS:
+				if _cruza(antes, paso, float(c)):
+					play("campana_hora", _pueblo["pos"])
 	elif paso >= 1.0 and paso < 14.0 and (antes >= Clock.NIGHT or antes < Clock.DAWN) and h >= Clock.DAWN and h < Clock.DAWN + 2.0:
 		dormir()
 		_una_vez("gallo_amanecer", 60.0, 3.0)
@@ -1130,6 +1287,8 @@ func _entorno(world: Node, lp: Node) -> void:
 		if plano == 4 or plano == 8:      # la lava no suena a río
 			agua = ["", 0.0]
 	var raso := plano == 0 and lugar != "sumergido"
+	var villas: Variant = world.get("villages")
+	_pueblo = villas.of(Vector2(lp.px, lp.pz)) if raso and villas != null else {}
 	var t := _tiempo(world, lp)
 	var estado: String = t["estado"]
 	_capa("agua", "" if agua[0] == base else agua[0], agua[1])
@@ -1179,6 +1338,7 @@ func _entorno(world: Node, lp: Node) -> void:
 			var d := pos.distance_to(oyente)
 			if d < 16.0 and (not cerca.has(id) or d < cerca[id][0]):
 				cerca[id] = [d, pos]
+	_sonar_pueblo(world, estado, cerca)
 	for id in _bucles.keys():
 		if not cerca.has(id):
 			_bucles[id].queue_free()
@@ -1189,7 +1349,7 @@ func _entorno(world: Node, lp: Node) -> void:
 			p.bus = "Efectos"
 			p.stream = stream(id, randi() % 4)
 			p.volume_db = BUCLES[id]
-			p.max_distance = 18.0 * PPM
+			p.max_distance = (float(BUCLE_ALCANCE.get(id, 16.0)) + 2.0) * PPM
 			p.attenuation = 1.5
 			add_child(p)
 			_bucles[id] = p
@@ -1232,9 +1392,14 @@ func _clase_pedida(activa: bool) -> String:
 		return "cueva"
 	if lugar != "":
 		return "mar"
-	if es_noche(_main.world):
-		return "tensa" if reloj < _amenaza_hasta else "noche"
-	return "dia"
+	var noche := es_noche(_main.world)
+	if noche and reloj < _amenaza_hasta:
+		return "tensa"
+	if not _pueblo.is_empty():
+		if es_fiesta(_main.world):
+			return "fiesta"
+		return "pueblo_noche" if noche else "pueblo"
+	return "noche" if noche else "dia"
 
 static func _clase(id: String) -> String:
 	match id:
@@ -1248,6 +1413,12 @@ static func _clase(id: String) -> String:
 			return "cueva"
 		"musica_mar":
 			return "mar"
+		"musica_pueblo_dia":
+			return "pueblo"
+		"musica_pueblo_noche":
+			return "pueblo_noche"
+		"musica_fiesta":
+			return "fiesta"
 	return "dia"
 
 func _musica_paso(delta: float, activa: bool) -> void:
@@ -1274,7 +1445,7 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	_musica_espera -= delta
 	if clase == "tensa" and _clase_antes != "tensa":
 		_musica_espera = minf(_musica_espera, 0.0)
-	elif clase in ["cueva", "mar"] and clase != _clase_antes:
+	elif clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta"] and clase != _clase_antes:
 		_musica_espera = minf(_musica_espera, 4.0)      # el sitio nuevo se presenta pronto
 	_clase_antes = clase
 	if clase == "combate":
@@ -1292,6 +1463,12 @@ func _musica_paso(delta: float, activa: bool) -> void:
 				empezar_musica("musica_cueva")
 			"mar":
 				empezar_musica("musica_mar")
+			"pueblo":
+				empezar_musica("musica_pueblo_dia")
+			"pueblo_noche":
+				empezar_musica("musica_pueblo_noche")
+			"fiesta":
+				empezar_musica("musica_fiesta")
 			_:
 				var lista := lista_de_dia(_main.world)
 				empezar_musica(lista[_turno % lista.size()])

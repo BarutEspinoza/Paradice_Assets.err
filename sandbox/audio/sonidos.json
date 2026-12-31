@@ -509,6 +509,17 @@
    ]
   },
   {
+   "id": "campana_hora",
+   "categoria": "pueblo",
+   "loop": false,
+   "archivos": [
+    "campana_hora_01.wav"
+   ],
+   "segundos": [
+    3.508934240362812
+   ]
+  },
+  {
    "id": "cana_lanzar",
    "categoria": "exploracion",
    "loop": false,
@@ -1644,6 +1655,17 @@
    ]
   },
   {
+   "id": "mercado_loop",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "mercado_loop_01.ogg"
+   ],
+   "segundos": [
+    20.0
+   ]
+  },
+  {
    "id": "mina_loop",
    "categoria": "estaciones",
    "loop": true,
@@ -1673,6 +1695,21 @@
     0.2847392290249433,
     0.28156462585034014,
     0.30643990929705217
+   ]
+  },
+  {
+   "id": "monedas",
+   "categoria": "pueblo",
+   "loop": false,
+   "archivos": [
+    "monedas_01.wav",
+    "monedas_02.wav",
+    "monedas_03.wav"
+   ],
+   "segundos": [
+    0.5661451247165533,
+    0.5745578231292517,
+    0.5852834467120182
    ]
   },
   {
@@ -1746,6 +1783,17 @@
    ]
   },
   {
+   "id": "musica_fiesta",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_fiesta_01.ogg"
+   ],
+   "segundos": [
+    52.33179138321996
+   ]
+  },
+  {
    "id": "musica_invierno",
    "categoria": "musica",
    "loop": false,
@@ -1812,6 +1860,28 @@
    ]
   },
   {
+   "id": "musica_pueblo_dia",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_pueblo_dia_01.ogg"
+   ],
+   "segundos": [
+    61.44952380952381
+   ]
+  },
+  {
+   "id": "musica_pueblo_noche",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_pueblo_noche_01.ogg"
+   ],
+   "segundos": [
+    70.65619047619047
+   ]
+  },
+  {
    "id": "musica_verano",
    "categoria": "musica",
    "loop": false,
@@ -1852,6 +1922,90 @@
    "segundos": [
     1.0978458049886621,
     1.126530612244898
+   ]
+  },
+  {
+   "id": "oficio_armas",
+   "categoria": "oficios",
+   "loop": false,
+   "archivos": [
+    "oficio_armas_01.wav",
+    "oficio_armas_02.wav"
+   ],
+   "segundos": [
+    0.6070748299319728,
+    0.607687074829932
+   ]
+  },
+  {
+   "id": "oficio_azada",
+   "categoria": "oficios",
+   "loop": false,
+   "archivos": [
+    "oficio_azada_01.wav",
+    "oficio_azada_02.wav",
+    "oficio_azada_03.wav"
+   ],
+   "segundos": [
+    0.5093650793650794,
+    0.5053514739229025,
+    0.5334467120181405
+   ]
+  },
+  {
+   "id": "oficio_cocina",
+   "categoria": "oficios",
+   "loop": false,
+   "archivos": [
+    "oficio_cocina_01.wav",
+    "oficio_cocina_02.wav",
+    "oficio_cocina_03.wav"
+   ],
+   "segundos": [
+    1.1,
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "id": "oficio_martillo",
+   "categoria": "oficios",
+   "loop": false,
+   "archivos": [
+    "oficio_martillo_01.wav",
+    "oficio_martillo_02.wav",
+    "oficio_martillo_03.wav"
+   ],
+   "segundos": [
+    0.4328344671201814,
+    0.42514739229024945,
+    0.4226757369614512
+   ]
+  },
+  {
+   "id": "oficio_serrucho",
+   "categoria": "oficios",
+   "loop": false,
+   "archivos": [
+    "oficio_serrucho_01.wav",
+    "oficio_serrucho_02.wav"
+   ],
+   "segundos": [
+    0.856326530612245,
+    0.8511337868480726
+   ]
+  },
+  {
+   "id": "oficio_vendas",
+   "categoria": "oficios",
+   "loop": false,
+   "archivos": [
+    "oficio_vendas_01.wav",
+    "oficio_vendas_02.wav"
+   ],
+   "segundos": [
+    0.8870068027210884,
+    0.8867120181405895
    ]
   },
   {
@@ -1988,6 +2142,27 @@
     0.22918367346938776,
     0.22891156462585033,
     0.22947845804988662
+   ]
+  },
+  {
+   "id": "paso_interior",
+   "categoria": "movimiento",
+   "loop": false,
+   "archivos": [
+    "paso_interior_01.wav",
+    "paso_interior_02.wav",
+    "paso_interior_03.wav",
+    "paso_interior_04.wav",
+    "paso_interior_05.wav",
+    "paso_interior_06.wav"
+   ],
+   "segundos": [
+    0.3781859410430839,
+    0.34401360544217685,
+    0.3437868480725624,
+    0.3763718820861678,
+    0.38346938775510203,
+    0.3711337868480726
    ]
   },
   {
@@ -2307,6 +2482,17 @@
    ]
   },
   {
+   "id": "taberna_loop",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "taberna_loop_01.ogg"
+   ],
+   "segundos": [
+    20.0
+   ]
+  },
+  {
    "id": "taladro",
    "categoria": "exploracion",
    "loop": false,
@@ -2548,6 +2734,351 @@
     0.46190476190476193,
     0.4654421768707483,
     0.46251700680272106
+   ]
+  },
+  {
+   "id": "voz1_alegria",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz1_alegria_01.wav"
+   ],
+   "segundos": [
+    0.81
+   ]
+  },
+  {
+   "id": "voz1_duda",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz1_duda_01.wav"
+   ],
+   "segundos": [
+    0.95
+   ]
+  },
+  {
+   "id": "voz1_miedo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz1_miedo_01.wav"
+   ],
+   "segundos": [
+    0.7195238095238096
+   ]
+  },
+  {
+   "id": "voz1_queja",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz1_queja_01.wav"
+   ],
+   "segundos": [
+    1.048888888888889
+   ]
+  },
+  {
+   "id": "voz1_saludo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz1_saludo_01.wav"
+   ],
+   "segundos": [
+    0.73
+   ]
+  },
+  {
+   "id": "voz2_alegria",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz2_alegria_01.wav"
+   ],
+   "segundos": [
+    0.81
+   ]
+  },
+  {
+   "id": "voz2_duda",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz2_duda_01.wav"
+   ],
+   "segundos": [
+    0.95
+   ]
+  },
+  {
+   "id": "voz2_miedo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz2_miedo_01.wav"
+   ],
+   "segundos": [
+    0.72
+   ]
+  },
+  {
+   "id": "voz2_queja",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz2_queja_01.wav"
+   ],
+   "segundos": [
+    1.0586394557823129
+   ]
+  },
+  {
+   "id": "voz2_saludo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz2_saludo_01.wav"
+   ],
+   "segundos": [
+    0.7271655328798186
+   ]
+  },
+  {
+   "id": "voz3_alegria",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz3_alegria_01.wav"
+   ],
+   "segundos": [
+    0.81
+   ]
+  },
+  {
+   "id": "voz3_duda",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz3_duda_01.wav"
+   ],
+   "segundos": [
+    0.95
+   ]
+  },
+  {
+   "id": "voz3_miedo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz3_miedo_01.wav"
+   ],
+   "segundos": [
+    0.72
+   ]
+  },
+  {
+   "id": "voz3_queja",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz3_queja_01.wav"
+   ],
+   "segundos": [
+    1.0689569160997732
+   ]
+  },
+  {
+   "id": "voz3_saludo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz3_saludo_01.wav"
+   ],
+   "segundos": [
+    0.73
+   ]
+  },
+  {
+   "id": "voz4_alegria",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz4_alegria_01.wav"
+   ],
+   "segundos": [
+    0.8083446712018141
+   ]
+  },
+  {
+   "id": "voz4_duda",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz4_duda_01.wav"
+   ],
+   "segundos": [
+    0.941156462585034
+   ]
+  },
+  {
+   "id": "voz4_miedo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz4_miedo_01.wav"
+   ],
+   "segundos": [
+    0.72
+   ]
+  },
+  {
+   "id": "voz4_queja",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz4_queja_01.wav"
+   ],
+   "segundos": [
+    1.069591836734694
+   ]
+  },
+  {
+   "id": "voz4_saludo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz4_saludo_01.wav"
+   ],
+   "segundos": [
+    0.73
+   ]
+  },
+  {
+   "id": "voz5_alegria",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz5_alegria_01.wav"
+   ],
+   "segundos": [
+    0.81
+   ]
+  },
+  {
+   "id": "voz5_duda",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz5_duda_01.wav"
+   ],
+   "segundos": [
+    0.95
+   ]
+  },
+  {
+   "id": "voz5_miedo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz5_miedo_01.wav"
+   ],
+   "segundos": [
+    0.72
+   ]
+  },
+  {
+   "id": "voz5_queja",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz5_queja_01.wav"
+   ],
+   "segundos": [
+    1.0517233560090702
+   ]
+  },
+  {
+   "id": "voz5_saludo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz5_saludo_01.wav"
+   ],
+   "segundos": [
+    0.73
+   ]
+  },
+  {
+   "id": "voz6_alegria",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz6_alegria_01.wav"
+   ],
+   "segundos": [
+    0.81
+   ]
+  },
+  {
+   "id": "voz6_duda",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz6_duda_01.wav"
+   ],
+   "segundos": [
+    0.95
+   ]
+  },
+  {
+   "id": "voz6_miedo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz6_miedo_01.wav"
+   ],
+   "segundos": [
+    0.72
+   ]
+  },
+  {
+   "id": "voz6_queja",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz6_queja_01.wav"
+   ],
+   "segundos": [
+    1.0592290249433107
+   ]
+  },
+  {
+   "id": "voz6_saludo",
+   "categoria": "gente",
+   "loop": false,
+   "archivos": [
+    "voz6_saludo_01.wav"
+   ],
+   "segundos": [
+    0.73
+   ]
+  },
+  {
+   "id": "yunque_lejano",
+   "categoria": "pueblo",
+   "loop": false,
+   "archivos": [
+    "yunque_lejano_01.wav",
+    "yunque_lejano_02.wav",
+    "yunque_lejano_03.wav"
+   ],
+   "segundos": [
+    1.963968253968254,
+    1.9969387755102042,
+    1.9996598639455783
    ]
   },
   {

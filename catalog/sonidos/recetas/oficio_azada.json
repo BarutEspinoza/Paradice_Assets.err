@@ -1,0 +1,94 @@
+{
+ "id": "oficio_azada",
+ "categoria": "oficios",
+ "descripcion": "Azada que abre tierra y arrastra terrones",
+ "duracion": 0.6,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    95,
+    130
+   ],
+   "t": 0,
+   "dur": 0.15,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.016,
+      1
+     ],
+     [
+      0.064,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": [
+      600,
+      900
+     ],
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 70,
+   "freq_grano": [
+    700,
+    2400
+   ],
+   "dur_grano_ms": [
+    4,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -10,
+   "t": 0.08,
+   "dur": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -75,3 +75,16 @@
 9. Flojo: sin animaciones de montar, remar ni bucear; generar terreno es ~20 % más lento que antes.
 10. Nadie ha visto este mundo jugando a pie ni ha escuchado los sonidos.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 5 · personas (~332 mil) y pueblos con comercio (~322 mil), Sonnet, unidos y encajados; guardado versión 8; 43 pruebas en verde (cuatro comprobaciones de `test_v3` pasan de «versión 7» a la versión actual) · falta audio
+- 2026-12-31 · ORCHESTRATOR_32, etapa 5 cerrada · sonidos del pueblo (Sonnet, ~259 mil) · 44 pruebas en verde · subagentes de la etapa: 3, ~1,25 millones; total etapas 1–5 ~10,3 millones
+
+### Resumen de la etapa 5
+1. Aldeas y pueblos en los mundos nuevos; la primera aldea, a 450 m del inicio.
+2. Moneda, comprar y vender, existencias que se reponen y precios que cambian.
+3. Reputación por pueblo, encargos y gaceta con hechos reales.
+4. Contratas gente, les das oficio, horario y zona; cobran, se quejan y se van.
+5. Murmullos, mercado, taberna y música de pueblo. Guardado versión 8.
+6. Pendiente de probar por el propietario: entender a simple vista quién hace qué.
+7. Faltan: escoltas y rescates, ferias y caravanas, niños y ancianos, cartel de oficio.
+8. Flojo: los vecinos se quedan parados de día; quien contratas aparece a tu lado.
+9. Precios y sueldos sin equilibrar jugando.
+10. Nadie ha escuchado los sonidos ni jugado un pueblo a pie.

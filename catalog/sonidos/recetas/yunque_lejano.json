@@ -1,0 +1,103 @@
+{
+ "id": "yunque_lejano",
+ "categoria": "pueblo",
+ "descripcion": "Yunque lejano: dos o tres martillazos que llegan apagados",
+ "duracion": 2.0,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    900
+   ],
+   "t": 0.0,
+   "dur": 0.8,
+   "decaimiento": 0.7,
+   "golpe_ms": 1,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    180
+   ],
+   "t": 0.0,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 3,
+   "ganancia_db": -14
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    900
+   ],
+   "t": 0.42,
+   "dur": 0.8,
+   "decaimiento": 0.7,
+   "golpe_ms": 1,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    180
+   ],
+   "t": 0.42,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 3,
+   "ganancia_db": -14
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    900
+   ],
+   "t": 0.62,
+   "dur": 0.8,
+   "decaimiento": 0.7,
+   "golpe_ms": 1,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    180
+   ],
+   "t": 0.62,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 3,
+   "ganancia_db": -14
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.8,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

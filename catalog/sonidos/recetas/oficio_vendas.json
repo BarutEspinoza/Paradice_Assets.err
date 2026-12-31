@@ -1,0 +1,106 @@
+{
+ "id": "oficio_vendas",
+ "categoria": "oficios",
+ "descripcion": "Vendas: tela que se rasga y se aprieta",
+ "duracion": 0.9,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -18,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.21,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      1800,
+      2600
+     ],
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 55,
+     "prof": 0.7
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.42,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.14,
+      1
+     ],
+     [
+      0.193,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      700,
+      900
+     ],
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.05,
+   "amortiguacion": 0.55
+  }
+ ]
+}

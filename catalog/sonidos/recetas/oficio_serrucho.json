@@ -1,0 +1,111 @@
+{
+ "id": "oficio_serrucho",
+ "categoria": "oficios",
+ "descripcion": "Serrucho: ida y vuelta en la tabla",
+ "duracion": 0.9,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -15,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.34,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.085,
+      1
+     ],
+     [
+      0.221,
+      0.8
+     ],
+     [
+      0.34,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      1500,
+      1800
+     ],
+     "q": 2.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 42,
+     "prof": 0.85
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.42,
+   "dur": 0.34,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.085,
+      1
+     ],
+     [
+      0.221,
+      0.8
+     ],
+     [
+      0.34,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      1100,
+      1400
+     ],
+     "q": 2.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 36,
+     "prof": 0.85
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}
