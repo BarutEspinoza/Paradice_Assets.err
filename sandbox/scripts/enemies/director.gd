@@ -30,6 +30,7 @@ var _seq := 0
 var _seen_seq := 0
 var _net_dirty := false
 var _sent_any := false
+var _next_ok: Dictionary = {}    # especie -> age a partir de la que puede volver a aparecer (las raras)
 var _hit_at: Dictionary = {}     # peer -> age del último golpe recibido
 var _dead: Dictionary = {}       # peer -> estaba caído
 var _calm: Dictionary = {}       # peer -> age hasta la que se le ignora (recién reaparecido)
@@ -65,6 +66,7 @@ func clear() -> void:
 	for id in list:
 		list[id].queue_free()
 	list.clear()
+	_next_ok.clear()
 	_hit_at.clear()
 	_dead.clear()
 	_calm.clear()
@@ -189,6 +191,10 @@ func can_spawn_at(kind: String, pos: Vector2) -> String:
 		return "primera_noche"
 	if day < int(s["desde_dia"]):
 		return "dia_temprano"
+	if s.get("hiberna", false) and world.sky.season() == 3:
+		return "hiberna"
+	if s.has("cupo_global") and _count(kind) >= int(s["cupo_global"]):
+		return "cupo"
 	var night := Clock.is_night(world.hora)
 	if (s["momento"] == "dia" and night) or (s["momento"] == "noche" and not night):
 		return "hora"
@@ -211,12 +217,56 @@ func can_spawn_at(kind: String, pos: Vector2) -> String:
 	var wg := world.wg
 	if wg.tile_is_water(pos.x, pos.y) or wg.level(tile.x, tile.y) >= 1000 or wg.dist0(tile.x, tile.y) >= wg.d0:
 		return "terreno"
+	if s.has("bosque_profundo_m") and not deep_forest(pos, float(s["bosque_profundo_m"])):
+		return "bosque"
 	if world.building.column_used(tile) or not world.get_bld(tile).is_empty():
 		return "obstaculo"
 	for o in world.solids_near(pos.x, pos.y):
 		if pos.distance_to(Vector2(o[0], o[1])) < float(o[4]) + maxf(o[2], o[3]) + float(s["radio"]):
 			return "obstaculo"
 	return ""
+
+## Bosque en el punto y en los ocho de alrededor a `r` metros.
+func deep_forest(pos: Vector2, r: float) -> bool:
+	var wg := world.wg
+	for i in 9:
+		var q := pos if i == 8 else pos + Vector2.from_angle(TAU * i / 8.0) * r
+		var forest: bool = wg.region_at(floori(q.x), floori(q.y)) == WorldGen.R_FOREST if wg.gen >= 2 \
+				else wg.biome_ids[wg.biome_index(floori(q.x), floori(q.y))] == "bosque"
+		if not forest:
+			return false
+	return true
+
+# ------------------------------------------------------------------ invierno: los lobos bajan a las casas
+## La casa o cama de jugador más cercana dentro de `invierno_casas_m`, o Vector2.INF.
+func nearest_house(pos: Vector2) -> Vector2:
+	var best := Vector2.INF
+	var reach := cfg("invierno_casas_m")
+	var all: Array = []
+	for h in world.building.homes.values():
+		all.append(Vector2(h.x + 0.5, h.z + 0.5))
+	for b in world.rest.beds.values():
+		all.append(Vector2(b.x + 0.5, b.y + 0.5))
+	for at in all:
+		if pos.distance_to(at) <= reach:
+			reach = pos.distance_to(at)
+			best = at
+	return best
+
+## ¿Hay luz, fuego o techo de hogar en ese punto? (ahí no rondan)
+func sheltered(pos: Vector2) -> bool:
+	return is_lit(pos) or fire_near(pos) != Vector2.INF or not world.building.room_at(Vector2i(floori(pos.x), floori(pos.y))).is_empty()
+
+## Dónde ronda ahora un lobo de invierno: su sitio se va corriendo hacia la casa, hasta un anillo alrededor.
+func winter_home(home: Vector2) -> Vector2:
+	var house := nearest_house(home)
+	var ring := cfg("invierno_anillo_m")
+	if house == Vector2.INF or home.distance_to(house) <= ring:
+		return home
+	var to := home.move_toward(house, minf(cfg("invierno_paso_m"), home.distance_to(house) - ring))
+	if sheltered(to) or world.wg.tile_is_water(to.x, to.y):
+		return home
+	return to
 
 ## Intenta hacer aparecer algo alrededor de cada jugador (una especie, o una manada).
 func try_spawn() -> void:
@@ -235,6 +285,8 @@ func try_spawn() -> void:
 		kinds.shuffle()
 		for kind in kinds:
 			var s := species(kind)
+			if s.has("prob") and (age < float(_next_ok.get(kind, 0.0)) or randf() > float(s["prob"])):
+				continue          # raro: pocas veces, y con un descanso entre uno y otro
 			var cap := int(s["cupo_por_jugador"])
 			if world.clock.day() > 1:
 				cap = int(round(cap * mult))
@@ -242,11 +294,19 @@ func try_spawn() -> void:
 			if left < int(s["grupo"][0]):
 				continue
 			if _spawn_group(kind, here, mini(left, randi_range(int(s["grupo"][0]), int(s["grupo"][1])))):
+				_next_ok[kind] = age + float(s.get("espera_s", 0.0))
 				break
 
 func _spawn_group(kind: String, around: Vector2, n: int) -> bool:
+	# en invierno los lobos prueban primero por el lado de la casa y más cerca (nunca a menos de `aparece_min_m`)
+	var house := Vector2.INF
+	if species(kind).get("invierno_casas", false) and world.sky.season() == 3:
+		house = nearest_house(around)
 	for i in 8:
 		var c := around + Vector2.from_angle(randf() * TAU) * randf_range(cfg("aparece_min_m") + 1.0, cfg("aparece_max_m"))
+		if house != Vector2.INF and i < 6:
+			var side := (house - around).angle() + randf_range(-0.9, 0.9) if house.distance_to(around) > 1.0 else randf() * TAU
+			c = around + Vector2.from_angle(side) * randf_range(cfg("aparece_min_m") + 1.0, cfg("invierno_aparece_max_m"))
 		if can_spawn_at(kind, c) != "":
 			continue
 		var pack := _next_pack
@@ -273,6 +333,10 @@ func _despawn(players: Array) -> void:
 		# al amanecer los lobos se van en cuanto se pierden de vista
 		if e.kind == "lobo" and not Clock.is_night(world.hora) and best > cfg("aparece_min_m"):
 			gone = true
+		# en invierno el oso se va a dormir en cuanto no está metido en nada ni a la vista
+		if species(e.kind).get("hiberna", false) and world.sky.season() == 3 and best > cfg("aparece_min_m") \
+				and e.state in ["idle", "patrol", "return"]:
+			gone = true
 		if gone and not players.is_empty():
 			remove(id)
 
@@ -292,8 +356,9 @@ func hurt(e: Enemy, dmg: float, who: int, from: Vector2) -> void:
 	e.seen_at = age
 	e.provoked = true
 	e.ignore_until = 0.0
-	# la embestida en marcha no se corta; todo lo demás sí (y habrá que volver a avisar)
-	if not (e.state == "attack" and species(e.kind).get("embiste", false)):
+	# la embestida en marcha no se corta, ni el aviso y el zarpazo del que aguanta (el oso); lo demás sí
+	var s := species(e.kind)
+	if not (e.state == "attack" and s.get("embiste", false)) and not (e.state in ATTACKING and s.get("aguanta", false)):
 		e.set_state("hurt")
 
 func _die(e: Enemy) -> void:

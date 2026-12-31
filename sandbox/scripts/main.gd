@@ -737,6 +737,11 @@ func _act(e: Dictionary) -> void:
 		var def: Dictionary = World.BUILD.get(type, {})
 		if type == "cama":
 			world.rest.ask("srv_use_bed", [e["tile"]])
+		elif type == "pozo_cubierto":
+			if held() == "cubo":
+				world.eco.ask("srv_fill")
+			else:
+				local_player.request_drink()
 		elif type == "cofre":
 			ui.open_chest(e["tile"])
 		elif def.has("prod"):
@@ -996,6 +1001,8 @@ func _hud_info(delta: float) -> void:
 				var cost := world.upgrade_cost(b)
 				info = "%s Abrir %s · %d / %d%s\n%s mejorar (%s)" % [InputHints.tag("F", "X"), def["label"].to_lower(), stock, cap, "  ¡LLENO!" if stock >= cap else "",
 					InputHints.tag("U", "Cruceta"), Economy.ingredients_text(cost) if not cost.is_empty() else "máximo"]
+			elif b["type"] == "pozo_cubierto":
+				info = "%s Beber o llenar el cubo\n%s dos veces: desmontar" % [InputHints.tag("F", "X"), InputHints.tag("U", "Cruceta")]
 			elif b["type"] == "cofre":
 				info = "%s Abrir cofre\n%s desmontar (vacío)" % [InputHints.tag("F", "X"), InputHints.tag("U", "Cruceta")]
 			else:

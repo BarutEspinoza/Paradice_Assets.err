@@ -52,7 +52,9 @@ const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10
 const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
 	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
 	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0}
-const CLASES_ENEMIGO := ["limo", "jabali", "lobo"]
+const CLASES_ENEMIGO := ["limo", "jabali", "lobo", "oso"]
+## especies sin voz propia todavía: suenan como otra
+const VOZ_PRESTADA := {"oso": "jabali"}
 ## estado del enemigo -> sufijo del sonido que se toca al entrar en él
 const ESTADO_SONIDO := {"windup": "aviso", "attack": "ataque", "hurt": "herido", "dead": "muerte", "alert": "alerta"}
 const PERSIGUEN := ["chase", "windup", "attack"]
@@ -408,7 +410,7 @@ func observar(world: Node, p: Node, _delta: float) -> void:
 		return
 	var o: Dictionary = _jugadores[key]
 	var pos := Vector2(p.dx, p.dz)
-	var en_agua: bool = p.dy < 0.3 and world.wg.tile_is_water(pos.x, pos.y)
+	var en_agua: bool = p.dy < 0.3 and world.wg.liquid(pos.x, pos.y)
 	if en_agua and not o["agua"]:
 		play("chapoteo", pos, 0.0 if anim.begins_with("swim") else -6.0)
 	o["agua"] = en_agua
@@ -524,7 +526,7 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 		elif estado != o["estado"]:
 			var sufijo: String = ESTADO_SONIDO.get(estado, "")
 			if sufijo != "" and (estado != "alert" or o["estado"] in ["idle", "patrol", "return"]):
-				play(kind + "_" + sufijo, pos)
+				play(String(VOZ_PRESTADA.get(kind, kind)) + "_" + sufijo, pos)
 			o["estado"] = estado
 			if estado in ["windup", "alert"] and pos.distance_to(oyente) <= AMENAZA_M:
 				_aviso_hasta = reloj + 1.5
@@ -540,7 +542,7 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 			o["reposo"] -= delta
 			if o["reposo"] <= 0.0:
 				o["reposo"] = randf_range(6.0, 14.0)
-				play(kind + "_reposo", pos)
+				play(String(VOZ_PRESTADA.get(kind, kind)) + "_reposo", pos)
 		if kind == "lobo" and noche and estado in ["idle", "patrol", "alert", "chase", "search"]:
 			o["aullido"] -= delta
 			if o["aullido"] <= 0.0:
@@ -607,7 +609,7 @@ func superficie(world: Node, x: float, z: float, y: float) -> String:
 			if not b.is_empty() and absf(y - world.building.top_at(k, b, x, z)) < 0.3:
 				return "paso_madera" if b.get("m", "madera") == "madera" else "paso_piedra"
 	var wg: WorldGen = world.wg
-	if y < 0.3 and wg.tile_is_water(x, z):
+	if y < 0.3 and wg.liquid(x, z):
 		return "paso_agua_vadeo"
 	if wg.gen >= 2:
 		var s := wg.sample2(tx, tz)

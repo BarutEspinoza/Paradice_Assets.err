@@ -4,7 +4,8 @@
   "ia_hz": 8, "red_hz": 10, "cupo_global": 12, "cupo_por_jugador": 4, "atacantes_max": 2, "aviso_min_s": 0.45,
   "gracia_s": 45, "aparece_cada_s": 6, "aparece_min_m": 25, "aparece_max_m": 40, "borrar_m": 70,
   "inicio_libre_m": 30, "reaccion_s": 0.3, "respiro_s": 0.8, "reaparecido_s": 6, "buscar_s": 6, "olvido_s": 10,
-  "abandono_m": 25, "fuego_m": 3, "patrulla_m": 6, "muerto_s": 1.8, "herido_s": 0.42
+  "abandono_m": 25, "fuego_m": 3, "patrulla_m": 6, "muerto_s": 1.8, "herido_s": 0.42,
+  "invierno_casas_m": 60, "invierno_anillo_m": 10, "invierno_paso_m": 5, "invierno_aparece_max_m": 30
  },
  "dificultad": {
   "tranquila": {"agresivos": false, "dano": 1.0, "cupo": 0.6},
@@ -34,8 +35,17 @@
    "vel_patrulla": 1.6, "vel": 5.3, "vista_m": 10, "cono_grados": 120, "cerca_m": 2.0, "noche": 1.0,
    "provoca_m": 10, "advierte_s": 0.0, "encima_m": 10,
    "aviso_s": 0.5, "golpe_s": 0.2, "recupera_s": 0.65, "cadencia_s": 1.8,
-   "ataque_desde_m": 1.8, "alcance_m": 1.0, "vel_ataque": 9.0, "rodea_m": 4.5, "teme_fuego": true,
+   "ataque_desde_m": 1.8, "alcance_m": 1.0, "vel_ataque": 9.0, "rodea_m": 4.5, "teme_fuego": true, "invierno_casas": true,
    "botin": [{"id": "piel", "min": 1, "max": 2}, {"id": "carne_cruda", "min": 1, "max": 1}]
+  },
+  "oso": {
+   "vida": 130, "dano": 22, "radio": 0.65, "grupo": [1, 1], "cupo_por_jugador": 1, "cupo_global": 1, "momento": "siempre", "desde_dia": 3,
+   "prob": 0.08, "espera_s": 300, "bosque_profundo_m": 14, "hiberna": true,
+   "vel_patrulla": 1.0, "vel": 4.8, "vista_m": 10, "cono_grados": 140, "cerca_m": 3.0, "noche": 0.8,
+   "provoca_m": 7, "advierte_s": 2.0, "encima_m": 3.5, "abandono_m": 16,
+   "aviso_s": 1.2, "golpe_s": 0.2, "recupera_s": 1.0, "cadencia_s": 2.2, "aguanta": true,
+   "ataque_desde_m": 2.1, "alcance_m": 1.5, "vel_ataque": 7.0, "rodea_m": 4.5, "teme_fuego": true,
+   "botin": [{"id": "piel", "min": 3, "max": 4}, {"id": "carne_cruda", "min": 3, "max": 5}]
   }
  }
 }

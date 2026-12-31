@@ -23,16 +23,27 @@
  "vista": {"niebla": 0.5, "ventisca": 0.35},
  "oido": {"lluvia": 0.7, "tormenta": 0.7},
  "huerto": {"primavera": 1.0, "verano": 1.0, "otono": 1.1, "invierno": 0.0},
+ "invernadero": {"primavera": 1.0, "verano": 1.0, "otono": 1.0, "invierno": 0.5},
+ "pozo_m": 8,
+ "ventisca_freno": 0.4,
+ "hielo": {
+  "_nota": "Del plan, «Nieve e hielo». (supuesto): zonas, horas del deshielo (desde las 06:00 del primer día de primavera) y aguante que cuesta caer.",
+  "zonas": ["fria", "montana"], "rompe_desde_h": 3, "rompe_hasta_h": 10, "bloque_m": 4, "aguante_caida": 30
+ },
+ "sucesos": {
+  "ola_calor": {"p": 0.7, "min": 2, "max": 2, "grados": 8},
+  "sequia": {"p": 0.5, "min": 3, "max": 5, "huerto": 0.5}
+ },
  "sentida": {
   "_nota": "Del plan, «Temperatura sentida». (supuesto): sombra, tope de la casa (techo_hasta).",
   "abrigo": 8, "armadura": 2, "antorcha": 3, "fogata": 15, "fogata_m": 5, "techo": 10, "techo_hasta": 22, "sombra": 5,
   "helado_bajo": 0, "frio_bajo": 8, "calor_sobre": 30,
-  "aguante_helado": 0.5, "aguante_frio": 0.75, "aguante_calor": 0.7, "beber_s": 180, "gracia_s": 60, "dano": 1, "dano_cada_s": 5
+  "aguante_helado": 0.5, "aguante_frio": 0.75, "aguante_calor": 0.7, "beber_s": 180, "brasero": 12, "brasero_m": 4, "gracia_s": 60, "dano": 1, "dano_cada_s": 5
  },
  "fuego": {
   "_nota": "Del plan, «Rayos y fuego». (supuesto): arde_s, lluvia_apaga_p, radio_rayo_m, dano, alcance_dano_m, metal_p, apagar_m.",
   "rayo_min_s": 20, "rayo_max_s": 40, "radio_rayo_m": 20, "dano": 35, "alcance_dano_m": 1.5, "metal_p": 0.5, "aviso_s": 1,
-  "incendio_p": 0.25, "propaga_s": 6, "propaga_p": 0.3, "lluvia_menos": 0.7, "lluvia_apaga_p": 0.2, "tope": 30, "arde_s": 18,
+  "incendio_p": 0.25, "propaga_s": 6, "propaga_p": 0.3, "lluvia_menos": 0.7, "lluvia_apaga_p": 0.2, "tope": 30, "arde_s": 18, "sequia_mas": 1.6,
   "pararrayos_m": 8, "apagar_m": 2.5
  }
 }

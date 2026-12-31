@@ -384,6 +384,162 @@
      "mantener_ultimo": true
     }
    }
+  },
+  "oso": {
+   "cuadro": [
+    80,
+    77
+   ],
+   "ancla": [
+    40,
+    56
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "oso/reposo.png",
+     "fotogramas": 8,
+     "fps": 6,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "oso/andar.png",
+     "fotogramas": 8,
+     "fps": 12,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.333,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "velocidad_m_s": 1.0
+    },
+    "correr": {
+     "hoja": "oso/correr.png",
+     "fotogramas": 8,
+     "fps": 14,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.286,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "velocidad_m_s": 4.667,
+     "cuadro": [
+      68,
+      54
+     ],
+     "ancla": [
+      34,
+      38
+     ]
+    },
+    "atacar": {
+     "hoja": "oso/atacar.png",
+     "fotogramas": 17,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "aviso"
+      },
+      {
+       "fotograma": 3,
+       "t_s": 0.3,
+       "nombre": "de_pie"
+      },
+      {
+       "fotograma": 12,
+       "t_s": 1.2,
+       "nombre": "lanzamiento"
+      },
+      {
+       "fotograma": 13,
+       "t_s": 1.3,
+       "nombre": "impacto"
+      }
+     ],
+     "aviso_s": 1.2,
+     "impacto_s": 1.3
+    },
+    "herido": {
+     "hoja": "oso/herido.png",
+     "fotogramas": 5,
+     "fps": 12,
+     "bucle": false,
+     "eventos": [],
+     "destello_en_fotograma_0": 0.45
+    },
+    "morir": {
+     "hoja": "oso/morir.png",
+     "fotogramas": 10,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 5,
+       "t_s": 0.5,
+       "nombre": "cuerpo_al_suelo"
+      }
+     ],
+     "mantener_ultimo": true
+    }
+   }
+  },
+  "ave": {
+   "cuadro": [
+    26,
+    25
+   ],
+   "ancla": [
+    13,
+    17
+   ],
+   "animaciones": {
+    "volar": {
+     "hoja": "ave/volar.png",
+     "fotogramas": 4,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    }
+   }
   }
  }
 }

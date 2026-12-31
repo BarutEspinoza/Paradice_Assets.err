@@ -274,6 +274,9 @@
   }
  },
  "aspecto": {
+    "invernadero": ["a8e0f0", "monton", "eco_invernadero"],
+    "brasero": ["f08020", "monton", "eco_brasero"],
+    "pozo_cubierto": ["aab0b6", "monton", "eco_pozo_cubierto"],
   "tablones": [
    "c89058",
    "tabla",
@@ -914,6 +917,7 @@
  },
  "edificios_nota": "Ritmo elegido por el dueño: 8 por minuto en el nivel 1 (material principal). Niveles en proporción al diseño: aserradero x2 = 8, 12, 15, 20, 24 por minuto; mina x8/3 = 8, 10.67, 13.33, 16, 20. Almacén y probabilidades sin cambio. Huerto x8 (pedido del dueño): ciclo /8 y almacén x8, 8 por minuto en el nivel 1. Mejoras que pedían bronce piden ahora hierro (bronce solo armas y armadura).",
  "edificios": {
+    "invernadero": {"niveles": [{"coste": {}, "ciclo": 7.5, "n": 1, "alm": 240, "prob": {"semilla_cultivo": 0.15, "fibra": 0.5}}, {"coste": {"tablones": 20, "piedra": 10, "compost": 6, "vidrio": 6}, "ciclo": 5.625, "n": 1, "alm": 480, "prob": {"semilla_cultivo": 0.18, "fibra": 0.6}}, {"coste": {"tablones": 40, "piedra": 30, "compost": 12, "vasija": 2, "vidrio": 12}, "ciclo": 5.0, "n": 2, "alm": 720, "prob": {"semilla_cultivo": 0.2, "fibra": 0.8}}, {"coste": {"tablones": 60, "ladrillo": 20, "compost": 20, "clavos": 16, "vidrio": 20}, "ciclo": 4.375, "n": 2, "alm": 1120, "prob": {"semilla_cultivo": 0.22, "fibra": 1.0}}, {"coste": {"tablones": 80, "ladrillo": 40, "compost": 30, "lingote_hierro": 8, "vidrio": 30}, "ciclo": 3.75, "n": 3, "alm": 1600, "prob": {"semilla_cultivo": 0.25, "fibra": 1.2}}], "principal": "trigo"},
   "aserradero": {
    "niveles": [
     {

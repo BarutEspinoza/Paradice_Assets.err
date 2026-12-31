@@ -153,6 +153,8 @@ func _step_fires(dt: float) -> void:
 		if f["next"] <= 0.001:
 			f["next"] += float(data["propaga_s"])
 			var p := float(data["propaga_p"])
+			if world.sky.drought():
+				p = minf(1.0, p * float(data["sequia_mas"]))
 			for u in Building.DIR4:
 				var n: Vector2i = t + u
 				var q := p * (1.0 - float(data["lluvia_menos"])) if _raining(n) else p

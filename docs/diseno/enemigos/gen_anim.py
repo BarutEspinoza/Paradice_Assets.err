@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # © 2026 Byleem Codex.
-"""Animaciones de limo de bosque, jabalí y lobo (propuesta para aprobar antes de integrar).
+"""Animaciones de limo de bosque, jabalí, lobo, oso pardo y ave migratoria.
 
 Parte de los modelos aprobados de gen_enemigos.py (no los modifica): cada fotograma es el mismo modelo
 con otra pose, renderizado con pixmotor-cli (--scale real --res 48 --style pixel --dirs 8 --grade vivid).
@@ -58,7 +58,8 @@ ge.MATS.setdefault("slgd", [ge.MATS["slg"][0]] + ge.MATS["slg"][:3])
 # ------------------------------------------------------------------ cuadrúpedos
 # Las mismas medidas que usa ge.quad (solo para colocar las patas y el cuello).
 QUAD = {"wolf": dict(h=.78, hw=.15, hh=.19, z=.34, lr=.075),
-        "boar": dict(h=.82, hw=.23, hh=.27, z=.36, lr=.075)}
+        "boar": dict(h=.82, hw=.23, hh=.27, z=.36, lr=.075),
+        "bear": dict(h=1.22, hw=.36, hh=.40, z=.52, lr=.14)}
 OVERREACH = []
 
 
@@ -154,6 +155,15 @@ def quad_frame(kind, P):
                 u, w = leg_ik(front, l1, l2, rx(rel, -par))
             B[tag + "_u"]["rot"] = [u, 0, 0]
             B[tag + "_l"]["rot"] = [w, 0, 0]
+    if kind == "bear":
+        # el oso no tiene cola; en guardia (angry) lleva la boca y los dientes del modelo aprobado "de pie"
+        B["jaw"]["rot"] = [(28 if angry else 0) if P["jaw"] is None else P["jaw"], 0, 0]
+        r = (1.0 if angry else 0.0) if P["reach"] is None else P["reach"]
+        ny, nz = lerp(.04, .02, r), lerp(.25, .18, r)
+        for p in a["parts"]:
+            if p["bone"] == "neck":
+                p["to"] = [0, ny, nz]
+        B["head"]["pos"] = [0, ny + .02, nz + .03]
     for x, y, zz, r in P["dust"]:
         ball(a, (x, y, zz), (r, r * .8, r), "dust")
     if P["tongue"]:
@@ -178,7 +188,7 @@ def gait_feet(kind, i, n, stride, lift):
 
 # Carrera (galope): cada pata apoya una cuarta parte del ciclo, primero las traseras y luego las delanteras.
 RUN_FPS = 16
-RUN_PX = {"wolf": 8, "boar": 7}      # píxeles de suelo por fotograma: 5,33 y 4,67 m/s (las velocidades de persecución)
+RUN_PX = {"wolf": 8, "boar": 7, "bear": 8}   # píxeles de suelo por fotograma: 5,33, 4,67 y 4,67 m/s (el oso, a 14 fps)
 RUN_ORDER = (("hl", 0), ("hr", 1), ("fl", 4), ("fr", 5))
 RUN_STANCE = 2                       # fotogramas de apoyo de cada pata (de 8)
 
@@ -208,7 +218,7 @@ def death_legs(t):
             "hl": (lerp(30, 18, t), lerp(-55, -6, t)), "hr": (lerp(15, 40, t), lerp(-55, -12, t))}
 
 
-def quad_death(kind, keys):
+def quad_death(kind, keys, dust_k=1.0):
     c = QUAD[kind]
     cy = c["h"] - c["hh"] * .9
     lie = c["hw"] * .92 - cy       # altura final del cuerpo tumbado de costado
@@ -228,6 +238,7 @@ def quad_death(kind, keys):
             dust = [(-.45, .06, .25, .07), (.35, .06, .45, .06), (.45, .05, -.35, .07), (-.3, .05, -.5, .05)]
         elif roll == 78:
             dust = [(-.6, .10, .3, .05), (.6, .08, -.4, .045)]
+        dust = [tuple(v * dust_k for v in q) for q in dust]
         out.append(qpose(dz=-.06, dy=lie * k, roll=roll, head=hd, neck=nk if boar else nk, jaw=18, eyes="closed",
                          tail=-10, legs=death_legs(t), dust=dust, tongue=t >= .9, shadow=1.0 + .5 * min(1, roll / 90)))
     return out
@@ -340,6 +351,100 @@ def boar_clips():
         run.append(qpose(angry=True, dy=dy, pitch=pitch, torso=4, head=20 - pitch, neck=14, feet=run_feet("boar", i, .14),
                          dust=dust))
     return {"reposo": idle, "andar": walk, "correr": run, "atacar": atk, "herido": hurt, "morir": quad_death("boar", None)}
+
+
+# ------------------------------------------------------------------ oso pardo (modelo aprobado, dirección A)
+def bear_walk_feet(i, n, stride, lift):
+    """Paso lento de cuatro tiempos: tres patas en el suelo, cada una apoya 3/4 del ciclo sin patinar."""
+    feet = {}
+    for tag, off in (("hl", 0.0), ("fl", 0.25), ("hr", 0.5), ("fr", 0.75)):
+        ph = (i / n + off) % 1.0
+        if ph < .75:
+            feet[tag] = (stride / 2 - stride * ph / .75, 0.0)
+        else:
+            u = (ph - .75) / .25
+            feet[tag] = (-stride / 2 + stride * smooth(u), lift * math.sin(math.pi * u))
+    return feet
+
+
+def bear_up(r, left, right, **kw):
+    """Sobre las patas traseras (r: 0 a cuatro patas, 1 de pie, la pose de ataque aprobada). left/right = zarpas."""
+    base = dict(angry=True, torso=-68 * r, neck=30 * r, head=-6 * r, reach=r,
+                legs={"fl": left, "fr": right, "hl": (0, 0), "hr": (0, 0)}, shadow=1.0 - .15 * r)
+    base.update(kw)
+    return qpose(**base)
+
+
+def bear_clips():
+    idle = []
+    for i in range(8):
+        s, c = math.sin(math.tau * i / 8), 1 - math.cos(math.tau * i / 8)
+        idle.append(qpose(breathe=.030 * c, dy=-.008 * c, head=4 * s, neck=3 * s, feet=all_feet()))
+    walk = []
+    for i in range(8):
+        b = math.cos(math.tau * 2 * i / 8)
+        walk.append(qpose(dy=-.055 - .015 * b, roll=3 * math.sin(math.tau * i / 8), head=6 - 3 * b, neck=6,
+                          feet=bear_walk_feet(i, 8, .5, .13)))
+    atk = []
+    # aviso 1,2 s (0-11): toma impulso, se pone de pie (entero desde el fotograma 3) y ruge
+    atk.append(qpose(angry=True, dy=-.08, dz=-.05, pitch=3, head=14, neck=10, reach=.3, jaw=8, feet=all_feet(.04, 0)))
+    atk.append(bear_up(.4, (-18, -10), (-24, -14), jaw=14))
+    atk.append(bear_up(.78, (0, -22), (-18, -28), jaw=22))
+    for i in range(3, 12):
+        k = i - 3
+        jaw = (26, 34, 46, 50, 46, 50, 40, 30, 20)[k]
+        yaw = (0, 0, 3, -3, 3, -3, 2, 0, 0)[k]
+        lift = (0, 0, 2, 5, 8, 6, 4, -14, -30)[k]     # al final alza las zarpas para descargar
+        atk.append(bear_up(1.0, (10 - lift * .5 + lift * -.8, -30 - abs(lift) * .4), (-15 - lift, -30), jaw=jaw, yaw=yaw))
+    # lanzamiento (12) e impacto (13): se deja caer con un zarpazo
+    atk.append(bear_up(.62, (-70, -16), (-48, -30), dz=.16, jaw=44))
+    atk.append(qpose(angry=True, dy=-.13, dz=.30, pitch=9, torso=-4, head=12, neck=12, reach=1, jaw=30,
+                     feet={"fl": (.34, 0), "fr": (.22, 0), "hl": (.06, 0), "hr": (.02, 0)},
+                     dust=[(.34, .08, 1.02, .11), (-.30, .08, .96, .10), (0, .05, 1.14, .08)]))
+    atk.append(qpose(angry=True, dy=-.10, dz=.30, pitch=6, head=14, neck=8, reach=.9, jaw=20,
+                     feet={"fl": (.32, 0), "fr": (.22, 0), "hl": (.12, 0), "hr": (.08, 0)},
+                     dust=[(.45, .12, .95, .08), (-.42, .14, .90, .07)]))
+    atk.append(qpose(angry=True, dy=-.06, dz=.16, head=8, neck=6, reach=.6, jaw=14,
+                     feet={"fl": (.18, .08), "fr": (.12, 0), "hl": (.05, 0), "hr": (.02, 0)}))
+    atk.append(qpose(dy=-.01, dz=.03, reach=.1, head=2, feet=all_feet(.02, 0)))
+    hurt = [
+        qpose(angry=True, dz=-.12, dy=-.09, pitch=-9, head=-24, neck=-8, jaw=36, eyes="closed", feet=all_feet(.02, -.05)),
+        qpose(dz=-.17, dy=-.11, pitch=4, head=16, neck=16, jaw=24, eyes="closed", feet=all_feet(.06, -.06)),
+        qpose(dz=-.11, dy=-.09, side=.06, head=14, neck=12, jaw=14, eyes="closed", feet=all_feet(.05, -.04)),
+        qpose(angry=True, dz=-.05, dy=-.04, head=4, jaw=24, reach=.5, feet=all_feet(.02, -.01)),
+        qpose(feet=all_feet()),
+    ]
+    run = []
+    for i in range(8):
+        dy = (-.12, -.11, -.07, -.04, -.11, -.12, -.08, -.04)[i]
+        pitch = (-4, -5, -4, 0, 4, 5, 3, -1)[i]
+        dust = [(.30, .09, -.80, .09), (-.30, .08, -.86, .08)] if i in (2, 3) else []
+        run.append(qpose(angry=True, dy=dy, pitch=pitch, torso=-pitch * .5, head=6 - pitch, neck=8, reach=.6, jaw=14,
+                         feet=run_feet("bear", i, .2), dust=dust))
+    return {"reposo": idle, "andar": walk, "correr": run, "atacar": atk, "herido": hurt,
+            "morir": quad_death("bear", None, 1.8)}
+
+
+# ------------------------------------------------------------------ ave migratoria (decorativa)
+def bird_frame(flap):
+    """flap: grados de las alas (positivo arriba)."""
+    m = ge.M("fauna_ave", (.001, .001))
+    m.E("root", (0, .20, 0), (.085, .075, .17), "wolf")
+    m.E("root", (0, .16, .02), (.065, .050, .12), "wolfl")
+    m.E("root", (0, .25, .17), (.055, .055, .065), "wolfd")
+    m.T("root", (0, .245, .22), (0, .235, .31), .026, .004, "hy")
+    m.T("root", (0, .20, -.14), (0, .20, -.30), .04, .065, "wolfd")
+    for s, n in ge.both():
+        m.bone("w" + n, "root", (s * .06, .23, .01), (0, 0, s * flap))
+        m.E("w" + n, (s * .14, 0, 0), (.15, .028, .085), "wolf")
+        m.E("w" + n, (s * .30, 0, -.035), (.11, .022, .055), "wolfd")
+    a = m.asset()
+    del a["shadow"]
+    return a
+
+
+def bird_clips():
+    return {"volar": [dict(flap=v) for v in (38, 6, -30, 6)]}
 
 
 # ------------------------------------------------------------------ limo de bosque
@@ -492,6 +597,18 @@ SPECIES = {
                "atacar": dict(fps=10, loop=False, warn=5, events=[(0, "aviso"), (5, "lanzamiento"), (6, "impacto")]),
                "herido": dict(fps=12, loop=False),
                "morir": dict(fps=10, loop=False, events=[(5, "cuerpo_al_suelo")])}),
+    "oso": dict(
+        title="Oso pardo", clips=bear_clips, frame=lambda p: quad_frame("bear", p), bg=(104, 140, 78),
+        anims={"reposo": dict(fps=6, loop=True),
+               "andar": dict(fps=12, loop=True, move=walk_move(8), events=[(0, "pisada"), (4, "pisada")]),
+               "correr": dict(fps=14, loop=True, move=[RUN_PX["bear"]] * 8, events=[(0, "pisada"), (4, "pisada")]),
+               "atacar": dict(fps=10, loop=False, warn=12,
+                              events=[(0, "aviso"), (3, "de_pie"), (12, "lanzamiento"), (13, "impacto")]),
+               "herido": dict(fps=12, loop=False),
+               "morir": dict(fps=10, loop=False, events=[(5, "cuerpo_al_suelo")])}),
+    "ave": dict(
+        title="Ave migratoria", clips=bird_clips, frame=lambda p: bird_frame(p["flap"]), bg=(116, 156, 196),
+        anims={"volar": dict(fps=8, loop=True)}),
 }
 EXTRA = ("correr",)   # añadidas tras la aprobación
 FLASH = 0.45       # destello blanco del primer fotograma de "herido"
@@ -538,6 +655,10 @@ def build(cli, tmp, pool, sid, spec):
     frames = {k: f.result() for k, f in jobs.items()}
     for k, f in backs.items():
         frames[k].update({v: f.result()[v] for v in ("up", "up_left", "up_right")})
+    if sid == "ave":      # vuela: sin la sombra pegada al cuerpo (la sombra es lo único translúcido)
+        for fr in frames.values():
+            for v, (im, ax, ay) in fr.items():
+                im.putalpha(im.getchannel("A").point(lambda a: 255 if a == 255 else 0))
     if sid == "limo_bosque":
         for (name, i), fr in frames.items():
             fz = clips[name][i]["fz"]
@@ -713,10 +834,12 @@ def comparison(cli, tmp, data):
     models = {"limo_bosque": lambda: ge.slime(False, "slg", "forest"), "jabali": lambda: ge.quad("boar", False),
               "lobo": lambda: ge.quad("wolf", False)}
     views, z = ge.VIEWS, 4
-    cw = max(d["W"] for d in data.values())
+    cw = max(data[sid]["W"] for sid in models)      # las especies añadidas después no tocan esta lámina
     lw, th = 190, 54
     rows, report = [], {}
     for sid, spec in SPECIES.items():
+        if sid not in models:
+            continue
         d = data[sid]
         W, H, A = d["W"], d["H"], d["anchor"]
         approved = render(cli, models[sid](), tmp, "cmp_%s" % sid, vivid=False)
@@ -772,7 +895,7 @@ def main():
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
     for sid, d in data.items():
         print("%-12s cuadro %dx%d ancla %s · fotogramas %s · diferencia con el aprobado %d px" %
-              (sid, d["W"], d["H"], d["anchor"], d["counts"], report[sid]))
+              (sid, d["W"], d["H"], d["anchor"], d["counts"], report.get(sid, 0)))
     print("patas fuera de alcance: %d (máx %.1f cm)" % (len(OVERREACH), 100 * max(OVERREACH, default=0)))
     print("anim/: %.2f MB" % (size / 1e6))
 

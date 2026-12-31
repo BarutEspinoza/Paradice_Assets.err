@@ -42,7 +42,8 @@ static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 	s.apex = s.y
 
 static func _blocked(wg: WorldGen, s: State, px: float, pz: float, limit: float = STEP) -> bool:
-	if not s.can_swim and wg.tile_is_water(px, pz):
+	# el agua es pared para quien no nada, salvo que ya esté dentro (se le rompió el hielo)
+	if not s.can_swim and wg.liquid(px, pz) and not wg.liquid(s.x, s.z):
 		return true
 	return _gh(wg, s, px, pz) > s.y + limit
 
@@ -106,7 +107,7 @@ static func _ledge_dir(wg: WorldGen, s: State, u: Vector2, solids: Callable) -> 
 			var tx: float = s.x + u.x * (d + depth)
 			var tz: float = s.z + u.y * (d + depth)
 			var top := _gh(wg, s, tx, tz)
-			if top - s.y > LEDGE_MAX or top - s.y <= STEP or wg.tile_is_water(tx, tz):
+			if top - s.y > LEDGE_MAX or top - s.y <= STEP or wg.liquid(tx, tz):
 				continue
 			if push_out(wg, top, tx, tz, solids).length() > 0.01:
 				continue
@@ -173,7 +174,7 @@ static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, sp
 			s.vy = 0.0
 			s.grounded = true
 			s.apex = gh
-			if fall > SAFE_FALL and not (s.can_swim and wg.tile_is_water(s.x, s.z)):   # el agua amortigua
+			if fall > SAFE_FALL and not (s.can_swim and wg.liquid(s.x, s.z)):   # el agua amortigua
 				s.last_damage = (fall - SAFE_FALL) * DMG_PER_M + 10.0
 				s.hp -= s.last_damage
 				if s.hp <= 0.0:

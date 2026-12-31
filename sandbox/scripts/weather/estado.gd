@@ -64,6 +64,27 @@ static func cell_of(x: float, z: float) -> Vector2i:
 	var c := float(data["celda_m"])
 	return Vector2i(floori(x / c), floori(z / c))
 
+## Hacia dónde sopla el viento (8 rumbos).
+static func wind_dir_for(seed_value: int, block: int, cell: Vector2i) -> Vector2:
+	return Vector2.from_angle(TAU * floorf(_rand([seed_value, block, cell, "rumbo"]) * 8.0) / 8.0)
+
+## Sucesos de ese día ("ola_calor", "sequia"): solo en verano, salen de la semilla, el verano y el día.
+static func events_for(seed_value: int, day: int, days: int) -> Array:
+	var res: Array = []
+	var n := floori(float(day - 1) / maxi(days, 1))
+	if posmod(n, 4) != 1:
+		return res
+	var d := posmod(day - 1, days)
+	for id in data["sucesos"]:
+		var e: Dictionary = data["sucesos"][id]
+		if _rand([seed_value, n, id, "si"]) >= float(e["p"]):
+			continue
+		var dur := mini(int(e["min"]) + int(_rand([seed_value, n, id, "dur"]) * (int(e["max"]) - int(e["min"]) + 1)), days)
+		var from := int(_rand([seed_value, n, id, "desde"]) * (days - dur + 1))
+		if d >= from and d < from + dur:
+			res.append(id)
+	return res
+
 ## Temperatura al aire libre, sin abrigo.
 static func temperature(zone: String, season: int, state: String, night: bool, wind: int) -> float:
 	var t: float = float(data["temperatura"][zone][season])

@@ -171,6 +171,9 @@
   {"id": "cerca_adobe", "nombre": "Tapia de adobe", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"adobe": 1}, "resultado": "cerca_adobe", "cantidad": 1, "tiempo_s": 2, "desbloqueo": "adobe", "pieza": "cerca", "material": "adobe"},
   {"id": "muro_vidrio", "nombre": "Ventanal de vidrio", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"vidrio": 4, "tablones": 1}, "resultado": "muro_vidrio", "cantidad": 1, "tiempo_s": 5, "desbloqueo": "horno", "pieza": "muro", "material": "vidrio"},
   {"id": "ropa_fibra", "nombre": "Ropa de abrigo de fibra", "categoria": "armaduras", "estacion": "mesa_trabajo", "ingredientes": {"fibra": 20, "cuerda": 2}, "resultado": "ropa_fibra", "cantidad": 1, "tiempo_s": 12, "desbloqueo": "mesa_trabajo"},
-  {"id": "pararrayos", "nombre": "Pararrayos", "categoria": "edificios", "estacion": "yunque", "ingredientes": {"lingote_hierro": 4}, "resultado": "pararrayos", "cantidad": 1, "tiempo_s": 15, "desbloqueo": "yunque"}
+  {"id": "pararrayos", "nombre": "Pararrayos", "categoria": "edificios", "estacion": "yunque", "ingredientes": {"lingote_hierro": 4}, "resultado": "pararrayos", "cantidad": 1, "tiempo_s": 15, "desbloqueo": "yunque"},
+  {"id": "invernadero", "nombre": "Invernadero", "categoria": "edificios", "estacion": "mesa_trabajo", "ingredientes": {"vidrio": 12, "tablones": 12, "tierra": 10, "semilla_cultivo": 4}, "resultado": "invernadero", "cantidad": 1, "tiempo_s": 30, "desbloqueo": "horno"},
+  {"id": "brasero", "nombre": "Brasero", "categoria": "muebles_y_luz", "estacion": "yunque", "ingredientes": {"lingote_hierro": 2, "piedra": 4, "carbon": 4}, "resultado": "brasero", "cantidad": 1, "tiempo_s": 15, "desbloqueo": "yunque"},
+  {"id": "pozo_cubierto", "nombre": "Pozo cubierto", "categoria": "edificios", "estacion": "mesa_trabajo", "ingredientes": {"piedra": 25, "tablones": 16, "cuerda": 2, "cubo": 1}, "resultado": "pozo_cubierto", "cantidad": 1, "tiempo_s": 30, "desbloqueo": "pala_piedra"}
  ]
 }

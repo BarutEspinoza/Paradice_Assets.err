@@ -43,14 +43,15 @@ func _process(delta: float) -> void:
 	_acc += delta
 	if _acc >= SYNC_S and world._has_remote():
 		_acc = 0.0
-		cl_time.rpc(world.game_time, zero)
+		cl_time.rpc(world.game_time, zero, world.sky.season_days)
 
 ## Manda la hora a quien acaba de entrar.
 func send(peer: int) -> void:
 	if peer != multiplayer.get_unique_id():
-		cl_time.rpc_id(peer, world.game_time, zero)
+		cl_time.rpc_id(peer, world.game_time, zero, world.sky.season_days)
 
 @rpc("authority", "call_remote", "reliable")
-func cl_time(t: float, z: float) -> void:
+func cl_time(t: float, z: float, days: int) -> void:
 	world.game_time = t
 	zero = z
+	world.sky.season_days = days      # de él salen la estación, el hielo y los sucesos

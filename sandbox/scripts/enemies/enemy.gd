@@ -142,6 +142,10 @@ func draw(delta: float, server: bool) -> void:
 	elif _flash > 0.0:
 		tint = Color(1.0, 0.5, 0.5)
 	actor.spr.modulate = tint
+	var top: float = _art["top_m"]
+	if warn and float(_art["top_aviso_m"]) > top + 0.4:
+		top = _art["top_aviso_m"]
+	mark.position.y = top + 0.55
 	mark.visible = warn or state == "alert" or state == "search"
 	mark.text = "!" if warn or state == "alert" else "?"
 	mark.modulate = Color(1.0, 0.25, 0.15) if warn else Color(1.0, 0.8, 0.2)

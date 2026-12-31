@@ -47,15 +47,18 @@ func _armored() -> bool:
 			return true
 	return false
 
-func _near_campfire(x: float, z: float) -> bool:
-	var r := float(data["fogata_m"])
+## Calor del fuego más cálido al alcance (fogata o brasero; no se suman).
+func _fire_heat(x: float, z: float) -> float:
+	var r := maxf(float(data["fogata_m"]), float(data["brasero_m"]))
+	var best := 0.0
 	var base := Vector2i(floori(x), floori(z))
 	for dz in range(-ceili(r), ceili(r) + 1):
 		for dx in range(-ceili(r), ceili(r) + 1):
 			var t := base + Vector2i(dx, dz)
-			if world.get_bld(t).get("type", "") == "fogata" and Vector2(t.x + 0.5, t.y + 0.5).distance_to(Vector2(x, z)) < r:
-				return true
-	return false
+			var type: String = world.get_bld(t).get("type", "")
+			if type in ["fogata", "brasero"] and Vector2(t.x + 0.5, t.y + 0.5).distance_to(Vector2(x, z)) < float(data[type + "_m"]):
+				best = maxf(best, float(data[type]))
+	return best
 
 func _shaded(p: Player) -> bool:
 	var t := Vector2i(floori(p.px), floori(p.pz))
@@ -78,8 +81,7 @@ func felt_at(p: Player) -> float:
 		t += float(data["armadura"])
 	if Inv.selected(world.my_inv) == "antorcha":
 		t += float(data["antorcha"])
-	if _near_campfire(p.px, p.pz):
-		t += float(data["fogata"])
+	t += _fire_heat(p.px, p.pz)
 	if not world.building.room_at(Vector2i(floori(p.px), floori(p.pz))).is_empty():
 		# la casa calienta hasta un máximo: en verano no convierte el interior en un horno
 		t += clampf(float(data["techo_hasta"]) - t, 0.0, float(data["techo"]))

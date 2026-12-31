@@ -252,7 +252,7 @@ static var _shaders: Dictionary = {}
 var world: World
 var values := {"season": Vector4(0, 1, 0, 0), "snow": 0.0, "veil": Color(0, 0, 0, 0), "veil_far": 0.0,
 	"sight": 30.0, "clouds": 0.0, "rain": 0.0, "flakes": 0.0, "wind": 0.0, "leaves": 0.0, "petals": 0.0, "motes": 0.0,
-	"state": "despejado"}
+	"state": "despejado", "wind_dir": Vector2.RIGHT}
 
 var _prop_mats: Dictionary = {}    # sprite -> [opaco, translúcido]
 var _land_mats: Dictionary = {}    # material del mundo -> con estación
@@ -315,6 +315,7 @@ func refresh(k: float = 1.0) -> void:
 			values[key] = move_toward(a, b, k * (maxf(absf(b - a), 1.0) if key == "sight" else 1.0))
 		else:
 			values[key] = a.lerp(b, k)
+	values["wind_dir"] = world.sky.wind_dir(x, z)
 	RenderingServer.global_shader_parameter_set("estilo_estacion", values["season"])
 	RenderingServer.global_shader_parameter_set("estilo_nieve", values["snow"])
 	RenderingServer.global_shader_parameter_set("estilo_origen",

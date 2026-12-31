@@ -107,7 +107,7 @@ static func _think(d: EnemyDirector, e: Enemy, s: Dictionary, players: Array) ->
 
 	# perseguir, perder de vista, buscar y volver
 	var lost := d.age - e.seen_at
-	if me.distance_to(e.home) > EnemyDirector.cfg("abandono_m"):
+	if me.distance_to(e.home) > float(s.get("abandono_m", EnemyDirector.cfg("abandono_m"))):      # el territorial no se aleja
 		e.ignore_until = d.age + 5.0
 		_go_home(e)
 		return
@@ -202,7 +202,14 @@ static func _patrol(d: EnemyDirector, e: Enemy, s: Dictionary) -> void:
 		"idle":
 			e.speed = 0.0
 			if e.t >= e.wait_t:
+				var winter: bool = s.get("invierno_casas", false) and d.world.sky.season() == 3
+				if winter:
+					e.home = d.winter_home(e.home)
 				e.goal = e.home + Vector2.from_angle(randf() * TAU) * randf_range(1.0, EnemyDirector.cfg("patrulla_m"))
+				if winter and d.sheltered(e.goal):       # rondan las casas, sin entrar en la luz ni en el hogar
+					e.set_state("idle")
+					e.wait_t = 0.5
+					return
 				e.speed = float(s["vel_patrulla"])
 				e.set_state("patrol")
 		_:

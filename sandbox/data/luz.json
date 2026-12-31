@@ -3,7 +3,8 @@
 	"luces": {
 		"antorcha": {"radio": 5.0, "altura": 0.8, "parpadeo": 0.035},
 		"fogata": {"radio": 7.0, "altura": 0.3, "parpadeo": 0.05},
-		"farol": {"radio": 8.0, "altura": 0.8, "parpadeo": 0.012}
+		"farol": {"radio": 8.0, "altura": 0.8, "parpadeo": 0.012},
+		"brasero": {"radio": 5.5, "altura": 0.7, "parpadeo": 0.045}
 	},
 	"cielo": [
 		[0.0, [0.19, 0.24, 0.43]],

@@ -249,7 +249,11 @@ func update(v: Dictionary, delta: float) -> void:
 	_feed("splash", rain, common.merged({"size": Vector2(13.0, 7.0) * s,
 		"color_a": Color(0.82, 0.90, 1.0, 0.7), "color_b": Color(0.82, 0.90, 1.0, 0.5)}))
 	var blow: float = smoothstep(0.6, 1.0, w) if v["flakes"] > 0.7 else 0.0
-	_feed("flakes", v["flakes"] * indoors, common.merged({"vel": Vector2(-30.0 - 620.0 * blow, 75.0 + 130.0 * blow),
+	# en la ventisca la nieve vuela hacia donde sopla el viento de verdad (así se sabe contra qué se anda)
+	var rt := Vector2(cam.global_transform.basis.x.x, cam.global_transform.basis.x.z)
+	var wd: Vector2 = v["wind_dir"]
+	var gust := Vector2(wd.dot(rt), wd.dot(rt.orthogonal() * -1.0) * cam.global_transform.basis.z.y) * 650.0 * blow
+	_feed("flakes", v["flakes"] * indoors, common.merged({"vel": Vector2(-30.0 * (1.0 - blow), 75.0 + 60.0 * blow) + gust,
 		"size": Vector2(4.0 + 6.0 * blow, 4.0) * s, "sway": 18.0 * (1.0 - blow) + 4.0,
 		"color_a": Color(1, 1, 1, 0.95), "color_b": Color(0.86, 0.92, 1.0, 0.75)}))
 	_feed("leaves", v["leaves"] * indoors * (0.55 + 0.45 * w), common.merged({"vel": Vector2(-35.0 - 160.0 * w, 55.0 + 30.0 * w),

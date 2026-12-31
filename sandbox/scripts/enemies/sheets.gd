@@ -6,7 +6,7 @@ extends RefCounted
 ## con un ancla común, en la ficha que entiende SpriteActor. anim.json manda también en los tiempos del golpe.
 
 const DIR := "res://pack/enemies/"
-const FOLDER := {"limo": "limo_bosque", "jabali": "jabali", "lobo": "lobo"}
+const FOLDER := {"limo": "limo_bosque", "jabali": "jabali", "lobo": "lobo", "oso": "oso"}
 
 static var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + "anim.json"))
 static var _cache: Dictionary = {}
@@ -67,10 +67,16 @@ static func info(kind: String) -> Dictionary:
 	var idle: Image = sheets["reposo"][0]
 	var used := idle.get_region(Rect2i(Vector2i(0, 2) * sheets["reposo"][1], sheets["reposo"][1])).get_used_rect()
 	var tall: int = sheets["reposo"][2].y - used.position.y
+	# y la del final del aviso (el oso se pone de pie: el «!» sube con él)
+	var warn: Array = sheets["atacar"]
+	var last := int(float(anims["atacar"]["aviso_s"]) * float(anims["atacar"]["fps"]) + 0.001) - 1
+	var high := (warn[0] as Image).get_region(Rect2i(Vector2i(last, 0) * warn[1], warn[1])).get_used_rect()
+	var tall_warn: int = warn[2].y - high.position.y
 	var ppm := float(data["px_por_m"])
 	var res := {"id": "enemigo_" + kind, "tex": ImageTexture.create_from_image(atlas), "views": 8,
 		"frame_w": cell.x, "frame_h": cell.y, "scale": pack.px_per_m / ppm, "anchor_px": [anchor.x, anchor.y],
-		"anims": rows, "top_m": tall / ppm / cos(deg_to_rad(pack.pitch_deg))}
+		"anims": rows, "top_m": tall / ppm / cos(deg_to_rad(pack.pitch_deg)),
+		"top_aviso_m": maxf(tall, tall_warn) / ppm / cos(deg_to_rad(pack.pitch_deg))}
 	_cache[kind] = res
 	return res
 

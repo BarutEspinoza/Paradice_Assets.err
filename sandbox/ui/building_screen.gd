@@ -7,6 +7,7 @@ const INFO := {
 	"aserradero": ["Aserradero y vivero", "El buey mueve la sierra: planta, tala y apila la madera.", "t_bosque_floor"],
 	"mina": ["Mina y cantera", "Cantera con carretillas y montones de piedra.", "t_playa_floor"],
 	"huerto": ["Huerto", "El huerto crece solo: pasa a recoger la cosecha.", "t_bosque_floor"],
+	"invernadero": ["Invernadero", "Bajo vidrio crece todo el año; en invierno, a la mitad.", "t_bosque_floor"],
 }
 
 var tile := Vector2i.ZERO
@@ -75,7 +76,7 @@ func build_content() -> void:
 	UIKit.label(r, "Requisitos", 22, 34, 18)
 	var reqs := [["ic_buey", "Buey en el malacate", "Aún no hay animales: no se exige"],
 		["ic_carbon", "Combustible", "La mina no gasta combustible todavía"] if type == "mina" else ["ic_saco", "Forraje", "Sin forraje por ahora: no se exige"]]
-	if type == "huerto":
+	if type in ["huerto", "invernadero"]:
 		reqs = [["ic_bayas", "Cuidados", "El huerto no necesita nada más"]]
 	for i in reqs.size():
 		var card := UIKit.rect(r, 22, 64 + i * 72, 396, 66, UIKit.flat(Color("f5e6bd"), Color("9a7244"), 3))
@@ -115,7 +116,7 @@ func _illustration(art: Control, type: String) -> void:
 		for i in 4:
 			for j in 3:
 				UIKit.picture(art, UIKit.art("nat_fir_young"), 8 + i * 46, 6 + j * 56, 44, 66)
-	if type != "huerto":
+	if not type in ["huerto", "invernadero"]:
 		var ring := Control.new()
 		art.add_child(ring)
 		ring.draw.connect(func():

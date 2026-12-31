@@ -109,6 +109,7 @@ var _idle_t := 0.0
 var _jump_was := false
 var _push_t := 0.0                # tiempo empujando contra un escalon
 var swimming := false
+var _ice_tile := Vector2i(1 << 30, 0)   # casilla de hielo que se pisaba
 var _v := 0.0                     # velocidad horizontal real del ultimo paso
 var _knock := Vector2.ZERO
 var _knock_t := 0.0
@@ -408,9 +409,9 @@ func water_in_reach() -> Vector2:
 	for i in 8:
 		var u := fw.rotated(TAU * ((i + 1) / 2) / 8.0 * (1 if i % 2 == 1 else -1))
 		for d in [0.0, 0.5, 0.8, 1.1]:
-			if world.wg.tile_is_water(px + u.x * d, pz + u.y * d):
+			if world.wg.liquid(px + u.x * d, pz + u.y * d):
 				return u
-	return Vector2.ZERO
+	return world.well_dir(Vector2(px, pz))
 
 func request_drink() -> bool:
 	if not input_enabled or _busy() or not st.grounded or swimming:
@@ -684,6 +685,7 @@ func _physics_process(delta: float) -> void:
 			_start_roll(dir)
 			rolled.emit()
 	st.hp = hp
+	_check_ice()
 	var deep := st.grounded and st.y < 0.3 and world.wg.deep_water(st.x, st.z)
 	if deep != swimming:
 		swimming = deep
@@ -766,6 +768,8 @@ func _physics_process(delta: float) -> void:
 			_push_t = 0.0
 			_climb_to_ledge(auto)
 			return
+	if action != "roll":
+		spd *= world.sky.move_mult(st.x, st.z, dir) if not world.building._roofed(Vector2i(floori(st.x), floori(st.z)), st.y) else 1.0
 	if _knock_t > 0.0:     # retroceso: manda sobre la entrada
 		_knock_t -= delta
 		dir = _knock
@@ -879,6 +883,18 @@ func _physics_process(delta: float) -> void:
 	else:
 		_idle_t = 0.0
 
+## El hielo se rompe bajo los pies: al agua.
+func _check_ice() -> void:
+	var here := Vector2i(floori(st.x), floori(st.z))
+	var solid: bool = st.y < 0.3 and world.wg.frozen(st.x, st.z)
+	if _ice_tile == here and st.y < 0.3 and not solid and world.wg.tile_is_water(st.x, st.z):
+		spend(float(Weather.data["hielo"]["aguante_caida"]))
+		_target = {}
+		if action != "death":
+			action = ""
+		world.message.emit("¡El hielo se ha roto! Has caído al agua.")
+	_ice_tile = here if solid else Vector2i(1 << 30, 0)
+
 func _publish() -> void:
 	px = st.x
 	pz = st.z
@@ -928,7 +944,7 @@ func _process(delta: float) -> void:
 			actor.seek(anim_start)
 		actor.speed = anim_speed
 		# vadeando la orilla se ven las piernas bajo el agua
-		var wading := world.wg != null and dy < 0.3 and not anim.begins_with("swim") and anim != "death" and world.wg.tile_is_water(dx, dz)
+		var wading := world.wg != null and dy < 0.3 and not anim.begins_with("swim") and anim != "death" and world.wg.liquid(dx, dz)
 		actor.water_row = float(info.get("anchor_px", [0, 0])[1]) - WADE_PX if wading else -1.0
 		label.position.y = _label_y - (0.8 if anim.begins_with("swim") else 0.0)
 		actor.update(delta, world.cam_yaw)

@@ -27,3 +27,16 @@
 10. No hay dibujo de arco ni de flecha en el aire.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 2 · calendario y clima (propio); frío, rayos y fuego (Sonnet, ~251 mil tokens), aspecto (Sonnet, ~230 mil), sonidos (Sonnet, ~221 mil); guardado versión 5; 22 pruebas en verde · falta: hielo, invernadero, brasero, pozo, sequía y ola de calor, oso y aves
 - 2026-12-31 · fallo conocido, anterior a la etapa 1 (1 de 24 en `d0f77b68`): a veces el tercer jugador tarda más de 5 s en ver moverse a otro recién entrado (`test_multiplayer`, «y al otro cliente»); luego va bien. Ahora parece más frecuente. No se toca la prueba; se mira con la red segura (etapa 10) o antes si molesta
+- 2026-12-31 · ORCHESTRATOR_32, etapa 2 cerrada · hielo, invernadero, brasero, pozo, ola de calor, sequía y ventisca (Sonnet, ~310 mil tokens); oso y aves (Sonnet, ~252 mil); 24 pruebas en verde · gasto de la etapa en subagentes: 5, ~1,26 millones
+
+### Resumen de la etapa 2
+1. Cuatro estaciones y siete tiempos, iguales para todos; se ven y suenan.
+2. Frío y calor afectan al aguante y la vida; ropa de fibra, brasero y casa abrigan.
+3. Tormentas con rayos e incendios; cubo, pala y pararrayos.
+4. En invierno ríos y lagos fríos se cruzan por el hielo; en primavera se rompe.
+5. Huerto según estación, invernadero, pozo, olas de calor y sequías.
+6. Oso pardo, aves migratorias y lobos más atrevidos en invierno.
+7. Al crear el mundo se elige el largo de las estaciones. Guardado versión 5.
+8. Pendiente de probar por el propietario: si un invierno se sobrevive y si una tormenta impone.
+9. Quedó fuera: peces por estación (no hay pesca), crías (etapa 3), música y sonidos sin escuchar.
+10. Flojo: nieve y hielo con bordes cuadrados; solo se revisó a ojo la zona templada.

@@ -6,6 +6,8 @@ const SIZE := Vector2(124, 40)
 const COLORS := {"helado": Color("8fd8ff"), "frio": Color("b8d8f0"), "normal": Color("9ad06a"), "calor": Color("ff8a3a")}
 const WORDS := {"helado": "Helado", "frio": "Frío", "normal": "Bien", "calor": "Calor"}
 
+const ClockWidget := preload("res://ui/clock_widget.gd")
+
 var temp: Temperatura
 var _shown := ""
 
@@ -22,7 +24,7 @@ func _process(_d: float) -> void:
 	if not visible:
 		return
 	# a la izquierda del minimapa, debajo del reloj
-	position = hud.minimap.position + Vector2(-SIZE.x - 15.0, 50.0)
+	position = hud.minimap.position + Vector2(-SIZE.x - 15.0, -7.0 + ClockWidget.SIZE.y + 4.0)
 	var t := "%d|%s|%s" % [roundi(temp.felt), temp.band, temp.coat()]
 	if t != _shown:
 		_shown = t

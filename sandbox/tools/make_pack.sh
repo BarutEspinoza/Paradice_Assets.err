@@ -24,7 +24,7 @@ mv "$TMP/pack" "$RAIZ/pack"
 ANIM="$RAIZ/../docs/diseno/enemigos/anim"
 mkdir -p "$RAIZ/pack/enemies"
 cp "$ANIM/anim.json" "$RAIZ/pack/enemies/"
-for especie in limo_bosque jabali lobo; do
+for especie in limo_bosque jabali lobo oso ave; do
   mkdir -p "$RAIZ/pack/enemies/$especie"
   cp "$ANIM/$especie/"*.png "$RAIZ/pack/enemies/$especie/"
 done

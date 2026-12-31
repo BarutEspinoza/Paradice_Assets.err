@@ -418,9 +418,12 @@ func srv_fill() -> void:
 		return
 	for i in 16:
 		var p: Vector2 = pos + Vector2.from_angle(TAU * i / 16.0) * 1.2
-		if world.wg.tile_is_water(p.x, p.y):
+		if world.wg.liquid(p.x, p.y):
 			world.give(id, "cubo_agua", 1)
 			return
+	if world.well_dir(pos) != Vector2.ZERO:
+		world.give(id, "cubo_agua", 1)
+		return
 	msg(id, "Acércate al agua para llenar el cubo.")
 
 # ------------------------------------------------------------------ producción
@@ -462,8 +465,8 @@ func produce(dt: float) -> void:
 		if n >= cap:
 			b["t"] = 0.0
 			continue
-		# el huerto crece según la estación (en invierno se para sin perder lo almacenado)
-		var grow: float = float(Weather.data["huerto"][world.sky.season_name()]) if b["type"] == "huerto" else 1.0
+		# huerto e invernadero crecen según estación y sequía (parados no pierden lo almacenado)
+		var grow: float = world.sky.crop_mult(b["type"], e[0]) if b["type"] in ["huerto", "invernadero"] else 1.0
 		var t := float(b.get("t", 0.0)) + dt * grow
 		var before := n
 		var main: String = Economy.data["edificios"][b["type"]]["principal"]

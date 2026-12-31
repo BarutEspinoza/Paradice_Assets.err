@@ -446,6 +446,16 @@ func ground_h(x: float, z: float) -> float:
 	var sl := sample_lv(x, z, win[0], win[1], win[2], win[3], win[4], 7)
 	return 1000.0 if sl >= 1000 else sl + lift(sl, x, z)
 
+## Hielo del invierno (lo pone World; los hilos de generación no lo usan). El terreno no cambia.
+var ice: Callable
+
+func frozen(x: float, z: float) -> bool:
+	return ice.is_valid() and ice.call(floori(x), floori(z))
+
+## Agua que no está helada: donde se nada, se vadea o se bebe.
+func liquid(x: float, z: float) -> bool:
+	return tile_is_water(x, z) and not frozen(x, z)
+
 func tile_is_water(x: float, z: float) -> bool:
 	var tx := floori(x)
 	var tz := floori(z)
@@ -459,7 +469,7 @@ func deep_water(x: float, z: float) -> bool:
 		for dx in range(-1, 2):
 			if win[2][3 + dx + (3 + dz) * 7] == 0:
 				return false
-	return true
+	return not frozen(x, z)
 
 ## Esquinas [nw, ne, sw, se] de una baldosa dados nivel y rampa.
 static func corners(lv: int, r: int) -> Array:

@@ -7,3 +7,11 @@
 - Lobo de frente y de espaldas: silueta muy estrecha; al morir a veces queda panza arriba.
 - Sonidos: nadie los ha escuchado.
 - Equilibrio de la primera noche: sin ajustar jugando.
+
+## Etapa 2
+- Tormenta de noche muy oscura; ventisca y niebla muy densas.
+- Árboles de invierno nevados, no pelados (para no cambiar el diseño). ¿Pelados?
+- Bordes cuadrados en hielo roto y en la nieve de tejados.
+- Oso: vida 130 y daño 22 (el plan no daba números); en alerta sigue a cuatro patas.
+- Invernadero, brasero y pozo tienen dibujos sencillos hechos en código.
+- Peces por estación: no hay pesca todavía. ¿En qué etapa entra la pesca?

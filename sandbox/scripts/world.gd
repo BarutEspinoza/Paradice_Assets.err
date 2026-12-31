@@ -6,6 +6,7 @@ extends Node3D
 
 const CS := WorldGen.CS
 const Estilo := preload("res://scripts/weather/estilo.gd")
+const Aves := preload("res://scripts/enemies/aves.gd")
 const LOAD_R := 3
 const UNLOAD_R := 5
 const ANIM_R := 2
@@ -50,8 +51,12 @@ const BUILD := {
 	"mina": {"half": Vector2(0.47, 0.47), "solid": true, "label": "Mina", "sprite": "edif_cantera", "prod": true},
 	"huerto": {"half": Vector2(0.5, 0.5), "solid": false, "label": "Huerto", "sprite": "edif_huerto", "prod": true},
 	"pararrayos": {"half": Vector2(0.18, 0.18), "solid": true, "label": "Pararrayos", "sprite": "eco_pararrayos"},
+	"invernadero": {"half": Vector2(0.5, 0.45), "solid": true, "label": "Invernadero", "sprite": "eco_invernadero", "prod": true},
+	"brasero": {"half": Vector2(0.25, 0.25), "solid": true, "label": "Brasero", "sprite": "eco_brasero"},
+	"pozo_cubierto": {"half": Vector2(0.45, 0.42), "solid": true, "label": "Pozo cubierto", "sprite": "eco_pozo_cubierto"},
 }
 const MAX_LEVEL := 5
+const WELL_REACH := 1.8        # desde dónde se saca agua del pozo cubierto
 
 signal inventory_changed(inv: Dictionary)
 signal message(text: String)
@@ -72,6 +77,7 @@ var rest: RestNet                # cama, sueño y saco al morir
 var sky: Climate                  # estación y tiempo
 var temp: Temperatura             # frío y calor del jugador local
 var fire: Fuego                   # rayos y fuego (autoridad del servidor)
+var ice: Hielo                    # ríos y lagos helados (cada equipo lo calcula)
 var hora: float:                 # 0..24; lo leen audio y luces
 	get:
 		return clock.hour() if clock != null else Clock.START_H
@@ -169,11 +175,21 @@ func _ready() -> void:
 	fire.name = "Fire"
 	fire.world = self
 	add_child(fire)
+	ice = Hielo.new()
+	ice.name = "Ice"
+	ice.world = self
+	add_child(ice)
 	pack.sprites["eco_pararrayos"] = Fuego.rod_info()
+	for k in ["invernadero", "brasero", "pozo_cubierto"]:
+		pack.sprites["eco_" + k] = EcoSprites.info(k)
 	look = Estilo.new()
 	look.name = "Look"
 	look.world = self
 	add_child(look)
+	var birds := Aves.new()
+	birds.name = "Birds"
+	birds.world = self
+	add_child(birds)
 	for k in ["horno", "fundicion"]:
 		if not pack.sprites.has("eco_" + k):
 			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
@@ -196,6 +212,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 	_mats.clear()
 	wg = WorldGen.new()
 	wg.setup(p_seed, p_radius, pack, p_gen)
+	wg.ice = ice.solid_tile
 	seed_value = p_seed
 	radius = p_radius
 	diffs = p_diffs
@@ -208,6 +225,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 func _clear() -> void:
 	building.clear()
 	fire.clear()
+	ice.clear()
 	eco.jobs.clear()
 	eco.my_job = {}
 	eco.gather_mult = 1.0
@@ -970,6 +988,17 @@ func can_place(type: String, t: Vector2i) -> String:
 	if wg.dist0(t.x, t.y) < 2.0:
 		return "Demasiado cerca del inicio"
 	return ""
+
+## Dirección al pozo cubierto al alcance de la mano, o cero.
+func well_dir(pos: Vector2) -> Vector2:
+	var base := Vector2i(floori(pos.x), floori(pos.y))
+	for dz in range(-2, 3):
+		for dx in range(-2, 3):
+			var t := base + Vector2i(dx, dz)
+			var at := Vector2(t.x + 0.5, t.y + 0.5)
+			if get_bld(t).get("type", "") == "pozo_cubierto" and at.distance_to(pos) <= WELL_REACH:
+				return (at - pos).normalized() if at != pos else Vector2.DOWN
+	return Vector2.ZERO
 
 func has_items(peer_inv: Dictionary, cost: Dictionary) -> bool:
 	return Inv.has(peer_inv, cost)
