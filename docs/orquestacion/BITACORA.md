@@ -12,3 +12,16 @@
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 6: cama y sueño, saco al morir, dificultad al crear el mundo, guardado versión 4 con copia previa (probado con una partida real de la versión 3); 18 pruebas en verde · sin subagentes · `test_ui` falló una vez en tanda (aserradero) y pasó 7 veces seguidas después: intermitente, sin explicar · en `test_economia` la comprobación de versión pasó de «3» a la versión actual
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · paso 5: animaciones de limo, jabalí y lobo en 8 direcciones (Sonnet, ~250 mil tokens), en `docs/diseno/enemigos/anim/` · **sin integrar**, esperan aprobación · falta animación de carrera · gasto en subagentes de la etapa: ~810 mil tokens en 4
 - 2026-12-30 · ORCHESTRATOR_32, etapa 1 · el propietario aprueba las animaciones · subagente Sonnet: carrera de lobo y jabalí, integración en el juego y avisos legibles de noche
+- 2026-12-31 · ORCHESTRATOR_32, etapa 1 · paso 7: animaciones integradas (Sonnet, ~200 mil tokens), 18 pruebas en verde, capturas y zips entregados · gasto aproximado en subagentes de la etapa: 6, ~1,26 millones de tokens (sin contar el chat principal)
+
+### Resumen de la etapa 1 para el propietario
+1. Paleta vívida B en todo el mundo (tu visto bueno sigue sin anotar).
+2. Combate: rodar esquiva, escudo y armadura reducen, bloquear gasta aguante, arco con flechas.
+3. Día de 24 minutos, noche oscura, antorchas, fogatas y faroles, reloj junto al minimapa.
+4. Limo, jabalí y lobo con las animaciones que aprobaste; 31 sonidos nuevos.
+5. Cama, saco al morir, dificultad y guardado versión 4 (deja copia de la partida anterior).
+6. Qué probar primero: la primera noche sin prepararte y otra con antorchas y cuatro paredes.
+7. Dudoso: nadie lo jugó ni en Windows ni con mando; el equilibrio no está ajustado jugando.
+8. Dudoso: nadie escuchó los sonidos; de noche sin luz los enemigos casi no se ven (sí sus avisos).
+9. La vida la guarda cada equipo: un juego modificado podría ignorar el daño (etapa 10).
+10. No hay dibujo de arco ni de flecha en el aire.
