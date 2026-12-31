@@ -233,7 +233,9 @@ static func _windup(d: EnemyDirector, e: Enemy, s: Dictionary, players: Array, _
 		if d.line_clear(e.combat_pos(), at):
 			_face(e, at)
 			e.aim = (at - e.combat_pos()).normalized()
-	if e.t >= maxf(float(s["aviso_s"]), EnemyDirector.cfg("aviso_min_s")):
+	# el aviso dura lo que el dibujo tarda en lanzarse (anim.json), nunca menos que el de los datos
+	var warn := maxf(maxf(float(s["aviso_s"]), EnemySheets.warn_s(e.kind)), EnemyDirector.cfg("aviso_min_s"))
+	if e.t >= warn:
 		e.warned = e.t
 		e.hit_done = false
 		e.charged = 0.0
@@ -241,23 +243,26 @@ static func _windup(d: EnemyDirector, e: Enemy, s: Dictionary, players: Array, _
 
 static func _attack(d: EnemyDirector, e: Enemy, s: Dictionary, players: Array, dt: float) -> void:
 	var before := e.combat_pos()
-	var lunge := e.t <= float(s["golpe_s"]) and e.charged >= 0.0
+	var lunge := e.t - dt <= float(s["golpe_s"]) and e.charged >= 0.0
+	var hit_at := EnemySheets.hit_delay_s(e.kind)     # segundos del lanzamiento al fotograma de impacto
+	var charger: bool = s.get("embiste", false)
 	e.moving = lunge
 	if lunge:
 		var p := _by_id(players, e.target)
 		# el salto y el mordisco no atraviesan a la presa; la embestida sigue de largo
-		var close: bool = p != null and before.distance_to(Vector2(p.px, p.pz)) < 0.6 and not s.get("embiste", false)
-		if not close:
+		var close: bool = p != null and before.distance_to(Vector2(p.px, p.pz)) < 0.7 and not charger
+		# el que no embiste llega justo en el impacto: el resto del avance ya va dibujado en el fotograma
+		if not close and (charger or e.t <= hit_at + 0.001):
 			Movement.step(d.world.wg, e.st, e.aim, false, dt, float(s["vel_ataque"]), d.world.solids_near)
 		for q in players:
-			if e.hit_done:
+			if e.hit_done or e.t < hit_at - 0.001:
 				break
 			var at := Vector2(q.px, q.pz)
 			if e.combat_pos().distance_to(at) <= float(s["alcance_m"]) and absf(q.py - e.st.y) < 1.4 \
 					and Combat.in_arc(e.combat_pos(), e.yaw, at, 70.0) and d.line_clear(e.combat_pos(), at):
 				d.strike(e, q)
 		# contra un muro o un árbol la embestida se acaba
-		if s.get("embiste", false) and not close and e.combat_pos().distance_to(before) < float(s["vel_ataque"]) * dt * 0.3:
+		if charger and not close and e.combat_pos().distance_to(before) < float(s["vel_ataque"]) * dt * 0.3:
 			e.charged = -1.0
 	elif e.t >= (float(s["golpe_s"]) if e.charged >= 0.0 else 0.0) + float(s["recupera_s"]):
 		e.cool_until = d.age + float(s["cadencia_s"])

@@ -182,6 +182,7 @@ func _ready() -> void:
 	_label_y = head_m + 0.4
 	label.position = Vector3(0, _label_y, 0)
 	add_child(label)
+	Lights.above_night(label)     # el nombre se lee de noche (lo dibuja la capa de luz por encima de la oscuridad)
 
 ## Cada jugador recibe una persona del pack segun su nombre e id de par (igual en todos los clientes).
 func pick_character(pack: PackDB) -> Dictionary:

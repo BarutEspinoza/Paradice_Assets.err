@@ -157,6 +157,43 @@
      ],
      "velocidad_m_s": 1.0
     },
+    "correr": {
+     "hoja": "jabali/correr.png",
+     "fotogramas": 8,
+     "fps": 16,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "velocidad_m_s": 4.667,
+     "cuadro": [
+      48,
+      39
+     ],
+     "ancla": [
+      24,
+      24
+     ]
+    },
     "atacar": {
      "hoja": "jabali/atacar.png",
      "fotogramas": 13,
@@ -261,6 +298,43 @@
       2
      ],
      "velocidad_m_s": 1.167
+    },
+    "correr": {
+     "hoja": "lobo/correr.png",
+     "fotogramas": 8,
+     "fps": 16,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "velocidad_m_s": 5.333,
+     "cuadro": [
+      50,
+      40
+     ],
+     "ancla": [
+      25,
+      29
+     ]
     },
     "atacar": {
      "hoja": "lobo/atacar.png",

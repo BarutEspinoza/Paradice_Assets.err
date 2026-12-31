@@ -1,0 +1,389 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "avance_px: píxeles que el juego debe mover al enemigo (hacia donde mira) al entrar en cada fotograma. En atacar el desplazamiento ya va dibujado dentro del cuadro y vuelve al ancla.",
+ "especies": {
+  "limo_bosque": {
+   "cuadro": [
+    52,
+    44
+   ],
+   "ancla": [
+    26,
+    27
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "limo_bosque/reposo.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "saltar": {
+     "hoja": "limo_bosque/saltar.png",
+     "fotogramas": 10,
+     "fps": 12,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 3,
+       "t_s": 0.25,
+       "nombre": "despegue"
+      },
+      {
+       "fotograma": 8,
+       "t_s": 0.667,
+       "nombre": "aterrizaje"
+      }
+     ],
+     "avance_px": [
+      0,
+      0,
+      0,
+      2,
+      4,
+      4,
+      4,
+      2,
+      0,
+      0
+     ],
+     "velocidad_m_s": 0.8
+    },
+    "atacar": {
+     "hoja": "limo_bosque/atacar.png",
+     "fotogramas": 12,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "aviso"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "lanzamiento"
+      },
+      {
+       "fotograma": 7,
+       "t_s": 0.7,
+       "nombre": "impacto"
+      }
+     ],
+     "aviso_s": 0.6,
+     "impacto_s": 0.7
+    },
+    "herido": {
+     "hoja": "limo_bosque/herido.png",
+     "fotogramas": 5,
+     "fps": 12,
+     "bucle": false,
+     "eventos": [],
+     "destello_en_fotograma_0": 0.45
+    },
+    "morir": {
+     "hoja": "limo_bosque/morir.png",
+     "fotogramas": 10,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "deshecho"
+      }
+     ],
+     "mantener_ultimo": true
+    }
+   }
+  },
+  "jabali": {
+   "cuadro": [
+    66,
+    53
+   ],
+   "ancla": [
+    33,
+    36
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "jabali/reposo.png",
+     "fotogramas": 8,
+     "fps": 7,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "jabali/andar.png",
+     "fotogramas": 8,
+     "fps": 12,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.333,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "velocidad_m_s": 1.0
+    },
+    "correr": {
+     "hoja": "jabali/correr.png",
+     "fotogramas": 8,
+     "fps": 16,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "velocidad_m_s": 4.667,
+     "cuadro": [
+      48,
+      39
+     ],
+     "ancla": [
+      24,
+      24
+     ]
+    },
+    "atacar": {
+     "hoja": "jabali/atacar.png",
+     "fotogramas": 13,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "aviso"
+      },
+      {
+       "fotograma": 3,
+       "t_s": 0.3,
+       "nombre": "escarbar"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "escarbar"
+      },
+      {
+       "fotograma": 8,
+       "t_s": 0.8,
+       "nombre": "lanzamiento"
+      },
+      {
+       "fotograma": 9,
+       "t_s": 0.9,
+       "nombre": "impacto"
+      }
+     ],
+     "aviso_s": 0.8,
+     "impacto_s": 0.9
+    },
+    "herido": {
+     "hoja": "jabali/herido.png",
+     "fotogramas": 5,
+     "fps": 12,
+     "bucle": false,
+     "eventos": [],
+     "destello_en_fotograma_0": 0.45
+    },
+    "morir": {
+     "hoja": "jabali/morir.png",
+     "fotogramas": 10,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 5,
+       "t_s": 0.5,
+       "nombre": "cuerpo_al_suelo"
+      }
+     ],
+     "mantener_ultimo": true
+    }
+   }
+  },
+  "lobo": {
+   "cuadro": [
+    60,
+    53
+   ],
+   "ancla": [
+    30,
+    38
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "lobo/reposo.png",
+     "fotogramas": 8,
+     "fps": 7,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "lobo/andar.png",
+     "fotogramas": 8,
+     "fps": 14,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.286,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "velocidad_m_s": 1.167
+    },
+    "correr": {
+     "hoja": "lobo/correr.png",
+     "fotogramas": 8,
+     "fps": 16,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "velocidad_m_s": 5.333,
+     "cuadro": [
+      50,
+      40
+     ],
+     "ancla": [
+      25,
+      29
+     ]
+    },
+    "atacar": {
+     "hoja": "lobo/atacar.png",
+     "fotogramas": 10,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "aviso"
+      },
+      {
+       "fotograma": 5,
+       "t_s": 0.5,
+       "nombre": "lanzamiento"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "impacto"
+      }
+     ],
+     "aviso_s": 0.5,
+     "impacto_s": 0.6
+    },
+    "herido": {
+     "hoja": "lobo/herido.png",
+     "fotogramas": 5,
+     "fps": 12,
+     "bucle": false,
+     "eventos": [],
+     "destello_en_fotograma_0": 0.45
+    },
+    "morir": {
+     "hoja": "lobo/morir.png",
+     "fotogramas": 10,
+     "fps": 10,
+     "bucle": false,
+     "eventos": [
+      {
+       "fotograma": 5,
+       "t_s": 0.5,
+       "nombre": "cuerpo_al_suelo"
+      }
+     ],
+     "mantener_ultimo": true
+    }
+   }
+  }
+ }
+}

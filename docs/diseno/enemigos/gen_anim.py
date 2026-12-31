@@ -176,6 +176,28 @@ def gait_feet(kind, i, n, stride, lift):
     return feet
 
 
+# Carrera (galope): cada pata apoya una cuarta parte del ciclo, primero las traseras y luego las delanteras.
+RUN_FPS = 16
+RUN_PX = {"wolf": 8, "boar": 7}      # píxeles de suelo por fotograma: 5,33 y 4,67 m/s (las velocidades de persecución)
+RUN_ORDER = (("hl", 0), ("hr", 1), ("fl", 4), ("fr", 5))
+RUN_STANCE = 2                       # fotogramas de apoyo de cada pata (de 8)
+
+
+def run_feet(kind, i, lift):
+    """Pie apoyado: retrocede exactamente lo que avanza el cuerpo. En el aire vuelve hacia delante."""
+    step = RUN_PX[kind] / PPM
+    feet = {}
+    for tag, first in RUN_ORDER:
+        k = (i - first) % 8
+        if k < RUN_STANCE:
+            feet[tag] = (step * ((RUN_STANCE - 1) / 2 - k), 0.0)
+        else:
+            u = (k - RUN_STANCE + 1) / (8 - RUN_STANCE + 1)
+            fz = lerp(-step / 2, step / 2, smooth(u))
+            feet[tag] = (fz, lift * math.sin(math.pi * u))
+    return feet
+
+
 def all_feet(fz_front=0.0, fz_hind=0.0, fy=0.0):
     return {"fl": (fz_front, fy), "fr": (fz_front, fy), "hl": (fz_hind, fy), "hr": (fz_hind, fy)}
 
@@ -247,7 +269,15 @@ def wolf_clips():
         qpose(angry=True, dz=-.05, dy=-.04, head=2, jaw=18, reach=.5, tail=-30, feet=all_feet(.02, -.01)),
         qpose(dz=0, tail=-25, feet=all_feet()),
     ]
-    return {"reposo": idle, "andar": walk, "atacar": atk, "herido": hurt, "morir": quad_death("wolf", None)}
+    # carrera: empuja con las traseras (morro arriba), vuela estirado y cae sobre las delanteras
+    run = []
+    for i in range(8):
+        dy = (-.095, -.09, -.055, -.025, -.085, -.095, -.06, -.02)[i]
+        pitch = (-4, -5, -4, 0, 4, 5, 3, -1)[i]
+        run.append(qpose(angry=True, dy=dy, pitch=pitch, torso=-pitch * .5, head=4 - pitch, neck=8, reach=.7, jaw=14,
+                         tail=(8, 14, 16, 8, -2, -8, -4, 2)[i], feet=run_feet("wolf", i, .17),
+                         dust=[(.16, .05, -.48, .045)] if i == 2 else [(-.2, .09, -.62, .04)] if i == 3 else []))
+    return {"reposo": idle, "andar": walk, "correr": run, "atacar": atk, "herido": hurt, "morir": quad_death("wolf", None)}
 
 
 def boar_clips():
@@ -298,7 +328,18 @@ def boar_clips():
         qpose(angry=True, dz=-.05, dy=-.03, head=18, neck=14, feet=all_feet(.02, -.01)),
         qpose(feet=all_feet()),
     ]
-    return {"reposo": idle, "andar": walk, "atacar": atk, "herido": hurt, "morir": quad_death("boar", None)}
+    # carrera y embestida: galope pesado con la testuz baja, levantando polvo
+    run = []
+    for i in range(8):
+        dy = (-.085, -.08, -.055, -.035, -.08, -.09, -.06, -.03)[i]
+        pitch = (-3, -4, -3, 0, 4, 5, 3, 0)[i]
+        dust = []
+        if i in (2, 3):
+            k = i - 2
+            dust = [(.20 + .05 * k, .06 + .07 * k, -.55 - .14 * k, .065), (-.20 - .05 * k, .05 + .05 * k, -.60 - .14 * k, .05)]
+        run.append(qpose(angry=True, dy=dy, pitch=pitch, torso=4, head=20 - pitch, neck=14, feet=run_feet("boar", i, .14),
+                         dust=dust))
+    return {"reposo": idle, "andar": walk, "correr": run, "atacar": atk, "herido": hurt, "morir": quad_death("boar", None)}
 
 
 # ------------------------------------------------------------------ limo de bosque
@@ -438,6 +479,7 @@ SPECIES = {
         title="Jabalí", clips=boar_clips, frame=lambda p: quad_frame("boar", p), bg=(104, 140, 78),
         anims={"reposo": dict(fps=7, loop=True),
                "andar": dict(fps=12, loop=True, move=walk_move(8), events=[(0, "pisada"), (4, "pisada")]),
+               "correr": dict(fps=RUN_FPS, loop=True, move=[RUN_PX["boar"]] * 8, events=[(0, "pisada"), (4, "pisada")]),
                "atacar": dict(fps=10, loop=False, warn=8,
                               events=[(0, "aviso"), (3, "escarbar"), (6, "escarbar"), (8, "lanzamiento"), (9, "impacto")]),
                "herido": dict(fps=12, loop=False),
@@ -446,10 +488,12 @@ SPECIES = {
         title="Lobo", clips=wolf_clips, frame=lambda p: quad_frame("wolf", p), bg=(104, 140, 78),
         anims={"reposo": dict(fps=7, loop=True),
                "andar": dict(fps=14, loop=True, move=walk_move(8), events=[(0, "pisada"), (4, "pisada")]),
+               "correr": dict(fps=RUN_FPS, loop=True, move=[RUN_PX["wolf"]] * 8, events=[(0, "pisada"), (4, "pisada")]),
                "atacar": dict(fps=10, loop=False, warn=5, events=[(0, "aviso"), (5, "lanzamiento"), (6, "impacto")]),
                "herido": dict(fps=12, loop=False),
                "morir": dict(fps=10, loop=False, events=[(5, "cuerpo_al_suelo")])}),
 }
+EXTRA = ("correr",)   # añadidas tras la aprobación
 FLASH = 0.45       # destello blanco del primer fotograma de "herido"
 
 
@@ -501,17 +545,23 @@ def build(cli, tmp, pool, sid, spec):
                 vx, vy = ground_vec(v)
                 im, ax, ay = fr[v]
                 fr[v] = (im, ax - int(round(vx * fz * PPM)), ay - int(round(vy * fz * PPM)))
-    # marco y ancla comunes a todas las animaciones de la especie
-    left = right = up = down = 0
-    for fr in frames.values():
-        for im, ax, ay in fr.values():
-            x0, y0, x1, y1 = im.getbbox()
-            left, right = max(left, ax - x0), max(right, x1 - ax)
-            up, down = max(up, ay - y0), max(down, y1 - ay)
-    half = max(left, right) + 1
-    W, H, A = 2 * half, up + down + 2, (half, up + 1)
-    sheets = {}
+    # marco y ancla comunes a las animaciones aprobadas; las añadidas después (EXTRA) llevan el suyo para no tocarlas
+    def box(names):
+        left = right = up = down = 0
+        for (name, _i), fr in frames.items():
+            if name not in names:
+                continue
+            for im, ax, ay in fr.values():
+                x0, y0, x1, y1 = im.getbbox()
+                left, right = max(left, ax - x0), max(right, x1 - ax)
+                up, down = max(up, ay - y0), max(down, y1 - ay)
+        half = max(left, right) + 1
+        return 2 * half, up + down + 2, (half, up + 1)
+
+    base = box([n for n in clips if n not in EXTRA])
+    sheets, boxes = {}, {}
     for name, poses in clips.items():
+        W, H, A = boxes[name] = box([name]) if name in EXTRA else base
         sheet = Image.new("RGBA", (W * len(poses), H * 8))
         for i in range(len(poses)):
             for r, v in enumerate(DIRS):
@@ -524,7 +574,8 @@ def build(cli, tmp, pool, sid, spec):
         sheets[name] = sheet
         os.makedirs(os.path.join(OUT, sid), exist_ok=True)
         sheet.save(os.path.join(OUT, sid, name + ".png"), optimize=True)
-    return dict(W=W, H=H, anchor=A, sheets=sheets, counts={n: len(p) for n, p in clips.items()})
+    return dict(W=base[0], H=base[1], anchor=base[2], boxes=boxes, sheets=sheets,
+                counts={n: len(p) for n, p in clips.items()})
 
 
 def metadata(data):
@@ -545,6 +596,9 @@ def metadata(data):
                 assert len(a["move"]) == d["counts"][name]
                 e["avance_px"] = a["move"]
                 e["velocidad_m_s"] = round(sum(a["move"]) / PPM * a["fps"] / len(a["move"]), 3)
+            if name in EXTRA:
+                w, h, anchor = d["boxes"][name]
+                e["cuadro"], e["ancla"] = [w, h], list(anchor)
             if name == "morir":
                 e["mantener_ultimo"] = True
             if name == "herido":
@@ -570,6 +624,8 @@ def make_gif(sid, spec, d):
     head = 14
     frames, durs = [], []
     for name, a in spec["anims"].items():
+        if name in EXTRA:
+            continue
         count, fps = d["counts"][name], a["fps"]
         if a["loop"]:
             seq = list(range(count)) * max(1, round(1.8 * fps / count))
@@ -612,6 +668,39 @@ def make_gif(sid, spec, d):
     pal = strip.quantize(colors=255, dither=Image.Dither.NONE)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
     q[0].save(os.path.join(OUT, sid + ".gif"), save_all=True, append_images=q[1:], duration=durs, loop=0, optimize=True)
+
+
+def make_run_gif(sid, spec, d):
+    """Carrera en las 8 direcciones, con el suelo corriendo a la velocidad real."""
+    name = "correr"
+    W, H, _ = d["boxes"][name]
+    a, bg, head = spec["anims"][name], spec["bg"], 14
+    frames, dist = [], 0.0
+    for k in range(d["counts"][name] * 4):
+        i = k % d["counts"][name]
+        dist += a["move"][i]
+        img = Image.new("RGBA", (W * 4, H * 2 + head), bg + (255,))
+        for c, v in enumerate(DIRS):
+            cell = Image.new("RGBA", (W, H), bg + (255,))
+            cd = ImageDraw.Draw(cell)
+            vx, vy = ground_vec(v)
+            for gx in range(-1, W // 24 + 2):
+                for gy in range(-1, H // 16 + 2):
+                    x = int(math.floor(gx * 24 + (-dist * vx % 24) + (gy % 2) * 12))
+                    y = int(math.floor(gy * 16 + (-dist * vy % 16)))
+                    cd.point([(x, y), (x + 1, y)], fill=ge.shade(bg, .82) + (255,))
+            cell.alpha_composite(d["sheets"][name].crop((i * W, c * H, (i + 1) * W, (c + 1) * H)))
+            img.paste(cell, ((c % 4) * W, head + (c // 4) * H))
+        img = img.resize((img.width * 3, img.height * 3), Image.NEAREST)
+        dr = ImageDraw.Draw(img)
+        dr.rectangle([0, 0, img.width, head * 3 - 1], fill=ge.shade(bg, .5) + (255,))
+        speed = a["move"][0] * a["fps"] / PPM
+        dr.text((8, 8), "%s · correr  %.1f m/s" % (spec["title"], speed), font=ge.font(20, True), fill=(255, 255, 255))
+        frames.append(img.convert("RGB"))
+    pal = frames[0].quantize(colors=255, dither=Image.Dither.NONE)
+    q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
+    q[0].save(os.path.join(OUT, sid + "_correr.gif"), save_all=True, append_images=q[1:],
+              duration=int(round(100 / a["fps"])) * 10, loop=0, optimize=True)
 
 
 def pixels(im):
@@ -677,6 +766,8 @@ def main():
         metadata(data)
         for sid, spec in SPECIES.items():
             make_gif(sid, spec, data[sid])
+            if "correr" in data[sid]["sheets"]:
+                make_run_gif(sid, spec, data[sid])
         report = comparison(cli, tmp, data)
     size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs)
     for sid, d in data.items():

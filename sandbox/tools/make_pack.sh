@@ -20,4 +20,12 @@ python3 "$AQUI/pack_post.py" "$TMP/pack"
 python3 "$AQUI/pack_split.py" "$TMP/pack"
 rm -rf "$RAIZ/pack"
 mv "$TMP/pack" "$RAIZ/pack"
+# enemigos: las hojas animadas aprobadas salen de docs/diseno/enemigos/anim (se regeneran con gen_anim.py)
+ANIM="$RAIZ/../docs/diseno/enemigos/anim"
+mkdir -p "$RAIZ/pack/enemies"
+cp "$ANIM/anim.json" "$RAIZ/pack/enemies/"
+for especie in limo_bosque jabali lobo; do
+  mkdir -p "$RAIZ/pack/enemies/$especie"
+  cp "$ANIM/$especie/"*.png "$RAIZ/pack/enemies/$especie/"
+done
 du -sh "$RAIZ/pack"

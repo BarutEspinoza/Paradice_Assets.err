@@ -132,6 +132,7 @@ func _run() -> void:
 	await turns()
 	await difficulty_and_fire()
 	await death_and_loot()
+	await animations()
 	await network()
 	await life_cycle()
 
@@ -315,6 +316,73 @@ func warning_and_damage() -> void:
 	limo.home = limo.combat_pos()
 	await wait_secs(1.5)
 	check(limo.state in ["idle", "patrol"] and hits.is_empty(), "el limo es pasivo hasta que te acercas (%s)" % limo.state)
+
+func animations() -> void:
+	print("— animaciones")
+	reset()
+	await put(c + Vector2(0, -12))
+	d.frozen = true
+	var names := {"limo": ["saltar", "saltar"], "jabali": ["andar", "correr"], "lobo": ["andar", "correr"]}
+	for kind in names:
+		var info := EnemySheets.info(kind)
+		var anims: Dictionary = EnemySheets.species(kind)["animaciones"]
+		var good: bool = info["tex"] != null and int(info["views"]) == 8 and info["anims"].size() == anims.size()
+		for n in anims:
+			good = good and FileAccess.file_exists(EnemySheets.DIR + anims[n]["hoja"])
+			good = good and int(info["anims"][n]["row"]) + 8 <= int(info["tex"].get_height() / info["frame_h"])
+		check(good and info["anims"].has_all(["reposo", "atacar", "herido", "morir"] + names[kind]), "%s: las hojas cargan (%d animaciones)" % [kind, anims.size()])
+
+		var e := d.spawn(kind, c + Vector2(4, 0))
+		var want := {"idle": "reposo", "alert": "reposo", "windup": "atacar", "attack": "atacar", "hurt": "herido", "dead": "morir"}
+		var wrong := ""
+		for st in want:
+			e.state = st
+			e.moving = false
+			if e.pick_anim() != want[st]:
+				wrong += " " + st
+		for st in ["patrol", "chase", "search", "return", "flee"]:
+			e.state = st
+			e.moving = true
+			e.vel = 1.2
+			if e.pick_anim() != names[kind][0]:
+				wrong += " " + st
+			e.vel = float(EnemyDirector.species(kind)["vel"])
+			if e.pick_anim() != names[kind][1]:
+				wrong += " " + st + "(rápido)"
+		check(wrong == "", "%s: cada estado y velocidad elige su animación%s" % [kind, wrong])
+		var a: Dictionary = anims["atacar"]
+		check(EnemySheets.warn_s(kind) >= 0.45 and float(EnemyDirector.species(kind)["aviso_s"]) >= EnemySheets.warn_s(kind) - 0.001,
+				"%s: aviso dibujado %.2f s, sin acortar el de los datos" % [kind, EnemySheets.warn_s(kind)])
+		check(EnemyDirector.cfg("muerto_s") >= float(anims["morir"]["fotogramas"]) / float(anims["morir"]["fps"]) + 0.3
+				and EnemyDirector.cfg("herido_s") >= float(anims["herido"]["fotogramas"]) / float(anims["herido"]["fps"]),
+				"%s: la muerte y el golpe recibido se ven enteros" % kind)
+		d.remove(e.id)
+
+		# un ataque de verdad: el daño cae con el fotograma de impacto a la vista
+		reset(2, 23.0 if kind == "lobo" else 12.0)
+		await put(c)
+		e = foe(kind, c + Vector2(5.0 if kind == "jabali" else 1.5, 0), c)
+		e.provoked = true
+		e.target = 1
+		e.seen_at = d.age
+		e.last_pos = c
+		e.set_state("chase")
+		var at_hit: Array = []
+		var grab := func(_id, _peer, warned, _dmg): at_hit.append([e.t, warned])
+		d.struck.connect(grab)
+		await wait_until(func(): return not at_hit.is_empty(), 6.0)
+		await process_frame
+		var impact := int(float(a["impacto_s"]) * float(a["fps"]) + 0.001)
+		var frame := e.actor.fixed_frame
+		check(not at_hit.is_empty() and at_hit[0][1] >= maxf(0.45, EnemySheets.warn_s(kind)) - 0.001 and e.actor.anim == "atacar" and frame == impact,
+				"%s: golpea en el fotograma %d (%d) tras %.2f s de aviso" % [kind, impact, frame, at_hit[0][1] if not at_hit.is_empty() else 0.0])
+		if kind != "jabali":
+			var delay := EnemySheets.hit_delay_s(kind)
+			check(not at_hit.is_empty() and at_hit[0][0] >= delay - 0.001 and at_hit[0][0] < delay + 1.0 / float(a["fps"]),
+					"%s: el golpe llega %.2f s después de lanzarse" % [kind, at_hit[0][0] if not at_hit.is_empty() else -1.0])
+		d.struck.disconnect(grab)
+		d.frozen = true
+	d.frozen = false
 
 func boar() -> void:
 	print("— jabalí")

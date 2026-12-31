@@ -57,6 +57,8 @@ func _check_world() -> bool:
 	if wg != _wg:
 		clear()
 		_wg = wg
+		if wg != null:
+			EnemySheets.preload_all()    # al abrir el mundo, para que no haya tirón con el primer bicho
 	return _wg != null
 
 func clear() -> void:
@@ -304,6 +306,8 @@ func _die(e: Enemy) -> void:
 ## El enemigo descarga su golpe sobre `p`.
 func strike(e: Enemy, p: Player) -> void:
 	e.hit_done = true
+	e.blows += 1                  # el dibujo salta al fotograma de impacto (también en los clientes)
+	_net_dirty = true
 	var dmg := world.combat.hit_player(p.peer_id, float(species(e.kind)["dano"]) * float(rules()["dano"]), e.combat_pos())
 	if dmg > 0.0:
 		_hit_at[p.peer_id] = age
@@ -428,7 +432,7 @@ func _send() -> void:
 	var rows: Array = []
 	for id in list:
 		var e: Enemy = list[id]
-		rows.append([id, e.kind, e.st.x, e.st.z, e.st.y, e.yaw, e.state, e.hp, e.hits, e.moving])
+		rows.append([id, e.kind, e.st.x, e.st.z, e.st.y, e.yaw, e.state, e.hp, e.hits, e.moving, e.blows])
 	_seq += 1
 	# los cambios van por el canal fiable; las posiciones sueltas, sin reenvíos
 	if changed:
@@ -464,8 +468,10 @@ func _apply(seq: int, rows: Array) -> void:
 		e.hp = r[7]
 		e.hits = r[8]
 		e.moving = r[9]
+		e.blows = r[10]
 		if fresh:
 			e.seen_hits = e.hits
+			e.seen_blows = e.blows
 			e.sync_pos()
 	for id in list.keys():
 		if not seen.has(id):

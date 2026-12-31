@@ -9,6 +9,9 @@ const CONFIG := "res://data/luz.json"
 const CELL := 8.0              # lado de cada celda del índice, en metros
 const MAX_ON_SCREEN := 64      # halos dibujados a la vez (los más cercanos al centro)
 const ClockWidget := preload("res://ui/clock_widget.gd")
+## Rótulos y barras que la oscuridad no debe apagar: la cámara no los pinta y se dibujan aquí, en 2D.
+const OVERLAY := "sobre_la_noche"
+const OVERLAY_LAYER := 1 << 19
 const SHADER := """
 shader_type canvas_item;
 render_mode blend_mul, unshaded;
@@ -53,6 +56,7 @@ var _layer: CanvasLayer
 var _rect: ColorRect
 var _mat: ShaderMaterial
 var _clock_ui: Control
+var _tags: Control
 
 func _init() -> void:
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(CONFIG))
@@ -129,6 +133,33 @@ func sky_color(h: float) -> Color:
 	var first: Array = keys[0]
 	return _col(prev[1]).lerp(_col(first[1]), clampf((h - from) / maxf(float(first[0]) + 24.0 - from, 0.001), 0.0, 1.0))
 
+# ------------------------------------------------------------------ rótulos sobre la noche
+## Marca un Label3D o un Sprite3D para dibujarlo por encima de la oscuridad (y por debajo de los menús).
+static func above_night(node: VisualInstance3D) -> void:
+	node.add_to_group(OVERLAY)
+	node.layers = OVERLAY_LAYER
+
+func _draw_tags() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if world == null or not world.started or cam == null:
+		return
+	var ppm := get_viewport().get_visible_rect().size.y / cam.size
+	var font := ThemeDB.fallback_font
+	for n in get_tree().get_nodes_in_group(OVERLAY):
+		if not n.is_visible_in_tree() or not world.is_ancestor_of(n) and not world.players_root.is_ancestor_of(n):
+			continue
+		var at := cam.unproject_position(n.global_position)
+		if n is Label3D:
+			var k: float = n.pixel_size * ppm
+			var px := maxi(1, roundi(n.font_size * k))
+			var width := font.get_string_size(n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
+			var pos := (at + Vector2(-width / 2.0, (font.get_ascent(px) - font.get_descent(px)) / 2.0)).round()
+			_tags.draw_string_outline(font, pos, n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, roundi(n.outline_size * k), n.outline_modulate)
+			_tags.draw_string(font, pos, n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, n.modulate)
+		elif n is Sprite3D and n.texture != null:
+			var size: Vector2 = n.texture.get_size() * n.pixel_size * ppm
+			_tags.draw_texture_rect(n.texture, Rect2((at - size / 2.0).round(), size.round()), false, n.modulate)
+
 # ------------------------------------------------------------------ pantalla
 func _has_screen() -> bool:
 	var main := world.get_parent() if world != null else null
@@ -146,13 +177,21 @@ func _build_screen() -> void:
 	_mat.set_shader_parameter("core_color", Vector3(core_c.r, core_c.g, core_c.b))
 	_mat.set_shader_parameter("edge_color", Vector3(edge_c.r, edge_c.g, edge_c.b))
 	_layer = CanvasLayer.new()
-	_layer.layer = 0             # sobre el mundo 3D y bajo la interfaz (capa 1)
+	_layer.layer = -1            # sobre el mundo 3D y bajo los rótulos (0) y la interfaz (1)
 	add_child(_layer)
 	_rect = ColorRect.new()
 	_rect.material = _mat
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rect.visible = false
 	_layer.add_child(_rect)
+	var top := CanvasLayer.new()
+	top.layer = 0
+	add_child(top)
+	_tags = Control.new()
+	_tags.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tags.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_tags.draw.connect(_draw_tags)
+	top.add_child(_tags)
 
 ## El reloj cuelga de los widgets del HUD: así se escala y se oculta con ellos.
 func _build_clock() -> void:
@@ -172,6 +211,9 @@ func _process(delta: float) -> void:
 	if _clock_ui == null:
 		_build_clock()
 	var cam := get_viewport().get_camera_3d()
+	_tags.queue_redraw()
+	if cam != null:
+		cam.cull_mask &= ~OVERLAY_LAYER
 	if not world.started or cam == null:
 		_rect.visible = false
 		return
