@@ -1,0 +1,445 @@
+{
+ "id": "carreta_emboscada",
+ "categoria": "facciones",
+ "descripcion": "Emboscan la caravana: mugido ahogado, gritos y madera",
+ "duracion": 1.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      200.0
+     ],
+     [
+      0.3,
+      280.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.195,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 480,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      200.0
+     ],
+     [
+      0.3,
+      280.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.195,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1750,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      200.0
+     ],
+     [
+      0.3,
+      280.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.195,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1750,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      102.0
+     ],
+     [
+      0.6,
+      68.0
+     ]
+    ]
+   },
+   "t": 0.3,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.39,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 264,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      102.0
+     ],
+     [
+      0.6,
+      68.0
+     ]
+    ]
+   },
+   "t": 0.3,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.39,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 600,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      102.0
+     ],
+     [
+      0.6,
+      68.0
+     ]
+    ]
+   },
+   "t": 0.3,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.39,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2080,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.3,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.36,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 600,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    90,
+    115
+   ],
+   "t": 0.15,
+   "dur": 0.3,
+   "decaimiento": 0.4,
+   "golpe_ms": 5,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    900,
+    1200
+   ],
+   "t": 0.55,
+   "dur": 0.3,
+   "decaimiento": 0.3,
+   "golpe_ms": 2,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    600,
+    2800
+   ],
+   "dur_grano_ms": [
+    4,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9,
+   "t": 0.6,
+   "dur": 0.6
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

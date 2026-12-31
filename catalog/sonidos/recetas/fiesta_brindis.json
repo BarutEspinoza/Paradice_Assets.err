@@ -1,0 +1,154 @@
+{
+ "id": "fiesta_brindis",
+ "categoria": "facciones",
+ "descripcion": "Te sirven la ración: jarras que chocan y una nota alegre",
+ "duracion": 1.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    1900,
+    2400
+   ],
+   "t": 0.0,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2400,
+    2900
+   ],
+   "t": 0.07,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    220,
+    260
+   ],
+   "t": 0.02,
+   "dur": 0.15,
+   "decaimiento": 0.2,
+   "golpe_ms": 3,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 0.25,
+   "dur": 0.8,
+   "decaimiento": 0.8800000000000001,
+   "brillo": 0.5,
+   "ganancia_db": -6,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.48,
+      0.7
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 0.38,
+   "dur": 0.8,
+   "decaimiento": 0.8800000000000001,
+   "brillo": 0.5,
+   "ganancia_db": -6,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.48,
+      0.7
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 987.77,
+   "t": 0.51,
+   "dur": 0.8,
+   "decaimiento": 0.8800000000000001,
+   "brillo": 0.5,
+   "ganancia_db": -6,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.48,
+      0.7
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

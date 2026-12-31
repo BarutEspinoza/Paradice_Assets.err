@@ -1,0 +1,120 @@
+{
+ "id": "faccion_regalo",
+ "categoria": "facciones",
+ "descripcion": "Aceptan el regalo: fardo que cambia de manos y dos notas cálidas",
+ "duracion": 1.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 329.63,
+   "t": 0.25,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.4,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 0.47,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.4,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

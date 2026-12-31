@@ -351,6 +351,7 @@ func _step(c: Dictionary, dt: float) -> void:
 			var h := _holder(_quest_of(c))
 			if now >= float(c["wait"]) or (h != null and pos_of(c).distance_to(Vector2(h.px, h.pz)) <= cfg("caravanas", "escolta_m")):
 				c["state"] = "viaje"
+				_sound("carreta_sale", pos_of(c))
 		"viaje":
 			_travel(c, gone)
 		"emboscada":
@@ -384,6 +385,7 @@ func _ambush(c: Dictionary) -> void:
 		c["foes"] = _spawn_foes(at, int(cfg("emboscada", "enemigos")))
 		if not c["foes"].is_empty():
 			c["state"] = "emboscada"
+			_sound("carreta_emboscada", at)
 			world._bc("cl_msg", ["¡Emboscan la caravana de %s!" % c["home"]])
 			return
 	if float(c["luck"]) < cfg("emboscada", "perdida_resumida"):
@@ -438,6 +440,10 @@ func _fight(c: Dictionary, dt: float) -> void:
 		_clear_foes(c)
 		_raided(c)
 
+## Sonido del mundo vivo en el sitio donde pasa; cada equipo lo oye si está cerca.
+func _sound(id: String, pos: Vector2) -> void:
+	world._bc_node(world.alarm, "cl_sonido", [id, pos])
+
 func _clear_foes(c: Dictionary) -> void:
 	for id in c["foes"]:
 		world.enemies.remove(id)
@@ -450,6 +456,7 @@ func _raided(c: Dictionary) -> void:
 	c["quest"] = _quest(c, "rescate")
 	add_news(c["a"], "Asaltada la caravana que iba a %s. Se busca quien la rescate." % c["dest"])
 	world._bc("cl_msg", ["Han asaltado la caravana de %s." % c["home"]])
+	_sound("carreta_asaltada", pos_of(c))
 
 ## Con el encargo aceptado y al llegar al sitio aparecen quienes la retienen; vencidos, la carga sigue su viaje.
 func _rescue(c: Dictionary) -> void:
@@ -484,6 +491,7 @@ func _arrive(c: Dictionary) -> void:
 		return
 	_drop_quest(c)
 	_deliver(c)
+	_sound("carreta_llega", pos_of(c))
 	add_news(c["b"], "Llegó una caravana de %s." % c["home"])
 	list.erase(c["id"])
 
@@ -507,6 +515,7 @@ func _finish(c: Dictionary, h: Player, type: String, text: String) -> void:
 	world.villages.add_reputation(pname, c["a"], rep)
 	world.villages.add_reputation(pname, c["b"], rep)
 	world.villages.add_fact(type, c["a"], text)
+	_sound("carreta_llega", pos_of(c))
 	world._to(peer, "cl_msg", ["%s cumplido%s." % [type.capitalize(), "" if got.is_empty() else ": " + ", ".join(got)]])
 	list.erase(c["id"])
 
@@ -571,6 +580,7 @@ func srv_feast() -> void:
 		fed[key] = season_index()
 		world.send_inv(id)
 		world.villages.add_reputation(world.names[id], v["id"], int(cfg("fiestas", "rep")))
+		world._to_node(world.alarm, id, "cl_sonido", ["fiesta_brindis", null])
 		world._to(id, "cl_msg", ["%s: te sirven %s." % [feast_name(v), Economy.name_of(item).to_lower()]])
 		return
 	world._to(id, "cl_msg", ["Este año no queda comida para la fiesta."])
@@ -593,6 +603,7 @@ func migrate() -> Array:
 			if world.animals._free_spot(q):
 				_herd.append(world.animals.spawn(m["animal"], q).id)
 		if not _herd.is_empty():
+			world._to_node(world.alarm, p.peer_id, "cl_sonido", ["manada_paso", null])
 			world._to(p.peer_id, "cl_msg", ["Pasa una manada de %ss hacia el %s." % [m["animal"], heading(_herd_dir)]])
 			break
 	return _herd

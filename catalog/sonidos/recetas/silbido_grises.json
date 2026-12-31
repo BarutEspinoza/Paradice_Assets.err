@@ -1,0 +1,173 @@
+{
+ "id": "silbido_grises",
+ "categoria": "facciones",
+ "descripcion": "Grises: dos silbidos graves y secos, que bajan",
+ "duracion": 1.1,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1250
+     ],
+     [
+      0.32,
+      950
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1250,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1100
+     ],
+     [
+      0.09,
+      1150
+     ],
+     [
+      0.45,
+      720
+     ]
+    ]
+   },
+   "t": 0.45,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.054,
+      1
+     ],
+     [
+      0.338,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.45,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.068,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 6.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.7,
+   "mezcla": 0.26,
+   "amortiguacion": 0.55
+  }
+ ]
+}

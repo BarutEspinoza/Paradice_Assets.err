@@ -1,0 +1,501 @@
+{
+ "id": "asalto_lejano",
+ "categoria": "facciones",
+ "descripcion": "Dos campamentos se pelean a lo lejos: cuerno apagado, hierros y voces",
+ "duracion": 2.8,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      122.952
+     ],
+     [
+      0.108,
+      130.8
+     ],
+     [
+      0.765,
+      137.34000000000003
+     ],
+     [
+      0.9,
+      133.21980000000002
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.126,
+      1
+     ],
+     [
+      0.63,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 1.1
+    }
+   ],
+   "vibrato": {
+    "hz": 4.5,
+    "semitonos": 0.12
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      184.428
+     ],
+     [
+      0.108,
+      196.20000000000002
+     ],
+     [
+      0.765,
+      206.01000000000005
+     ],
+     [
+      0.9,
+      199.82970000000003
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.63,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1500,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 4.5,
+    "semitonos": 0.12
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      61.476
+     ],
+     [
+      0.108,
+      65.4
+     ],
+     [
+      0.765,
+      68.67000000000002
+     ],
+     [
+      0.9,
+      66.60990000000001
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.126,
+      1
+     ],
+     [
+      0.63,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.63,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -30,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    700,
+    950
+   ],
+   "t": 0.9,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    900,
+    1150
+   ],
+   "t": 1.25,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    640,
+    890
+   ],
+   "t": 1.5,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    1070
+   ],
+   "t": 2.0,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      140.0
+     ],
+     [
+      0.2,
+      182.0
+     ],
+     [
+      0.5,
+      126.0
+     ]
+    ]
+   },
+   "t": 1.1,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.325,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 730,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      140.0
+     ],
+     [
+      0.2,
+      182.0
+     ],
+     [
+      0.5,
+      126.0
+     ]
+    ]
+   },
+   "t": 1.1,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.325,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1150,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      140.0
+     ],
+     [
+      0.2,
+      182.0
+     ],
+     [
+      0.5,
+      126.0
+     ]
+    ]
+   },
+   "t": 1.1,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.325,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -26,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.1,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -30,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1150,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 1.8,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 1300,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.9,
+   "mezcla": 0.42,
+   "amortiguacion": 0.55
+  }
+ ]
+}

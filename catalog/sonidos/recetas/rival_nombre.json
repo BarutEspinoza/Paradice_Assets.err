@@ -1,0 +1,162 @@
+{
+ "id": "rival_nombre",
+ "categoria": "facciones",
+ "descripcion": "Nace un rival: golpe de tambor y cuerda que se tensa",
+ "duracion": 2.0,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 0,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 120,
+   "t": 0.0,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -4,
+   "pan": 0.0
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 146.83,
+   "t": 0.35,
+   "dur": 1.5,
+   "decaimiento": 1.6500000000000001,
+   "brillo": 0.35,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.8999999999999999,
+      0.7
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 174.61,
+   "t": 0.4,
+   "dur": 1.5,
+   "decaimiento": 1.6500000000000001,
+   "brillo": 0.35,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.8999999999999999,
+      0.7
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      150
+     ],
+     [
+      1.1,
+      240
+     ]
+    ]
+   },
+   "t": 0.6,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      0.77,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 7,
+    "semitonos": 0.3
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

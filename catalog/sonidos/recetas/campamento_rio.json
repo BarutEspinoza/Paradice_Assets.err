@@ -1,0 +1,455 @@
+{
+ "id": "campamento_rio",
+ "categoria": "facciones",
+ "descripcion": "Campamento del río: agua, redes y una tonadilla silbada",
+ "duracion": 2.8,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 2.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.78,
+      1
+     ],
+     [
+      1.56,
+      0.8
+     ],
+     [
+      2.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      800
+     ],
+     "q": 0.8
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 3,
+     "prof": 0.5
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 50,
+   "freq_grano": [
+    1200,
+    3200
+   ],
+   "dur_grano_ms": [
+    6,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -10,
+   "t": 0.2,
+   "dur": 0.6
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      768.3102
+     ],
+     [
+      0.032,
+      783.99
+     ],
+     [
+      0.32,
+      783.99
+     ]
+    ]
+   },
+   "t": 1.1,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.18
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1567.98
+     ],
+     [
+      0.32,
+      1567.98
+     ]
+    ]
+   },
+   "t": 1.1,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.208,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -26,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 1.1,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -38,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1568,
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      646.0748
+     ],
+     [
+      0.032,
+      659.26
+     ],
+     [
+      0.32,
+      659.26
+     ]
+    ]
+   },
+   "t": 1.45,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.18
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1318.52
+     ],
+     [
+      0.32,
+      1318.52
+     ]
+    ]
+   },
+   "t": 1.45,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.208,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -26,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 1.45,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -38,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1319,
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      862.4
+     ],
+     [
+      0.032,
+      880.0
+     ],
+     [
+      0.32,
+      880.0
+     ]
+    ]
+   },
+   "t": 1.8,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.18
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1760.0
+     ],
+     [
+      0.32,
+      1760.0
+     ]
+    ]
+   },
+   "t": 1.8,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.208,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -26,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 1.8,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -38,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1760,
+     "q": 3.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

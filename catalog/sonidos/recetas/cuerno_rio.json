@@ -1,0 +1,287 @@
+{
+ "id": "cuerno_rio",
+ "categoria": "facciones",
+ "descripcion": "Gente del río: caracola que sube, limpia y larga",
+ "duracion": 2.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      264.33
+     ],
+     [
+      0.16,
+      293.7
+     ],
+     [
+      0.8,
+      296.637
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.16,
+      1
+     ],
+     [
+      0.56,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      587.4
+     ],
+     [
+      0.8,
+      587.4
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.24,
+      1
+     ],
+     [
+      0.56,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.16,
+      1
+     ],
+     [
+      0.56,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 881,
+     "q": 2.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      352.8
+     ],
+     [
+      0.3,
+      392.0
+     ],
+     [
+      1.5,
+      395.92
+     ]
+    ]
+   },
+   "t": 0.85,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -1,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      784.0
+     ],
+     [
+      1.5,
+      784.0
+     ]
+    ]
+   },
+   "t": 0.85,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.85,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -21,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1176,
+     "q": 2.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

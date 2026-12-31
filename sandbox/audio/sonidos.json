@@ -13,6 +13,17 @@
    ]
   },
   {
+   "id": "alianza_sellada",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "alianza_sellada_01.wav"
+   ],
+   "segundos": [
+    2.377641723356009
+   ]
+  },
+  {
    "id": "alistar",
    "categoria": "asalto",
    "loop": false,
@@ -298,6 +309,19 @@
     0.9693197278911565,
     0.9757369614512472,
     0.9919727891156462
+   ]
+  },
+  {
+   "id": "asalto_lejano",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "asalto_lejano_01.wav",
+    "asalto_lejano_02.wav"
+   ],
+   "segundos": [
+    2.7999773242630384,
+    2.7999773242630384
    ]
   },
   {
@@ -643,6 +667,45 @@
    ]
   },
   {
+   "id": "campamento_grises",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "campamento_grises_01.wav",
+    "campamento_grises_02.wav"
+   ],
+   "segundos": [
+    2.7999773242630384,
+    2.7999773242630384
+   ]
+  },
+  {
+   "id": "campamento_rastrojeros",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "campamento_rastrojeros_01.wav",
+    "campamento_rastrojeros_02.wav"
+   ],
+   "segundos": [
+    2.5867573696145123,
+    2.586689342403628
+   ]
+  },
+  {
+   "id": "campamento_rio",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "campamento_rio_01.wav",
+    "campamento_rio_02.wav"
+   ],
+   "segundos": [
+    2.746689342403628,
+    2.765510204081633
+   ]
+  },
+  {
    "id": "campana_alarma",
    "categoria": "asalto",
    "loop": false,
@@ -725,6 +788,65 @@
    "segundos": [
     3.194081632653061,
     3.162675736961451
+   ]
+  },
+  {
+   "id": "carreta_asaltada",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "carreta_asaltada_01.wav"
+   ],
+   "segundos": [
+    1.8775736961451248
+   ]
+  },
+  {
+   "id": "carreta_emboscada",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "carreta_emboscada_01.wav"
+   ],
+   "segundos": [
+    1.320204081632653
+   ]
+  },
+  {
+   "id": "carreta_llega",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "carreta_llega_01.wav"
+   ],
+   "segundos": [
+    1.9610430839002269
+   ]
+  },
+  {
+   "id": "carreta_rueda",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "carreta_rueda_01.wav",
+    "carreta_rueda_02.wav",
+    "carreta_rueda_03.wav"
+   ],
+   "segundos": [
+    1.6973242630385488,
+    1.7001814058956917,
+    1.6959637188208616
+   ]
+  },
+  {
+   "id": "carreta_sale",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "carreta_sale_01.wav"
+   ],
+   "segundos": [
+    2.0
    ]
   },
   {
@@ -978,6 +1100,28 @@
    ]
   },
   {
+   "id": "cuerno_grises",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "cuerno_grises_01.wav"
+   ],
+   "segundos": [
+    3.2
+   ]
+  },
+  {
+   "id": "cuerno_rastrojeros",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "cuerno_rastrojeros_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
    "id": "cuerno_retirada",
    "categoria": "asalto",
    "loop": false,
@@ -986,6 +1130,17 @@
    ],
    "segundos": [
     2.4
+   ]
+  },
+  {
+   "id": "cuerno_rio",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "cuerno_rio_01.wav"
+   ],
+   "segundos": [
+    2.6
    ]
   },
   {
@@ -1192,6 +1347,89 @@
    "segundos": [
     2.08,
     2.08
+   ]
+  },
+  {
+   "id": "faccion_regalo",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "faccion_regalo_01.wav"
+   ],
+   "segundos": [
+    1.2000680272108843
+   ]
+  },
+  {
+   "id": "faccion_saqueo",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "faccion_saqueo_01.wav"
+   ],
+   "segundos": [
+    1.502766439909297
+   ]
+  },
+  {
+   "id": "faccion_trato",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "faccion_trato_01.wav",
+    "faccion_trato_02.wav"
+   ],
+   "segundos": [
+    0.6305215419501133,
+    0.6159863945578231
+   ]
+  },
+  {
+   "id": "faccion_tregua",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "faccion_tregua_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
+   "id": "fiesta_brindis",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "fiesta_brindis_01.wav"
+   ],
+   "segundos": [
+    0.9997732426303855
+   ]
+  },
+  {
+   "id": "fiesta_palmas",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "fiesta_palmas_01.wav",
+    "fiesta_palmas_02.wav"
+   ],
+   "segundos": [
+    2.4,
+    2.4
+   ]
+  },
+  {
+   "id": "fiesta_vitores",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "fiesta_vitores_01.wav",
+    "fiesta_vitores_02.wav"
+   ],
+   "segundos": [
+    2.2,
+    2.2
    ]
   },
   {
@@ -1517,6 +1755,32 @@
     0.6661451247165533,
     0.6659410430839002,
     0.6595238095238095
+   ]
+  },
+  {
+   "id": "guerra_tambores",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "guerra_tambores_01.wav"
+   ],
+   "segundos": [
+    2.6
+   ]
+  },
+  {
+   "id": "hacha_lejana",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "hacha_lejana_01.wav",
+    "hacha_lejana_02.wav",
+    "hacha_lejana_03.wav"
+   ],
+   "segundos": [
+    2.0,
+    2.0,
+    2.0
    ]
   },
   {
@@ -2027,6 +2291,19 @@
    ]
   },
   {
+   "id": "manada_paso",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "manada_paso_01.wav",
+    "manada_paso_02.wav"
+   ],
+   "segundos": [
+    2.6,
+    2.6
+   ]
+  },
+  {
    "id": "marcha_salida",
    "categoria": "asalto",
    "loop": false,
@@ -2210,6 +2487,17 @@
    ]
   },
   {
+   "id": "musica_grises",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_grises_01.ogg"
+   ],
+   "segundos": [
+    50.07850340136054
+   ]
+  },
+  {
    "id": "musica_invierno",
    "categoria": "musica",
    "loop": false,
@@ -2295,6 +2583,28 @@
    ],
    "segundos": [
     70.65619047619047
+   ]
+  },
+  {
+   "id": "musica_rastrojeros",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_rastrojeros_01.ogg"
+   ],
+   "segundos": [
+    40.92063492063492
+   ]
+  },
+  {
+   "id": "musica_rio",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_rio_01.ogg"
+   ],
+   "segundos": [
+    39.83984126984127
    ]
   },
   {
@@ -2780,6 +3090,17 @@
    ]
   },
   {
+   "id": "paz_vuelve",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "paz_vuelve_01.wav"
+   ],
+   "segundos": [
+    2.6
+   ]
+  },
+  {
    "id": "perro_grune",
    "categoria": "asalto",
    "loop": false,
@@ -2833,6 +3154,21 @@
    "segundos": [
     1.075283446712018,
     1.0892063492063493
+   ]
+  },
+  {
+   "id": "pico_lejano",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "pico_lejano_01.wav",
+    "pico_lejano_02.wav",
+    "pico_lejano_03.wav"
+   ],
+   "segundos": [
+    2.0,
+    2.0,
+    2.0
    ]
   },
   {
@@ -2979,6 +3315,21 @@
    ]
   },
   {
+   "id": "remos_lejanos",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "remos_lejanos_01.wav",
+    "remos_lejanos_02.wav",
+    "remos_lejanos_03.wav"
+   ],
+   "segundos": [
+    2.2,
+    2.2,
+    2.2
+   ]
+  },
+  {
    "id": "reparar_pieza",
    "categoria": "asalto",
    "loop": false,
@@ -2991,6 +3342,28 @@
     0.7916780045351474,
     0.7909977324263039,
     0.791156462585034
+   ]
+  },
+  {
+   "id": "rival_nombre",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "rival_nombre_01.wav"
+   ],
+   "segundos": [
+    2.0
+   ]
+  },
+  {
+   "id": "rival_vuelve",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "rival_vuelve_01.wav"
+   ],
+   "segundos": [
+    1.8
    ]
   },
   {
@@ -3053,6 +3426,45 @@
    "segundos": [
     1.1,
     1.1
+   ]
+  },
+  {
+   "id": "silbido_grises",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "silbido_grises_01.wav",
+    "silbido_grises_02.wav"
+   ],
+   "segundos": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "id": "silbido_rastrojeros",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "silbido_rastrojeros_01.wav",
+    "silbido_rastrojeros_02.wav"
+   ],
+   "segundos": [
+    0.9,
+    0.9
+   ]
+  },
+  {
+   "id": "silbido_rio",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "silbido_rio_01.wav",
+    "silbido_rio_02.wav"
+   ],
+   "segundos": [
+    1.0,
+    1.0
    ]
   },
   {
@@ -3120,6 +3532,17 @@
     0.6610430839002267,
     0.6627664399092971,
     0.6576190476190477
+   ]
+  },
+  {
+   "id": "tributo_entrega",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "tributo_entrega_01.wav"
+   ],
+   "segundos": [
+    1.4429705215419502
    ]
   },
   {
@@ -3258,6 +3681,17 @@
    ],
    "segundos": [
     2.4
+   ]
+  },
+  {
+   "id": "vasallo_jura",
+   "categoria": "facciones",
+   "loop": false,
+   "archivos": [
+    "vasallo_jura_01.wav"
+   ],
+   "segundos": [
+    3.0
    ]
   },
   {

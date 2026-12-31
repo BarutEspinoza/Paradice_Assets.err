@@ -1,0 +1,103 @@
+{
+ "id": "pico_lejano",
+ "categoria": "facciones",
+ "descripcion": "Picos en la cantera, muy lejos",
+ "duracion": 2.0,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    980
+   ],
+   "t": 0.0,
+   "dur": 0.3,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    240,
+    300
+   ],
+   "t": 0.0,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    980
+   ],
+   "t": 0.5,
+   "dur": 0.3,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    240,
+    300
+   ],
+   "t": 0.5,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    980
+   ],
+   "t": 1.15,
+   "dur": 0.3,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    240,
+    300
+   ],
+   "t": 1.15,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.9,
+   "mezcla": 0.45,
+   "amortiguacion": 0.55
+  }
+ ]
+}

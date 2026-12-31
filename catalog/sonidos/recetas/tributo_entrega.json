@@ -1,0 +1,177 @@
+{
+ "id": "tributo_entrega",
+ "categoria": "facciones",
+ "descripcion": "Entregan el tributo: arcón que se abre, sacos y monedas",
+ "duracion": 1.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    100,
+    125
+   ],
+   "t": 0,
+   "dur": 0.35,
+   "decaimiento": 0.45,
+   "golpe_ms": 6,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.3,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.12,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2100,
+    2900
+   ],
+   "t": 0.6,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2450,
+    3200
+   ],
+   "t": 0.69,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2800,
+    3500
+   ],
+   "t": 0.78,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2100,
+    2900
+   ],
+   "t": 0.87,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2450,
+    3200
+   ],
+   "t": 0.96,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2800,
+    3500
+   ],
+   "t": 1.05,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2100,
+    2900
+   ],
+   "t": 1.14,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2450,
+    3200
+   ],
+   "t": 1.23,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

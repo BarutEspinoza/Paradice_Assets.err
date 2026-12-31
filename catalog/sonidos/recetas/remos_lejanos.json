@@ -1,0 +1,163 @@
+{
+ "id": "remos_lejanos",
+ "categoria": "facciones",
+ "descripcion": "Remos y chapoteo río arriba",
+ "duracion": 2.2,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.1,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      1
+     ],
+     [
+      0.275,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      1100
+     ],
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    150
+   ],
+   "t": 0.0,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    900,
+    2600
+   ],
+   "dur_grano_ms": [
+    8,
+    18
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.35,
+   "dur": 0.35
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.1,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      1
+     ],
+     [
+      0.275,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      1100
+     ],
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    150
+   ],
+   "t": 1.0,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    900,
+    2600
+   ],
+   "dur_grano_ms": [
+    8,
+    18
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 1.35,
+   "dur": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.7,
+   "mezcla": 0.3,
+   "amortiguacion": 0.55
+  }
+ ]
+}

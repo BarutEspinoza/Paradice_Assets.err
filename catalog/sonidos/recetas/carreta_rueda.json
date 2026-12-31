@@ -1,0 +1,327 @@
+{
+ "id": "carreta_rueda",
+ "categoria": "facciones",
+ "descripcion": "Carreta en marcha: ruedas, tablas y un eje que chirría",
+ "duracion": 1.8,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    90,
+    117
+   ],
+   "t": 0.0,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    115,
+    150
+   ],
+   "t": 0.4,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.4,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    90,
+    117
+   ],
+   "t": 0.8,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.8,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    115,
+    150
+   ],
+   "t": 1.2,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 6,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.2,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      520
+     ],
+     [
+      0.15,
+      690
+     ],
+     [
+      0.3,
+      600
+     ]
+    ]
+   },
+   "t": 0.25,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 7.0
+    }
+   ],
+   "vibrato": {
+    "hz": 23,
+    "semitonos": 0.7
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      520
+     ],
+     [
+      0.15,
+      690
+     ],
+     [
+      0.3,
+      600
+     ]
+    ]
+   },
+   "t": 1.05,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 7.0
+    }
+   ],
+   "vibrato": {
+    "hz": 23,
+    "semitonos": 0.7
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

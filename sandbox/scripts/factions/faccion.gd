@@ -33,6 +33,31 @@ var _downed: Dictionary = {}       # peer -> ya contado
 var _t := 0.0
 var _slow := 0.0
 var _dirty := true
+var view: FactionView
+var view_troops: Dictionary = {}   # cliente: id de enemigo -> facción
+
+func _ready() -> void:
+	view = FactionView.new()
+	view.owner_node = self
+	add_child(view)
+
+## Atacantes suyos a la vista (para su banderín): id de enemigo -> facción.
+func troops() -> Dictionary:
+	if not multiplayer.is_server():
+		return view_troops
+	var res := {}
+	for id in tracked:
+		res[id] = tracked[id]["faction"]
+	return res
+
+## Sonido de un aviso: a todos, o solo al jugador `player` si se dice (lo toca world.alarm en cada equipo).
+func _sound(id: String, player: String = "", pos: Variant = null) -> void:
+	if player == "":
+		world._bc_node(world.alarm, "cl_sonido", [id, pos])
+		return
+	for peer in world.names:
+		if world.names[peer] == player:
+			world._to_node(world.alarm, peer, "cl_sonido", [id, pos])
 
 static func cfg(k: String) -> Dictionary:
 	return data[k]
@@ -59,6 +84,9 @@ func clear() -> void:
 	marks = {}
 	_downed = {}
 	_dirty = true
+	view_troops = {}
+	if view != null:
+		view.clear()
 
 # ------------------------------------------------------------------ guardado y red
 func save_data() -> Dictionary:
@@ -89,7 +117,7 @@ func _snapshot() -> Dictionary:
 	for id in world.names:
 		ranks[world.names[id]] = rank(world.names[id])
 	return {"groups": groups, "att": memory.att, "state": politics.state, "news": news, "towns": towns,
-		"vassals": vassals, "tribute": tribute, "ranks": ranks, "marks": marks}.duplicate(true)
+		"vassals": vassals, "tribute": tribute, "ranks": ranks, "marks": marks, "troops": troops()}.duplicate(true)
 
 func publish() -> void:
 	_dirty = false
@@ -112,6 +140,7 @@ func cl_state(d: Dictionary) -> void:
 	tribute = d["tribute"]
 	view_ranks = d["ranks"]
 	marks = d["marks"]
+	view_troops = d["troops"]
 	for id in marks:
 		_label(id)
 
@@ -192,8 +221,10 @@ func change(id: String, player: Variant, delta: int, why: String = "") -> void:
 	var th := cfg("umbrales")
 	if before >= int(th["emboscada"]) and now < int(th["emboscada"]):
 		_tell(p, "%s te tienen por enemigo%s." % [title(id), "" if why == "" else " (%s)" % why])
+		_sound("cuerno_" + id, p)
 	elif before <= int(th["trato"]) and now > int(th["trato"]):
 		_tell(p, "%s ya tratan contigo." % title(id))
+		_sound("silbido_" + id, p)
 
 ## Un acto de la tabla, con su tope diario.
 func act(id: String, player: Variant, what: String, times: int = 1) -> void:
@@ -246,6 +277,7 @@ func _relate(a: String, b: String, d: float) -> void:
 	if now != "":
 		var what: String = {"alianza": "sellan una alianza", "guerra": "entran en guerra", "paz": "vuelven a la paz"}[now]
 		add_news("%s y %s %s." % [_name_of(a), _name_of(b), what])
+		_sound({"alianza": "alianza_sellada", "guerra": "guerra_tambores", "paz": "paz_vuelve"}[now])
 
 ## Lo que paga el primer pueblo en paz por `n` unidades; el género entra en sus existencias.
 func _sell(item: String, n: int, fid: String) -> int:
@@ -313,6 +345,7 @@ func raid(a: String, b: String, rng: RandomNumberGenerator = null) -> Dictionary
 		n += int(res["loot"][item])
 	add_news("%s asaltaron a %s: %s." % [title(a), title(b),
 		"se llevaron %d cosas" % n if res["winner"] == a else "les rechazaron y perdieron %d cosas" % n])
+	_sound("asalto_lejano")
 	return res
 
 # ------------------------------------------------------------------ bucle del anfitrión
@@ -400,6 +433,7 @@ func ambush(id: String, peer: int) -> Array:
 	var squad := world.squads.form(res, SIDE)
 	world.squads.order(squad, "atacar", pos)
 	world._to(peer, "cl_msg", ["Un silbido de tres notas: %s te tienden una emboscada." % title(id)])
+	_sound("silbido_" + id, who, pos)
 	return res
 
 # ------------------------------------------------------------------ sus asaltos a ti (lo usa world.raids)
@@ -434,11 +468,15 @@ func helped(n: int, player: String, attacker: String) -> int:
 		if id != attacker and k < 2 and attitude(id, player) > int(cfg("umbrales")["trato"]):
 			k += 1
 			_tell(player, "%s te avisan y te echan una mano." % title(id))
+			_sound("cuerno_" + id, player)
 	return n - k
 
 ## Sigue a un atacante suyo; `lead` = puede ser el rival con nombre que vuelve.
 func track(e: Enemy, id: String, player: String, kind: String, lead: bool = false) -> void:
 	e.set_meta("faccion", id)
+	if kind == "asalto" and not tracked.values().any(func(t): return t["faction"] == id and t["kind"] == "asalto"):
+		_sound("cuerno_" + id, player)        # su cuerno, una vez por asalto
+	_dirty = true
 	var r := rivals.ready(cfg("rivales"), id, player, world.clock.day()) if lead else {}
 	tracked[e.id] = {"node": e, "faction": id, "player": player, "kind": kind, "downed": "", "hits": e.hits, "state": "", "t": 0.0, "rival": r}
 	if not r.is_empty():
@@ -446,6 +484,7 @@ func track(e: Enemy, id: String, player: String, kind: String, lead: bool = fals
 		marks[e.id] = FactionRivals.title(r)
 		_label(e.id)
 		_tell(player, "%s ha vuelto, y viene preparado." % marks[e.id])
+		_sound("rival_vuelve", player)
 		_dirty = true
 
 func _label(id: int) -> void:
@@ -536,12 +575,14 @@ func _gone(r: Dictionary, id: int) -> void:
 		act(r["faction"], r["player"], "defensa")
 	elif r["state"] == "surrender":
 		act(r["faction"], r["player"], "perdonar")
+		_sound("faccion_tregua", r["player"])
 		if not r["rival"].is_empty():
 			r["rival"]["truce"] = true
 			add_news("%s y %s acuerdan una tregua." % [FactionRivals.title(r["rival"]), r["player"]])
 	elif r["downed"] != "" and r["rival"].is_empty():
 		var born := rivals.born(cfg("rivales"), r["faction"], r["downed"], memory.tactic(r["faction"], r["downed"]), world.clock.day())
 		add_news("%s, de %s, presume de haber tumbado a %s." % [FactionRivals.title(born), title(r["faction"]), r["downed"]])
+		_sound("rival_nombre", r["downed"])
 
 # ------------------------------------------------------------------ tu asentamiento
 ## asentamiento, aldea, pueblo, ciudad o reino según gente, casas y alianzas.
@@ -585,6 +626,7 @@ func make_vassal(vid: Vector3i, player: String) -> bool:
 	var v := world.villages.by_id(vid)
 	vassals[str(vid)] = {"name": v["name"], "owner": player, "vid": vid}
 	add_news("%s se declara vasallo de %s." % [v["name"], player])
+	_sound("vasallo_jura")
 	return true
 
 ## El tributo sale de las existencias del vasallo, no de la nada.
@@ -640,6 +682,7 @@ func srv_gift(id: String, item: String, n: int) -> void:
 	world.take(peer, {item: n})
 	FactionGoals.gain(groups[id], item, n)
 	act(id, peer, String(data["regalos"].get(item, "regalo")))
+	_sound("faccion_regalo", world.names[peer])
 	publish()
 
 ## Solo con actitud por encima de 40. Se vende lo que tienen y se paga con sus monedas.
@@ -673,6 +716,7 @@ func srv_trade(id: String, item: String, n: int, buying: bool) -> void:
 	FactionGoals.spend(g, give, give_n)
 	FactionGoals.gain(g, pay, pay_n)
 	act(id, peer, "comerciar")
+	_sound("faccion_trato", world.names[peer])
 	publish()
 
 ## Saquear el campamento: hasta el 20 % de cada cosa, y lo recuerdan.
@@ -692,6 +736,7 @@ func srv_loot(id: String) -> void:
 		act(id, peer, "saquear")
 		add_news("%s saqueó el campamento de %s." % [world.names[peer], title(id)])
 		_no(peer, "Te llevas %d cosas. No lo olvidarán." % total)
+		_sound("faccion_saqueo", "", groups[id]["pos"])
 		publish()
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -707,6 +752,8 @@ func srv_tribute() -> void:
 		return
 	var box: Dictionary = tribute.get(world.names[peer], {})
 	tribute.erase(world.names[peer])
+	if not box.is_empty():
+		_sound("tributo_entrega", world.names[peer])
 	for item in box:
 		world.give(peer, item, int(box[item]))
 	publish()

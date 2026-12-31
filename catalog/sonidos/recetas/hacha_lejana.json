@@ -1,0 +1,169 @@
+{
+ "id": "hacha_lejana",
+ "categoria": "facciones",
+ "descripcion": "Hachazos lejanos en el bosque",
+ "duracion": 2.0,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    130,
+    165
+   ],
+   "t": 0.0,
+   "dur": 0.35,
+   "decaimiento": 0.35,
+   "golpe_ms": 4,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.003,
+      1
+     ],
+     [
+      0.012,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    130,
+    165
+   ],
+   "t": 0.55,
+   "dur": 0.35,
+   "decaimiento": 0.35,
+   "golpe_ms": 4,
+   "ganancia_db": -1
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.55,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.003,
+      1
+     ],
+     [
+      0.012,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    130,
+    165
+   ],
+   "t": 1.1,
+   "dur": 0.35,
+   "decaimiento": 0.35,
+   "golpe_ms": 4,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.1,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.003,
+      1
+     ],
+     [
+      0.012,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 1500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.85,
+   "mezcla": 0.42,
+   "amortiguacion": 0.55
+  }
+ ]
+}

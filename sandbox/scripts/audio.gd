@@ -85,6 +85,18 @@ const EFECTOS := {
 	"perro_ladra": [-4, 1, 70], "perro_grune": [-9, 1, 20],
 	"trampa_lazo": [-5, 2, 30], "trampa_cepo": [-4, 2, 34], "estacas_pincha": [-6, 2, 26],
 	"armar_equipo": [-9, 2, 16], "alistar": [-7, 1, 24], "marcha_salida": [-7, 1, 0], "expedicion_llega": [-7, 1, 0],
+	# etapa 7: facciones, caravanas y fiesta
+	"cuerno_rastrojeros": [-7, 1, 0], "cuerno_rio": [-7, 1, 0], "cuerno_grises": [-7, 1, 0],
+	"silbido_rastrojeros": [-7, 1, 60], "silbido_rio": [-7, 1, 60], "silbido_grises": [-7, 1, 60],
+	"hacha_lejana": [-9, 1, 180], "pico_lejano": [-9, 1, 180], "remos_lejanos": [-9, 1, 180],
+	"campamento_rastrojeros": [-9, 1, 34], "campamento_rio": [-9, 1, 34], "campamento_grises": [-9, 1, 34],
+	"carreta_rueda": [-8, 1, 36], "carreta_sale": [-6, 1, 70], "carreta_llega": [-6, 1, 70],
+	"carreta_emboscada": [-4, 1, 90], "carreta_asaltada": [-5, 1, 90],
+	"fiesta_vitores": [-8, 1, 45], "fiesta_palmas": [-9, 1, 40], "fiesta_brindis": [-7, 1, 0],
+	"faccion_trato": [-7, 1, 0], "faccion_regalo": [-7, 1, 0], "faccion_saqueo": [-5, 1, 40], "faccion_tregua": [-7, 1, 0],
+	"rival_nombre": [-6, 1, 0], "rival_vuelve": [-5, 1, 0], "guerra_tambores": [-9, 1, 0], "alianza_sellada": [-9, 1, 0],
+	"paz_vuelve": [-10, 1, 0], "asalto_lejano": [-10, 1, 0], "vasallo_jura": [-7, 1, 0], "tributo_entrega": [-7, 1, 0],
+	"manada_paso": [-8, 1, 0],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -103,7 +115,8 @@ const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -1
 	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0,
 	"musica_cueva": -12.0, "musica_mar": -12.0,
 	"musica_pueblo_dia": -12.0, "musica_pueblo_noche": -13.0, "musica_fiesta": -11.0,
-	"musica_asalto_aviso": -12.0, "musica_asalto_combate": -11.0, "musica_asalto_fin": -11.0}
+	"musica_asalto_aviso": -12.0, "musica_asalto_combate": -11.0, "musica_asalto_fin": -11.0,
+	"musica_rastrojeros": -12.0, "musica_rio": -12.0, "musica_grises": -12.0}
 ## bandidos: especie -> voz (suenan con los mismos estados que los bichos, sin voz de reposo)
 const BANDIDOS := {"bandido": "bandido", "bandido_escudo": "bandido", "bandido_lanza": "bandido",
 	"bandido_arquero": "bandido", "jefa": "jefa"}
@@ -152,10 +165,18 @@ const MENSAJES := [["Compras ", "monedas"], ["Vendes ", "monedas"], ["Encargo cu
 	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"],
 	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"], ["Barrenando:", "taladro"], ["Tu caballo viene", "silbido"],
 	["Ningún caballo te oye", "silbido"], ["Has botado", "chapoteo"], ["Has pescado", "pez_sacado"]]
+## facción -> lo que se oye a lo lejos de su trabajo diurno
+const LABOR_LEJANA := {"rastrojeros": "hacha_lejana", "rio": "remos_lejanos", "grises": "pico_lejano"}
+const CAMPO_M := 28.0          # dentro: su campamento y su tema
+const LEJOS_M := 170.0         # dentro: se oye su trabajo
+const RODAR_M := 30.0          # carreta en marcha a esta distancia
+const FIESTA_M := 35.0         # de la plaza en fiesta
 const SIN_TONO := ["campana_alarma", "campana_fin", "orden_reunir", "orden_mantener", "orden_replegar", "orden_atacar",
 	"cuerno_asalto", "cuerno_retirada", "aviso_asalto", "celebracion", "derrota", "botin_recuperado", "marcha_salida",
 	"expedicion_llega", "hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
-	"gallo_amanecer", "aviso_atardecer", "dormir", "campana_hora"]
+	"gallo_amanecer", "aviso_atardecer", "dormir", "campana_hora", "cuerno_rastrojeros", "cuerno_rio", "cuerno_grises",
+	"silbido_rastrojeros", "silbido_rio", "silbido_grises", "alianza_sellada", "paz_vuelve", "vasallo_jura",
+	"faccion_tregua", "faccion_regalo", "guerra_tambores", "fiesta_palmas"]
 ## Gente del pueblo (grupo "npc")
 const GENTE_PAUSA := 4.0       # s entre dos murmullos, sean de quien sean
 const GENTE_PERSONA := 10.0    # s antes de que repita la misma persona
@@ -243,6 +264,13 @@ var _sitio_antes := false         # había asalto o alarma
 var _choque_hasta := 0.0
 var _fin_hasta := 0.0
 var _rotas: Dictionary = {}       # casilla -> instante en que sonó una rotura o una trampa
+var campo := ""                   # facción en cuyo campamento está el oyente, o ""
+var _campo_t := 0.0
+var _lejos_t := 4.0
+var _rodar_t := 0.0
+var _fiesta_t := 0.0
+var _fiesta_n := 0
+var _en_fiesta := false
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -541,6 +569,7 @@ func frame(main: Node, delta: float) -> void:
 	_observar_animales(world, delta)
 	_observar_gente(world, delta)
 	_observar_asalto(world)
+	_observar_mundo_vivo(world, delta)
 	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
@@ -950,6 +979,54 @@ func _observar_asalto(world: Node) -> void:
 	_raid_antes = raid
 	_sitio_antes = sitio
 
+# ------------------------------------------------------------------ facciones y mundo vivo
+## Campamentos, su trabajo a lo lejos, carretas en marcha y fiesta: todo a partir de lo replicado.
+func _observar_mundo_vivo(world: Node, delta: float) -> void:
+	_campo_t -= delta
+	_lejos_t -= delta
+	_rodar_t -= delta
+	_fiesta_t -= delta
+	var f: Variant = world.get("factions")
+	var cerca := ""
+	var lejos := ""
+	var dc := CAMPO_M
+	var dl := LEJOS_M
+	if f != null:
+		for id in f.groups:
+			var d: float = oyente.distance_to(f.groups[id]["pos"])
+			if d <= dc:
+				dc = d
+				cerca = id
+			elif d > CAMPO_M and d <= dl:
+				dl = d
+				lejos = id
+	if cerca != campo:
+		campo = cerca
+		_campo_t = 0.0
+	if campo != "" and _campo_t <= 0.0:
+		_campo_t = randf_range(5.0, 11.0)
+		play("campamento_" + campo, f.groups[campo]["pos"])
+	var hora: Variant = world.get("hora")
+	if lejos != "" and _lejos_t <= 0.0 and hora != null and float(hora) >= 7.0 and float(hora) < 20.0:
+		_lejos_t = randf_range(9.0, 20.0)
+		play(LABOR_LEJANA[lejos], f.groups[lejos]["pos"])
+	var c: Variant = world.get("caravans")
+	if c == null:
+		return
+	for r in c.seen:          # [id, x, z, estado, dx, dz, destino]
+		var at := Vector2(r[1], r[2])
+		if r[3] == "viaje" and _rodar_t <= 0.0 and oyente.distance_to(at) <= RODAR_M:
+			_rodar_t = 1.7
+			play("carreta_rueda", at)
+	_en_fiesta = false
+	if c.feast_today() and not _pueblo.is_empty() and _pueblo.has("plaza"):
+		var plaza: Vector2 = Vector2(_pueblo["plaza"]) + Vector2(0.5, 0.5)
+		_en_fiesta = oyente.distance_to(plaza) <= FIESTA_M
+		if _en_fiesta and _fiesta_t <= 0.0:
+			_fiesta_t = randf_range(3.5, 7.0)
+			_fiesta_n += 1
+			play("fiesta_vitores" if _fiesta_n % 2 == 0 else "fiesta_palmas", plaza)
+
 # ------------------------------------------------------------------ gente y pueblo
 ## Las personas no llaman al audio: se deduce de `state`, `job`, `anim`, `moving` y su ficha (todo replicado).
 ## Murmullos espaciados: una pausa común y otra por persona.
@@ -1150,6 +1227,8 @@ func _vagon(tile: Vector2i, stock: int) -> void:
 	o["stock"] = stock
 
 func _olvidar() -> void:
+	campo = ""
+	_en_fiesta = false
 	_enemigos.clear()
 	_animales.clear()
 	_gente.clear()
@@ -1569,6 +1648,10 @@ func _clase_pedida(activa: bool) -> String:
 	var noche := es_noche(_main.world)
 	if noche and reloj < _amenaza_hasta:
 		return "tensa"
+	if campo != "":
+		return "tema_" + campo
+	if _en_fiesta:
+		return "fiesta"
 	if not _pueblo.is_empty():
 		if es_fiesta(_main.world):
 			return "fiesta"
@@ -1599,6 +1682,8 @@ static func _clase(id: String) -> String:
 			return "pueblo_noche"
 		"musica_fiesta":
 			return "fiesta"
+		"musica_rastrojeros", "musica_rio", "musica_grises":
+			return "tema_" + id.trim_prefix("musica_")
 	return "dia"
 
 func _musica_paso(delta: float, activa: bool) -> void:
@@ -1625,7 +1710,7 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	_musica_espera -= delta
 	if clase == "tensa" and _clase_antes != "tensa":
 		_musica_espera = minf(_musica_espera, 0.0)
-	elif clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta"] and clase != _clase_antes:
+	elif (clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta"] or clase.begins_with("tema_")) and clase != _clase_antes:
 		_musica_espera = minf(_musica_espera, 4.0)      # el sitio nuevo se presenta pronto
 	_clase_antes = clase
 	if clase == "combate" or clase.begins_with("asalto"):
@@ -1652,6 +1737,8 @@ func _musica_paso(delta: float, activa: bool) -> void:
 				empezar_musica("musica_pueblo_noche")
 			"fiesta":
 				empezar_musica("musica_fiesta")
+			"tema_rastrojeros", "tema_rio", "tema_grises":
+				empezar_musica("musica_" + clase.trim_prefix("tema_"))
 			_:
 				var lista := lista_de_dia(_main.world)
 				empezar_musica(lista[_turno % lista.size()])

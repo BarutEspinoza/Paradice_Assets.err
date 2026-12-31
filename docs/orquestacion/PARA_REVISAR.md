@@ -49,3 +49,10 @@
 - Desmontar a mano una pieza dañada suena a rotura.
 - Ballesta (según D1) y ariete: no están.
 - El vigía solo avisa despierto: para la noche hay que ponerle turno de noche y nada lo recuerda.
+
+## Etapa 7
+- Tres grupos, alianzas y guerra abierta entre ellos: se puso así según el plan; el número es tuyo.
+- Al principio solo se sube la amistad regalando (se comercia por encima de 40).
+- Los campamentos se colocan alrededor del punto de inicio del mundo, no de tu hogar.
+- En la prueba, el campamento de los Grises quedó tapado por el bosque.
+- Sonidos, temas y dibujos de facción sin aprobar.

@@ -339,12 +339,13 @@ def _hz(n):     # admite sostenidos: "A#3"
     return round(hz(n[0] + n[-1]) * 2 ** (1 / 12), 2) if "#" in n else hz(n)
 
 
-campanas()
-gritos()
-ordenes()
-cuernos()
-maderas()
-otros()
-aviso_musica()
-combate_musica()
-fin_musica()
+if __name__ == "__main__":
+    campanas()
+    gritos()
+    ordenes()
+    cuernos()
+    maderas()
+    otros()
+    aviso_musica()
+    combate_musica()
+    fin_musica()

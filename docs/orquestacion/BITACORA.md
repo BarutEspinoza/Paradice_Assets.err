@@ -104,3 +104,16 @@
 9. Faltan: el pastor que encierra animales, huellas dibujadas, ariete y ballesta.
 10. Pendiente de probar por el propietario: que una finca preparada aguante sola y que una sin muros solo pierda bienes.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 7 · facciones (~210 mil) y mundo vivo (~235 mil), Sonnet, unidos; guardado versión 10; 51 de 53 pruebas en verde en la tanda, y las dos que fallaron (unas facciones de mentira que chocaban con las reales, y una compra que no contaba el pan cargado en caravana) ajustadas y repetidas aparte · falta arte y audio
+- 2026-12-31 · ORCHESTRATOR_32, etapa 7 cerrada · arte y audio (Sonnet, ~262 mil): 33 sonidos, 3 temas y dibujos de facción · 53 de 54 pruebas en verde; `test_combate` falló en la tanda (bloqueo visto desde el cliente) y pasó 3 de 3 repetida · subagentes de la etapa: 3, ~0,7 millones; total etapas 1–7 ~12,4 millones
+
+### Resumen de la etapa 7
+1. Tres grupos viven solos: Rastrojeros, Gente del río y Grises; recogen, comen y construyen.
+2. Te recuerdan: actitud, comercio, emboscadas y asaltos; la memoria se va borrando.
+3. Entre ellos sellan alianzas y entran en guerra; lo cuenta la gaceta.
+4. Rivales con apodo; tu asentamiento puede llegar a reino con vasallos.
+5. Caravanas que se escoltan, fiestas, sequías y migraciones. Guardado versión 10.
+6. Estandartes, campamentos, carreta, puesto, 33 sonidos y 3 temas; nadie los ha escuchado.
+7. Faltan: la Zurcidora no cura; sus atacantes visten de bandido; nada dispara aún atacar o devolver.
+8. Flojo: las caravanas van en línea recta, a través de agua o casas.
+9. Números sin equilibrar jugando.
+10. Pendiente de probar por el propietario: que en un año de juego pase algo contable sin planearlo.

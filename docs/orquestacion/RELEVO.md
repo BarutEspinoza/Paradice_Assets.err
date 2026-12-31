@@ -7,6 +7,8 @@
 - Etapa 4: cerrada (41 pruebas). Mundo v3 activo, huellas en `tests/fixtures/huellas_v3.json`. Guardado versión 7.
 - Etapa 5: cerrada (44 pruebas). Guardado versión 8.
 - Etapa 6: cerrada (51 pruebas). Guardado versión 9.
-- Etapa 7 (no eres el único): siguiente.
+- Etapa 7: cerrada (54 pruebas). Guardado versión 10.
+- Etapa 8 (el cielo): siguiente.
+- Intermitentes: `test_escuadron` (límite 2 ms), `test_combate` (bloqueo desde el cliente).
 - Godot 4.6: se baja de la página de descargas de GitHub de godotengine. Pruebas: cada `sandbox/tests/test_*.gd` con `--headless -s`, una por una (usan puertos fijos).
 - Arte: `sandbox/tools/make_pack.sh` con `pixmotor-cli`; tarda 30 minutos.

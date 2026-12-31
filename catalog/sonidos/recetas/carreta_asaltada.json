@@ -1,0 +1,121 @@
+{
+ "id": "carreta_asaltada",
+ "categoria": "facciones",
+ "descripcion": "La carga por los suelos: cajas rotas y rueda que rueda sola",
+ "duracion": 2.2,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    75,
+    95
+   ],
+   "t": 0,
+   "dur": 0.45,
+   "decaimiento": 0.5,
+   "golpe_ms": 7,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 130,
+   "freq_grano": [
+    500,
+    3400
+   ],
+   "dur_grano_ms": [
+    3,
+    15
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -6,
+   "t": 0.02,
+   "dur": 0.7
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    110,
+    135
+   ],
+   "t": 0.5,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 5,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    110,
+    135
+   ],
+   "t": 0.85,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 5,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    110,
+    135
+   ],
+   "t": 1.15,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 5,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    110,
+    135
+   ],
+   "t": 1.4,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 5,
+   "ganancia_db": -15
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    110,
+    135
+   ],
+   "t": 1.6,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 5,
+   "ganancia_db": -18
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

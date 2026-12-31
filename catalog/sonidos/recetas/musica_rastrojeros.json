@@ -1,0 +1,7005 @@
+{
+ "id": "musica_rastrojeros",
+ "categoria": "musica",
+ "descripcion": "Tema de los Rastrojeros: cuerda áspera, latas y paso a trompicones",
+ "duracion": 42.0,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 0.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 0.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 0.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 0.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 1.137,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 1.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 2.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 0.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 1.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 0.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 1.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 2.388,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 2.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 2.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 2.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 2.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 3.638,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 3.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 4.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 2.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 3.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 3.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 4.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 4.888,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 5.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 5.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 293.66,
+   "t": 5.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 5.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 6.138,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 6.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 7.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 5.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 6.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 5.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 6.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 7.388,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 5.203,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 5.666,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 6.147,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 6.756,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 7.089,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 7.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 7.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 7.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 7.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 8.637,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 8.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 9.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 7.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 8.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 8.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 9.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 9.887,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 7.686,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -9.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 8.167,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 8.65,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 9.253,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 9.584,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 10.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 10.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 10.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 10.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 11.137,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 11.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 12.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 10.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 11.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 10.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 11.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 12.387,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 10.198,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 10.658,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 11.131,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 11.753,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 12.064,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.2,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 12.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 12.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 12.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 12.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 13.637,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 13.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 14.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 12.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 13.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 13.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 14.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 14.887,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 12.713,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.1,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 13.176,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 13.638,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 14.273,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -6.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 14.572,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.3,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 15.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 15.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 293.66,
+   "t": 15.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 15.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 16.137,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 16.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 17.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 15.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 16.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 15.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 16.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 17.387,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 15.186,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.5,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 15.656,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 16.132,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.9,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 16.761,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.9,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 17.066,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 17.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 17.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 17.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 17.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 18.637,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 18.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 19.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 17.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 18.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 18.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 19.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 19.887,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 17.71,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 18.176,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 18.651,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.1,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 19.255,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.5,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 19.565,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.2,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 20.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 20.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 20.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 20.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 21.137,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 21.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 22.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 20.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 21.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 20.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 21.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 22.387,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 20.185,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 20.676,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.9,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 21.15,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.3,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 21.776,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.1,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 22.071,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.2,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 22.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 22.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 22.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 22.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 23.637,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 23.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 24.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 22.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 23.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 23.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 24.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 24.887,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 22.707,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 23.168,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.1,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 23.649,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 24.274,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 24.573,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 25.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 25.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 293.66,
+   "t": 25.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 25.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 26.137,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 26.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 27.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 25.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 26.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 25.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 26.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 27.387,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 25.186,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -6.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 25.655,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.3,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 26.137,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 26.76,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 27.081,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.5,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 27.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 27.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 27.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 27.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 28.637,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 28.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 29.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 27.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 28.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 28.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 29.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 29.887,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 27.713,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 28.166,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.5,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 28.648,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.2,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 29.259,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 29.564,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -6.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 30.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 30.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 30.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 30.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 31.137,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 31.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 32.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 30.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 31.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 30.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 31.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 32.388,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 30.185,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 30.663,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 31.133,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.6,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 31.772,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 32.079,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.7,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 220.0,
+   "t": 32.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 32.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 32.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 32.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 33.638,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 33.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 110.0,
+   "t": 34.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 32.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 33.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 33.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 34.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 34.888,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 32.712,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -6.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 33.164,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.5,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 33.624,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.9,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 34.264,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 440.0,
+   "t": 34.587,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 35.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 35.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 293.66,
+   "t": 35.2,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 35.2,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 36.138,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 36.45,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 98.0,
+   "t": 37.075,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 35.2,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 36.45,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 35.825,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 36.919,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 37.388,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 35.206,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.5,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 35.659,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 36.149,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.3,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 36.77,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.9,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 37.075,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 196.0,
+   "t": 37.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": -0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 246.94,
+   "t": 37.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 329.63,
+   "t": 37.7,
+   "dur": 3.1,
+   "ganancia_db": -25,
+   "pan": 0.4,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2400000000000002,
+      1
+     ],
+     [
+      2.015,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 37.7,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 38.638,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 38.95,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 82.41,
+   "t": 39.575,
+   "dur": 0.6,
+   "decaimiento": 0.66,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": -0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 37.7,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 38.95,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 38.325,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": -0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 310,
+   "t": 39.419,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 250,
+   "t": 39.888,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -17,
+   "pan": 0.35
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 37.709,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -8.0,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 38.181,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.8,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 38.649,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.3,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 39.266,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.1,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 39.577,
+   "dur": 0.9,
+   "decaimiento": 0.9900000000000001,
+   "brillo": 0.7,
+   "ganancia_db": -7.4,
+   "pan": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.54,
+      0.7
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.24,
+   "amortiguacion": 0.55
+  }
+ ]
+}

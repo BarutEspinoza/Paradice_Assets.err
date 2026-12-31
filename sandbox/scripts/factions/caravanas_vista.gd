@@ -5,7 +5,7 @@ extends Node3D
 ## humo en el horizonte. Solo dibujo, con lo que ha llegado del anfitrión y el calendario.
 
 const FEAST := [["mob_table_rect", -2.0, -2.0], ["mob_table_rect", 2.0, -2.0], ["cnt_barrel_wood", -3.5, 0.5],
-	["cnt_sack_grain", 3.5, 0.5], ["lit_lantern_iron", -3.0, 3.0], ["lit_lantern_iron", 3.0, 3.0]]
+	["cnt_sack_grain", 3.5, 0.5], ["lit_lantern_iron", -3.0, 3.0], ["lit_lantern_iron", 3.0, 3.0], ["puesto", 0.0, -3.5]]
 
 var owner_node: Caravanas
 var carts: Dictionary = {}    # id -> {cart, ox, x, z}
@@ -69,7 +69,7 @@ func _draw_carts(delta: float) -> void:
 	for id in want:
 		var r: Array = want[id]
 		if not carts.has(id):
-			carts[id] = {"cart": _actor(AnimalArt.object("vagon")), "ox": _actor(AnimalArt.info("buey", false)),
+			carts[id] = {"cart": _actor(FactionArt.info("carreta")), "ox": _actor(AnimalArt.info("buey", false)),
 				"x": float(r[1]), "z": float(r[2])}
 		var e: Dictionary = carts[id]
 		var k := minf(1.0, delta * 6.0)
@@ -81,6 +81,7 @@ func _draw_carts(delta: float) -> void:
 		if e["cart"] != null:
 			e["cart"].yaw = yaw
 			e["cart"].play("vacio" if r[3] == "asaltada" else "lleno")
+			e["cart"].speed = 1.0 if moving else 0.0
 			_place(e["cart"], e["x"], e["z"])
 			e["cart"].update(delta, owner_node.world.cam_yaw)
 		if e["ox"] != null:
@@ -106,8 +107,10 @@ func _scan_feasts() -> void:
 			continue
 		var actors: Array = []
 		for f in FEAST:
-			if w.pack.sprites.has(f[0]):
-				var at: Vector2 = Vector2(want[id]["plaza"]) + Vector2(0.5 + f[1], 0.5 + f[2])
+			var at: Vector2 = Vector2(want[id]["plaza"]) + Vector2(0.5 + f[1], 0.5 + f[2])
+			if f[0] == "puesto":
+				actors.append([_actor(FactionArt.info("puesto")), at.x, at.y])
+			elif w.pack.sprites.has(f[0]):
 				actors.append([w._new_actor(f[0], self), at.x, at.y])
 		feasts[id] = actors
 

@@ -1,0 +1,289 @@
+{
+ "id": "faccion_saqueo",
+ "categoria": "facciones",
+ "descripcion": "Saqueas su campamento: lona rasgada, cacharros y un grito",
+ "duracion": 1.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.105,
+      1
+     ],
+     [
+      0.245,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      3000
+     ],
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    600,
+    800
+   ],
+   "t": 0.3,
+   "dur": 0.35,
+   "decaimiento": 0.4,
+   "golpe_ms": 2,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    190
+   ],
+   "t": 0.45,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 4,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      181.50000000000003
+     ],
+     [
+      0.165,
+      230.99999999999997
+     ],
+     [
+      0.55,
+      148.5
+     ]
+    ]
+   },
+   "t": 0.75,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.044,
+      1
+     ],
+     [
+      0.358,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 480,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      181.50000000000003
+     ],
+     [
+      0.165,
+      230.99999999999997
+     ],
+     [
+      0.55,
+      148.5
+     ]
+    ]
+   },
+   "t": 0.75,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.044,
+      1
+     ],
+     [
+      0.358,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1750,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      181.50000000000003
+     ],
+     [
+      0.165,
+      230.99999999999997
+     ],
+     [
+      0.55,
+      148.5
+     ]
+    ]
+   },
+   "t": 0.75,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.044,
+      1
+     ],
+     [
+      0.358,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -19,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.75,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.055,
+      1
+     ],
+     [
+      0.33,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -23,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1750,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

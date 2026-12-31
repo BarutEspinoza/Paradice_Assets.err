@@ -1,0 +1,181 @@
+{
+ "id": "guerra_tambores",
+ "categoria": "facciones",
+ "descripcion": "Entran en guerra: tambores graves a lo lejos",
+ "duracion": 2.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 0.0,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 95,
+   "t": 0.0,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 0.25,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 95,
+   "t": 0.25,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -10,
+   "pan": 0.0
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 0.5,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 95,
+   "t": 0.5,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 1.1,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 95,
+   "t": 1.1,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -8,
+   "pan": 0.0
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 1.35,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 95,
+   "t": 1.35,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -11,
+   "pan": 0.0
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 1.6,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -1
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 95,
+   "t": 1.6,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -7,
+   "pan": 0.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 1400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.85,
+   "mezcla": 0.34,
+   "amortiguacion": 0.55
+  }
+ ]
+}
