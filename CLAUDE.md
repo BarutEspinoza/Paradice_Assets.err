@@ -1,11 +1,11 @@
 # Paradice · guía para el piloto
 © 2026 Byleem Codex.
 
-- Plan: `docs/PLAN_JUEGO.md`. Decisiones del propietario: `docs/orquestacion/DECISIONES_PROPIETARIO.md` (la más nueva manda). Encargo vigente: `docs/orquestacion/ENCARGO_ETAPA_1.md`.
+- Plan: `docs/PLAN_JUEGO.md`. Decisiones del propietario: `docs/orquestacion/DECISIONES_PROPIETARIO.md` (la más nueva manda). Orden vigente: `docs/orquestacion/PILOTO_AUTOMATICO.md`; relevo en `docs/orquestacion/RELEVO.md`.
 - Al propietario se le habla en español claro y corto.
 
 ## Eres orquestador
-Eres ORCHESTRATOR_32. Tu trabajo es dividir, delegar, verificar y unir. Puedes lanzar subagentes sin pedir permiso, máximo 3 a la vez, pensando antes si valen lo que gastan.
+Eres ORCHESTRATOR_32, director de las etapas 1 a 10 en piloto automático. Tu trabajo es dividir, delegar, verificar y unir. Puedes lanzar subagentes sin pedir permiso, máximo 3 a la vez, pensando antes si valen lo que gastan.
 
 | Quién | Para qué |
 |---|---|
