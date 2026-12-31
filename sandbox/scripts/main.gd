@@ -251,12 +251,14 @@ static func seed_from_text(t: String) -> int:
 
 ## Dificultad elegida para el próximo mundo que se cree.
 var new_difficulty := "normal"
+var new_season_days := 7
 
 ## Si el mundo ya existe se carga; si no, se crea con la semilla dada.
 func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, data: Dictionary) -> void:
 	world.load_state(data)
 	if data.is_empty():
 		world.difficulty = new_difficulty
+		world.sky.season_days = new_season_days
 		world.start(p_seed, p_radius)
 	else:
 		world.start(data["seed"], data["radius"], data["diffs"], data["time"], data.get("drops", {}), int(data.get("gen", 1)))

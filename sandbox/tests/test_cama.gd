@@ -57,7 +57,7 @@ func old_save() -> void:
 	var file := SaveStore.dir_of(nm).path_join(SaveStore.FILE)
 	DirAccess.copy_absolute(ProjectSettings.globalize_path("res://tests/fixtures/mundo_v3.dat"), ProjectSettings.globalize_path(file))
 	var d := SaveStore.load_world(nm)
-	check(not d.is_empty() and d["version"] == 4, "una partida real de la versión 3 se abre como versión 4")
+	check(not d.is_empty() and d["version"] == SaveStore.VERSION and d["season_days"] == 7, "una partida real de la versión 3 se abre en la versión actual")
 	check(FileAccess.file_exists(SaveStore.dir_of(nm).path_join("mundo.v3.bak")), "queda una copia intacta antes de migrar")
 	var inv: Dictionary = d["players"]["Ana"]["inv"]
 	check(Inv.count(inv, "tronco") == 40 and Inv.count(inv, "piedra") == 12, "conserva el inventario (%d troncos, %d piedras)" % [Inv.count(inv, "tronco"), Inv.count(inv, "piedra")])

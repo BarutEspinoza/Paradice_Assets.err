@@ -177,7 +177,7 @@ func _build_screen() -> void:
 	_mat.set_shader_parameter("core_color", Vector3(core_c.r, core_c.g, core_c.b))
 	_mat.set_shader_parameter("edge_color", Vector3(edge_c.r, edge_c.g, edge_c.b))
 	_layer = CanvasLayer.new()
-	_layer.layer = -1            # sobre el mundo 3D y bajo los rótulos (0) y la interfaz (1)
+	_layer.layer = -3            # sobre el mundo 3D y el velo del tiempo, bajo partículas (-2), rótulos (0) e interfaz (1)
 	add_child(_layer)
 	_rect = ColorRect.new()
 	_rect.material = _mat

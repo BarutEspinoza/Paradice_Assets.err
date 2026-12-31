@@ -376,6 +376,7 @@ func sees(e: Enemy, p: Player) -> bool:
 	var reach := float(s["vista_m"])
 	if Clock.is_night(world.hora) and not is_lit(at):
 		reach *= float(s["noche"])
+	reach *= world.sky.sight_mult(from.x, from.y)      # niebla y ventisca ciegan a todos
 	var d := from.distance_to(at)
 	if d > reach and d > float(s["cerca_m"]):
 		return false
@@ -398,7 +399,7 @@ func noise_of(p: Player) -> float:
 	return float(r["correr"] if a in ["run", "sprint"] else r["andar"])
 
 func hears(e: Enemy, p: Player) -> bool:
-	var reach := noise_of(p)
+	var reach := noise_of(p) * world.sky.hearing_mult(p.px, p.pz)      # la lluvia tapa el ruido
 	if reach <= 0.0:
 		return false
 	var at := Vector2(p.px, p.pz)

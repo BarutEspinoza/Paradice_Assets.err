@@ -5,6 +5,7 @@ extends Node3D
 ## El servidor valida y emite diffs; los clientes generan el terreno localmente a partir de la semilla.
 
 const CS := WorldGen.CS
+const Estilo := preload("res://scripts/weather/estilo.gd")
 const LOAD_R := 3
 const UNLOAD_R := 5
 const ANIM_R := 2
@@ -48,6 +49,7 @@ const BUILD := {
 	"aserradero": {"half": Vector2(0.45, 0.45), "solid": true, "label": "Aserradero", "sprite": "edif_aserradero", "prod": true},
 	"mina": {"half": Vector2(0.47, 0.47), "solid": true, "label": "Mina", "sprite": "edif_cantera", "prod": true},
 	"huerto": {"half": Vector2(0.5, 0.5), "solid": false, "label": "Huerto", "sprite": "edif_huerto", "prod": true},
+	"pararrayos": {"half": Vector2(0.18, 0.18), "solid": true, "label": "Pararrayos", "sprite": "eco_pararrayos"},
 }
 const MAX_LEVEL := 5
 
@@ -68,6 +70,8 @@ var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var rest: RestNet                # cama, sueño y saco al morir
 var sky: Climate                  # estación y tiempo
+var temp: Temperatura             # frío y calor del jugador local
+var fire: Fuego                   # rayos y fuego (autoridad del servidor)
 var hora: float:                 # 0..24; lo leen audio y luces
 	get:
 		return clock.hour() if clock != null else Clock.START_H
@@ -105,6 +109,7 @@ var _acc_drop := 0.0
 var _prop_cache: Dictionary = {}
 
 var _mats: Dictionary = {}
+var look: Estilo                  # estación y tiempo a la vista (scripts/weather/estilo.gd)
 var _water_mats: Array = []
 var _mutex := Mutex.new()
 var _done: Array = []
@@ -156,6 +161,19 @@ func _ready() -> void:
 	sky.name = "Sky"
 	sky.world = self
 	add_child(sky)
+	temp = Temperatura.new()
+	temp.name = "Temp"
+	temp.world = self
+	add_child(temp)
+	fire = Fuego.new()
+	fire.name = "Fire"
+	fire.world = self
+	add_child(fire)
+	pack.sprites["eco_pararrayos"] = Fuego.rod_info()
+	look = Estilo.new()
+	look.name = "Look"
+	look.world = self
+	add_child(look)
 	for k in ["horno", "fundicion"]:
 		if not pack.sprites.has("eco_" + k):
 			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
@@ -189,6 +207,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 
 func _clear() -> void:
 	building.clear()
+	fire.clear()
 	eco.jobs.clear()
 	eco.my_job = {}
 	eco.gather_mult = 1.0
@@ -729,7 +748,8 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 			mat = _water_material(s["bi"])
 		else:
 			mat = _material(s["bi"], role)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
+		var land := role.begins_with("ground") or role.begins_with("cl:")
+		mesh.surface_set_material(mesh.get_surface_count() - 1, look.land(mat, role) if land else mat)
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -753,6 +773,7 @@ func _new_actor(id: String, parent: Node3D) -> SpriteActor:
 	var a := SpriteActor.new()
 	parent.add_child(a)
 	a.setup(pack.sprites[id], pack.px_per_m)
+	look.dress(a)
 	return a
 
 func _spawn_prop(entry: Dictionary, p: Dictionary) -> void:
@@ -834,6 +855,7 @@ func _process(delta: float) -> void:
 		for t in e["props"]:
 			var a: SpriteActor = e["props"][t]
 			Occlusion.apply(a, players_root, local_id, cam_yaw, delta)
+			Estilo.sync(a)
 			a.update(delta, cam_yaw)
 			if a.finished and a.has_meta("settle_hits"):
 				var h: int = a.get_meta("settle_hits")
@@ -849,6 +871,7 @@ func _process(delta: float) -> void:
 			_dying.erase(a)
 			continue
 		a.update(delta, cam_yaw)
+		Estilo.sync(a)
 		if a.fade < 0.0 and a.finished:
 			a.fade = 0.4
 	if multiplayer.is_server():
@@ -858,6 +881,7 @@ func _process(delta: float) -> void:
 		combat.tick(delta)
 		enemies.tick(delta)
 		rest.tick(delta)
+		fire.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
 			eco.produce(_acc_prod)
@@ -1084,6 +1108,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	send_inv(id)
 	clock.send(id)
 	rest.join(id)
+	fire.join(id)
 	building.send_home(id)
 	join_done.emit(id)
 

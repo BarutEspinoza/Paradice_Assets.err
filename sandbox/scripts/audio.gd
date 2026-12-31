@@ -118,6 +118,7 @@ var _aviso_hasta := 0.0           # un enemigo está avisando: el clima se apart
 var _trueno_t := 20.0
 var _hielo_t := 15.0
 var _fuego: Variant = null        # world.fire (puede no existir)
+var fuego_auto := true           # las pruebas lo apagan para poner un doble
 var _fuego_sucio := false
 var _fuego_centro := Vector2i.ZERO
 var _ardiendo: Array[Vector2i] = []
@@ -479,7 +480,7 @@ func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
 # ------------------------------------------------------------------ combate y enemigos
 func _conectar(world: Node) -> void:
 	var f: Variant = world.get("fire")
-	if f is Object:
+	if fuego_auto and f is Object:
 		conectar_fuego(f)
 	var c: Variant = world.get("combat")
 	if c == null:

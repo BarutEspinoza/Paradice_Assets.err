@@ -25,3 +25,5 @@
 8. Dudoso: nadie escuchó los sonidos; de noche sin luz los enemigos casi no se ven (sí sus avisos).
 9. La vida la guarda cada equipo: un juego modificado podría ignorar el daño (etapa 10).
 10. No hay dibujo de arco ni de flecha en el aire.
+- 2026-12-31 · ORCHESTRATOR_32, etapa 2 · calendario y clima (propio); frío, rayos y fuego (Sonnet, ~251 mil tokens), aspecto (Sonnet, ~230 mil), sonidos (Sonnet, ~221 mil); guardado versión 5; 22 pruebas en verde · falta: hielo, invernadero, brasero, pozo, sequía y ola de calor, oso y aves
+- 2026-12-31 · fallo conocido, anterior a la etapa 1 (1 de 24 en `d0f77b68`): a veces el tercer jugador tarda más de 5 s en ver moverse a otro recién entrado (`test_multiplayer`, «y al otro cliente»); luego va bien. Ahora parece más frecuente. No se toca la prueba; se mira con la red segura (etapa 10) o antes si molesta

@@ -12,7 +12,7 @@ class Falso extends Node:
 		return pos
 
 ## world.fire de mentira: las dos señales y burning().
-class Fuego extends Node:
+class FuegoDoble extends Node:
 	signal lightning(pos: Vector2)
 	signal fire_changed()
 	var casillas := {}
@@ -207,14 +207,17 @@ func _run() -> void:
 	cielo.zona = "templada"
 	await tiempo("despejado", 0)
 
+	check(s._fuego == w.fire, "se engancha solo al fuego del mundo")
 	# tormenta sin world.fire: truenos lejanos
+	s.fuego_auto = false
+	s._soltar_fuego()
 	s._trueno_t = 0.0
 	limpia()
 	await tiempo("tormenta", 1, 1)
 	check(veces("trueno_lejano") == 1, "sin world.fire la tormenta truena a lo lejos")
 
 	# con el doble de world.fire
-	var f := Fuego.new()
+	var f := FuegoDoble.new()
 	w.add_child(f)
 	s.conectar_fuego(f)
 	await tiempo("despejado", 1)

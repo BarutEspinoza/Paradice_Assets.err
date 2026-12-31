@@ -169,6 +169,8 @@
   {"id": "ventana_adobe", "nombre": "Ventana para adobe", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"adobe": 2, "tablones": 2}, "resultado": "ventana_adobe", "cantidad": 1, "tiempo_s": 4, "desbloqueo": "adobe", "pieza": "ventana", "material": "adobe"},
   {"id": "escalera_adobe", "nombre": "Escalera de adobe", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"adobe": 3}, "resultado": "escalera_adobe", "cantidad": 1, "tiempo_s": 3, "desbloqueo": "adobe", "pieza": "escalera", "material": "adobe"},
   {"id": "cerca_adobe", "nombre": "Tapia de adobe", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"adobe": 1}, "resultado": "cerca_adobe", "cantidad": 1, "tiempo_s": 2, "desbloqueo": "adobe", "pieza": "cerca", "material": "adobe"},
-  {"id": "muro_vidrio", "nombre": "Ventanal de vidrio", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"vidrio": 4, "tablones": 1}, "resultado": "muro_vidrio", "cantidad": 1, "tiempo_s": 5, "desbloqueo": "horno", "pieza": "muro", "material": "vidrio"}
+  {"id": "muro_vidrio", "nombre": "Ventanal de vidrio", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"vidrio": 4, "tablones": 1}, "resultado": "muro_vidrio", "cantidad": 1, "tiempo_s": 5, "desbloqueo": "horno", "pieza": "muro", "material": "vidrio"},
+  {"id": "ropa_fibra", "nombre": "Ropa de abrigo de fibra", "categoria": "armaduras", "estacion": "mesa_trabajo", "ingredientes": {"fibra": 20, "cuerda": 2}, "resultado": "ropa_fibra", "cantidad": 1, "tiempo_s": 12, "desbloqueo": "mesa_trabajo"},
+  {"id": "pararrayos", "nombre": "Pararrayos", "categoria": "edificios", "estacion": "yunque", "ingredientes": {"lingote_hierro": 4}, "resultado": "pararrayos", "cantidad": 1, "tiempo_s": 15, "desbloqueo": "yunque"}
  ]
 }

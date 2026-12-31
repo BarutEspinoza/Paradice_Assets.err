@@ -242,6 +242,18 @@
    "forma": "monton",
    "pila": 20
   },
+  "ropa_fibra": {
+   "nombre": "Ropa de abrigo de fibra",
+   "color": "9ab060",
+   "forma": "armadura",
+   "pila": 1
+  },
+  "pararrayos": {
+   "nombre": "Pararrayos",
+   "color": "c0c4cc",
+   "forma": "pieza_poste",
+   "pila": 50
+  },
   "cubo_agua": {
    "nombre": "Cubo con agua",
    "color": "4a9ae0",

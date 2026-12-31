@@ -124,6 +124,8 @@ func _finish(id: int) -> void:
 	j["left"] = int(j["left"]) - 1
 	world.give(id, r["resultado"], int(r["cantidad"]), true)
 	msg(id, "Has fabricado: %s%s" % [Economy.name_of(r["resultado"]), " ×%d" % r["cantidad"] if r["cantidad"] > 1 else ""])
+	if r["resultado"] == Temperatura.COAT and String(_inv(id).get("abrigo", "")) == "":
+		_auto_wear(id)
 	# seguir solo si aún quedan materiales (la estación ya se comprobó al empezar)
 	if j["left"] > 0 and Inv.has(_inv(id), r["ingredientes"]):
 		_start(id)
@@ -226,6 +228,64 @@ func srv_box(tx: int, tz: int, from_w: String, fi: int, to_w: String, ti: int, h
 	Inv.refill(inv)
 	world.send_inv(id)
 
+# ------------------------------------------------------------------ ropa de abrigo (inv["abrigo"])
+## Con `a` >= 0 se pone la ropa de esa casilla (cambiándola por la puesta); con -1 se la quita.
+@rpc("any_peer", "call_remote", "reliable")
+func srv_wear(a: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _id()
+	var inv := _inv(id)
+	var s: Array = inv["s"]
+	var worn := String(inv.get("abrigo", ""))
+	if a < 0:
+		if worn == "":
+			return
+		if Inv.room(inv, worn) < 1:
+			msg(id, "No te cabe en la mochila.")
+			return
+		Inv.add(inv, worn, 1)
+		inv["abrigo"] = ""
+	elif a < s.size() and s[a] != null and s[a]["id"] == Temperatura.COAT:
+		inv["abrigo"] = s[a]["id"]
+		s[a] = null if worn == "" else {"id": worn, "n": 1}
+		msg(id, "Te has puesto: %s." % Economy.name_of(inv["abrigo"]).to_lower())
+	else:
+		return
+	world.send_inv(id)
+
+func _auto_wear(id: int) -> void:
+	var s: Array = _inv(id)["s"]
+	for i in s.size():
+		if s[i] != null and s[i]["id"] == Temperatura.COAT:
+			_inv(id)["abrigo"] = s[i]["id"]
+			s[i] = null
+			msg(id, "Te has puesto: %s." % Economy.name_of(Temperatura.COAT).to_lower())
+			world.send_inv(id)
+			return
+
+# ------------------------------------------------------------------ apagar fuego
+## Con agua (gasta el cubo de agua; el cubo vacío no se gasta) o echando tierra con la pala.
+@rpc("any_peer", "call_remote", "reliable")
+func srv_douse(tx: int, tz: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _id()
+	var t := Vector2i(tx, tz)
+	if not world.fire.burning(t) or not world._in_range(id, tx, tz, 3.5):
+		return
+	var inv := _inv(id)
+	var held := Inv.selected(inv)
+	if held in ["cubo", "cubo_agua"] and Inv.count(inv, "cubo_agua") > 0:
+		world.take(id, {"cubo_agua": 1})
+	elif Economy.tool_of(held).get("tipo", "") == "pala":
+		wear(id, int(inv["sel"]))
+	else:
+		msg(id, "Necesitas un cubo de agua o una pala en la mano.")
+		return
+	world.fire.extinguish(t)
+	msg(id, "Fuego apagado.")
+
 ## Gasta un punto de durabilidad; al llegar a 0 la herramienta se rompe.
 func wear(id: int, slot: int) -> void:
 	var inv := _inv(id)
@@ -267,6 +327,8 @@ func soil_key(t: Vector2i) -> String:
 
 ## "" si la casilla se puede cavar.
 func can_dig(t: Vector2i) -> String:
+	if world.fire.burning(t):
+		return ""              # la tierra de la pala apaga el fuego
 	var wg := world.wg
 	var lv := wg.level(t.x, t.y)
 	if lv >= 1000 or wg.dist0(t.x, t.y) >= wg.d0:
@@ -305,6 +367,11 @@ func srv_dig(tx: int, tz: int) -> void:
 	var slot := Inv.best_tool(inv, "pala")
 	if slot < 0:
 		msg(id, "Necesitas una pala.")
+		return
+	if world.fire.burning(t):
+		world.fire.extinguish(t)
+		wear(id, slot)
+		msg(id, "Fuego apagado.")
 		return
 	var why := can_dig(t)
 	if why != "":

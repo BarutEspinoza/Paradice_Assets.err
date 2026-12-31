@@ -834,6 +834,7 @@ func _physics_process(delta: float) -> void:
 				consume.emit(_food)
 			else:
 				stamina = minf(STAMINA_MAX, stamina + DRINK_STAMINA)
+				world.temp.drank()
 		if action == "roll" and (not st.grounded and _air_t > 0.15):
 			action = ""
 		elif action in ["land", "hurt_light"] and action_t > 0.12 and push > 0.1:
