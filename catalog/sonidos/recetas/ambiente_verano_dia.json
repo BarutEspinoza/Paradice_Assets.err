@@ -1,0 +1,385 @@
+{
+ "id": "ambiente_verano_dia",
+ "categoria": "ambiente",
+ "descripcion": "Verano de día: chicharras, aire cálido y algún pájaro (bucle)",
+ "duracion": 24,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -15,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -10,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 600,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.19,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": -0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -12,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 780.0,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.07,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.12,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": 0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -12,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 4700,
+     "q": 9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 34,
+     "prof": 0.8,
+     "azar": true
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.21,
+     "prof": 0.85,
+     "azar": true
+    }
+   ],
+   "pan": -0.45
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -15,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 5300,
+     "q": 10
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 41,
+     "prof": 0.8,
+     "azar": true
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.14,
+     "prof": 0.9,
+     "azar": true
+    }
+   ],
+   "pan": 0.5
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2127,
+    "a": 1914,
+    "t": 0.128
+   },
+   "t": 1.868,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.1,
+   "pan": -0.43
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2212,
+    "a": 1990,
+    "t": 0.128
+   },
+   "t": 2.108,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.1,
+   "pan": -0.43
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 1948,
+    "a": 1754,
+    "t": 0.128
+   },
+   "t": 10.684,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.3,
+   "pan": -0.58
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2026,
+    "a": 1824,
+    "t": 0.128
+   },
+   "t": 10.924,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.3,
+   "pan": -0.58
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2104,
+    "a": 1894,
+    "t": 0.128
+   },
+   "t": 11.164,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.3,
+   "pan": -0.58
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2352,
+    "a": 2117,
+    "t": 0.128
+   },
+   "t": 18.337,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.2,
+   "pan": 0.46
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2446,
+    "a": 2202,
+    "t": 0.128
+   },
+   "t": 18.577,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.2,
+   "pan": 0.46
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 2541,
+    "a": 2287,
+    "t": 0.128
+   },
+   "t": 18.817,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.2,
+   "pan": 0.46
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  }
+ ]
+}

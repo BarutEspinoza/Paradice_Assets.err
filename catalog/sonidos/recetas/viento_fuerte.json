@@ -1,0 +1,139 @@
+{
+ "id": "viento_fuerte",
+ "categoria": "ambiente",
+ "descripcion": "Viento fuerte con rachas (bucle)",
+ "duracion": 20,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -13,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": 0,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 480,
+     "q": 1.6,
+     "lfo": {
+      "hz": 0.13,
+      "octavas": 0.7,
+      "azar": true
+     }
+    }
+   ],
+   "pan": -0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 720.0,
+     "q": 1.6,
+     "lfo": {
+      "hz": 0.19,
+      "octavas": 0.7,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.23,
+     "prof": 0.5,
+     "azar": true
+    }
+   ],
+   "pan": 0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -4,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 240,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.6,
+      "azar": true
+     }
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -20,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1248.0,
+     "q": 9,
+     "lfo": {
+      "hz": 0.17,
+      "octavas": 0.5,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.31,
+     "prof": 0.85,
+     "azar": true
+    }
+   ],
+   "pan": 0.2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

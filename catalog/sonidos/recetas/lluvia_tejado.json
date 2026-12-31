@@ -1,0 +1,124 @@
+{
+ "id": "lluvia_tejado",
+ "categoria": "ambiente",
+ "descripcion": "Lluvia oída bajo techo: repiqueteo apagado en el tejado (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -14,
+ "loop": true,
+ "crossfade": 2.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -10,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -8,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 260,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.5,
+     "prof": 0.25,
+     "azar": true
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 42,
+   "freq_grano": [
+    220,
+    750
+   ],
+   "dur_grano_ms": [
+    8,
+    26
+   ],
+   "q": 7.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -4,
+   "pan": -0.3
+  },
+  {
+   "tipo": "granos",
+   "densidad": 28,
+   "freq_grano": [
+    300,
+    1000
+   ],
+   "dur_grano_ms": [
+    6,
+    20
+   ],
+   "q": 6.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -6,
+   "pan": 0.35
+  },
+  {
+   "tipo": "granos",
+   "densidad": 3,
+   "freq_grano": [
+    180,
+    380
+   ],
+   "dur_grano_ms": [
+    20,
+    45
+   ],
+   "q": 9.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9,
+   "pan": 0.1
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

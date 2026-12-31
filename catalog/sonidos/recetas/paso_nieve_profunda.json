@@ -1,0 +1,131 @@
+{
+ "id": "paso_nieve_profunda",
+ "categoria": "pasos",
+ "descripcion": "Paso hundido en nieve profunda: crujido largo y sordo",
+ "duracion": [
+  0.42,
+  0.5
+ ],
+ "variantes": 6,
+ "canales": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": [
+    700,
+    1100
+   ],
+   "freq_grano": [
+    400,
+    2400
+   ],
+   "dur_grano_ms": [
+    3,
+    10
+   ],
+   "q": 1.6,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": 0,
+   "pan": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": [
+      2600,
+      3400
+     ],
+     "q": 0.707
+    }
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.07,
+      0.8
+     ],
+     [
+      0.15,
+      0.55
+     ],
+     [
+      [
+       0.22,
+       0.28
+      ],
+      1
+     ],
+     [
+      0.42,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": [
+    -8,
+    -6
+   ],
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.24,
+      0.6
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      550,
+      800
+     ],
+     "q": 0.9
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.03,
+    "caida": 0.24
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 170,
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  }
+ ],
+ "fx": []
+}

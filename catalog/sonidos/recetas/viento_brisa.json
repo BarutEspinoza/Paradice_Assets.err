@@ -1,0 +1,108 @@
+{
+ "id": "viento_brisa",
+ "categoria": "ambiente",
+ "descripcion": "Brisa suave (bucle)",
+ "duracion": 20,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -18,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": 0,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 340,
+     "q": 0.9,
+     "lfo": {
+      "hz": 0.13,
+      "octavas": 0.7,
+      "azar": true
+     }
+    }
+   ],
+   "pan": -0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 510.0,
+     "q": 0.9,
+     "lfo": {
+      "hz": 0.19,
+      "octavas": 0.7,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.23,
+     "prof": 0.5,
+     "azar": true
+    }
+   ],
+   "pan": 0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -9,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 240,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.6,
+      "azar": true
+     }
+    }
+   ],
+   "pan": 0.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

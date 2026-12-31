@@ -1,0 +1,129 @@
+{
+ "id": "apagar_agua",
+ "categoria": "clima",
+ "descripcion": "Apagar con agua: golpe de agua, siseo de vapor y goteo",
+ "duracion": [
+  1.6,
+  1.9
+ ],
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.006,
+    "caida": 0.22
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1400,
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": 0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.5,
+      0.45
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 2200,
+     "q": 0.707
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 8000,
+      "a": 3500,
+      "t": 1.4
+     },
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": [
+      9,
+      14
+     ],
+     "prof": 0.45,
+     "azar": true
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "granos",
+   "densidad": [
+    40,
+    70
+   ],
+   "freq_grano": [
+    350,
+    1500
+   ],
+   "dur_grano_ms": [
+    8,
+    28
+   ],
+   "q": 5.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": -8,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.8,
+      0.2
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7500,
+   "q": 0.707
+  }
+ ]
+}

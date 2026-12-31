@@ -1,0 +1,129 @@
+{
+ "id": "hielo_cruje",
+ "categoria": "clima",
+ "descripcion": "Hielo que cruje: chasquidos y quejido grave",
+ "duracion": [
+  1.3,
+  1.7
+ ],
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": [
+    30,
+    60
+   ],
+   "freq_grano": [
+    1500,
+    6000
+   ],
+   "dur_grano_ms": [
+    1,
+    5
+   ],
+   "q": 4.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.3,
+      0.3
+     ],
+     [
+      0.7,
+      0.8
+     ],
+     [
+      1.0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "cristal",
+   "freq": [
+    320,
+    520
+   ],
+   "t": [
+    0.02,
+    0.08
+   ],
+   "decaimiento": 0.5,
+   "golpe_ms": 2,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": [
+     280,
+     420
+    ],
+    "a": [
+     70,
+     110
+    ],
+    "t": 0.5
+   },
+   "t": 0.25,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -10,
+   "env": {
+    "a": 0.01,
+    "caida": 0.6
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 200,
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

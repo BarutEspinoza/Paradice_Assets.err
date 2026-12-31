@@ -1,0 +1,445 @@
+{
+ "id": "ambiente_otono_dia",
+ "categoria": "ambiente",
+ "descripcion": "Otoño de día: viento, hojas secas y cuervos lejanos (bucle)",
+ "duracion": 24,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -15,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.19,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": -0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -5,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 845.0,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.07,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.12,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": 0.5
+  },
+  {
+   "tipo": "granos",
+   "densidad": 26,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    9
+   ],
+   "q": 1.4,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -14,
+   "pan": -0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      8,
+      0.1
+     ],
+     [
+      14,
+      0.9
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      27,
+      0.2
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 18,
+   "freq_grano": [
+    1400,
+    4200
+   ],
+   "dur_grano_ms": [
+    3,
+    11
+   ],
+   "q": 1.4,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -15,
+   "pan": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0.1
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      16,
+      0.1
+     ],
+     [
+      21,
+      0.8
+     ],
+     [
+      27,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 3.666,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.01,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 4.086,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.01,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 10.119,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.57,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 10.539,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.57,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 10.959,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.57,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 15.342,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.26,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "fm",
+   "freq": {
+    "de": 620,
+    "a": 470,
+    "t": 0.2
+   },
+   "ratio": 0.51,
+   "indice": 2.2,
+   "t": 15.762,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "pan": -0.26,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  }
+ ]
+}

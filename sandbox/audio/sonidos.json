@@ -13,11 +13,55 @@
    ]
   },
   {
+   "id": "ambiente_invierno_dia",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_invierno_dia_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "ambiente_invierno_noche",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_invierno_noche_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
    "id": "ambiente_noche",
    "categoria": "ambiente",
    "loop": true,
    "archivos": [
     "ambiente_noche_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "ambiente_otono_dia",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_otono_dia_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "ambiente_otono_noche",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_otono_noche_01.ogg"
    ],
    "segundos": [
     24.0
@@ -35,6 +79,28 @@
    ]
   },
   {
+   "id": "ambiente_primavera_dia",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_primavera_dia_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "ambiente_primavera_noche",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_primavera_noche_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
    "id": "ambiente_rio",
    "categoria": "ambiente",
    "loop": true,
@@ -46,6 +112,28 @@
    ]
   },
   {
+   "id": "ambiente_verano_dia",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_verano_dia_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
+   "id": "ambiente_verano_noche",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ambiente_verano_noche_01.ogg"
+   ],
+   "segundos": [
+    24.0
+   ]
+  },
+  {
    "id": "ambiente_viento_nieve",
    "categoria": "ambiente",
    "loop": true,
@@ -54,6 +142,21 @@
    ],
    "segundos": [
     24.0
+   ]
+  },
+  {
+   "id": "apagar_agua",
+   "categoria": "clima",
+   "loop": false,
+   "archivos": [
+    "apagar_agua_01.wav",
+    "apagar_agua_02.wav",
+    "apagar_agua_03.wav"
+   ],
+   "segundos": [
+    1.503265306122449,
+    1.5056916099773243,
+    1.5036054421768708
    ]
   },
   {
@@ -438,6 +541,17 @@
    ]
   },
   {
+   "id": "fuego_grande",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "fuego_grande_01.ogg"
+   ],
+   "segundos": [
+    10.0
+   ]
+  },
+  {
    "id": "fuego_loop",
    "categoria": "ambiente",
    "loop": true,
@@ -616,6 +730,23 @@
     0.4561224489795918,
     0.46034013605442176,
     0.4676190476190476
+   ]
+  },
+  {
+   "id": "hielo_cruje",
+   "categoria": "clima",
+   "loop": false,
+   "archivos": [
+    "hielo_cruje_01.wav",
+    "hielo_cruje_02.wav",
+    "hielo_cruje_03.wav",
+    "hielo_cruje_04.wav"
+   ],
+   "segundos": [
+    1.3131746031746032,
+    1.2436281179138322,
+    1.3103401360544218,
+    1.2812698412698413
    ]
   },
   {
@@ -844,6 +975,39 @@
    ]
   },
   {
+   "id": "lluvia_fuerte",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "lluvia_fuerte_01.ogg"
+   ],
+   "segundos": [
+    16.0
+   ]
+  },
+  {
+   "id": "lluvia_suave",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "lluvia_suave_01.ogg"
+   ],
+   "segundos": [
+    16.0
+   ]
+  },
+  {
+   "id": "lluvia_tejado",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "lluvia_tejado_01.ogg"
+   ],
+   "segundos": [
+    16.0
+   ]
+  },
+  {
    "id": "lobo_alerta",
    "categoria": "enemigos",
    "loop": false,
@@ -1014,6 +1178,17 @@
    ]
   },
   {
+   "id": "musica_invierno",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_invierno_01.ogg"
+   ],
+   "segundos": [
+    76.53077097505668
+   ]
+  },
+  {
    "id": "musica_noche",
    "categoria": "musica",
    "loop": false,
@@ -1033,6 +1208,39 @@
    ],
    "segundos": [
     51.07165532879819
+   ]
+  },
+  {
+   "id": "musica_otono",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_otono_01.ogg"
+   ],
+   "segundos": [
+    74.48807256235828
+   ]
+  },
+  {
+   "id": "musica_primavera",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_primavera_01.ogg"
+   ],
+   "segundos": [
+    69.07537414965986
+   ]
+  },
+  {
+   "id": "musica_verano",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_verano_01.ogg"
+   ],
+   "segundos": [
+    70.60798185941043
    ]
   },
   {
@@ -1208,6 +1416,27 @@
    ]
   },
   {
+   "id": "paso_nieve_profunda",
+   "categoria": "pasos",
+   "loop": false,
+   "archivos": [
+    "paso_nieve_profunda_01.wav",
+    "paso_nieve_profunda_02.wav",
+    "paso_nieve_profunda_03.wav",
+    "paso_nieve_profunda_04.wav",
+    "paso_nieve_profunda_05.wav",
+    "paso_nieve_profunda_06.wav"
+   ],
+   "segundos": [
+    0.42941043083900227,
+    0.427891156462585,
+    0.4282539682539683,
+    0.42965986394557826,
+    0.42922902494331067,
+    0.42988662131519273
+   ]
+  },
+  {
    "id": "paso_piedra",
    "categoria": "pasos",
    "loop": false,
@@ -1362,6 +1591,36 @@
    ]
   },
   {
+   "id": "trueno_cercano",
+   "categoria": "clima",
+   "loop": false,
+   "archivos": [
+    "trueno_cercano_01.wav",
+    "trueno_cercano_02.wav",
+    "trueno_cercano_03.wav"
+   ],
+   "segundos": [
+    3.934104308390023,
+    3.937777777777778,
+    3.9531746031746033
+   ]
+  },
+  {
+   "id": "trueno_lejano",
+   "categoria": "clima",
+   "loop": false,
+   "archivos": [
+    "trueno_lejano_01.wav",
+    "trueno_lejano_02.wav",
+    "trueno_lejano_03.wav"
+   ],
+   "segundos": [
+    4.516213151927437,
+    4.34312925170068,
+    4.443786848072563
+   ]
+  },
+  {
    "id": "ui_abrir",
    "categoria": "interfaz",
    "loop": false,
@@ -1423,6 +1682,50 @@
     0.45,
     0.45,
     0.45
+   ]
+  },
+  {
+   "id": "ventisca",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "ventisca_01.ogg"
+   ],
+   "segundos": [
+    20.0
+   ]
+  },
+  {
+   "id": "viento_brisa",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "viento_brisa_01.ogg"
+   ],
+   "segundos": [
+    20.0
+   ]
+  },
+  {
+   "id": "viento_fuerte",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "viento_fuerte_01.ogg"
+   ],
+   "segundos": [
+    20.0
+   ]
+  },
+  {
+   "id": "viento_vendaval",
+   "categoria": "ambiente",
+   "loop": true,
+   "archivos": [
+    "viento_vendaval_01.ogg"
+   ],
+   "segundos": [
+    20.0
    ]
   },
   {

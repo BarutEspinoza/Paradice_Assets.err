@@ -1,0 +1,145 @@
+{
+ "id": "lluvia_fuerte",
+ "categoria": "ambiente",
+ "descripcion": "Aguacero: cortina densa y salpicaduras (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -12,
+ "loop": true,
+ "crossfade": 2.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 450,
+     "q": 0.707
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 5200,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.45,
+     "prof": 0.2,
+     "azar": true
+    }
+   ],
+   "pan": -0.35
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -4,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 700,
+     "q": 0.707
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 4500,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.33,
+     "prof": 0.2,
+     "azar": true
+    }
+   ],
+   "pan": 0.35
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -9,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 320,
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 220,
+   "freq_grano": [
+    900,
+    4500
+   ],
+   "dur_grano_ms": [
+    2,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -7,
+   "pan": 0.1
+  },
+  {
+   "tipo": "granos",
+   "densidad": 30,
+   "freq_grano": [
+    350,
+    1100
+   ],
+   "dur_grano_ms": [
+    8,
+    24
+   ],
+   "q": 4.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": -11,
+   "pan": -0.2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

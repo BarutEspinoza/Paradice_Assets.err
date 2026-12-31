@@ -35,18 +35,33 @@ const EFECTOS := {
 	"flecha_disparo": [-6, 3, 24], "flecha_impacto": [-7, 3, 22], "arco_tensar": [-8, 2, 14],
 	"guardia_rota": [-3, 2, 22], "golpe_armadura": [-6, 3, 20],
 	# noche, amanecer y cama (alcance 0 = aviso sin posición)
+	# clima (los truenos suenan sin posición: su distancia la lleva el id y el volumen)
+	"trueno_cercano": [-5, 2, 0], "trueno_lejano": [-6, 2, 0], "paso_nieve_profunda": [-7, 4, 14],
+	"hielo_cruje": [-8, 2, 30], "apagar_agua": [-6, 2, 24],
 	"buho": [-9, 1, 30], "gallo_amanecer": [-8, 1, 0], "aviso_atardecer": [-7, 1, 0], "dormir": [-7, 1, 0],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
 	"ambiente_bosque_dia": -9.0, "ambiente_noche": -8.0, "ambiente_playa_olas": -7.0, "ambiente_viento_nieve": -9.0,
-	"ambiente_rio": -8.0, "grillos": -13.0}
+	"ambiente_rio": -8.0, "grillos": -13.0,
+	"lluvia_suave": -12.0, "lluvia_fuerte": -12.0, "lluvia_tejado": -11.0, "viento_brisa": -13.0, "viento_fuerte": -12.0,
+	"viento_vendaval": -10.0, "ventisca": -9.0, "fuego_grande": -6.0,
+	"ambiente_primavera_dia": -9.0, "ambiente_primavera_noche": -9.0, "ambiente_verano_dia": -9.0,
+	"ambiente_verano_noche": -9.0, "ambiente_otono_dia": -9.0, "ambiente_otono_noche": -9.0,
+	"ambiente_invierno_dia": -9.0, "ambiente_invierno_noche": -9.0}
 const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
-	"musica_noche_tensa": -13.0, "musica_combate": -12.0}
+	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
+	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0}
 const CLASES_ENEMIGO := ["limo", "jabali", "lobo"]
 ## estado del enemigo -> sufijo del sonido que se toca al entrar en él
 const ESTADO_SONIDO := {"windup": "aviso", "attack": "ataque", "hurt": "herido", "dead": "muerte", "alert": "alerta"}
 const PERSIGUEN := ["chase", "windup", "attack"]
+const VIENTOS := ["", "viento_brisa", "viento_fuerte", "viento_vendaval"]   # índice = world.sky.wind()
+## cuánto baja el ambiente según el tiempo (dB)
+const APAGA_AMBIENTE := {"lluvia": -5.0, "tormenta": -8.0, "nieve": -3.0, "ventisca": -8.0}
+const FUEGO_M := 18          # casillas alrededor en las que se busca fuego
+const TRUENO_CERCA_M := 45.0
+const CAPAS_TAPADAS := ["base", "bichos", "clima", "viento"]   # se apartan ante un aviso de enemigo
 const COMBATE_M := 18.0      # enemigo persiguiendo a esta distancia: música de combate
 const AMENAZA_M := 30.0      # de noche, enemigo vivo a esta distancia: música tensa
 const EDIFICIO_BUCLE := {"fogata": "fuego_loop", "horno": "horno_loop", "fundicion": "horno_loop",
@@ -98,6 +113,15 @@ var _hora_antes := -1.0
 var _sonado: Dictionary = {}      # aviso -> instante en que sonó (para no repetirlo)
 var _guardia := [-10.0, Vector2.ZERO]   # último bloqueo oído por la señal de combate
 var _buho_t := 12.0
+var bajo_techo := false
+var _aviso_hasta := 0.0           # un enemigo está avisando: el clima se aparta
+var _trueno_t := 20.0
+var _hielo_t := 15.0
+var _fuego: Variant = null        # world.fire (puede no existir)
+var _fuego_sucio := false
+var _fuego_centro := Vector2i.ZERO
+var _ardiendo: Array[Vector2i] = []
+var _fuego_bucle: AudioStreamPlayer2D = null
 var _aullido_libre := 0.0
 
 func _ready() -> void:
@@ -118,8 +142,8 @@ func _ready() -> void:
 		_voces.append({"p": p, "id": "", "hasta": 0.0, "desde": 0.0})
 	_trabajo = _plano("Efectos")
 	_musica = _plano("Musica")
-	for c in ["base", "agua", "bichos"]:
-		_capas[c] = {"id": "", "i": 0, "p": [_plano("Ambiente"), _plano("Ambiente")]}
+	for c in ["base", "agua", "bichos", "clima", "viento"]:
+		_capas[c] = {"nombre": c, "id": "", "i": 0, "p": [_plano("Ambiente"), _plano("Ambiente")]}
 	get_tree().node_added.connect(_on_node)
 
 func _plano(bus: String) -> AudioStreamPlayer:
@@ -320,6 +344,7 @@ func frame(main: Node, delta: float) -> void:
 		_main = main
 		_jugadores.clear()
 		_olvidar()
+		_soltar_fuego()
 	_visto = reloj
 	var lp: Node = main.local_player
 	if not main.playing or lp == null or main.world == null or not main.world.started:
@@ -341,6 +366,7 @@ func frame(main: Node, delta: float) -> void:
 	if _t_entorno <= 0.0:
 		_t_entorno = 0.5
 		_entorno(world, lp)
+	_revisar_fuego(world, main)
 	_trabajo_fabricar(world)
 
 func _interfaz(main: Node) -> void:
@@ -414,7 +440,7 @@ func observar(world: Node, p: Node, _delta: float) -> void:
 				play("nado_braza", pos)
 			else:
 				var vol := -6.0 if actor.anim == "crouch_walk" else (1.5 if actor.anim in ["run", "sprint"] else 0.0)
-				play(superficie(world, pos.x, pos.y, p.dy), pos, vol)
+				play(_con_nieve(world, superficie(world, pos.x, pos.y, p.dy), pos), pos, vol)
 		o["fase"] = fase
 
 func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
@@ -452,6 +478,9 @@ func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
 
 # ------------------------------------------------------------------ combate y enemigos
 func _conectar(world: Node) -> void:
+	var f: Variant = world.get("fire")
+	if f is Object:
+		conectar_fuego(f)
 	var c: Variant = world.get("combat")
 	if c == null:
 		return
@@ -496,6 +525,8 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 			if sufijo != "" and (estado != "alert" or o["estado"] in ["idle", "patrol", "return"]):
 				play(kind + "_" + sufijo, pos)
 			o["estado"] = estado
+			if estado in ["windup", "alert"] and pos.distance_to(oyente) <= AMENAZA_M:
+				_aviso_hasta = reloj + 1.5
 		vistos[key] = o
 		if estado == "dead":
 			continue
@@ -523,6 +554,7 @@ func _olvidar() -> void:
 	_hora_antes = -1.0
 	_combate_hasta = 0.0
 	_amenaza_hasta = 0.0
+	_aviso_hasta = 0.0
 
 # ------------------------------------------------------------------ reloj y cama
 ## Sonido de acostarse. Lo dispara la animación "sleep" o el salto de la noche; la cama puede llamarlo.
@@ -595,6 +627,162 @@ static func superficie_de(bioma: String, suelo: int, kind: int, montana: bool) -
 		return "paso_piedra" if montana else "paso_tierra"
 	return "paso_tierra" if suelo == WorldGen.S_CLAY else "paso_hierba"
 
+# ------------------------------------------------------------------ clima, estaciones y fuego
+## En los prados y bosques manda la estación; playa, nieve y montaña conservan su ambiente.
+static func ambiente_estacion(base: String, estacion: String) -> String:
+	if base == "ambiente_bosque_dia":
+		return "ambiente_%s_dia" % estacion
+	if base == "ambiente_noche":
+		return "ambiente_%s_noche" % estacion
+	return base
+
+static func lluvia_para(estado: String, viento: int, techo: bool) -> String:
+	if estado != "lluvia" and estado != "tormenta":
+		return ""
+	if techo:
+		return "lluvia_tejado"
+	return "lluvia_fuerte" if estado == "tormenta" or viento >= 2 else "lluvia_suave"
+
+static func viento_para(estado: String, viento: int) -> String:
+	return "ventisca" if estado == "ventisca" else VIENTOS[clampi(viento, 0, 3)]
+
+## Con nieve cayendo, la hierba y la tierra suenan a nieve; donde ya había nieve (o en invierno), se hunde.
+func _con_nieve(world: Node, id: String, pos: Vector2) -> String:
+	var sky: Variant = world.get("sky")
+	if sky == null:
+		return id
+	var nieva: bool = sky.state(pos.x, pos.y) in ["nieve", "ventisca"]
+	if id == "paso_nieve" and (nieva or sky.season() == 3):
+		return "paso_nieve_profunda"
+	if nieva and id in ["paso_hierba", "paso_tierra"]:
+		return "paso_nieve"
+	return id
+
+## Capas de lluvia y viento, y truenos y hielo sueltos. Devuelve {estado, estacion} ("" y -1 sin world.sky).
+func _tiempo(world: Node, lp: Node) -> Dictionary:
+	var sky: Variant = world.get("sky")
+	bajo_techo = world.building != null and world.building._roofed(Vector2i(floori(lp.px), floori(lp.pz)), lp.dy)
+	if sky == null:
+		_capa("clima", "", 0.0)
+		_capa("viento", "", 0.0)
+		return {"estado": "", "estacion": -1}
+	var estado: String = sky.state(lp.px, lp.pz)
+	var viento: int = sky.wind(lp.px, lp.pz)
+	var estacion: int = sky.season()
+	_capa("clima", lluvia_para(estado, viento, bajo_techo), 3.0 if bajo_techo and estado == "tormenta" else 0.0)
+	_capa("viento", viento_para(estado, viento), -12.0 if bajo_techo else 0.0)
+	# sin quien decida los rayos, la tormenta truena a lo lejos; con world.fire, solo sus rayos
+	if estado == "tormenta" and not is_instance_valid(_fuego):
+		_trueno_t -= 0.5
+		if _trueno_t <= 0.0:
+			_trueno_t = randf_range(20.0, 45.0)
+			play("trueno_lejano", null, -8.0 if bajo_techo else 0.0)
+	# hielo: zona fría, invierno o deshielo de primavera, junto al agua
+	if (estacion == 3 or estacion == 0) and sky.zone(lp.px, lp.pz) == "fria" and agua_cerca(world.wg, lp.px, lp.pz)[0] != "":
+		_hielo_t -= 0.5
+		if _hielo_t <= 0.0:
+			_hielo_t = randf_range(20.0, 50.0)
+			hielo(oyente + Vector2.from_angle(randf() * TAU) * randf_range(4.0, 14.0))
+	return {"estado": estado, "estacion": estacion}
+
+## Gancho para el hielo que se rompe (además de los crujidos sueltos).
+func hielo(pos: Vector2) -> void:
+	play("hielo_cruje", pos)
+
+## Escucha a world.fire: señales lightning(pos) y fire_changed(), y burning(tile).
+func conectar_fuego(f: Object) -> void:
+	if is_instance_valid(_fuego) and _fuego == f:
+		return
+	_soltar_fuego()
+	_fuego = f
+	_fuego_sucio = true
+	if f.has_signal("lightning"):
+		f.connect("lightning", _on_rayo)
+	if f.has_signal("fire_changed"):
+		f.connect("fire_changed", _on_fuego)
+
+func _soltar_fuego() -> void:
+	if is_instance_valid(_fuego):
+		for par in [["lightning", _on_rayo], ["fire_changed", _on_fuego]]:
+			if _fuego.has_signal(par[0]) and _fuego.is_connected(par[0], par[1]):
+				_fuego.disconnect(par[0], par[1])
+	_fuego = null
+	_ardiendo.clear()
+	_parar_fuego()
+
+func _parar_fuego() -> void:
+	if _fuego_bucle != null:
+		_fuego_bucle.queue_free()
+		_fuego_bucle = null
+
+## El trueno llega tarde según la distancia, y apagado si se está bajo techo.
+func _on_rayo(pos: Vector2) -> void:
+	if not hay_oyente:
+		return
+	var d := pos.distance_to(oyente)
+	var cerca := d < TRUENO_CERCA_M
+	var vol := (-8.0 if bajo_techo else 0.0) - (0.0 if cerca else minf((d - TRUENO_CERCA_M) / 40.0, 9.0))
+	_pendientes.append([reloj + minf(d / 340.0, 3.0), "trueno_cercano" if cerca else "trueno_lejano", null, vol])
+
+func _on_fuego() -> void:
+	_fuego_sucio = true
+
+## Bucle en la casilla ardiendo más cercana; al apagarse una junto a alguien (o bajo la lluvia), sisea.
+func _revisar_fuego(world: Node, main: Node) -> void:
+	if not is_instance_valid(_fuego) or not _fuego.has_method("burning"):
+		_ardiendo.clear()
+		_parar_fuego()
+		return
+	var yo := Vector2i(floori(oyente.x), floori(oyente.y))
+	if _fuego_sucio or yo != _fuego_centro:
+		_fuego_sucio = false
+		_fuego_centro = yo
+		for t in _ardiendo:
+			if not _fuego.burning(t) and _mojado(world, main, Vector2(t) + Vector2(0.5, 0.5)):
+				play("apagar_agua", Vector2(t) + Vector2(0.5, 0.5))
+				break
+		_ardiendo.clear()
+		for dz in range(-FUEGO_M, FUEGO_M + 1):
+			for dx in range(-FUEGO_M, FUEGO_M + 1):
+				var t := yo + Vector2i(dx, dz)
+				if _fuego.burning(t):
+					_ardiendo.append(t)
+	if _ardiendo.is_empty():
+		_parar_fuego()
+		return
+	var cerca := Vector2(INF, INF)
+	for t in _ardiendo:
+		var c := Vector2(t) + Vector2(0.5, 0.5)
+		if c.distance_squared_to(oyente) < cerca.distance_squared_to(oyente):
+			cerca = c
+	if _fuego_bucle == null:
+		_fuego_bucle = AudioStreamPlayer2D.new()
+		_fuego_bucle.bus = "Efectos"
+		_fuego_bucle.stream = stream("fuego_grande")
+		_fuego_bucle.max_distance = 30.0 * PPM
+		_fuego_bucle.attenuation = 1.3
+		add_child(_fuego_bucle)
+		if not mudo:
+			_fuego_bucle.play()
+	# unas pocas casillas suenan menos que un incendio
+	_fuego_bucle.volume_db = BUCLES["fuego_grande"] + clampf(_ardiendo.size() - 6.0, -5.0, 4.0) + atenuacion()
+	_fuego_bucle.position = _pantalla(cerca - oyente)
+
+func _mojado(world: Node, main: Node, pos: Vector2) -> bool:
+	var sky: Variant = world.get("sky")
+	if sky != null and sky.state(pos.x, pos.y) in ["lluvia", "tormenta"]:
+		return true
+	for p in main.players.get_children():
+		if Vector2(p.dx, p.dz).distance_to(pos) <= 3.5:
+			return true
+	return false
+
+## dB que se le quitan al clima para que los avisos de enemigos se oigan.
+func atenuacion() -> float:
+	if reloj < _aviso_hasta:
+		return -9.0
+	return -4.0 if reloj < _combate_hasta else 0.0
+
 # ------------------------------------------------------------------ ambiente, bucles y música
 ## La partida aún no tiene ciclo de día y noche: si el mundo llega a tener `hora` (0-24), se usa.
 func es_noche(world: Node) -> bool:
@@ -634,13 +822,18 @@ func _entorno(world: Node, lp: Node) -> void:
 	var wg: WorldGen = world.wg
 	var base := ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), es_noche(world))
 	var agua := agua_cerca(wg, lp.px, lp.pz)
-	_capa("base", base, 0.0)
+	var t := _tiempo(world, lp)
+	var estado: String = t["estado"]
 	_capa("agua", "" if agua[0] == base else agua[0], agua[1])
-	# de noche, grillos en prado y bosque, y algún búho alrededor
+	if t["estacion"] >= 0:
+		base = ambiente_estacion(base, Weather.season_name(t["estacion"]))
+	var apaga: float = APAGA_AMBIENTE.get(estado, 0.0)
+	_capa("base", base, apaga - (6.0 if bajo_techo else 0.0))
+	# de noche, grillos en prado y bosque (primavera y verano), y algún búho alrededor
 	var noche := es_noche(world)
 	var monte := noche and ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), true) == "ambiente_noche"
-	_capa("bichos", "grillos" if monte else "", 0.0)
-	if monte:
+	_capa("bichos", "grillos" if monte and t["estacion"] < 2 else "", apaga)
+	if monte and not estado in ["tormenta", "ventisca"]:
 		_buho_t -= 0.5
 		if _buho_t <= 0.0:
 			_buho_t = randf_range(30.0, 75.0)
@@ -747,8 +940,17 @@ func _musica_paso(delta: float, activa: bool) -> void:
 			"noche":
 				empezar_musica("musica_noche")
 			_:
-				empezar_musica(["musica_exploracion_dia", "musica_exploracion_tarde"][_turno % 2])
+				var lista := lista_de_dia(_main.world)
+				empezar_musica(lista[_turno % lista.size()])
 		_turno += 1
+
+## De día, la pieza de la estación se turna con las dos de exploración.
+func lista_de_dia(world: Node) -> Array:
+	var sky: Variant = world.get("sky")
+	if sky == null:
+		return ["musica_exploracion_dia", "musica_exploracion_tarde"]
+	var propia: String = "musica_" + Weather.season_name(sky.season())
+	return [propia, "musica_exploracion_dia", propia, "musica_exploracion_tarde"]
 
 func empezar_musica(id: String) -> void:
 	var s := stream(id)
@@ -767,7 +969,7 @@ func _process(delta: float) -> void:
 	for s in _pendientes.duplicate():
 		if reloj >= s[0]:
 			_pendientes.erase(s)
-			play(s[1], s[2])
+			play(s[1], s[2], s[3] if s.size() > 3 else 0.0)
 	var activa := is_instance_valid(_main) and reloj - _visto < 0.5 and hay_oyente
 	_musica_paso(delta, activa)
 	for c in _capas.values():
@@ -776,7 +978,12 @@ func _process(delta: float) -> void:
 			if p.stream == null:
 				continue
 			var meta: float = c.get("vol", -60.0) if activa and i == c["i"] else -60.0
-			p.volume_db = move_toward(p.volume_db, meta, delta * 18.0)
+			var rapido := 18.0
+			if meta > -60.0 and c["nombre"] in CAPAS_TAPADAS:
+				meta += atenuacion()
+				if reloj < _aviso_hasta:
+					rapido = 60.0    # el aviso dura poco: apartarse ya
+			p.volume_db = move_toward(p.volume_db, meta, delta * rapido)
 			if p.volume_db <= -59.0 and meta <= -59.0:
 				p.stop()
 				p.stream = null
@@ -786,6 +993,9 @@ func _process(delta: float) -> void:
 		for id in _bucles:
 			_bucles[id].queue_free()
 		_bucles.clear()
+		_parar_fuego()
+		_ardiendo.clear()
+		_fuego_sucio = true
 		_trabajo.stop()
 		_trabajo.stream = null
 		if not is_instance_valid(_main):

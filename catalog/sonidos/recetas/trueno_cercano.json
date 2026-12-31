@@ -1,0 +1,159 @@
+{
+ "id": "trueno_cercano",
+ "categoria": "clima",
+ "descripcion": "Trueno cercano: chasquido y retumbo que rueda",
+ "duracion": [
+  3.6,
+  4.2
+ ],
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -5,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": [
+    500,
+    800
+   ],
+   "freq_grano": [
+    600,
+    5000
+   ],
+   "dur_grano_ms": [
+    2,
+    12
+   ],
+   "q": 1.2,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      0.12,
+      0.7
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -6,
+   "env": {
+    "a": 0.004,
+    "caida": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 6000,
+      "a": 500,
+      "t": 0.5
+     },
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": 0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.5,
+      0.6
+     ],
+     [
+      [
+       0.9,
+       1.3
+      ],
+      0.8
+     ],
+     [
+      3.5,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 900,
+      "a": 110,
+      "t": 3.0
+     },
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": [
+      4,
+      7
+     ],
+     "prof": 0.55,
+     "azar": true
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -4,
+   "env": {
+    "a": 0.05,
+    "caida": 3.2
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 90,
+     "q": 0.707
+    }
+   ],
+   "pan": 0.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.7,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

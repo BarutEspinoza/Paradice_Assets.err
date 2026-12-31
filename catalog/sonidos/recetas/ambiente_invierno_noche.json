@@ -1,0 +1,137 @@
+{
+ "id": "ambiente_invierno_noche",
+ "categoria": "ambiente",
+ "descripcion": "Invierno de noche: casi silencio, viento helado y ramas que crujen (bucle)",
+ "duracion": 24,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -19,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -6,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 300,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.19,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": -0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -8,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 390.0,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.07,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.12,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": 0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -15,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 950,
+     "q": 6,
+     "lfo": {
+      "hz": 0.07,
+      "octavas": 0.4,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.11,
+     "prof": 0.85,
+     "azar": true
+    }
+   ],
+   "pan": -0.25
+  },
+  {
+   "tipo": "granos",
+   "densidad": 0.25,
+   "freq_grano": [
+    220,
+    600
+   ],
+   "dur_grano_ms": [
+    20,
+    50
+   ],
+   "q": 10.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "pan": 0.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  }
+ ]
+}

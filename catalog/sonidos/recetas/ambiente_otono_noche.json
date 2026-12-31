@@ -1,0 +1,154 @@
+{
+ "id": "ambiente_otono_noche",
+ "categoria": "ambiente",
+ "descripcion": "Otoño de noche: viento entre ramas y alguna hoja (bucle)",
+ "duracion": 24,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -17,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 480,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.19,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": -0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -5,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 624.0,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.07,
+      "octavas": 0.8,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.12,
+     "prof": 0.3,
+     "azar": true
+    }
+   ],
+   "pan": 0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -14,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 5,
+     "lfo": {
+      "hz": 0.09,
+      "octavas": 0.5,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.16,
+     "prof": 0.8,
+     "azar": true
+    }
+   ],
+   "pan": 0.25
+  },
+  {
+   "tipo": "granos",
+   "densidad": 6,
+   "freq_grano": [
+    1200,
+    3800
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 1.5,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -16,
+   "pan": -0.3
+  },
+  {
+   "tipo": "granos",
+   "densidad": 0.4,
+   "freq_grano": [
+    180,
+    420
+   ],
+   "dur_grano_ms": [
+    25,
+    60
+   ],
+   "q": 9.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -14,
+   "pan": 0.35
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  }
+ ]
+}

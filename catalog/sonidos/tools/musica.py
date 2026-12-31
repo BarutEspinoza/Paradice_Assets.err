@@ -64,12 +64,6 @@ def pieza(nombre, desc, semilla, compas, acordes, escala, voz, sala):
 
 C, Am, F, G = ["C3", "E4", "G4", "C5"], ["A2", "C4", "E4", "A4"], ["F2", "A3", "C4", "F4"], ["G2", "B3", "D4", "G4"]
 Em, Dm = ["E3", "G4", "B4", "E5"], ["D3", "F4", "A4", "D5"]
-pieza("musica_exploracion_dia", "Exploración de día: arpa serena en do mayor", 11, 6.0,
-      [C, Am, F, C, F, G, Am, F, C, G, F, C], ["G4", "A4", "C5", "D5", "E5", "G5", "A5"], "cuerda", 0.6)
-pieza("musica_exploracion_tarde", "Exploración de tarde: cuerdas y campanillas, algo más pensativa", 29, 6.4,
-      [Am, F, C, G, Am, Em, F, C, Dm, G, Am], ["E4", "G4", "A4", "C5", "D5", "E5", "G5"], "campana", 0.7)
-pieza("musica_noche", "Noche: notas muy espaciadas, casi una nana", 5, 8.0,
-      [Am, Em, F, C, Dm, Am, F, G, Am], ["A4", "C5", "D5", "E5", "G5"], "campana", 0.8)
 
 
 # ---- Etapa 1: noche tensa y combate (con tambores suaves).
@@ -137,5 +131,12 @@ def combate():
     guardar("musica_combate", "Combate: tambores de madera, bajo vivo y arpa corta", round(0.1 + len(acordes) * compas + 1.2, 1), capas, 0.45)
 
 
-noche_tensa()
-combate()
+if __name__ == "__main__":
+    pieza("musica_exploracion_dia", "Exploración de día: arpa serena en do mayor", 11, 6.0,
+          [C, Am, F, C, F, G, Am, F, C, G, F, C], ["G4", "A4", "C5", "D5", "E5", "G5", "A5"], "cuerda", 0.6)
+    pieza("musica_exploracion_tarde", "Exploración de tarde: cuerdas y campanillas, algo más pensativa", 29, 6.4,
+          [Am, F, C, G, Am, Em, F, C, Dm, G, Am], ["E4", "G4", "A4", "C5", "D5", "E5", "G5"], "campana", 0.7)
+    pieza("musica_noche", "Noche: notas muy espaciadas, casi una nana", 5, 8.0,
+          [Am, Em, F, C, Dm, Am, F, G, Am], ["A4", "C5", "D5", "E5", "G5"], "campana", 0.8)
+    noche_tensa()
+    combate()

@@ -1,0 +1,188 @@
+{
+ "id": "ventisca",
+ "categoria": "ambiente",
+ "descripcion": "Ventisca: viento blanco, silbido y nieve que azota (bucle)",
+ "duracion": 20,
+ "variantes": 1,
+ "canales": 2,
+ "pico_db": -10,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": 0,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 760,
+     "q": 2.4,
+     "lfo": {
+      "hz": 0.13,
+      "octavas": 0.7,
+      "azar": true
+     }
+    }
+   ],
+   "pan": -0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -3,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1140.0,
+     "q": 2.4,
+     "lfo": {
+      "hz": 0.19,
+      "octavas": 0.7,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.23,
+     "prof": 0.5,
+     "azar": true
+    }
+   ],
+   "pan": 0.4
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -1,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 240,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.6,
+      "azar": true
+     }
+    }
+   ],
+   "pan": 0.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -9,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1976.0,
+     "q": 9,
+     "lfo": {
+      "hz": 0.17,
+      "octavas": 0.5,
+      "azar": true
+     }
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.31,
+     "prof": 0.85,
+     "azar": true
+    }
+   ],
+   "pan": 0.2
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -10,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 1800,
+     "q": 0.707
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 6000,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.6,
+     "prof": 0.6,
+     "azar": true
+    }
+   ],
+   "pan": -0.2
+  },
+  {
+   "tipo": "granos",
+   "densidad": 160,
+   "freq_grano": [
+    2000,
+    6000
+   ],
+   "dur_grano_ms": [
+    1,
+    5
+   ],
+   "q": 1.5,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "pan": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}
