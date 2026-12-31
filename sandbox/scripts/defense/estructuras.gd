@@ -69,7 +69,7 @@ func target_key(tile_key: Variant) -> Variant:
 				break
 			k.y -= 1
 			blk = under
-	if max_hp(blk) <= 0.0 or world.villages.protects(k):
+	if max_hp(blk) <= 0.0 or world.villages.protects(k) or world.project.protects(k):
 		return null
 	return k
 

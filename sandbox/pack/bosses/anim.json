@@ -1,0 +1,218 @@
+{
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "jefes": {
+  "bosque": {
+   "hoja": "bosque.png",
+   "cuadro": [
+    122,
+    103
+   ],
+   "ancla": [
+    61,
+    78
+   ],
+   "anims": {
+    "reposo": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "aviso": {
+     "row": 8,
+     "frames": 3,
+     "fps": 6
+    },
+    "golpe": {
+     "row": 16,
+     "frames": 2,
+     "fps": 6
+    },
+    "caida": {
+     "row": 24,
+     "frames": 4,
+     "fps": 6
+    },
+    "calma": {
+     "row": 32,
+     "frames": 4,
+     "fps": 6
+    }
+   }
+  },
+  "montana": {
+   "hoja": "montana.png",
+   "cuadro": [
+    128,
+    144
+   ],
+   "ancla": [
+    64,
+    88
+   ],
+   "anims": {
+    "reposo": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "aviso": {
+     "row": 8,
+     "frames": 3,
+     "fps": 6
+    },
+    "golpe": {
+     "row": 16,
+     "frames": 2,
+     "fps": 6
+    },
+    "caida": {
+     "row": 24,
+     "frames": 4,
+     "fps": 6
+    }
+   }
+  },
+  "cuevas": {
+   "hoja": "cuevas.png",
+   "cuadro": [
+    104,
+    91
+   ],
+   "ancla": [
+    52,
+    61
+   ],
+   "anims": {
+    "reposo": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "aviso": {
+     "row": 8,
+     "frames": 3,
+     "fps": 6
+    },
+    "golpe": {
+     "row": 16,
+     "frames": 2,
+     "fps": 6
+    },
+    "caida": {
+     "row": 24,
+     "frames": 4,
+     "fps": 6
+    }
+   }
+  },
+  "nieve": {
+   "hoja": "nieve.png",
+   "cuadro": [
+    120,
+    92
+   ],
+   "ancla": [
+    60,
+    70
+   ],
+   "anims": {
+    "reposo": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "aviso": {
+     "row": 8,
+     "frames": 3,
+     "fps": 6
+    },
+    "golpe": {
+     "row": 16,
+     "frames": 2,
+     "fps": 6
+    },
+    "caida": {
+     "row": 24,
+     "frames": 4,
+     "fps": 6
+    }
+   }
+  },
+  "pantano": {
+   "hoja": "pantano.png",
+   "cuadro": [
+    98,
+    102
+   ],
+   "ancla": [
+    49,
+    58
+   ],
+   "anims": {
+    "reposo": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "aviso": {
+     "row": 8,
+     "frames": 3,
+     "fps": 6
+    },
+    "golpe": {
+     "row": 16,
+     "frames": 2,
+     "fps": 6
+    },
+    "caida": {
+     "row": 24,
+     "frames": 4,
+     "fps": 6
+    }
+   }
+  },
+  "mar": {
+   "hoja": "mar.png",
+   "cuadro": [
+    110,
+    118
+   ],
+   "ancla": [
+    55,
+    86
+   ],
+   "anims": {
+    "reposo": {
+     "row": 0,
+     "frames": 4,
+     "fps": 6
+    },
+    "aviso": {
+     "row": 8,
+     "frames": 3,
+     "fps": 6
+    },
+    "golpe": {
+     "row": 16,
+     "frames": 2,
+     "fps": 6
+    },
+    "caida": {
+     "row": 24,
+     "frames": 4,
+     "fps": 6
+    }
+   }
+  }
+ }
+}

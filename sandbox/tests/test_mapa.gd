@@ -104,6 +104,8 @@ func solo() -> void:
 	var m := make_main("Solo")
 	await frames(1)
 	m.start_solo(4321, 62500.0, "Ana", Color.RED)
+	for id in m.world.bosses.list():       # sin marcas automáticas de guaridas: aquí se cuentan las del jugador
+		m.world.bosses.state_of(id)["defeated"] = true
 	var w: World = m.world
 	var p: Player = m.local_player
 	var mapa: Mapa = w.mapa
@@ -219,6 +221,8 @@ func multi() -> void:
 	var srv := make_main("Srv")
 	await frames(1)
 	check(srv.host_game(PORT, 99, 62500.0, "Host", Color.RED) == OK, "anfitrión en el puerto %d" % PORT)
+	for id in srv.world.bosses.list():
+		srv.world.bosses.state_of(id)["defeated"] = true
 	# lo que el mundo ya guardaba del invitado
 	var saved := Mapa.empty()
 	Mapa.discover(saved, Vector3i(0, 40, 40))

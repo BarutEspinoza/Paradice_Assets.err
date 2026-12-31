@@ -142,7 +142,7 @@ func near(pos: Vector2, r: float) -> bool:
 	for id in list:
 		if not list[id].state in ["dead", "down", "surrender"] and list[id].combat_pos().distance_to(pos) < r:
 			return true
-	return false
+	return world.bosses.near(pos, r)
 
 # ------------------------------------------------------------------ aparecer y desaparecer
 ## Crea un enemigo sin comprobar las reglas de aparición (ver can_spawn_at).

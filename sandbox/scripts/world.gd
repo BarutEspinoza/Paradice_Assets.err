@@ -9,6 +9,7 @@ const NEW_RADIUS_V3 := 250000.0
 const Estilo := preload("res://scripts/weather/estilo.gd")
 const Travel := preload("res://scripts/travel/travel.gd")
 const Aves := preload("res://scripts/enemies/aves.gd")
+const Jefes := preload("res://scripts/goals/jefes/jefes.gd")
 const LOAD_R := 3
 const UNLOAD_R := 5
 const ANIM_R := 2
@@ -120,7 +121,10 @@ var boats: Boats                 # barcos; montura, buceo y pesca (autoridad del
 var mounts: Mounts
 var diving: Diving
 var fishing: Fishing
+var bosses: Jefes                 # jefes de región (autoridad del servidor; scripts/goals/jefes/)
 var air: Aire                     # globos y viento (autoridad del servidor; scripts/air/)
+var project: Proyecto             # el Gran Faro (autoridad del servidor; scripts/goals/)
+var achievements: Logros          # logros de cada jugador (autoridad del servidor)
 var sky: Climate                  # estación y tiempo
 var temp: Temperatura             # frío y calor del jugador local
 var fire: Fuego                   # rayos y fuego (autoridad del servidor)
@@ -282,10 +286,22 @@ func _ready() -> void:
 		e[0].name = e[1]
 		e[0].world = self
 		add_child(e[0])
+	bosses = Jefes.new()
+	bosses.name = "Bosses"
+	bosses.world = self
+	add_child(bosses)
 	air = Aire.new()
 	air.name = "Air"
 	air.world = self
 	add_child(air)
+	project = Proyecto.new()
+	project.name = "Project"
+	project.world = self
+	add_child(project)
+	achievements = Logros.new()
+	achievements.name = "Achievements"
+	achievements.world = self
+	add_child(achievements)
 	sky = Climate.new()
 	sky.name = "Sky"
 	sky.world = self
@@ -351,6 +367,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 func _clear() -> void:
 	building.clear()
 	ruins.clear()
+	bosses.clear()
 	villages.clear()
 	factions.clear()
 	caravans.clear()
@@ -358,6 +375,8 @@ func _clear() -> void:
 	alarm.clear()
 	boats.clear()
 	air.clear()
+	project.clear()
+	achievements.clear()
 	voyage.clear()
 	mounts.clear()
 	diving.clear()
@@ -456,11 +475,14 @@ func load_state(data: Dictionary) -> void:
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
 	ruins.load_state(data)
+	bosses.load_state(data.get("bosses", {}))
 	villages.load_state(data)
 	caravans.load_state(data.get("caravans", {}))
 	mining.load_state(data)
 	boats.load_state(data)
 	air.load_state(data.get("air", {}))
+	project.load_state(data.get("project", {}))
+	achievements.load_state(data.get("achievements", {}))
 	voyage.load_state(data.get("travel", {}))
 	mounts.load_state(data)
 	rest.load_state(data)
@@ -485,7 +507,8 @@ func save_dict() -> Dictionary:
 		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data(),
 		"boats": boats.save_data(), "air": air.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data(),
 		"caravans": caravans.save_data(), "factions": factions.save_data(),
-		"travel": voyage.save_data()}
+		"travel": voyage.save_data(), "bosses": bosses.save_data(),
+		"project": project.save_data(), "achievements": achievements.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -642,7 +665,7 @@ func _tick_drops() -> void:
 	for id in drops.keys():
 		var d: Dictionary = drops[id]
 		var age := game_time - float(d["t"])
-		if age >= DROP_TTL:
+		if age >= DROP_TTL and not String(d.get("item", "")).begins_with("pieza_"):     # las piezas del faro no se pierden
 			_bc("cl_drop_del", [id, 0])
 			continue
 		if age < DROP_DELAY or game_time < float(d.get("w", 0.0)) or players_root == null:
@@ -1163,6 +1186,7 @@ func sim_step(delta: float) -> void:
 	eco.tick(delta)
 	combat.tick(delta)
 	enemies.tick(delta)
+	bosses.tick(delta)
 	_tick_travels()
 	animals.tick(delta)
 	npcs.tick(delta)
@@ -1464,7 +1488,10 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	alarm.join(id)
 	boats.join(id)
 	air.join(id)
+	project.join(id)
+	achievements.join(id)
 	voyage.join(id)
+	bosses.join(id)
 	mounts.join(id)
 	diving.join(id)
 	join_done.emit(id)

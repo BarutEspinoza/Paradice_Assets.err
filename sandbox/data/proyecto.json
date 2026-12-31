@@ -1,0 +1,79 @@
+{
+ "_nota": "El Gran Faro (etapa 9, carril 9-B). Cantidades de partida (supuesto): se ajustan sin tocar código. 'reinos' dice qué material representa a cada reino.",
+ "alcance_m": 7,
+ "apoyo_actitud": 40,
+ "gente": {
+  "radio_m": 120,
+  "unidades_s": 1.0,
+  "constructor_mult": 2.0
+ },
+ "reinos": {
+  "estaño": "lingote_estano",
+  "especias": "guiso",
+  "seda": "tela",
+  "madera ligera": "tablones",
+  "sal": "sal",
+  "ámbar": "resina",
+  "mármol": "piedra_cortada",
+  "añil": "lana"
+ },
+ "fases": [
+  {
+   "id": "cimientos",
+   "nombre": "Cimientos",
+   "materiales": {
+    "piedra_cortada": 120,
+    "argamasa": 40,
+    "tronco": 80
+   },
+   "trabajo": 600,
+   "apoyos": 0
+  },
+  {
+   "id": "fuste",
+   "nombre": "Fuste",
+   "materiales": {
+    "piedra_cortada": 160,
+    "ladrillo": 80,
+    "lingote_hierro": 30,
+    "lingote_acero": 20
+   },
+   "trabajo": 900,
+   "apoyos": 0
+  },
+  {
+   "id": "reinos",
+   "nombre": "Salón de los reinos",
+   "materiales": {
+    "lingote_estano": 20,
+    "guiso": 10,
+    "tela": 30,
+    "tablones": 80,
+    "sal": 30,
+    "resina": 20,
+    "piedra_cortada": 60,
+    "lana": 20
+   },
+   "trabajo": 900,
+   "apoyos": 1
+  },
+  {
+   "id": "linterna",
+   "nombre": "Linterna y mástil",
+   "materiales": {
+    "pieza_bosque": 1,
+    "pieza_montana": 1,
+    "pieza_cuevas": 1,
+    "pieza_nieve": 1,
+    "pieza_pantano": 1,
+    "pieza_mar": 1,
+    "lente_faro": 1,
+    "engranaje_faro": 1,
+    "vidrio": 40,
+    "aceite_pescado": 10
+   },
+   "trabajo": 900,
+   "apoyos": 2
+  }
+ ]
+}

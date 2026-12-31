@@ -15,6 +15,8 @@ static func built(w: World) -> Array:
 		for t in w.diffs[cc]["bld"]:
 			if w.diffs[cc]["bld"][t]["type"] == TYPE:
 				res.append(Vector2(t.x + 0.5, t.y + 0.5) + DOCK)
+	if w.project.lit():      # la cima del Gran Faro
+		res.append(w.project.center() + DOCK)
 	return res
 
 ## Amarre del pueblo cercano, o null.

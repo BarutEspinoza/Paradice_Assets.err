@@ -356,6 +356,8 @@ func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
 		return SITE_WHY
 	if not world.get_bld(t).is_empty():
 		return "Casilla ocupada"
+	if world.project.occupies(t):
+		return "Aquí está el Gran Faro"
 	var data := block_data(piece, "madera", rot)
 	var cells: Array = [k]
 	for i in range(1, height_of(data)):
@@ -465,6 +467,9 @@ func srv_remove(k: Vector3i) -> void:
 		return
 	if world.villages.protects(k):
 		world._to(id, "cl_msg", ["Es del pueblo: no se desmonta."])
+		return
+	if world.project.protects(k):
+		world._to(id, "cl_msg", ["Sostiene el Gran Faro: no se desmonta."])
 		return
 	if b.has("top"):
 		k.y -= int(b["top"])

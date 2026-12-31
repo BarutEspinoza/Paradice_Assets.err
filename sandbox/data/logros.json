@@ -1,0 +1,299 @@
+{
+ "_nota": "Logros por jugador (etapa 9, carril 9-C). 'stat' lo calcula scripts/goals/logros.gd; se consigue al llegar a 'n'.",
+ "logros": [
+  {
+   "id": "primera_noche",
+   "nombre": "Primera noche",
+   "desc": "Pasa tu primera noche.",
+   "stat": "noches",
+   "n": 1
+  },
+  {
+   "id": "semana",
+   "nombre": "Una semana",
+   "desc": "Cumple siete días.",
+   "stat": "noches",
+   "n": 7
+  },
+  {
+   "id": "primer_ano",
+   "nombre": "Primer año",
+   "desc": "Cumple un año entero.",
+   "stat": "anos",
+   "n": 1
+  },
+  {
+   "id": "herramientas",
+   "nombre": "Manos a la obra",
+   "desc": "Ten un hacha de madera.",
+   "stat": "sabe:hacha_madera",
+   "n": 1
+  },
+  {
+   "id": "mesa",
+   "nombre": "Carpintería",
+   "desc": "Ten una mesa de trabajo.",
+   "stat": "sabe:mesa_trabajo",
+   "n": 1
+  },
+  {
+   "id": "hogar",
+   "nombre": "Hogar",
+   "desc": "Cierra tu primera casa.",
+   "stat": "sabe:_hogar",
+   "n": 1
+  },
+  {
+   "id": "horno",
+   "nombre": "Fuego de verdad",
+   "desc": "Ten un horno.",
+   "stat": "sabe:horno",
+   "n": 1
+  },
+  {
+   "id": "bronce",
+   "nombre": "Edad del bronce",
+   "desc": "Consigue bronce.",
+   "stat": "sabe:lingote_bronce",
+   "n": 1
+  },
+  {
+   "id": "hierro",
+   "nombre": "Edad del hierro",
+   "desc": "Consigue un lingote de hierro.",
+   "stat": "sabe:lingote_hierro",
+   "n": 1
+  },
+  {
+   "id": "acero",
+   "nombre": "Acero",
+   "desc": "Consigue un lingote de acero.",
+   "stat": "sabe:lingote_acero",
+   "n": 1
+  },
+  {
+   "id": "tope",
+   "nombre": "El tope",
+   "desc": "Funde mitrilo, oricalco o adamantio.",
+   "stat": "sabe:lingote_mitrilo|lingote_oricalco|lingote_adamantio",
+   "n": 1
+  },
+  {
+   "id": "mochila",
+   "nombre": "Viajero cargado",
+   "desc": "Ten la mochila de viajero.",
+   "stat": "sabe:mochila_viajero",
+   "n": 1
+  },
+  {
+   "id": "panadero",
+   "nombre": "Pan propio",
+   "desc": "Ten pan.",
+   "stat": "sabe:pan",
+   "n": 1
+  },
+  {
+   "id": "apicultor",
+   "nombre": "Dulce",
+   "desc": "Ten miel.",
+   "stat": "sabe:miel",
+   "n": 1
+  },
+  {
+   "id": "pescador",
+   "nombre": "Primer pez",
+   "desc": "Pesca algo.",
+   "stat": "pescados",
+   "n": 1
+  },
+  {
+   "id": "todos_peces",
+   "nombre": "Todos los peces",
+   "desc": "Pesca todas las especies.",
+   "stat": "especies",
+   "n": 14
+  },
+  {
+   "id": "granjero",
+   "nombre": "Granja",
+   "desc": "Ten cinco animales mansos en el mundo.",
+   "stat": "mansos",
+   "n": 5
+  },
+  {
+   "id": "primer_vecino",
+   "nombre": "Compañía",
+   "desc": "Contrata a alguien.",
+   "stat": "gente",
+   "n": 2
+  },
+  {
+   "id": "pueblo_12",
+   "nombre": "Pueblo de 12",
+   "desc": "Sé doce en tu gente, contándote.",
+   "stat": "gente",
+   "n": 12
+  },
+  {
+   "id": "milicia",
+   "nombre": "En armas",
+   "desc": "Ten cinco milicianos.",
+   "stat": "milicia",
+   "n": 5
+  },
+  {
+   "id": "asalto_limpio",
+   "nombre": "Sin bajas",
+   "desc": "Aguanta un asalto sin que caiga nadie.",
+   "stat": "asalto_limpio",
+   "n": 1
+  },
+  {
+   "id": "campanario",
+   "nombre": "Vigía",
+   "desc": "Ten un campanario.",
+   "stat": "sabe:campanario",
+   "n": 1
+  },
+  {
+   "id": "aliado",
+   "nombre": "Aliado",
+   "desc": "Hazte aliado de un pueblo.",
+   "stat": "aliado",
+   "n": 1
+  },
+  {
+   "id": "encargo",
+   "nombre": "De palabra",
+   "desc": "Cumple un encargo.",
+   "stat": "encargos",
+   "n": 1
+  },
+  {
+   "id": "rico",
+   "nombre": "Bolsa llena",
+   "desc": "Lleva 500 monedas.",
+   "stat": "monedas",
+   "n": 500
+  },
+  {
+   "id": "paz",
+   "nombre": "Paz con los rivales",
+   "desc": "Lleva bien a las tres facciones a la vez.",
+   "stat": "paz",
+   "n": 1
+  },
+  {
+   "id": "ciudad",
+   "nombre": "Ciudad",
+   "desc": "Que tu asentamiento sea ciudad.",
+   "stat": "rango",
+   "n": 3
+  },
+  {
+   "id": "cartografo",
+   "nombre": "Cartógrafo",
+   "desc": "Descubre 1000 celdas del mapa.",
+   "stat": "mapa",
+   "n": 1000
+  },
+  {
+   "id": "lejos",
+   "nombre": "Muy lejos",
+   "desc": "Aléjate 5 km del punto de partida.",
+   "stat": "lejos",
+   "n": 5000
+  },
+  {
+   "id": "ruina",
+   "nombre": "Buscador",
+   "desc": "Abre el cofre de una ruina.",
+   "stat": "ruinas",
+   "n": 1
+  },
+  {
+   "id": "jinete",
+   "nombre": "Jinete",
+   "desc": "Monta a caballo.",
+   "stat": "monta",
+   "n": 1
+  },
+  {
+   "id": "marinero",
+   "nombre": "Marinero",
+   "desc": "Sube a un barco.",
+   "stat": "barco",
+   "n": 1
+  },
+  {
+   "id": "vuelo",
+   "nombre": "En el aire",
+   "desc": "Despega en globo o dirigible.",
+   "stat": "vuela",
+   "n": 1
+  },
+  {
+   "id": "dirigible",
+   "nombre": "Capitán",
+   "desc": "Ten un dirigible.",
+   "stat": "sabe:dirigible_pequeno|dirigible_mediano|dirigible_grande",
+   "n": 1
+  },
+  {
+   "id": "buzo",
+   "nombre": "Fondo del mar",
+   "desc": "Bucea a lo más hondo.",
+   "stat": "hondo",
+   "n": 3
+  },
+  {
+   "id": "subsuelo",
+   "nombre": "Bajo tierra",
+   "desc": "Baja al Subsuelo.",
+   "stat": "plano",
+   "n": 1
+  },
+  {
+   "id": "corazon",
+   "nombre": "El Corazón",
+   "desc": "Llega al Corazón del mundo.",
+   "stat": "plano",
+   "n": 4
+  },
+  {
+   "id": "jefe",
+   "nombre": "Cazador de leyendas",
+   "desc": "Vence a un gran jefe.",
+   "stat": "jefes",
+   "n": 1
+  },
+  {
+   "id": "todos_jefes",
+   "nombre": "Los seis",
+   "desc": "Vence a los seis grandes jefes.",
+   "stat": "jefes",
+   "n": 6
+  },
+  {
+   "id": "faro_piedra",
+   "nombre": "Primera piedra",
+   "desc": "Que se empiece el Gran Faro.",
+   "stat": "faro_empezado",
+   "n": 1
+  },
+  {
+   "id": "faro_mano",
+   "nombre": "Arrimar el hombro",
+   "desc": "Lleva materiales al Gran Faro.",
+   "stat": "faro_aporte",
+   "n": 1
+  },
+  {
+   "id": "faro_luz",
+   "nombre": "La luz",
+   "desc": "Que se encienda el Gran Faro.",
+   "stat": "faro_encendido",
+   "n": 1
+  }
+ ]
+}

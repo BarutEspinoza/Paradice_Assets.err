@@ -4,7 +4,7 @@ extends RefCounted
 ## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con una copia de respaldo,
 ## formato versionado (con migración) y exportar/importar a un archivo .paradice (un zip).
 
-const VERSION := 11
+const VERSION := 12
 const FILE := "mundo.dat"
 const BAK := "mundo.bak"
 const TMP := "mundo.tmp"
@@ -153,6 +153,11 @@ static func migrate(raw: Variant) -> Dictionary:
 			if not d.has(k):
 				d[k] = {}
 		v = 11
+	if v == 11:
+		for k in ["bosses", "project", "achievements"]:
+			if not d.has(k):
+				d[k] = {}
+		v = 12
 	if v != VERSION:
 		return {}
 	d["version"] = VERSION

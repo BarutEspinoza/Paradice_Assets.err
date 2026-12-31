@@ -132,3 +132,4 @@
 8. Faltan: Gran Faro (amarre), combate cuerpo a cuerpo con piratas.
 9. Sin probar en juego: corte del viaje por un dirigible enemigo, botín de la expedición aérea y mando físico.
 10. Nadie ha volado, mirado en movimiento ni escuchado nada de esto.
+- 2026-12-31 · ORCHESTRATOR_32, etapa 9 · jefes (~328 mil) y Gran Faro con logros (~284 mil), Sonnet, unidos; guardado versión 12; 59 de 60 pruebas en verde en la tanda y `test_mapa` ajustada (las guaridas se marcan solas) y repetida aparte 2 veces · falta audio

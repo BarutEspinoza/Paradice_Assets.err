@@ -28,6 +28,12 @@
   }
  },
  "objetos": {
+  "pieza_bosque": {"nombre": "Corazón de savia", "color": "6fd25a", "forma": "gota", "pila": 1},
+  "pieza_montana": {"nombre": "Núcleo de piedra", "color": "8fa0b0", "forma": "mineral", "pila": 1},
+  "pieza_cuevas": {"nombre": "Seda madre", "color": "e8e4f4", "forma": "monton", "pila": 1},
+  "pieza_nieve": {"nombre": "Colmillo blanco", "color": "eef8ff", "forma": "mineral", "pila": 1},
+  "pieza_pantano": {"nombre": "Ojo del fangal", "color": "c9a020", "forma": "gota", "pila": 1},
+  "pieza_mar": {"nombre": "Farol abisal", "color": "4af0e0", "forma": "gota", "pila": 1},
   "globo_pequeno": {"nombre": "Globo pequeño", "color": "c8482e", "forma": "monton", "pila": 1},
   "globo_mediano": {"nombre": "Globo mediano", "color": "2e6ea8", "forma": "monton", "pila": 1},
   "globo_grande": {"nombre": "Globo grande", "color": "5a8a3a", "forma": "monton", "pila": 1},

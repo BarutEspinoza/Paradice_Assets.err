@@ -19,6 +19,8 @@ var trade: TradeScreen
 var npc_panel: NpcScreen
 var militia_panel: MilitiaScreen
 var faction_panel: FactionScreen
+var project_panel: ProjectScreen
+var credits_panel: CreditsScreen
 var debug_panel: PanelContainer
 var hotbar: Control
 var job_box: PanelContainer
@@ -47,6 +49,8 @@ func setup(p_main: Node) -> void:
 	npc_panel = NpcScreen.new()
 	militia_panel = MilitiaScreen.new()
 	faction_panel = FactionScreen.new()
+	project_panel = ProjectScreen.new()
+	credits_panel = CreditsScreen.new()
 	for p in panels():
 		add_child(p)
 		p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -54,9 +58,10 @@ func setup(p_main: Node) -> void:
 	main.hud.craft_panel = craft
 	_build_debug()
 	world.eco.milestone.connect(_on_milestone)
+	world.project.party.connect(open_credits)
 
 func panels() -> Array:
-	return [inv_panel, chest_panel, bld_panel, craft, trade, npc_panel, militia_panel, faction_panel]
+	return [inv_panel, chest_panel, bld_panel, craft, trade, npc_panel, militia_panel, faction_panel, project_panel, credits_panel]
 
 ## Panel de partida abierto, o null.
 func active_panel() -> GamePanel:
@@ -158,6 +163,21 @@ func open_faction(id: String) -> void:
 	close_all()
 	faction_panel.faction = id
 	faction_panel.open_panel()
+
+## El Gran Faro, si el jugador está junto a él (o junto a una torre de piedra donde fundarlo).
+func open_project() -> bool:
+	var lp: Player = main.local_player
+	if lp == null or world.project.spot(Vector2(lp.px, lp.pz)) == null:
+		return false
+	close_all()
+	project_panel.open_panel()
+	return true
+
+func open_credits() -> void:
+	if main.local_player == null:
+		return
+	close_all()
+	credits_panel.open_panel()
 
 func open_chest(t: Vector2i) -> void:
 	close_all()

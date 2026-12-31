@@ -1,0 +1,58 @@
+{
+ "_nota": "Jefes de la etapa 9 (scripts/goals/jefes/). Vida para un jugador; cada jugador más suma `vida_por_jugador`. Todo ajustable.",
+ "ajustes": {"senal_m": 4000, "ver_m": 90, "despierta_m": 11, "arena_m": 18, "reinicio_s": 25, "vida_por_jugador": 0.7,
+  "cambio_fase_s": 2.0, "correa_m": 4, "red_hz": 10, "muerte_s": 2.5, "brote_m": 2.2, "brote_anillo_m": 6,
+  "arpon_m": 8, "arpon_cada_s": 0.7, "arpon_mano_m": 7},
+ "jefes": {
+  "bosque": {"nombre": "Espíritu del bosque", "pieza": "pieza_bosque", "guarida": "bosque", "vida": 480, "radio": 1.1,
+   "velocidad": 0.8, "brotes": 6,
+   "pista": "Se calma si replantas los brotes marcados (semillas de árbol).",
+   "ataques": {
+    "raices": {"forma": "circulo", "en": "jugador", "radio": 1.7, "aviso_s": 1.4, "dano": 14, "texto": "Las raíces tiemblan"},
+    "rama": {"forma": "linea", "en": "jefe", "largo": 9, "ancho": 1.8, "aviso_s": 1.3, "dano": 18, "texto": "Alza los brazos"},
+    "bosque_vivo": {"forma": "circulo", "en": "lluvia", "n": 6, "radio": 1.5, "aviso_s": 1.6, "dano": 16, "texto": "Todo el bosque se agita"}},
+   "fases": [{"cada_s": 3.6, "ataques": ["raices"]}, {"cada_s": 3.0, "ataques": ["rama", "raices"]},
+    {"cada_s": 2.6, "ataques": ["bosque_vivo", "rama", "raices"]}]},
+  "montana": {"nombre": "Gólem de piedra", "pieza": "pieza_montana", "guarida": "montaña", "vida": 620, "radio": 1.2,
+   "velocidad": 0.9,
+   "ataques": {
+    "punetazo": {"forma": "circulo", "en": "jugador", "radio": 1.8, "aviso_s": 1.5, "dano": 20, "texto": "Levanta los puños"},
+    "temblor": {"forma": "anillo", "en": "jefe", "radio": 6.5, "interior": 2.4, "aviso_s": 1.7, "dano": 18, "texto": "Golpea el suelo: pégate a él"},
+    "derrumbe": {"forma": "circulo", "en": "lluvia", "n": 7, "radio": 1.4, "aviso_s": 1.6, "dano": 18, "texto": "Caen rocas"}},
+   "fases": [{"cada_s": 3.8, "ataques": ["punetazo"]}, {"cada_s": 3.2, "ataques": ["temblor", "punetazo"]},
+    {"cada_s": 2.8, "ataques": ["derrumbe", "temblor", "punetazo"]}]},
+  "cuevas": {"nombre": "Araña madre", "pieza": "pieza_cuevas", "guarida": "cueva", "vida": 540, "radio": 1.3,
+   "velocidad": 1.4,
+   "ataques": {
+    "mordisco": {"forma": "circulo", "en": "jugador", "radio": 1.4, "aviso_s": 1.1, "dano": 16, "texto": "Alza las patas"},
+    "seda": {"forma": "linea", "en": "jefe", "largo": 10, "ancho": 1.4, "aviso_s": 1.2, "dano": 14, "texto": "Tensa el hilo"},
+    "telaranas": {"forma": "circulo", "en": "lluvia", "n": 8, "radio": 1.2, "aviso_s": 1.5, "dano": 14, "texto": "Llueven telarañas"}},
+   "fases": [{"cada_s": 3.2, "ataques": ["mordisco"]}, {"cada_s": 2.8, "ataques": ["seda", "mordisco"]},
+    {"cada_s": 2.4, "ataques": ["telaranas", "seda", "mordisco"]}]},
+  "nieve": {"nombre": "Gran alfa blanco", "pieza": "pieza_nieve", "guarida": "nieve", "vida": 580, "radio": 1.2,
+   "velocidad": 1.8,
+   "ataques": {
+    "zarpazo": {"forma": "circulo", "en": "jugador", "radio": 1.6, "aviso_s": 1.1, "dano": 18, "texto": "Agacha la cabeza"},
+    "embestida": {"forma": "linea", "en": "jefe", "largo": 11, "ancho": 2.0, "aviso_s": 1.3, "dano": 22, "salta": true, "texto": "Va a embestir"},
+    "aullido": {"forma": "anillo", "en": "jefe", "radio": 7.0, "interior": 2.6, "aviso_s": 1.8, "dano": 16, "texto": "Aúlla: acércate"}},
+   "fases": [{"cada_s": 3.2, "ataques": ["zarpazo"]}, {"cada_s": 2.8, "ataques": ["embestida", "zarpazo"]},
+    {"cada_s": 2.4, "ataques": ["aullido", "embestida", "zarpazo"]}]},
+  "pantano": {"nombre": "El Viejo Fangal", "pieza": "pieza_pantano", "guarida": "pantano", "vida": 600, "radio": 1.4,
+   "velocidad": 0.7,
+   "ataques": {
+    "lengua": {"forma": "linea", "en": "jefe", "largo": 9, "ancho": 1.3, "aviso_s": 1.2, "dano": 16, "texto": "Abre la boca"},
+    "salto": {"forma": "circulo", "en": "jugador", "radio": 2.4, "aviso_s": 1.7, "dano": 22, "salta": true, "texto": "Se encoge para saltar"},
+    "burbujas": {"forma": "circulo", "en": "lluvia", "n": 7, "radio": 1.4, "aviso_s": 1.6, "dano": 15, "texto": "El fango borbotea"}},
+   "fases": [{"cada_s": 3.6, "ataques": ["lengua"]}, {"cada_s": 3.2, "ataques": ["salto", "lengua"]},
+    {"cada_s": 2.7, "ataques": ["burbujas", "salto", "lengua"]}]},
+  "mar": {"nombre": "La Farolera del abismo", "pieza": "pieza_mar", "guarida": "mar profundo", "vida": 560, "radio": 1.6,
+   "velocidad": 1.0, "agua": true,
+   "pista": "Acércate en barco y ataca desde a bordo con un arma en la mano.",
+   "ataques": {
+    "dentellada": {"forma": "circulo", "en": "jugador", "radio": 2.0, "aviso_s": 1.5, "dano": 18, "texto": "Su farol parpadea"},
+    "coletazo": {"forma": "linea", "en": "jefe", "largo": 12, "ancho": 2.4, "aviso_s": 1.6, "dano": 20, "texto": "La cola asoma"},
+    "remolino": {"forma": "anillo", "en": "jefe", "radio": 8.0, "interior": 4.0, "aviso_s": 2.0, "dano": 16, "texto": "Se forma un remolino: acércate"}},
+   "fases": [{"cada_s": 4.0, "ataques": ["dentellada"]}, {"cada_s": 3.4, "ataques": ["coletazo", "dentellada"]},
+    {"cada_s": 3.0, "ataques": ["remolino", "coletazo", "dentellada"]}]}
+ }
+}

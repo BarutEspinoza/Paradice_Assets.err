@@ -6,7 +6,7 @@ extends UIScreen
 var hud: HUD
 var main: Node
 var log_btn: Button
-var sub := ""                      # "" o "ajustes"
+var sub := ""                      # "", "ajustes" o "logros"
 var _settings: SettingsMenu
 
 func open() -> void:
@@ -23,7 +23,8 @@ func _build() -> void:
 	var y := 86.0
 	var save := UIKit.button(p, "Guardar partida" + ("" if InputHints.gamepad else "  [F5]"), 22, y, 296, 38, func(): hud.save_pressed.emit())
 	save.name = "guardar"
-	UIKit.button(p, "Ajustes", 22, y + 45, 296, 38, open_settings)
+	UIKit.button(p, "Ajustes", 22, y + 45, 145, 38, open_settings)
+	UIKit.button(p, "Logros", 173, y + 45, 145, 38, open_achievements)
 	UIKit.button(p, "Ayuda y controles" + ("" if InputHints.gamepad else "  [F1]"), 22, y + 90, 296, 38, func():
 		hud.resume_pressed.emit()
 		hud.help_lbl.visible = true)
@@ -55,10 +56,22 @@ func open_settings() -> void:
 	_settings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_settings.open(main, "", open)
 
+func open_achievements() -> void:
+	sub = "logros"
+	clear()
+	log_btn = null
+	var a := AchievementsScreen.new()
+	add_child(a)
+	a.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	a.open(main.world, open)
+
 ## Esc / B / Start: true = seguir en pausa (se cerró un submenú).
 func back() -> bool:
 	if sub == "ajustes" and _settings != null:
 		_settings.back()
+		return true
+	if sub == "logros":
+		open()
 		return true
 	return false
 

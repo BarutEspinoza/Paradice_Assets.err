@@ -230,6 +230,8 @@
   {"id": "ancla", "nombre": "Ancla", "categoria": "materiales", "estacion": "yunque", "ingredientes": {"lingote_hierro": 6}, "resultado": "ancla", "cantidad": 1, "tiempo_s": 30, "desbloqueo": "yunque"},
   {"id": "dirigible_pequeno", "nombre": "Dirigible pequeño", "categoria": "edificios", "estacion": "telar", "ingredientes": {"tela_encerada": 40, "cuerda": 30, "tablones": 40, "helice": 2, "ancla": 1}, "resultado": "dirigible_pequeno", "cantidad": 1, "tiempo_s": 240, "desbloqueo": "telar"},
   {"id": "dirigible_mediano", "nombre": "Dirigible mediano", "categoria": "edificios", "estacion": "telar", "ingredientes": {"tela_encerada": 70, "cuerda": 50, "tablones": 80, "helice": 3, "ancla": 1}, "resultado": "dirigible_mediano", "cantidad": 1, "tiempo_s": 360, "desbloqueo": "telar"},
+  {"id": "lente_faro", "nombre": "Lente del faro", "categoria": "materiales", "estacion": "yunque", "ingredientes": {"vidrio": 30, "cuarzo": 10, "lingote_oro": 4}, "resultado": "lente_faro", "cantidad": 1, "tiempo_s": 120, "desbloqueo": "yunque"},
+  {"id": "engranaje_faro", "nombre": "Engranaje del faro", "categoria": "materiales", "estacion": "yunque", "ingredientes": {"lingote_mitrilo": 6, "lingote_oricalco": 6, "lingote_adamantio": 6}, "resultado": "engranaje_faro", "cantidad": 1, "tiempo_s": 180, "desbloqueo": "yunque"},
   {"id": "dirigible_grande", "nombre": "Dirigible grande", "categoria": "edificios", "estacion": "telar", "ingredientes": {"tela_encerada": 99, "cuerda": 80, "tablones": 99, "helice": 4, "ancla": 2}, "resultado": "dirigible_grande", "cantidad": 1, "tiempo_s": 480, "desbloqueo": "telar"}
  ]
 }

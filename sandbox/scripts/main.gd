@@ -627,6 +627,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		_eat()
 	elif ev.is_action_pressed("mejorar") and local_player != null and world.explore_cargo(local_player):
 		pass
+	elif ev.is_action_pressed("mejorar") and ui.open_project():
+		pass
 	elif ev.is_action_pressed("mejorar"):
 		var near := _nearest_bld()
 		if not near.is_empty():
@@ -778,6 +780,8 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 		if ghost_ok:
 			world.ask("srv_place", [placing, ghost_tile.x, ghost_tile.y])
 		return
+	if world.bosses.act(local_player, held()):
+		return
 	if held() == "martillo" and world.defense.repair_near(local_player):
 		return
 	if held() == "cana_pescar" and world.fishing.water_ahead(local_player) != null:
@@ -912,6 +916,8 @@ func _act_nearest(repeat: bool = false) -> bool:
 	if held() == "martillo" and world.defense.repair_near(local_player):
 		return true
 	if not repeat and not build.active and world.alarm.use(local_player):
+		return true
+	if not build.active and world.bosses.act(local_player, held()):
 		return true
 	if try_door():
 		return true
@@ -1080,7 +1086,8 @@ func _process(delta: float) -> void:
 		_blocked = blocked
 		local_player.input_enabled = not blocked
 	if Input.is_action_just_pressed("atacar") and placing == "" and not blocked:
-		local_player.request_attack()
+		if not world.bosses.act(local_player, held(), true):
+			local_player.request_attack()
 	hud.name_lbl.text = "%s%s" % [my_name, "  (anfitrión)" if is_host else ""]
 	hud.hp_bar.value = local_player.hp
 	hud.stamina_bar.value = local_player.stamina
@@ -1202,6 +1209,9 @@ func _hud_info(delta: float) -> void:
 	var bell := world.alarm.prompt(lp)
 	if bell != "":
 		info = bell
+	var lighthouse := world.project.prompt(lp)
+	if lighthouse != "":
+		info = lighthouse if info == "" else "%s · %s" % [info, lighthouse]
 	if held() == "martillo":
 		var fix := world.defense.prompt(lp)
 		if fix != "":
@@ -1222,5 +1232,8 @@ func _hud_info(delta: float) -> void:
 		info = "%s Llamar o dejar a la mascota" % InputHints.tag("F", "X")
 	if world.air.craft_of(lp.peer_id) != -1:
 		info = world.air.prompt(lp, held())
+	var boss := world.bosses.prompt(lp, held())
+	if boss != "":
+		info = boss
 	# con un panel abierto el texto de cercanía quedaría escrito encima
 	hud.info_lbl.text = "" if ui.any_open() or hud.pause_box.visible else info
