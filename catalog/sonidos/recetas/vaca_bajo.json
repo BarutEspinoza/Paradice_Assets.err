@@ -1,0 +1,178 @@
+{
+ "id": "vaca_bajo",
+ "categoria": "animales",
+ "descripcion": "Vaca: mugido corto con la boca cerrada",
+ "duracion": 0.85,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -15,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      120
+     ],
+     [
+      0.3,
+      134
+     ],
+     [
+      0.6,
+      110
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 280,
+     "q": 3
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      120
+     ],
+     [
+      0.3,
+      134
+     ],
+     [
+      0.6,
+      110
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 650,
+     "q": 4
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      120
+     ],
+     [
+      0.3,
+      134
+     ],
+     [
+      0.6,
+      110
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 1800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

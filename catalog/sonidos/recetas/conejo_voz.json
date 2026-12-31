@@ -1,0 +1,280 @@
+{
+ "id": "conejo_voz",
+ "categoria": "animales",
+ "descripcion": "Conejo: olfateo y patada en el suelo",
+ "duracion": 1.07,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.03,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3200,
+     "q": 1.5
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.11,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.03,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3200,
+     "q": 1.5
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.22,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.03,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3200,
+     "q": 1.5
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      130
+     ],
+     [
+      0.12,
+      60
+     ]
+    ]
+   },
+   "t": 0.45,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.45,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      130
+     ],
+     [
+      0.12,
+      60
+     ]
+    ]
+   },
+   "t": 0.68,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.68,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 0.8
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

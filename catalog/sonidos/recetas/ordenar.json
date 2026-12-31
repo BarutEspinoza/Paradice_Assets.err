@@ -1,0 +1,341 @@
+{
+ "id": "ordenar",
+ "categoria": "granja",
+ "descripcion": "Ordeñar: chorros de leche en el cubo",
+ "duracion": 1.5,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.11,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 1.1
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      500
+     ],
+     [
+      0.2,
+      900
+     ]
+    ]
+   },
+   "t": 0.01,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "fx": [],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.34,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.11,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 1.1
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      500
+     ],
+     [
+      0.2,
+      900
+     ]
+    ]
+   },
+   "t": 0.35,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.68,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.11,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 1.1
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      500
+     ],
+     [
+      0.2,
+      900
+     ]
+    ]
+   },
+   "t": 0.69,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 1.02,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.11,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -1,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 1.1
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      500
+     ],
+     [
+      0.2,
+      900
+     ]
+    ]
+   },
+   "t": 1.03,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "id": "caballo_bajo",
+ "categoria": "animales",
+ "descripcion": "Caballo: resoplido por los belfos",
+ "duracion": 0.75,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 0.8
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.85
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.27,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 250,
+     "q": 1.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.85
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

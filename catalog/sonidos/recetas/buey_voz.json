@@ -1,0 +1,261 @@
+{
+ "id": "buey_voz",
+ "categoria": "animales",
+ "descripcion": "Buey: mugido grave y pesado",
+ "duracion": 1.75,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80
+     ],
+     [
+      0.45,
+      104
+     ],
+     [
+      1.125,
+      98
+     ],
+     [
+      1.5,
+      72
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 250,
+     "q": 2.5
+    }
+   ],
+   "vibrato": {
+    "hz": 4,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80
+     ],
+     [
+      0.45,
+      104
+     ],
+     [
+      1.125,
+      98
+     ],
+     [
+      1.5,
+      72
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 600,
+     "q": 4
+    }
+   ],
+   "vibrato": {
+    "hz": 4,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80
+     ],
+     [
+      0.45,
+      104
+     ],
+     [
+      1.125,
+      98
+     ],
+     [
+      1.5,
+      72
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1800,
+     "q": 6
+    }
+   ],
+   "vibrato": {
+    "hz": 4,
+    "semitonos": 0.2
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80
+     ],
+     [
+      0.45,
+      104
+     ],
+     [
+      1.125,
+      98
+     ],
+     [
+      1.5,
+      72
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.33,
+      1
+     ],
+     [
+      1.05,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 4,
+    "semitonos": 0.2
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

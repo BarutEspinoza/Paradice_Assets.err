@@ -1,0 +1,205 @@
+{
+ "id": "oveja_bajo",
+ "categoria": "animales",
+ "descripcion": "Oveja: balido corto y bajo",
+ "duracion": 0.7,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -15,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      197.8
+     ],
+     [
+      0.09,
+      215
+     ],
+     [
+      0.45,
+      193.5
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 9,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 420,
+     "q": 3
+    }
+   ],
+   "vibrato": {
+    "hz": 9,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      197.8
+     ],
+     [
+      0.09,
+      215
+     ],
+     [
+      0.45,
+      193.5
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 9,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1000,
+     "q": 5
+    }
+   ],
+   "vibrato": {
+    "hz": 9,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      197.8
+     ],
+     [
+      0.09,
+      215
+     ],
+     [
+      0.45,
+      193.5
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 9,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 9,
+    "semitonos": 0.5
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

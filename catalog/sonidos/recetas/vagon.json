@@ -1,0 +1,215 @@
+{
+ "id": "vagon",
+ "categoria": "granja",
+ "descripcion": "Vagón: sale cargado rodando por las vías",
+ "duracion": 2.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 310,
+   "t": 0.15,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 350,
+   "t": 0.24,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 310,
+   "t": 0.428,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 350,
+   "t": 0.518,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 310,
+   "t": 0.722,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -11
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 350,
+   "t": 0.812,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -11
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 310,
+   "t": 1.032,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 350,
+   "t": 1.122,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 310,
+   "t": 1.358,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 350,
+   "t": 1.448,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 310,
+   "t": 1.7,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -14
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 350,
+   "t": 1.79,
+   "dur": 0.16,
+   "decaimiento": 0.15,
+   "golpe_ms": 3,
+   "ganancia_db": -14
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": 0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      1
+     ],
+     [
+      1.5,
+      0.7
+     ],
+     [
+      2.4,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 280,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.4
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 22,
+   "freq_grano": [
+    500,
+    2000
+   ],
+   "dur_grano_ms": [
+    4,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0.3
+     ],
+     [
+      0.5,
+      1
+     ],
+     [
+      2.2,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

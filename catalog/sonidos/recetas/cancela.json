@@ -1,0 +1,99 @@
+{
+ "id": "cancela",
+ "categoria": "granja",
+ "descripcion": "Cancela: chirrido de madera y golpe del pestillo",
+ "duracion": 1.0,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      240
+     ],
+     [
+      0.25,
+      330
+     ],
+     [
+      0.55,
+      280
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.385,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 38,
+     "prof": 0.9
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 3
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 240,
+   "t": 0.6,
+   "dur": 0.3,
+   "decaimiento": 0.7,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "clic",
+   "freq": 1800,
+   "t": 0.68,
+   "dur": 0.02,
+   "dur_ms": 5,
+   "ganancia_db": -9
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

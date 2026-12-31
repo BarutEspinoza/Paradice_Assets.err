@@ -1,0 +1,219 @@
+{
+ "id": "esquilar",
+ "categoria": "granja",
+ "descripcion": "Esquilar: tijeretazos en la lana",
+ "duracion": 1.0,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1700,
+   "t": 0,
+   "dur": 0.09,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.035,
+      1
+     ],
+     [
+      0.05,
+      0.8
+     ],
+     [
+      0.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3800,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "clic",
+   "freq": 2600,
+   "t": 0.09,
+   "dur": 0.02,
+   "dur_ms": 4,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1700,
+   "t": 0.27,
+   "dur": 0.09,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.27,
+   "dur": 0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.035,
+      1
+     ],
+     [
+      0.05,
+      0.8
+     ],
+     [
+      0.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3800,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "clic",
+   "freq": 2600,
+   "t": 0.36,
+   "dur": 0.02,
+   "dur_ms": 4,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1700,
+   "t": 0.56,
+   "dur": 0.09,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.56,
+   "dur": 0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.035,
+      1
+     ],
+     [
+      0.05,
+      0.8
+     ],
+     [
+      0.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3800,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "clic",
+   "freq": 2600,
+   "t": 0.65,
+   "dur": 0.02,
+   "dur_ms": 4,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.1,
+   "dur": 0.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.14,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 800,
+     "q": 0.7
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

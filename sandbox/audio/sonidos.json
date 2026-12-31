@@ -2,6 +2,17 @@
  "semilla": 0,
  "sonidos": [
   {
+   "id": "abejas_loop",
+   "categoria": "granja",
+   "loop": true,
+   "archivos": [
+    "abejas_loop_01.ogg"
+   ],
+   "segundos": [
+    8.0
+   ]
+  },
+  {
    "id": "ambiente_bosque_dia",
    "categoria": "ambiente",
    "loop": true,
@@ -265,6 +276,17 @@
    ]
   },
   {
+   "id": "avispones_loop",
+   "categoria": "granja",
+   "loop": true,
+   "archivos": [
+    "avispones_loop_01.ogg"
+   ],
+   "segundos": [
+    8.0
+   ]
+  },
+  {
    "id": "beber",
    "categoria": "vida",
    "loop": false,
@@ -282,6 +304,39 @@
    ]
   },
   {
+   "id": "buey_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "buey_bajo_01.wav"
+   ],
+   "segundos": [
+    1.0967120181405896
+   ]
+  },
+  {
+   "id": "buey_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "buey_cria_01.wav"
+   ],
+   "segundos": [
+    0.9517913832199546
+   ]
+  },
+  {
+   "id": "buey_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "buey_voz_01.wav"
+   ],
+   "segundos": [
+    1.6283673469387756
+   ]
+  },
+  {
    "id": "buho",
    "categoria": "ambiente",
    "loop": false,
@@ -294,6 +349,118 @@
     2.0,
     2.0,
     2.0
+   ]
+  },
+  {
+   "id": "caballo_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "caballo_bajo_01.wav"
+   ],
+   "segundos": [
+    0.6614965986394558
+   ]
+  },
+  {
+   "id": "caballo_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "caballo_cria_01.wav"
+   ],
+   "segundos": [
+    0.8524943310657597
+   ]
+  },
+  {
+   "id": "caballo_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "caballo_voz_01.wav"
+   ],
+   "segundos": [
+    1.2703174603174603
+   ]
+  },
+  {
+   "id": "cabra_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "cabra_bajo_01.wav"
+   ],
+   "segundos": [
+    0.7779591836734694
+   ]
+  },
+  {
+   "id": "cabra_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "cabra_cria_01.wav"
+   ],
+   "segundos": [
+    0.6345804988662131
+   ]
+  },
+  {
+   "id": "cabra_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "cabra_voz_01.wav"
+   ],
+   "segundos": [
+    0.917437641723356
+   ]
+  },
+  {
+   "id": "cancela",
+   "categoria": "granja",
+   "loop": false,
+   "archivos": [
+    "cancela_01.wav",
+    "cancela_02.wav"
+   ],
+   "segundos": [
+    0.8977324263038549,
+    0.9268027210884354
+   ]
+  },
+  {
+   "id": "cerdo_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "cerdo_bajo_01.wav"
+   ],
+   "segundos": [
+    0.8546485260770975
+   ]
+  },
+  {
+   "id": "cerdo_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "cerdo_cria_01.wav"
+   ],
+   "segundos": [
+    0.71
+   ]
+  },
+  {
+   "id": "cerdo_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "cerdo_voz_01.wav"
+   ],
+   "segundos": [
+    0.8007256235827664
    ]
   },
   {
@@ -350,6 +517,21 @@
    ]
   },
   {
+   "id": "comedero",
+   "categoria": "granja",
+   "loop": false,
+   "archivos": [
+    "comedero_01.wav",
+    "comedero_02.wav",
+    "comedero_03.wav"
+   ],
+   "segundos": [
+    1.1481632653061224,
+    1.1207256235827665,
+    1.135283446712018
+   ]
+  },
+  {
    "id": "comer",
    "categoria": "vida",
    "loop": false,
@@ -364,6 +546,39 @@
     0.6743990929705216,
     0.6780952380952381,
     0.6794104308390023
+   ]
+  },
+  {
+   "id": "conejo_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "conejo_bajo_01.wav"
+   ],
+   "segundos": [
+    0.587891156462585
+   ]
+  },
+  {
+   "id": "conejo_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "conejo_cria_01.wav"
+   ],
+   "segundos": [
+    0.6527210884353741
+   ]
+  },
+  {
+   "id": "conejo_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "conejo_voz_01.wav"
+   ],
+   "segundos": [
+    1.0207936507936508
    ]
   },
   {
@@ -479,6 +694,19 @@
    ]
   },
   {
+   "id": "esquilar",
+   "categoria": "granja",
+   "loop": false,
+   "archivos": [
+    "esquilar_01.wav",
+    "esquilar_02.wav"
+   ],
+   "segundos": [
+    0.8579138321995465,
+    0.8629251700680272
+   ]
+  },
+  {
    "id": "fabricar_listo",
    "categoria": "fabricacion",
    "loop": false,
@@ -566,6 +794,39 @@
     8.0,
     8.0,
     8.0
+   ]
+  },
+  {
+   "id": "gallina_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "gallina_bajo_01.wav"
+   ],
+   "segundos": [
+    0.9017687074829932
+   ]
+  },
+  {
+   "id": "gallina_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "gallina_cria_01.wav"
+   ],
+   "segundos": [
+    0.729750566893424
+   ]
+  },
+  {
+   "id": "gallina_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "gallina_voz_01.wav"
+   ],
+   "segundos": [
+    1.2463718820861678
    ]
   },
   {
@@ -880,6 +1141,19 @@
     0.5112925170068027,
     0.5099546485260771,
     0.5095691609977324
+   ]
+  },
+  {
+   "id": "lazo",
+   "categoria": "granja",
+   "loop": false,
+   "archivos": [
+    "lazo_01.wav",
+    "lazo_02.wav"
+   ],
+   "segundos": [
+    0.9,
+    0.9
    ]
   },
   {
@@ -1276,6 +1550,52 @@
    ]
   },
   {
+   "id": "ordenar",
+   "categoria": "granja",
+   "loop": false,
+   "archivos": [
+    "ordenar_01.wav",
+    "ordenar_02.wav"
+   ],
+   "segundos": [
+    1.393469387755102,
+    1.3935827664399092
+   ]
+  },
+  {
+   "id": "oveja_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "oveja_bajo_01.wav"
+   ],
+   "segundos": [
+    0.6762585034013605
+   ]
+  },
+  {
+   "id": "oveja_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "oveja_cria_01.wav"
+   ],
+   "segundos": [
+    0.7888208616780046
+   ]
+  },
+  {
+   "id": "oveja_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "oveja_voz_01.wav"
+   ],
+   "segundos": [
+    1.1001133786848072
+   ]
+  },
+  {
    "id": "pala_tierra",
    "categoria": "golpes",
    "loop": false,
@@ -1487,6 +1807,39 @@
    ]
   },
   {
+   "id": "pato_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "pato_bajo_01.wav"
+   ],
+   "segundos": [
+    0.6409297052154195
+   ]
+  },
+  {
+   "id": "pato_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "pato_cria_01.wav"
+   ],
+   "segundos": [
+    0.8111791383219955
+   ]
+  },
+  {
+   "id": "pato_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "pato_voz_01.wav"
+   ],
+   "segundos": [
+    0.9598639455782313
+   ]
+  },
+  {
    "id": "puerta_abrir",
    "categoria": "construccion",
    "loop": false,
@@ -1685,6 +2038,50 @@
    ]
   },
   {
+   "id": "vaca_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "vaca_bajo_01.wav"
+   ],
+   "segundos": [
+    0.8097052154195011
+   ]
+  },
+  {
+   "id": "vaca_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "vaca_cria_01.wav"
+   ],
+   "segundos": [
+    0.8934920634920634
+   ]
+  },
+  {
+   "id": "vaca_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "vaca_voz_01.wav"
+   ],
+   "segundos": [
+    1.4820181405895692
+   ]
+  },
+  {
+   "id": "vagon",
+   "categoria": "granja",
+   "loop": false,
+   "archivos": [
+    "vagon_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
    "id": "ventisca",
    "categoria": "ambiente",
    "loop": true,
@@ -1743,6 +2140,39 @@
     0.46190476190476193,
     0.4654421768707483,
     0.46251700680272106
+   ]
+  },
+  {
+   "id": "zorro_bajo",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "zorro_bajo_01.wav"
+   ],
+   "segundos": [
+    0.82
+   ]
+  },
+  {
+   "id": "zorro_cria",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "zorro_cria_01.wav"
+   ],
+   "segundos": [
+    0.6254648526077098
+   ]
+  },
+  {
+   "id": "zorro_voz",
+   "categoria": "animales",
+   "loop": false,
+   "archivos": [
+    "zorro_voz_01.wav"
+   ],
+   "segundos": [
+    0.817437641723356
    ]
   }
  ]

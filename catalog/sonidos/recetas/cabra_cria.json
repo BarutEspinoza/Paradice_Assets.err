@@ -1,0 +1,205 @@
+{
+ "id": "cabra_cria",
+ "categoria": "animales",
+ "descripcion": "Cabrito: meee finito",
+ "duracion": 0.7,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      533.6
+     ],
+     [
+      0.09,
+      580
+     ],
+     [
+      0.45,
+      522.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 16,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1300,
+     "q": 4
+    }
+   ],
+   "vibrato": {
+    "hz": 16,
+    "semitonos": 1.0
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      533.6
+     ],
+     [
+      0.09,
+      580
+     ],
+     [
+      0.45,
+      522.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 16,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2700,
+     "q": 6
+    }
+   ],
+   "vibrato": {
+    "hz": 16,
+    "semitonos": 1.0
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      533.6
+     ],
+     [
+      0.09,
+      580
+     ],
+     [
+      0.45,
+      522.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 16,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 16,
+    "semitonos": 1.0
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

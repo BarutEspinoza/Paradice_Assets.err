@@ -1,0 +1,147 @@
+{
+ "id": "abejas_loop",
+ "categoria": "granja",
+ "descripcion": "Abejas: zumbido sereno del panal (bucle)",
+ "duracion": 8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -18,
+ "loop": true,
+ "crossfade": 1.0,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 196,
+   "ganancia_db": 0,
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 588,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.6,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 208,
+   "ganancia_db": -2,
+   "vibrato": {
+    "hz": 6.3,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 624,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.95,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 221,
+   "ganancia_db": -4,
+   "vibrato": {
+    "hz": 7.6,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 663,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.3,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 233,
+   "ganancia_db": 0,
+   "vibrato": {
+    "hz": 8.9,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 699,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.65,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 247,
+   "ganancia_db": -2,
+   "vibrato": {
+    "hz": 10.2,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 741,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.0,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

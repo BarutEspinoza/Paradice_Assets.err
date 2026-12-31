@@ -1,0 +1,437 @@
+{
+ "id": "cabra_bajo",
+ "categoria": "animales",
+ "descripcion": "Cabra: me-mé corto",
+ "duracion": 0.81,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      310
+     ],
+     [
+      0.16,
+      330
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.019,
+      1
+     ],
+     [
+      0.112,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 4
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      310
+     ],
+     [
+      0.16,
+      330
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.019,
+      1
+     ],
+     [
+      0.112,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2100,
+     "q": 6
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      310
+     ],
+     [
+      0.16,
+      330
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.019,
+      1
+     ],
+     [
+      0.112,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3100,
+     "q": 7
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      310
+     ],
+     [
+      0.16,
+      330
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.019,
+      1
+     ],
+     [
+      0.112,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      340
+     ],
+     [
+      0.32,
+      300
+     ]
+    ]
+   },
+   "t": 0.24,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 14,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 4
+    }
+   ],
+   "vibrato": {
+    "hz": 14,
+    "semitonos": 1.0
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      340
+     ],
+     [
+      0.32,
+      300
+     ]
+    ]
+   },
+   "t": 0.24,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 14,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2100,
+     "q": 6
+    }
+   ],
+   "vibrato": {
+    "hz": 14,
+    "semitonos": 1.0
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      340
+     ],
+     [
+      0.32,
+      300
+     ]
+    ]
+   },
+   "t": 0.24,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 14,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 3100,
+     "q": 7
+    }
+   ],
+   "vibrato": {
+    "hz": 14,
+    "semitonos": 1.0
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      340
+     ],
+     [
+      0.32,
+      300
+     ]
+    ]
+   },
+   "t": 0.24,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 14,
+     "prof": 0.6
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 14,
+    "semitonos": 1.0
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "id": "avispones_loop",
+ "categoria": "granja",
+ "descripcion": "Avispones: zumbido áspero y nervioso (bucle)",
+ "duracion": 8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -12,
+ "loop": true,
+ "crossfade": 1.0,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 138,
+   "ganancia_db": 0,
+   "vibrato": {
+    "hz": 5.0,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 414,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.6,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 147,
+   "ganancia_db": -2,
+   "vibrato": {
+    "hz": 6.3,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 441,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.95,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 163,
+   "ganancia_db": -4,
+   "vibrato": {
+    "hz": 7.6,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 489,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.3,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 310,
+   "ganancia_db": 0,
+   "vibrato": {
+    "hz": 8.9,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 930,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 1.65,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": 332,
+   "ganancia_db": -2,
+   "vibrato": {
+    "hz": 10.2,
+    "semitonos": 0.5
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 996,
+     "q": 1.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 2.0,
+     "prof": 0.6,
+     "azar": true
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

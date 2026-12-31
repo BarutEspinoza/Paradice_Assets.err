@@ -1,0 +1,125 @@
+{
+ "id": "lazo",
+ "categoria": "granja",
+ "descripcion": "Lazo: vuelta de cuerda en el aire y tirón",
+ "duracion": 0.9,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.55,
+   "ganancia_db": 0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.165,
+      1
+     ],
+     [
+      0.385,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 500,
+      "a": 2200,
+      "t": 0.5
+     },
+     "q": 2.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 5.5,
+     "prof": 0.7
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.56,
+   "dur": 0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.005,
+      1
+     ],
+     [
+      0.03,
+      0.8
+     ],
+     [
+      0.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": [
+    200,
+    280
+   ],
+   "freq_grano": [
+    250,
+    900
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 5.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -7,
+   "t": 0.6,
+   "dur": 0.22
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

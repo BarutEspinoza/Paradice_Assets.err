@@ -39,6 +39,19 @@ const EFECTOS := {
 	"trueno_cercano": [-5, 2, 0], "trueno_lejano": [-6, 2, 0], "paso_nieve_profunda": [-7, 4, 14],
 	"hielo_cruje": [-8, 2, 30], "apagar_agua": [-6, 2, 24],
 	"buho": [-9, 1, 30], "gallo_amanecer": [-8, 1, 0], "aviso_atardecer": [-7, 1, 0], "dormir": [-7, 1, 0],
+	# granja: <kind>_<voz|bajo|cria> (dos voces por especie y la de las crías)
+	"vaca_voz": [-7, 1, 24], "vaca_bajo": [-8, 1, 18], "vaca_cria": [-8, 2, 20],
+	"buey_voz": [-7, 1, 24], "buey_bajo": [-8, 1, 18], "buey_cria": [-8, 2, 20],
+	"caballo_voz": [-8, 1, 24], "caballo_bajo": [-9, 1, 18], "caballo_cria": [-9, 2, 20],
+	"cerdo_voz": [-8, 1, 18], "cerdo_bajo": [-9, 1, 12], "cerdo_cria": [-9, 2, 14],
+	"oveja_voz": [-8, 1, 18], "oveja_bajo": [-9, 1, 12], "oveja_cria": [-9, 2, 14],
+	"cabra_voz": [-9, 1, 18], "cabra_bajo": [-10, 1, 12], "cabra_cria": [-10, 2, 14],
+	"gallina_voz": [-9, 1, 18], "gallina_bajo": [-10, 1, 12], "gallina_cria": [-10, 2, 14],
+	"pato_voz": [-9, 1, 18], "pato_bajo": [-10, 1, 12], "pato_cria": [-10, 2, 14],
+	"conejo_voz": [-10, 1, 18], "conejo_bajo": [-11, 1, 12], "conejo_cria": [-11, 2, 14],
+	"zorro_voz": [-8, 1, 24], "zorro_bajo": [-9, 1, 18], "zorro_cria": [-9, 2, 20],
+	"ordenar": [-7, 2, 14], "esquilar": [-7, 2, 14], "lazo": [-6, 2, 20], "comedero": [-8, 2, 14],
+	"cancela": [-6, 2, 22], "vagon": [-8, 2, 22],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -48,11 +61,21 @@ const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10
 	"viento_vendaval": -10.0, "ventisca": -9.0, "fuego_grande": -6.0,
 	"ambiente_primavera_dia": -9.0, "ambiente_primavera_noche": -9.0, "ambiente_verano_dia": -9.0,
 	"ambiente_verano_noche": -9.0, "ambiente_otono_dia": -9.0, "ambiente_otono_noche": -9.0,
-	"ambiente_invierno_dia": -9.0, "ambiente_invierno_noche": -9.0}
+	"ambiente_invierno_dia": -9.0, "ambiente_invierno_noche": -9.0,
+	"abejas_loop": -11.0, "avispones_loop": -9.0}
 const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
 	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
 	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0}
 const CLASES_ENEMIGO := ["limo", "jabali", "lobo", "oso"]
+const CLASES_ANIMAL := ["vaca", "buey", "caballo", "cerdo", "oveja", "cabra", "gallina", "pato", "conejo", "zorro"]
+const ENJAMBRE_BUCLE := {"abejas": "abejas_loop", "avispon": "avispones_loop"}
+const VOZ_PAUSA := 3.5         # s entre dos voces de granja, sean de quien sean
+const VOZ_ESPECIE := 9.0       # s antes de que repita la misma especie
+const VOZ_CADA := [14.0, 34.0] # s entre voces de un mismo animal sano
+## salud -> [multiplica la espera, dB]
+const VOZ_SALUD := {"sano": [1.0, 0.0], "hambre": [0.6, 0.0], "enfermo": [1.6, -4.0], "moribundo": [2.2, -8.0]}
+const COMEDERO_M := 2.5        # un animal que come junto a un comedero suena a comedero
+const VAGON_PAUSA := 25.0      # s entre dos vagones de la misma mina
 ## especies sin voz propia todavía: suenan como otra
 const VOZ_PRESTADA := {"oso": "jabali"}
 ## estado del enemigo -> sufijo del sonido que se toca al entrar en él
@@ -67,14 +90,15 @@ const CAPAS_TAPADAS := ["base", "bichos", "clima", "viento"]   # se apartan ante
 const COMBATE_M := 18.0      # enemigo persiguiendo a esta distancia: música de combate
 const AMENAZA_M := 30.0      # de noche, enemigo vivo a esta distancia: música tensa
 const EDIFICIO_BUCLE := {"fogata": "fuego_loop", "horno": "horno_loop", "fundicion": "horno_loop",
-	"aserradero": "aserradero_loop", "mina": "mina_loop"}
+	"aserradero": "aserradero_loop", "mina": "mina_loop", "colmenar": "abejas_loop"}
 const AMBIENTES := ["ambiente_bosque_dia", "ambiente_noche", "ambiente_playa_olas", "ambiente_viento_nieve", "ambiente_rio"]
 ## fragmento del mensaje del servidor -> sonido (el primero que aparezca)
 const MENSAJES := [["Se ha roto:", "herramienta_rompe"], ["Hogar construido", "hogar_construido"],
 	["mejorado al nivel", "nivel_mejora"], ["Has fabricado", "fabricar_listo"], ["Sacado del cofre", "cofre_abrir"],
 	["Guardado en el cofre", "cofre_cerrar"], ["Recogido:", "recoger_objeto"], ["altan", "ui_error"], ["No tienes", "ui_error"],
 	["Necesitas", "ui_error"], ["necesitas", "ui_error"], ["Inventario lleno", "ui_error"], ["No se puede", "ui_error"],
-	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"]]
+	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"],
+	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"]]
 const SIN_TONO := ["hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
 	"gallo_amanecer", "aviso_atardecer", "dormir"]
 
@@ -109,6 +133,11 @@ var _pendientes: Array = []      # [instante, id, posición]: sonidos a mitad de
 var _musica_fin := 0.0
 var _clase_antes := ""
 var _enemigos: Dictionary = {}    # instance_id -> {estado, reposo, aullido}
+var _animales: Dictionary = {}    # instance_id -> {estado, t, lazo}
+var _voz_libre := 0.0             # instante desde el que puede sonar otra voz de granja
+var _especie_libre: Dictionary = {}
+var _comedero_libre := 0.0
+var _minas: Dictionary = {}       # casilla -> {stock, libre}
 var _combate_hasta := 0.0
 var _amenaza_hasta := 0.0
 var _hora_antes := -1.0
@@ -331,7 +360,17 @@ func bloque(world: Node, k: Vector3i, b: Dictionary) -> void:
 	elif old.is_empty():
 		play("construir_colocar", pos)
 	elif b.get("p", "") == "puerta" and b.get("o", false) != old.get("o", false):
-		play("puerta_abrir" if b.get("o", false) else "puerta_cerrar", pos)
+		if _en_cerca(world, k):
+			play("cancela", pos)
+		else:
+			play("puerta_abrir" if b.get("o", false) else "puerta_cerrar", pos)
+
+## Una puerta pegada a una cerca es la cancela del corral.
+func _en_cerca(world: Node, k: Vector3i) -> bool:
+	for d in [Vector3i(1, 0, 0), Vector3i(-1, 0, 0), Vector3i(0, 0, 1), Vector3i(0, 0, -1)]:
+		if world.building.get_block(k + d).get("p", "") == "cerca":
+			return true
+	return false
 
 ## Un objeto del suelo desaparece (taker = 0: caducó).
 func recogida(world: Node, id: int, taker: int) -> void:
@@ -362,6 +401,7 @@ func frame(main: Node, delta: float) -> void:
 		observar(world, p, delta)
 	_conectar(world)
 	_observar_enemigos(world, delta)
+	_observar_animales(world, delta)
 	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
@@ -552,8 +592,84 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 					play("aullido", pos)
 	_enemigos = vistos
 
+# ------------------------------------------------------------------ granja
+## Los animales no llaman al audio: se deduce de `kind`, `young`, `state` y `health` (grupo "animal").
+## Voces espaciadas: cada animal espera lo suyo y además hay una pausa común y otra por especie.
+func _observar_animales(world: Node, delta: float) -> void:
+	var vistos: Dictionary = {}
+	for n in get_tree().get_nodes_in_group("animal"):
+		if not world.is_ancestor_of(n):
+			continue
+		var kind := String(n.get("kind"))
+		if not kind in CLASES_ANIMAL:
+			continue
+		var estado := String(n.get("state"))
+		var pos: Vector2 = n.combat_pos()
+		var cria: bool = n.get("young") == true
+		var salud: Array = VOZ_SALUD.get(String(n.get("health")), VOZ_SALUD["sano"])
+		var key: int = n.get_instance_id()
+		var o: Dictionary = _animales.get(key, {})
+		if o.is_empty():          # recién visto: callado hasta que le toque
+			o = {"estado": estado, "t": randf_range(3.0, VOZ_CADA[1]), "lazo": 0.0}
+		elif estado != o["estado"]:
+			o["estado"] = estado
+			if estado == "follow" and reloj >= o["lazo"]:
+				o["lazo"] = reloj + 10.0
+				play("lazo", pos)
+			elif estado == "flee":    # el susto no espera turno, pero una bandada no chilla a la vez
+				_voz_animal(kind, "cria" if cria else "voz", pos, salud[1], true)
+			elif estado == "eat" and reloj >= _comedero_libre and _junto_a_comedero(world, pos):
+				if play("comedero", pos) >= 0:
+					_comedero_libre = reloj + 6.0
+		vistos[key] = o
+		if estado == "sleep":
+			continue
+		o["t"] -= delta
+		if o["t"] > 0.0:
+			continue
+		var voz := "voz" if randf() < 0.6 else "bajo"
+		if cria:
+			voz = "cria"
+		elif salud[1] < 0.0 or estado == "eat":
+			voz = "bajo"
+		elif String(n.get("health")) == "hambre":
+			voz = "voz"
+		if _voz_animal(kind, voz, pos, salud[1], false):
+			o["t"] = randf_range(VOZ_CADA[0], VOZ_CADA[1]) * float(salud[0])
+		else:
+			o["t"] = randf_range(2.0, 7.0)    # ocupado o lejos: vuelve a probar pronto
+	_animales = vistos
+
+func _voz_animal(kind: String, voz: String, pos: Vector2, vol: float, urgente: bool) -> bool:
+	if reloj < float(_especie_libre.get(kind, 0.0)) or (not urgente and (reloj < _voz_libre or reloj < _aviso_hasta)):
+		return false
+	if play(kind + "_" + voz, pos, vol) < 0:
+		return false
+	_voz_libre = reloj + VOZ_PAUSA
+	_especie_libre[kind] = reloj + (2.0 if urgente else VOZ_ESPECIE)
+	return true
+
+func _junto_a_comedero(world: Node, pos: Vector2) -> bool:
+	for e in world.all_buildings():
+		if e[1]["type"] == "comedero" and pos.distance_to(Vector2(e[0].x + 0.5, e[0].y + 0.5)) <= COMEDERO_M:
+			return true
+	return false
+
+## Cuando el almacén de una mina sube, sale un vagón cargado (el `stock` llega replicado a todos).
+func _vagon(tile: Vector2i, stock: int) -> void:
+	var o: Dictionary = _minas.get(tile, {})
+	if o.is_empty():
+		_minas[tile] = {"stock": stock, "libre": 0.0}
+		return
+	if stock > int(o["stock"]) and reloj >= float(o["libre"]) and hay_oyente:
+		if play("vagon", Vector2(tile.x + 0.5, tile.y + 0.5)) >= 0:
+			o["libre"] = reloj + VAGON_PAUSA
+	o["stock"] = stock
+
 func _olvidar() -> void:
 	_enemigos.clear()
+	_animales.clear()
+	_minas.clear()
 	_hora_antes = -1.0
 	_combate_hasta = 0.0
 	_amenaza_hasta = 0.0
@@ -843,14 +959,27 @@ func _entorno(world: Node, lp: Node) -> void:
 			play("buho", oyente + Vector2.from_angle(randf() * TAU) * randf_range(8.0, 18.0))
 	# un bucle posicional por tipo, en el edificio más cercano
 	var cerca: Dictionary = {}
+	var sin_abejas: bool = noche or t["estacion"] == 3      # de noche y en invierno el panal calla
 	for e in world.all_buildings():
+		if e[1]["type"] == "mina":
+			_vagon(e[0], int(e[1].get("stock", 0)))
 		var id: String = EDIFICIO_BUCLE.get(e[1]["type"], "")
-		if id == "" or (e[1]["type"] in ["mina", "aserradero"] and int(e[1].get("stock", 0)) >= Eco.capacity_of(e[1])):
+		if id == "" or (id == "abejas_loop" and sin_abejas) or (e[1]["type"] in ["mina", "aserradero"] and int(e[1].get("stock", 0)) >= Eco.capacity_of(e[1])):
 			continue
 		var pos := Vector2(e[0].x + 0.5, e[0].y + 0.5)
 		var d := pos.distance_to(oyente)
 		if d < 16.0 and (not cerca.has(id) or d < cerca[id][0]):
 			cerca[id] = [d, pos]
+	# enjambres sueltos: no son animales ni llevan estado, solo `kind` y posición
+	for grupo in ["enjambre", "animal", "enemy"]:
+		for n in get_tree().get_nodes_in_group(grupo):
+			var id: String = ENJAMBRE_BUCLE.get(String(n.get("kind")), "")
+			if id == "" or not world.is_ancestor_of(n) or String(n.get("state")) == "dead":
+				continue
+			var pos: Vector2 = n.combat_pos()
+			var d := pos.distance_to(oyente)
+			if d < 16.0 and (not cerca.has(id) or d < cerca[id][0]):
+				cerca[id] = [d, pos]
 	for id in _bucles.keys():
 		if not cerca.has(id):
 			_bucles[id].queue_free()

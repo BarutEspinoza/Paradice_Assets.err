@@ -1,0 +1,217 @@
+{
+ "id": "caballo_voz",
+ "categoria": "animales",
+ "descripcion": "Caballo: relincho",
+ "duracion": 1.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      645.0
+     ],
+     [
+      0.207,
+      903.0
+     ],
+     [
+      0.517,
+      666.5
+     ],
+     [
+      1.15,
+      430
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.092,
+      1
+     ],
+     [
+      0.632,
+      0.8
+     ],
+     [
+      1.15,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 11,
+     "prof": 0.5
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 2
+    }
+   ],
+   "vibrato": {
+    "hz": 11,
+    "semitonos": 1.4
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      645.0
+     ],
+     [
+      0.207,
+      903.0
+     ],
+     [
+      0.517,
+      666.5
+     ],
+     [
+      1.15,
+      430
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.092,
+      1
+     ],
+     [
+      0.632,
+      0.8
+     ],
+     [
+      1.15,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 11,
+     "prof": 0.5
+    },
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 3
+    }
+   ],
+   "vibrato": {
+    "hz": 11,
+    "semitonos": 1.4
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      645.0
+     ],
+     [
+      0.207,
+      903.0
+     ],
+     [
+      0.517,
+      666.5
+     ],
+     [
+      1.15,
+      430
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 1.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.092,
+      1
+     ],
+     [
+      0.632,
+      0.8
+     ],
+     [
+      1.15,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "tremolo",
+     "hz": 11,
+     "prof": 0.5
+    },
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 11,
+    "semitonos": 1.4
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

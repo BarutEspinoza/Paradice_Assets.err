@@ -1,0 +1,245 @@
+{
+ "id": "buey_cria",
+ "categoria": "animales",
+ "descripcion": "Becerro: muu nasal",
+ "duracion": 1.0,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      185
+     ],
+     [
+      0.262,
+      235
+     ],
+     [
+      0.75,
+      180
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.75,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.525,
+      0.8
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 430,
+     "q": 3
+    }
+   ],
+   "vibrato": {
+    "hz": 6,
+    "semitonos": 0.3
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      185
+     ],
+     [
+      0.262,
+      235
+     ],
+     [
+      0.75,
+      180
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.75,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.525,
+      0.8
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1000,
+     "q": 4
+    }
+   ],
+   "vibrato": {
+    "hz": 6,
+    "semitonos": 0.3
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      185
+     ],
+     [
+      0.262,
+      235
+     ],
+     [
+      0.75,
+      180
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.75,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.525,
+      0.8
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2400,
+     "q": 6
+    }
+   ],
+   "vibrato": {
+    "hz": 6,
+    "semitonos": 0.3
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      185
+     ],
+     [
+      0.262,
+      235
+     ],
+     [
+      0.75,
+      180
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.75,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.525,
+      0.8
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 6,
+    "semitonos": 0.3
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

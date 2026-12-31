@@ -1,0 +1,307 @@
+{
+ "id": "conejo_bajo",
+ "categoria": "animales",
+ "descripcion": "Conejo: gruñidito",
+ "duracion": 0.59,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -18,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      280
+     ],
+     [
+      0.12,
+      240
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.014,
+      1
+     ],
+     [
+      0.084,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 3
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      280
+     ],
+     [
+      0.12,
+      240
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.014,
+      1
+     ],
+     [
+      0.084,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1600,
+     "q": 5
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      280
+     ],
+     [
+      0.12,
+      240
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.014,
+      1
+     ],
+     [
+      0.084,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      270
+     ],
+     [
+      0.14,
+      330
+     ]
+    ]
+   },
+   "t": 0.2,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.017,
+      1
+     ],
+     [
+      0.098,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 3
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      270
+     ],
+     [
+      0.14,
+      330
+     ]
+    ]
+   },
+   "t": 0.2,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.017,
+      1
+     ],
+     [
+      0.098,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1600,
+     "q": 5
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      270
+     ],
+     [
+      0.14,
+      330
+     ]
+    ]
+   },
+   "t": 0.2,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.017,
+      1
+     ],
+     [
+      0.098,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}
