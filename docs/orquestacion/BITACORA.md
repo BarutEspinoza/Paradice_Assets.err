@@ -89,3 +89,4 @@
 9. Precios y sueldos sin equilibrar jugando.
 10. Nadie ha escuchado los sonidos ni jugado un pueblo a pie.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 6 · defensas (~219 mil) y táctica de grupo (~279 mil), Sonnet, unidos; 46 pruebas en verde; corregido que un combatiente se metiera unos cm en una pared de lado
+- 2026-12-31 · ORCHESTRATOR_32, etapa 6 · milicia (~257 mil) y asaltos con campana (~348 mil), Sonnet, unidos; guardado versión 9; añadido el botón «De vigía»; 49 de 50 pruebas en verde en la tanda y `test_escuadron` repetida aparte: su media oscila entre 1,5 y 2,1 ms (límite 2), igual que antes de unir · falta audio

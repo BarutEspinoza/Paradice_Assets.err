@@ -23,7 +23,7 @@ func signature() -> String:
 		return "-"
 	var f := n.ficha
 	var needs: Dictionary = f["necesidades"]
-	return str([f["oficio"], f["turno"], f["sueldo"], f["zona"], f["cofre"], f["entrega"], f["cama"], f.get("problema", ""),
+	return str([f["oficio"], f["turno"], f["sueldo"], f["zona"], f["cofre"], f["entrega"], f["cama"], f.get("problema", ""), f.get("rol", ""),
 		n.state, int(needs["hambre"]) / 5, int(needs["descanso"]) / 5, int(needs["animo"]) / 5, int(needs["salud"]) / 5,
 		needs["paga_debida"], f.get("plano_n", f.get("plano", {}).size()), candidates().size()])
 
@@ -100,6 +100,9 @@ func build_content() -> void:
 		marks["cama"] = UIKit.button(b, "Su cama", 322, 346, 110, 36, ask.bind("cama"))
 		if n.state == "caido":
 			marks["ayudar"] = UIKit.button(b, "Ayudar", 30, 396, 140, 36, ask.bind("ayudar"), "verde")
+		var watch := String(f.get("rol", "")) == "vigia"
+		marks["vigia"] = UIKit.button(b, "Dejar de vigía" if watch else "De vigía", 190, 396, 200, 36,
+			ask.bind("rol", "" if watch else "vigia"), "verde" if watch else "")
 		marks["despedir"] = UIKit.button(b, "Despedir", 290, 430, 140, 36, func():
 			confirm("¿Despedir a %s?" % n.display_name, ask.bind("despedir")), "rojo")
 	UIHints.make(canvas, [["Enter", "A", "Elegir"], ["Esc", "B", "Cerrar"]])

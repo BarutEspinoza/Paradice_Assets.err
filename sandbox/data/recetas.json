@@ -215,6 +215,8 @@
   {"id": "foso", "nombre": "Foso", "categoria": "construccion", "estacion": "mano", "ingredientes": {"palos": 2}, "resultado": "foso", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "inicio", "pieza": "suelo", "material": "adobe"},
   {"id": "estacas_defensa", "nombre": "Estacas afiladas", "categoria": "construccion", "estacion": "mano", "ingredientes": {"palos": 6}, "resultado": "estacas_defensa", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "inicio", "pieza": "cerca", "material": "madera"},
   {"id": "trampa_lazo", "nombre": "Trampa de lazo", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"cuerda": 3, "palos": 2}, "resultado": "trampa_lazo", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "mesa_trabajo", "pieza": "suelo", "material": "madera"},
-  {"id": "cepo", "nombre": "Cepo", "categoria": "construccion", "estacion": "yunque", "ingredientes": {"lingote_hierro": 2, "clavos": 4}, "resultado": "cepo", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "yunque", "pieza": "suelo", "material": "madera"}
+  {"id": "cepo", "nombre": "Cepo", "categoria": "construccion", "estacion": "yunque", "ingredientes": {"lingote_hierro": 2, "clavos": 4}, "resultado": "cepo", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "yunque", "pieza": "suelo", "material": "madera"},
+  {"id": "cuartel", "nombre": "Cuartel", "categoria": "edificios", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 30, "piedra": 20, "tela": 4}, "resultado": "cuartel", "cantidad": 1, "tiempo_s": 20, "desbloqueo": "mesa_trabajo"},
+  {"id": "armero", "nombre": "Armero", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 12, "clavos": 8}, "resultado": "armero", "cantidad": 1, "tiempo_s": 8, "desbloqueo": "mesa_trabajo"}
  ]
 }

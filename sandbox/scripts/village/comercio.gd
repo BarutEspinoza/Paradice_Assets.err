@@ -64,6 +64,7 @@ static func buy_price(st: Dictionary, item: String, winter: bool, resource: Stri
 	var p := market(st, item, winter, resource)
 	if rep >= int(cfg()["rep_precio"]):
 		p *= 1.0 - float(cfg()["rep_descuento"])
+	p *= float(st.get("recargo", 1.0))        # proscrito: le cobran más
 	return maxi(2, roundi(p))
 
 ## La mitad de lo que se compra (algo más con buena reputación). `wear` = parte de durabilidad que le queda.

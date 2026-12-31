@@ -197,6 +197,10 @@ func _bases() -> Array:
 				res.append([k, blk[k]])
 	return res
 
+## Portones puestos (claves de la base).
+func gates() -> Array:
+	return _bases().filter(func(e): return e[1]["d"] in ["porton", "porton_reforzado"]).map(func(e): return e[0])
+
 ## Sitios altos donde apostar arqueros: [{key, piece, pos, y}].
 func perches() -> Array:
 	var res: Array = []

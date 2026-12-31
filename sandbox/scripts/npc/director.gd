@@ -573,8 +573,12 @@ func _decidir(n: NPC) -> String:
 		return "caido"
 	if _en_grupo(n):
 		return "pelear"
+	if world.alarm.refuge_of(n) != null:
+		return "refugiarse"
 	var brave: bool = n.job == "guardia" or "valiente" in n.ficha["rasgos"]
 	var reach := float(mundo("guardia_ve_m" if brave else "peligro_m"))
+	if n.ficha.get("rol", "") == "vigia" and not world.alarm.active():
+		reach = 3.0          # su trabajo es avisar, no salir a su encuentro
 	if world.enemies.near(n.combat_pos(), reach):
 		return "pelear" if n.job == "guardia" else "refugiarse"
 	if n.ficha.get("vecino", false):
@@ -619,6 +623,8 @@ func _pensar(n: NPC) -> void:
 ## Casilla a la que ir para hacer `act`, o null.
 func _destino(n: NPC, act: String) -> Variant:
 	var bed: Variant = n.ficha["cama"]
+	if act == "refugiarse" and world.alarm.refuge_of(n) != null:
+		return world.alarm.refuge_of(n)
 	match act:
 		"dormir", "herido", "refugiarse":
 			return bed
@@ -1063,7 +1069,7 @@ func cl_gone(id: String) -> void:
 		_free(n)
 		changed.emit()
 
-## Ajustes desde la ficha. `what`: oficio, turno, sueldo, zona, cofre, entrega, cama, plano, despedir, ayudar.
+## Ajustes desde la ficha. `what`: oficio, rol, turno, sueldo, zona, cofre, entrega, cama, plano, despedir, ayudar.
 ## Los sitios se toman de donde esté quien lo pide.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_config(id: String, what: String, arg: String = "") -> void:
@@ -1115,6 +1121,10 @@ func srv_config(id: String, what: String, arg: String = "") -> void:
 			else:
 				n.ficha["cama"] = free[0]
 				said = "Cama asignada."
+		"rol":
+			if arg in ["", "vigia"]:
+				n.ficha["rol"] = arg
+				said = "Hará de vigía." if arg == "vigia" else "Ya no hace de vigía."
 		"ayudar":
 			if n.state == "caido" and n.combat_pos().distance_to(pos) < 3.0:
 				curar(n, 25.0)

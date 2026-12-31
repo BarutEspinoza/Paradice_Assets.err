@@ -17,6 +17,7 @@ var bld_panel: BuildingScreen
 var craft: CraftScreen
 var trade: TradeScreen
 var npc_panel: NpcScreen
+var militia_panel: MilitiaScreen
 var debug_panel: PanelContainer
 var hotbar: Control
 var job_box: PanelContainer
@@ -43,6 +44,7 @@ func setup(p_main: Node) -> void:
 	craft = CraftScreen.new()
 	trade = TradeScreen.new()
 	npc_panel = NpcScreen.new()
+	militia_panel = MilitiaScreen.new()
 	for p in panels():
 		add_child(p)
 		p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -52,7 +54,7 @@ func setup(p_main: Node) -> void:
 	world.eco.milestone.connect(_on_milestone)
 
 func panels() -> Array:
-	return [inv_panel, chest_panel, bld_panel, craft, trade, npc_panel]
+	return [inv_panel, chest_panel, bld_panel, craft, trade, npc_panel, militia_panel]
 
 ## Panel de partida abierto, o null.
 func active_panel() -> GamePanel:
@@ -145,6 +147,10 @@ func open_npc(id: String) -> void:
 	close_all()
 	npc_panel.npc_id = id
 	npc_panel.open_panel()
+
+func open_militia() -> void:
+	close_all()
+	militia_panel.open()
 
 func open_chest(t: Vector2i) -> void:
 	close_all()

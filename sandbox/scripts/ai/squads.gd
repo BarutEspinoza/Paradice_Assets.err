@@ -468,6 +468,10 @@ func _unit_step(u: SquadUnit, s: Dictionary, dt: float) -> void:
 				world.enemies._die(n)
 		return
 	u.down_t = 0.0
+	if n.has_meta("puesto") and not u.surrendered():       # apostado en lo alto: lo lleva la campana
+		u.cool = maxf(0.0, u.cool - dt)
+		world.alarm.step_post(u, s, dt)
+		return
 	if u.surrendered():
 		n.moving = false
 		_show(u, "surrender")
@@ -555,6 +559,10 @@ func _decide(u: SquadUnit, s: Dictionary, foes: Array) -> void:
 		if f != null and d <= _reach(u):
 			_try_strike(u, f, at)
 		return
+	if u.node.has_meta("asalto") and world.raids.wants(u, f, at, d):     # romper, robar o irse
+		u.job = "asalto"
+		tokens.release(u.key)
+		return
 	if f == null:
 		return
 	var hurt := u.own_health() < cfg("rotar_vida")
@@ -616,7 +624,7 @@ func _try_strike(u: SquadUnit, f: SquadUnit, at: Vector2) -> bool:
 func _try_shoot(u: SquadUnit, f: SquadUnit, at: Vector2) -> void:
 	var me := u.pos()
 	u.job = "apuntar"
-	var clear := board.sees_line(me, at) and not spots.ally_in_line(u, me, at)
+	var clear := u.node.has_meta("alto") or (board.sees_line(me, at) and not spots.ally_in_line(u, me, at))   # desde lo alto se tira por encima
 	if not clear:
 		if clock >= u.spot_t:
 			u.spot_t = clock + 1.0
@@ -672,7 +680,7 @@ func _resolve(u: SquadUnit, f: SquadUnit) -> void:
 		enemy.blows += 1
 		world.enemies._net_dirty = true
 	if u.shot:
-		if not board.line(me, u.aim) or spots.ally_in_line(u, me, u.aim):
+		if not u.node.has_meta("alto") and (not board.line(me, u.aim) or spots.ally_in_line(u, me, u.aim)):
 			return
 		world.combat.show_arrow(me, u.aim)
 		if at.distance_to(u.aim) <= 0.8:
@@ -708,6 +716,8 @@ func defend(n: Node, dmg: float, from: Vector2) -> float:
 	if u == null:
 		return dmg
 	u.hit_at = clock
+	if n is NPC:
+		dmg *= 1.0 - float(n.ficha.get("proteccion", 0.0))     # armadura de la armería (milicia)
 	var to := from - u.pos()
 	var front := to.length() < 0.3 or Vector2(sin(u.node.yaw), cos(u.node.yaw)).dot(to.normalized()) > 0.3
 	if u.role == "escudero" and front and u.action == "":
@@ -757,6 +767,9 @@ func _move_step(u: SquadUnit, s: Dictionary, dt: float) -> void:
 	var goal := u.slot if u.job in ["hold", "apuntar"] else u.goal
 	var run := u.run
 	match u.job:
+		"asalto":
+			world.raids.step_unit(u, dt)
+			return
 		"rescatar":
 			_rescue_step(u, s, dt)
 			return

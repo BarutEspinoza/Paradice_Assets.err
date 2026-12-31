@@ -51,6 +51,13 @@
   "reparar": {"item": "tablones", "n": [20, 40], "paga": 0.8, "rep": 10},
   "cazar": {"especie": "lobo", "n": [2, 4], "paga_cada": 20, "rep": 10, "radio_m": 600, "cerca_jugador_m": 40}
  },
+ "proscritos": {"rep": -30, "estaciones_min": 1, "estaciones_max": 2, "recargo": 1.5, "fama": 10, "recompensa": 40,
+  "primer_cazador_s": 240, "cazadores_s": 480, "cazadores_n": 2, "cazadores_m": 25},
+ "milicia": {"max": 20, "sueldo": 6, "entrena_s": 120, "alcance_m": 8, "alistar_m": 60, "armeria_m": 40, "orden_m": 80, "flechas": 10},
+ "expediciones": {"radio_m": 6000, "velocidad_m_s": 4.0, "viaje_min_s": 20, "combate_max_s": 150, "parte": 0.2, "finca_cada": 4,
+  "finca_botin": {"trigo": 60, "verdura": 40, "huevo": 30, "lana": 20, "tronco": 80, "moneda": 40},
+  "campamento_botin": {"moneda": 120, "tronco": 60, "cuero": 20, "flechas": 40, "carne_curada": 25, "lingote_hierro": 10},
+  "defensores": {"finca": 3, "pueblo": 6, "campamento": 4}},
  "gente": {
   "cuantos": {"aldea": 2, "pueblo": 4, "ciudad": 5}, "cambian_dias": 7,
   "nombres": ["Alba", "Bruno", "Clara", "Diego", "Elvira", "Fabián", "Greta", "Hugo", "Inés", "Julián", "Lola", "Mateo", "Nuria", "Olmo", "Petra", "Ramiro", "Sancha", "Tadeo", "Urraca", "Vera"],

@@ -13,5 +13,19 @@
     "trampa_lazo": {"inmoviliza_s": 4.0, "un_uso": true},
     "cepo": {"dano": 20, "un_uso": true}
   },
-  "vigias": {"campanario": 30, "torre_piedra": 50}
+  "vigias": {"campanario": 30, "torre_piedra": 50},
+  "asalto": {
+    "_nota": "Horas en horas de juego; distancias en metros. Todo (supuesto) salvo lo que dice PLAN_JUEGO (3 a 14, 20 % de un cofre, 7 días y luego cada 5 a 8).",
+    "primer_dia": 8, "cada_dias": [5, 8], "aviso_h": 8, "ataque_h": [18, 23],
+    "min": 3, "max": 14, "riqueza_por_atacante": 150, "por_persona": 0.6, "dura_x": 1.25, "espantado_x": 0.6, "jefa_desde": 6,
+    "finca_m": 40, "aparece_m": 34, "campamento_m": [70, 100],
+    "explorador_m": 26, "espanta_m": 10, "explorador_h": 6,
+    "tope_cofre": 0.2, "mochila": 25, "robar_s": 1.5, "robar_de_golpe": 6,
+    "golpe_pieza": 15, "golpe_pieza_jefa": 30, "golpe_s": 1.2,
+    "mirar_paso_s": 6.0, "huida_s": 60, "max_s": 900
+  },
+  "alarma": {
+    "finca_m": 60, "reaccion_s": 1.0, "olfato_m": 18, "ladra_s": 0.5, "vista_suelo_m": 20, "torre_alcance_m": 2.5,
+    "fin_s": 60, "salud_enfermo": 50, "tocar_m": 3.0, "armas": "lanza|espada|garrote"
+  }
 }

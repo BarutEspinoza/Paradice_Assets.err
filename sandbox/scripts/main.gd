@@ -131,7 +131,7 @@ func _setup_input() -> void:
 		"inventario": [KEY_I], "equipo": [KEY_TAB], "hot_1": [KEY_1], "hot_2": [KEY_2], "hot_3": [KEY_3], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "comer": [KEY_G], "mejorar": [KEY_U], "panel": [KEY_C],
 		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "depurar": [KEY_F3], "dbg_borde": [KEY_F4],
 		"mapa": [KEY_M],
-		"correr": [KEY_SHIFT], "pausa": [KEY_P]}
+		"correr": [KEY_SHIFT], "pausa": [KEY_P], "orden_reunir": [KEY_4], "orden_mantener": [KEY_5], "orden_replegar": [KEY_6]}
 	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
 		"agacharse": [JOY_BUTTON_B], "rodar": [JOY_BUTTON_RIGHT_STICK], "inventario": [JOY_BUTTON_BACK],
 		"ayuda": [JOY_BUTTON_DPAD_DOWN], "zoom_menos": [JOY_BUTTON_DPAD_LEFT], "zoom_mas": [JOY_BUTTON_DPAD_RIGHT], "pausa": [JOY_BUTTON_START], "rot_izq": [JOY_BUTTON_LEFT_SHOULDER], "rot_der": [JOY_BUTTON_RIGHT_SHOULDER],
@@ -616,6 +616,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 		hud.help_lbl.visible = not hud.help_lbl.visible
 	elif ev.is_action_pressed("guardar"):
 		save_game()
+	elif ev.is_action_pressed("orden_reunir") or ev.is_action_pressed("orden_mantener") or ev.is_action_pressed("orden_replegar"):
+		for o in ["reunir", "mantener", "replegar"]:
+			if ev.is_action_pressed("orden_" + o):
+				world.alarm.order(o)
 	elif ev.is_action_pressed("dbg_borde") and local_player != null:
 		var c: Vector2i = (world.wg as WorldGen3).rim if world.gen >= 3 else Vector2i.ZERO
 		local_player.teleport(c.x + world.wg.d0 - 12.0, c.y + 0.5)
@@ -676,6 +680,8 @@ func toggle_craft() -> void:
 		open_board(near["tile"])
 	elif type == "cofre":
 		ui.open_chest(near["tile"])
+	elif type in Militia.BUILDINGS:
+		ui.open_militia()
 	elif type != "" and World.BUILD[type].has("prod"):
 		ui.open_building(near["tile"])
 	else:
@@ -883,6 +889,8 @@ func _send_act(e: Dictionary) -> void:
 		world.ask("srv_harvest", [t.x, t.y])
 	elif e["type"] == "dig":
 		world.eco.ask("srv_dig", [t.x, t.y])
+	elif e["type"] == "bld" and world.get_bld(t).get("type", "") in Militia.BUILDINGS:
+		ui.open_militia()
 	else:
 		world.ask("srv_interact", [t.x, t.y])
 
@@ -899,6 +907,8 @@ func _act_nearest(repeat: bool = false) -> bool:
 	if local_player == null or world.boats.panel_open():
 		return false
 	if held() == "martillo" and world.defense.repair_near(local_player):
+		return true
+	if not repeat and not build.active and world.alarm.use(local_player):
 		return true
 	if try_door():
 		return true
@@ -1172,6 +1182,9 @@ func _hud_info(delta: float) -> void:
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]
+	var bell := world.alarm.prompt(lp)
+	if bell != "":
+		info = bell
 	if held() == "martillo":
 		var fix := world.defense.prompt(lp)
 		if fix != "":

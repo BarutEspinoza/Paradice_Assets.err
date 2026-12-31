@@ -16,6 +16,7 @@ var states: Dictionary = {}    # servidor: id -> estado del pueblo
 var rep: Dictionary = {}       # servidor: nombre -> {id: puntos}
 var facts: Array = []          # servidor: hechos ocurridos de verdad, {id, day, issue, village, kind, text}
 var view: Dictionary = {}      # cliente: lo último recibido
+var outlaws := Proscritos.new()  # servidor: quién está marcado en la gaceta
 var _next_fact := 1
 var _t := 0.0
 var _info: Dictionary = {}     # id -> VillagePlan.info
@@ -33,6 +34,7 @@ func clear() -> void:
 	_actors.clear()
 	_decor.clear()
 	_looted.clear()
+	outlaws.wanted.clear()
 
 func load_state(data: Dictionary) -> void:
 	var d: Dictionary = data.get("villages", {}).duplicate(true)
@@ -40,9 +42,12 @@ func load_state(data: Dictionary) -> void:
 	rep = d.get("rep", {})
 	facts = d.get("facts", [])
 	_next_fact = int(d.get("next", 1))
+	outlaws.world = world
+	outlaws.wanted = d.get("proscritos", {})
 
 func save_data() -> Dictionary:
-	return {"states": states, "rep": rep, "facts": facts, "next": _next_fact}.duplicate(true)
+	return {"states": states, "rep": rep, "facts": facts, "next": _next_fact,
+		"proscritos": outlaws.wanted}.duplicate(true)
 
 # ------------------------------------------------------------------ consultas (todos los equipos)
 static func _center(site: Dictionary) -> Vector2i:
@@ -170,7 +175,7 @@ func report(kind: String, player_name: String, village_id: Vector3i) -> void:
 func candidates(village: Variant, player_name: String = "") -> Array:
 	var village_id := id_of(village)
 	var v := by_id(village_id)
-	if v.is_empty():
+	if v.is_empty() or (player_name != "" and outlaws.is_wanted(player_name)):     # a un proscrito no se le trabaja
 		return []
 	var taken: Array = states.get(village_id, {}).get("taken", [])
 	return Candidates.list(v, world.seed_value, world.clock.day(), taken,
@@ -202,6 +207,7 @@ func tick(dt: float) -> void:
 	for id in states:
 		_refresh(states[id], by_id(id))
 	_watch_ruins()
+	outlaws.tick()
 
 func _people(vid: Vector3i) -> void:
 	var npcs: Variant = world.get("npcs")
@@ -351,8 +357,10 @@ func _trade(vid: Vector3i, item: String, n: int, buying: bool) -> void:
 	if not world.inv.has(id):
 		return
 	var inv := Inv.norm(world.inv[id])
+	st["recargo"] = outlaws.surcharge(w["name"])
 	var res: Dictionary = Trade.buy(st, inv, item, n, winter_at(v), resource_of(v), r) if buying \
 		else Trade.sell(st, inv, item, n, winter_at(v), resource_of(v), r)
+	st.erase("recargo")
 	if res.has("why"):
 		world._to(id, "cl_msg", [res["why"]])
 		_send(id, vid)
@@ -392,7 +400,9 @@ func srv_accept(vid: Vector3i, qid: int) -> void:
 	if w.is_empty():
 		return
 	var q := Quests.find(w["st"], qid)
-	if q.is_empty() or q["by"] != "":
+	if outlaws.is_wanted(w["name"]):
+		world._to(w["peer"], "cl_msg", ["Nadie firma contratos con un proscrito."])
+	elif q.is_empty() or q["by"] != "":
 		world._to(w["peer"], "cl_msg", ["Ese encargo ya no está libre."])
 	else:
 		q["by"] = w["name"]
@@ -482,10 +492,14 @@ func view_for(pname: String, vid: Vector3i) -> Dictionary:
 	var winter := winter_at(v)
 	var res := resource_of(v)
 	var goods := {}
+	st["recargo"] = outlaws.surcharge(pname)
 	for item in VillagePlan.data["precios"]:
 		goods[item] = [Trade.buy_price(st, item, winter, res, r), Trade.sell_price(st, item, winter, res, r), int(st["stock"].get(item, 0))]
+	st.erase("recargo")
+	var gazette: Dictionary = st["gazette"].duplicate(true)
+	gazette["lines"] = outlaws.lines() + gazette["lines"]
 	return {"id": vid, "name": v["name"], "kind": v["kind"], "rep": r, "rank": Reputation.rank(r), "goods": goods,
-		"quests": st["quests"].duplicate(true), "gazette": st["gazette"].duplicate(true), "me": pname,
+		"quests": st["quests"].duplicate(true), "gazette": gazette, "me": pname,
 		"map_price": int(VillagePlan.data["cartografo"]["precio"])}
 
 func _send(peer: int, vid: Vector3i, only: Array = []) -> void:
