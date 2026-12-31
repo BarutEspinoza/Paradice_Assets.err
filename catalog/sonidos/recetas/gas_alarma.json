@@ -1,0 +1,124 @@
+{
+ "id": "gas_alarma",
+ "categoria": "aire",
+ "descripcion": "Alarma de gas: tres golpes de triángulo y el siseo de la bolsa",
+ "duracion": 1.7,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 990,
+   "t": 0.0,
+   "dur": 0.35,
+   "decaimiento": 0.35,
+   "golpe_ms": 1,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1485,
+   "t": 0.0,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 990,
+   "t": 0.28,
+   "dur": 0.35,
+   "decaimiento": 0.35,
+   "golpe_ms": 1,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1485,
+   "t": 0.28,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 990,
+   "t": 0.56,
+   "dur": 0.35,
+   "decaimiento": 0.35,
+   "golpe_ms": 1,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1485,
+   "t": 0.56,
+   "dur": 0.25,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.7,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.36,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 5200,
+      "a": 2800,
+      "t": 0.9
+     },
+     "q": 2.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

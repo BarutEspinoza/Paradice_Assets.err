@@ -1,0 +1,251 @@
+{
+ "id": "helices_pedaleo",
+ "categoria": "aire",
+ "descripcion": "Un tripulante pedalea: cadena, madera y un resoplido",
+ "duracion": 0.9,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -16,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    260,
+    310
+   ],
+   "t": 0,
+   "dur": 0.1,
+   "decaimiento": 0.12,
+   "golpe_ms": 3,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    230,
+    280
+   ],
+   "t": 0.34,
+   "dur": 0.1,
+   "decaimiento": 0.12,
+   "golpe_ms": 3,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "granos",
+   "densidad": 60,
+   "freq_grano": [
+    1200,
+    3600
+   ],
+   "dur_grano_ms": [
+    2,
+    5
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.05,
+   "dur": 0.6
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      115.50000000000001
+     ],
+     [
+      0.26,
+      89.25
+     ]
+    ]
+   },
+   "t": 0.36,
+   "dur": 0.26,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.021,
+      1
+     ],
+     [
+      0.169,
+      0.8
+     ],
+     [
+      0.26,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 297,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      115.50000000000001
+     ],
+     [
+      0.26,
+      89.25
+     ]
+    ]
+   },
+   "t": 0.36,
+   "dur": 0.26,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.021,
+      1
+     ],
+     [
+      0.169,
+      0.8
+     ],
+     [
+      0.26,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 675,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      115.50000000000001
+     ],
+     [
+      0.26,
+      89.25
+     ]
+    ]
+   },
+   "t": 0.36,
+   "dur": 0.26,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.021,
+      1
+     ],
+     [
+      0.169,
+      0.8
+     ],
+     [
+      0.26,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2340,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.36,
+   "dur": 0.26,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.156,
+      0.8
+     ],
+     [
+      0.26,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 675,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3600,
+   "q": 0.707
+  }
+ ]
+}

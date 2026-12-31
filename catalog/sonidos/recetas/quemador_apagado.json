@@ -1,0 +1,360 @@
+{
+ "id": "quemador_apagado",
+ "categoria": "aire",
+ "descripcion": "Sin carbón: la llama se ahoga, dos toses y ascuas",
+ "duracion": 1.8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.052,
+      1
+     ],
+     [
+      0.193,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 620,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.07,
+      1
+     ],
+     [
+      0.193,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -17,
+   "t": 0,
+   "dur": 0.35
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.55,
+   "dur": 0.18,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.027,
+      1
+     ],
+     [
+      0.099,
+      0.8
+     ],
+     [
+      0.18,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 620,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.55,
+   "dur": 0.18,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.036,
+      1
+     ],
+     [
+      0.099,
+      0.8
+     ],
+     [
+      0.18,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -23,
+   "t": 0.55,
+   "dur": 0.18
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.9,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.018,
+      1
+     ],
+     [
+      0.066,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 620,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.9,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.066,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -28,
+   "t": 0.9,
+   "dur": 0.12
+  },
+  {
+   "tipo": "granos",
+   "densidad": 22,
+   "freq_grano": [
+    1500,
+    4500
+   ],
+   "dur_grano_ms": [
+    2,
+    5
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9,
+   "t": 0.7,
+   "dur": 1.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.3,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.09,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 3000,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  }
+ ]
+}

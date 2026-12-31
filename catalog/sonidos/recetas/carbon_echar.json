@@ -1,0 +1,253 @@
+{
+ "id": "carbon_echar",
+ "categoria": "aire",
+ "descripcion": "Paladas de carbón al quemador",
+ "duracion": 0.9,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": 130,
+   "freq_grano": [
+    500,
+    2600
+   ],
+   "dur_grano_ms": [
+    5,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": 0,
+   "t": 0.0,
+   "dur": 0.26
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    220,
+    320
+   ],
+   "t": 0.02,
+   "dur": 0.15,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.088,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 130,
+   "freq_grano": [
+    500,
+    2600
+   ],
+   "dur_grano_ms": [
+    5,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": 0,
+   "t": 0.32,
+   "dur": 0.26
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    220,
+    320
+   ],
+   "t": 0.34,
+   "dur": 0.15,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.32,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.088,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.55,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 620,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.55,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -21,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -29,
+   "t": 0.55,
+   "dur": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

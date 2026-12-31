@@ -1,0 +1,171 @@
+{
+ "id": "cuerda_cruje",
+ "categoria": "aire",
+ "descripcion": "Amarras tensas que crujen con el vaivén",
+ "duracion": 1.3,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -15,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      132
+     ],
+     [
+      0.275,
+      161.04
+     ],
+     [
+      0.55,
+      142.56
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.138,
+      1
+     ],
+     [
+      0.385,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 422,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 17,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -11,
+   "t": 0,
+   "dur": 0.55
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      112
+     ],
+     [
+      0.225,
+      136.64
+     ],
+     [
+      0.45,
+      120.96000000000001
+     ]
+    ]
+   },
+   "t": 0.7,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.113,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 358,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 14,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -15,
+   "t": 0.7,
+   "dur": 0.45
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.09,
+   "amortiguacion": 0.55
+  }
+ ]
+}

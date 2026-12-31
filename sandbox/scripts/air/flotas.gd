@@ -70,6 +70,14 @@ static func pirates(air: Aire, c: Dictionary, k: int, dt: float) -> void:
 			air.tell(c, "Las flechas de los piratas rasgan la tela.")
 
 # ------------------------------------------------------------------ dibujo (cada equipo)
+## El dibujo de una nave de las flotas: globo de ciudad, dirigible con su tripulación completa o piratas.
+static func picture(f: Dictionary, t: int) -> Texture2D:
+	if f["faction"] == "piratas":
+		return AireArte.pirata(t % 4)
+	if f["tipo"] == "":
+		return Globo.art(f["kind"])
+	return Dirigible.art(f["kind"], f["tipo"], int(Aire.data["dirigibles"][f["kind"]]["tipos"][f["tipo"]]["tripulacion"]), t % 4)
+
 func clear() -> void:
 	for id in _ships:
 		_ships[id].queue_free()
@@ -96,17 +104,15 @@ func _process(_delta: float) -> void:
 		var f: Dictionary = want[id]
 		if not _ships.has(id):
 			var n := Sprite3D.new()
-			n.texture = Globo.art(f["kind"]) if f["tipo"] == "" else Dirigible.art(f["kind"], f["tipo"])
 			n.pixel_size = 1.0 / 16.0
 			n.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			n.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 			n.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 			n.shaded = false
 			n.layers = 1 | VistaAerea.LAYER
-			if f["faction"] == "piratas":
-				n.modulate = Color(0.35, 0.3, 0.32)
 			_ships[id] = n
 			add_child(n)
+		_ships[id].texture = picture(f, Time.get_ticks_msec() / 110)
 		var at: Vector2 = f["pos"]
 		var y := VistaAerea._lift(f["alt"]) if world.air.view.high else world.wg.ground_h(at.x, at.y) + float(f["alt"]) * float(Aire.data["metros_por_altura"])
 		_ships[id].position = Vector3(at.x - world.origin_x, y, at.y - world.origin_z)

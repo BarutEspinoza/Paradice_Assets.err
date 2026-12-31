@@ -1,0 +1,124 @@
+{
+ "id": "cuerda_bajar",
+ "categoria": "aire",
+ "descripcion": "Bajar: la cuerda corre entre las manos y dos pies en tierra",
+ "duracion": 1.2,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.105,
+      1
+     ],
+     [
+      0.49,
+      0.8
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 2400,
+      "a": 1100,
+      "t": 0.6
+     },
+     "q": 2.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 24,
+     "prof": 0.5
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    85,
+    105
+   ],
+   "t": 0.72,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 7,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    95,
+    115
+   ],
+   "t": 0.9,
+   "dur": 0.2,
+   "decaimiento": 0.3,
+   "golpe_ms": 7,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.72,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.04,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 600,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "id": "cesta_cruje",
+ "categoria": "aire",
+ "descripcion": "La cesta de mimbre cruje bajo los pies",
+ "duracion": 0.8,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -16,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": 130,
+   "freq_grano": [
+    700,
+    2800
+   ],
+   "dur_grano_ms": [
+    3,
+    10
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": 0,
+   "t": 0,
+   "dur": 0.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    210,
+    280
+   ],
+   "t": 0.05,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 4,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      175
+     ],
+     [
+      0.2,
+      213.5
+     ],
+     [
+      0.4,
+      189.0
+     ]
+    ]
+   },
+   "t": 0.25,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.28,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 560,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 22,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -21,
+   "t": 0.25,
+   "dur": 0.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.15,
+   "mezcla": 0.05,
+   "amortiguacion": 0.55
+  }
+ ]
+}

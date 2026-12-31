@@ -1,0 +1,336 @@
+{
+ "id": "racha_tormenta",
+ "categoria": "aire",
+ "descripcion": "Racha de tormenta que silba entre las cuerdas y sacude la tela",
+ "duracion": 2.6,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 2.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.96,
+      1
+     ],
+     [
+      1.32,
+      0.8
+     ],
+     [
+      2.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "puntos": [
+       [
+        0,
+        350
+       ],
+       [
+        1.1,
+        1100
+       ],
+       [
+        2.4,
+        420
+       ]
+      ]
+     },
+     "q": 1.6
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      520
+     ],
+     [
+      0.64,
+      760
+     ],
+     [
+      1.6,
+      560
+     ]
+    ]
+   },
+   "t": 0.4,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.64,
+      1
+     ],
+     [
+      0.96,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -17,
+   "fx": [],
+   "vibrato": {
+    "hz": 7.0,
+    "semitonos": 0.35
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.9,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 520,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.9,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.15,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 520,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.15,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      108
+     ],
+     [
+      0.35,
+      131.76
+     ],
+     [
+      0.7,
+      116.64000000000001
+     ]
+    ]
+   },
+   "t": 1.4,
+   "dur": 0.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.175,
+      1
+     ],
+     [
+      0.49,
+      0.8
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 346,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 22,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -22,
+   "t": 1.4,
+   "dur": 0.7
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

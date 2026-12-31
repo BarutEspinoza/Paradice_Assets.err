@@ -1,0 +1,121 @@
+{
+ "id": "quemador_llama",
+ "categoria": "aire",
+ "descripcion": "Quemador: una bocanada larga que hace subir el globo",
+ "duracion": 1.6,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 1.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.217,
+      1
+     ],
+     [
+      0.797,
+      0.8
+     ],
+     [
+      1.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 620,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 1.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.29,
+      1
+     ],
+     [
+      0.797,
+      0.8
+     ],
+     [
+      1.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -15.0,
+   "t": 0,
+   "dur": 1.45
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

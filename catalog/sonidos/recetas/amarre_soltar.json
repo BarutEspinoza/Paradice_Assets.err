@@ -1,0 +1,90 @@
+{
+ "id": "amarre_soltar",
+ "categoria": "aire",
+ "descripcion": "Se suelta la amarra: el gancho salta y la cuerda azota",
+ "duracion": 1.1,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    820,
+    980
+   ],
+   "t": 0,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 1,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.12,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.21,
+      1
+     ],
+     [
+      0.262,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 500,
+      "a": 2600,
+      "t": 0.3
+     },
+     "q": 2.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    190,
+    230
+   ],
+   "t": 0.5,
+   "dur": 0.15,
+   "decaimiento": 0.2,
+   "golpe_ms": 3,
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "id": "tela_flamea",
+ "categoria": "aire",
+ "descripcion": "La tela da dos o tres latigazos con el viento",
+ "duracion": 1.2,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      420,
+      620
+     ],
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.24,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      500,
+      720
+     ],
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.24,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.62,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      380,
+      560
+     ],
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.62,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 1.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      1
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      1.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 0.8
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.09,
+   "amortiguacion": 0.55
+  }
+ ]
+}

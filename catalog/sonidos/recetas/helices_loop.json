@@ -1,0 +1,533 @@
+{
+ "id": "helices_loop",
+ "categoria": "aire",
+ "descripcion": "Hélices girando: palas que baten el aire y eje de madera (bucle)",
+ "duracion": 3.2,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -13,
+ "loop": true,
+ "crossfade": 0.05,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 0.02,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 0.22,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.4,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 0.42,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 0.62,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.8,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 0.82,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 1.02,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.2,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 1.22,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 1.42,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.6,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 1.62,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 1.82,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 2.0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 2.02,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 2.22,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 2.4,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 2.42,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 2.62,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 2.8,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.135,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 300,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    230
+   ],
+   "t": 2.82,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    165
+   ],
+   "t": 3.02,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 3,
+   "ganancia_db": -21
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -16,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 260,
+     "q": 0.7,
+     "lfo": {
+      "hz": 0.3,
+      "octavas": 0.3,
+      "azar": true
+     }
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2800,
+   "q": 0.707
+  }
+ ]
+}

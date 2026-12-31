@@ -48,8 +48,17 @@ static func is_craft_item(item: String) -> bool:
 static func cfg_of(c: Dictionary) -> Dictionary:
 	return Dirigible.cfg(c["kind"], c["tipo"]) if Dirigible.is_ship(c) else data["globos"][c["kind"]]
 
+## El dibujo de ahora mismo: las hélices giran si la nave anda y el quemador se ve mientras sube.
 static func art(c: Dictionary) -> Texture2D:
-	return Dirigible.art(c["kind"], c["tipo"]) if Dirigible.is_ship(c) else Globo.art(c["kind"])
+	var t := Time.get_ticks_msec() / 110
+	if Dirigible.is_ship(c):
+		var gira: bool = c.get("marcha", false) and float(c["h"]) > 0.0 and int(c.get("npc_n", 0)) > 0 and float(c["fuel"]) > 0.0
+		return Dirigible.art(c["kind"], c["tipo"], int(c.get("npc_n", 0)), t % 4 if gira else 0)
+	return Globo.art(c["kind"], 1 + t % 2 if float(c["vh"]) > 0.01 and float(c["fuel"]) > 0.0 else 0)
+
+## ¿Hay que dibujarla mirando a la izquierda de la pantalla? (el dibujo tiene la proa a la derecha)
+static func flipped(rumbo: Vector2, cam_yaw: float) -> bool:
+	return rumbo.x * cos(cam_yaw) - rumbo.y * sin(cam_yaw) < -0.1
 
 # ------------------------------------------------------------------ API
 func crafts() -> Array:
@@ -667,7 +676,7 @@ func _process(delta: float) -> void:
 			_nodes[id].queue_free()
 			_nodes.erase(id)
 	for id in list:
-		if _nodes.has(id) and _nodes[id].texture != art(list[id]):
+		if _nodes.has(id) and _nodes[id].texture.get_size() != art(list[id]).get_size():
 			_nodes[id].queue_free()
 			_nodes.erase(id)
 		if not _nodes.has(id):
@@ -693,6 +702,8 @@ func _process(delta: float) -> void:
 				rope.name = "Rope"
 				rope.position.y = -float(data["metros_por_altura"]) / 2.0
 				n.add_child(rope)
+		_nodes[id].texture = art(list[id])
+		_nodes[id].flip_h = Dirigible.is_ship(list[id]) and flipped(Dirigible.heading(list[id]["rumbo"]), world.cam_yaw)
 		var s := shown(list[id])
 		var at: Vector2 = s[0]
 		# un poco por delante de sus pasajeros para que la cesta les tape las piernas

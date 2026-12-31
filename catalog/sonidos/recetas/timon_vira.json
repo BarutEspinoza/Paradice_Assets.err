@@ -1,0 +1,181 @@
+{
+ "id": "timon_vira",
+ "categoria": "aire",
+ "descripcion": "Virar: la caña del timón gime y la vela de cola restalla",
+ "duracion": 1.1,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      122
+     ],
+     [
+      0.3,
+      148.84
+     ],
+     [
+      0.6,
+      131.76000000000002
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 390,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 12,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0,
+   "dur": 0.6
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.62,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 600,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.62,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    170,
+    210
+   ],
+   "t": 0.6,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 4,
+   "ganancia_db": -9
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

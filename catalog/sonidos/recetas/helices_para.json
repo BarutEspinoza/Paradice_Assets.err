@@ -1,0 +1,286 @@
+{
+ "id": "helices_para",
+ "categoria": "aire",
+ "descripcion": "Las hélices frenan: cada vuelta más lenta y un último golpe",
+ "duracion": 2.2,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.063,
+      1
+     ],
+     [
+      0.084,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 320,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.18,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.072,
+      1
+     ],
+     [
+      0.096,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 320,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.4,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.12,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 320,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.68,
+   "dur": 0.26,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.117,
+      1
+     ],
+     [
+      0.156,
+      0.8
+     ],
+     [
+      0.26,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 320,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.05,
+   "dur": 0.34,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.153,
+      1
+     ],
+     [
+      0.204,
+      0.8
+     ],
+     [
+      0.34,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 320,
+     "q": 1.3
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    130,
+    160
+   ],
+   "t": 1.55,
+   "dur": 0.25,
+   "decaimiento": 0.35,
+   "golpe_ms": 4,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      84
+     ],
+     [
+      0.225,
+      102.48
+     ],
+     [
+      0.45,
+      90.72
+     ]
+    ]
+   },
+   "t": 1.4,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.113,
+      1
+     ],
+     [
+      0.315,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 269,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 8,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -21,
+   "t": 1.4,
+   "dur": 0.45
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

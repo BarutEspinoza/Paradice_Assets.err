@@ -1,0 +1,251 @@
+{
+ "id": "tela_remendar",
+ "categoria": "aire",
+ "descripcion": "Remiendo: la aguja pasa el hilo encerado y se aprieta",
+ "duracion": 1.4,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.176,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 1500,
+      "a": 3000,
+      "t": 0.2
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "t": 0.23,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.38,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.176,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 1500,
+      "a": 3000,
+      "t": 0.2
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "t": 0.61,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.76,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.176,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 1500,
+      "a": 3000,
+      "t": 0.2
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    420,
+    520
+   ],
+   "t": 0.99,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.15,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 520,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.15,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

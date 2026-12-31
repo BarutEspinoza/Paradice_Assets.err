@@ -1,0 +1,203 @@
+{
+ "id": "rayo_aire",
+ "categoria": "aire",
+ "descripcion": "Un rayo alcanza la nave: chasquido seco, estallido y lona que arde",
+ "duracion": 3.4,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -3,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.002,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.03,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.015,
+      1
+     ],
+     [
+      0.075,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -1,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 3800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2400
+     ],
+     [
+      0.3,
+      180
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.006,
+      1
+     ],
+     [
+      0.12,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 1.0
+    }
+   ],
+   "vibrato": {
+    "hz": 60,
+    "semitonos": 2.0
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.06,
+   "dur": 3.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.093,
+      1
+     ],
+     [
+      0.465,
+      0.8
+     ],
+     [
+      3.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 900,
+      "a": 140,
+      "t": 2.6
+     },
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 40,
+   "freq_grano": [
+    1600,
+    5600
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -13,
+   "t": 0.35,
+   "dur": 2.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 9000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -8,7 +8,8 @@
 - Etapa 5: cerrada (44 pruebas). Guardado versión 8.
 - Etapa 6: cerrada (51 pruebas). Guardado versión 9.
 - Etapa 7: cerrada (54 pruebas). Guardado versión 10.
-- Etapa 8 (el cielo): siguiente.
+- Etapa 8: cerrada (58 pruebas). Guardado versión 11.
+- Etapa 9 (las grandes metas): siguiente.
 - Intermitentes: `test_escuadron` (límite 2 ms), `test_combate` (bloqueo desde el cliente).
 - Godot 4.6: se baja de la página de descargas de GitHub de godotengine. Pruebas: cada `sandbox/tests/test_*.gd` con `--headless -s`, una por una (usan puertos fijos).
 - Arte: `sandbox/tools/make_pack.sh` con `pixmotor-cli`; tarda 30 minutos.

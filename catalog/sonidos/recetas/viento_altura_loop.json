@@ -1,0 +1,99 @@
+{
+ "id": "viento_altura_loop",
+ "categoria": "aire",
+ "descripcion": "Viento en altura: hondo y ancho, con un silbido fino (bucle)",
+ "duracion": 18,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -14,
+ "loop": true,
+ "crossfade": 3.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": 0,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 290,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.8,
+      "azar": true
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -6,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 200,
+     "q": 0.8,
+     "lfo": {
+      "hz": 0.07,
+      "octavas": 0.5,
+      "azar": true
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "ganancia_db": -22,
+   "env": {
+    "a": 0.01,
+    "d": 0,
+    "s": 1,
+    "r": 0.01
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1900,
+     "q": 7.0,
+     "lfo": {
+      "hz": 0.17,
+      "octavas": 0.5,
+      "azar": true
+     }
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.55,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  }
+ ]
+}

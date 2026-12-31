@@ -97,6 +97,16 @@ const EFECTOS := {
 	"rival_nombre": [-6, 1, 0], "rival_vuelve": [-5, 1, 0], "guerra_tambores": [-9, 1, 0], "alianza_sellada": [-9, 1, 0],
 	"paz_vuelve": [-10, 1, 0], "asalto_lejano": [-10, 1, 0], "vasallo_jura": [-7, 1, 0], "tributo_entrega": [-7, 1, 0],
 	"manada_paso": [-8, 1, 0],
+	# etapa 8: el cielo (salen de world.air, replicado)
+	"quemador_encender": [-6, 2, 40], "quemador_llama": [-8, 2, 40], "quemador_apagado": [-6, 1, 40], "carbon_echar": [-7, 2, 24],
+	"tela_inflar": [-5, 2, 45], "tela_desinflar": [-6, 2, 40], "tela_flamea": [-9, 2, 34], "tela_rasga": [-4, 2, 50],
+	"tela_remendar": [-8, 1, 20], "cuerda_embarcar": [-7, 2, 24], "cuerda_bajar": [-7, 2, 24], "cuerda_cruje": [-10, 2, 26],
+	"amarre_mastil": [-4, 2, 50], "amarre_soltar": [-6, 2, 40], "ancla_echar": [-4, 1, 60], "ancla_subir": [-6, 1, 45],
+	"helices_arranca": [-6, 1, 45], "helices_para": [-7, 1, 45], "helices_pedaleo": [-10, 2, 24], "timon_vira": [-8, 1, 30],
+	"casco_aire_cruje": [-9, 2, 30], "cesta_cruje": [-10, 2, 20], "gas_alarma": [-4, 1, 50], "gas_cargar": [-7, 1, 24],
+	"gas_barril": [-6, 1, 16], "lastre_soltar": [-6, 2, 30], "toma_tierra": [-6, 2, 40], "golpe_tierra": [-3, 2, 60],
+	"rayo_aire": [-2, 2, 120], "racha_tormenta": [-7, 2, 40], "piratas_cuerno": [-6, 1, 0], "piratas_flecha": [-5, 2, 40],
+	"piratas_gritos": [-7, 1, 50], "piratas_huyen": [-7, 1, 0],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -109,14 +119,16 @@ const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10
 	"ambiente_invierno_dia": -9.0, "ambiente_invierno_noche": -9.0,
 	"abejas_loop": -11.0, "avispones_loop": -9.0,
 	"ambiente_subsuelo": -9.0, "ambiente_cavernas": -9.0, "ambiente_profundo": -8.0, "ambiente_corazon": -8.0,
-	"ambiente_submarino": -7.0, "mercado_loop": -12.0, "taberna_loop": -11.0}
+	"ambiente_submarino": -7.0, "mercado_loop": -12.0, "taberna_loop": -11.0,
+	"viento_altura_loop": -9.0, "helices_loop": -10.0}
 const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
 	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
 	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0,
 	"musica_cueva": -12.0, "musica_mar": -12.0,
 	"musica_pueblo_dia": -12.0, "musica_pueblo_noche": -13.0, "musica_fiesta": -11.0,
 	"musica_asalto_aviso": -12.0, "musica_asalto_combate": -11.0, "musica_asalto_fin": -11.0,
-	"musica_rastrojeros": -12.0, "musica_rio": -12.0, "musica_grises": -12.0}
+	"musica_rastrojeros": -12.0, "musica_rio": -12.0, "musica_grises": -12.0,
+	"musica_vuelo": -11.0, "musica_tormenta_aire": -11.0}
 ## bandidos: especie -> voz (suenan con los mismos estados que los bichos, sin voz de reposo)
 const BANDIDOS := {"bandido": "bandido", "bandido_escudo": "bandido", "bandido_lanza": "bandido",
 	"bandido_arquero": "bandido", "jefa": "jefa"}
@@ -164,7 +176,7 @@ const MENSAJES := [["Compras ", "monedas"], ["Vendes ", "monedas"], ["Encargo cu
 	["Necesitas", "ui_error"], ["necesitas", "ui_error"], ["Inventario lleno", "ui_error"], ["No se puede", "ui_error"],
 	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"],
 	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"], ["Barrenando:", "taladro"], ["Tu caballo viene", "silbido"],
-	["Ningún caballo te oye", "silbido"], ["Has botado", "chapoteo"], ["Has pescado", "pez_sacado"]]
+	["Ningún caballo te oye", "silbido"], ["Las burbujas del pantano", "gas_barril"], ["Has botado", "chapoteo"], ["Has pescado", "pez_sacado"]]
 ## facción -> lo que se oye a lo lejos de su trabajo diurno
 const LABOR_LEJANA := {"rastrojeros": "hacha_lejana", "rio": "remos_lejanos", "grises": "pico_lejano"}
 const CAMPO_M := 28.0          # dentro: su campamento y su tema
@@ -176,7 +188,7 @@ const SIN_TONO := ["campana_alarma", "campana_fin", "orden_reunir", "orden_mante
 	"expedicion_llega", "hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
 	"gallo_amanecer", "aviso_atardecer", "dormir", "campana_hora", "cuerno_rastrojeros", "cuerno_rio", "cuerno_grises",
 	"silbido_rastrojeros", "silbido_rio", "silbido_grises", "alianza_sellada", "paz_vuelve", "vasallo_jura",
-	"faccion_tregua", "faccion_regalo", "guerra_tambores", "fiesta_palmas"]
+	"faccion_tregua", "faccion_regalo", "guerra_tambores", "fiesta_palmas", "gas_alarma", "piratas_cuerno", "piratas_huyen"]
 ## Gente del pueblo (grupo "npc")
 const GENTE_PAUSA := 4.0       # s entre dos murmullos, sean de quien sean
 const GENTE_PERSONA := 10.0    # s antes de que repita la misma persona
@@ -189,8 +201,11 @@ const OFICIO_SONIDO := {"agricultor": ["oficio_azada", 1.5], "lenador": ["golpe_
 	"minero": ["mineral_golpe", 1.4], "pastor": ["comedero", 3.5], "cocinero": ["oficio_cocina", 2.4],
 	"constructor": ["oficio_martillo", 1.1], "guardia": ["oficio_armas", 7.0], "cazador": ["arco_tensar", 3.0],
 	"comerciante": ["monedas", 6.0], "sanador": ["oficio_vendas", 2.8]}
-const BUCLE_ALCANCE := {"mercado_loop": 24.0, "taberna_loop": 20.0}   # el resto, 16 m
+const BUCLE_ALCANCE := {"mercado_loop": 24.0, "taberna_loop": 20.0, "helices_loop": 34.0}   # el resto, 16 m
 const CAMPANADAS := [9, 12, 15, 18, 21]   # horas que toca la campana del pueblo
+const RAYO_TELA := 20.0        # tela perdida de golpe a partir de la que es un rayo
+const FLECHA_TELA := 5.5       # hasta aquí, con piratas encima, es una flecha
+const GAS_AVISO := 0.2         # parte del depósito por debajo de la que suena la alarma
 
 var mudo := false                 # sin salida de audio (pruebas sin cabeza); la lógica sigue igual
 var noche_forzada := false
@@ -271,6 +286,8 @@ var _rodar_t := 0.0
 var _fiesta_t := 0.0
 var _fiesta_n := 0
 var _en_fiesta := false
+var vuelo := ""                    # el jugador local en el aire: "vuelo", "tormenta_aire" o ""
+var _naves: Dictionary = {}        # id de nave -> estado observado (con sus esperas)
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -290,7 +307,7 @@ func _ready() -> void:
 		_voces.append({"p": p, "id": "", "hasta": 0.0, "desde": 0.0})
 	_trabajo = _plano("Efectos")
 	_musica = _plano("Musica")
-	for c in ["base", "agua", "bichos", "clima", "viento"]:
+	for c in ["base", "agua", "bichos", "clima", "viento", "altura"]:
 		_capas[c] = {"nombre": c, "id": "", "i": 0, "p": [_plano("Ambiente"), _plano("Ambiente")]}
 	get_tree().node_added.connect(_on_node)
 
@@ -570,6 +587,7 @@ func frame(main: Node, delta: float) -> void:
 	_observar_gente(world, delta)
 	_observar_asalto(world)
 	_observar_mundo_vivo(world, delta)
+	_observar_aire(world, lp, delta)
 	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
@@ -1027,6 +1045,129 @@ func _observar_mundo_vivo(world: Node, delta: float) -> void:
 			_fiesta_n += 1
 			play("fiesta_vitores" if _fiesta_n % 2 == 0 else "fiesta_palmas", plaza)
 
+# ------------------------------------------------------------------ el cielo
+## Globos y dirigibles: todo se deduce de world.air.list (replicado), así que suena igual en anfitrión y cliente.
+func _observar_aire(world: Node, lp: Node, delta: float) -> void:
+	var air: Variant = world.get("air")
+	vuelo = ""
+	if air == null:
+		return
+	var vistos: Dictionary = {}
+	for id in air.list:
+		var c: Dictionary = air.list[id]
+		var ahora := _foto_nave(c)
+		var o: Dictionary = _naves.get(id, {})
+		if o.is_empty():          # recién vista: callada hasta que le pase algo
+			o = {"esperas": {}}
+		else:
+			_cambios_nave(c, o, ahora)
+		o.merge(ahora, true)
+		vistos[id] = o
+		_ratos_nave(world, c, o, delta)
+	_naves = vistos
+	var mia: int = air.craft_of(lp.peer_id)
+	var alto := 0.0
+	if mia != -1 and _naves.has(mia) and _naves[mia]["arriba"]:
+		var c: Dictionary = air.list[mia]
+		alto = float(c["h"])
+		vuelo = "tormenta_aire" if Viento.state(world, c["pos"], world.game_time) == "tormenta" else "vuelo"
+	_capa("altura", "viento_altura_loop" if vuelo != "" else "", -8.0 + minf(alto, 3.0) * 3.0)
+
+func _foto_nave(c: Dictionary) -> Dictionary:
+	var h := float(c["h"])
+	return {"arriba": h > 0.001, "h": h, "moored": bool(c["moored"]), "anchored": bool(c.get("anchored", false)),
+		"marcha": bool(c.get("marcha", false)), "rumbo": int(c.get("rumbo", 0)), "lastre": int(c["lastre"]),
+		"fuel": float(c["fuel"]), "tela": float(c["tela"]), "pir": c.has("pir"),
+		"gente": c["aboard"].size() + int(c.get("npc_n", 0)) + int(c.get("troop_n", 0))}
+
+## Lo que acaba de cambiar en una nave: cada cosa toca lo suyo, donde está.
+func _cambios_nave(c: Dictionary, o: Dictionary, a: Dictionary) -> void:
+	var pos: Vector2 = c["pos"]
+	var barco := Dirigible.is_ship(c)
+	var poso: bool = o["arriba"] and not a["arriba"]
+	var pierde: float = float(o["tela"]) - float(a["tela"])
+	if a["moored"] != o["moored"]:
+		play("amarre_mastil" if a["moored"] else "amarre_soltar", pos)
+	if a["anchored"] != o["anchored"]:
+		play("ancla_echar" if a["anchored"] else "ancla_subir", pos)
+	if a["arriba"] and not o["arriba"]:
+		play("tela_inflar", pos)
+	elif poso and not a["moored"]:
+		play("golpe_tierra" if pierde > 0.5 and pierde < RAYO_TELA else "toma_tierra", pos)
+		play("tela_desinflar", pos)
+	if pierde >= RAYO_TELA:
+		play("rayo_aire", pos)
+	elif pierde > 0.5 and not poso:
+		play("piratas_flecha" if a["pir"] and pierde <= FLECHA_TELA else "tela_rasga", pos)
+	elif pierde < -0.5:
+		play("tela_remendar", pos)
+	if float(a["fuel"]) - float(o["fuel"]) > 0.5:
+		play("gas_cargar" if barco else "carbon_echar", pos)
+	elif not barco and a["fuel"] <= 0.0 and o["fuel"] > 0.0:
+		play("quemador_apagado", pos)
+	if a["lastre"] < o["lastre"]:
+		play("lastre_soltar", pos)
+	if a["gente"] != o["gente"]:
+		play("cuerda_embarcar" if a["gente"] > o["gente"] else "cuerda_bajar", pos)
+	if a["marcha"] != o["marcha"]:
+		play("helices_arranca" if a["marcha"] else "helices_para", pos)
+	if a["rumbo"] != o["rumbo"]:
+		play("timon_vira", pos)
+	if a["pir"] != o["pir"]:
+		play("piratas_cuerno" if a["pir"] else "piratas_huyen", pos)
+		if a["pir"]:
+			_choque(pos)
+
+## Toca `id` cada [a, b] segundos mientras `si`; la primera vez, enseguida.
+func _rato(o: Dictionary, id: String, si: bool, delta: float, a: float, b: float, pos: Vector2) -> void:
+	var e: Dictionary = o["esperas"]
+	if not si:
+		e.erase(id)
+		return
+	var t: float = float(e.get(id, randf_range(0.2, 0.8))) - delta
+	if t <= 0.0:
+		t = randf_range(a, b)
+		play(id, pos)
+	e[id] = t
+
+## Lo que se repite mientras dura: quemador, tela, crujidos, pedales, alarma, tormenta y piratas.
+func _ratos_nave(world: Node, c: Dictionary, o: Dictionary, delta: float) -> void:
+	var pos: Vector2 = c["pos"]
+	if pos.distance_to(oyente) > 130.0:
+		o["esperas"].clear()
+		return
+	var barco := Dirigible.is_ship(c)
+	var arriba: bool = o["arriba"]
+	var sube := float(c["vh"]) > 0.01
+	if not barco:
+		var prende: bool = sube and float(c["fuel"]) > 0.0
+		if prende and not o.get("sube", false):
+			play("quemador_encender", pos)
+		o["sube"] = prende
+		_rato(o, "quemador_llama", prende, delta, 2.2, 3.4, pos)
+	var sujeta: bool = o["moored"] or o["anchored"]
+	_rato(o, "cuerda_cruje", sujeta, delta, 6.0, 12.0, pos)
+	_rato(o, "tela_flamea", arriba and not sujeta, delta, 5.0, 10.0, pos)
+	_rato(o, "casco_aire_cruje" if barco else "cesta_cruje", arriba, delta, 5.0, 11.0, pos)
+	_rato(o, "helices_pedaleo", barco and arriba and o["marcha"] and int(c.get("npc_n", 0)) > 0 and float(c["fuel"]) > 0.0,
+		delta, 1.3, 2.0, pos)
+	if barco:
+		_rato(o, "gas_alarma", arriba and float(c["fuel"]) < float(Aire.cfg_of(c)["gas_max"]) * GAS_AVISO, delta, 9.0, 11.0, pos)
+	_rato(o, "racha_tormenta", arriba and Viento.state(world, pos, world.game_time) == "tormenta", delta, 3.5, 7.0, pos)
+	_rato(o, "piratas_gritos", o["pir"], delta, 4.0, 8.0, pos)
+
+## El bucle de las hélices, en el dirigible en marcha más cercano.
+func _sonar_aire(world: Node, cerca: Dictionary) -> void:
+	var air: Variant = world.get("air")
+	if air == null:
+		return
+	for c in air.list.values():
+		if not c.get("marcha", false) or float(c["h"]) <= 0.0 or int(c.get("npc_n", 0)) <= 0 or float(c["fuel"]) <= 0.0:
+			continue
+		var d: float = oyente.distance_to(c["pos"])
+		if d < float(BUCLE_ALCANCE["helices_loop"]) and (not cerca.has("helices_loop") or d < cerca["helices_loop"][0]):
+			cerca["helices_loop"] = [d, c["pos"]]
+
 # ------------------------------------------------------------------ gente y pueblo
 ## Las personas no llaman al audio: se deduce de `state`, `job`, `anim`, `moving` y su ficha (todo replicado).
 ## Murmullos espaciados: una pausa común y otra por persona.
@@ -1227,6 +1368,8 @@ func _vagon(tile: Vector2i, stock: int) -> void:
 	o["stock"] = stock
 
 func _olvidar() -> void:
+	_naves.clear()
+	vuelo = ""
 	campo = ""
 	_en_fiesta = false
 	_enemigos.clear()
@@ -1542,7 +1685,7 @@ func _entorno(world: Node, lp: Node) -> void:
 	if t["estacion"] >= 0:
 		base = ambiente_estacion(base, Weather.season_name(t["estacion"]))
 	var apaga: float = APAGA_AMBIENTE.get(estado, 0.0)
-	_capa("base", base, apaga - (6.0 if bajo_techo else 0.0))
+	_capa("base", base, apaga - (6.0 if bajo_techo else 0.0) - (10.0 if vuelo != "" else 0.0))
 	# de noche, grillos en prado y bosque (primavera y verano), y algún búho alrededor
 	var noche := es_noche(world)
 	var monte := raso and noche and ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), true) == "ambiente_noche"
@@ -1586,6 +1729,7 @@ func _entorno(world: Node, lp: Node) -> void:
 			if d < 16.0 and (not cerca.has(id) or d < cerca[id][0]):
 				cerca[id] = [d, pos]
 	_sonar_pueblo(world, estado, cerca)
+	_sonar_aire(world, cerca)
 	for id in _bucles.keys():
 		if not cerca.has(id):
 			_bucles[id].queue_free()
@@ -1641,6 +1785,8 @@ func _clase_pedida(activa: bool) -> String:
 		return "asalto_fin"
 	if reloj < _combate_hasta:
 		return "combate"
+	if vuelo != "":
+		return vuelo
 	if lugar == "cueva":
 		return "cueva"
 	if lugar != "":
@@ -1676,6 +1822,10 @@ static func _clase(id: String) -> String:
 			return "cueva"
 		"musica_mar":
 			return "mar"
+		"musica_vuelo":
+			return "vuelo"
+		"musica_tormenta_aire":
+			return "tormenta_aire"
 		"musica_pueblo_dia":
 			return "pueblo"
 		"musica_pueblo_noche":
@@ -1710,7 +1860,7 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	_musica_espera -= delta
 	if clase == "tensa" and _clase_antes != "tensa":
 		_musica_espera = minf(_musica_espera, 0.0)
-	elif (clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta"] or clase.begins_with("tema_")) and clase != _clase_antes:
+	elif (clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta", "vuelo", "tormenta_aire"] or clase.begins_with("tema_")) and clase != _clase_antes:
 		_musica_espera = minf(_musica_espera, 4.0)      # el sitio nuevo se presenta pronto
 	_clase_antes = clase
 	if clase == "combate" or clase.begins_with("asalto"):
@@ -1737,6 +1887,8 @@ func _musica_paso(delta: float, activa: bool) -> void:
 				empezar_musica("musica_pueblo_noche")
 			"fiesta":
 				empezar_musica("musica_fiesta")
+			"vuelo", "tormenta_aire":
+				empezar_musica("musica_" + clase)
 			"tema_rastrojeros", "tema_rio", "tema_grises":
 				empezar_musica("musica_" + clase.trim_prefix("tema_"))
 			_:

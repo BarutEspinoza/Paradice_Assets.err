@@ -1,0 +1,184 @@
+{
+ "id": "casco_aire_cruje",
+ "categoria": "aire",
+ "descripcion": "La barquilla y el costillar del dirigible crujen en el aire",
+ "duracion": 1.6,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      72
+     ],
+     [
+      0.375,
+      87.84
+     ],
+     [
+      0.75,
+      77.76
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.75,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.188,
+      1
+     ],
+     [
+      0.525,
+      0.8
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 230,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 19,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9,
+   "t": 0,
+   "dur": 0.75
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      96
+     ],
+     [
+      0.25,
+      117.12
+     ],
+     [
+      0.5,
+      103.68
+     ]
+    ]
+   },
+   "t": 0.9,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.125,
+      1
+     ],
+     [
+      0.35,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 307,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 23,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -16,
+   "t": 0.9,
+   "dur": 0.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    70,
+    90
+   ],
+   "t": 0.8,
+   "dur": 0.3,
+   "decaimiento": 0.4,
+   "golpe_ms": 8,
+   "ganancia_db": -9
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

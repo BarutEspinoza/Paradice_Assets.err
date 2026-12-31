@@ -119,3 +119,16 @@
 10. Pendiente de probar por el propietario: que en un año de juego pase algo contable sin planearlo.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 8 · globos y vista aérea (~296 mil) y viaje acelerado (~172 mil), Sonnet, unidos; guardado versión 11; 56 pruebas en verde · faltan dirigibles, flotas, arte y audio
 - 2026-12-31 · ORCHESTRATOR_32, etapa 8 · dirigibles y flotas (~253 mil), Sonnet; 57 pruebas en verde · falta arte y audio
+- 2026-12-31 · ORCHESTRATOR_32, etapa 8 cerrada · arte y audio (Sonnet, ~280 mil): 34 sonidos, 2 bucles, 2 músicas y las naves · 58 pruebas en verde · subagentes de la etapa: 4, ~1,0 millón; total etapas 1–8 ~13,4 millones
+
+### Resumen de la etapa 8
+1. Vista desde la altura con terreno simplificado, sombra y nubes.
+2. Tres globos: carbón para subir y bajar, viento por tres alturas, mástil de amarre, tormentas.
+3. Viaje con rumbo y 2 horas aceleradas, que se corta ante una interrupción; todos deben aceptar.
+4. Dirigibles: 3 cascos, 4 repartos, tripulación, gas de pantano, bodega y ancla.
+5. Globos de pueblos, dirigibles de los grupos y piratas. Guardado versión 11.
+6. Flojo: el pantano (gas) puede quedar a unos 53 km del inicio; desde arriba no se ven ríos ni construcciones.
+7. Flojo: el coste de la vista aérea solo se midió sin tarjeta gráfica.
+8. Faltan: Gran Faro (amarre), combate cuerpo a cuerpo con piratas.
+9. Sin probar en juego: corte del viaje por un dirigible enemigo, botín de la expedición aérea y mando físico.
+10. Nadie ha volado, mirado en movimiento ni escuchado nada de esto.

@@ -1,0 +1,337 @@
+{
+ "id": "ancla_echar",
+ "categoria": "aire",
+ "descripcion": "Ancla desde el aire: cadena que corre y golpe lejano abajo",
+ "duracion": 2.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    500,
+    700
+   ],
+   "t": 0.0,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -4.0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    590,
+    790
+   ],
+   "t": 0.09,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -4.6
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    680,
+    880
+   ],
+   "t": 0.18,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -5.2
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    770,
+    970
+   ],
+   "t": 0.27,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -5.8
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    500,
+    700
+   ],
+   "t": 0.36,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -6.4
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    590,
+    790
+   ],
+   "t": 0.45,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    680,
+    880
+   ],
+   "t": 0.54,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -7.6
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    770,
+    970
+   ],
+   "t": 0.63,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -8.2
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    500,
+    700
+   ],
+   "t": 0.72,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -8.8
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    590,
+    790
+   ],
+   "t": 0.81,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -9.399999999999999
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    680,
+    880
+   ],
+   "t": 0.9,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -10.0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    770,
+    970
+   ],
+   "t": 0.99,
+   "dur": 0.15,
+   "decaimiento": 0.18,
+   "golpe_ms": 1,
+   "ganancia_db": -10.6
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      1
+     ],
+     [
+      0.77,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1600,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    70,
+    90
+   ],
+   "t": 1.65,
+   "dur": 0.5,
+   "decaimiento": 0.6,
+   "golpe_ms": 9,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.65,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.06,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      105
+     ],
+     [
+      0.3,
+      128.1
+     ],
+     [
+      0.6,
+      113.4
+     ]
+    ]
+   },
+   "t": 1.8,
+   "dur": 0.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 336,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 13,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -19,
+   "t": 1.8,
+   "dur": 0.6
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  }
+ ]
+}

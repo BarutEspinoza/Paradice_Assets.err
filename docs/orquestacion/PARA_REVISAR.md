@@ -56,3 +56,10 @@
 - Los campamentos se colocan alrededor del punto de inicio del mundo, no de tu hogar.
 - En la prueba, el campamento de los Grises quedó tapado por el bosque.
 - Sonidos, temas y dibujos de facción sin aprobar.
+
+## Etapa 8
+- Gas solo en pantanos: en la semilla de prueba, a unos 53 km. ¿Se añade otra fuente (comprarlo, fabricarlo)?
+- Controles del globo: adelante/atrás cambian de altura, saltar suelta lastre, U abre quemador y carga; viaje en Y.
+- Aspecto de globos, dirigibles y piratas sin aprobar; sonidos sin escuchar.
+- «Reinos» con varios dirigibles: se usaron los tres grupos de la etapa 7.
+- La opción «mostrar coordenadas» (D25) no existe.

@@ -2,9 +2,7 @@
 class_name Globo
 extends RefCounted
 ## Un paso fijo de un globo (autoridad del anfitrión). Todo lo aleatorio sale de la semilla, la nave y el
-## número de paso: avanzar de golpe o paso a paso da lo mismo. También dibuja el globo (en código).
-
-static var _art: Dictionary = {}
+## número de paso: avanzar de golpe o paso a paso da lo mismo. Su dibujo está en air/arte.gd.
 
 static func level_of(h: float) -> int:
 	return 0 if h <= 0.0 else clampi(roundi(h), 1, 3)
@@ -103,41 +101,6 @@ static func step(air: Aire, c: Dictionary, k: int, dt: float) -> void:
 	c["h"] = nh
 
 # ------------------------------------------------------------------ dibujo
-## Textura del globo visto de lado (tela a rayas, cuerdas y cesta). 16 px de arte por metro de alto.
-static func art(kind: String) -> Texture2D:
-	if not _art.has(kind):
-		var tall := int(float(Aire.data["globos"][kind]["alto_m"]) * 16.0)
-		var wide := int(tall * 0.72)
-		var img := Image.create_empty(wide, tall, false, Image.FORMAT_RGBA8)
-		var cloth: Array = {"globo_pequeno": [Color("c8482e"), Color("eed9a8")], "globo_mediano": [Color("2e6ea8"), Color("eee6d0")],
-			"globo_grande": [Color("5a8a3a"), Color("e8b84a")]}[kind]
-		var cx := wide / 2.0
-		var ry := tall * 0.36
-		for y in int(tall * 0.76):
-			var half := 0.0
-			if y <= ry:
-				half = (wide / 2.0 - 1.0) * sqrt(maxf(0.0, 1.0 - pow((ry - y) / ry, 2)))
-			else:
-				half = lerpf(wide / 2.0 - 1.0, wide * 0.13, pow((y - ry) / (tall * 0.76 - ry), 1.3))
-			for x in wide:
-				var dx := x + 0.5 - cx
-				if absf(dx) > half:
-					continue
-				var u := dx / maxf(half, 1.0)
-				var col: Color = cloth[int((asin(clampf(u, -1.0, 1.0)) / PI + 0.5) * 7.0) % 2]
-				col = col.darkened(clampf(u * 0.3 + 0.05, 0.0, 0.4))
-				if absf(dx) > half - 1.2:
-					col = Color("33221a")
-				img.set_pixel(x, y, col)
-		var bw := int(wide * 0.34)
-		var bh := int(tall * 0.14)
-		for s in [-1, 1]:
-			for i in int(tall * 0.1):
-				img.set_pixel(clampi(int(cx + s * lerpf(wide * 0.12, bw / 2.0 - 1.0, i / (tall * 0.1))), 0, wide - 1), int(tall * 0.76) + i, Color("33221a"))
-		var top := tall - bh
-		img.fill_rect(Rect2i(int(cx - bw / 2.0), top, bw, bh), Color("33221a"))
-		for y in range(top + 1, tall - 1):
-			for x in range(int(cx - bw / 2.0) + 1, int(cx + bw / 2.0) - 1):
-				img.set_pixel(x, y, Color("b98a52") if (x / 3 + y / 3) % 2 == 0 else Color("8a5a30"))
-		_art[kind] = ImageTexture.create_from_image(img)
-	return _art[kind]
+## Textura del globo visto de lado; `fuego` 1 o 2 = quemador encendido.
+static func art(kind: String, fuego: int = 0) -> Texture2D:
+	return AireArte.globo(kind, fuego)

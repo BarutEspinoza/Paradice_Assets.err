@@ -1,0 +1,165 @@
+{
+ "id": "quemador_encender",
+ "categoria": "aire",
+ "descripcion": "Quemador: chispa de pedernal y la llama que prende de golpe",
+ "duracion": 1.4,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2600,
+    3200
+   ],
+   "t": 0,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 1,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2900,
+    3400
+   ],
+   "t": 0.14,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 1,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    3000,
+    7000
+   ],
+   "dur_grano_ms": [
+    2,
+    4
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -10,
+   "t": 0.14,
+   "dur": 0.2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.28,
+   "dur": 1.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.55,
+      0.8
+     ],
+     [
+      1.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 620,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.28,
+   "dur": 1.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      0.55,
+      0.8
+     ],
+     [
+      1.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": [
+      900,
+      1300
+     ],
+     "q": 0.9
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 13,
+     "prof": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 45,
+   "freq_grano": [
+    1800,
+    5200
+   ],
+   "dur_grano_ms": [
+    2,
+    6
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -15.0,
+   "t": 0.28,
+   "dur": 1.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

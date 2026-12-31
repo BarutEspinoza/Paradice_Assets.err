@@ -8,9 +8,6 @@ extends RefCounted
 ## cada una está en un único sitio y se guarda con la clave `air`.
 
 const TYPES := ["carguero", "pasaje", "asalto", "explorador"]
-const TINT := {"carguero": Color("a8743a"), "pasaje": Color("3a78a8"), "asalto": Color("9a2e28"), "explorador": Color("4a8a4a")}
-
-static var _art: Dictionary = {}
 
 static func is_kind(kind: String) -> bool:
 	return Aire.data["dirigibles"].has(kind)
@@ -229,39 +226,6 @@ static func swamp_near(w: World, at: Vector2) -> bool:
 	return false
 
 # ------------------------------------------------------------------ dibujo
-## Dirigible de lado: bolsa alargada a franjas, barquilla colgada y hélice atrás. 16 px por metro de alto.
-static func art(kind: String, tipo: String) -> Texture2D:
-	var key := kind + tipo
-	if not _art.has(key):
-		var tall := int(float(Aire.data["dirigibles"][kind]["alto_m"]) * 16.0)
-		var wide := int(tall * 1.9)
-		var img := Image.create_empty(wide, tall, false, Image.FORMAT_RGBA8)
-		var dark := Color("33221a")
-		var cloth: Color = TINT[tipo]
-		var cx := wide / 2.0
-		var rx := wide / 2.0 - 2.0
-		var ry := tall * 0.3
-		for y in int(ry * 2.0):
-			for x in wide:
-				var u := (x + 0.5 - cx) / rx
-				var v := (y + 0.5 - ry) / ry
-				var d := u * u + v * v
-				if d > 1.0:
-					continue
-				var col := cloth if int((u + 1.0) * 5.0) % 2 == 0 else cloth.lightened(0.35)
-				col = col.darkened(clampf(v * 0.3, 0.0, 0.3))
-				img.set_pixel(x, y, dark if d > 0.9 else col)
-		var top := int(tall * 0.74)
-		var bw := int(wide * 0.42)
-		var left := int(cx - bw / 2.0)
-		for x in [left + 2, left + bw - 3]:
-			img.fill_rect(Rect2i(x, int(ry * 1.7), 1, top - int(ry * 1.7)), dark)
-		img.fill_rect(Rect2i(left, top, bw, tall - top - 2), dark)
-		img.fill_rect(Rect2i(left + 1, top + 1, bw - 2, tall - top - 4), Color("9a6a3c"))
-		for x in range(left + 5, left + bw - 4, 8):
-			img.fill_rect(Rect2i(x, top + 3, 3, 3), Color("f0d8a0"))
-		var px := left - 6
-		img.fill_rect(Rect2i(px, top + 3, 6, 2), dark)
-		img.fill_rect(Rect2i(px - 2, top - 5, 3, 18), Color("c8a878"))
-		_art[key] = ImageTexture.create_from_image(img)
-	return _art[key]
+## Dirigible de lado (air/arte.gd): `crew` pedalean y `frame` es el giro de las hélices.
+static func art(kind: String, tipo: String, crew: int = 0, frame: int = 0) -> Texture2D:
+	return AireArte.dirigible(kind, tipo, crew, frame)

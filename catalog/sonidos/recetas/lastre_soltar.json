@@ -1,0 +1,232 @@
+{
+ "id": "lastre_soltar",
+ "categoria": "aire",
+ "descripcion": "Saco de lastre: nudo que se abre, arena que cae y el tirón hacia arriba",
+ "duracion": 1.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    240,
+    300
+   ],
+   "t": 0,
+   "dur": 0.08,
+   "decaimiento": 0.1,
+   "golpe_ms": 2,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.08,
+   "dur": 1.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      1
+     ],
+     [
+      0.36,
+      0.8
+     ],
+     [
+      1.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 4200,
+      "a": 1600,
+      "t": 1.1
+     },
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 240,
+   "freq_grano": [
+    2000,
+    6000
+   ],
+   "dur_grano_ms": [
+    1,
+    4
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -6,
+   "t": 0.08,
+   "dur": 1.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.1,
+   "dur": 0.16,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.048,
+      0.8
+     ],
+     [
+      0.16,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 520,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.1,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 380,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      150
+     ],
+     [
+      0.2,
+      183.0
+     ],
+     [
+      0.4,
+      162.0
+     ]
+    ]
+   },
+   "t": 1.1,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      1
+     ],
+     [
+      0.28,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 480,
+     "q": 6.0
+    }
+   ],
+   "vibrato": {
+    "hz": 22,
+    "semitonos": 1.1
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    700,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -23,
+   "t": 1.1,
+   "dur": 0.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 8000,
+   "q": 0.707
+  }
+ ]
+}
