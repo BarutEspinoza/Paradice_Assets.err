@@ -33,3 +33,6 @@
 6. No dejar construir en los claros reservados para pueblos.
 7. Sal, ámbar, mármol y añil para los cuatro reinos sin recurso.
 8. Al Corazón nunca se baja por una sima natural.
+- Sin aire te desmayas y despiertas junto al bote o en la orilla, sin perder nada (D12 sin decidir).
+- El caballo se doma con lazo; no se hicieron las «3 manzanas».
+- Toda pesca da «pescado»; la especie se anota pero no hay pantalla que la muestre.

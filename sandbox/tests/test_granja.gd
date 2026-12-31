@@ -417,6 +417,9 @@ func slaughter_tests(o: Vector2i) -> void:
 	await wait_secs(0.3)
 	check(d.list.has(id), "con la tecla mantenida no se sacrifica")
 	await wait_secs(1.0)
+	# la oveja pasea mientras tanto: hay que volver a su lado
+	cp.teleport(sheep.combat_pos().x, sheep.combat_pos().y - 1.0)
+	await wait_secs(0.4)
 	cli.world.eco.ask("srv_animal", [id])
 	check(await wait_until(func(): return not d.list.has(id) and count("piel") == 2 and count("carne_cruda") == 2, 3.0), "a la segunda pulsación: piel y carne")
 

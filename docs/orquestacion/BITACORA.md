@@ -60,3 +60,4 @@
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4-0c capas y fondos (~275 mil) y 4-S + 4A-2 ruinas (~235 mil), Sonnet; 33 pruebas en verde · pendiente para 4-I: excavar en el subsuelo las salas de las ruinas subterráneas; margen de `gen_chunk` justo (126-128 % de v2)
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-4 brújula y mapa (Sonnet) unido
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-1 minería (Sonnet, ~332 mil) unido · pendiente para 4-I: oscuridad bajo tierra, aves fuera del subsuelo
+- 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-3 monturas, 4B-1 buceo y 4B-2 barcos (Sonnet, ~343 mil) unidos; 38 pruebas en verde (199 recetas) · falta arte, audio y 4-I · gasto de subagentes hasta aquí: ~8 millones

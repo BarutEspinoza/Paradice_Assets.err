@@ -1,0 +1,22 @@
+{
+ "_nota": "Peces por estación (PLAN_JUEGO, etapa 2). estaciones vacías = todo el año. porciones = unidades de pescado.",
+ "espera_s": [3.0, 8.0],
+ "cebo_mult": 0.5,
+ "picada_s": 2.5,
+ "especies": {
+  "trucha": {"nombre": "Trucha", "mar": false, "estaciones": ["primavera"], "porciones": 1},
+  "carpa": {"nombre": "Carpa", "mar": false, "estaciones": ["verano"], "porciones": 2},
+  "perca": {"nombre": "Perca", "mar": false, "estaciones": ["verano"], "porciones": 1},
+  "salmon": {"nombre": "Salmón", "mar": false, "estaciones": ["otono"], "porciones": 2},
+  "bagre": {"nombre": "Bagre", "mar": false, "estaciones": ["otono"], "porciones": 2},
+  "lucio": {"nombre": "Lucio", "mar": false, "estaciones": ["invierno"], "porciones": 2, "hielo": true},
+  "pez_dorado": {"nombre": "Pez dorado", "mar": false, "estaciones": [], "porciones": 1},
+  "sardina": {"nombre": "Sardina", "mar": true, "estaciones": ["primavera"], "porciones": 1},
+  "atun": {"nombre": "Atún", "mar": true, "estaciones": ["verano"], "porciones": 3},
+  "caballa": {"nombre": "Caballa", "mar": true, "estaciones": ["invierno"], "porciones": 1},
+  "lubina": {"nombre": "Lubina", "mar": true, "estaciones": [], "porciones": 2},
+  "pez_payaso": {"nombre": "Pez payaso", "mar": true, "estaciones": [], "porciones": 1},
+  "pez_globo": {"nombre": "Pez globo", "mar": true, "estaciones": [], "porciones": 1},
+  "calamar": {"nombre": "Calamar", "mar": true, "estaciones": [], "porciones": 1}
+ }
+}

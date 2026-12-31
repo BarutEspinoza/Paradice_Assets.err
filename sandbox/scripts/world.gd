@@ -89,6 +89,10 @@ var layers: Capas                 # planos: excavado, agujeros y traslado (autor
 var mining: Mineria               # picar, taladro, carga y viejo minero
 var rest: RestNet                # cama, sueño y saco al morir
 var mapa: Mapa                   # mapa descubierto y marcas de cada jugador
+var boats: Boats                 # barcos; montura, buceo y pesca (autoridad del servidor)
+var mounts: Mounts
+var diving: Diving
+var fishing: Fishing
 var sky: Climate                  # estación y tiempo
 var temp: Temperatura             # frío y calor del jugador local
 var fire: Fuego                   # rayos y fuego (autoridad del servidor)
@@ -202,6 +206,14 @@ func _ready() -> void:
 	mapa.name = "Mapa"
 	mapa.world = self
 	add_child(mapa)
+	boats = Boats.new()
+	mounts = Mounts.new()
+	diving = Diving.new()
+	fishing = Fishing.new()
+	for e in [[boats, "Boats"], [mounts, "Mounts"], [diving, "Diving"], [fishing, "Fishing"]]:
+		e[0].name = e[1]
+		e[0].world = self
+		add_child(e[0])
 	sky = Climate.new()
 	sky.name = "Sky"
 	sky.world = self
@@ -267,6 +279,10 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 func _clear() -> void:
 	building.clear()
 	ruins.clear()
+	boats.clear()
+	mounts.clear()
+	diving.clear()
+	fishing.clear()
 	fire.clear()
 	ice.clear()
 	layers.clear()
@@ -333,6 +349,9 @@ func _player_data(id: int) -> Dictionary:
 
 ## Un jugador que se va conserva sus cosas por nombre.
 func forget_peer(id: int) -> void:
+	boats.leave(id)
+	mounts.leave(id)
+	diving.stop(id)
 	if inv.has(id) and names.has(id):
 		saved_players[names[id]] = _player_data(id)
 	eco.jobs.erase(id)
@@ -357,6 +376,8 @@ func load_state(data: Dictionary) -> void:
 	difficulty = String(data.get("difficulty", "normal"))
 	ruins.load_state(data)
 	mining.load_state(data)
+	boats.load_state(data)
+	mounts.load_state(data)
 	rest.load_state(data)
 	mapa.load_state(data)
 	animals.load_state(data.get("animals", {}))
@@ -371,7 +392,8 @@ func save_dict() -> Dictionary:
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
-		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data()}
+		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data(),
+		"boats": boats.save_data(), "mounts": mounts.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -1044,6 +1066,10 @@ func _process(delta: float) -> void:
 		enemies.tick(delta)
 		_tick_travels()
 		animals.tick(delta)
+		mounts.tick(delta)
+		boats.tick(delta)
+		diving.tick(delta)
+		fishing.tick(delta)
 		rest.tick(delta)
 		ruins.tick(delta)
 		fire.tick(delta)
@@ -1170,6 +1196,22 @@ func respawn_point(id: int, pname: String = "") -> Vector2:
 		if b["type"] == "fogata" and mine:
 			return Vector2(e[0].x + 0.5, e[0].y + 1.6)
 	return Vector2(0.5, 0.5)
+
+# ------------------------------------------------------------------ montura, barcos, buceo y pesca (scripts/explore/)
+## F / X (o clic con la caña) del jugador local. true = atendida.
+func explore_use(p: Player, item: String) -> bool:
+	return diving.act(p, item) or fishing.act(p, item) or boats.act(p, item) or mounts.act(p, item)
+
+func explore_prompt(p: Player, item: String) -> String:
+	for s in [diving, fishing, mounts, boats]:
+		var t: String = s.prompt(p, item)
+		if t != "":
+			return t
+	return ""
+
+## U / cruceta arriba: alforjas o carga del barco.
+func explore_cargo(p: Player) -> bool:
+	return (boats.boat_of(p.peer_id) == 0 and mounts.open_cargo(p)) or boats.open_cargo(p)
 
 # ------------------------------------------------------------------ red: utilidades
 func _sender() -> int:
@@ -1299,6 +1341,9 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	fire.join(id)
 	building.send_home(id)
 	animals.join(id)
+	boats.join(id)
+	mounts.join(id)
+	diving.join(id)
 	join_done.emit(id)
 
 @rpc("any_peer", "call_remote", "reliable")

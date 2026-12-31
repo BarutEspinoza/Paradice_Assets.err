@@ -28,25 +28,90 @@
   }
  },
  "objetos": {
-  "mineral_plata": {"nombre": "Mineral de plata", "color": "dfe6ee", "forma": "mineral", "pila": 99},
-  "azufre": {"nombre": "Azufre", "color": "f2e13a", "forma": "mineral", "pila": 99},
-  "amatista": {"nombre": "Amatista", "color": "a45cff", "forma": "mineral", "pila": 99},
-  "esmeralda": {"nombre": "Esmeralda", "color": "2fe07a", "forma": "mineral", "pila": 99},
-  "obsidiana": {"nombre": "Obsidiana", "color": "3a1f55", "forma": "mineral", "pila": 99},
-  "rubi": {"nombre": "Rubí", "color": "ff2a44", "forma": "mineral", "pila": 99},
-  "zafiro": {"nombre": "Zafiro", "color": "2f7bff", "forma": "mineral", "pila": 99},
-  "mineral_mitrilo": {"nombre": "Mineral de mitrilo", "color": "7ffcff", "forma": "mineral", "pila": 99},
-  "mineral_oricalco": {"nombre": "Mineral de oricalco", "color": "ff9a5c", "forma": "mineral", "pila": 99},
-  "mineral_adamantio": {"nombre": "Mineral de adamantio", "color": "9dffb0", "forma": "mineral", "pila": 99},
-  "piedra_luna": {"nombre": "Piedra de luna", "color": "d8d0ff", "forma": "mineral", "pila": 99},
+  "mineral_plata": {
+   "nombre": "Mineral de plata",
+   "color": "dfe6ee",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "azufre": {
+   "nombre": "Azufre",
+   "color": "f2e13a",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "amatista": {
+   "nombre": "Amatista",
+   "color": "a45cff",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "esmeralda": {
+   "nombre": "Esmeralda",
+   "color": "2fe07a",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "obsidiana": {
+   "nombre": "Obsidiana",
+   "color": "3a1f55",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "rubi": {
+   "nombre": "Rubí",
+   "color": "ff2a44",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "zafiro": {
+   "nombre": "Zafiro",
+   "color": "2f7bff",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "mineral_mitrilo": {
+   "nombre": "Mineral de mitrilo",
+   "color": "7ffcff",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "mineral_oricalco": {
+   "nombre": "Mineral de oricalco",
+   "color": "ff9a5c",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "mineral_adamantio": {
+   "nombre": "Mineral de adamantio",
+   "color": "9dffb0",
+   "forma": "mineral",
+   "pila": 99
+  },
+  "piedra_luna": {
+   "nombre": "Piedra de luna",
+   "color": "d8d0ff",
+   "forma": "mineral",
+   "pila": 99
+  },
   "abeja_reina": {
    "nombre": "Abeja reina",
    "color": "f0c020",
    "forma": "gota",
    "pila": 20
   },
-  "gelatina": {"nombre": "Gelatina", "color": "7ad06a", "forma": "gota", "pila": 99},
-  "piel": {"nombre": "Piel", "color": "a06a3c", "forma": "monton", "pila": 99},
+  "gelatina": {
+   "nombre": "Gelatina",
+   "color": "7ad06a",
+   "forma": "gota",
+   "pila": 99
+  },
+  "piel": {
+   "nombre": "Piel",
+   "color": "b9855a",
+   "forma": "monton",
+   "pila": 20
+  },
   "tronco": {
    "nombre": "Tronco",
    "color": "8a5a30",
@@ -205,12 +270,6 @@
    "forma": "comida",
    "pila": 50
   },
-  "piel": {
-   "nombre": "Piel",
-   "color": "b9855a",
-   "forma": "monton",
-   "pila": 20
-  },
   "carne_cruda": {
    "nombre": "Carne cruda",
    "color": "d0505a",
@@ -283,7 +342,12 @@
    "forma": "cubo",
    "pila": 1
   },
-  "reliquia": {"nombre": "Reliquia antigua", "color": "e0c870", "forma": "lingote", "pila": 20},
+  "reliquia": {
+   "nombre": "Reliquia antigua",
+   "color": "e0c870",
+   "forma": "lingote",
+   "pila": 20
+  },
   "pienso": {
    "nombre": "Pienso",
    "color": "c8a050",
@@ -292,27 +356,98 @@
   }
  },
  "aspecto": {
-    "anclaje": ["a8b0b8", "monton"],
-    "escala_mano": ["b98a52", "pieza_escalera"],
-    "montacargas": ["b07840", "mesa"],
-    "taladro_tornillo": ["e4eaf4", "martillo"],
-    "carga_mineria": ["c04838", "cubo"],
-    "vara_zahori": ["b98a52", "palos"],
-    "pico_acero": ["9fc4ff", "pico"],
-    "polvora": ["4a4a52", "monton"],
-    "lingote_plata": ["dfe6ee", "lingote"],
-    "lingote_acero": ["9fc4ff", "lingote"],
-    "lingote_mitrilo": ["7ffcff", "lingote"],
-    "lingote_oricalco": ["ff9a5c", "lingote"],
-    "lingote_adamantio": ["9dffb0", "lingote"],
-    "cancela": ["b98a52", "monton", "eco_cancela"],
-    "comedero": ["b98a52", "monton", "eco_comedero"],
-    "bebedero": ["aab0b6", "monton", "eco_bebedero"],
-    "gallinero": ["a04028", "monton", "eco_gallinero"],
-    "colmenar": ["d8a040", "monton", "eco_colmenar"],
-    "invernadero": ["a8e0f0", "monton", "eco_invernadero"],
-    "brasero": ["f08020", "monton", "eco_brasero"],
-    "pozo_cubierto": ["aab0b6", "monton", "eco_pozo_cubierto"],
+  "anclaje": [
+   "a8b0b8",
+   "monton"
+  ],
+  "escala_mano": [
+   "b98a52",
+   "pieza_escalera"
+  ],
+  "montacargas": [
+   "b07840",
+   "mesa"
+  ],
+  "taladro_tornillo": [
+   "e4eaf4",
+   "martillo"
+  ],
+  "carga_mineria": [
+   "c04838",
+   "cubo"
+  ],
+  "vara_zahori": [
+   "b98a52",
+   "palos"
+  ],
+  "pico_acero": [
+   "9fc4ff",
+   "pico"
+  ],
+  "polvora": [
+   "4a4a52",
+   "monton"
+  ],
+  "lingote_plata": [
+   "dfe6ee",
+   "lingote"
+  ],
+  "lingote_acero": [
+   "9fc4ff",
+   "lingote"
+  ],
+  "lingote_mitrilo": [
+   "7ffcff",
+   "lingote"
+  ],
+  "lingote_oricalco": [
+   "ff9a5c",
+   "lingote"
+  ],
+  "lingote_adamantio": [
+   "9dffb0",
+   "lingote"
+  ],
+  "cancela": [
+   "b98a52",
+   "monton",
+   "eco_cancela"
+  ],
+  "comedero": [
+   "b98a52",
+   "monton",
+   "eco_comedero"
+  ],
+  "bebedero": [
+   "aab0b6",
+   "monton",
+   "eco_bebedero"
+  ],
+  "gallinero": [
+   "a04028",
+   "monton",
+   "eco_gallinero"
+  ],
+  "colmenar": [
+   "d8a040",
+   "monton",
+   "eco_colmenar"
+  ],
+  "invernadero": [
+   "a8e0f0",
+   "monton",
+   "eco_invernadero"
+  ],
+  "brasero": [
+   "f08020",
+   "monton",
+   "eco_brasero"
+  ],
+  "pozo_cubierto": [
+   "aab0b6",
+   "monton",
+   "eco_pozo_cubierto"
+  ],
   "tablones": [
    "c89058",
    "tabla",
@@ -472,12 +607,75 @@
    "c04848",
    "mesa",
    "mob_bed_single"
+  ],
+  "silla_montar": [
+   "7a3a18",
+   "monton"
+  ],
+  "alforjas": [
+   "a8743a",
+   "mochila"
+  ],
+  "snorkel": [
+   "e0b040",
+   "cuerda"
+  ],
+  "mascara_buceo": [
+   "a8e0f0",
+   "monton"
+  ],
+  "aletas": [
+   "3a80c0",
+   "tabla"
+  ],
+  "escafandra": [
+   "b0b8c4",
+   "armadura"
+  ],
+  "aceite_pescado": [
+   "d8c060",
+   "gota"
+  ],
+  "farol_estanco": [
+   "f0c040",
+   "lingote"
+  ],
+  "balsa": [
+   "8a5a30",
+   "tabla"
+  ],
+  "canoa": [
+   "b98a52",
+   "tabla"
+  ],
+  "bote": [
+   "a06a30",
+   "tabla"
+  ],
+  "velero": [
+   "eee6d0",
+   "monton"
   ]
  },
  "herramientas": {
-  "pico_acero": {"tipo": "pico", "nivel": "acero", "durabilidad": 600, "dano": 19},
-  "taladro_tornillo": {"tipo": "taladro", "nivel": "hierro", "durabilidad": 120, "dano": 0},
-  "vara_zahori": {"tipo": "vara", "nivel": "madera", "durabilidad": 999, "dano": 0},
+  "pico_acero": {
+   "tipo": "pico",
+   "nivel": "acero",
+   "durabilidad": 600,
+   "dano": 19
+  },
+  "taladro_tornillo": {
+   "tipo": "taladro",
+   "nivel": "hierro",
+   "durabilidad": 120,
+   "dano": 0
+  },
+  "vara_zahori": {
+   "tipo": "vara",
+   "nivel": "madera",
+   "durabilidad": 999,
+   "dano": 0
+  },
   "hacha_madera": {
    "tipo": "hacha",
    "nivel": "madera",
@@ -615,6 +813,12 @@
    "nivel": "madera",
    "durabilidad": 0,
    "dano": 0
+  },
+  "arpon": {
+   "tipo": "lanza",
+   "nivel": "hierro",
+   "durabilidad": 200,
+   "dano": 14
   }
  },
  "golpes": {
@@ -623,56 +827,56 @@
    11,
    8,
    4,
-  4
+   4
   ],
   "rock": [
    14,
    11,
    8,
    4,
-  3
+   3
   ],
   "ore": [
    0,
    0,
    10,
    5,
-  4
+   4
   ],
   "bush": [
    1,
    1,
    1,
    1,
-  1
+   1
   ],
   "pebble": [
    1,
    1,
    1,
    1,
-  1
+   1
   ],
   "twig": [
    1,
    1,
    1,
    1,
-  1
+   1
   ],
   "flower": [
    1,
    1,
    1,
    1,
-  1
+   1
   ],
   "cavar": [
    0,
    4,
    3,
    2,
-  2
+   2
   ]
  },
  "recursos": {
@@ -964,18 +1168,158 @@
  },
  "desplantador": {
   "_nota": "Probabilidades supuestas. Tiempos de ECONOMIA.md: musgo 10 min, bichos 5 min. El de hierro da +1 musgo y el doble de insectos.",
-  "vuelve_s": {"rock": 600, "pebble": 600, "tree": 300, "twig": 300, "suelo": 300},
+  "vuelve_s": {
+   "rock": 600,
+   "pebble": 600,
+   "tree": 300,
+   "twig": 300,
+   "suelo": 300
+  },
   "tablas": {
-   "rock": [["musgo", 1.0], ["insecto", 0.35], ["caracol", 0.25]],
-   "pebble": [["musgo", 0.6], ["caracol", 0.3], ["lombriz", 0.3]],
-   "tree": [["insecto", 0.7], ["musgo", 0.5], ["caracol", 0.25]],
-   "twig": [["insecto", 0.6], ["caracol", 0.3], ["lombriz", 0.4]],
-   "suelo": [["lombriz", 0.5]]
+   "rock": [
+    [
+     "musgo",
+     1.0
+    ],
+    [
+     "insecto",
+     0.35
+    ],
+    [
+     "caracol",
+     0.25
+    ]
+   ],
+   "pebble": [
+    [
+     "musgo",
+     0.6
+    ],
+    [
+     "caracol",
+     0.3
+    ],
+    [
+     "lombriz",
+     0.3
+    ]
+   ],
+   "tree": [
+    [
+     "insecto",
+     0.7
+    ],
+    [
+     "musgo",
+     0.5
+    ],
+    [
+     "caracol",
+     0.25
+    ]
+   ],
+   "twig": [
+    [
+     "insecto",
+     0.6
+    ],
+    [
+     "caracol",
+     0.3
+    ],
+    [
+     "lombriz",
+     0.4
+    ]
+   ],
+   "suelo": [
+    [
+     "lombriz",
+     0.5
+    ]
+   ]
   }
  },
  "edificios_nota": "Ritmo elegido por el dueño: 8 por minuto en el nivel 1 (material principal). Niveles en proporción al diseño: aserradero x2 = 8, 12, 15, 20, 24 por minuto; mina x8/3 = 8, 10.67, 13.33, 16, 20. Almacén y probabilidades sin cambio. Huerto x8 (pedido del dueño): ciclo /8 y almacén x8, 8 por minuto en el nivel 1. Mejoras que pedían bronce piden ahora hierro (bronce solo armas y armadura).",
  "edificios": {
-    "invernadero": {"niveles": [{"coste": {}, "ciclo": 7.5, "n": 1, "alm": 240, "prob": {"semilla_cultivo": 0.15, "fibra": 0.5}}, {"coste": {"tablones": 20, "piedra": 10, "compost": 6, "vidrio": 6}, "ciclo": 5.625, "n": 1, "alm": 480, "prob": {"semilla_cultivo": 0.18, "fibra": 0.6}}, {"coste": {"tablones": 40, "piedra": 30, "compost": 12, "vasija": 2, "vidrio": 12}, "ciclo": 5.0, "n": 2, "alm": 720, "prob": {"semilla_cultivo": 0.2, "fibra": 0.8}}, {"coste": {"tablones": 60, "ladrillo": 20, "compost": 20, "clavos": 16, "vidrio": 20}, "ciclo": 4.375, "n": 2, "alm": 1120, "prob": {"semilla_cultivo": 0.22, "fibra": 1.0}}, {"coste": {"tablones": 80, "ladrillo": 40, "compost": 30, "lingote_hierro": 8, "vidrio": 30}, "ciclo": 3.75, "n": 3, "alm": 1600, "prob": {"semilla_cultivo": 0.25, "fibra": 1.2}}], "principal": "trigo"},
+  "invernadero": {
+   "niveles": [
+    {
+     "coste": {},
+     "ciclo": 7.5,
+     "n": 1,
+     "alm": 240,
+     "prob": {
+      "semilla_cultivo": 0.15,
+      "fibra": 0.5
+     }
+    },
+    {
+     "coste": {
+      "tablones": 20,
+      "piedra": 10,
+      "compost": 6,
+      "vidrio": 6
+     },
+     "ciclo": 5.625,
+     "n": 1,
+     "alm": 480,
+     "prob": {
+      "semilla_cultivo": 0.18,
+      "fibra": 0.6
+     }
+    },
+    {
+     "coste": {
+      "tablones": 40,
+      "piedra": 30,
+      "compost": 12,
+      "vasija": 2,
+      "vidrio": 12
+     },
+     "ciclo": 5.0,
+     "n": 2,
+     "alm": 720,
+     "prob": {
+      "semilla_cultivo": 0.2,
+      "fibra": 0.8
+     }
+    },
+    {
+     "coste": {
+      "tablones": 60,
+      "ladrillo": 20,
+      "compost": 20,
+      "clavos": 16,
+      "vidrio": 20
+     },
+     "ciclo": 4.375,
+     "n": 2,
+     "alm": 1120,
+     "prob": {
+      "semilla_cultivo": 0.22,
+      "fibra": 1.0
+     }
+    },
+    {
+     "coste": {
+      "tablones": 80,
+      "ladrillo": 40,
+      "compost": 30,
+      "lingote_hierro": 8,
+      "vidrio": 30
+     },
+     "ciclo": 3.75,
+     "n": 3,
+     "alm": 1600,
+     "prob": {
+      "semilla_cultivo": 0.25,
+      "fibra": 1.2
+     }
+    }
+   ],
+   "principal": "trigo"
+  },
   "aserradero": {
    "niveles": [
     {
@@ -1485,5 +1829,108 @@
   "arcilla": 20,
   "carbon": 10,
   "bayas": 10
+ },
+ "monturas": {
+  "paso_ms": 4.0,
+  "galope_ms": 10.0,
+  "gasto_s": 12.0,
+  "recupera_s": 8.0,
+  "alcance_m": 2.2,
+  "alforjas_huecos": 8,
+  "silbido_m": 100.0,
+  "altura_jinete": 0.75
+ },
+ "barcos": {
+  "balsa": {
+   "vel": 2.0,
+   "carga": 6,
+   "plazas": 2,
+   "alto": 0.15,
+   "tam": [
+    1.8,
+    2.2
+   ]
+  },
+  "canoa": {
+   "vel": 3.6,
+   "carga": 4,
+   "plazas": 2,
+   "alto": 0.1,
+   "tam": [
+    1.0,
+    2.8
+   ]
+  },
+  "bote": {
+   "vel": 3.2,
+   "carga": 12,
+   "plazas": 3,
+   "alto": 0.15,
+   "tam": [
+    1.6,
+    3.0
+   ]
+  },
+  "velero": {
+   "vel": 7.0,
+   "carga": 30,
+   "plazas": 4,
+   "alto": 0.2,
+   "tam": [
+    2.2,
+    4.4
+   ],
+   "vela": true
+  }
+ },
+ "barcos_ajustes": {
+  "deriva_ms": 0.25,
+  "vuelco_s": 6.0
+ },
+ "buceo": {
+  "oxigeno_s": [
+   15,
+   30,
+   60,
+   40
+  ],
+  "fondo": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "gasto": [
+   1.0,
+   1.25,
+   1.5
+  ],
+  "ahogo_dano_s": 5,
+  "manguera_m": 12,
+  "subida_m": 6,
+  "aceite_s": 300,
+  "aletas_mult": 1.35,
+  "cargado_mult": 0.8,
+  "peligro_cada_s": 8,
+  "arpon_m": 3.0,
+  "peligros": [
+   [
+    "medusa",
+    "raya"
+   ],
+   [
+    "medusa",
+    "tiburon"
+   ],
+   [
+    "medusa",
+    "tiburon"
+   ]
+  ],
+  "dano": {
+   "medusa": 4,
+   "raya": 8,
+   "tiburon": 15
+  }
  }
 }

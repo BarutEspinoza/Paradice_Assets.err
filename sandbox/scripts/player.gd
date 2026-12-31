@@ -39,6 +39,7 @@ var dx: float = 0.0   # posicion mostrada (suavizada) para jugadores remotos
 var dz: float = 0.0
 var dy: float = 1.0
 var input_enabled: bool = true
+var ride: Dictionary = {}          # montado, en barco o buceando (scripts/explore/): {type, by, h}
 var build_mode := false            # construyendo: atacar/bloquear/rodar pasan a colocar/quitar/girar
 var injected_dir: Vector2 = Vector2.ZERO   # para pruebas/automatizacion
 var sprint_lock := false                  # L3 alterna correr sin mantener el boton
@@ -284,7 +285,7 @@ func is_gathering() -> bool:
 ## Ataque (combo de dos tajos; en marcha usa walk_attack_*/run_attack_*; parado y manteniendo = golpe fuerte).
 ## src: "raton", "mando" o "".
 func request_attack(src: String = "") -> void:
-	if build_mode or not input_enabled or not st.grounded or swimming or _stun_t > 0.0 or _bow:
+	if build_mode or not ride.is_empty() or not input_enabled or not st.grounded or swimming or _stun_t > 0.0 or _bow:
 		return
 	if _holds_bow():
 		if not _busy() or action.begins_with("hurt"):
@@ -395,7 +396,7 @@ func _adapt_attack(push: float, spd: float) -> void:
 # ------------------------------------------------------------------ comer, beber, daño
 ## Come un objeto del inventario; cura en el fotograma "consume".
 func request_eat(item: String = "bayas") -> bool:
-	if not input_enabled or _busy() or not st.grounded or swimming:
+	if not ride.is_empty() or not input_enabled or _busy() or not st.grounded or swimming:
 		return false
 	_target = {}
 	_food = item
@@ -416,7 +417,7 @@ func water_in_reach() -> Vector2:
 	return world.well_dir(Vector2(px, pz))
 
 func request_drink() -> bool:
-	if not input_enabled or _busy() or not st.grounded or swimming:
+	if not ride.is_empty() or not input_enabled or _busy() or not st.grounded or swimming:
 		return false
 	var u := water_in_reach()
 	if u == Vector2.ZERO:
@@ -528,7 +529,7 @@ func face_to(x: float, z: float) -> void:
 
 ## Recoger / usar: animacion segun el recurso y lo que se lleve en la mano.
 func request_gather(e: Dictionary) -> bool:
-	if _busy() or not st.grounded or swimming:
+	if not ride.is_empty() or _busy() or not st.grounded or swimming:
 		return false
 	var t: Vector2i = e["tile"]
 	face_to(t.x + 0.5, t.y + 0.5)
@@ -654,6 +655,9 @@ func _physics_process(delta: float) -> void:
 		Movement.place(world.wg, st, px, pz)
 		py = st.y
 		dy = py
+	if not ride.is_empty() and action != "death":
+		ride["by"].ride_step(self, delta)
+		return
 	_roll_wait = maxf(0.0, _roll_wait - delta)
 	_stun_t = maxf(0.0, _stun_t - delta)
 	if world.building != null and not st.floor_fn.is_valid():
@@ -934,7 +938,7 @@ func _process(delta: float) -> void:
 		dx += (px - dx) * k
 		dz += (pz - dz) * k
 		dy += (py - dy) * k
-	position = Vector3(dx - world.origin_x, dy, dz - world.origin_z)
+	position = Vector3(dx - world.origin_x, dy + float(ride.get("h", 0.0)), dz - world.origin_z)
 	if actor != null:
 		actor.yaw = facing
 		if actor.layered and loadout != "":
@@ -947,7 +951,7 @@ func _process(delta: float) -> void:
 			actor.seek(anim_start)
 		actor.speed = anim_speed
 		# vadeando la orilla se ven las piernas bajo el agua
-		var wading := world.wg != null and dy < 0.3 and not anim.begins_with("swim") and anim != "death" and world.wg.liquid(dx, dz)
+		var wading := ride.is_empty() and world.wg != null and dy < 0.3 and not anim.begins_with("swim") and anim != "death" and world.wg.liquid(dx, dz)
 		actor.water_row = float(info.get("anchor_px", [0, 0])[1]) - WADE_PX if wading else -1.0
 		label.position.y = _label_y - (0.8 if anim.begins_with("swim") else 0.0)
 		actor.update(delta, world.cam_yaw)

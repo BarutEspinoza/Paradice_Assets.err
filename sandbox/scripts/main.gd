@@ -621,6 +621,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		local_player.teleport(d, 0.5)
 	elif ev.is_action_pressed("comer"):
 		_eat()
+	elif ev.is_action_pressed("mejorar") and local_player != null and world.explore_cargo(local_player):
+		pass
 	elif ev.is_action_pressed("mejorar"):
 		var near := _nearest_bld()
 		if not near.is_empty():
@@ -760,6 +762,10 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 		if ghost_ok:
 			world.ask("srv_place", [placing, ghost_tile.x, ghost_tile.y])
 		return
+	if held() == "cana_pescar" and world.fishing.water_ahead(local_player) != null:
+		if attack:      # mantener pulsado no relanza ni tira
+			world.fishing.act(local_player, held())
+		return
 	# con lazo, tijeras o comida en la mano, el clic va al animal de al lado
 	if (held() in ["lazo", "tijeras"] or held() in AnimalDirector.FOODS) and world.animals.act(local_player, held(), INF):
 		return
@@ -874,13 +880,18 @@ func _nearest_bld() -> Dictionary:
 			return e
 	return {}
 
-func _act_nearest() -> bool:
-	if local_player == null:
+## `repeat`: tecla mantenida (no sube, baja ni lanza la caña una y otra vez).
+func _act_nearest(repeat: bool = false) -> bool:
+	if local_player == null or world.boats.panel_open():
 		return false
 	if try_door():
 		return true
 	if build.active:
 		return false
+	if repeat and (not local_player.ride.is_empty() or world.explore_prompt(local_player, held()) != ""):
+		return false
+	if not repeat and world.explore_use(local_player, held()):
+		return true
 	if world.layers.act(local_player) or world.mining.act(local_player, dig_tile(), self):
 		return true
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
@@ -1008,7 +1019,7 @@ func _process(delta: float) -> void:
 	build.update(delta)
 	world.building.update_view(delta, local_player.px, local_player.pz, local_player.py, cam_yaw)
 	# con un panel abierto el personaje no se mueve (la cruceta y el stick navegan el panel)
-	var blocked := hud.pause_box.visible or ui.any_open()
+	var blocked := hud.pause_box.visible or ui.any_open() or world.boats.panel_open()
 	if blocked != _blocked:
 		_blocked = blocked
 		local_player.input_enabled = not blocked
@@ -1033,7 +1044,7 @@ func _process(delta: float) -> void:
 		if _auto_t > 0.35:
 			_auto_t = 0.0
 			if Input.is_action_pressed("accion"):
-				_act_nearest()
+				_act_nearest(true)
 			else:
 				_click(get_viewport().get_mouse_position(), false)
 	else:
@@ -1049,7 +1060,7 @@ var _blocked := false
 
 func _over_ui() -> bool:
 	var mp := hud.get_global_mouse_position()
-	return ui.any_open() or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
+	return ui.any_open() or world.boats.panel_open() or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
 		or (ui.hotbar.visible and Rect2(ui.hotbar.global_position, Vector2(184, 56)).has_point(mp))
 
 func _update_camera(delta: float) -> void:
@@ -1117,12 +1128,15 @@ func _hud_info(delta: float) -> void:
 	var farm := world.animals.prompt(lp, held())
 	if farm != "":
 		info = farm
+	var explore := world.explore_prompt(lp, held())
+	if explore != "":
+		info = explore
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]
 	if info == "" and not lp.swimming and lp.water_in_reach() != Vector2.ZERO:
 		info = "%s beber agua" % InputHints.tag("F", "X")
-	if lp.swimming:
+	if lp.swimming and explore == "":
 		info = "Nadando: gasta aguante. Vuelve a la orilla para salir."
 	var deep := world.layers.prompt(lp)
 	if deep == "" or Economy.tool_of(held()).get("tipo", "") == "taladro" or held() == "carga_mineria":

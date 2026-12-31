@@ -28,6 +28,7 @@ class State extends RefCounted:
 	var dead: bool = false
 	var can_swim: bool = false    # el agua deja de ser pared (jugadores)
 	var floor_fn: Callable         # (x, z, y, suelo) -> suelo contando los bloques construidos
+	var deny: Callable             # (x, z) -> true si montado o en barco no se puede pasar
 
 static func _gh(wg: WorldGen, s: State, x: float, z: float) -> float:
 	var h := wg.ground_h(x, z)
@@ -44,6 +45,8 @@ static func place(wg: WorldGen, s: State, x: float, z: float) -> void:
 static func _blocked(wg: WorldGen, s: State, px: float, pz: float, limit: float = STEP) -> bool:
 	# el agua es pared para quien no nada, salvo que ya esté dentro (se le rompió el hielo)
 	if not s.can_swim and wg.liquid(px, pz) and not wg.liquid(s.x, s.z):
+		return true
+	if s.deny.is_valid() and s.deny.call(px, pz):
 		return true
 	return _gh(wg, s, px, pz) > s.y + limit
 
