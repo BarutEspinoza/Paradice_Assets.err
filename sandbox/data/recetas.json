@@ -201,6 +201,10 @@
   {"id": "canoa", "nombre": "Canoa", "categoria": "herramientas", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 24, "resina": 2}, "resultado": "canoa", "cantidad": 1, "tiempo_s": 30, "desbloqueo": "mesa_trabajo"},
   {"id": "bote", "nombre": "Bote de remos", "categoria": "herramientas", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 40, "clavos": 12, "resina": 6}, "resultado": "bote", "cantidad": 1, "tiempo_s": 45, "desbloqueo": "mesa_trabajo"},
   {"id": "velero", "nombre": "Velero", "categoria": "herramientas", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 120, "tela": 20, "cuerda": 20, "clavos": 30}, "resultado": "velero", "cantidad": 1, "tiempo_s": 90, "desbloqueo": "mesa_trabajo"},
-  {"id": "gaceta", "nombre": "Gaceta", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 6, "palos": 4}, "resultado": "gaceta", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "mesa_trabajo"}
+  {"id": "gaceta", "nombre": "Gaceta", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 6, "palos": 4}, "resultado": "gaceta", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "mesa_trabajo"},
+  {"id": "estaca", "nombre": "Estaca de zona", "categoria": "construccion", "estacion": "mano", "ingredientes": {"palos": 2}, "resultado": "estaca", "cantidad": 2, "tiempo_s": 2, "desbloqueo": "inicio"},
+  {"id": "caja_sueldos", "nombre": "Caja de sueldos", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 10, "piedra": 4}, "resultado": "caja_sueldos", "cantidad": 1, "tiempo_s": 8, "desbloqueo": "mesa_trabajo"},
+  {"id": "cama_barraca", "nombre": "Cama de barraca", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 5, "fibra": 8}, "resultado": "cama_barraca", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "mesa_trabajo"},
+  {"id": "mesa_comedor", "nombre": "Mesa de comedor", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 10, "palos": 4}, "resultado": "mesa_comedor", "cantidad": 1, "tiempo_s": 8, "desbloqueo": "mesa_trabajo"}
  ]
 }

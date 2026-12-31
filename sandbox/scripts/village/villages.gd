@@ -167,7 +167,8 @@ func report(kind: String, player_name: String, village_id: Vector3i) -> void:
 	add_fact(kind, village_id, "%s %s." % [player_name, what % states[village_id]["name"]])
 
 # ------------------------------------------------------------------ gente en busca de trabajo
-func candidates(village_id: Vector3i, player_name: String = "") -> Array:
+func candidates(village: Variant, player_name: String = "") -> Array:
+	var village_id := id_of(village)
 	var v := by_id(village_id)
 	if v.is_empty():
 		return []
@@ -207,7 +208,24 @@ func _people(vid: Vector3i) -> void:
 	if _peopled.has(vid) or npcs == null or not npcs.has_method("residents"):
 		return
 	_peopled[vid] = true
-	npcs.residents(vid)
+	# una persona por casa: duerme en la primera cama (o en el centro si no hay)
+	var homes: Array = []
+	for h in by_id(vid).get("casas", []):
+		homes.append(h["camas"][0] if not h["camas"].is_empty() else h["centro"])
+	npcs.residents(vid, homes)
+
+## La gente guarda el pueblo como texto: se busca entre los visitados.
+func id_of(village: Variant) -> Vector3i:
+	if village is Vector3i:
+		return village
+	for k in states:
+		if str(k) == String(village):
+			return k
+	return Vector3i.MAX
+
+## Aviso de que alguien de la lista ha sido contratado.
+func hired(village: Variant, ficha: Dictionary, player_name: String = "") -> void:
+	take_candidate(id_of(village), String(ficha.get("id", "")), player_name)
 
 ## Los lobos cazados cuentan para quien tenga el encargo y esté cerca de la presa.
 func _watch_wolves() -> void:

@@ -37,3 +37,8 @@
 - El caballo se doma con lazo; no se hicieron las «3 manzanas».
 - Toda pesca da «pescado»; la especie se anota pero no hay pantalla que la muestre.
 - Bajo tierra y en el fondo se ve un halo de 3 m alrededor de cada jugador; solo salen limos.
+
+## Etapa 5
+- Precios, sueldos y ritmos sin equilibrar jugando.
+- Los vecinos se quedan parados en horas de trabajo; no hay niños, ancianos ni animación de dormir, sentarse o charlar.
+- Sin encargos de escolta ni rescate, ni ferias o caravanas en la gaceta.

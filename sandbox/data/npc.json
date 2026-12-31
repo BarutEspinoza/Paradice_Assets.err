@@ -1,0 +1,48 @@
+{
+ "_nota": "Números de las personas (etapa 5). Horas en horas de juego (1 h = 60 s reales). D7: sueldo 4 a 10 según nivel. D9: en Dura mueren si nadie los rescata.",
+ "nombres": ["Alba", "Bruno", "Carla", "Dario", "Elena", "Fausto", "Gala", "Hugo", "Ines", "Jacobo", "Lara", "Mateo", "Nora", "Oto", "Petra", "Quim", "Rita", "Saul", "Tea", "Urbano", "Vera", "Yago", "Zoe", "Lino"],
+ "rasgos": ["valiente", "prudente", "madrugador", "noctambulo", "gloton", "ordenado", "charlatan", "manitas"],
+ "sueldo_por_nivel": [4, 7, 10],
+ "sueldo_max": 20,
+ "necesidades": {
+  "hambre_h": 4.0, "gloton": 1.3, "comida": 45.0,
+  "cansa_trabajo_h": 6.0, "cansa_ocio_h": 3.5, "duerme_cama_h": 12.5, "duerme_suelo_h": 7.0,
+  "sana_h": 3.0, "hambre_dana_h": 2.0, "frio_dana_h": 2.0,
+  "hambre_baja": 30, "hambre_urgente": 20, "sueno_urgente": 12, "salud_grave": 30
+ },
+ "animo": {
+  "base": 60, "casa": 15, "barraca": 0, "sin_cama": -40, "hacinado": -10, "hacinado_camas": 6,
+  "hambre": -20, "famelico": -55, "paga_dia": -15, "frio": -10, "susto": -10, "comedor": 8,
+  "sueldo_extra": 2, "ordenado": 5, "por_h": 4.0,
+  "se_niega": 25, "se_va": 5, "horas_mal": 48, "dias_sin_paga": 3
+ },
+ "mundo": {
+  "cerca_m": 64, "piensa_s": 0.5, "resumen_s": 10.0, "rutas_por_tick": 2, "red_hz": 8,
+  "andar": 1.9, "correr": 3.6, "peligro_m": 12, "guardia_ve_m": 18,
+  "cofre_m": 40, "caja_m": 48, "comedor_m": 30, "zona_radio": 10, "estacas_m": 24, "zona_max": 48,
+  "carga": 12, "frio_grados": 0, "fuego_m": 3.5,
+  "clima_refugio": ["tormenta", "ventisca"],
+  "rebrote_s": 900, "rescate_s": 60, "levanta_h": 6.0, "tareas_resumen": 4, "camino_resumen_s": 15
+ },
+ "eficacia": {"por_nivel": 0.25, "hambre": 0.5, "triste": 0.7, "contento": 1.15, "manitas": 1.15},
+ "turnos": {
+  "dia": [[6, "comer"], [7, "trabajar"], [12, "comer"], [13, "trabajar"], [18, "comer"], [19, "ocio"], [21, "dormir"]],
+  "noche": [[7, "dormir"], [15, "comer"], [16, "ocio"], [18, "comer"], [19, "trabajar"], [1, "comer"], [2, "trabajar"]],
+  "vecino": [[6, "comer"], [7, "trabajar"], [13, "comer"], [14, "trabajar"], [18, "ocio"], [22, "dormir"]]
+ },
+ "oficios": {
+  "agricultor": {"nombre": "Agricultor", "herramienta": "azada", "ropa": "persona_2_granjero", "equipo": {"main_hand": "hoe", "head": "straw"}},
+  "lenador": {"nombre": "Leñador", "herramienta": "hacha", "ropa": "persona_5_aldeano", "equipo": {"main_hand": "axe", "head": "cap"}, "tarea_s": 90, "anim": "use_axe"},
+  "minero": {"nombre": "Minero", "herramienta": "pico", "ropa": "persona_4_minero", "equipo": {"main_hand": "pickaxe", "head": "miner"}, "tarea_s": 70, "anim": "use_pickaxe",
+   "mina": {"piedra": [2, 4, 1.0], "carbon": [1, 1, 0.35], "mineral_hierro": [1, 1, 0.15]}},
+  "pastor": {"nombre": "Pastor", "herramienta": "", "ropa": "persona_5_aldeano", "equipo": {"main_hand": "staff", "head": "straw"}, "tarea_s": 25},
+  "cocinero": {"nombre": "Cocinero", "herramienta": "", "ropa": "persona_6_mercader", "equipo": {"head": "hood"}, "reserva": 20},
+  "constructor": {"nombre": "Constructor", "herramienta": "martillo", "ropa": "persona_3_herrero", "equipo": {"main_hand": "hammer"}, "tarea_s": 12},
+  "guardia": {"nombre": "Guardia", "herramienta": "lanza|espada|garrote", "ropa": "persona_8_guardia", "equipo": {"main_hand": "spear", "off_hand": "shield_round", "head": "helmet", "body": "leather"}, "golpe_s": 1.3, "alcance_m": 1.6},
+  "cazador": {"nombre": "Cazador", "herramienta": "lanza|arco|espada", "ropa": "persona_9_aventurero", "equipo": {"main_hand": "spear", "body": "leather"}, "tarea_s": 40, "radio_extra": 24},
+  "comerciante": {"nombre": "Comerciante", "herramienta": "", "ropa": "persona_6_mercader", "equipo": {"head": "cap", "back": "backpack"}, "tarea_s": 120, "lote": 10, "reserva": 20,
+   "venta": {"tronco": 0.5, "piedra": 0.5, "tablones": 0.25, "carbon": 1, "fibra": 0.25, "lana": 2, "piel": 2, "leche": 1, "huevo": 1, "verdura": 1, "trigo": 0.5, "mineral_hierro": 2}},
+  "sanador": {"nombre": "Sanador", "herramienta": "", "ropa": "persona_11_mago", "equipo": {"head": "hood"}, "tarea_s": 10, "cura": 35},
+  "vecino": {"nombre": "Vecino", "herramienta": "", "ropa": "persona_5_aldeano", "equipo": {}}
+ }
+}

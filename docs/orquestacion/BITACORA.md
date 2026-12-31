@@ -74,3 +74,4 @@
 8. Faltan: murciélagos, arañas y esqueletos, arte propio de cuevas y fondos, recursos submarinos.
 9. Flojo: sin animaciones de montar, remar ni bucear; generar terreno es ~20 % más lento que antes.
 10. Nadie ha visto este mundo jugando a pie ni ha escuchado los sonidos.
+- 2026-12-31 · ORCHESTRATOR_32, etapa 5 · personas (~332 mil) y pueblos con comercio (~322 mil), Sonnet, unidos y encajados; guardado versión 8; 43 pruebas en verde (cuatro comprobaciones de `test_v3` pasan de «versión 7» a la versión actual) · falta audio

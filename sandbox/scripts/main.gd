@@ -833,7 +833,7 @@ func _act(e: Dictionary) -> void:
 				world.eco.ask("srv_fill")
 			else:
 				local_player.request_drink()
-		elif type in AnimalDirector.BUILDINGS:
+		elif type in AnimalDirector.BUILDINGS or type in NpcDirector.BUILDINGS:
 			world.ask("srv_interact", [e["tile"].x, e["tile"].y])
 		elif type == "cofre":
 			ui.open_chest(e["tile"])
@@ -909,6 +909,8 @@ func _act_nearest(repeat: bool = false) -> bool:
 		return not repeat
 	if not repeat and world.explore_use(local_player, held()):
 		return true
+	if not repeat and _talk():
+		return true
 	if world.layers.act(local_player) or world.mining.act(local_player, dig_tile(), self):
 		return true
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
@@ -938,6 +940,18 @@ func _act_nearest(repeat: bool = false) -> bool:
 		return false
 	_act(list[0])
 	return true
+
+## Persona o mascota al alcance: abre su ficha o llama a la mascota.
+func _talk() -> bool:
+	var n := world.npcs.near(local_player.px, local_player.pz, 1.7)
+	if n != null:
+		ui.open_npc(n.npc_id)
+		return true
+	var m := world.npcs.pet_near(local_player.px, local_player.pz)
+	if m != null:
+		world.npcs.ask("srv_pet", [m.id])
+		return true
+	return false
 
 ## Come lo que se lleve en la mano si es comida; si no, la comida más ligera del inventario.
 func _eat() -> void:
@@ -1163,5 +1177,10 @@ func _hud_info(delta: float) -> void:
 		deep = world.mining.prompt(lp, dig_tile())
 	if deep != "":
 		info = deep
+	var who := world.npcs.near(lp.px, lp.pz, 1.7)
+	if who != null:
+		info = "%s Hablar con %s" % [InputHints.tag("F", "X"), who.display_name]
+	elif world.npcs.pet_near(lp.px, lp.pz) != null:
+		info = "%s Llamar o dejar a la mascota" % InputHints.tag("F", "X")
 	# con un panel abierto el texto de cercanía quedaría escrito encima
 	hud.info_lbl.text = "" if ui.any_open() or hud.pause_box.visible else info

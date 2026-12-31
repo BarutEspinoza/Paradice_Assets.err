@@ -77,7 +77,7 @@ func old_save() -> void:
 	var same := true
 	for k in raw:
 		same = same and (k == "version" or d.get(k) == raw[k])
-	check(int(d.get("version", 0)) == 7 and same, "se abre como versión 7 sin cambiar nada de lo que había")
+	check(int(d.get("version", 0)) == SaveStore.VERSION and same, "se abre en la versión actual sin cambiar nada de lo que había")
 	check(FileAccess.file_exists(SaveStore.dir_of("Seis") + "/mundo.v6.bak"), "queda copia intacta de la v6")
 	# una v6 sin las claves nuevas: solo se añaden vacías
 	var bare := raw.duplicate(true)
@@ -86,7 +86,7 @@ func old_save() -> void:
 	var m7 := SaveStore.migrate(bare.duplicate(true))
 	var added: Array = m7.keys().filter(func(k): return not bare.has(k))
 	added.sort()
-	check(added == ["boats", "maps", "mounts", "quests", "ruins"] and added.all(func(k): return m7[k].is_empty()), "la migración solo añade claves vacías %s" % [added])
+	check(added == ["boats", "maps", "mounts", "npcs", "quests", "ruins", "villages"] and added.all(func(k): return m7[k].is_empty()), "la migración solo añade claves vacías %s" % [added])
 	var m := make_main("Viejo")
 	await process_frame
 	m.start_solo(1, 250000.0, "Ana", Color.RED, "Seis")
@@ -98,7 +98,7 @@ func old_save() -> void:
 	check(types == ["antorcha", "cama", "cofre"] and ow.animals.save_data()["list"].size() == 1, "cofre, antorcha, cama y oveja siguen")
 	m.save_game()
 	var again := SaveStore.load_world("Seis")
-	check(int(again["gen"]) == 2 and int(again["version"]) == 7, "se guarda como v2 en formato 7")
+	check(int(again["gen"]) == 2 and int(again["version"]) == SaveStore.VERSION, "se guarda como v2 en el formato actual")
 	m.back_to_menu()
 	m.queue_free()
 	await phys(3)
@@ -233,7 +233,7 @@ func persistence() -> void:
 	await wait_until(func(): return Vector2(sp.px, sp.pz).distance_to(at) < 0.3, 5.0)
 	srv.save_game()
 	var data := SaveStore.load_world("Grande")
-	check(int(data["version"]) == 7 and int(data["gen"]) == 3 and data["radius"] == 250000.0, "guardado versión 7, gen 3")
+	check(int(data["version"]) == SaveStore.VERSION and int(data["gen"]) == 3 and data["radius"] == 250000.0, "guardado en la versión actual, gen 3")
 	cli.back_to_menu()
 	srv.back_to_menu()
 	await phys(10)

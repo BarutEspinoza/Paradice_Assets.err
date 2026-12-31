@@ -65,6 +65,10 @@ const BUILD := {
 	"colmenar": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Colmenar", "sprite": "eco_colmenar"},
 	"gaceta": {"half": Vector2(0.4, 0.15), "solid": true, "label": "Gaceta", "sprite": "dec_signpost"},
 	"flor": {"half": Vector2(0.2, 0.2), "solid": false, "label": "Flor", "sprite": "nat_daisy"},
+	"estaca": {"half": Vector2(0.1, 0.1), "solid": false, "label": "Estaca de zona", "sprite": "dec_signpost"},
+	"caja_sueldos": {"half": Vector2(0.4, 0.3), "solid": true, "label": "Caja de sueldos", "sprite": "cnt_chest_gold"},
+	"cama_barraca": {"half": Vector2(0.45, 0.48), "solid": true, "label": "Cama de barraca", "sprite": "mob_bed_single"},
+	"mesa_comedor": {"half": Vector2(0.5, 0.35), "solid": true, "label": "Mesa de comedor", "sprite": "mob_table_rect"},
 }
 const MAX_LEVEL := 5
 const WELL_REACH := 1.8        # desde dónde se saca agua del pozo cubierto
@@ -92,6 +96,7 @@ var clock: Clock                 # hora y día
 var lights: Lights               # oscuridad y alcance de las luces
 var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var animals: AnimalDirector      # vida animal (autoridad del servidor)
+var npcs: NpcDirector             # personas (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
 var villages: Villages           # pueblos: comercio, reputación, encargos y gaceta (autoridad del servidor)
@@ -195,6 +200,10 @@ func _ready() -> void:
 	animals.name = "Animals"
 	animals.world = self
 	add_child(animals)
+	npcs = NpcDirector.new()
+	npcs.name = "Npcs"
+	npcs.world = self
+	add_child(npcs)
 	ruins = Ruins.new()
 	ruins.name = "Ruins"
 	ruins.world = self
@@ -397,6 +406,7 @@ func load_state(data: Dictionary) -> void:
 	rest.load_state(data)
 	mapa.load_state(data)
 	animals.load_state(data.get("animals", {}))
+	npcs.load_state(data.get("npcs", {}))
 	sky.season_days = int(data.get("season_days", 7))
 
 func save_dict() -> Dictionary:
@@ -408,6 +418,7 @@ func save_dict() -> Dictionary:
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
+		"npcs": npcs.save_data(),
 		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data(),
 		"boats": boats.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data()}
 
@@ -1084,6 +1095,7 @@ func _process(delta: float) -> void:
 		enemies.tick(delta)
 		_tick_travels()
 		animals.tick(delta)
+		npcs.tick(delta)
 		mounts.tick(delta)
 		boats.tick(delta)
 		diving.tick(delta)
@@ -1362,6 +1374,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	fire.join(id)
 	building.send_home(id)
 	animals.join(id)
+	npcs.join(id)
 	boats.join(id)
 	mounts.join(id)
 	diving.join(id)
@@ -1494,7 +1507,7 @@ func srv_interact(tx: int, tz: int) -> void:
 	if b.is_empty() or not _in_range(id, tx, tz, 4.5):
 		return
 	var def: Dictionary = BUILD[b["type"]]
-	if animals.interact_bld(id, t, b):
+	if animals.interact_bld(id, t, b) or npcs.interact_bld(id, t, b):
 		return
 	if def.has("prod"):
 		eco.collect(id, t, b)
