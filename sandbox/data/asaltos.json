@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "notas": "Asaltos (etapa 6). Aguante 0 o ausente = no se rompe. Piedra y ladrillo no se rompen nunca. Se ajusta sin tocar código.",
+  "aguante": {
+    "defensas": {"empalizada": 200, "porton": 300, "porton_reforzado": 600, "campanario": 250},
+    "madera": {"muro": 150, "murete": 80, "puerta": 150, "ventana": 60, "tejado": 80, "tejado_inclinado": 80, "escalera": 100, "poste": 150, "cerca": 80},
+    "adobe": {"puerta": 150, "cerca": 80, "tejado": 50, "tejado_inclinado": 50}
+  },
+  "reparar": {"parte_del_coste": 0.3, "alcance_m": 3.0},
+  "trampas": {
+    "foso": {"dano": 15, "frena": 0.4},
+    "estacas": {"dano": 15, "frena": 0.5},
+    "trampa_lazo": {"inmoviliza_s": 4.0, "un_uso": true},
+    "cepo": {"dano": 20, "un_uso": true}
+  },
+  "vigias": {"campanario": 30, "torre_piedra": 50}
+}

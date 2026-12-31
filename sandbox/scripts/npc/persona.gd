@@ -34,6 +34,7 @@ var down_t := 0.0
 var door: Variant = null      # puerta abierta por esta persona, pendiente de cerrar
 var cache: Dictionary = {}
 var atascos := 0              # veces que no encontró camino
+var squad := 0                # escuadrón de world.squads (0 = ninguno)
 var _veto: Dictionary = {}    # casilla -> game_time hasta el que no se intenta
 
 # dibujo
@@ -71,6 +72,18 @@ func _tag(y: float) -> Label3D:
 
 func combat_pos() -> Vector2:
 	return Vector2(st.x, st.z)
+
+func es_nino() -> bool:
+	return ficha.get("nino", false)
+
+func targetable() -> bool:
+	return not es_nino() and not state in ["caido", "rendido"]
+
+func combat_radius() -> float:
+	return 0.35
+
+func take_hit(dmg: float, _attacker: int, from: Vector2) -> void:
+	director.golpear(self, dmg, from)
 
 func vetada(t: Vector2i) -> bool:
 	return director.world.game_time < float(_veto.get(t, -INF))
@@ -135,6 +148,8 @@ func draw(delta: float, server: bool) -> void:
 		if state in ["dormir", "caido"] and not moving:
 			actor.show_frame("death", 99)
 		else:
+			if state == "rendido":
+				a = "crouch"
 			actor.play(a if actor.has_anim(a) else "idle")
 		actor.update(delta, w.cam_yaw)
 	var close := Vector2(st.x - w.focus_x, st.z - w.focus_z).length() < 12.0

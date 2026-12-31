@@ -1641,6 +1641,16 @@
   }
  },
  "construccion": {
+    "empalizada": {"madera": "empalizada"},
+    "muro_adarve": {"piedra": "muro_adarve"},
+    "porton": {"madera": "porton"},
+    "porton_reforzado": {"madera": "porton_reforzado"},
+    "campanario": {"madera": "campanario"},
+    "torre_piedra": {"piedra": "torre_piedra"},
+    "foso": {"adobe": "foso"},
+    "estacas": {"madera": "estacas_defensa"},
+    "trampa_lazo": {"madera": "trampa_lazo"},
+    "cepo": {"madera": "cepo"},
   "suelo": {
    "madera": "suelo_tablas",
    "piedra": "suelo_piedra",

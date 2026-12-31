@@ -201,6 +201,9 @@ func add(b: Dictionary, mask: int, o: Vector3, alpha: float = 1.0, tint: Color =
 	var m: String = b["m"]
 	var piece: String = b["p"]
 	var h := Building.THICK
+	if b.has("d"):
+		_defense(b, mask)
+		return
 	match piece:
 		"suelo":
 			_turn = true      # el suelo se distingue de los muros: tablas atravesadas y más oscuras
@@ -266,6 +269,133 @@ func add(b: Dictionary, mask: int, o: Vector3, alpha: float = 1.0, tint: Color =
 				_arms(m, mask, 0.04, y, y + 0.13, 0.92)
 	if cap and piece in ["muro", "ventana", "puerta"]:      # remate claro en la coronación
 		_arms(m, mask, h + 0.04, 0.94, 1.02, 1.25)
+
+## Defensas provisionales: un nivel de la pieza (b["top"] dice cuál).
+func _defense(b: Dictionary, mask: int) -> void:
+	var idx := int(b.get("top", 0))
+	var top := idx == Building.height_of(b) - 1
+	var y0 := 0.0 if idx > 0 else -0.28
+	var ax := Vector3(1, 0, 0) if mask & 3 else Vector3(0, 0, 1)
+	var th := Vector3(ax.z, 0, ax.x)
+	match String(b["d"]):
+		"empalizada":
+			var y1 := 0.72 if top else 1.0
+			for u in _line(mask):
+				var c := Vector3(u.x, 0, u.y)
+				box("madera", c + Vector3(-0.11, y0, -0.11), c + Vector3(0.11, y1, 0.11), 1.0 if int(u.x * 8 + u.y * 8) % 2 == 0 else 0.82)
+				if top:      # punta afilada
+					box("madera", c + Vector3(-0.07, y1, -0.07), c + Vector3(0.07, 0.87, 0.07), 1.15)
+					box("madera", c + Vector3(-0.03, 0.87, -0.03), c + Vector3(0.03, 1.0, 0.03), 1.25)
+			if not top:
+				_arms("puerta", mask, 0.14, 0.55, 0.67)
+		"muro_adarve":
+			_arms("piedra", mask, 0.36, y0, 0.9 if top else 1.0)
+			if top:      # suelo del adarve y almenas a los dos lados
+				box("piedra", Vector3(-0.5, 0.88, -0.5), Vector3(0.5, 1.0, 0.5), 0.9)
+				for side in [-0.42, 0.42]:
+					for along in [-0.3, 0.2]:
+						var p0: Vector3 = ax * along + th * side
+						box("piedra", p0 - th * 0.08 + Vector3(0, 1.0, 0), p0 + ax * 0.22 + th * 0.08 + Vector3(0, 1.35, 0), 1.1)
+		"porton", "porton_reforzado":
+			var iron: bool = b["d"] == "porton_reforzado"
+			for side in [-0.5, 0.36]:
+				box("madera", ax * side - th * 0.3 + Vector3(0, y0, 0), ax * (side + 0.14) + th * 0.3 + Vector3(0, 1.0, 0), 0.85)
+			if top:
+				box("madera", ax * -0.36 - th * 0.3 + Vector3(0, 0.4, 0), ax * 0.36 + th * 0.3 + Vector3(0, 0.8, 0), 0.9)
+			var ph := 0.4 if top else 1.0
+			if b.get("o", false):
+				box("puerta", ax * -0.36, ax * -0.24 + th * 0.75 + Vector3(0, ph, 0))
+				return
+			box("puerta", ax * -0.36 - th * 0.12 + Vector3(0, y0, 0), ax * 0.36 + th * 0.12 + Vector3(0, ph, 0))
+			if iron:      # flejes de hierro
+				for y in ([0.15] if top else [0.2, 0.75]):
+					box("piedra", ax * -0.37 - th * 0.15 + Vector3(0, y, 0), ax * 0.37 + th * 0.15 + Vector3(0, y + 0.1, 0), 0.55)
+			if idx == 0:      # la tranca
+				box("madera", ax * -0.46 - th * 0.34 + Vector3(0, 0.82, 0), ax * 0.46 + th * 0.34 + Vector3(0, 1.0, 0), 1.3)
+		"campanario":
+			for x in [-0.42, 0.28]:
+				for z in [-0.42, 0.28]:
+					box("madera", Vector3(x, y0, z), Vector3(x + 0.14, 1.0, z + 0.14), 0.95)
+			if not top:
+				box("madera", Vector3(-0.42, 0.82, -0.42), Vector3(0.42, 0.9, -0.34), 0.8)
+				box("madera", Vector3(-0.42, 0.82, 0.34), Vector3(0.42, 0.9, 0.42), 0.8)
+			else:      # plataforma, campana y tejadillo
+				box("madera", Vector3(-0.5, 0.9, -0.5), Vector3(0.5, 1.0, 0.5), 1.05)
+				for x in [-0.45, 0.37]:
+					box("madera", Vector3(x, 1.0, -0.06), Vector3(x + 0.08, 1.9, 0.06))
+				box("tejado_adobe", Vector3(-0.2, 1.3, -0.2), Vector3(0.2, 1.55, 0.2), 1.25)
+				box("tejado_adobe", Vector3(-0.12, 1.55, -0.12), Vector3(0.12, 1.72, 0.12), 1.4)
+				box("tejado_madera", Vector3(-0.55, 1.9, -0.55), Vector3(0.55, 2.02, 0.55))
+				box("tejado_madera", Vector3(-0.3, 2.02, -0.3), Vector3(0.3, 2.18, 0.3), 1.1)
+		"torre_piedra":
+			box("piedra", Vector3(-0.46, y0, -0.46), Vector3(0.46, 1.0, 0.46))
+			if idx == 2:      # saeteras
+				box("puerta", Vector3(-0.05, 0.3, 0.46), Vector3(0.05, 0.8, 0.47), 0.3)
+				box("puerta", Vector3(0.46, 0.3, -0.05), Vector3(0.47, 0.8, 0.05), 0.3)
+			if top:
+				box("piedra", Vector3(-0.62, 0.82, -0.62), Vector3(0.62, 1.0, 0.62), 1.05)
+				for x in [-0.62, -0.12, 0.38]:
+					for z in [-0.62, -0.12, 0.38]:
+						if x != -0.12 or z != -0.12:
+							box("piedra", Vector3(x, 1.0, z), Vector3(x + 0.24, 1.35, z + 0.24), 1.15)
+		"foso":
+			box("tejado_madera", Vector3(-0.5, -0.2, -0.5), Vector3(0.5, 0.03, 0.5), 0.3)
+			for z in [-0.5, 0.4]:
+				box("adobe", Vector3(-0.5, 0.0, z), Vector3(0.5, 0.07, z + 0.1), 0.75)
+		"estacas":
+			for x in [-0.34, 0.0, 0.34]:
+				for z in [-0.28, 0.2]:
+					var c := Vector3(x + (0.1 if z > 0.0 else -0.05), 0.0, z)
+					box("madera", c + Vector3(-0.06, -0.2, -0.06), c + Vector3(0.06, 0.3, 0.06))
+					box("madera", c + Vector3(-0.025, 0.3, -0.025), c + Vector3(0.025, 0.55, 0.025), 1.3)
+		"trampa_lazo":
+			for e in [[-0.3, -0.3, 0.3, -0.24], [-0.3, 0.24, 0.3, 0.3], [-0.3, -0.24, -0.24, 0.24], [0.24, -0.24, 0.3, 0.24]]:
+				box("adobe", Vector3(e[0], 0.0, e[1]), Vector3(e[2], 0.06, e[3]), 1.2)
+			box("adobe", Vector3(0.28, 0.0, -0.03), Vector3(0.48, 0.05, 0.03))
+			box("madera", Vector3(0.42, -0.1, -0.05), Vector3(0.5, 0.25, 0.05))
+		"cepo":
+			box("piedra", Vector3(-0.3, 0.0, -0.04), Vector3(0.3, 0.05, 0.04), 0.5)
+			for z in [-0.28, 0.2]:
+				box("piedra", Vector3(-0.3, 0.0, z), Vector3(0.3, 0.07, z + 0.08), 0.6)
+				for i in 5:
+					box("piedra", Vector3(-0.28 + i * 0.13, 0.07, z + 0.02), Vector3(-0.23 + i * 0.13, 0.17, z + 0.06), 1.1)
+
+## Puntos (x, z) de los troncos de un tramo según sus vecinos.
+static func _line(mask: int) -> Array:
+	var res: Array = [Vector2.ZERO]
+	for i in 4:
+		if mask & (1 << i):
+			var u := Vector2(Building.DIR4[i])
+			res.append(u * 0.22)
+			res.append(u * 0.42)
+	return res
+
+## Grietas de una pieza dañada (nivel 1 o 2) sobre las cuatro caras.
+func cracks(b: Dictionary, mask: int, level: int) -> void:
+	var half := 0.13 if Building.id_of(b) in ["empalizada", "cerca", "puerta", "porton", "porton_reforzado"] else 0.27
+	if Building.id_of(b) == "campanario":
+		half = 0.44
+	var zig := [[-0.04, 0.82], [0.05, 0.68], [-0.02, 0.54], [0.07, 0.42], [0.0, 0.28]]
+	for f in [Vector3(0, 0, 1), Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(-1, 0, 0)]:
+		var r := Vector3(f.z, 0, -f.x)
+		for start in ([0.0] if level < 2 else [-0.28, 0.24]):
+			for z in zig:
+				var c: Vector3 = f * (half + 0.02) + r * (z[0] + start) + Vector3(0, z[1], 0)
+				box("puerta", c - r.abs() * 0.025 - f.abs() * 0.012, c + r.abs() * 0.025 + f.abs() * 0.012 + Vector3(0, 0.15, 0), 0.35)
+
+static var _cracks: Dictionary = {}
+
+static func crack_texture(level: int) -> ImageTexture:
+	if not _cracks.has(level):
+		var img := Image.create(PX, PX, false, Image.FORMAT_RGBA8)
+		for start in ([11] if level < 2 else [5, 16]):
+			var x: int = start
+			for y in range(3, 22):
+				x = clampi(x + [-1, 0, 1, 1, -1, 0][(y * 7 + start) % 6], 0, PX - 2)
+				for dx in level:
+					img.set_pixel(x + dx, y, Color(0.1, 0.06, 0.04, 1.0))
+		_cracks[level] = ImageTexture.create_from_image(img)
+	return _cracks[level]
 
 ## Cara superior de la casilla con una textura cenital propia (suelo del pack).
 func _top_quad(tex: Texture2D, y: float) -> void:

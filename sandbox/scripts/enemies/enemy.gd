@@ -35,6 +35,7 @@ var aim := Vector2.ZERO       # dirección del ataque en curso
 var charged := 0.0
 var orbit := 1.0
 var pack := 0
+var squad := 0                # escuadrón de world.squads (0 = ninguno)
 
 # dibujo
 var dx := 0.0
@@ -72,12 +73,19 @@ func setup(p_director: EnemyDirector, p_id: int, p_kind: String) -> void:
 
 func _ready() -> void:
 	var pk := PackDB.get_instance()
-	_art = EnemySheets.info(kind)
-	_sheet = EnemySheets.species(kind)
+	var look: Dictionary = EnemyDirector.species(kind).get("persona", {})
 	actor = SpriteActor.new()
-	add_child(actor)
-	actor.setup(_art, pk.px_per_m)
-	actor.spr.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS     # la sombra dibujada es translúcida
+	if look.is_empty():
+		_art = EnemySheets.info(kind)
+		_sheet = EnemySheets.species(kind)
+		add_child(actor)
+		actor.setup(_art, pk.px_per_m)
+		actor.spr.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS     # la sombra dibujada es translúcida
+	else:                      # personas: el mismo dibujo por capas que jugadores y vecinos
+		_art = {"top_m": 1.9, "top_aviso_m": 1.9}
+		actor.loadout = CharLayers.encode(look["equipo"])
+		add_child(actor)
+		actor.setup(pk.sprites[look["ropa"]], pk.px_per_m)
 	mark = Label3D.new()
 	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	mark.no_depth_test = true
@@ -108,6 +116,10 @@ func set_state(s: String) -> void:
 func combat_pos() -> Vector2:
 	return Vector2(st.x, st.z)
 
+## Ni caídos ni rendidos: a esos no se les golpea.
+func targetable() -> bool:
+	return not state in ["dead", "down", "surrender"]
+
 func combat_radius() -> float:
 	return float(EnemyDirector.species(kind)["radio"])
 
@@ -134,7 +146,10 @@ func draw(delta: float, server: bool) -> void:
 	var w := director.world
 	position = Vector3(dx - w.origin_x, dy, dz - w.origin_z)
 	_measure(delta)
-	_animate(delta)
+	if _sheet.is_empty():
+		_animate_person(delta)
+	else:
+		_animate(delta)
 	# aviso: rojo que late y «!» sobre la cabeza; «?» mientras sospecha
 	var warn := state == "windup"
 	var tint := Color.WHITE
@@ -250,6 +265,26 @@ func _animate(delta: float) -> void:
 			if name == "saltar":
 				offset = _hop_offset(a)
 	actor.position = actor.position.lerp(offset, minf(1.0, delta * 20.0))
+	actor.update(delta, director.world.cam_yaw)
+
+func _animate_person(delta: float) -> void:
+	if hits != seen_hits:
+		seen_hits = hits
+		_flash = 0.12
+	_flash = maxf(0.0, _flash - delta)
+	seen_blows = blows
+	actor.yaw = yaw
+	if state in ["dead", "down"]:
+		actor.show_frame("death", 99)
+	else:
+		var a := "idle"
+		match state:
+			"windup", "attack": a = "attack_slash1"
+			"hurt": a = "hurt"
+			"block": a = "block"
+			"surrender": a = "crouch"
+			_: a = ("run" if vel > 2.6 else "walk") if moving else "idle"
+		actor.play(a if actor.has_anim(a) else "idle")
 	actor.update(delta, director.world.cam_yaw)
 
 func _hop_offset(a: Dictionary) -> Vector3:

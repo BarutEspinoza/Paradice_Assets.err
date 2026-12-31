@@ -90,6 +90,7 @@ static func new_radius() -> float:
 
 var pack: PackDB
 var building: Building           # construcción por bloques
+var defense: Estructuras         # aguante, daños, reparación y trampas de las defensas
 var eco: Eco                     # inventario, fabricación, pala, producción e hitos
 var combat: CombatNet            # golpes, escudo, armadura, flechas (autoridad del servidor)
 var clock: Clock                 # hora y día
@@ -97,6 +98,7 @@ var lights: Lights               # oscuridad y alcance de las luces
 var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var animals: AnimalDirector      # vida animal (autoridad del servidor)
 var npcs: NpcDirector             # personas (autoridad del servidor)
+var squads: Squads                 # táctica de grupo de aliados y enemigos (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
 var villages: Villages           # pueblos: comercio, reputación, encargos y gaceta (autoridad del servidor)
@@ -176,6 +178,10 @@ func _ready() -> void:
 	building.name = "Building"
 	building.world = self
 	add_child(building)
+	defense = Estructuras.new()
+	defense.name = "Defense"
+	defense.world = self
+	add_child(defense)
 	eco = Eco.new()
 	eco.name = "Eco"
 	eco.world = self
@@ -204,6 +210,10 @@ func _ready() -> void:
 	npcs.name = "Npcs"
 	npcs.world = self
 	add_child(npcs)
+	squads = Squads.new()
+	squads.name = "Squads"
+	squads.world = self
+	add_child(squads)
 	ruins = Ruins.new()
 	ruins.name = "Ruins"
 	ruins.world = self
@@ -1096,6 +1106,7 @@ func _process(delta: float) -> void:
 		_tick_travels()
 		animals.tick(delta)
 		npcs.tick(delta)
+		squads.tick(delta)
 		mounts.tick(delta)
 		boats.tick(delta)
 		diving.tick(delta)
@@ -1104,6 +1115,7 @@ func _process(delta: float) -> void:
 		ruins.tick(delta)
 		villages.tick(delta)
 		fire.tick(delta)
+		defense.tick(delta)      # después de mover a todos: las trampas corrigen posiciones
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
 			eco.produce(_acc_prod)

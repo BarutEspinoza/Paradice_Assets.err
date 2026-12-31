@@ -79,7 +79,8 @@ func srv_roll() -> void:
 
 # ------------------------------------------------------------------ golpes del jugador
 func _targets() -> Array:
-	return get_tree().get_nodes_in_group(TARGETS).filter(func(n): return world.is_ancestor_of(n))
+	return get_tree().get_nodes_in_group(TARGETS).filter(func(n):
+		return world.is_ancestor_of(n) and (not n.has_method("targetable") or n.targetable()))
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_swing(yaw: float, heavy: bool) -> void:
@@ -163,6 +164,11 @@ func srv_shoot(yaw: float) -> void:
 		best.take_hit(float(Economy.tool_of(held)["dano"]), id, from)
 	world.send_inv(id)
 	world.eco.wear(id, slot)
+
+## Servidor: dibuja en todos los equipos una flecha que no es de un jugador.
+func show_arrow(from: Vector2, to: Vector2) -> void:
+	cl_arrow.rpc(from, to)
+	cl_arrow(from, to)
 
 @rpc("authority", "call_remote", "reliable")
 func cl_arrow(from: Vector2, to: Vector2) -> void:

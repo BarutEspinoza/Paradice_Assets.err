@@ -13,6 +13,24 @@
   "dura": {"agresivos": true, "dano": 1.3, "cupo": 1.5}
  },
  "ruido": {"golpe": 9, "correr": 7, "rodar": 5, "andar": 4, "agachado": 1.5, "tras_muro": 0.6},
+ "escuadron": {
+  "_nota": "Táctica de grupo (etapa 6). Todo (supuesto): se ajusta al probar.",
+  "piensa_s": 0.3, "grupo_s": 0.5, "rutas_por_paso": 1, "ruta_nodos": 1200,
+  "vista_m": 20, "vista_vigia_m": 40, "cono_grados": 160, "cerca_m": 3, "oido_m": 8, "voz_m": 15,
+  "reaccion_min_s": 0.2, "reaccion_max_s": 0.45, "olvido_s": 8,
+  "andar": 1.9, "correr": 3.6, "arrastrar": 1.2,
+  "entra_m": 3.2, "persigue_m": 14, "distancia_m": 6, "fuego_amigo_m": 0.7, "rotar_vida": 0.35,
+  "turno_s": 2.5, "rescate_m": 16, "seguro_m": 8, "vendar_s": 4, "vendar_sanador_s": 1.5, "vendas_cura": 30,
+  "desangra_s": 30, "rendido_libre_m": 8, "rendido_s": 4,
+  "formacion": {"_nota": "[metros por delante del centro (hacia la amenaza), separación]",
+   "escudero": [1.4, 0.9], "lancero": [0.1, 1.0], "apoyo": [-0.9, 1.1], "arquero": [-2.4, 1.6],
+   "vigia": [-3.0, 1.5], "sanador": [-3.4, 1.2], "atras": [-2.8, 1.0]},
+  "fichas": {"golpe": 2, "tiro": 3},
+  "persona": {"aviso_s": 0.5, "recupera_s": 0.45, "cadencia_s": 1.2, "escudo": 0.6},
+  "arco": {"tensar_s": 0.8, "cadencia_s": 2.0, "alcance_m": 14, "ideal_m": 9, "cerca_m": 2.0, "dano": 9},
+  "moral": {"bajas": 100, "superados": 20, "superados_x": 1.4, "jefe": 10, "sin_jefe": 25, "jugador": 15,
+   "jugador_m": 12, "campana": 15, "repliega": 40, "rinde": 30}
+ },
  "especies": {
   "limo": { "subterraneo": true,
    "vida": 25, "dano": 6, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 2, "momento": "siempre", "desde_dia": 1,
@@ -46,6 +64,11 @@
    "aviso_s": 1.2, "golpe_s": 0.2, "recupera_s": 1.0, "cadencia_s": 2.2, "aguanta": true,
    "ataque_desde_m": 2.1, "alcance_m": 1.5, "vel_ataque": 7.0, "rodea_m": 4.5, "teme_fuego": true,
    "botin": [{"id": "piel", "min": 3, "max": 4}, {"id": "carne_cruda", "min": 3, "max": 5}]
-  }
+  },
+  "bandido": {"natural": false, "rol": "apoyo", "persona": {"ropa": "persona_5_aldeano", "equipo": {"main_hand": "sword", "head": "bandana", "body": "leather"}}, "vida": 70, "dano": 14, "dano_arco": 8, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 0, "momento": "siempre", "desde_dia": 1, "vel": 3.6, "vista_m": 20, "cono_grados": 160, "cerca_m": 3, "aviso_s": 0.55, "alcance_m": 1.5, "botin": [{"id": "moneda", "min": 1, "max": 3}]},
+  "bandido_escudo": {"natural": false, "rol": "escudero", "persona": {"ropa": "persona_5_aldeano", "equipo": {"main_hand": "sword", "off_hand": "shield_round", "head": "helmet", "body": "leather"}}, "vida": 90, "dano": 12, "dano_arco": 8, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 0, "momento": "siempre", "desde_dia": 1, "vel": 3.6, "vista_m": 20, "cono_grados": 160, "cerca_m": 3, "aviso_s": 0.55, "alcance_m": 1.5, "botin": [{"id": "moneda", "min": 1, "max": 3}]},
+  "bandido_lanza": {"natural": false, "rol": "lancero", "persona": {"ropa": "persona_5_aldeano", "equipo": {"main_hand": "spear", "head": "bandana", "body": "leather"}}, "vida": 70, "dano": 15, "dano_arco": 8, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 0, "momento": "siempre", "desde_dia": 1, "vel": 3.6, "vista_m": 20, "cono_grados": 160, "cerca_m": 3, "aviso_s": 0.55, "alcance_m": 1.9, "botin": [{"id": "moneda", "min": 1, "max": 3}]},
+  "bandido_arquero": {"natural": false, "rol": "arquero", "persona": {"ropa": "persona_9_aventurero", "equipo": {"head": "hood", "body": "leather"}}, "vida": 50, "dano": 10, "dano_arco": 8, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 0, "momento": "siempre", "desde_dia": 1, "vel": 3.6, "vista_m": 20, "cono_grados": 160, "cerca_m": 3, "aviso_s": 0.55, "alcance_m": 1.5, "botin": [{"id": "moneda", "min": 1, "max": 3}, {"id": "flechas", "min": 2, "max": 5}]},
+  "jefa": {"natural": false, "rol": "apoyo", "persona": {"ropa": "persona_9_aventurero", "equipo": {"main_hand": "sword", "off_hand": "shield_heater", "head": "helmet", "body": "chain", "back": "cape"}}, "vida": 200, "dano": 24, "dano_arco": 8, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 0, "momento": "siempre", "desde_dia": 1, "vel": 3.6, "vista_m": 20, "cono_grados": 160, "cerca_m": 3, "aviso_s": 0.7, "alcance_m": 1.5, "botin": [{"id": "moneda", "min": 8, "max": 14}], "jefe": true}
  }
 }

@@ -85,6 +85,10 @@ func tick(dt: float) -> void:
 		var players := _players()
 		for id in list.keys():
 			var e: Enemy = list[id]
+			if species(e.kind).has("persona") and e.squad == 0 and e.state != "dead":
+				world.squads.form([e], "bandidos")       # las personas solo saben pelear en grupo
+			if e.squad != 0:
+				continue          # la mueve la táctica de grupo (world.squads)
 			EnemyBrain.step(self, e, players, dt)
 			if e.state == "dead" and e.t >= cfg("muerto_s"):
 				remove(id)
@@ -124,7 +128,7 @@ func _players() -> Array:
 func attackers() -> int:
 	var n := 0
 	for id in list:
-		if list[id].state in ATTACKING:
+		if list[id].squad == 0 and list[id].state in ATTACKING:
 			n += 1
 	return n
 
@@ -134,7 +138,7 @@ func respite(peer: int) -> bool:
 ## Para la cama: ¿hay algún enemigo vivo a menos de `r` metros?
 func near(pos: Vector2, r: float) -> bool:
 	for id in list:
-		if list[id].state != "dead" and list[id].combat_pos().distance_to(pos) < r:
+		if not list[id].state in ["dead", "down", "surrender"] and list[id].combat_pos().distance_to(pos) < r:
 			return true
 	return false
 
@@ -291,6 +295,8 @@ func try_spawn() -> void:
 		kinds.shuffle()
 		for kind in kinds:
 			var s := species(kind)
+			if not s.get("natural", true):
+				continue          # los bandidos solo llegan en un asalto
 			if s.has("prob") and (age < float(_next_ok.get(kind, 0.0)) or randf() > float(s["prob"])):
 				continue          # raro: pocas veces, y con un descanso entre uno y otro
 			var cap := int(s["cupo_por_jugador"])
@@ -332,6 +338,8 @@ func _spawn_group(kind: String, around: Vector2, n: int) -> bool:
 func _despawn(players: Array) -> void:
 	for id in list.keys():
 		var e: Enemy = list[id]
+		if e.squad != 0:
+			continue
 		var best := INF
 		for p in players:
 			best = minf(best, e.combat_pos().distance_to(Vector2(p.px, p.pz)))
@@ -349,13 +357,20 @@ func _despawn(players: Array) -> void:
 # ------------------------------------------------------------------ golpes
 ## Servidor: el enemigo recibe daño de un jugador (lo llama Enemy.take_hit).
 func hurt(e: Enemy, dmg: float, who: int, from: Vector2) -> void:
-	if not multiplayer.is_server() or e.state == "dead" or dmg <= 0.0:
+	if not multiplayer.is_server() or e.state in ["dead", "down", "surrender"] or dmg <= 0.0:
 		return
+	if e.squad != 0:
+		dmg = world.squads.defend(e, dmg, from)
 	e.hp = maxf(0.0, e.hp - dmg)
 	e.hits += 1
 	_net_dirty = true
 	if e.hp <= 0.0:
-		_die(e)
+		if e.squad != 0 and species(e.kind).has("persona") and not species(e.kind).get("jefe", false):
+			world.squads.fall(e)          # cae: los suyos pueden rescatarlo
+		else:
+			_die(e)
+		return
+	if e.squad != 0:
 		return
 	e.target = who
 	e.last_pos = from

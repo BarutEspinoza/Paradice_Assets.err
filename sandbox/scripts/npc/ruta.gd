@@ -36,11 +36,19 @@ static func coste(w: World, t: Vector2i) -> float:
 		return 0.0
 	return res
 
+## ¿Hay una puerta o cancela cerrada en la casilla?
+static func cerrada(w: World, t: Vector2i) -> bool:
+	var blk := w.building.get_block(Vector3i(t.x, 0, t.y))
+	if blk.get("p", "") == "puerta" and not blk.get("o", false):
+		return true
+	var gate := w.get_bld(t)
+	return gate.get("type", "") == "cancela" and not gate.get("o", false)
+
 ## Casillas desde `from` (sin incluirla) hasta `to`, o hasta una vecina si `to` está ocupada. [] = sin camino;
 ## [from] = ya está.
-static func buscar(w: World, from: Vector2i, to: Vector2i) -> Array:
+static func buscar(w: World, from: Vector2i, to: Vector2i, abre: bool = true, tope: int = MAX_NODES) -> Array:
 	var cost_of := {}
-	var goal_free := _cost(w, to, cost_of) > 0.0
+	var goal_free := _cost(w, to, cost_of, abre) > 0.0
 	if _arrived(from, to, goal_free):
 		return [from]
 	var prev := {from: from}
@@ -48,7 +56,7 @@ static func buscar(w: World, from: Vector2i, to: Vector2i) -> Array:
 	var heap: Array = []
 	_push(heap, [_h(from, to), from])
 	var n := 0
-	while not heap.is_empty() and n < MAX_NODES:
+	while not heap.is_empty() and n < tope:
 		var cur: Vector2i = _pop(heap)[1]
 		n += 1
 		if _arrived(cur, to, goal_free):
@@ -60,13 +68,13 @@ static func buscar(w: World, from: Vector2i, to: Vector2i) -> Array:
 		var lv := w.wg.level(cur.x, cur.y)
 		for d in DIRS:
 			var next: Vector2i = cur + d
-			var c := _cost(w, next, cost_of)
+			var c := _cost(w, next, cost_of, abre)
 			if c <= 0.0:
 				continue
 			var step := 1.0
 			if d.x != 0 and d.y != 0:      # en diagonal solo por campo abierto
-				if c >= 2.0 or _cost(w, cur + Vector2i(d.x, 0), cost_of) != 1.0 and _cost(w, cur + Vector2i(d.x, 0), cost_of) != 0.6 \
-						or _cost(w, cur + Vector2i(0, d.y), cost_of) != 1.0 and _cost(w, cur + Vector2i(0, d.y), cost_of) != 0.6:
+				if c >= 2.0 or _cost(w, cur + Vector2i(d.x, 0), cost_of, abre) != 1.0 and _cost(w, cur + Vector2i(d.x, 0), cost_of, abre) != 0.6 \
+						or _cost(w, cur + Vector2i(0, d.y), cost_of, abre) != 1.0 and _cost(w, cur + Vector2i(0, d.y), cost_of, abre) != 0.6:
 					continue
 				step = 1.414
 			var dl := absi(w.wg.level(next.x, next.y) - lv)
@@ -86,10 +94,12 @@ static func _arrived(t: Vector2i, to: Vector2i, goal_free: bool) -> bool:
 		return t == to
 	return t != to and absi(t.x - to.x) <= 1 and absi(t.y - to.y) <= 1
 
-static func _cost(w: World, t: Vector2i, cache: Dictionary) -> float:
+static func _cost(w: World, t: Vector2i, cache: Dictionary, abre: bool) -> float:
 	var v: Variant = cache.get(t)
 	if v == null:
 		v = coste(w, t)
+		if not abre and v > 0.0 and cerrada(w, t):     # quien no abre puertas las trata como muro
+			v = 0.0
 		cache[t] = v
 	return v
 

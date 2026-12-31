@@ -772,6 +772,8 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 		if ghost_ok:
 			world.ask("srv_place", [placing, ghost_tile.x, ghost_tile.y])
 		return
+	if held() == "martillo" and world.defense.repair_near(local_player):
+		return
 	if held() == "cana_pescar" and world.fishing.water_ahead(local_player) != null:
 		if attack:      # mantener pulsado no relanza ni tira
 			world.fishing.act(local_player, held())
@@ -896,6 +898,8 @@ func _nearest_bld() -> Dictionary:
 func _act_nearest(repeat: bool = false) -> bool:
 	if local_player == null or world.boats.panel_open():
 		return false
+	if held() == "martillo" and world.defense.repair_near(local_player):
+		return true
 	if try_door():
 		return true
 	if build.active:
@@ -1168,6 +1172,10 @@ func _hud_info(delta: float) -> void:
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]
+	if held() == "martillo":
+		var fix := world.defense.prompt(lp)
+		if fix != "":
+			info = "%s %s" % [InputHints.tag("Clic / F", "X"), fix]
 	if info == "" and not lp.swimming and lp.water_in_reach() != Vector2.ZERO:
 		info = "%s beber agua" % InputHints.tag("F", "X")
 	if lp.swimming and explore == "":

@@ -461,9 +461,9 @@ func step(dt: float) -> void:
 			if n.think_t <= 0.0:
 				n.think_t += float(mundo("piensa_s"))
 				_pensar(n)
-			if list.has(id):
+			if list.has(id) and not _en_grupo(n):
 				_mover(n, dt)
-		else:
+		elif not _en_grupo(n):
 			n.far_t -= dt
 			if n.far_t <= 0.0:
 				n.far_t += float(mundo("resumen_s"))
@@ -479,6 +479,10 @@ func step(dt: float) -> void:
 	if _net_t >= 1.0 / float(mundo("red_hz")):
 		_net_t = 0.0
 		_send_rows()
+
+## En un escuadrón con órdenes la mueve world.squads (el guardia que pelea solo, no).
+func _en_grupo(n: NPC) -> bool:
+	return n.squad != 0 and not world.squads.list.get(n.squad, {}).get("auto", false)
 
 func _pagar(day: int) -> void:
 	for id in list.keys():
@@ -529,6 +533,10 @@ func _vivir(n: NPC) -> bool:
 	if h <= 0.0:
 		return true
 	if n.ficha.get("vecino", false):
+		if n.state == "caido":          # los vecinos no mueren: se levantan solos
+			n.down_t += h * Clock.DAY_S / 24.0
+			if n.down_t >= float(mundo("levanta_h")) * Clock.DAY_S / 24.0:
+				curar(n, 35.0)
 		return true
 	NpcNeeds.avanzar(n.ficha, h, _contexto(n))
 	var need: Dictionary = n.ficha["necesidades"]
@@ -563,6 +571,8 @@ func _decidir(n: NPC) -> String:
 	var c: Dictionary = data["necesidades"]
 	if n.state == "caido":
 		return "caido"
+	if _en_grupo(n):
+		return "pelear"
 	var brave: bool = n.job == "guardia" or "valiente" in n.ficha["rasgos"]
 	var reach := float(mundo("guardia_ve_m" if brave else "peligro_m"))
 	if world.enemies.near(n.combat_pos(), reach):
@@ -702,6 +712,8 @@ func _mover(n: NPC, dt: float) -> void:
 	if n.state == "caido":
 		return
 	var act := n.actividad
+	if act != "pelear" and n.squad != 0:
+		world.squads.release(n)
 	if act == "pelear":
 		_pelear(n, dt)
 		return
@@ -848,30 +860,31 @@ func _close_door(n: NPC, now: bool) -> void:
 		world.animals.pens.invalidate()
 		world._bc("cl_bld", [t.x, t.y, gate])
 
+## El guardia que pelea solo usa la misma táctica que cualquier grupo (world.squads).
 func _pelear(n: NPC, dt: float) -> void:
-	var c := oficio(n.job)
-	var foe: Enemy = null
-	var bd := float(mundo("guardia_ve_m"))
-	for id in world.enemies.list:
-		var e: Enemy = world.enemies.list[id]
-		var dist := e.combat_pos().distance_to(n.combat_pos())
-		if e.state != "dead" and dist < bd:
-			bd = dist
-			foe = e
 	_estado(n, "pelear")
-	if foe == null:
+	world.squads.act(n, dt)
+
+## Anfitrión: golpe recibido. Cae, pero un golpe no mata (ni toca a niños, caídos o rendidos).
+func golpear(n: NPC, dmg: float, from: Vector2) -> void:
+	if not multiplayer.is_server() or dmg <= 0.0 or not n.targetable():
 		return
-	n.strike_t = maxf(0.0, n.strike_t - dt)
-	var at := foe.combat_pos()
-	if bd > float(c["alcance_m"]):
-		_andar(n, Vector2i(floori(at.x), floori(at.y)), dt, true)
-		return
-	n.yaw = atan2(at.x - n.st.x, at.y - n.st.z)
-	n.anim = "attack_slash1"
-	if n.strike_t <= 0.0:
-		n.strike_t = float(c["golpe_s"])
-		var id := String(n.ficha["equipo"].get("herramienta", {}).get("id", ""))
-		world.enemies.hurt(foe, float(Economy.tool_of(id).get("dano", 4)), 0, n.combat_pos())
+	if n.squad != 0:
+		dmg = world.squads.defend(n, dmg, from)
+	var armor := 0.0
+	var wear: Dictionary = oficio(n.job)["equipo"]
+	armor += float({"leather": 0.2, "chain": 0.35, "plate": 0.5}.get(wear.get("body", ""), 0.0))
+	armor += 0.1 if wear.get("head", "") == "helmet" else 0.0
+	herir(n, dmg * (1.0 - armor))
+	if float(n.ficha["necesidades"]["salud"]) <= 0.0:
+		_estado(n, "caido")
+		n.down_t = 0.0
+		n.tarea = {}
+		n.path = []
+		n.actividad = "caido"
+		n.anim = "idle"
+		n.moving = false
+		world._bc("cl_msg", ["¡%s ha caído!" % n.display_name])
 
 # ------------------------------------------------------------------ resumidas (lejos de todos)
 func _resumen(n: NPC) -> void:

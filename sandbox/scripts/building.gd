@@ -19,6 +19,22 @@ const SITE_WHY := "Aquí hay restos de otro tiempo: no se puede construir"
 const PIECES := ["suelo", "muro", "murete", "puerta", "ventana", "tejado", "tejado_inclinado", "escalera", "poste", "cerca"]
 const PIECE_NAMES := {"suelo": "Suelo", "muro": "Muro", "murete": "Murete", "puerta": "Puerta", "ventana": "Ventana",
 	"tejado": "Tejado plano", "tejado_inclinado": "Tejado inclinado", "escalera": "Escalera", "poste": "Poste", "cerca": "Cerca"}
+## Defensas (etapa 6): no tienen variantes de material. Cada bloque guarda su pieza base en "p" (así puertas,
+## caminos, vista y hogar las entienden sin saber nada más) y la defensa en "d"; "h" = niveles que ocupa.
+const DEFENSES := ["empalizada", "muro_adarve", "porton", "porton_reforzado", "campanario", "torre_piedra",
+	"foso", "estacas", "trampa_lazo", "cepo"]
+const DEF := {"empalizada": {"p": "muro", "m": "madera", "h": 2, "n": "Empalizada"},
+	"muro_adarve": {"p": "muro", "m": "piedra", "h": 2, "n": "Muro con adarve"},
+	"porton": {"p": "puerta", "m": "madera", "h": 3, "n": "Portón"},
+	"porton_reforzado": {"p": "puerta", "m": "madera", "h": 3, "n": "Portón reforzado"},
+	"campanario": {"p": "poste", "m": "madera", "h": 3, "n": "Campanario"},
+	"torre_piedra": {"p": "muro", "m": "piedra", "h": 4, "n": "Torre de piedra"},
+	"foso": {"p": "foso", "m": "adobe", "h": 1, "n": "Foso"},
+	"estacas": {"p": "estacas", "m": "madera", "h": 1, "n": "Estacas"},
+	"trampa_lazo": {"p": "trampa", "m": "madera", "h": 1, "n": "Trampa de lazo"},
+	"cepo": {"p": "trampa", "m": "madera", "h": 1, "n": "Cepo"}}
+const ALL_PIECES := PIECES + DEFENSES
+const NEEDS_BELFRY := "La torre de piedra se levanta sobre un campanario"
 const MATERIALS := ["madera", "piedra", "ladrillo", "adobe"]
 const MATERIAL_NAMES := {"madera": "Madera", "piedra": "Piedra", "ladrillo": "Ladrillo", "adobe": "Adobe"}
 const ENCLOSING := ["muro", "ventana", "puerta"]
@@ -49,6 +65,8 @@ func clear() -> void:
 	_merged.clear()
 	stamps.setup(null)
 	faded.clear()
+	if world != null and world.defense != null:
+		world.defense.invalidate()
 	my_home = null
 
 # ------------------------------------------------------------------ datos
@@ -129,6 +147,30 @@ func base_y(t: Vector2i) -> float:
 			_levels.clear()
 		_levels[t] = world.wg.level(t.x, t.y)
 	return float(_levels[t]) + BASE_LIFT
+
+# ------------------------------------------------------------------ piezas
+## Material con el que se construye de verdad una pieza (las defensas tienen el suyo).
+static func mat_of(piece: String, mat: String) -> String:
+	return DEF[piece]["m"] if DEF.has(piece) else mat
+
+## Identificador de pieza de un bloque (la defensa si lo es).
+static func id_of(b: Dictionary) -> String:
+	return String(b.get("d", b.get("p", "")))
+
+static func name_of_piece(piece: String) -> String:
+	return DEF[piece]["n"] if DEF.has(piece) else PIECE_NAMES[piece]
+
+## Datos de bloque de la base de una pieza nueva.
+static func block_data(piece: String, mat: String, rot: int) -> Dictionary:
+	if DEF.has(piece):
+		return {"p": DEF[piece]["p"], "d": piece, "m": DEF[piece]["m"], "r": rot}
+	return {"p": piece, "m": mat, "r": rot}
+
+## Niveles que ocupa la pieza de un bloque.
+static func height_of(b: Dictionary) -> int:
+	if b.has("d"):
+		return DEF[b["d"]]["h"]
+	return DOOR_H if b.get("p", "") == "puerta" else 1
 
 # ------------------------------------------------------------------ forma
 static func _links(piece: String, other: String) -> bool:
@@ -223,6 +265,9 @@ func solids(x: float, z: float) -> Array:
 ## Altura de la cara pisable de un bloque en (x, z), o -INF si no se puede pisar.
 func top_at(k: Vector3i, b: Dictionary, x: float, z: float) -> float:
 	var y0 := base_y(Vector2i(k.x, k.z)) + k.y
+	# coronación de las defensas donde se puede subir (adarve, torre y campanario)
+	if b.get("d", "") in ["muro_adarve", "torre_piedra", "campanario"] and int(b.get("top", 0)) == height_of(b) - 1:
+		return y0 + 1.0
 	match String(b["p"]):
 		"suelo":
 			return base_y(Vector2i(k.x, k.z))
@@ -285,12 +330,14 @@ func _supported(k: Vector3i, piece: String) -> bool:
 
 ## "" si la pieza se puede colocar; si no, el motivo.
 func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
-	if not piece in PIECES:
+	if not piece in ALL_PIECES:
 		return "Pieza desconocida"
 	var t := Vector2i(k.x, k.z)
 	if piece == "suelo":
 		if k.y != FLOOR_H:
 			return "El suelo va a ras de tierra"
+	elif DEF.has(piece) and k.y != 0:
+		return "Las defensas van a ras de tierra"
 	elif k.y < 0 or k.y > MAX_H or (piece == "puerta" and k.y > MAX_H - DOOR_H + 1):
 		return "Demasiado alto"
 	var wg := world.wg
@@ -309,12 +356,16 @@ func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
 		return SITE_WHY
 	if not world.get_bld(t).is_empty():
 		return "Casilla ocupada"
+	var data := block_data(piece, "madera", rot)
 	var cells: Array = [k]
-	if piece == "puerta":
-		for i in range(1, DOOR_H):
-			cells.append(k + Vector3i(0, i, 0))
+	for i in range(1, height_of(data)):
+		cells.append(k + Vector3i(0, i, 0))
+	var upgrade := piece == "torre_piedra"      # segundo paso: sustituye al campanario
+	if upgrade and get_block(k).get("d", "") != "campanario":
+		return NEEDS_BELFRY
 	for c in cells:
-		if not get_block(c).is_empty():
+		var there := get_block(c)
+		if not there.is_empty() and not (upgrade and there.get("d", "") == "campanario"):
 			return "Casilla ocupada"
 	if not _supported(k, piece):
 		return "Falta apoyo (ponlo junto a otro bloque)"
@@ -326,7 +377,7 @@ func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
 			if (dx == 0 and dz == 0) or World.rect_dist(World.prop_pos(p), t, Vector2(0.5, 0.5)) < world.prop_area_r(p):
 				return "Hay un obstáculo en la casilla"
 	for c in cells:
-		if _player_overlap(boxes_of(c, {"p": piece, "r": rot})):
+		if _player_overlap(boxes_of(c, data)):
 			return "Hay un jugador en la casilla"
 	return ""
 
@@ -371,8 +422,9 @@ func srv_place(piece: String, mat: String, k: Vector3i, rot: int) -> void:
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
-	if not piece in PIECES or not mat in MATERIALS:
+	if not piece in ALL_PIECES or not mat in MATERIALS:
 		return
+	mat = mat_of(piece, mat)
 	var t := Vector2i(k.x, k.z)
 	if not _near(id, t):
 		world._to(id, "cl_msg", ["Demasiado lejos."])
@@ -389,11 +441,18 @@ func srv_place(piece: String, mat: String, k: Vector3i, rot: int) -> void:
 	world.take(id, pay["take"])
 	for item in pay["give"]:
 		world.give(id, item, pay["give"][item], true)
-	var b := {"p": piece, "m": mat, "r": rot, "c": pay["refund"]}
+	var b := block_data(piece, mat, rot)
+	var refund: Dictionary = pay["refund"].duplicate()
+	if piece == "torre_piedra":      # lo que costó el campanario sigue contando al desmontar
+		var old: Dictionary = get_block(k).get("c", {})
+		for item in old:
+			refund[item] = int(refund.get(item, 0)) + int(old[item])
+	b["c"] = refund
 	world._bc_blk(k, b)
-	if piece == "puerta":
-		for i in range(1, DOOR_H):
-			world._bc_blk(k + Vector3i(0, i, 0), {"p": piece, "m": mat, "r": rot, "top": i})
+	for i in range(1, height_of(b)):
+		var top := block_data(piece, mat, rot)
+		top["top"] = i
+		world._bc_blk(k + Vector3i(0, i, 0), top)
 	_check_home(id, t)
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -410,13 +469,18 @@ func srv_remove(k: Vector3i) -> void:
 	if b.has("top"):
 		k.y -= int(b["top"])
 		b = get_block(k)
+	if float(b.get("dmg", 0.0)) > 0.0:      # si no, desmontar y volver a poner sería reparar gratis
+		world._to(id, "cl_msg", ["Está dañado: repáralo con el martillo antes de desmontarlo."])
+		return
 	var refund: Dictionary = b.get("c", {})
-	world._bc_blk(k, {})
-	if b.get("p", "") == "puerta":
-		for i in range(1, DOOR_H):
-			world._bc_blk(k + Vector3i(0, i, 0), {})
+	remove_piece(k, b)
 	for item in refund:          # se devuelve el 100 %
 		world.give(id, item, int(refund[item]), true)
+
+## Servidor: quita una pieza entera desde su base.
+func remove_piece(k: Vector3i, b: Dictionary) -> void:
+	for i in height_of(b):
+		world._bc_blk(k + Vector3i(0, i, 0), {})
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_toggle(k: Vector3i) -> void:
@@ -458,6 +522,7 @@ func apply(k: Vector3i, b: Dictionary) -> void:
 			d.erase(k)
 	_merged.erase(cc)
 	dirty(t)
+	world.defense.invalidate()
 	if not b.is_empty():
 		world._hide_covered(t)
 
@@ -600,14 +665,27 @@ func _rebuild(cc: Vector2i) -> void:
 		var b: Dictionary = d[k]
 		var t := Vector2i(k.x, k.z)
 		var alpha: float = faded.get(k, 1.0)
+		var cracked: int = world.defense.crack_level(k, b)
 		if _view >= 0 and _draw_art(mesh, k, b, alpha, origin):
+			if cracked > 0:
+				_art_cracks(mesh, k, cracked, alpha, origin)
 			continue
 		var cap: bool = get_block(k + Vector3i(0, 1, 0)).is_empty() and k.y >= 0
 		var tex: Texture2D = null
 		if b["p"] == "suelo":       # textura cenital del pack sobre el suelo 3D
 			tex = _floor_tex("bloque_suelo_" + b["m"], posmod(k.x * 7 + k.z * 13, 4))
 		mesh.add(b, mask_of(k, b), Vector3(t.x + 0.5, base_y(t) + maxi(k.y, 0), t.y + 0.5) - origin, alpha, Color.WHITE, cap, tex)
+		if cracked > 0:
+			mesh.cracks(b, mask_of(k, b), cracked)
 	mesh.commit(node)
+
+## Grietas sobre el arte del pack: otro plano de cara a la cámara, justo delante del bloque.
+func _art_cracks(mesh: BuildingMesh, k: Vector3i, level: int, alpha: float, origin: Vector3) -> void:
+	var t := Vector2i(k.x, k.z)
+	var yaw := _view * PI / 2.0
+	var south := Vector3(t.x + 0.5 + sin(yaw) * 0.5, base_y(t), t.y + 0.5 + cos(yaw) * 0.5) - origin
+	mesh.billboard(BuildingMesh.crack_texture(level), Rect2(0, 0, 24, 24), south, 18 * mini(k.y, 3), yaw,
+		deg_to_rad(world.pack.pitch_deg), alpha, 0.06 + 0.01 * k.y)
 
 # ------------------------------------------------------------------ arte del pack (contrato en catalog/README.md)
 const ROOF_ART := {"madera": "tablilla", "piedra": "pizarra", "ladrillo": "teja", "adobe": "paja"}
@@ -654,7 +732,7 @@ static func art_mask(mask: int, view: int) -> int:
 func _draw_art(mesh: BuildingMesh, k: Vector3i, b: Dictionary, alpha: float, origin: Vector3) -> bool:
 	var piece: String = b["p"]
 	var mat: String = b["m"]
-	if piece == "suelo":
+	if b.has("d") or piece == "suelo":      # las defensas aún no tienen arte: se dibujan en código
 		return false
 	var roof := piece in ROOFS
 	# los tejados suben 12 px por hilera a partir del tercer nivel (54 px); el resto, 18 px por nivel
@@ -793,6 +871,8 @@ func _volume(k: Vector3i, b: Dictionary) -> Array:
 			return [[t.x + 0.5, t.y + 0.5, 0.5, 0.5, y0, y0 + 0.6]]
 		"puerta":
 			return [[t.x + 0.5, t.y + 0.5, 0.45, 0.45, y0, y0 + 1.0]]
+		"foso", "estacas", "trampa":      # sin colisión, pero se pueden apuntar para quitarlas
+			return [[t.x + 0.5, t.y + 0.5, 0.45, 0.45, y0 - 0.2, y0 + 0.2]]
 	var res: Array = []
 	for o in boxes_of(k, b):
 		res.append([o[0], o[1], o[2], o[3], y0, y0 + (0.5 if b["p"] == "murete" else 1.0)])
