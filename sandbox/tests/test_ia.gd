@@ -104,6 +104,7 @@ func block(t: Vector2i, piece: String, h: int = 0) -> void:
 	w.building.apply(Vector3i(t.x, h, t.y), {"p": piece, "m": "madera", "r": 0} if piece != "" else {})
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

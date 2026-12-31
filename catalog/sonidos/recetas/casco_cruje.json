@@ -1,0 +1,129 @@
+{
+ "id": "casco_cruje",
+ "categoria": "exploracion",
+ "descripcion": "Casco: cuadernas que crujen y agua contra la madera",
+ "duracion": 1.6,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      130
+     ],
+     [
+      0.3,
+      175
+     ],
+     [
+      0.8,
+      120
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.48,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 620,
+     "q": 4
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 29,
+     "prof": 0.95
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    110,
+    140
+   ],
+   "t": 0.85,
+   "dur": 0.4,
+   "decaimiento": 0.6,
+   "golpe_ms": 7,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.7,
+   "dur": 0.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.21,
+      1
+     ],
+     [
+      0.35,
+      0.8
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 600,
+     "q": 0.9
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

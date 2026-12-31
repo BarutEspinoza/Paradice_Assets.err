@@ -185,6 +185,10 @@ func _count(kind: String = "", around: Vector2 = Vector2.INF) -> int:
 ## "" si `kind` puede aparecer en `pos`; si no, el motivo.
 func can_spawn_at(kind: String, pos: Vector2) -> String:
 	var s := species(kind)
+	# bajo tierra solo lo que vive en las capas 1-4; en el fondo del mar y en los interiores, nada de tierra
+	var plane := world.wg.plane_of(pos.x, pos.y)
+	if plane != 0 and (plane > 4 or not s.get("subterraneo", false)):
+		return "capa"
 	var day := world.clock.day()
 	if not rules()["agresivos"] and s.get("teme_fuego", false):
 		return "dificultad"
@@ -192,12 +196,12 @@ func can_spawn_at(kind: String, pos: Vector2) -> String:
 		return "primera_noche"
 	if day < int(s["desde_dia"]):
 		return "dia_temprano"
-	if s.get("hiberna", false) and world.sky.season() == 3:
+	if s.get("hiberna", false) and world.sky.season_at(pos.x, pos.y) == 3:
 		return "hiberna"
 	if s.has("cupo_global") and _count(kind) >= int(s["cupo_global"]):
 		return "cupo"
 	var night := Clock.is_night(world.hora)
-	if (s["momento"] == "dia" and night) or (s["momento"] == "noche" and not night):
+	if plane == 0 and ((s["momento"] == "dia" and night) or (s["momento"] == "noche" and not night)):
 		return "hora"
 	var players: Array = world.players_root.get_children() if world.players_root != null else []
 	for p in players:
@@ -216,7 +220,8 @@ func can_spawn_at(kind: String, pos: Vector2) -> String:
 	if pos.distance_to(Vector2(0.5, 0.5)) < cfg("inicio_libre_m"):
 		return "inicio"
 	var wg := world.wg
-	if wg.tile_is_water(pos.x, pos.y) or wg.level(tile.x, tile.y) >= 1000 or wg.dist0(tile.x, tile.y) >= wg.d0:
+	if wg.tile_is_water(pos.x, pos.y) or wg.level(tile.x, tile.y) >= 1000 or wg.off_limits(tile.x, tile.y) \
+			or wg.solid_tile(tile.x, tile.y):
 		return "terreno"
 	if s.has("bosque_profundo_m") and not deep_forest(pos, float(s["bosque_profundo_m"])):
 		return "bosque"
@@ -301,7 +306,7 @@ func try_spawn() -> void:
 func _spawn_group(kind: String, around: Vector2, n: int) -> bool:
 	# en invierno los lobos prueban primero por el lado de la casa y más cerca (nunca a menos de `aparece_min_m`)
 	var house := Vector2.INF
-	if species(kind).get("invierno_casas", false) and world.sky.season() == 3:
+	if species(kind).get("invierno_casas", false) and world.sky.season_at(around.x, around.y) == 3:
 		house = nearest_house(around)
 	for i in 8:
 		var c := around + Vector2.from_angle(randf() * TAU) * randf_range(cfg("aparece_min_m") + 1.0, cfg("aparece_max_m"))
@@ -335,7 +340,7 @@ func _despawn(players: Array) -> void:
 		if e.kind == "lobo" and not Clock.is_night(world.hora) and best > cfg("aparece_min_m"):
 			gone = true
 		# en invierno el oso se va a dormir en cuanto no está metido en nada ni a la vista
-		if species(e.kind).get("hiberna", false) and world.sky.season() == 3 and best > cfg("aparece_min_m") \
+		if species(e.kind).get("hiberna", false) and world.sky.season_at(e.combat_pos().x, e.combat_pos().y) == 3 and best > cfg("aparece_min_m") \
 				and e.state in ["idle", "patrol", "return"]:
 			gone = true
 		if gone and not players.is_empty():

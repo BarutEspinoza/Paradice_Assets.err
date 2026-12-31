@@ -1,0 +1,59 @@
+{
+ "id": "burbujas",
+ "categoria": "exploracion",
+ "descripcion": "Burbujas al soltar el aire",
+ "duracion": 1.2,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": 26,
+   "freq_grano": [
+    350,
+    1100
+   ],
+   "dur_grano_ms": [
+    20,
+    60
+   ],
+   "q": 8.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": 0,
+   "t": 0,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0.4
+     ],
+     [
+      0.2,
+      1
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

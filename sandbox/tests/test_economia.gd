@@ -80,6 +80,7 @@ func nearest(kinds: Array, from: Vector2, max_r: int = 200) -> Dictionary:
 	return best
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

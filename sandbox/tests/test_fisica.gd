@@ -107,6 +107,7 @@ func find_ledge(n: int) -> Array:
 	return []
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

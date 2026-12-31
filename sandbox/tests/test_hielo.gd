@@ -83,6 +83,7 @@ func drop_bld(t: Vector2i) -> void:
 	w._bc("cl_bld", [t.x, t.y, {}])
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

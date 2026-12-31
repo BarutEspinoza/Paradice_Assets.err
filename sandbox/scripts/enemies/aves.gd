@@ -2,6 +2,7 @@
 extends Node3D
 ## Aves migratorias (hijo de World). Solo dibujo: no se cazan, no chocan y no mandan nada por la red. Las bandadas
 ## son una función pura de (semilla, hora del mundo, lugar, estación), así que todos ven las mismas.
+## En el sur van al revés; en la franja central se quedan todo el año; bajo tierra y en el fondo no hay.
 ## Primavera: llegan hacia el norte el primer día y se quedan. Otoño: se van hacia el sur en la primera mitad.
 ## Invierno: no hay. De noche y con tormenta o ventisca no vuelan.
 
@@ -31,7 +32,7 @@ static func mode_of(season: int, day_in: int, season_days: int) -> String:
 	return ""
 
 ## Aves cerca de `center` en el segundo `t`: [{pos, alto, yaw, fotograma, alfa, dist}], las más cercanas primero.
-static func birds_at(seed_value: int, t: float, mode: String, center: Vector2) -> Array:
+static func birds_at(seed_value: int, t: float, mode: String, center: Vector2, south := false) -> Array:
 	var res: Array = []
 	if mode == "":
 		return res
@@ -50,6 +51,8 @@ static func birds_at(seed_value: int, t: float, mode: String, center: Vector2) -
 				angle = PI + (a - 0.5) * 0.4
 			elif mode == "se_van":
 				angle = (a - 0.5) * 0.4
+			if south and mode != "estancia":
+				angle += PI
 			var dir := Vector2(sin(angle), cos(angle))
 			var u := at - w * WINDOW
 			var head := (Vector2(cell) + Vector2(Weather._rand([seed_value, cell, w, "x"]), Weather._rand([seed_value, cell, w, "z"]))) * CELL \
@@ -68,14 +71,17 @@ static func birds_at(seed_value: int, t: float, mode: String, center: Vector2) -
 
 ## Las que se ven ahora en este equipo.
 func current(center: Vector2) -> Array:
-	if world == null or not world.started or Clock.is_night(world.hora):
+	if world == null or not world.started or Clock.is_night(world.hora) or not world.sky.outdoors(center.x, center.y):
 		return []
 	if world.sky.state(center.x, center.y) in ["tormenta", "ventisca"]:
 		return []
 	var days: int = world.sky.season_days
 	var day := world.clock.day()
-	var mode := mode_of(world.sky.season(), posmod(day - 1, days), days)
-	return birds_at(world.seed_value, world.game_time - world.clock.zero, mode, center)
+	var mode := mode_of(world.sky.season_at(center.x, center.y), posmod(day - 1, days), days)
+	var latitude: float = world.sky.latitude_at(center.x, center.y)
+	if world.wg.gen >= 3 and absf(latitude) < float(Weather.data["hemisferios"]["central_m"]):
+		mode = "estancia"
+	return birds_at(world.seed_value, world.game_time - world.clock.zero, mode, center, latitude > 0.0)
 
 func _process(_delta: float) -> void:
 	var main: Node = world.get_parent() if world != null else null

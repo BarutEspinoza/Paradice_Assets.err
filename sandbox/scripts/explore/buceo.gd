@@ -448,7 +448,7 @@ func _draw() -> void:
 	else:
 		if _ui == null:
 			_ui = CanvasLayer.new()
-			_ui.layer = 5
+			_ui.layer = -1      # sobre el mundo, debajo de rótulos e interfaz
 			_tint = ColorRect.new()
 			_tint.set_anchors_preset(Control.PRESET_FULL_RECT)
 			_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -138,6 +138,9 @@ func _plane_sample(tx: int, tz: int) -> Vector4i:
 		PlanosGen.LAVA: return Vector4i(ROCK_LV, W_LAVA, W_LAVA, region)
 	return Vector4i(ROCK_LV, W_NONE, 0, region)
 
+func solid_tile(tx: int, tz: int) -> bool:
+	return plane_of(tx, tz) != 0 and sample2(tx, tz).x >= ROCK_LV
+
 ## Junto a lo excavado no hay contorno orgánico: un túnel de 1 m se recorre entero.
 func sample_lv(x: float, z: float, lv: PackedInt32Array, rp: PackedByteArray, wt: PackedByteArray, ox: int, oz: int, w: int) -> int:
 	if not exc.is_empty() or carved.is_valid():

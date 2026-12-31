@@ -49,6 +49,7 @@ func put_bed(w: World, t: Vector2i) -> void:
 	w._bc("cl_bld", [t.x, t.y, b])
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func old_save() -> void:

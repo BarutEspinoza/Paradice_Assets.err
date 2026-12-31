@@ -243,6 +243,7 @@ func kit_house() -> void:
 	await phys(3)
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

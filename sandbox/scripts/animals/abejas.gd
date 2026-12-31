@@ -33,7 +33,7 @@ static func use_wild(d: AnimalDirector, peer: int, t: Vector2i) -> void:
 		attack(d, peer, t)
 		return
 	d.world.give(peer, QUEEN, 1)
-	if d.world.sky.season() != 3:
+	if d.world.sky.season_at(t.x + 0.5, t.y + 0.5) != 3:
 		d.world.give(peer, "miel", 1)
 		d.world.give(peer, "cera", 1)
 	d.hives[t] = d.world.game_time + AnimalDirector.cfg("panal_vuelve_d") * Clock.DAY_S
@@ -57,7 +57,7 @@ static func use_colmenar(d: AnimalDirector, peer: int, t: Vector2i, b: Dictionar
 	else:
 		var buf: Dictionary = b.get("buf", {})
 		if buf.is_empty():
-			d.msg(peer, "Aún no hay miel." if d.world.sky.season() != 3 else "En invierno las abejas no dan nada.")
+			d.msg(peer, "Aún no hay miel." if d.world.sky.season_at(t.x + 0.5, t.y + 0.5) != 3 else "En invierno las abejas no dan nada.")
 			return
 		if not smoke(d, peer):
 			d.msg(peer, "¡Avispones! Lleva una antorcha para echar humo.")
@@ -69,12 +69,10 @@ static func use_colmenar(d: AnimalDirector, peer: int, t: Vector2i, b: Dictionar
 	d.world._bc("cl_bld", [t.x, t.y, b])
 
 static func produce(d: AnimalDirector, days: float) -> void:
-	if d.world.sky.season() == 3:
-		return
 	var cap := int(AnimalDirector.cfg("colmenar_cap"))
 	for e in d.world.all_buildings():
 		var b: Dictionary = e[1]
-		if b["type"] != "colmenar" or not b.get("reina", false):
+		if b["type"] != "colmenar" or not b.get("reina", false) or d.world.sky.season_at(e[0].x + 0.5, e[0].y + 0.5) == 3:
 			continue
 		var changed := false
 		var buf: Dictionary = b.get("buf", {})

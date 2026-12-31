@@ -13,6 +13,7 @@ func check(c: bool, msg: String) -> void:
 		fails += 1
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 # los eventos inyectados se procesan en el siguiente fotograma: se espera tras cada uno

@@ -23,9 +23,6 @@ static func fit(a: Animal) -> bool:
 		and a.preg < 0.0 and a.cool <= 0.0 and a.leader == 0 and a.work == null
 
 static func daily(d: AnimalDirector) -> void:
-	var p := d.breed_prob
-	if p < 0.0:
-		p = AnimalDirector.cfg("cria_prob_primavera" if d.world.sky.season() == 0 else "cria_prob_fuera")
 	var ids: Array = d.list.keys()
 	ids.sort()
 	var used := {}
@@ -36,6 +33,10 @@ static func daily(d: AnimalDirector) -> void:
 		var pen := d.pens.at(a.tile())
 		if not pen["closed"]:
 			continue
+		var p := d.breed_prob
+		if p < 0.0:      # primavera la del hemisferio del cercado
+			var at := a.combat_pos()
+			p = AnimalDirector.cfg("cria_prob_primavera" if d.world.sky.season_at(at.x, at.y) == 0 else "cria_prob_fuera")
 		for other in ids:
 			var b: Animal = d.list[other]
 			if other == id or used.has(other) or not fit(b) or _group(b.kind) != _group(a.kind) or not pen["tiles"].has(b.tile()):

@@ -1,0 +1,77 @@
+{
+ "id": "ambiente_corazon",
+ "categoria": "ambiente",
+ "descripcion": "Corazón: lava que borbotea y retumba (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -17,
+ "loop": true,
+ "crossfade": 2.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 320,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.13,
+     "prof": 0.45,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 5,
+   "freq_grano": [
+    80,
+    260
+   ],
+   "dur_grano_ms": [
+    60,
+    200
+   ],
+   "q": 4.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": -4,
+   "t": 0,
+   "dur": 16
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 2500,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.4,
+     "prof": 0.8,
+     "azar": true
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ]
+}

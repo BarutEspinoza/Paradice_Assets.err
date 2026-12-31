@@ -61,3 +61,16 @@
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-4 brújula y mapa (Sonnet) unido
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-1 minería (Sonnet, ~332 mil) unido · pendiente para 4-I: oscuridad bajo tierra, aves fuera del subsuelo
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-3 monturas, 4B-1 buceo y 4B-2 barcos (Sonnet, ~343 mil) unidos; 38 pruebas en verde (199 recetas) · falta arte, audio y 4-I · gasto de subagentes hasta aquí: ~8 millones
+- 2026-12-31 · ORCHESTRATOR_32, etapa 4 cerrada · 4-F sonidos (~250 mil) y 4-I integración (~325 mil), Sonnet · mundo v3 activo, guardado versión 7, huellas v3 grabadas · 41 pruebas en verde · subagentes de la etapa 4: 11 (Sonnet y 1 Opus), ~2,9 millones; total etapas 1–4 ~9 millones
+
+### Resumen de la etapa 4
+1. Los mundos nuevos miden 250 km: 8 reinos, mar interior, biomas gigantes y hemisferios con estaciones opuestas.
+2. Minería por capas: túneles, simas, cuerda, escalera, taladro y una misión del viejo minero.
+3. Ruinas con acertijo, guardián y cofre.
+4. Caballo, buceo, pesca, balsa, canoa, bote y velero.
+5. Mapa que se descubre y brújula; ya no salen coordenadas.
+6. Tus partidas anteriores cargan como estaban. Guardado versión 7.
+7. Pendiente de probar por el propietario: misión del hierro sin ayuda y tiempos a pie.
+8. Faltan: murciélagos, arañas y esqueletos, arte propio de cuevas y fondos, recursos submarinos.
+9. Flojo: sin animaciones de montar, remar ni bucear; generar terreno es ~20 % más lento que antes.
+10. Nadie ha visto este mundo jugando a pie ni ha escuchado los sonidos.

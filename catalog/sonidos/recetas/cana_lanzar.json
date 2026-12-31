@@ -1,0 +1,151 @@
+{
+ "id": "cana_lanzar",
+ "categoria": "exploracion",
+ "descripcion": "Caña: latigazo, sedal que corre y plof del corcho",
+ "duracion": 1.2,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.25,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.175,
+      0.8
+     ],
+     [
+      0.25,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 700,
+      "a": 3200,
+      "t": 0.2
+     },
+     "q": 2.0
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 130,
+   "freq_grano": [
+    2800,
+    5200
+   ],
+   "dur_grano_ms": [
+    1,
+    4
+   ],
+   "q": 8.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -14,
+   "t": 0.2,
+   "dur": 0.45
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      260
+     ],
+     [
+      0.1,
+      760
+     ]
+    ]
+   },
+   "t": 0.75,
+   "dur": 0.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.005,
+      1
+     ],
+     [
+      0.04,
+      0.8
+     ],
+     [
+      0.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.75,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.06,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1100,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

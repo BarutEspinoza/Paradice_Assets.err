@@ -16,12 +16,10 @@ var ip_edit: LineEdit
 var draft: Dictionary = {}         # personaje en el creador
 var draft_old := ""                # nombre anterior si se está editando
 var view_dir := 1
-var radius := 62500.0
 var _dialog: FileDialog
 
 const SEASONS := [[5, "Cortas\n5 días"], [7, "Normales\n7 días"], [10, "Largas\n10 días"]]
 const DIFFICULTIES := [["tranquila", "Tranquila"], ["normal", "Normal"], ["dura", "Dura"]]
-const RADII := [["Pequeño\n4 km", 4000.0], ["Medio\n16 km", 16000.0], ["Grande\n62,5 km", 62500.0]]
 const NAME_COLORS := ["ffffff", "f25959", "66a0ff", "73e680", "ffe666", "bf80f2", "ffa64d"]
 
 func _init() -> void:
@@ -374,22 +372,8 @@ func show_worlds(focus_new: bool = false) -> void:
 	UIKit.label(n, "Semilla (vacía = al azar)", 22, 132, 13, UIKit.MUTED)
 	seed_edit = _edit(n, str(randi() % 1000000), 22, 150, 232, 36)
 	UIKit.button(n, "Al azar", 262, 149, 90, 38, func(): seed_edit.text = str(randi() % 1000000))
-	UIKit.label(n, "Tamaño (radio hasta la montaña del borde)", 22, 200, 13, UIKit.MUTED)
-	var sizes: Array = []
-	for i in RADII.size():
-		var rr: float = RADII[i][1]
-		var b := UIKit.button(n, RADII[i][0], 22 + i * 111, 220, 106, 48, Callable(), "" if rr == radius else "no", 14)
-		if rr == radius:
-			UIKit.rect(b, 0, 0, 106, 48, UIKit.ring(3, 2))
-		sizes.append(b)
-		b.pressed.connect(func():
-			radius = rr
-			for j in sizes.size():
-				for st in ["normal", "hover", "pressed"]:
-					sizes[j].add_theme_stylebox_override(st, UIKit.box("b_normal" if j == i else "b_no", 2, 8))
-				for ch in sizes[j].get_children():
-					ch.queue_free()
-			UIKit.rect(sizes[i], 0, 0, 106, 48, UIKit.ring(3, 2)))
+	UIKit.label(n, "Mundo", 22, 200, 13, UIKit.MUTED)
+	UIKit.label(n, "8 reinos en %s de radio,\ncon cuevas, ruinas y mar." % km(World.new_radius()), 22, 220, 14, UIKit.MUTED)
 	UIKit.label(n, "Dificultad", 22, 278, 13, UIKit.MUTED)
 	var levels: Array = []
 	for i in DIFFICULTIES.size():
@@ -438,14 +422,14 @@ func _pick_world(nm: String) -> void:
 func _enter_world() -> void:
 	if world_sel == "":
 		return
-	main.play(Profiles.load_profile(char_name), world_sel, 0, 62500.0, mode == "multi")
+	main.play(Profiles.load_profile(char_name), world_sel, 0, World.new_radius(), mode == "multi")
 
 func _create_world(nm: String) -> void:
 	var clean := SaveStore.free_name(nm if nm.strip_edges() != "" else "Mi mundo")
 	var text := seed_edit.text.strip_edges()
 	var sd: int = randi() % 1000000 if text == "" else main.seed_from_text(text)
 	world_sel = clean
-	main.play(Profiles.load_profile(char_name), clean, sd, radius, mode == "multi")
+	main.play(Profiles.load_profile(char_name), clean, sd, World.new_radius(), mode == "multi")
 
 func _join() -> void:
 	main.join(Profiles.load_profile(char_name), ip_edit.text.strip_edges())

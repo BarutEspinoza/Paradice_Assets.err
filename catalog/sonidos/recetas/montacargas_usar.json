@@ -1,0 +1,144 @@
+{
+ "id": "montacargas_usar",
+ "categoria": "exploracion",
+ "descripcion": "Montacargas: torno de madera, cadena y tope",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      90
+     ],
+     [
+      0.4,
+      120
+     ],
+     [
+      2.1,
+      100
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 2.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.21,
+      1
+     ],
+     [
+      1.26,
+      0.8
+     ],
+     [
+      2.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 500,
+     "q": 3
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 11,
+     "prof": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 14,
+   "freq_grano": [
+    1800,
+    3200
+   ],
+   "dur_grano_ms": [
+    8,
+    24
+   ],
+   "q": 9.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8,
+   "t": 0.05,
+   "dur": 2.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 2.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.315,
+      1
+     ],
+     [
+      1.68,
+      0.8
+     ],
+     [
+      2.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 260,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 120,
+   "t": 2.15,
+   "dur": 0.4,
+   "decaimiento": 0.8,
+   "golpe_ms": 6,
+   "ganancia_db": 0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.55,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  }
+ ]
+}

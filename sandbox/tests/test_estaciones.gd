@@ -34,6 +34,7 @@ func wait_secs(s: float) -> void:
 	await wait_until(func(): return false, s)
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

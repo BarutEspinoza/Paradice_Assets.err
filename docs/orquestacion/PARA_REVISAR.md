@@ -36,3 +36,4 @@
 - Sin aire te desmayas y despiertas junto al bote o en la orilla, sin perder nada (D12 sin decidir).
 - El caballo se doma con lazo; no se hicieron las «3 manzanas».
 - Toda pesca da «pescado»; la especie se anota pero no hay pantalla que la muestre.
+- Bajo tierra y en el fondo se ve un halo de 3 m alrededor de cada jugador; solo salen limos.

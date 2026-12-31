@@ -1,0 +1,71 @@
+{
+ "id": "goteo",
+ "categoria": "exploracion",
+ "descripcion": "Gota que cae en un charco de la cueva, con eco",
+ "duracion": 1.4,
+ "variantes": 5,
+ "canales": 1,
+ "pico_db": -14,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      [
+       700,
+       1000
+      ]
+     ],
+     [
+      0.09,
+      [
+       1800,
+       2300
+      ]
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.027,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": []
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "delay",
+   "tiempo": 0.23,
+   "realimentacion": 0.3,
+   "mezcla": 0.3
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.85,
+   "mezcla": 0.35,
+   "amortiguacion": 0.55
+  }
+ ]
+}

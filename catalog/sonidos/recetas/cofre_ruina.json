@@ -1,0 +1,151 @@
+{
+ "id": "cofre_ruina",
+ "categoria": "exploracion",
+ "descripcion": "Cofre antiguo: bisagra oxidada, tapa pesada y tesoro",
+ "duracion": 2.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      180
+     ],
+     [
+      0.4,
+      320
+     ],
+     [
+      0.75,
+      260
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.75,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.075,
+      1
+     ],
+     [
+      0.45,
+      0.8
+     ],
+     [
+      0.75,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1200,
+     "q": 4
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 37,
+     "prof": 0.95
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": 100,
+   "t": 0.8,
+   "dur": 0.5,
+   "decaimiento": 0.9,
+   "golpe_ms": 7,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 520,
+   "t": 0.82,
+   "dur": 0.4,
+   "decaimiento": 0.5,
+   "golpe_ms": 2,
+   "ganancia_db": -14
+  },
+  {
+   "tipo": "modal",
+   "material": "cristal",
+   "freq": 1047,
+   "t": 1.05,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 2,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "cristal",
+   "freq": 1319,
+   "t": 1.16,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 2,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "cristal",
+   "freq": 1568,
+   "t": 1.27,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 2,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "cristal",
+   "freq": 2093,
+   "t": 1.38,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 2,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "cristal",
+   "freq": 1760,
+   "t": 1.49,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 2,
+   "ganancia_db": -13
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

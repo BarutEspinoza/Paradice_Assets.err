@@ -78,6 +78,7 @@ func db(c: String) -> float:
 	return d["p"][d["i"]].volume_db
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

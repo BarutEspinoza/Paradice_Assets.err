@@ -23,6 +23,7 @@ func wait_secs(s: float) -> void:
 		await process_frame
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func force(w: World, season: int, state: String) -> Dictionary:

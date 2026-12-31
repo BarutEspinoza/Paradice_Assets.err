@@ -1,0 +1,129 @@
+{
+ "id": "excavar",
+ "categoria": "exploracion",
+ "descripcion": "La pared cede: rocas que caen y gravilla",
+ "duracion": 1.6,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -5,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    140,
+    180
+   ],
+   "t": 0,
+   "dur": 0.6,
+   "decaimiento": 1.4,
+   "golpe_ms": 6,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    220,
+    320
+   ],
+   "t": 0.17,
+   "dur": 0.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 3,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    300,
+    420
+   ],
+   "t": 0.34,
+   "dur": 0.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.045,
+      1
+     ],
+     [
+      0.27,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    500,
+    3000
+   ],
+   "dur_grano_ms": [
+    4,
+    18
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8,
+   "t": 0.05,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

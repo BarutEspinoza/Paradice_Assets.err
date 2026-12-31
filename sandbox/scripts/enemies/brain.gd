@@ -202,7 +202,7 @@ static func _patrol(d: EnemyDirector, e: Enemy, s: Dictionary) -> void:
 		"idle":
 			e.speed = 0.0
 			if e.t >= e.wait_t:
-				var winter: bool = s.get("invierno_casas", false) and d.world.sky.season() == 3
+				var winter: bool = s.get("invierno_casas", false) and d.world.sky.season_at(e.home.x, e.home.y) == 3
 				if winter:
 					e.home = d.winter_home(e.home)
 				e.goal = e.home + Vector2.from_angle(randf() * TAU) * randf_range(1.0, EnemyDirector.cfg("patrulla_m"))

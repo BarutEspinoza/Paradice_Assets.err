@@ -5,6 +5,7 @@ extends Node3D
 ## El servidor valida y emite diffs; los clientes generan el terreno localmente a partir de la semilla.
 
 const CS := WorldGen.CS
+const NEW_RADIUS_V3 := 250000.0
 const Estilo := preload("res://scripts/weather/estilo.gd")
 const Aves := preload("res://scripts/enemies/aves.gd")
 const LOAD_R := 3
@@ -74,6 +75,13 @@ signal join_done(peer_id: int)
 signal buildings_changed
 signal consumed(item: String)     # el servidor confirmo que se comio algo
 signal traveled(x: float, z: float)   # al jugador de este equipo lo han trasladado
+
+## Generador de los mundos que se creen desde ahora. Los guardados conservan el suyo. Las pruebas de la v2 ponen 2.
+static var new_gen := 3
+
+## Radio de un mundo nuevo creado sin pedir otro.
+static func new_radius() -> float:
+	return NEW_RADIUS_V3 if new_gen >= 3 else 62500.0
 
 var pack: PackDB
 var building: Building           # construcción por bloques
@@ -1138,8 +1146,10 @@ func can_place(type: String, t: Vector2i) -> String:
 	if not BUILD.has(type):
 		return "Edificio desconocido"
 	var lv := wg.level(t.x, t.y)
-	if lv >= 1000 or wg.dist0(t.x, t.y) >= wg.d0:
+	if lv >= 1000 or wg.off_limits(t.x, t.y):
 		return "Fuera de zona"
+	if wg.solid_tile(t.x, t.y):
+		return "Es roca maciza"
 	if wg.is_water_tile(t.x, t.y, lv):
 		return "No se puede construir en el agua"
 	if wg.ramp_at(t.x, t.y, lv) != WorldGen.NONE_RAMP:
@@ -1162,7 +1172,7 @@ func can_place(type: String, t: Vector2i) -> String:
 		for pl in players_root.get_children():
 			if rect_dist(Vector2(pl.px, pl.pz), t, half) < Movement.RAD:
 				return "Hay un jugador en la casilla"
-	if wg.dist0(t.x, t.y) < 2.0:
+	if Vector2(t).length() < 2.0:
 		return "Demasiado cerca del inicio"
 	return ""
 

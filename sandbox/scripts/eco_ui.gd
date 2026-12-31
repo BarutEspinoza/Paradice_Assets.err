@@ -167,7 +167,7 @@ func _build_debug() -> void:
 		var b := _button(h, "×%d" % m, func(): world.eco.ask("srv_debug", ["speed", float(m)]); refresh())
 		b.toggle_mode = true
 		_speed_btns.append([b, m])
-	_button(h, "Radio de mundo 300 m / normal", func(): world.ask("srv_set_radius", [300.0 if world.radius > 1000.0 else 62500.0]))
+	_button(h, "Radio de mundo 300 m / normal", func(): world.ask("srv_set_radius", [300.0 if world.radius > 1000.0 else (World.NEW_RADIUS_V3 if world.gen >= 3 else 62500.0)]))
 	_clock_lbl = _label(v, "", 24)
 	_miles_lbl = _label(v, "", 14)
 	var h2 := HBoxContainer.new()

@@ -20,6 +20,7 @@ func wait_anim(p: Player, n: String, secs: float) -> bool:
 	return p.anim == n
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

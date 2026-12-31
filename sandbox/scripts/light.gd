@@ -133,6 +133,14 @@ func sky_color(h: float) -> Color:
 	var first: Array = keys[0]
 	return _col(prev[1]).lerp(_col(first[1]), clampf((h - from) / maxf(float(first[0]) + 24.0 - from, 0.001), 0.0, 1.0))
 
+## Luz de ambiente en un punto: el cielo en la superficie, fija bajo tierra y atenuada en el fondo del mar.
+func ambient_at(x: float, z: float, h: float) -> Color:
+	var plane := 0 if world.wg == null else world.wg.plane_of(x, z)
+	if plane == 0:
+		return sky_color(h)
+	var tint := _col(cfg.get("capas", {}).get(str(plane), [0.1, 0.1, 0.12]))
+	return sky_color(h) * tint if plane >= 5 and plane <= 7 else tint
+
 # ------------------------------------------------------------------ rótulos sobre la noche
 ## Marca un Label3D o un Sprite3D para dibujarlo por encima de la oscuridad (y por debajo de los menús).
 static func above_night(node: VisualInstance3D) -> void:
@@ -218,7 +226,7 @@ func _process(delta: float) -> void:
 		_rect.visible = false
 		return
 	_t += delta
-	var sky := sky_color(world.hora)
+	var sky := ambient_at(world.focus_x, world.focus_z, world.hora)
 	_rect.visible = not sky.is_equal_approx(Color.WHITE)
 	if not _rect.visible:
 		return
@@ -253,6 +261,13 @@ func _screen_lights(cam: Camera3D, view: Vector2) -> Array:
 		if at.x < -r or at.y < -r or at.x > view.x + r or at.y > view.y + r:
 			continue
 		res.append(Vector4(at.x, at.y, r, 0.0))
+	# en las capas y en el fondo, algo se ve alrededor de cada jugador (solo a la vista: is_lit no cambia)
+	var own := float(cfg.get("halo_jugador", 0.0)) * ppm
+	if own > 0.0 and world.players_root != null and world.wg.plane_of(world.focus_x, world.focus_z) != 0:
+		for p in world.players_root.get_children():
+			if absf(p.px - world.focus_x) <= reach and absf(p.pz - world.focus_z) <= reach:
+				var at := cam.unproject_position(Vector3(p.px - world.origin_x, p.py + 0.8, p.pz - world.origin_z))
+				res.append(Vector4(at.x, at.y, own, 0.0))
 	if res.size() > MAX_ON_SCREEN:
 		var mid := view / 2.0
 		res.sort_custom(func(a, b): return mid.distance_squared_to(Vector2(a.x, a.y)) < mid.distance_squared_to(Vector2(b.x, b.y)))

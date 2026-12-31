@@ -1,0 +1,72 @@
+{
+ "id": "ambiente_profundo",
+ "categoria": "ambiente",
+ "descripcion": "Profundo: zumbido grave y roca que se asienta (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -19,
+ "loop": true,
+ "crossfade": 2.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 220,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.13,
+     "prof": 0.45,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 48,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": 51,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 90,
+   "t": 4.0,
+   "dur": 1.5,
+   "decaimiento": 2.0,
+   "golpe_ms": 9,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 70,
+   "t": 11.5,
+   "dur": 1.5,
+   "decaimiento": 2.0,
+   "golpe_ms": 9,
+   "ganancia_db": -16
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.9,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ]
+}

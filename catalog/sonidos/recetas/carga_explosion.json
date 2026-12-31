@@ -1,0 +1,235 @@
+{
+ "id": "carga_explosion",
+ "categoria": "exploracion",
+ "descripcion": "Carga de minería: mecha, estallido sordo y piedras que caen",
+ "duracion": 3.2,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -3,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.055,
+      1
+     ],
+     [
+      0.495,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 3500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      110
+     ],
+     [
+      0.6,
+      32
+     ]
+    ]
+   },
+   "t": 0.55,
+   "dur": 0.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.14,
+      0.8
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.55,
+   "dur": 1.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.017,
+      1
+     ],
+     [
+      0.255,
+      0.8
+     ],
+     [
+      1.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 420,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.55,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.053,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 3200,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 180,
+   "t": 0.95,
+   "dur": 0.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 3,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 260,
+   "t": 1.25,
+   "dur": 0.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 3,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 340,
+   "t": 1.5,
+   "dur": 0.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 3,
+   "ganancia_db": -15
+  },
+  {
+   "tipo": "granos",
+   "densidad": 60,
+   "freq_grano": [
+    500,
+    2600
+   ],
+   "dur_grano_ms": [
+    5,
+    20
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -13,
+   "t": 0.8,
+   "dur": 2.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      1
+     ],
+     [
+      2.0,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "saturar",
+   "drive": 1.8,
+   "mezcla": 0.4
+  },
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.8,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

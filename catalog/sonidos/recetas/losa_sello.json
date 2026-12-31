@@ -1,0 +1,115 @@
+{
+ "id": "losa_sello",
+ "categoria": "exploracion",
+ "descripcion": "El sello del cofre se rompe: piedra que corre y acorde",
+ "duracion": 2.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.165,
+      1
+     ],
+     [
+      0.77,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 14,
+     "prof": 0.6
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 130,
+   "t": 1.0,
+   "dur": 0.5,
+   "decaimiento": 1.2,
+   "golpe_ms": 8,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 392,
+   "t": 1.05,
+   "dur": 1.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 494,
+   "t": 1.19,
+   "dur": 1.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 1.33,
+   "dur": 1.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 784,
+   "t": 1.47,
+   "dur": 1.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ]
+}

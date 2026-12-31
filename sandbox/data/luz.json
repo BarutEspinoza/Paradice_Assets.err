@@ -18,6 +18,10 @@
 		[19.5, [0.62, 0.40, 0.42]],
 		[20.0, [0.19, 0.24, 0.43]]
 	],
+	"_capas": "color fijo bajo tierra (1-4, 8); en el fondo (5-7) multiplica al del cielo. halo_jugador: se ve algo alrededor de cada uno, sin contar como luz",
+	"capas": {"1": [0.11, 0.11, 0.14], "2": [0.09, 0.09, 0.13], "3": [0.035, 0.035, 0.055], "4": [0.2, 0.09, 0.07],
+		"5": [0.6, 0.85, 1.0], "6": [0.38, 0.6, 0.85], "7": [0.16, 0.26, 0.5], "8": [0.14, 0.13, 0.15]},
+	"halo_jugador": 3.0,
 	"halo": {
 		"escala": 1.15,
 		"nucleo": 0.35,

@@ -83,6 +83,7 @@ func fuera(a: AnimalDoble) -> void:
 	a.free()
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

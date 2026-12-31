@@ -1,0 +1,79 @@
+{
+ "id": "losa_apaga",
+ "categoria": "exploracion",
+ "descripcion": "Las losas se apagan: nota que cae y piedra",
+ "duracion": 1.2,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      420
+     ],
+     [
+      0.7,
+      150
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.7,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.07,
+      1
+     ],
+     [
+      0.42,
+      0.8
+     ],
+     [
+      0.7,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [],
+   "vibrato": {
+    "hz": 8,
+    "semitonos": 0.3
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": 120,
+   "t": 0.05,
+   "dur": 0.4,
+   "decaimiento": 0.8,
+   "golpe_ms": 8,
+   "ganancia_db": 0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.7,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

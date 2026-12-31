@@ -53,6 +53,7 @@ func lit_to(w: World, t: Vector2i, r: float) -> bool:
 	return w.lights.is_lit(c)
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

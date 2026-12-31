@@ -76,6 +76,7 @@ func place_near(type: String) -> Vector2i:
 	return Vector2i(9999, 9999)
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

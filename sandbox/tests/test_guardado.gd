@@ -27,6 +27,7 @@ func frames(n: int) -> void:
 		await physics_frame
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

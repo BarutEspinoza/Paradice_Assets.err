@@ -113,6 +113,7 @@ static func jitter(a: Array) -> float:
 	return worst
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

@@ -1,0 +1,283 @@
+{
+ "id": "galope",
+ "categoria": "exploracion",
+ "descripcion": "Galope: un tranco de tres tiempos y el aire",
+ "duracion": 0.55,
+ "variantes": 5,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    150,
+    180
+   ],
+   "t": 0,
+   "dur": 0.12,
+   "decaimiento": 0.18,
+   "golpe_ms": 2,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1500,
+    3500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -20,
+   "t": 0.01,
+   "dur": 0.06
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    170,
+    200
+   ],
+   "t": 0.11,
+   "dur": 0.12,
+   "decaimiento": 0.18,
+   "golpe_ms": 2,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.11,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1500,
+    3500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -18,
+   "t": 0.12,
+   "dur": 0.06
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    140,
+    170
+   ],
+   "t": 0.18,
+   "dur": 0.12,
+   "decaimiento": 0.18,
+   "golpe_ms": 2,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.18,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1500,
+    3500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -21,
+   "t": 0.19,
+   "dur": 0.06
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    150
+   ],
+   "t": 0.29,
+   "dur": 0.12,
+   "decaimiento": 0.18,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.29,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1500,
+    3500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -16,
+   "t": 0.3,
+   "dur": 0.06
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  }
+ ]
+}

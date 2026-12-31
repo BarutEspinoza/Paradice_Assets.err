@@ -389,7 +389,8 @@ func _take_from(a: Animal, troughs: Array, item: String) -> bool:
 
 func _live_one(a: Animal, d: float) -> void:
 	var pen := pens.at(a.tile())
-	var season := world.sky.season()
+	var at := a.combat_pos()
+	var season := world.sky.season_at(at.x, at.y)
 	# comer: en primavera y verano los cercados con hierba gastan la mitad
 	var use := d * (cfg("gasto_pasto") if pen["closed"] and pen["grass"] and season < 2 and a.work == null else 1.0)
 	var eaten := minf(a.reserve, use)
@@ -669,7 +670,7 @@ func try_spawn() -> void:
 func _free_spot(at: Vector2) -> bool:
 	var t := Vector2i(floori(at.x), floori(at.y))
 	var wg := world.wg
-	if not pens.passable(t) or wg.level(t.x, t.y) >= 1000 or wg.dist0(t.x, t.y) >= wg.d0:
+	if not pens.passable(t) or wg.level(t.x, t.y) >= 1000 or wg.off_limits(t.x, t.y) or wg.solid_tile(t.x, t.y):
 		return false
 	if not world.get_bld(t).is_empty() or world.building.column_used(t):
 		return false

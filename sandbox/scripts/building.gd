@@ -295,9 +295,11 @@ func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
 		return "Demasiado alto"
 	var wg := world.wg
 	var lv := wg.level(t.x, t.y)
-	if lv >= 1000 or wg.dist0(t.x, t.y) >= wg.d0:
+	if lv >= 1000 or wg.off_limits(t.x, t.y):
 		return "Fuera de zona"
-	if wg.dist0(t.x, t.y) < 2.0:
+	if wg.solid_tile(t.x, t.y):
+		return "Es roca maciza"
+	if Vector2(t).length() < 2.0:
 		return "Demasiado cerca del inicio"
 	if wg.is_water_tile(t.x, t.y, lv):
 		return "No se puede construir en el agua"

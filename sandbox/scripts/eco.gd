@@ -336,8 +336,10 @@ func can_dig(t: Vector2i) -> String:
 		return ""              # la tierra de la pala apaga el fuego
 	var wg := world.wg
 	var lv := wg.level(t.x, t.y)
-	if lv >= 1000 or wg.dist0(t.x, t.y) >= wg.d0:
+	if lv >= 1000 or wg.off_limits(t.x, t.y):
 		return "Fuera de zona"
+	if wg.solid_tile(t.x, t.y):
+		return "Es roca maciza"
 	if wg.is_water_tile(t.x, t.y, lv):
 		return "No se puede cavar en el agua"
 	if wg.ramp_at(t.x, t.y, lv) != WorldGen.NONE_RAMP:

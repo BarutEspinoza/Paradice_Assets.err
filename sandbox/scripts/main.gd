@@ -184,7 +184,7 @@ func _apply_cmdline() -> void:
 		_cli_radius = float(opts["radio"])
 	var nm: String = opts.get("nombre", "Viajero")
 	var sd := seed_from_text(opts.get("semilla", str(randi() % 1000000)))
-	var r := _cli_radius if _cli_radius > 0 else 62500.0
+	var r := _cli_radius if _cli_radius > 0 else World.new_radius()
 	if opts.has("solo"):
 		start_solo.call_deferred(sd, r, nm, Color.WHITE, opts.get("mundo", SaveStore.LEGACY_WORLD))
 	elif opts.has("anfitrion"):
@@ -263,7 +263,7 @@ func _begin_world(p_seed: int, p_radius: float, pname: String, color: Color, dat
 	if data.is_empty():
 		world.difficulty = new_difficulty
 		world.sky.season_days = new_season_days
-		world.start(p_seed, p_radius)
+		world.start(p_seed, p_radius, {}, 0.0, {}, World.new_gen)
 	else:
 		world.start(data["seed"], data["radius"], data["diffs"], data["time"], data.get("drops", {}), int(data.get("gen", 1)))
 	my_name = pname
@@ -617,8 +617,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 	elif ev.is_action_pressed("guardar"):
 		save_game()
 	elif ev.is_action_pressed("dbg_borde") and local_player != null:
-		var d := world.wg.d0 - 12.0
-		local_player.teleport(d, 0.5)
+		var c: Vector2i = (world.wg as WorldGen3).rim if world.gen >= 3 else Vector2i.ZERO
+		local_player.teleport(c.x + world.wg.d0 - 12.0, c.y + 0.5)
 	elif ev.is_action_pressed("comer"):
 		_eat()
 	elif ev.is_action_pressed("mejorar") and local_player != null and world.explore_cargo(local_player):
@@ -1083,7 +1083,7 @@ func _update_camera(delta: float) -> void:
 
 func _hud_info(delta: float) -> void:
 	var lp := local_player
-	var d := sqrt(lp.px * lp.px + lp.pz * lp.pz)
+	var d := world.wg.dist0(floori(lp.px), floori(lp.pz))
 	hud.dbg_lbl.text = "FPS %d · pos %.0f, %.0f · alt %.1f m\nchunks %d · radio %d m · borde a %d m" % [
 		Engine.get_frames_per_second(), lp.px, lp.pz, lp.py, world.chunks.size(), int(world.radius), int(world.radius - d)]
 	hud.dbg_lbl.visible = hud.help_lbl.visible and not build.active

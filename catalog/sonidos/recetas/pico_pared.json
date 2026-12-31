@@ -1,0 +1,104 @@
+{
+ "id": "pico_pared",
+ "categoria": "exploracion",
+ "descripcion": "Pico contra la pared de roca, con eco de galería",
+ "duracion": 0.8,
+ "variantes": 5,
+ "canales": 1,
+ "pico_db": -5,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    420,
+    560
+   ],
+   "t": 0,
+   "dur": 0.4,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    1500,
+    1900
+   ],
+   "t": 0,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -13
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.003,
+      1
+     ],
+     [
+      0.03,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "hp",
+     "corte": 1800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 60,
+   "freq_grano": [
+    900,
+    2600
+   ],
+   "dur_grano_ms": [
+    3,
+    10
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.04,
+   "dur": 0.25
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  }
+ ]
+}

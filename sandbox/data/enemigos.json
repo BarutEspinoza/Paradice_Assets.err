@@ -14,7 +14,7 @@
  },
  "ruido": {"golpe": 9, "correr": 7, "rodar": 5, "andar": 4, "agachado": 1.5, "tras_muro": 0.6},
  "especies": {
-  "limo": {
+  "limo": { "subterraneo": true,
    "vida": 25, "dano": 6, "radio": 0.35, "grupo": [1, 1], "cupo_por_jugador": 2, "momento": "siempre", "desde_dia": 1,
    "vel_patrulla": 1.0, "vel": 2.4, "vista_m": 7, "cono_grados": 160, "cerca_m": 2.5, "noche": 1.0,
    "provoca_m": 4, "advierte_s": 0.0, "encima_m": 4,

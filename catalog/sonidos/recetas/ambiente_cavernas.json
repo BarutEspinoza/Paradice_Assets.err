@@ -1,0 +1,77 @@
+{
+ "id": "ambiente_cavernas",
+ "categoria": "ambiente",
+ "descripcion": "Cavernas: sala grande, agua y eco (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -21,
+ "loop": true,
+ "crossfade": 2.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.13,
+     "prof": 0.45,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -20,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.0
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.23,
+     "prof": 0.7,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 1.4,
+   "freq_grano": [
+    600,
+    1600
+   ],
+   "dur_grano_ms": [
+    30,
+    90
+   ],
+   "q": 14.0,
+   "grano": "tono",
+   "inicio": false,
+   "ganancia_db": -9,
+   "t": 0,
+   "dur": 16
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.85,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ]
+}

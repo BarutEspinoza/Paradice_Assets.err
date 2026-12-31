@@ -1,0 +1,212 @@
+{
+ "id": "pez_sacado",
+ "categoria": "exploracion",
+ "descripcion": "El pez sale del agua y colea",
+ "duracion": 1.1,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.45,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.023,
+      1
+     ],
+     [
+      0.09,
+      0.8
+     ],
+     [
+      0.45,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1600,
+     "q": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 30,
+   "freq_grano": [
+    500,
+    1800
+   ],
+   "dur_grano_ms": [
+    10,
+    35
+   ],
+   "q": 6.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": -7,
+   "t": 0.05,
+   "dur": 0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.5,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.63,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.76,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.89,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 900,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

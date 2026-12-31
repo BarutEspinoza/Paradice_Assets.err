@@ -4,7 +4,7 @@ extends RefCounted
 ## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con una copia de respaldo,
 ## formato versionado (con migración) y exportar/importar a un archivo .paradice (un zip).
 
-const VERSION := 6
+const VERSION := 7
 const FILE := "mundo.dat"
 const BAK := "mundo.bak"
 const TMP := "mundo.tmp"
@@ -130,10 +130,20 @@ static func migrate(raw: Variant) -> Dictionary:
 		if not d.has("animals"):
 			d["animals"] = []
 		v = 6
+	if v == 6:
+		_to_v7(d)
+		v = 7
 	if v != VERSION:
 		return {}
 	d["version"] = VERSION
 	return d
+
+## v6 -> v7: mundo v3 (ruinas, mapa, misiones, barcos y monturas). Solo claves vacías; el generador no cambia.
+## Lo excavado y los agujeros van dentro de `diffs` y no existían antes.
+static func _to_v7(d: Dictionary) -> void:
+	for k in ["ruins", "maps", "quests", "boats", "mounts"]:
+		if not d.has(k):
+			d[k] = {}
 
 ## v3 -> v4: reloj, dificultad, camas y sacos. No se toca nada de lo que había.
 static func _to_v4(d: Dictionary) -> void:

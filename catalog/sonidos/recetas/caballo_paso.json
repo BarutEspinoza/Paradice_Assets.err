@@ -1,0 +1,151 @@
+{
+ "id": "caballo_paso",
+ "categoria": "exploracion",
+ "descripcion": "Caballo al paso: dos apoyos sobre tierra",
+ "duracion": 0.6,
+ "variantes": 5,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    160,
+    190
+   ],
+   "t": 0,
+   "dur": 0.12,
+   "decaimiento": 0.18,
+   "golpe_ms": 2,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1500,
+    3500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -18,
+   "t": 0.01,
+   "dur": 0.06
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    145,
+    175
+   ],
+   "t": 0.27,
+   "dur": 0.12,
+   "decaimiento": 0.18,
+   "golpe_ms": 2,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.27,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.021,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 650,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1500,
+    3500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -20,
+   "t": 0.28,
+   "dur": 0.06
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  }
+ ]
+}

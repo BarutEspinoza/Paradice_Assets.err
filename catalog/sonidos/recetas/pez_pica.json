@@ -1,0 +1,244 @@
+{
+ "id": "pez_pica",
+ "categoria": "exploracion",
+ "descripcion": "Picada: el corcho se hunde a tirones",
+ "duracion": 0.8,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      240
+     ],
+     [
+      0.09,
+      620
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.006,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1400,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      240
+     ],
+     [
+      0.09,
+      620
+     ]
+    ]
+   },
+   "t": 0.17,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.17,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.006,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1400,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0,
+      240
+     ],
+     [
+      0.09,
+      620
+     ]
+    ]
+   },
+   "t": 0.38,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.38,
+   "dur": 0.12,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.006,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.12,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1400,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

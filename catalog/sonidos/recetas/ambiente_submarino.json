@@ -1,0 +1,82 @@
+{
+ "id": "ambiente_submarino",
+ "categoria": "ambiente",
+ "descripcion": "Bajo el agua: presión grave y burbujas lejanas (bucle)",
+ "duracion": 16,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -17,
+ "loop": true,
+ "crossfade": 2.0,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 320,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 0.19,
+     "prof": 0.5,
+     "azar": true
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "ganancia_db": -17,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 480,
+     "q": 2.0,
+     "lfo": {
+      "hz": 0.11,
+      "octavas": 0.8,
+      "azar": true
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 2.5,
+   "freq_grano": [
+    250,
+    700
+   ],
+   "dur_grano_ms": [
+    25,
+    80
+   ],
+   "q": 6.0,
+   "grano": "burbuja",
+   "inicio": false,
+   "ganancia_db": -15,
+   "t": 0,
+   "dur": 16
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 1400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

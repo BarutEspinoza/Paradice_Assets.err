@@ -52,6 +52,15 @@ const EFECTOS := {
 	"zorro_voz": [-8, 1, 24], "zorro_bajo": [-9, 1, 18], "zorro_cria": [-9, 2, 20],
 	"ordenar": [-7, 2, 14], "esquilar": [-7, 2, 14], "lazo": [-6, 2, 20], "comedero": [-8, 2, 14],
 	"cancela": [-6, 2, 22], "vagon": [-8, 2, 22],
+	# etapa 4: cuevas y minería
+	"pico_pared": [-4, 4, 30], "excavar": [-3, 2, 34], "cuerda_usar": [-6, 2, 20], "escalera_usar": [-6, 2, 20],
+	"montacargas_usar": [-5, 2, 30], "taladro": [-5, 2, 26], "carga_explosion": [-2, 2, 60], "goteo": [-11, 2, 20],
+	# mar, barcos y pesca
+	"burbujas": [-9, 3, 18], "remo": [-8, 2, 24], "vela_flamea": [-9, 2, 28], "casco_cruje": [-11, 1, 18],
+	"cana_lanzar": [-7, 2, 18], "pez_pica": [-5, 1, 14], "cana_recoger": [-9, 1, 14], "pez_sacado": [-6, 1, 18],
+	# caballo y ruinas
+	"galope": [-6, 4, 34], "caballo_paso": [-10, 3, 22], "silbido": [-7, 1, 0],
+	"losa_pisar": [-6, 2, 30], "losa_apaga": [-6, 1, 30], "losa_sello": [-4, 1, 40], "cofre_ruina": [-5, 1, 30],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -62,10 +71,13 @@ const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10
 	"ambiente_primavera_dia": -9.0, "ambiente_primavera_noche": -9.0, "ambiente_verano_dia": -9.0,
 	"ambiente_verano_noche": -9.0, "ambiente_otono_dia": -9.0, "ambiente_otono_noche": -9.0,
 	"ambiente_invierno_dia": -9.0, "ambiente_invierno_noche": -9.0,
-	"abejas_loop": -11.0, "avispones_loop": -9.0}
+	"abejas_loop": -11.0, "avispones_loop": -9.0,
+	"ambiente_subsuelo": -9.0, "ambiente_cavernas": -9.0, "ambiente_profundo": -8.0, "ambiente_corazon": -8.0,
+	"ambiente_submarino": -7.0}
 const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -13.0, "musica_noche": -13.0,
 	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
-	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0}
+	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0,
+	"musica_cueva": -12.0, "musica_mar": -12.0}
 const CLASES_ENEMIGO := ["limo", "jabali", "lobo", "oso"]
 const CLASES_ANIMAL := ["vaca", "buey", "caballo", "cerdo", "oveja", "cabra", "gallina", "pato", "conejo", "zorro"]
 const ENJAMBRE_BUCLE := {"abejas": "abejas_loop", "avispon": "avispones_loop"}
@@ -91,14 +103,22 @@ const COMBATE_M := 18.0      # enemigo persiguiendo a esta distancia: música de
 const AMENAZA_M := 30.0      # de noche, enemigo vivo a esta distancia: música tensa
 const EDIFICIO_BUCLE := {"fogata": "fuego_loop", "horno": "horno_loop", "fundicion": "horno_loop",
 	"aserradero": "aserradero_loop", "mina": "mina_loop", "colmenar": "abejas_loop"}
-const AMBIENTES := ["ambiente_bosque_dia", "ambiente_noche", "ambiente_playa_olas", "ambiente_viento_nieve", "ambiente_rio"]
+const AMBIENTES := ["ambiente_bosque_dia", "ambiente_noche", "ambiente_playa_olas", "ambiente_viento_nieve", "ambiente_rio",
+	"ambiente_subsuelo", "ambiente_cavernas", "ambiente_profundo", "ambiente_corazon", "ambiente_submarino"]
+## plano de v3 -> ambiente (1-4 bajo tierra, 8 interiores cerrados; 5-7 son mar)
+const AMBIENTE_PLANO := {1: "ambiente_subsuelo", 2: "ambiente_cavernas", 3: "ambiente_profundo", 4: "ambiente_corazon",
+	8: "ambiente_subsuelo"}
+const PASO_PLANO := {1: "paso_tierra", 2: "paso_piedra", 3: "paso_piedra", 4: "paso_piedra", 5: "paso_arena",
+	6: "paso_arena", 7: "paso_arena", 8: "paso_piedra"}
+const GALOPE_MS := 6.0         # a partir de esta velocidad el caballo galopa
 ## fragmento del mensaje del servidor -> sonido (el primero que aparezca)
 const MENSAJES := [["Se ha roto:", "herramienta_rompe"], ["Hogar construido", "hogar_construido"],
 	["mejorado al nivel", "nivel_mejora"], ["Has fabricado", "fabricar_listo"], ["Sacado del cofre", "cofre_abrir"],
 	["Guardado en el cofre", "cofre_cerrar"], ["Recogido:", "recoger_objeto"], ["altan", "ui_error"], ["No tienes", "ui_error"],
 	["Necesitas", "ui_error"], ["necesitas", "ui_error"], ["Inventario lleno", "ui_error"], ["No se puede", "ui_error"],
 	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"],
-	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"]]
+	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"], ["Barrenando:", "taladro"], ["Tu caballo viene", "silbido"],
+	["Ningún caballo te oye", "silbido"], ["Has botado", "chapoteo"], ["Has pescado", "pez_sacado"]]
 const SIN_TONO := ["hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
 	"gallo_amanecer", "aviso_atardecer", "dormir"]
 
@@ -155,6 +175,14 @@ var _fuego_centro := Vector2i.ZERO
 var _ardiendo: Array[Vector2i] = []
 var _fuego_bucle: AudioStreamPlayer2D = null
 var _aullido_libre := 0.0
+var lugar := ""                   # dónde está el oyente: "cueva", "sumergido", "barco" o "" (al raso)
+var _agujeros: Dictionary = {}    # casilla -> datos del agujero vistos (para saber qué ha cambiado)
+var _agujeros_listos := false
+var _ruinas_vistas: Dictionary = {}  # id de sitio -> [paso, resuelto, saqueado]
+var _lanzado := false
+var _picando := false
+var _goteo_t := 4.0
+var _casco_t := 3.0
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -317,6 +345,12 @@ func pedido(m: String, args: Array) -> void:
 func golpe(world: Node, t: Vector2i, roto: bool) -> void:
 	var e: Dictionary = world._prop_entry(t)
 	if e.is_empty() or not e["props"].has(t):
+		# sin objeto bajo tierra: es la pared de roca que se está picando
+		if _plano_de(world, Vector2(t)) in [1, 2, 3, 4]:
+			var centro := Vector2(t.x + 0.5, t.y + 0.5)
+			play("pico_pared", centro)
+			if roto:
+				play("excavar", centro)
 		return
 	var kind: String = e["props"][t].get_meta("kind")
 	var pos := Vector2(t.x + 0.5, t.y + 0.5)
@@ -409,6 +443,8 @@ func frame(main: Node, delta: float) -> void:
 	if _t_entorno <= 0.0:
 		_t_entorno = 0.5
 		_entorno(world, lp)
+		_ruinas(world)
+	_pesca(world)
 	_revisar_fuego(world, main)
 	_trabajo_fabricar(world)
 
@@ -442,15 +478,17 @@ func _trabajo_fabricar(world: Node) -> void:
 
 # ------------------------------------------------------------------ jugadores (propio y ajenos)
 ## Deduce los sonidos de un jugador de su estado replicado.
-func observar(world: Node, p: Node, _delta: float) -> void:
+func observar(world: Node, p: Node, delta: float) -> void:
 	var key := p.get_instance_id()
 	var anim: String = p.anim
 	if not _jugadores.has(key):
-		_jugadores[key] = {"anim": anim, "seq": p.anim_seq, "hp": p.hp, "fase": -1, "agua": false, "herido_t": 0.0}
+		_jugadores[key] = {"anim": anim, "seq": p.anim_seq, "hp": p.hp, "fase": -1, "agua": false, "herido_t": 0.0,
+			"xz": Vector2(p.dx, p.dz), "plano": _plano_de(world, Vector2(p.dx, p.dz)), "monta": _monta(p), "v": 0.0, "ritmo": 0.0}
 		return
 	var o: Dictionary = _jugadores[key]
 	var pos := Vector2(p.dx, p.dz)
-	var en_agua: bool = p.dy < 0.3 and world.wg.liquid(pos.x, pos.y)
+	var monta := _monta(p)
+	var en_agua: bool = monta != "boat" and monta != "dive" and p.dy < 0.3 and world.wg.liquid(pos.x, pos.y)
 	if en_agua and not o["agua"]:
 		play("chapoteo", pos, 0.0 if anim.begins_with("swim") else -6.0)
 	o["agua"] = en_agua
@@ -467,6 +505,11 @@ func observar(world: Node, p: Node, _delta: float) -> void:
 	o["hp"] = p.hp
 	o["anim"] = anim
 	o["seq"] = p.anim_seq
+	var plano := _plano_de(world, pos)
+	if plano != int(o.get("plano", plano)):
+		_cambio_de_plano(world, int(o["plano"]), plano, pos)
+	o["plano"] = plano
+	_montado(world, p, o, monta, pos, delta)
 	# pasos y brazadas al ritmo de los fotogramas
 	var actor: Variant = p.actor
 	if actor == null:
@@ -519,11 +562,137 @@ func _al_empezar(p: Node, anim: String, antes: String, pos: Vector2) -> void:
 			if p.equipped("main_hand") == "hoe":
 				_pendientes.append([reloj + 0.25, "pala_tierra", pos])   # cuando entra la hoja
 
+static func _monta(p: Node) -> String:
+	var r: Variant = p.get("ride")
+	return String(r.get("type", "")) if r is Dictionary else ""
+
+static func _plano_de(world: Node, pos: Vector2) -> int:
+	var wg: Variant = world.get("wg")
+	return 0 if wg == null or wg.gen < 3 else int(wg.plane_of(pos.x, pos.y))
+
+## Quien cambia de capa junto a un agujero equipado suena a lo que ha usado.
+func _cambio_de_plano(world: Node, antes: int, ahora: int, pos: Vector2) -> void:
+	var capas: Variant = world.get("layers")
+	if capas == null or absi(ahora - antes) != 1 or maxi(antes, ahora) > 4:
+		return
+	var h: Dictionary = capas.hole_near(pos.x, pos.y, 8.0)
+	if not h.is_empty() and h["from"] == mini(antes, ahora) and h["eq"] != "":
+		play(h["eq"] + "_usar", pos)
+
+## Caballo, barco y buceo: cada uno tiene su ritmo mientras dura.
+func _montado(world: Node, p: Node, o: Dictionary, monta: String, pos: Vector2, delta: float) -> void:
+	var avance := pos.distance_to(o.get("xz", pos))
+	o["xz"] = pos
+	if delta > 0.0 and avance < 4.0:      # un salto mayor es un traslado, no velocidad
+		o["v"] = lerpf(float(o.get("v", 0.0)), avance / delta, minf(1.0, delta * 6.0))
+	var nueva: bool = monta != String(o.get("monta", ""))
+	o["monta"] = monta
+	if monta == "":
+		return
+	if nueva:
+		o["ritmo"] = 0.0
+		if monta == "dive":
+			play("chapoteo", pos)
+	o["ritmo"] = float(o.get("ritmo", 0.0)) - delta
+	if o["ritmo"] > 0.0:
+		return
+	match monta:
+		"dive":
+			play("burbujas", pos)
+			o["ritmo"] = randf_range(2.5, 4.5)
+		"horse":
+			if p.moving:
+				var galopa: bool = float(o["v"]) > GALOPE_MS
+				play("galope" if galopa else "caballo_paso", pos)
+				o["ritmo"] = 0.42 if galopa else 0.55
+		"boat":
+			if p.moving:
+				var boats: Variant = world.get("boats")
+				var bid: int = 0 if boats == null else boats.boat_of(p.peer_id)
+				if bid != 0 and boats.boats[bid]["k"] == "velero":
+					play("vela_flamea", pos)
+					o["ritmo"] = randf_range(2.5, 4.5)
+				else:
+					play("remo", pos)
+					o["ritmo"] = 1.3
+
+# ------------------------------------------------------------------ agujeros, ruinas y pesca
+## Un agujero cambia (señal replicada): se ha abierto o ensanchado, o le han puesto o quitado equipo.
+func _on_agujero(t: Vector2i, datos: Dictionary) -> void:
+	var antes: Dictionary = _agujeros.get(t, {})
+	if datos.is_empty():
+		_agujeros.erase(t)
+	else:
+		_agujeros[t] = datos.duplicate()
+	if not hay_oyente or not is_instance_valid(_main):
+		return
+	var world: Node = _main.world
+	var desde := _plano_de(world, Vector2(t))
+	var mio := _plano_de(world, oyente)
+	var casilla: Vector2i = Capas.shift(t, desde, desde + 1) if mio == desde + 1 else t
+	var pos := Vector2(casilla) + Vector2.ONE * float(datos.get("s", antes.get("s", 1))) * 0.5
+	var eq := String(datos.get("eq", ""))
+	var eq_antes := String(antes.get("eq", ""))
+	var by := String(datos.get("by", "natural"))
+	if by != "natural" and int(datos.get("s", 0)) > int(antes.get("s", 0)):
+		play("carga_explosion" if by == "carga" else "excavar", pos)
+	elif eq != eq_antes:
+		play((eq if eq != "" else eq_antes) + "_usar", pos)
+
+## Losas, sello y cofre: se deducen de world.ruins.states (replicado) para las ruinas de alrededor.
+func _ruinas(world: Node) -> void:
+	var r: Variant = world.get("ruins")
+	if r == null or world.building == null:
+		return
+	var cambios: Dictionary = {}
+	for id in r.states:
+		var st: Dictionary = r.states[id]
+		var ahora := [int(st["step"]), bool(st["solved"]), bool(st["looted"])]
+		var antes: Variant = _ruinas_vistas.get(id)
+		if antes != null and antes != ahora:
+			cambios[id] = [antes, ahora]
+		_ruinas_vistas[id] = ahora
+	if cambios.is_empty():
+		return
+	for e in world.building.site_stamps().sites(world.chunk_of(Vector2i(floori(oyente.x), floori(oyente.y)))):
+		var c: Variant = cambios.get(e[0]["id"])
+		if c == null:
+			continue
+		var pos: Vector2 = e[0]["pos"] + Vector2(e[1])
+		if c[1][2] and not c[0][2]:
+			play("cofre_ruina", pos)
+		if c[1][1] and not c[0][1]:
+			play("losa_sello", pos)
+		elif c[1][0] > c[0][0]:
+			play("losa_pisar", pos)
+		elif c[1][0] < c[0][0]:
+			play("losa_apaga", pos)
+
+## Solo la caña propia: world.fishing lleva `casting` y `biting` del jugador local.
+func _pesca(world: Node) -> void:
+	var f: Variant = world.get("fishing")
+	if f == null:
+		return
+	if f.casting != _lanzado:
+		play("cana_lanzar" if f.casting else "cana_recoger", oyente)
+	if f.biting and not _picando:
+		play("pez_pica", oyente)
+	_lanzado = f.casting
+	_picando = f.biting
+
 # ------------------------------------------------------------------ combate y enemigos
 func _conectar(world: Node) -> void:
 	var f: Variant = world.get("fire")
 	if fuego_auto and f is Object:
 		conectar_fuego(f)
+	var capas: Variant = world.get("layers")
+	if capas != null:
+		if not _agujeros_listos:       # lo que ya estaba abierto no suena
+			_agujeros_listos = true
+			for t in capas.index:
+				_agujeros[t] = capas._stored(t).duplicate()
+		if not capas.hole_changed.is_connected(_on_agujero):
+			capas.hole_changed.connect(_on_agujero)
 	var c: Variant = world.get("combat")
 	if c == null:
 		return
@@ -674,6 +843,12 @@ func _olvidar() -> void:
 	_combate_hasta = 0.0
 	_amenaza_hasta = 0.0
 	_aviso_hasta = 0.0
+	_agujeros.clear()
+	_agujeros_listos = false
+	_ruinas_vistas.clear()
+	_lanzado = false
+	_picando = false
+	lugar = ""
 
 # ------------------------------------------------------------------ reloj y cama
 ## Sonido de acostarse. Lo dispara la animación "sleep" o el salto de la noche; la cama puede llamarlo.
@@ -725,6 +900,9 @@ func superficie(world: Node, x: float, z: float, y: float) -> String:
 			if not b.is_empty() and absf(y - world.building.top_at(k, b, x, z)) < 0.3:
 				return "paso_madera" if b.get("m", "madera") == "madera" else "paso_piedra"
 	var wg: WorldGen = world.wg
+	var plano := _plano_de(world, Vector2(x, z))
+	if plano != 0 and not wg.liquid(x, z):
+		return PASO_PLANO[plano]
 	if y < 0.3 and wg.liquid(x, z):
 		return "paso_agua_vadeo"
 	if wg.gen >= 2:
@@ -768,10 +946,10 @@ static func viento_para(estado: String, viento: int) -> String:
 ## Con nieve cayendo, la hierba y la tierra suenan a nieve; donde ya había nieve (o en invierno), se hunde.
 func _con_nieve(world: Node, id: String, pos: Vector2) -> String:
 	var sky: Variant = world.get("sky")
-	if sky == null:
+	if sky == null or not sky.outdoors(pos.x, pos.y):
 		return id
 	var nieva: bool = sky.state(pos.x, pos.y) in ["nieve", "ventisca"]
-	if id == "paso_nieve" and (nieva or sky.season() == 3):
+	if id == "paso_nieve" and (nieva or sky.season_at(pos.x, pos.y) == 3):
 		return "paso_nieve_profunda"
 	if nieva and id in ["paso_hierba", "paso_tierra"]:
 		return "paso_nieve"
@@ -781,13 +959,14 @@ func _con_nieve(world: Node, id: String, pos: Vector2) -> String:
 func _tiempo(world: Node, lp: Node) -> Dictionary:
 	var sky: Variant = world.get("sky")
 	bajo_techo = world.building != null and world.building._roofed(Vector2i(floori(lp.px), floori(lp.pz)), lp.dy)
-	if sky == null:
+	# bajo tierra y bajo el agua no hay clima, truenos ni hielo
+	if sky == null or lugar == "sumergido" or not sky.outdoors(lp.px, lp.pz):
 		_capa("clima", "", 0.0)
 		_capa("viento", "", 0.0)
 		return {"estado": "", "estacion": -1}
 	var estado: String = sky.state(lp.px, lp.pz)
 	var viento: int = sky.wind(lp.px, lp.pz)
-	var estacion: int = sky.season()
+	var estacion: int = sky.season_at(lp.px, lp.pz)
 	_capa("clima", lluvia_para(estado, viento, bajo_techo), 3.0 if bajo_techo and estado == "tormenta" else 0.0)
 	_capa("viento", viento_para(estado, viento), -12.0 if bajo_techo else 0.0)
 	# sin quien decida los rayos, la tormenta truena a lo lejos; con world.fire, solo sus rayos
@@ -836,7 +1015,7 @@ func _parar_fuego() -> void:
 
 ## El trueno llega tarde según la distancia, y apagado si se está bajo techo.
 func _on_rayo(pos: Vector2) -> void:
-	if not hay_oyente:
+	if not hay_oyente or lugar == "cueva" or lugar == "sumergido":
 		return
 	var d := pos.distance_to(oyente)
 	var cerca := d < TRUENO_CERCA_M
@@ -939,8 +1118,18 @@ func agua_cerca(wg: WorldGen, x: float, z: float) -> Array:
 
 func _entorno(world: Node, lp: Node) -> void:
 	var wg: WorldGen = world.wg
+	var plano := _plano_de(world, Vector2(lp.px, lp.pz))
+	lugar = _lugar(world, lp, plano)
 	var base := ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), es_noche(world))
 	var agua := agua_cerca(wg, lp.px, lp.pz)
+	if lugar == "sumergido":
+		base = "ambiente_submarino"
+		agua = ["", 0.0]
+	elif plano != 0:
+		base = AMBIENTE_PLANO.get(plano, base)
+		if plano == 4 or plano == 8:      # la lava no suena a río
+			agua = ["", 0.0]
+	var raso := plano == 0 and lugar != "sumergido"
 	var t := _tiempo(world, lp)
 	var estado: String = t["estado"]
 	_capa("agua", "" if agua[0] == base else agua[0], agua[1])
@@ -950,13 +1139,23 @@ func _entorno(world: Node, lp: Node) -> void:
 	_capa("base", base, apaga - (6.0 if bajo_techo else 0.0))
 	# de noche, grillos en prado y bosque (primavera y verano), y algún búho alrededor
 	var noche := es_noche(world)
-	var monte := noche and ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), true) == "ambiente_noche"
+	var monte := raso and noche and ambiente_para(_region(wg, floori(lp.px), floori(lp.pz)), true) == "ambiente_noche"
 	_capa("bichos", "grillos" if monte and t["estacion"] < 2 else "", apaga)
 	if monte and not estado in ["tormenta", "ventisca"]:
 		_buho_t -= 0.5
 		if _buho_t <= 0.0:
 			_buho_t = randf_range(30.0, 75.0)
 			play("buho", oyente + Vector2.from_angle(randf() * TAU) * randf_range(8.0, 18.0))
+	if lugar == "cueva" and plano != 4:
+		_goteo_t -= 0.5
+		if _goteo_t <= 0.0:
+			_goteo_t = randf_range(3.0, 9.0)
+			play("goteo", oyente + Vector2.from_angle(randf() * TAU) * randf_range(3.0, 10.0))
+	if _monta(lp) == "boat":
+		_casco_t -= 0.5
+		if _casco_t <= 0.0:
+			_casco_t = randf_range(4.0, 9.0)
+			play("casco_cruje", oyente)
 	# un bucle posicional por tipo, en el edificio más cercano
 	var cerca: Dictionary = {}
 	var sin_abejas: bool = noche or t["estacion"] == 3      # de noche y en invierno el panal calla
@@ -998,6 +1197,14 @@ func _entorno(world: Node, lp: Node) -> void:
 				p.play()
 		_bucles[id].position = _pantalla(cerca[id][1] - oyente)
 
+func _lugar(world: Node, lp: Node, plano: int) -> String:
+	var buceo: Variant = world.get("diving")
+	if plano in [5, 6, 7] or (buceo != null and buceo.depths.has(lp.get("peer_id"))):
+		return "sumergido"
+	if plano != 0:
+		return "cueva"
+	return "barco" if _monta(lp) == "boat" else ""
+
 ## Ambiente de la capa con fundido cruzado (el volumen se mueve en _process).
 func _capa(capa: String, id: String, vol: float) -> void:
 	var c: Dictionary = _capas[capa]
@@ -1021,6 +1228,10 @@ func _clase_pedida(activa: bool) -> String:
 		return ""
 	if reloj < _combate_hasta:
 		return "combate"
+	if lugar == "cueva":
+		return "cueva"
+	if lugar != "":
+		return "mar"
 	if es_noche(_main.world):
 		return "tensa" if reloj < _amenaza_hasta else "noche"
 	return "dia"
@@ -1033,6 +1244,10 @@ static func _clase(id: String) -> String:
 			return "tensa"
 		"musica_noche":
 			return "noche"
+		"musica_cueva":
+			return "cueva"
+		"musica_mar":
+			return "mar"
 	return "dia"
 
 func _musica_paso(delta: float, activa: bool) -> void:
@@ -1059,6 +1274,8 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	_musica_espera -= delta
 	if clase == "tensa" and _clase_antes != "tensa":
 		_musica_espera = minf(_musica_espera, 0.0)
+	elif clase in ["cueva", "mar"] and clase != _clase_antes:
+		_musica_espera = minf(_musica_espera, 4.0)      # el sitio nuevo se presenta pronto
 	_clase_antes = clase
 	if clase == "combate":
 		_musica_espera = 0.0
@@ -1071,6 +1288,10 @@ func _musica_paso(delta: float, activa: bool) -> void:
 				empezar_musica("musica_noche_tensa")
 			"noche":
 				empezar_musica("musica_noche")
+			"cueva":
+				empezar_musica("musica_cueva")
+			"mar":
+				empezar_musica("musica_mar")
 			_:
 				var lista := lista_de_dia(_main.world)
 				empezar_musica(lista[_turno % lista.size()])
@@ -1081,7 +1302,7 @@ func lista_de_dia(world: Node) -> Array:
 	var sky: Variant = world.get("sky")
 	if sky == null:
 		return ["musica_exploracion_dia", "musica_exploracion_tarde"]
-	var propia: String = "musica_" + Weather.season_name(sky.season())
+	var propia: String = "musica_" + Weather.season_name(sky.season_at(oyente.x, oyente.y))
 	return [propia, "musica_exploracion_dia", propia, "musica_exploracion_tarde"]
 
 func empezar_musica(id: String) -> void:

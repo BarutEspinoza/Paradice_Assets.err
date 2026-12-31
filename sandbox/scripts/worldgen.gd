@@ -246,6 +246,16 @@ func for_thread() -> WorldGen:
 	w.biome_ids = biome_ids.duplicate()
 	return w
 
+## Casilla de la montaña del borde: ahí no se construye ni aparece nada. En las capas cuenta el tope duro (`outside`).
+func off_limits(tx: int, tz: int) -> bool:
+	if plane_of(tx, tz) != 0:
+		return outside(tx + 0.5, tz + 0.5)
+	return dist0(tx, tz) >= d0
+
+## Pared maciza o lava de una capa: tampoco se construye, se cava ni aparece nada encima. En la superficie, nunca.
+func solid_tile(_tx: int, _tz: int) -> bool:
+	return false
+
 ## Más allá del tope duro del borde (el mismo que aplica Movement.step).
 func outside(x: float, z: float) -> bool:
 	return sqrt(x * x + z * z) > radius - 1.0

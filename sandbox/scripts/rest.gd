@@ -141,6 +141,7 @@ func srv_died(at: Vector2) -> void:
 	if p == null:
 		return
 	sleepers.erase(id)
+	world.diving.stop(id)      # «Volver a mi cama» desde el fondo: sin esto se seguía sin aire en tierra
 	var here := Vector2(p.px, p.pz)
 	if at.distance_to(here) > 6.0:
 		at = here

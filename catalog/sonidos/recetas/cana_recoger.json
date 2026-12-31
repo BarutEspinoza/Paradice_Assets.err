@@ -1,0 +1,115 @@
+{
+ "id": "cana_recoger",
+ "categoria": "exploracion",
+ "descripcion": "Recoger el sedal: carrete de madera",
+ "duracion": 0.9,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -16,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 620,
+   "t": 0.0,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 632,
+   "t": 0.07,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 644,
+   "t": 0.14,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 656,
+   "t": 0.21,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 668,
+   "t": 0.28,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 680,
+   "t": 0.35,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 692,
+   "t": 0.42,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 704,
+   "t": 0.49,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 716,
+   "t": 0.56,
+   "dur": 0.06,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3800,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.06,
+   "amortiguacion": 0.55
+  }
+ ]
+}

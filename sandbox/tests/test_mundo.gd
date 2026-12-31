@@ -54,6 +54,7 @@ func path_up(w: WorldGen, from: Vector2i, to: Vector2i, cache: Dictionary) -> bo
 	return false
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func _run() -> void:

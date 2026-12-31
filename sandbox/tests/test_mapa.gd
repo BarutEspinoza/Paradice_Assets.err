@@ -16,6 +16,7 @@ func check(c: bool, msg: String) -> void:
 		fails += 1
 
 func _initialize() -> void:
+	World.new_gen = 2
 	_run()
 
 func frames(n: int) -> void:

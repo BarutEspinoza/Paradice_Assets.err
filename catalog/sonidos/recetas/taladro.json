@@ -1,0 +1,293 @@
+{
+ "id": "taladro",
+ "categoria": "exploracion",
+ "descripcion": "Taladro de tornillo: vueltas de barrena que muerde la piedra",
+ "duracion": 1.9,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 750,
+     "q": 2.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 310,
+   "t": 0.27,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.34,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 810,
+     "q": 2.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 310,
+   "t": 0.61,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.68,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 750,
+     "q": 2.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 310,
+   "t": 0.95,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.02,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 810,
+     "q": 2.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 310,
+   "t": 1.29,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.36,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.15,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 750,
+     "q": 2.5
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.8
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": 310,
+   "t": 1.63,
+   "dur": 0.1,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "granos",
+   "densidad": 55,
+   "freq_grano": [
+    600,
+    2400
+   ],
+   "dur_grano_ms": [
+    4,
+    14
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0,
+   "dur": 1.7
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}
