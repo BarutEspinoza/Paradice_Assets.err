@@ -54,3 +54,4 @@
 8. Pendiente de probar por el propietario: mantener un corral un año sin que canse.
 9. Quedó fuera: vivero de 6×6 (sigue en 1 casilla) y raíles en la mina.
 10. Flojo: el zorro es nuevo sin aprobar; el vivero y la mina suenan aunque estén parados.
+- 2026-12-31 · ORCHESTRATOR_32, etapa 4 · diseño del mundo v3 (Opus, por ser arquitectura que no se puede corregir en mundos ya creados) · carril 4-0a lanzado (Sonnet)

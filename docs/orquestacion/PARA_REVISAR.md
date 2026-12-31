@@ -23,3 +23,13 @@
 - Sacrificio de animales: añadido porque la economía pone el corral como fuente de piel y carne. ¿Se queda?
 - Un animal de edificio sin forraje puede morir (ECONOMIA.md decía lo contrario).
 - Vivero en 1 casilla con la máquina al lado; el plan pedía 6×6.
+
+## Etapa 4 (diseño del mundo, `docs/diseno/MUNDO_V3.md`)
+1. Paredes de cueva dibujadas bajas con techo negro, o altas que se vuelven transparentes.
+2. Excavar túneles en las paredes (el plan solo decía que el suelo no se atraviesa).
+3. Mundo nuevo siempre de 250 km: desaparecen «pequeño» y «medio» del menú (se apoya en D19).
+4. Mar interior con isla central y los 8 reinos alrededor.
+5. Primavera permanente en la franja central.
+6. No dejar construir en los claros reservados para pueblos.
+7. Sal, ámbar, mármol y añil para los cuatro reinos sin recurso.
+8. Al Corazón nunca se baja por una sima natural.
