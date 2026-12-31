@@ -153,7 +153,7 @@ func _step_fires(dt: float) -> void:
 		if f["next"] <= 0.001:
 			f["next"] += float(data["propaga_s"])
 			var p := float(data["propaga_p"])
-			if world.sky.drought():
+			if world.sky.drought(t.x + 0.5, t.y + 0.5):
 				p = minf(1.0, p * float(data["sequia_mas"]))
 			for u in Building.DIR4:
 				var n: Vector2i = t + u
@@ -204,6 +204,8 @@ func rod_near(pos: Vector2) -> Variant:
 
 ## Cae un rayo en ese punto (el pararrayos lo desvía).
 func strike(pos: Vector2) -> void:
+	if not world.sky.outdoors(pos.x, pos.y):
+		return
 	var rod: Variant = rod_near(pos)
 	if rod != null:
 		pos = Vector2(rod.x + 0.5, rod.y + 0.5)
@@ -343,6 +345,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 # ------------------------------------------------------------------ dibujo
 @rpc("authority", "call_remote", "reliable")
 func cl_lightning(pos: Vector2) -> void:
+	if not world.sky.outdoors(world.focus_x, world.focus_z):      # bajo tierra no se ve ni se oye
+		return
 	lightning.emit(pos)
 	if DisplayServer.get_name() == "headless" or world.wg == null:
 		return

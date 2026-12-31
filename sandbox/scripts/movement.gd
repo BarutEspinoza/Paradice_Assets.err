@@ -48,14 +48,20 @@ static func _blocked(wg: WorldGen, s: State, px: float, pz: float, limit: float 
 	return _gh(wg, s, px, pz) > s.y + limit
 
 ## Empuje para sacar el cuerpo de los obstaculos (cajas redondeadas [cx, cz, medio_x, medio_z, radio]).
+## Todo se calcula relativo a la casilla: Vector2 es float32 y lejos del origen redondea varios centimetros.
 static func push_out(wg: WorldGen, y: float, x: float, z: float, solids: Callable) -> Vector2:
-	var p := Vector2(x, z)
 	if not solids.is_valid():
 		return Vector2.ZERO
+	var bx := floorf(x)
+	var bz := floorf(z)
+	var start := Vector2(x - bx, z - bz)
+	var p := start
 	var list: Array = solids.call(x, z)
 	for i in 2:
 		for o in list:
-			var near := Vector2(clampf(p.x, o[0] - o[2], o[0] + o[2]), clampf(p.y, o[1] - o[3], o[1] + o[3]))
+			var cx: float = o[0] - bx
+			var cz: float = o[1] - bz
+			var near := Vector2(clampf(p.x, cx - o[2], cx + o[2]), clampf(p.y, cz - o[3], cz + o[3]))
 			var v := p - near
 			var need: float = RAD + o[4]
 			var dist := v.length()
@@ -69,14 +75,14 @@ static func push_out(wg: WorldGen, y: float, x: float, z: float, solids: Callabl
 			if dist > 0.0001:
 				p = near + v / dist * need
 			else:            # el centro dentro de la caja: salir por el lado mas cercano
-				var d := p - Vector2(o[0], o[1])
+				var d := p - Vector2(cx, cz)
 				var ex: float = o[2] + need - absf(d.x)
 				var ez: float = o[3] + need - absf(d.y)
 				if ex < ez:
 					p.x += ex if d.x >= 0.0 else -ex
 				else:
 					p.y += ez if d.y >= 0.0 else -ez
-	return p - Vector2(x, z)
+	return p - start
 
 ## Hay una pared (escalon) justo delante en la direccion pedida.
 static func wall_ahead(wg: WorldGen, s: State, dir: Vector2) -> bool:
@@ -86,7 +92,7 @@ static func wall_ahead(wg: WorldGen, s: State, dir: Vector2) -> bool:
 			return true
 	return false
 
-## Borde de una terraza (un nivel) delante: {"pos": Vector3 donde acaba de pie} o vacio. Prueba tambien
+## Borde de una terraza (un nivel) delante: {"pos": Vector3 donde acaba de pie, "x", "z" (float64)} o vacio. Prueba tambien
 ## angulos cercanos para que los entrantes del contorno organico no dejen al jugador atascado.
 static func ledge_ahead(wg: WorldGen, s: State, dir: Vector2, solids: Callable = Callable()) -> Dictionary:
 	for ang in [0.0, 0.35, -0.35, 0.7, -0.7]:
@@ -111,7 +117,7 @@ static func _ledge_dir(wg: WorldGen, s: State, u: Vector2, solids: Callable) -> 
 				continue
 			if push_out(wg, top, tx, tz, solids).length() > 0.01:
 				continue
-			return {"pos": Vector3(tx, top, tz)}
+			return {"pos": Vector3(tx, top, tz), "x": tx, "z": tz}
 		return {}
 	return {}
 
@@ -146,12 +152,19 @@ static func step(wg: WorldGen, s: State, dir: Vector2, jump: bool, dt: float, sp
 		else:
 			s.x += out.x
 			s.z += out.y
-	# parche de seguridad: tope duro mas alla del radio (la franja de picos ya lo hace infranqueable)
-	var d := sqrt(s.x * s.x + s.z * s.z)
-	if d > wg.radius - 1.0:
-		var k := (wg.radius - 1.0) / d
-		s.x *= k
-		s.z *= k
+	# parche de seguridad: tope duro mas alla del borde (la franja de picos ya lo hace infranqueable)
+	if wg.outside(s.x, s.z):
+		if wg.gen < 3:      # v1 y v2: disco centrado en el origen, se vuelve al circulo
+			var k := (wg.radius - 1.0) / sqrt(s.x * s.x + s.z * s.z)
+			s.x *= k
+			s.z *= k
+		elif not wg.outside(s.x, z0):      # v3 (planos, centro desplazado): se desliza por el eje que quede dentro
+			s.z = z0
+		elif not wg.outside(x0, s.z):
+			s.x = x0
+		else:
+			s.x = x0
+			s.z = z0
 	var gh := _gh(wg, s, s.x, s.z)
 	if s.grounded:
 		if jump:

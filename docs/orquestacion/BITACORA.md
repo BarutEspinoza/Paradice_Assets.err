@@ -56,3 +56,4 @@
 10. Flojo: el zorro es nuevo sin aprobar; el vivero y la mina suenan aunque estén parados.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · diseño del mundo v3 (Opus, por ser arquitectura que no se puede corregir en mundos ya creados) · carril 4-0a lanzado (Sonnet)
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4-0a unido: mundos v1 y v2 congelados con huellas (~142 mil tokens); 28 pruebas en verde · `test_fauna` falló una vez bajo carga (oso «avisa 0,00 s») y no se repitió en 17 corridas; vigilar · lanzados 4-0b, 4-I0 y 4-H
+- 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4-0b mundo v3 (~263 mil), 4-I0 planos (~273 mil), 4-H hemisferios (~168 mil), todos Sonnet; 31 pruebas en verde · v3 aún no se usa (el juego crea v2) · `gen_chunk` v3 es un 21 % más lento en tierra que v2 (incumple §10, pendiente)

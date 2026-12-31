@@ -64,10 +64,14 @@ func _process(_d: float) -> void:
 	visible = world.started and minimap.visible
 	# el marco del mapa sobresale 7 px
 	position = minimap.position + Vector2(-SIZE.x - 15.0, -7.0)
-	var t := "%s|%d|%s|%d|%s" % [time_text(world.hora), world.clock.day(), Clock.is_dusk(world.hora), world.sky.season(), weather()]
+	var t := "%s|%d|%s|%d|%s" % [time_text(world.hora), world.clock.day(), Clock.is_dusk(world.hora), season(), weather()]
 	if t != _shown:
 		_shown = t
 		queue_redraw()
+
+## Estación donde está quien mira; -1 si ahí no hay (bajo tierra e interiores).
+func season() -> int:
+	return world.sky.season_at(world.focus_x, world.focus_z) if world.sky.has_season(world.focus_x, world.focus_z) else -1
 
 func weather() -> String:
 	return world.sky.state(world.focus_x, world.focus_z)
@@ -97,10 +101,14 @@ func _draw() -> void:
 	draw_string(f, Vector2(50, 26), time_text(h), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UIKit.CREAM)
 	draw_string(f, Vector2(50, 43), "Día %d" % world.clock.day(), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("ffac4a") if dusk else UIKit.LIGHT)
 	# estación (icono y nombre) y tiempo (icono)
-	var se: int = world.sky.season()
-	var st := weather()
+	var se := season()
+	if se < 0:
+		return
 	_icon(SEASON_ICON[se], Vector2(12, 53), SEASON_COL[se], Color("ffe27a") if se == 0 else Color("7a4a1c"))
 	draw_string(f, Vector2(31, 65), SEASONS[se], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, SEASON_COL[se])
+	if not world.sky.outdoors(world.focus_x, world.focus_z):
+		return
+	var st := weather()
 	draw_rect(Rect2(97, 49, 20, 20), Color("1c2546"))
 	var cloud := Color(UIKit.GOLD) if st == "despejado" else Color("c8d2e4")
 	var falls := Color("ffd84a") if st == "tormenta" else (Color("6cb4ff") if st == "lluvia" else Color.WHITE)

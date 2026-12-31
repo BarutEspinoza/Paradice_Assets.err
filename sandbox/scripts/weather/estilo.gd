@@ -261,6 +261,7 @@ var _roof_on := false
 var _roof_t := 0.0
 var _fx: Node
 var _first := true
+var _open := true              # si la última vez se miraba a cielo abierto
 
 func _init() -> void:
 	_add_globals()
@@ -305,7 +306,13 @@ static func target(season: int, state: String, zone: String, wind: int) -> Dicti
 func refresh(k: float = 1.0) -> void:
 	var x := world.focus_x
 	var z := world.focus_z
-	var to := target(world.sky.season(), world.sky.state(x, z), world.sky.zone(x, z), world.sky.wind(x, z))
+	var to := target(world.sky.season_at(x, z), world.sky.state(x, z), world.sky.zone(x, z), world.sky.wind(x, z))
+	var open := world.sky.outdoors(x, z)
+	if not open:      # sin cielo: ni color de estación, ni nieve, ni nada que caiga o flote
+		to.merge({"season": Vector4.ZERO, "snow": 0.0, "leaves": 0.0, "petals": 0.0, "motes": 0.0}, true)
+	if open != _open:      # al cambiar de plano no se arrastra lo de antes
+		_open = open
+		k = 1.0
 	for key in to:
 		var a: Variant = values[key]
 		var b: Variant = to[key]

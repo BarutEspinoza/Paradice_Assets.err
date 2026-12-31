@@ -21,9 +21,9 @@ static func block_at(t: float) -> int:
 
 static func zone_of(region: int) -> String:
 	match region:
-		WorldGen.R_SNOW:
+		WorldGen.R_SNOW, 10:      # 10 = taiga (solo v3)
 			return "fria"
-		WorldGen.R_DRY, WorldGen.R_DESERT:
+		WorldGen.R_DRY, WorldGen.R_DESERT, 9:      # 9 = volcánico (solo v3)
 			return "seca"
 		WorldGen.R_SWAMP:
 			return "pantano"

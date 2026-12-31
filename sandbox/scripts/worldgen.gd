@@ -34,8 +34,8 @@ const R_SWAMP := 5
 const R_BEACH := 6
 const R_MOUNTAIN := 7
 const R_SEA := 8
-const REGION_NAMES := ["pradera", "bosque", "nieve", "sabana", "desierto", "pantano", "playa", "montaña", "mar"]
-const REGION_ART := ["bosque", "bosque", "nieve", "playa", "playa", "bosque", "playa", "bosque", "playa"]
+const REGION_NAMES := ["pradera", "bosque", "nieve", "sabana", "desierto", "pantano", "playa", "montaña", "mar", "volcánico", "taiga"]   # 9 y 10 solo v3
+const REGION_ART := ["bosque", "bosque", "nieve", "playa", "playa", "bosque", "playa", "bosque", "playa", "bosque", "bosque"]
 # tipos de agua
 const W_NONE := 0
 const W_SEA := 1

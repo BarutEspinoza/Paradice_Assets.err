@@ -18,6 +18,9 @@ const FLY_R := 0.25
 const DROP_TTL := 300.0        # s hasta que desaparece un objeto tirado
 const DROP_DELAY := 0.45       # s que se ve en el suelo antes de poder recogerlo
 const MAX_DROPS := 500
+const PRELOAD_TTL := 15.0      # s que se conserva una zona precargada si nadie llega
+const TRAVEL_WAIT := 15.0      # s que el anfitrión espera a ver llegar al trasladado
+const ARRIVE_R := 8.0
 const REGROW_MARGIN := 0.6     # los recursos no vuelven a crecer junto a construcciones
 const PLAYER_MARGIN := 1.5     # ni junto a jugadores
 const DROP_ICONS := {"tronco": ["mat_log_oak", 0.55], "piedra": ["mat_stone_rock", 1.8], "lingote_hierro": ["mat_ingot_iron", 1.8]}
@@ -70,6 +73,7 @@ signal init_received
 signal join_done(peer_id: int)
 signal buildings_changed
 signal consumed(item: String)     # el servidor confirmo que se comio algo
+signal traveled(x: float, z: float)   # al jugador de este equipo lo han trasladado
 
 var pack: PackDB
 var building: Building           # construcción por bloques
@@ -127,6 +131,8 @@ var _water_mats: Array = []
 var _mutex := Mutex.new()
 var _done: Array = []
 var _pending: Dictionary = {}
+var _held: Dictionary = {}        # chunk precargado -> instante (_clock) hasta el que no se descarta
+var _travels: Dictionary = {}     # servidor: peer -> destino aún no visto {x, z, until}
 var _gen_id := 0
 var _last_hit: Dictionary = {}
 var _dying: Array = []
@@ -223,7 +229,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 		ground = g if g.ok else null
 	_water_mats.clear()
 	_mats.clear()
-	wg = WorldGen.new()
+	wg = WorldGen.make(p_gen)
 	wg.setup(p_seed, p_radius, pack, p_gen)
 	wg.ice = ice.solid_tile
 	seed_value = p_seed
@@ -246,6 +252,8 @@ func _clear() -> void:
 		chunks[cc]["node"].queue_free()
 	chunks.clear()
 	_pending.clear()
+	_held.clear()
+	_travels.clear()
 	_mutex.lock()
 	_done.clear()
 	_mutex.unlock()
@@ -454,8 +462,7 @@ func solids_near(x: float, z: float) -> Array:
 			if not p.is_empty():
 				var r := prop_solid_r(p)
 				if r > 0.0:
-					var pos := prop_pos(p)
-					res.append([pos.x, pos.y, 0.0, 0.0, r])
+					res.append([t.x + 0.5 + p["off"].x, t.y + 0.5 + p["off"].y, 0.0, 0.0, r])
 	res.append_array(building.solids(x, z))
 	return res
 
@@ -574,12 +581,8 @@ func cl_drop_del(id: int, taker: int) -> void:
 			node.queue_free()
 
 # ------------------------------------------------------------------ streaming de chunks
-func _job(gid: int, p_seed: int, p_radius: float, p_pools: Dictionary, p_ids: Array, cx: int, cz: int, p_gen: int) -> void:
-	# cada tarea usa su propia instancia (los generadores de ruido no se comparten entre hilos)
-	var w := WorldGen.new()
-	w.setup(p_seed, p_radius, null, p_gen)
-	w.pools = p_pools
-	w.biome_ids = p_ids
+func _job(gid: int, w: WorldGen, cx: int, cz: int) -> void:
+	# cada tarea usa su propia copia (for_thread): los generadores de ruido no se comparten entre hilos
 	var data := w.gen_chunk(cx, cz)
 	var built := _build_ground(w, data)
 	_mutex.lock()
@@ -616,11 +619,15 @@ func update_streaming(fx: float, fz: float) -> void:
 		if res["gid"] != _gen_id:
 			continue
 		var cc: Vector2i = res["cc"]
-		if maxi(absi(cc.x - ccx), absi(cc.y - ccz)) <= UNLOAD_R and not chunks.has(cc):
+		if (maxi(absi(cc.x - ccx), absi(cc.y - ccz)) <= UNLOAD_R or _held.has(cc)) and not chunks.has(cc):
 			_instantiate(res["data"], res["surfs"], res["img"])
 			budget -= 1
 	# peticiones
-	_tasks = _tasks.filter(func(id): return not WorkerThreadPool.is_task_completed(id))
+	# hay que recoger las terminadas: si no, el pool guarda cada copia del generador hasta cerrar el motor (y revienta)
+	for id in _tasks.duplicate():
+		if WorkerThreadPool.is_task_completed(id):
+			WorkerThreadPool.wait_for_task_completion(id)
+			_tasks.erase(id)
 	if _pending.size() < MAX_JOBS:
 		var want: Array = []
 		for dz in range(-LOAD_R, LOAD_R + 1):
@@ -628,16 +635,89 @@ func update_streaming(fx: float, fz: float) -> void:
 				var cc := Vector2i(ccx + dx, ccz + dz)
 				if not chunks.has(cc) and not _pending.has(cc):
 					want.append([dx * dx + dz * dz, cc])
+		for cc in _held:      # lo precargado va primero
+			if not chunks.has(cc) and not _pending.has(cc) and maxi(absi(cc.x - ccx), absi(cc.y - ccz)) > LOAD_R:
+				want.append([-1, cc])
 		want.sort_custom(func(a, b): return a[0] < b[0])
 		for w in want:
 			if _pending.size() >= MAX_JOBS:
 				break
 			_pending[w[1]] = true
-			_tasks.append(WorkerThreadPool.add_task(_job.bind(_gen_id, seed_value, radius, wg.pools.duplicate(true), wg.biome_ids.duplicate(), w[1].x, w[1].y, gen)))
-	# descarga
+			_tasks.append(WorkerThreadPool.add_task(_job.bind(_gen_id, wg.for_thread(), w[1].x, w[1].y)))
+	# descarga (lo precargado se suelta cuando se llega o cuando caduca)
+	for cc in _held.keys():
+		if _clock > float(_held[cc]) or maxi(absi(cc.x - ccx), absi(cc.y - ccz)) <= LOAD_R:
+			_held.erase(cc)
 	for cc in chunks.keys():
-		if maxi(absi(cc.x - ccx), absi(cc.y - ccz)) > UNLOAD_R:
+		if maxi(absi(cc.x - ccx), absi(cc.y - ccz)) > UNLOAD_R and not _held.has(cc):
 			_unload(cc)
+
+## Prepara en hilos los 9 chunks de alrededor de un punto lejano, antes de viajar allí.
+func preload_area(x: float, z: float) -> void:
+	var at := Vector2i(floori(x / CS), floori(z / CS))
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			_held[at + Vector2i(dx, dz)] = _clock + PRELOAD_TTL
+
+func area_ready(x: float, z: float) -> bool:
+	var at := Vector2i(floori(x / CS), floori(z / CS))
+	for dz in range(-1, 2):
+		for dx in range(-1, 2):
+			if not chunks.has(at + Vector2i(dx, dz)):
+				return false
+	return true
+
+# ------------------------------------------------------------------ traslados
+## Servidor: lleva a un jugador (y los animales que lleve atados) a otro punto. "" o por qué no.
+## Quien lo pida (p. ej. un agujero) debe haber validado antes que el jugador puede usarlo.
+func travel(id: int, x: float, z: float) -> String:
+	if not multiplayer.is_server():
+		return "Solo el anfitrión"
+	var p: Node = players_root.get_node_or_null(str(id)) if players_root != null else null
+	if p == null or p.hp <= 0.0:
+		return "No se puede viajar ahora"
+	if not is_finite(x) or not is_finite(z) or wg.outside(x, z) or wg.ground_h(x, z) >= 1000.0:
+		return "Fuera del mundo"
+	if wg.liquid(x, z):
+		return "Hay agua en el destino"
+	# los animales se mueven al ver llegar al jugador: antes, el lazo se rompería por lejanía
+	_travels[id] = {"x": x, "z": z, "until": game_time + TRAVEL_WAIT}
+	_to(id, "cl_travel", [x, z])
+	return ""
+
+@rpc("authority", "call_remote", "reliable")
+func cl_travel(x: float, z: float) -> void:
+	preload_area(x, z)
+	var p: Node = players_root.get_node_or_null(str(multiplayer.get_unique_id())) if players_root != null else null
+	if p != null:
+		p.teleport(x, z)
+	traveled.emit(x, z)
+
+func _tick_travels() -> void:
+	for id in _travels.keys():
+		var to: Dictionary = _travels[id]
+		var p: Node = players_root.get_node_or_null(str(id)) if players_root != null else null
+		if p == null or game_time > float(to["until"]):
+			_travels.erase(id)
+		elif Vector2(p.px - to["x"], p.pz - to["z"]).length() <= ARRIVE_R:
+			_travels.erase(id)
+			_bring_animals(id, to["x"], to["z"])
+
+func _bring_animals(id: int, x: float, z: float) -> void:
+	var n := 0
+	for aid in animals.list:
+		var a: Animal = animals.list[aid]
+		if a.leader != id:
+			continue
+		var side := Vector2.from_angle(n * 1.3) * 0.9
+		var ax := x + side.x
+		var az := z + side.y
+		if wg.liquid(ax, az) or absf(wg.ground_h(ax, az) - wg.ground_h(x, z)) > 0.4:
+			ax = x
+			az = z
+		a.move_to(ax, az)
+		animals.dirty = true
+		n += 1
 
 func load_around_sync(fx: float, fz: float, r: int) -> void:
 	var ccx := floori(fx / CS)
@@ -912,6 +992,7 @@ func _process(delta: float) -> void:
 		eco.tick(delta)
 		combat.tick(delta)
 		enemies.tick(delta)
+		_tick_travels()
 		animals.tick(delta)
 		rest.tick(delta)
 		fire.tick(delta)

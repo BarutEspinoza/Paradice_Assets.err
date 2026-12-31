@@ -2,6 +2,8 @@
 # Mapa del mundo en PNG (solo lee WorldGen; no toca el juego). Salida: docs/ux/png/mapa_mundo_v2.png y mapa_zona.png
 #   godot --headless --path sandbox --import
 #   godot --headless --path sandbox -s tools/mapa_mundo.gd [-- semilla=2024 radio=62500 zx=0 zz=0]
+# Mundo v3 (WorldGen3): un mapa del disco y otro del inicio por semilla, y una hoja con todos.
+#   godot --headless --path sandbox -s tools/mapa_mundo.gd -- v3=CARPETA_DE_SALIDA [semillas=20 desde=1]
 extends SceneTree
 
 ## colores por región (mismo orden que WorldGen.REGION_NAMES)
@@ -20,6 +22,16 @@ var font: Font
 
 func _initialize() -> void:
 	var opt := {"semilla": 2024, "radio": 62500.0, "zx": 0, "zz": 0}
+	var v3 := {}
+	for a in OS.get_cmdline_user_args():
+		var p := a.split("=")
+		if p.size() == 2 and p[0] in ["v3", "semillas", "desde"]:
+			v3[p[0]] = p[1]
+	if v3.has("v3"):
+		font = ThemeDB.fallback_font
+		maps_v3(v3["v3"], int(v3.get("semillas", 20)), int(v3.get("desde", 1)))
+		quit()
+		return
 	for a in OS.get_cmdline_user_args():
 		var kv := a.split("=")
 		if kv.size() == 2 and opt.has(kv[0]):
@@ -232,3 +244,98 @@ func zone_map(cx: int, cz: int) -> Image:
 	for k in notes.size():
 		text(img, x, 600 + k * 22, notes[k], 15)
 	return img
+
+# ---------------------------------------------------------------- mundo v3
+
+const SITE_MARK := {WorldMacro.K_CAPITAL: [Color.WHITE, 7], WorldMacro.K_CITY: [Color("202020"), 5], WorldMacro.K_LAIR: [Color("e0201a"), 7]}
+
+func dot(img: Image, p: Vector2, side: int, col: Color) -> void:
+	var r := Rect2i(Vector2i(p) - Vector2i(side, side) / 2, Vector2i(side, side))
+	img.fill_rect(r.grow(1), INK)
+	img.fill_rect(r, col)
+
+## Disco entero, n píxeles de lado.
+func disc_v3(w: WorldGen3, n: int) -> Image:
+	var img := Image.create_empty(n, n, false, Image.FORMAT_RGBA8)
+	var m := w.radius * 2.0 / n
+	for j in n:
+		for i in n:
+			var x := w.center.x + (i + 0.5 - n * 0.5) * m
+			var z := w.center.y + (j + 0.5 - n * 0.5) * m
+			var rx := x - w.center.x
+			var rz := z - w.center.y
+			img.set_pixel(i, j, PAPER if rx * rx + rz * rz > w.radius * w.radius else w.map_color(x, z))
+	var at := func(p: Vector2) -> Vector2:
+		return (p - Vector2(w.center)) / m + Vector2(n, n) * 0.5
+	circle(img, Vector2(n, n) * 0.5, w.d0 / m, Color("c0261c"), 1)
+	for s in w.macro.fixed:
+		if SITE_MARK.has(s["kind"]):
+			dot(img, at.call(s["pos"]), SITE_MARK[s["kind"]][1], SITE_MARK[s["kind"]][0])
+	var st: Vector2 = at.call(Vector2.ZERO)
+	circle(img, st, 9.0, Color("ffe000"), 3)
+	for k in 8:
+		var info: Dictionary = w.kingdom(k)
+		var p: Vector2 = at.call(info["pos"])
+		var label := "%d %s%s" % [k, info["resource"], " (inicio)" if info["start"] else ""]
+		text(img, int(p.x) - label.length() * 3, int(p.y) + 8, label, 13, Color.BLACK)
+	return img
+
+## Inicio de verdad (casillas): `m` metros por píxel.
+func start_v3(w: WorldGen3, m: float, n: int, props: bool) -> Image:
+	var img := Image.create_empty(n, n, false, Image.FORMAT_RGBA8)
+	var lv := PackedInt32Array()
+	lv.resize(n * n)
+	for j in n:
+		for i in n:
+			var tx := floori((i + 0.5 - n * 0.5) * m)
+			var tz := floori((j + 0.5 - n * 0.5) * m)
+			var s := w.sample2(tx, tz)
+			lv[i + j * n] = s.x
+			var c: Color
+			if s.y == WorldGen.W_SEA:
+				c = SEA_DEPTH[mini(s.z, 3)]
+			elif s.y != WorldGen.W_NONE:
+				c = WATER
+			else:
+				c = WorldGen3.MAP3[s.w]
+				c = c.darkened(maxf(0.0, 0.22 - s.x * 0.05)).lightened(clampf((s.x - 5) / 22.0, 0.0, 0.45))
+				if props and not w.prop_at(tx, tz).is_empty() and w.prop_at(tx, tz)["kind"] in ["tree", "rock", "ore"]:
+					c = c.darkened(0.45)
+			img.set_pixel(i, j, c)
+	if m <= 4.0:
+		for j in range(1, n):
+			for i in range(1, n):
+				if lv[i + j * n] != lv[i - 1 + j * n] or lv[i + j * n] != lv[i + (j - 1) * n]:
+					img.set_pixel(i, j, img.get_pixel(i, j).darkened(0.3))
+	for s in w.sites_near(0, 0, m * n):
+		if s["plane"] == 0 and s["kind"] != WorldMacro.K_MAST:
+			var p: Vector2 = s["pos"] / m + Vector2(n, n) * 0.5
+			var r: float = maxf(3.0, s["radius"] / m)
+			if p.x > r and p.y > r and p.x < n - r and p.y < n - r:
+				circle(img, p, r, Color("c0261c") if s["kind"] != WorldMacro.K_MINER else Color.WHITE, 2)
+	circle(img, Vector2(n, n) * 0.5, 4.0, Color("ffe000"), 3)
+	return img
+
+func maps_v3(out: String, count: int, first: int) -> void:
+	DirAccess.make_dir_recursive_absolute(out)
+	var pack := PackDB.get_instance()
+	var cols := 5
+	var thumb := 500
+	var sheet := Image.create_empty(cols * thumb, ceili(float(count) / cols) * thumb, false, Image.FORMAT_RGBA8)
+	var starts := Image.create_empty(cols * thumb, ceili(float(count) / cols) * thumb, false, Image.FORMAT_RGBA8)
+	for k in count:
+		var w := WorldGen3.new()
+		w.setup(first + k, WorldMacro.RADIUS, pack)
+		var disc := disc_v3(w, thumb)
+		text(disc, 8, 4, "semilla %d" % (first + k), 18)
+		disc.save_png(out.path_join("mundo_%03d.png" % (first + k)))
+		sheet.blit_rect(disc, Rect2i(0, 0, thumb, thumb), Vector2i(k % cols, k / cols) * thumb)
+		var near := start_v3(w, 12.0, thumb, false)       # 6 x 6 km
+		text(near, 8, 4, "inicio %d (6 km)" % (first + k), 16)
+		near.save_png(out.path_join("inicio_%03d.png" % (first + k)))
+		starts.blit_rect(near, Rect2i(0, 0, thumb, thumb), Vector2i(k % cols, k / cols) * thumb)
+		if k < 3:
+			start_v3(w, 1.0, 1000, true).save_png(out.path_join("comarca_%03d.png" % (first + k)))
+		print("semilla ", first + k)
+	sheet.save_png(out.path_join("hoja_mundos.png"))
+	starts.save_png(out.path_join("hoja_inicios.png"))

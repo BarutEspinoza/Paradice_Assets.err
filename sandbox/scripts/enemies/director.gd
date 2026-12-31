@@ -12,6 +12,7 @@ const GROUP := "enemy"
 const ATTACKING := ["windup", "attack"]
 const BLOCKS_SIGHT := ["muro", "ventana", "puerta"]   # la puerta abierta no tiene caja: se ve por ella
 const FIRES := ["fogata", "antorcha", "farol"]
+const SIGHT_MAX := 96.0          # m: nadie ve ni dispara más lejos (y entre planos el rayo sería de cientos de km)
 
 static var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemigos.json"))
 
@@ -385,6 +386,8 @@ func line_clear(a: Vector2, b: Vector2) -> bool:
 	var dist := d.length()
 	if dist < 0.01:
 		return true
+	if dist > SIGHT_MAX:
+		return false
 	var wg := world.wg
 	var ya := wg.ground_h(a.x, a.y) + 0.8
 	var yb := wg.ground_h(b.x, b.y) + 0.8

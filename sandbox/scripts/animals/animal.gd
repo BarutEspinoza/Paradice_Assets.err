@@ -45,7 +45,9 @@ var mark: Label3D             # nombre y estado, al lado
 var badge: Sprite3D            # icono de hambre o enfermedad, desde más lejos
 static var _badges: Dictionary = {}
 var _drawn_young := false
-var _at := Vector3.INF
+var _ax := INF                # posición dibujada, en float64
+var _ay := 0.0
+var _az := 0.0
 
 func setup(p_director: AnimalDirector, p_id: int, p_kind: String, p_young: bool) -> void:
 	director = p_director
@@ -88,6 +90,14 @@ func _dress() -> void:
 	mark.position = Vector3(0, float(info.get("top_m", 1.0)) + 1.05, 0)
 	badge.position = Vector3(0, float(info.get("top_m", 1.0)) + 0.45, 0)
 
+## Lo pone de golpe en otro sitio (traslado con su dueño): allí queda su casa.
+func move_to(x: float, z: float) -> void:
+	Movement.place(director.world.wg, st, x, z)
+	home = Vector2(x, z)
+	goal = home
+	path = []
+	moving = false
+
 func combat_pos() -> Vector2:
 	return Vector2(st.x, st.z)
 
@@ -113,13 +123,17 @@ func anim_name() -> String:
 func draw(delta: float, server: bool) -> void:
 	if young != _drawn_young:
 		_dress()
-	var want := Vector3(st.x, st.y, st.z)
-	if server or _at == Vector3.INF or _at.distance_to(want) > 4.0:
-		_at = want
+	if server or _ax == INF or Vector3(st.x - _ax, st.y - _ay, st.z - _az).length() > 4.0:
+		_ax = st.x
+		_ay = st.y
+		_az = st.z
 	else:
-		_at = _at.lerp(want, minf(1.0, delta * 10.0))
+		var k := minf(1.0, delta * 10.0)
+		_ax = lerpf(_ax, st.x, k)
+		_ay = lerpf(_ay, st.y, k)
+		_az = lerpf(_az, st.z, k)
 	var w := director.world
-	position = Vector3(_at.x - w.origin_x, _at.y, _at.z - w.origin_z)
+	position = Vector3(_ax - w.origin_x, _ay, _az - w.origin_z)
 	actor.yaw = yaw
 	actor.play(anim_name())
 	actor.update(delta, w.cam_yaw)

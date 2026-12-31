@@ -24,6 +24,10 @@
  "oido": {"lluvia": 0.7, "tormenta": 0.7},
  "huerto": {"primavera": 1.0, "verano": 1.0, "otono": 1.1, "invierno": 0.0},
  "invernadero": {"primavera": 1.0, "verano": 1.0, "otono": 1.0, "invierno": 0.5},
+ "hemisferios": {
+  "_nota": "MUNDO_V3.md §3. Solo mundos gen 3. planos_fijos: °C sin estación ni clima (1-4 bajo tierra, 8 interiores).",
+  "central_m": 20000, "mezcla_m": 25000, "planos_fijos": {"1": 12, "2": 14, "3": 18, "4": 38, "8": 14}
+ },
  "pozo_m": 8,
  "ventisca_freno": 0.4,
  "hielo": {

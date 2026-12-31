@@ -27,15 +27,23 @@ func clear() -> void:
 	_zones = {}
 	_told_day = -1
 
-## Primer día de primavera (tras un invierno).
+## Primer día de primavera (tras un invierno) donde está quien mira.
 func thawing() -> bool:
-	if world.sky.season() != 0:
+	return thawing_at(world.focus_x, world.focus_z)
+
+## En la franja central y bajo tierra no hay invierno, así que tampoco deshielo.
+func thawing_at(x: float, z: float) -> bool:
+	if world.sky.season_at(x, z) != 0 or not world.sky.outdoors(x, z):
+		return false
+	var wg := world.wg
+	if wg != null and wg.gen >= 3 and absf(world.sky.latitude_at(x, z)) < float(Weather.data["hemisferios"]["central_m"]):
+		return false
 		return false
 	var day := world.clock.day()
 	return day > 1 and posmod(day - 1, world.sky.season_days) == 0
 
-func active() -> bool:
-	return world.sky.season() == 3 or thawing()
+func active_at(x: float, z: float) -> bool:
+	return world.sky.outdoors(x, z) and (world.sky.season_at(x, z) == 3 or thawing_at(x, z))
 
 ## Agua dulce en zona que se hiela (el mar no).
 func freezable(tx: int, tz: int) -> bool:
@@ -55,9 +63,9 @@ func break_hour(tx: int, tz: int) -> float:
 	return lerpf(float(data["rompe_desde_h"]), float(data["rompe_hasta_h"]), r)
 
 func state_at(tx: int, tz: int) -> int:
-	if world.wg == null or not active() or not freezable(tx, tz):
+	if world.wg == null or not active_at(tx + 0.5, tz + 0.5) or not freezable(tx, tz):
 		return AGUA
-	if world.sky.season() == 3:
+	if world.sky.season_at(tx + 0.5, tz + 0.5) == 3:
 		return FIRME
 	return CRUJE if fposmod(world.hora - Clock.DAWN, 24.0) < break_hour(tx, tz) else AGUA
 
@@ -78,12 +86,14 @@ func _process(delta: float) -> void:
 
 ## Rehace el hielo de los chunks cargados que hayan cambiado. `budget`: chunks nuevos que se examinan de una vez.
 func refresh(budget: int = 8) -> void:
-	var on := active()
 	var focus := Vector2(world.focus_x, world.focus_z)
 	var crash := Vector2.INF
 	for cc in world.chunks:
 		var e: Dictionary = world.chunks[cc]
-		if not on:
+		# se miran los dos bordes del chunk: la franja central puede partirlo
+		var cx: float = (e["data"]["cx"] + 0.5) * WorldGen.CS
+		var cz: float = e["data"]["cz"] * WorldGen.CS
+		if not (active_at(cx, cz + 0.5) or active_at(cx, cz + WorldGen.CS - 0.5)):
 			if e.has("ice_s"):
 				_draw(e, [], PackedByteArray())
 				e.erase("ice_s")
@@ -118,7 +128,7 @@ func _candidates(d: Dictionary) -> Array:
 			var tx: int = d["cx"] * WorldGen.CS + i
 			var tz: int = d["cz"] * WorldGen.CS + j
 			# atajo: en la v2 solo las regiones de nieve y montaña se hielan
-			if d["wt"][k] == 1 and (not d.has("reg") or d["reg"][k] in [WorldGen.R_SNOW, WorldGen.R_MOUNTAIN]) and freezable(tx, tz):
+			if d["wt"][k] == 1 and (not d.has("reg") or d["reg"][k] in [WorldGen.R_SNOW, WorldGen.R_MOUNTAIN, 10]) and freezable(tx, tz):
 				res.append(Vector2i(tx, tz))
 	return res
 

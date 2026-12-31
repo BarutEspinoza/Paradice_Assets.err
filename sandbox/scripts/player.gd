@@ -98,8 +98,10 @@ var _atk_pad := false
 var _fired := false
 var _target := {}
 var _event_t := 0.0
-var _climb_from := Vector3.ZERO
-var _climb_to := Vector3.ZERO
+var _climb_x := 0.0               # desde donde se trepa (float64)
+var _climb_z := 0.0
+var _climb_y := 0.0
+var _climb_to := Vector3.ZERO     # destino: x, z relativos a la salida; y absoluta
 var _rolled := 0.0
 var _bow := false                 # el ataque en curso es tensar el arco
 var _stun_t := 0.0                # guardia rota: sin poder actuar
@@ -580,8 +582,10 @@ func _start_roll(dir: Vector2) -> void:
 	_start("roll")
 
 func _start_climb(ledge: Dictionary) -> void:
-	_climb_from = Vector3(st.x, st.y, st.z)
-	_climb_to = ledge["pos"]
+	_climb_x = st.x
+	_climb_z = st.z
+	_climb_y = st.y
+	_climb_to = Vector3(float(ledge["x"]) - st.x, ledge["pos"].y, float(ledge["z"]) - st.z)
 	_target = {}
 	_start("climb_ledge", 1.3)
 
@@ -596,8 +600,7 @@ func _root(n: String, t: float, spd: float, c: int) -> float:
 	return lerpf(float(rm[i][c]), float(rm[mini(i + 1, rm.size() - 1)][c]), f - i)
 
 func _climb_to_ledge(ledge: Dictionary) -> void:
-	var to: Vector3 = ledge["pos"]
-	face_to(to.x, to.z)
+	face_to(ledge["x"], ledge["z"])
 	_start_climb(ledge)
 
 func _climb_step() -> void:
@@ -608,11 +611,11 @@ func _climb_step() -> void:
 	if not rm.is_empty():
 		k_up = _root("climb_ledge", action_t, anim_speed, 0) / float(rm[-1][0])
 		k_fw = _root("climb_ledge", action_t, anim_speed, 1) / float(rm[-1][1])
-	st.x = lerpf(_climb_from.x, _climb_to.x, k_fw)
-	st.z = lerpf(_climb_from.z, _climb_to.z, k_fw)
-	st.y = lerpf(_climb_from.y, _climb_to.y, k_up)
+	st.x = _climb_x + _climb_to.x * k_fw
+	st.z = _climb_z + _climb_to.z * k_fw
+	st.y = lerpf(_climb_y, _climb_to.y, k_up)
 	if action_t >= action_dur:
-		Movement.place(world.wg, st, _climb_to.x, _climb_to.z)
+		Movement.place(world.wg, st, _climb_x + _climb_to.x, _climb_z + _climb_to.z)
 		action = ""
 
 func _end_action(push: float = 0.0) -> void:

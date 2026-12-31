@@ -45,7 +45,8 @@ var seen_blows := 0
 var anim_t := 0.0             # segundos desde que empezó la animación del estado (dibujo)
 var vel := 0.0                # velocidad real medida, m/s (elige andar o correr y el ritmo)
 var _drawn_state := ""
-var _last_at := Vector2.INF
+var _last_x := INF             # float64: en Vector2 la velocidad medida saltaría lejos del origen
+var _last_z := 0.0
 var _strike_t := -1.0         # en "attack": momento del golpe (o del final de la embestida)
 var _running := false
 var _hop := 0.0               # fase del salto del limo (0..1)
@@ -153,10 +154,12 @@ func draw(delta: float, server: bool) -> void:
 
 ## Velocidad sobre el suelo, suavizada (vale igual en anfitrión y cliente).
 func _measure(delta: float) -> void:
-	var at := Vector2(dx, dz)
-	if delta > 0.0 and _last_at != Vector2.INF and at.distance_to(_last_at) < 2.0:
-		vel = lerpf(vel, at.distance_to(_last_at) / delta, minf(1.0, delta * 8.0))
-	_last_at = at
+	if delta > 0.0 and _last_x != INF:
+		var moved := Vector2(dx - _last_x, dz - _last_z).length()
+		if moved < 2.0:
+			vel = lerpf(vel, moved / delta, minf(1.0, delta * 8.0))
+	_last_x = dx
+	_last_z = dz
 
 ## Qué animación toca. Andar o correr según la velocidad, con un margen para no parpadear entre las dos.
 func pick_anim() -> String:
