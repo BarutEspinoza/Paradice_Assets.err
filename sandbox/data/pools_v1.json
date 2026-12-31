@@ -1,0 +1,221 @@
+{
+	"biomas": [
+		"bosque",
+		"nieve",
+		"playa"
+	],
+	"v1": {
+		"bosque": {
+			"tree": [
+				"nat_apple",
+				"nat_beech",
+				"nat_birch",
+				"nat_cypress",
+				"nat_fir_young",
+				"nat_jungle_tree",
+				"nat_maple",
+				"nat_oak",
+				"nat_oak_old",
+				"nat_pine",
+				"nat_pine_tall",
+				"nat_poplar",
+				"nat_sequoia",
+				"nat_spruce",
+				"nat_willow"
+			],
+			"bush": [
+				"nat_bramble_berries",
+				"nat_bush_berries",
+				"nat_bush_blueberry",
+				"nat_bush_flowering_white",
+				"nat_bush_green",
+				"nat_bush_holly",
+				"nat_bush_round"
+			],
+			"rock": [
+				"nat_rock_big",
+				"nat_rock_grey",
+				"nat_rock_mossy",
+				"nat_rock_pile",
+				"nat_rock_small",
+				"nat_rock_tall"
+			],
+			"ore": [
+				"nat_ore_coal",
+				"nat_ore_copper",
+				"nat_ore_crystal",
+				"nat_ore_gold",
+				"nat_ore_iron",
+				"nat_ore_silver"
+			],
+			"flower": [
+				"nat_bellflower_blue",
+				"nat_cosmos",
+				"nat_daisy",
+				"nat_dandelion",
+				"nat_poppy",
+				"nat_tulip_red",
+				"nat_fern",
+				"nat_grass_flowers",
+				"nat_grass_tall",
+				"nat_herb_clover",
+				"nat_pebbles"
+			]
+		},
+		"nieve": {
+			"tree": [
+				"nat_birch_snowy",
+				"nat_cedar_snowy",
+				"nat_dead_tree",
+				"nat_fir_snowy",
+				"nat_oak_bare_snowy",
+				"nat_oak_snowy",
+				"nat_pine_snowy",
+				"nat_spruce_snowy"
+			],
+			"bush": [
+				"nat_bramble_berries",
+				"nat_bush_berries",
+				"nat_bush_blueberry",
+				"nat_bush_flowering_white",
+				"nat_bush_green",
+				"nat_bush_holly",
+				"nat_bush_round",
+				"nat_bush_snowy",
+				"nat_bush_snowy_berries"
+			],
+			"rock": [
+				"nat_rock_big",
+				"nat_rock_grey",
+				"nat_rock_pile",
+				"nat_rock_small",
+				"nat_rock_snowy",
+				"nat_rock_tall"
+			],
+			"ore": [
+				"nat_ore_coal",
+				"nat_ore_copper",
+				"nat_ore_crystal",
+				"nat_ore_gold",
+				"nat_ore_iron",
+				"nat_ore_silver"
+			],
+			"flower": [
+				"nat_grass_tall",
+				"nat_herb_clover",
+				"nat_pebbles"
+			]
+		},
+		"playa": {
+			"tree": [
+				"nat_baobab",
+				"nat_cypress",
+				"nat_dead_tree",
+				"nat_olive",
+				"nat_palm_coconut",
+				"nat_palm_short"
+			],
+			"bush": [
+				"nat_bramble_berries",
+				"nat_bush_berries",
+				"nat_bush_blueberry",
+				"nat_bush_dry",
+				"nat_bush_flowering_white",
+				"nat_bush_green",
+				"nat_bush_round"
+			],
+			"rock": [
+				"nat_rock_big",
+				"nat_rock_grey",
+				"nat_rock_pile",
+				"nat_rock_sandstone",
+				"nat_rock_small",
+				"nat_rock_tall"
+			],
+			"ore": [
+				"nat_ore_coal",
+				"nat_ore_copper",
+				"nat_ore_crystal",
+				"nat_ore_gold",
+				"nat_ore_iron",
+				"nat_ore_silver"
+			],
+			"flower": [
+				"nat_dandelion",
+				"nat_lavender",
+				"nat_poppy",
+				"nat_sunflower",
+				"nat_grass_tall",
+				"nat_herb_clover",
+				"nat_pebbles"
+			]
+		}
+	},
+	"v2": {
+		"bosque": {
+			"tree": [
+				"nat_apple",
+				"nat_beech",
+				"nat_birch",
+				"nat_cypress",
+				"nat_fir_young",
+				"nat_jungle_tree",
+				"nat_maple",
+				"nat_oak",
+				"nat_oak_old",
+				"nat_pine",
+				"nat_pine_tall",
+				"nat_poplar",
+				"nat_sequoia",
+				"nat_spruce",
+				"nat_willow"
+			],
+			"rock": [
+				"nat_rock_big",
+				"nat_rock_grey",
+				"nat_rock_mossy",
+				"nat_rock_pile",
+				"nat_rock_small",
+				"nat_rock_tall"
+			]
+		},
+		"nieve": {
+			"tree": [
+				"nat_birch_snowy",
+				"nat_cedar_snowy",
+				"nat_dead_tree",
+				"nat_fir_snowy",
+				"nat_oak_bare_snowy",
+				"nat_oak_snowy",
+				"nat_pine_snowy",
+				"nat_spruce_snowy"
+			],
+			"rock": [
+				"nat_rock_big",
+				"nat_rock_grey",
+				"nat_rock_pile",
+				"nat_rock_small",
+				"nat_rock_snowy",
+				"nat_rock_tall"
+			]
+		},
+		"playa": {
+			"tree": [
+				"nat_baobab",
+				"nat_cypress",
+				"nat_dead_tree",
+				"nat_olive",
+				"nat_palm_coconut",
+				"nat_palm_short"
+			],
+			"rock": [
+				"nat_rock_big",
+				"nat_rock_grey",
+				"nat_rock_pile",
+				"nat_rock_sandstone",
+				"nat_rock_small",
+				"nat_rock_tall"
+			]
+		}
+	}
+}

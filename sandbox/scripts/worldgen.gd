@@ -160,8 +160,9 @@ const DENSITY := {
 	"nieve": {"tree": 0.03, "bush": 0.008, "rock": 0.016, "ore": 0.005, "flower": 0.0},
 	"playa": {"tree": 0.008, "bush": 0.006, "rock": 0.012, "ore": 0.003, "flower": 0.02},
 }
-const KIND_CATS := {"tree": ["naturaleza/arboles"], "bush": ["naturaleza/arbustos"], "rock": ["naturaleza/rocas"],
-	"ore": ["naturaleza/minerales"], "flower": ["naturaleza/flores", "naturaleza/hierbas", "naturaleza/desierto_agua"]}
+## Listas de recursos por bioma de v1 (y las que usa v2 en la montaña del borde), congeladas: salían del pack y un
+## árbol o un bioma nuevo cambiaba los mundos ya creados. NO editar este archivo.
+const POOLS_PATH := "res://data/pools_v1.json"
 
 func _mk(salt: int, freq: float, octaves: int = 1) -> FastNoiseLite:
 	var n := FastNoiseLite.new()
@@ -213,14 +214,105 @@ func setup(p_seed: int, p_radius: float, pack: PackDB, p_gen: int = GEN) -> void
 	_wins.clear()
 	pools.clear()
 	if pack != null and pack.ok:
-		biome_ids = pack.biome_ids.duplicate()
-		for b in biome_ids:
-			pools[b] = {}
-			for kind in KIND_CATS:
-				var arr: Array = []
-				for cat in KIND_CATS[kind]:
-					arr.append_array(pack.sprites_of(cat, b))
-				pools[b][kind] = arr
+		biome_ids = pack.biome_ids.duplicate()     # solo dibujo: los biomas nuevos van al final del manifiesto
+		pools = _frozen_pools("v1" if gen < 2 else "v2")
+
+static func _frozen_pools(section: String) -> Dictionary:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(POOLS_PATH))
+	if not data is Dictionary or not data.has(section):
+		push_error("Falta o está dañado " + POOLS_PATH)
+		return {}
+	return data[section]
+
+# ---------------------------------------------------------------- interfaz común con v3 (MUNDO_V3.md §11)
+# v1 y v2 tienen un solo plano, sin reinos, sitios, agujeros ni roca excavable: aquí van los valores neutros.
+
+## Excavado (lo pondrá World en v3; como `ice`, los hilos no lo reciben). v1/v2 no lo consultan.
+var carved: Callable
+
+## Generador de la versión pedida, sin preparar: hay que llamar a setup().
+static func make(p_gen: int) -> WorldGen:
+	# por ruta y no por nombre de clase: worldgen3.gd hereda de este archivo
+	var w: WorldGen = load("res://scripts/worldgen3.gd").new() if p_gen >= 3 and ResourceLoader.exists("res://scripts/worldgen3.gd") else WorldGen.new()
+	w.gen = p_gen
+	return w
+
+## Copia preparada para un hilo de trabajo (ruido propio). Llamar después de setup().
+func for_thread() -> WorldGen:
+	var w: WorldGen = get_script().new()
+	w.setup(seed_value, radius, null, gen)
+	w.pools = pools.duplicate(true)
+	w.biome_ids = biome_ids.duplicate()
+	return w
+
+## Más allá del tope duro del borde (el mismo que aplica Movement.step).
+func outside(x: float, z: float) -> bool:
+	return sqrt(x * x + z * z) > radius - 1.0
+
+func plane_of(_x: float, _z: float) -> int:
+	return 0
+
+## [x, z] en float64 (Vector2 perdería precisión).
+func to_plane(x: float, z: float, _plane: int) -> Array:
+	return [x, z]
+
+## Sin hemisferios: quien decida estaciones debe mirar antes `gen`.
+func latitude(_z: float) -> float:
+	return 0.0
+
+func kingdom_at(_x: float, _z: float) -> int:
+	return -1
+
+func kingdom(_i: int) -> Dictionary:
+	return {}
+
+func sites_near(_x: float, _z: float, _r: float, _kind := -1) -> Array:
+	return []
+
+func site_at(_t: Vector2i) -> Dictionary:
+	return {}
+
+func holes_near(_x: float, _z: float, _r: float) -> Array:
+	return []
+
+func ore_at(_tx: int, _tz: int) -> String:
+	return ""
+
+## Multiplicador de vetas.
+func richness(_x: float, _z: float) -> float:
+	return 1.0
+
+func is_rock(_tx: int, _tz: int) -> bool:
+	return false
+
+## Muestra barata para mapas y vista lejana: Vector4i(nivel, tipo de agua, profundidad, región) como sample2.
+func far_sample(x: float, z: float) -> Vector4i:
+	var tx := floori(x)
+	var tz := floori(z)
+	if gen >= 2:
+		return sample2(tx, tz)
+	var lv := level(tx, tz)
+	if lv >= 1000:
+		return Vector4i(lv, W_NONE, 0, R_MOUNTAIN)
+	if is_water_tile(tx, tz, lv):
+		return Vector4i(lv, W_POND, 1, R_FOREST)
+	var art: String = biome_ids[biome_index(tx, tz)]
+	return Vector4i(lv, W_NONE, 0, R_SNOW if art == "nieve" else (R_BEACH if art == "playa" else R_FOREST))
+
+const MAP_COLORS := [Color("8fbb4e"), Color("3f7a34"), Color("dce8ee"), Color("c9a455"), Color("e8cf88"),
+	Color("647a52"), Color("f3e3a6"), Color("958a7c"), Color("1f5590")]   # por región
+
+func map_color(x: float, z: float) -> Color:
+	var s := far_sample(x, z)
+	if s.x >= 1000:
+		return Color("eeddb0")
+	if s.y == W_SEA:
+		return Color("6fc0e0") if s.z <= 1 else (Color("3a80c0") if s.z == 2 else Color("1f5590"))
+	if s.y != W_NONE:
+		return Color("3a8fd4")
+	return MAP_COLORS[s.w]
+
+# ----------------------------------------------------------------
 
 func set_radius(r: float) -> void:
 	radius = r

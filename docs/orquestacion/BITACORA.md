@@ -55,3 +55,4 @@
 9. Quedó fuera: vivero de 6×6 (sigue en 1 casilla) y raíles en la mina.
 10. Flojo: el zorro es nuevo sin aprobar; el vivero y la mina suenan aunque estén parados.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · diseño del mundo v3 (Opus, por ser arquitectura que no se puede corregir en mundos ya creados) · carril 4-0a lanzado (Sonnet)
+- 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4-0a unido: mundos v1 y v2 congelados con huellas (~142 mil tokens); 28 pruebas en verde · `test_fauna` falló una vez bajo carga (oso «avisa 0,00 s») y no se repitió en 17 corridas; vigilar · lanzados 4-0b, 4-I0 y 4-H
