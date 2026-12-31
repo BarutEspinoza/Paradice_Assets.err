@@ -84,6 +84,7 @@ var lights: Lights               # oscuridad y alcance de las luces
 var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var animals: AnimalDirector      # vida animal (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
+var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
 var rest: RestNet                # cama, sueño y saco al morir
 var sky: Climate                  # estación y tiempo
 var temp: Temperatura             # frío y calor del jugador local
@@ -176,6 +177,11 @@ func _ready() -> void:
 	animals.name = "Animals"
 	animals.world = self
 	add_child(animals)
+	ruins = Ruins.new()
+	ruins.name = "Ruins"
+	ruins.world = self
+	add_child(ruins)
+	building.stamps.template_of = ruins.template_of
 	rest = RestNet.new()
 	rest.name = "Rest"
 	rest.world = self
@@ -243,6 +249,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 
 func _clear() -> void:
 	building.clear()
+	ruins.clear()
 	fire.clear()
 	ice.clear()
 	eco.jobs.clear()
@@ -328,6 +335,7 @@ func load_state(data: Dictionary) -> void:
 	# partidas sin reloj: la hora empieza a contar ahora (08:00)
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
+	ruins.load_state(data)
 	rest.load_state(data)
 	animals.load_state(data.get("animals", {}))
 	sky.season_days = int(data.get("season_days", 7))
@@ -340,7 +348,8 @@ func save_dict() -> Dictionary:
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
-		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data()}
+		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
+		"ruins": ruins.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -464,6 +473,7 @@ func solids_near(x: float, z: float) -> Array:
 				if r > 0.0:
 					res.append([t.x + 0.5 + p["off"].x, t.y + 0.5 + p["off"].y, 0.0, 0.0, r])
 	res.append_array(building.solids(x, z))
+	res.append_array(ruins.solids(x, z))
 	return res
 
 # ------------------------------------------------------------------ objetos en el suelo
@@ -870,6 +880,7 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 	var entry := {"node": node, "props": {}, "blds": {}, "data": data}
 	chunks[cc] = entry
 	building.on_chunk(cc)
+	ruins.on_chunk(cc, entry)
 	for p in data["props"]:
 		if not is_removed(p["t"]) and not covered(p):
 			_spawn_prop(entry, p)
@@ -995,6 +1006,7 @@ func _process(delta: float) -> void:
 		_tick_travels()
 		animals.tick(delta)
 		rest.tick(delta)
+		ruins.tick(delta)
 		fire.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:
@@ -1069,6 +1081,8 @@ func can_place(type: String, t: Vector2i) -> String:
 		return "Terreno inclinado"
 	if not get_bld(t).is_empty() or building.column_used(t):
 		return "Casilla ocupada"
+	if not building.site_at(t).is_empty():
+		return Building.SITE_WHY
 	var half: Vector2 = BUILD[type]["half"]
 	for dz in range(-2, 3):
 		for dx in range(-2, 3):
@@ -1232,6 +1246,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	_to(id, "cl_init", [seed_value, radius, diffs, game_time, drops, gen])
 	send_inv(id)
 	clock.send(id)
+	ruins.join(id)
 	rest.join(id)
 	fire.join(id)
 	building.send_home(id)

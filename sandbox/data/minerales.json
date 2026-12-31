@@ -1,0 +1,19 @@
+{
+	"_nota": "Porcentajes de vetas por capa (docs/PLAN_JUEGO.md, etapa 4). Cada columna suma 100. Sin estaño (fuera de su reino), su parte se reparte a medias entre carbón y cobre. El mineral único se elige de 'unicos' con la semilla (nombres provisionales).",
+	"capas": {
+		"0": {"carbon": 55, "cobre": 40, "hierro": 5},
+		"1": {"carbon": 30, "cobre": 25, "hierro": 30, "estaño": 15},
+		"2": {"carbon": 22, "cobre": 15, "hierro": 24, "estaño": 9, "plata": 12, "cuarzo": 10, "azufre": 8},
+		"3": {"carbon": 15, "cobre": 10, "hierro": 18, "estaño": 7, "plata": 9, "cuarzo": 8, "azufre": 7, "oro": 9, "amatista": 7, "esmeralda": 4, "obsidiana": 6},
+		"4": {"carbon": 10, "cobre": 8, "hierro": 14, "estaño": 5, "plata": 7, "cuarzo": 6, "azufre": 6, "oro": 9, "amatista": 7, "esmeralda": 6, "obsidiana": 7, "rubi": 6, "zafiro": 6, "unico": 3}
+	},
+	"veta_por_celda": {"1": 0.35, "2": 0.35, "3": 0.32, "4": 0.2},
+	"riqueza_volcanica": 1.5,
+	"unicos": ["mitrilo", "oricalco", "adamantio", "piedra_luna"],
+	"sprite_superficie": {"carbon": "nat_ore_coal", "cobre": "nat_ore_copper", "hierro": "nat_ore_iron"},
+	"color": {
+		"carbon": "1b1b1f", "cobre": "e07a3c", "hierro": "c98a78", "estaño": "b9c6c9", "plata": "eef4ff", "cuarzo": "f6d9f0",
+		"azufre": "f2e13a", "oro": "ffc61a", "amatista": "a45cff", "esmeralda": "2fe07a", "obsidiana": "3a1f55",
+		"rubi": "ff2a44", "zafiro": "2f7bff", "mitrilo": "7ffcff", "oricalco": "ff9a5c", "adamantio": "9dffb0", "piedra_luna": "d8d0ff"
+	}
+}

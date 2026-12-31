@@ -1,0 +1,15 @@
+{"id": "casona", "version": 1, "nombre": "Casona hundida", "plano": "superficie", "material": "ladrillo", "guardian": "oso",
+ "planta": [
+  "###########",
+  "#A..#....B#",
+  "#...#.....#",
+  "#...D..X..#",
+  "#...#.....#",
+  "##.####.###",
+  "#.........#",
+  "#....G....%",
+  "#C........%",
+  "##%%...%%##"
+ ],
+ "botin": [{"id": "reliquia", "min": 1, "max": 1}, {"id": "lingote_hierro", "min": 3, "max": 5, "prob": 1.0}, {"id": "ladrillo", "min": 8, "max": 16, "prob": 1.0}, {"id": "piel", "min": 2, "max": 3, "prob": 0.7}]
+}

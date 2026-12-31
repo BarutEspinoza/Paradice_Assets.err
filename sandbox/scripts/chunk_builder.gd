@@ -79,6 +79,8 @@ static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: G
 	var W := WorldGen.W
 	var PAD := WorldGen.PAD
 	var CS := WorldGen.CS
+	if wg.gen >= 3 and wg.plane_of(data["cx"] * CS, data["cz"] * CS) != 0:
+		return _build_plane(wg, data, ground, gr, phase)
 	var organic := not ground.is_empty()
 	var period := gr.period if organic else 8
 	var wy := WATER_TOP if organic else WATER_Y
@@ -211,7 +213,256 @@ static func build(wg: WorldGen, data: Dictionary, ground: Dictionary = {}, gr: G
 						if sl2 != SKIP and nl != SKIP and (sl2 > nl or ramp != WorldGen.NONE_RAMP or _ramp_side(data, i, j, side, line)):
 							_side(surfs, wg, data, i, j, side, line, t, run2, sl2, nl, water)
 						t += run2
+	if wg.gen >= 3:
+		_holes(surfs, wg, data)
 	return surfs.values()
+
+# ---------------------------------------------------------------- planos 1 a 8 (solo v3)
+
+const ROCK_DRAW := 1.25        # la roca choca 3 m pero se pinta recortada a 1,25 m, con el techo negro
+## por plano: [suelo, pared] como tinte del arte prestado
+const PLANE_TINT := [[], [Color(0.66, 0.50, 0.38), Color(0.78, 0.58, 0.42)], [Color(0.50, 0.57, 0.70), Color(0.60, 0.70, 0.92)],
+	[Color(0.40, 0.36, 0.52), Color(0.58, 0.46, 0.76)], [Color(0.50, 0.30, 0.27), Color(0.80, 0.40, 0.32)],
+	[Color(0.60, 0.90, 0.84), Color(1.00, 0.56, 0.60)], [Color(0.38, 0.66, 0.52), Color(0.36, 0.66, 0.46)],
+	[Color(0.20, 0.27, 0.46), Color(0.30, 0.38, 0.66)], [Color(0.66, 0.46, 0.30), Color(0.82, 0.58, 0.36)]]
+const ROOF := Color(0.045, 0.035, 0.06)
+
+## Altura a la que se dibuja la roca de una casilla: recortada sobre el suelo más alto que la toca.
+static func _rock_top(lv: PackedInt32Array, k: int) -> float:
+	var W := WorldGen.W
+	for o in [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1]:
+		if lv[k + o] == 2:
+			return 2.0 + ROCK_DRAW
+	return 1.0 + ROCK_DRAW
+
+static func _build_plane(wg: WorldGen, data: Dictionary, ground: Dictionary, gr: Ground, phase: Vector2i) -> Array:
+	var surfs := {}
+	var W := WorldGen.W
+	var PAD := WorldGen.PAD
+	var CS := WorldGen.CS
+	var organic := not ground.is_empty()
+	var period := gr.period if organic else 8
+	var lv: PackedInt32Array = data["lv"]
+	var rp: PackedByteArray = data["rp"]
+	var wt: PackedByteArray = data["wt"]
+	var dp: PackedByteArray = data["dp"]
+	var ox: int = data["cx"] * CS
+	var oz: int = data["cz"] * CS
+	var plane := wg.plane_of(ox, oz)
+	var floor_tint: Color = PLANE_TINT[plane][0]
+	var wall: Color = PLANE_TINT[plane][1]
+	var sand := maxi(wg.biome_ids.find("playa"), 0)
+
+	# altura dibujada por subcelda (con una casilla de margen): el mismo contorno que usa el movimiento
+	var N := (CS + 2) * S
+	var h := PackedFloat32Array()
+	h.resize(N * N)
+	var kind := PackedByteArray()      # 0 suelo, 1 roca, 2 lava, 3 agua, 4 rampa
+	kind.resize(N * N)
+	for tj in range(-1, CS + 1):
+		for ti in range(-1, CS + 1):
+			var k := (ti + PAD) + (tj + PAD) * W
+			var flat := true
+			for dz in range(-1, 2):
+				for dx in range(-1, 2):
+					flat = flat and lv[k + dx + dz * W] == lv[k]
+			var top := _rock_top(lv, k)
+			for b in S:
+				for a in S:
+					var g := (ti + 1) * S + a + ((tj + 1) * S + b) * N
+					var sl := lv[k]
+					if not flat and wt[k] == 0:
+						sl = wg.sample_lv(ox + ti + (a + 0.5) / S, oz + tj + (b + 0.5) / S, lv, rp, wt, ox - PAD, oz - PAD, W)
+					if wt[k] == 1:
+						kind[g] = 3
+						h[g] = WATER_TOP
+					elif sl >= WorldGen3.ROCK_LV and dp[k] == WorldGen3.W_LAVA:
+						kind[g] = 2
+						h[g] = 0.72
+					elif sl >= WorldGen3.ROCK_LV:
+						kind[g] = 1
+						h[g] = top
+					elif rp[k] != WorldGen.NONE_RAMP:
+						kind[g] = 4
+						var px := ox + ti + (a + 0.5) / S
+						var pz := oz + tj + (b + 0.5) / S
+						h[g] = wg.ramp_h(sl, rp[k], ox + ti, oz + tj, px, pz)
+					else:
+						h[g] = sl + wg.lift(sl, ox + ti + (a + 0.5) / S, oz + tj + (b + 0.5) / S)
+
+	var wg3 := wg as WorldGen3
+	for j in CS:
+		for i in CS:
+			var idx := (i + PAD) + (j + PAD) * W
+			if lv[idx] >= 1000:
+				continue
+			var wet: bool = organic and ground["wet"][i + j * CS] == 1
+			if wet:
+				var cell := Vector2(posmod(ox + i + phase.x, period), posmod(oz + j + phase.y, period))
+				var under := [Vector3(i, WATER_TOP - 0.02, j), Vector3(i + 1, WATER_TOP - 0.02, j),
+					Vector3(i, WATER_TOP - 0.02, j + 1), Vector3(i + 1, WATER_TOP - 0.02, j + 1)]
+				var wbi: int = ground["liq_bi"] if ground["liq"][i + j * CS] == 1 else data["bio"][idx]
+				_quad(_surf(surfs, wbi, "water"), under, [cell / period, (cell + Vector2(1, 0)) / period,
+					(cell + Vector2(0, 1)) / period, (cell + Vector2(1, 1)) / period], Color(0.6, 0.75, 0.9))
+			# superficie: tramos seguidos iguales dentro de cada fila de subceldas
+			for b in S:
+				var a := 0
+				while a < S:
+					var g := (i + 1) * S + a + ((j + 1) * S + b) * N
+					var run := 1
+					while a + run < S and kind[g + run] == kind[g] and absf(h[g + run] - h[g]) < 0.001:
+						run += 1
+					var x0 := i + a / float(S)
+					var z0 := j + b / float(S)
+					var x1 := i + (a + run) / float(S)
+					var z1 := z0 + 1.0 / S
+					a += run
+					var pl := [Vector2(x0, z0), Vector2(x1, z0), Vector2(x0, z1), Vector2(x1, z1)]
+					var y := h[g]
+					var pts := [Vector3(x0, y, z0), Vector3(x1, y, z0), Vector3(x0, y, z1), Vector3(x1, y, z1)]
+					if kind[g] == 4:      # rampa: el suelo va inclinado
+						for n in 4:
+							pts[n].y = wg.ramp_h(lv[idx], rp[idx], ox + i, oz + j, ox + pl[n].x, oz + pl[n].y)
+					var uv: Array = []
+					match kind[g]:
+						1:
+							for n in 4:
+								uv.append(Vector2(posmod(ox, 4) + pl[n].x, posmod(oz, 4) + pl[n].y) / 4.0)
+							_quad(_surf(surfs, -1, "cl:top"), pts, uv, ROOF)
+						2:
+							for n in 4:
+								uv.append(pl[n] - Vector2(i, j))
+							var glow := 0.75 + float(wg.hsh(ox + i, oz + j, 91) % 100) / 400.0
+							_quad(_surf(surfs, sand, "floor"), pts, uv, Color(1.0, 0.42 * glow, 0.08))
+						_:
+							if organic:
+								for n in 4:
+									uv.append(pl[n] / float(CS))
+								_quad(_surf(surfs, 0, "ground_alpha" if wet else "ground"), pts, uv,
+									Color.WHITE if kind[g] == 3 else floor_tint * (1.0 if y < 1.5 else 1.14))
+							else:
+								for n in 4:
+									uv.append(pl[n] - Vector2(i, j))
+								_quad(_surf(surfs, data["bio"][idx], "water" if kind[g] == 3 else "floor"), pts, uv, floor_tint)
+			# paredes: donde la subcelda vecina queda más baja
+			for b in S:
+				for a in S:
+					var g := (i + 1) * S + a + ((j + 1) * S + b) * N
+					for side in 4:
+						var dv: Vector2i = WorldGen.DIRS[side]
+						var o := g + dv.x + dv.y * N
+						if h[g] - h[o] < (0.3 if kind[g] == 4 or kind[o] == 4 else 0.05):
+							continue
+						_plane_side(surfs, Vector2(i + a / float(S), j + b / float(S)), side, h[g], h[o], kind[g] == 1, kind[o], wall, ox, oz)
+			if wg3 != null and lv[idx] == WorldGen3.ROCK_LV and dp[idx] != WorldGen3.W_LAVA:
+				_ore(surfs, wg3, data, i, j, _rock_top(lv, idx))
+	_holes(surfs, wg, data)
+	return surfs.values()
+
+## Cara de una pared (o ribera) de una subcelda de 1/S m, con filo claro arriba y sombra al pie.
+static func _plane_side(surfs: Dictionary, at: Vector2, side: int, top: float, low: float, rock: bool, low_kind: int,
+		wall: Color, ox: int, oz: int) -> void:
+	var step := 1.0 / S
+	var p0: Vector3
+	var p1: Vector3
+	if side < 2:
+		var x := at.x + (step if side == 0 else 0.0)
+		p0 = Vector3(x, top, at.y)
+		p1 = Vector3(x, top, at.y + step)
+	else:
+		var z := at.y + (step if side == 2 else 0.0)
+		p0 = Vector3(at.x, top, z)
+		p1 = Vector3(at.x + step, top, z)
+	var u0 := (posmod(ox, 8) + p0.x) / 8.0 if side >= 2 else (posmod(oz, 8) + p0.z) / 8.0
+	var u1 := u0 + step / 8.0
+	var d: Vector2i = WorldGen.DIRS[side]
+	var out := Vector3(d.x, 0, d.y)
+	var drop := Vector3(0, top - low, 0)
+	var sh: float = SHADE[side]
+	var tone := Color(wall.r * sh, wall.g * sh, wall.b * sh)
+	_quad(_surf(surfs, -1, "cl:body"), [p0, p1, p0 - drop, p1 - drop], [Vector2(u0, -top / 2.0), Vector2(u1, -top / 2.0),
+		Vector2(u0, -low / 2.0), Vector2(u1, -low / 2.0)], tone, Color(tone.r * 0.6, tone.g * 0.6, tone.b * 0.66))
+	if not rock:
+		return
+	# filo de la cima: dibuja el contorno de la galería también donde la cara no da a la cámara
+	var up := Vector3(0, 0.006, 0)
+	var inw := -out * 0.11
+	var z2 := [Vector2(u0, 0.1), Vector2(u1, 0.1), Vector2(u0, 0.3), Vector2(u1, 0.3)]
+	_quad(_surf(surfs, -1, "cl:top"), [p0 + up, p1 + up, p0 + inw + up, p1 + inw + up], z2, Color(wall.r * 0.8, wall.g * 0.8, wall.b * 0.8))
+	if low_kind == 0:
+		var q0 := p0 - drop + up
+		var q1 := p1 - drop + up
+		var none := [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
+		_quad(_surf(surfs, 0, "ao"), [q0, q1, q0 + out * AO, q1 + out * AO], none, Color(0.03, 0.02, 0.06, 0.5),
+			Color(0.03, 0.02, 0.06, 0.0))
+
+## Veta a la vista: motas del color del mineral en la roca que da a suelo abierto (techo y cara de enfrente).
+static func _ore(surfs: Dictionary, wg: WorldGen3, data: Dictionary, i: int, j: int, top: float) -> void:
+	var W := WorldGen.W
+	var lv: PackedInt32Array = data["lv"]
+	var k := (i + WorldGen.PAD) + (j + WorldGen.PAD) * W
+	var open := false
+	for o in [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1]:
+		open = open or lv[k + o] < WorldGen3.ROCK_LV
+	if not open:
+		return
+	var tx: int = data["cx"] * WorldGen.CS + i
+	var tz: int = data["cz"] * WorldGen.CS + j
+	var m := wg.ore_at(tx, tz)
+	if m == "":
+		return
+	var col := Color(String(wg.planos.data["color"].get(m, "ffffff")))
+	var sand := maxi(wg.biome_ids.find("playa"), 0)
+	var uv := [Vector2(0.4, 0.4), Vector2(0.6, 0.4), Vector2(0.4, 0.6), Vector2(0.6, 0.6)]
+	var face := lv[k + W] < WorldGen3.ROCK_LV      # la cara +z es la que ve la cámara
+	for n in 9 if face else 5:
+		var hh := wg.hsh(tx * 16 + n, tz, 92)
+		var sz := 0.10 + float(hh % 7) * 0.014
+		var x := i + 0.08 + float((hh >> 4) % 100) / 100.0 * 0.72
+		var t := float((hh >> 12) % 100) / 100.0
+		var pts: Array
+		if face and n >= 5:
+			var y := top - 0.2 - t * 0.75
+			var z := j + 1.02
+			pts = [Vector3(x, y, z), Vector3(x + sz, y, z), Vector3(x, y - sz, z), Vector3(x + sz, y - sz, z)]
+		else:
+			var z := j + 0.1 + t * 0.66
+			var y := top + 0.02
+			pts = [Vector3(x, y, z), Vector3(x + sz, y, z), Vector3(x, y, z + sz), Vector3(x + sz, y, z + sz)]
+		_quad(_surf(surfs, sand, "floor"), pts, uv, col)
+
+## Agujeros del trozo: la salida (hacia abajo) es un pozo negro con brocal; la llegada, un claro de luz.
+static func _holes(surfs: Dictionary, wg: WorldGen, data: Dictionary) -> void:
+	var CS := WorldGen.CS
+	var ox: int = data["cx"] * CS
+	var oz: int = data["cz"] * CS
+	var plane := wg.plane_of(ox, oz)
+	var none := [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO]
+	for hole in wg.holes_near(ox + CS * 0.5, oz + CS * 0.5, CS):
+		var t: Vector2i = hole["t"]
+		var down: bool = hole["from"] == plane
+		if not down:
+			var q := wg.to_plane(t.x, t.y, plane)
+			t = Vector2i(int(q[0]), int(q[1]))
+		var sz: int = hole["size"]
+		if floori(float(t.x) / CS) != data["cx"] or floori(float(t.y) / CS) != data["cz"]:
+			continue       # lo dibuja el trozo de la casilla noroeste
+		var x0 := float(t.x - ox)
+		var z0 := float(t.y - oz)
+		var k := (t.x - ox + WorldGen.PAD) + (t.y - oz + WorldGen.PAD) * WorldGen.W
+		var y: float = data["lv"][k] + 0.02 + WorldGen.LIFT
+		var rect := func(grow: float, up: float) -> Array:
+			return [Vector3(x0 - grow, y + up, z0 - grow), Vector3(x0 + sz + grow, y + up, z0 - grow),
+				Vector3(x0 - grow, y + up, z0 + sz + grow), Vector3(x0 + sz + grow, y + up, z0 + sz + grow)]
+		var uv := [Vector2(0.1, 0.1), Vector2(0.9, 0.1), Vector2(0.1, 0.9), Vector2(0.9, 0.9)]
+		if down:
+			var rim := Color(0.62, 0.56, 0.5) if hole["kind"] == "boca" else Color(0.66, 0.5, 0.34)
+			_quad(_surf(surfs, -1, "cl:top"), rect.call(0.22, 0.0), uv, rim)
+			_quad(_surf(surfs, -1, "cl:top"), rect.call(-0.06, 0.008), uv, Color(0.14, 0.1, 0.08))
+			_quad(_surf(surfs, -1, "cl:top"), rect.call(-0.26, 0.016), uv, Color.BLACK)
+		else:
+			_quad(_surf(surfs, 0, "ao"), rect.call(0.5, 0.0), none, Color(1.0, 0.95, 0.7, 0.16))
+			_quad(_surf(surfs, 0, "ao"), rect.call(0.0, 0.008), none, Color(1.0, 0.95, 0.7, 0.3))
 
 ## Índice en la rejilla de la subcelda t de la línea 'line' (paralela al lado side) de la casilla (i, j).
 static func _cell(i: int, j: int, side: int, line: int, t: int, N: int) -> int:

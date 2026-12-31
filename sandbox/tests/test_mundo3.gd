@@ -334,17 +334,21 @@ func general() -> void:
 		same = same and a == other.gen_chunk(cc.x, cc.y) and a == th.gen_chunk(cc.x, cc.y)
 	check(same, "determinista por semilla, también en la copia de hilo")
 	check(w.get_script() == WorldGen3 and w.gen == 3 and th.gen == 3 and copy_ms < 2.0, "make(3) da WorldGen3; copia para hilo en %.2f ms" % copy_ms)
-	# planos: distintos de 0 son roca
-	var rock := true
+	# planos: cada uno tiene su región propia (11 a 18), roca cerca y la ida y vuelta es exacta
+	var planes := true
 	for plane in range(1, 9):
 		var q := w.to_plane(100.0, -50.0, plane)
 		var tx := int(q[0])
 		var tz := int(q[1])
-		var s := w.sample2(tx, tz)
-		rock = rock and w.plane_of(q[0], q[1]) == plane and s.x == WorldGen3.ROCK_LV and s.y == 0 and w.is_rock(tx, tz) \
-			and w.prop_at(tx, tz).is_empty() and w.to_plane(q[0], q[1], 0) == [100.0, -50.0] and not w.outside(q[0], q[1]) \
+		var rock := false
+		for k in 4000:
+			if w.is_rock(tx + (k % 80) - 40, tz + floori(k / 80.0) - 25):
+				rock = true
+				break
+		planes = planes and w.plane_of(q[0], q[1]) == plane and w.sample2(tx, tz).w == 10 + plane and rock \
+			and w.to_plane(q[0], q[1], 0) == [100.0, -50.0] and not w.outside(q[0], q[1]) \
 			and absf(w.latitude(q[1]) - w.latitude(-50.0)) < 0.01
-	check(rock and w.plane_of(0, 0) == 0 and not w.is_rock(0, 0), "planos 1 a 8: roca, ida y vuelta exacta")
+	check(planes and w.plane_of(0, 0) == 0 and not w.is_rock(0, 0), "planos 1 a 8: región propia, roca y ida y vuelta exacta")
 	var c := Vector2(w.center)
 	var far := c + Vector2(0, 249000)
 	check(w.plane_of(far.x, far.y) == 0 and not w.outside(far.x, far.y) and w.outside(c.x, c.y + 250000.0)

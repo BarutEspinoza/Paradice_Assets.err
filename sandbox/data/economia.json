@@ -272,6 +272,7 @@
    "forma": "cubo",
    "pila": 1
   },
+  "reliquia": {"nombre": "Reliquia antigua", "color": "e0c870", "forma": "lingote", "pila": 20},
   "pienso": {
    "nombre": "Pienso",
    "color": "c8a050",

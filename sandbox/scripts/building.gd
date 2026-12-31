@@ -14,6 +14,7 @@ const REACH := 9.0               # alcance máximo de colocar/quitar (m)
 const THICK := 0.25              # medio grosor de muros (0,5 m, como el arte de bloques)
 const BODY := 1.7                # alto del cuerpo para colisiones con bloques
 const MAX_ROOM := 80             # casillas interiores máximas de un hogar
+const SITE_WHY := "Aquí hay restos de otro tiempo: no se puede construir"
 
 const PIECES := ["suelo", "muro", "murete", "puerta", "ventana", "tejado", "tejado_inclinado", "escalera", "poste", "cerca"]
 const PIECE_NAMES := {"suelo": "Suelo", "muro": "Muro", "murete": "Murete", "puerta": "Puerta", "ventana": "Ventana",
@@ -32,6 +33,8 @@ var faded: Dictionary = {}       # clave -> alfa (interiores y obstrucción de l
 var _nodes: Dictionary = {}      # cc -> Node3D con las mallas/sprites de ese chunk
 var _dirty: Dictionary = {}
 var _levels: Dictionary = {}
+var stamps := SiteStamps.new()  # bloques base de los sitios (no se guardan)
+var _merged: Dictionary = {}     # cc -> base + cambios, solo bloques que existen
 var _sheets: Variant = null      # arte de bloques del pack (id -> hoja); null = sin cargar
 var _view := -1                  # cuarto de giro de la cámara para el arte (0..3), -1 = en diagonal
 var _view_t := 0.0
@@ -43,6 +46,8 @@ func clear() -> void:
 	_nodes.clear()
 	_dirty.clear()
 	_levels.clear()
+	_merged.clear()
+	stamps.setup(null)
 	faded.clear()
 	my_home = null
 
@@ -57,13 +62,53 @@ func _blk(t: Vector2i, create: bool = false) -> Variant:
 		d["blk"] = {}
 	return d["blk"]
 
+## Bloques que hay en un chunk: los base del sitio más los cambios guardados ({} = base quitado). Solo lectura.
+func chunk_blocks(cc: Vector2i) -> Dictionary:
+	var m: Variant = _merged.get(cc)
+	if m != null:
+		return m
+	var base := site_stamps().blocks(cc)
+	var d: Variant = world._d(cc)
+	var own: Dictionary = {} if d == null else d.get("blk", {})
+	if base.is_empty() and own.is_empty():
+		return base
+	var res := own
+	if not base.is_empty() or own.values().has({}):
+		res = base.duplicate()
+		for k in own:
+			if own[k].is_empty():
+				res.erase(k)
+			else:
+				res[k] = own[k]
+	_merged[cc] = res
+	return res
+
+func _col(t: Vector2i) -> Dictionary:
+	return chunk_blocks(world.chunk_of(t))
+
+## `stamps` puesto al día con el generador del mundo abierto.
+func site_stamps() -> SiteStamps:
+	if stamps.wg != world.wg:
+		stamps.setup(world.wg)
+	return stamps
+
+## El sitio reservado que contiene la casilla, o {}.
+func site_at(t: Vector2i) -> Dictionary:
+	return site_stamps().site_over(t)
+
+## Han llegado datos que cambian qué plantilla toca: se recalcula la base.
+func restamp() -> void:
+	stamps.reset()
+	_merged.clear()
+	for cc in world.chunks:
+		_dirty[cc] = true
+
 func get_block(k: Vector3i) -> Dictionary:
-	var d: Variant = _blk(Vector2i(k.x, k.z))
-	return {} if d == null else d.get(k, {})
+	return _col(Vector2i(k.x, k.z)).get(k, {})
 
 func column_used(t: Vector2i) -> bool:
-	var d: Variant = _blk(t)
-	if d == null or d.is_empty():
+	var d := _col(t)
+	if d.is_empty():
 		return false
 	for h in range(FLOOR_H, MAX_H + 1):
 		if d.has(Vector3i(t.x, h, t.y)):
@@ -73,7 +118,8 @@ func column_used(t: Vector2i) -> bool:
 func block_count() -> int:
 	var n := 0
 	for cc in world.diffs:
-		n += world.diffs[cc].get("blk", {}).size()
+		for b in world.diffs[cc].get("blk", {}).values():
+			n += int(not b.is_empty())
 	return n
 
 ## Altura del plano de apoyo de la capa 0 en una casilla.
@@ -165,8 +211,8 @@ func solids(x: float, z: float) -> Array:
 	for dz in range(-2, 3):
 		for dx in range(-2, 3):
 			var t := base + Vector2i(dx, dz)
-			var d: Variant = _blk(t)
-			if d == null or d.is_empty():
+			var d := _col(t)
+			if d.is_empty():
 				continue
 			for h in range(0, MAX_H + 1):
 				var k := Vector3i(t.x, h, t.y)
@@ -191,8 +237,8 @@ func top_at(k: Vector3i, b: Dictionary, x: float, z: float) -> float:
 ## Suelo efectivo para el movimiento: terreno o la cara de un bloque pisable que no quede por encima.
 func floor_h(x: float, z: float, y: float, ground: float) -> float:
 	var t := Vector2i(floori(x), floori(z))
-	var d: Variant = _blk(t)
-	if d == null or d.is_empty():
+	var d := _col(t)
+	if d.is_empty():
 		return ground
 	var best := ground
 	for h in range(FLOOR_H, MAX_H + 1):
@@ -257,6 +303,8 @@ func can_place(piece: String, k: Vector3i, rot: int = 0) -> String:
 		return "No se puede construir en el agua"
 	if wg.ramp_at(t.x, t.y, lv) != WorldGen.NONE_RAMP:
 		return "Terreno inclinado"
+	if not site_at(t).is_empty():
+		return SITE_WHY
 	if not world.get_bld(t).is_empty():
 		return "Casilla ocupada"
 	var cells: Array = [k]
@@ -393,19 +441,17 @@ func srv_toggle(k: Vector3i) -> void:
 ## Aplica un cambio difundido por el servidor (b vacío = quitar).
 func apply(k: Vector3i, b: Dictionary) -> void:
 	var t := Vector2i(k.x, k.z)
-	if not multiplayer.is_server():
-		if b.is_empty():
-			var d: Variant = _blk(t)
-			if d != null:
-				d.erase(k)
-		else:
-			_blk(t, true)[k] = b
-	elif b.is_empty():
-		var d2: Variant = _blk(t)
-		if d2 != null:
-			d2.erase(k)
-	else:
+	var cc := world.chunk_of(t)
+	chunk_blocks(cc)
+	if not b.is_empty():
 		_blk(t, true)[k] = b
+	elif stamps.blocks(cc).has(k):     # bloque base quitado: se recuerda el hueco
+		_blk(t, true)[k] = {}
+	else:
+		var d: Variant = _blk(t)
+		if d != null:
+			d.erase(k)
+	_merged.erase(cc)
 	dirty(t)
 	if not b.is_empty():
 		world._hide_covered(t)
@@ -418,8 +464,8 @@ func door_near(x: float, z: float, facing: float) -> Variant:
 	for dz in range(-2, 3):
 		for dx in range(-2, 3):
 			var t := Vector2i(floori(x) + dx, floori(z) + dz)
-			var d: Variant = _blk(t)
-			if d == null:
+			var d := _col(t)
+			if d.is_empty():
 				continue
 			for h in range(0, MAX_H + 1):
 				var k := Vector3i(t.x, h, t.y)
@@ -535,16 +581,18 @@ func _rebuild(cc: Vector2i) -> void:
 		_nodes[cc].free()
 	_nodes.erase(cc)
 	var chunk: Dictionary = world.chunks.get(cc, {})
-	var d: Variant = world._d(cc)
-	if chunk.is_empty() or d == null or d.get("blk", {}).is_empty():
+	if chunk.is_empty():
+		return
+	var d := chunk_blocks(cc)
+	if d.is_empty():
 		return
 	var node := Node3D.new()
 	chunk["node"].add_child(node)
 	_nodes[cc] = node
 	var origin := Vector3(cc.x * World.CS, 0, cc.y * World.CS)
 	var mesh := BuildingMesh.new()
-	for k in d["blk"]:
-		var b: Dictionary = d["blk"][k]
+	for k in d:
+		var b: Dictionary = d[k]
 		var t := Vector2i(k.x, k.z)
 		var alpha: float = faded.get(k, 1.0)
 		if _view >= 0 and _draw_art(mesh, k, b, alpha, origin):
@@ -691,8 +739,8 @@ func compute_faded(x: float, z: float, y: float, yaw: float) -> Dictionary:
 	for dz in range(-7, 8):
 		for dx in range(-7, 8):
 			var t := me + Vector2i(dx, dz)
-			var d: Variant = _blk(t)
-			if d == null or d.is_empty():
+			var d := _col(t)
+			if d.is_empty():
 				continue
 			var v := Vector2(t.x + 0.5, t.y + 0.5) - p
 			var ahead := v.dot(front)
@@ -756,8 +804,8 @@ func pick(o: Vector3, d: Vector3, ref_y: float) -> Dictionary:
 		t += 0.04
 		var p := o + d * t
 		var c := Vector2i(floori(p.x), floori(p.z))
-		var col: Variant = _blk(c)
-		if col != null and not col.is_empty():
+		var col := _col(c)
+		if not col.is_empty():
 			for h in range(MAX_H, FLOOR_H - 1, -1):
 				var k := Vector3i(c.x, h, c.y)
 				if not col.has(k) or faded.has(k):

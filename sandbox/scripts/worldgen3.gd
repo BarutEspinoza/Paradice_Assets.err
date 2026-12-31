@@ -3,7 +3,8 @@ class_name WorldGen3
 extends WorldGen
 ## Generador v3 (MUNDO_V3.md): disco de 250 km con 8 reinos, mismos formatos que la v2.
 ## Lo grande sale de WorldMacro en nodos cada 64 m y se interpola; lo fino, por casilla. Un punto suelto y un trozo
-## completo dan lo mismo. Los planos subterráneos y marinos (§5 y §7) todavía son roca maciza.
+## completo dan lo mismo. El terreno de los planos subterráneos y marinos (§5 y §7), los agujeros y las vetas
+## salen de PlanosGen (explore/planos_gen.gd).
 
 const R_VOLCANIC := 9
 const R_TAIGA := 10
@@ -11,6 +12,7 @@ const PLANE_S := 524288
 const PLANE_OFF := [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1),
 	Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]
 const ROCK_LV := 4
+const W_LAVA := 5               # tipo de agua de la lava: pared (nivel de roca), no excavable
 const BEACH_M := 60.0
 const COMARCA := 3750.0         # domina hasta unos 3 km y funde hasta 4,5
 const DENS3 := [[0.001, 0.003, 0.030, 0.0, 0.018, 0.002, 0.0], [0.065, 0.012, 0.008, 0.0, 0.006, 0.010, 0.010]]     # volcánico, taiga
@@ -19,15 +21,21 @@ const BUSHES3 := [["nat_bush_dry"], ["nat_bush_holly", "nat_bush_blueberry"]]
 const ROCKS3 := [["nat_rock_grey", "nat_rock_tall", "nat_rock_big"], ["nat_rock_mossy", "nat_rock_grey"]]
 const FLOWERS3 := [[], ["nat_fern", "nat_grass_tall"]]
 ## bioma del pack con que se dibuja cada región (arte prestado mientras falte el propio)
-const ART3 := ["bosque", "bosque", "nieve", "playa", "playa", "bosque", "playa", "bosque", "playa", "bosque", "bosque"]
+const ART3 := ["bosque", "bosque", "nieve", "playa", "playa", "bosque", "playa", "bosque", "playa", "bosque", "bosque",
+	"playa", "nieve", "nieve", "playa", "playa", "playa", "nieve", "playa"]      # 11-18: planos 1-8
 const MAP3 := [Color("8fbb4e"), Color("3f7a34"), Color("eef4f8"), Color("c9a455"), Color("e8cf88"),
-	Color("647a52"), Color("f3e3a6"), Color("958a7c"), Color("1f5590"), Color("5a2e2a"), Color("6f9a8c")]
+	Color("647a52"), Color("f3e3a6"), Color("958a7c"), Color("1f5590"), Color("5a2e2a"), Color("6f9a8c"),
+	Color("8a6a4e"), Color("77849c"), Color("5d5478"), Color("7c463c"), Color("7ec8b8"), Color("4c8a6e"), Color("2c3c66"), Color("9a7650")]
+const MAP_ROCK := Color("1a1620")
 
 var macro: WorldMacro
 var center := Vector2i.ZERO     # centro del disco (geografía y latitud)
 var rim := Vector2i.ZERO        # centro del borde: el del disco; con un radio de pruebas menor, el inicio
 var _cells: Dictionary = {}     # Vector2i (celda de 64 m) -> [nodos (28 valores), reino, parcelas, sitios]
 var _nodes: Dictionary = {}
+var planos: PlanosGen
+## casillas excavadas (Vector2i en coordenadas de su plano). World lo llena con carve(); los hilos reciben copia.
+var exc: Dictionary = {}
 var _last_key := Vector2i(1 << 30, 0)   # última celda usada: las casillas vecinas casi siempre son de la misma
 var _last: Array = []
 
@@ -44,6 +52,9 @@ func _adopt(m: WorldMacro) -> void:
 	_cells = {}
 	_nodes = {}
 	_last_key = Vector2i(1 << 30, 0)
+	var data: Dictionary = {} if planos == null else planos.data
+	planos = PlanosGen.new()
+	planos.setup(seed_value, m, data)
 
 ## Comparte los datos ya preparados: copia en menos de 2 ms.
 func for_thread() -> WorldGen:
@@ -51,7 +62,11 @@ func for_thread() -> WorldGen:
 	w._setup_noise(seed_value, radius)
 	w.pools = pools.duplicate(true)
 	w.biome_ids = biome_ids.duplicate()
-	w._adopt(macro.clone())
+	var copy := macro.clone()
+	w._adopt(copy)
+	w.planos.setup(seed_value, copy, planos.data)
+	w.planos.holes = planos.holes.duplicate()
+	w.exc = exc.duplicate()
 	return w
 
 func _setup_noise(p_seed: int, p_radius: float) -> void:
@@ -89,8 +104,89 @@ func latitude(z: float) -> float:
 	var rz := z - center.y
 	return rz - float(roundi(rz / PLANE_S) * PLANE_S)
 
+## Pared maciza de un plano (ni suelo, ni agua, ni lava, ni excavada). Solo se excava en los planos 1-4.
 func is_rock(tx: int, tz: int) -> bool:
-	return plane_of(tx, tz) != 0 and not (carved.is_valid() and carved.call(tx, tz))
+	if plane_of(tx, tz) == 0:
+		return false
+	var s := sample2(tx, tz)
+	return s.x == ROCK_LV and s.y == W_NONE
+
+func is_carved(tx: int, tz: int) -> bool:
+	return exc.has(Vector2i(tx, tz)) or (carved.is_valid() and carved.call(tx, tz))
+
+## Excava una casilla de roca. Quien lo llame debe rehacer el trozo y sus vecinos.
+func carve(t: Vector2i) -> void:
+	exc[t] = true
+	_wins.clear()
+
+## Casilla de un plano distinto de la superficie: roca (nivel 4), suelo 1-2, agua 0 o lava.
+func _plane_sample(tx: int, tz: int) -> Vector4i:
+	var plane := plane_of(tx, tz)
+	if plane == 0 or dist0(tx, tz) > radius + MT_EXTRA:
+		return Vector4i(1000, W_NONE, 0, R_MOUNTAIN)
+	var region := 10 + plane
+	if dist0(tx, tz) >= d0:
+		return Vector4i(ROCK_LV, W_NONE, 0, region)
+	var off: Vector2i = PLANE_OFF[plane] * PLANE_S
+	var k := planos.tile(self, plane, tx - off.x, tz - off.y)
+	if k == PlanosGen.ROCK and is_carved(tx, tz):
+		k = PlanosGen.FLOOR          # a la altura del suelo vecino (las galerías van a nivel 1)
+	match k:
+		PlanosGen.FLOOR: return Vector4i(1, W_NONE, 0, region)
+		PlanosGen.HIGH: return Vector4i(2, W_NONE, 0, region)
+		PlanosGen.WATER: return Vector4i(0, W_LAKE, 1, region)
+		PlanosGen.LAVA: return Vector4i(ROCK_LV, W_LAVA, W_LAVA, region)
+	return Vector4i(ROCK_LV, W_NONE, 0, region)
+
+## Junto a lo excavado no hay contorno orgánico: un túnel de 1 m se recorre entero.
+func sample_lv(x: float, z: float, lv: PackedInt32Array, rp: PackedByteArray, wt: PackedByteArray, ox: int, oz: int, w: int) -> int:
+	if not exc.is_empty() or carved.is_valid():
+		var tx := floori(x)
+		var tz := floori(z)
+		if plane_of(tx, tz) != 0:
+			for dz in range(-1, 2):
+				for dx in range(-1, 2):
+					if is_carved(tx + dx, tz + dz):
+						return lv[(tx - ox) + (tz - oz) * w]
+	return super.sample_lv(x, z, lv, rp, wt, ox, oz, w)
+
+## Bajo tierra no hay montaña del borde: se borra después para no pagar la comprobación casilla a casilla.
+func gen_chunk(cx: int, cz: int) -> Dictionary:
+	var res := super.gen_chunk(cx, cz)
+	if plane_of(cx * CS, cz * CS) != 0:
+		res["mt"].fill(0)
+	return res
+
+# ---------------------------------------------------------------- vetas y agujeros
+
+## Mineral de la casilla: planos 1-4 solo en roca; en la superficie, el de la celda (menas sobre el suelo).
+func ore_at(tx: int, tz: int) -> String:
+	var plane := plane_of(tx, tz)
+	if plane > 4 or (plane > 0 and not is_rock(tx, tz)):
+		return ""
+	var off: Vector2i = PLANE_OFF[plane] * PLANE_S
+	return planos.ore(self, plane, tx - off.x, tz - off.y)
+
+func richness(x: float, z: float) -> float:
+	var s := to_plane(x, z, 0)
+	return planos.richness(self, plane_of(x, z), floori(s[0]), floori(s[1]))
+
+## Agujeros que salen del plano del punto o llegan a él. "t" es la casilla noroeste en el plano `from`;
+## la llegada es to_plane(t, to).
+func holes_near(x: float, z: float, r: float) -> Array:
+	var plane := plane_of(x, z)
+	var s := to_plane(x, z, 0)
+	var at := Vector2(s[0], s[1])
+	var res: Array = []
+	for level in [plane - 1, plane]:
+		if level < 0 or level > 2 or plane > 3:
+			continue
+		var off: Vector2i = PLANE_OFF[level] * PLANE_S
+		for h in planos.holes_in(self, level, Rect2(at, Vector2.ZERO).grow(r + 1.0)):
+			if at.distance_to(h["c"]) <= r:
+				res.append({"t": h["t"] + off, "size": h["size"], "from": h["from"], "to": h["to"], "kind": h["kind"]})
+	return res
+
 
 # ---------------------------------------------------------------- reinos y sitios
 
@@ -197,7 +293,7 @@ static func _depth_of(c: float) -> int:
 ## Casilla: Vector4i(nivel, tipo de agua, profundidad 0-4, región), como la v2.
 func sample2(tx: int, tz: int) -> Vector4i:
 	if tx - center.x > PLANE_S / 2 or center.x - tx > PLANE_S / 2 or tz - center.y > PLANE_S / 2 or center.y - tz > PLANE_S / 2:
-		return Vector4i(1000 if dist0(tx, tz) > radius + MT_EXTRA else ROCK_LV, W_NONE, 0, R_MOUNTAIN)
+		return _plane_sample(tx, tz)
 	var ex0 := float(tx - rim.x)
 	var ez0 := float(tz - rim.y)
 	var d := sqrt(ex0 * ex0 + ez0 * ez0)     # como dist0, ya sabiendo que es superficie
@@ -339,11 +435,17 @@ func art_of(s: Vector4i) -> int:
 	return maxi(biome_ids.find(name), 0)
 
 func soil_of(tx: int, tz: int, s: Vector4i) -> int:
+	if s.w > R_TAIGA:
+		return S_SAND if s.w >= 15 and s.w <= 17 else (S_CLAY if s.y == W_LAKE else S_GRAVEL)
 	if s.w == R_VOLCANIC and s.y == W_NONE:
 		return S_GRAVEL
 	return super.soil_of(tx, tz, s)
 
 func _kind2(tx: int, tz: int, s: Vector4i, soil: int) -> int:
+	if s.w > R_TAIGA:
+		if s.y == W_LAKE:
+			return K_WATER
+		return K_ALT if n_alt.get_noise_2d(tx, tz) > 0.3 else K_FLOOR
 	if s.y == W_NONE and s.w == R_VOLCANIC:
 		return K_PATH if n_alt.get_noise_2d(tx, tz) > -0.1 else K_ALT
 	return super._kind2(tx, tz, s, soil)
@@ -390,11 +492,11 @@ func _prop2(tx: int, tz: int, s: Vector4i, ramp: int) -> Dictionary:
 					pool = ROCKS2[region] if extra < 0 else ROCKS3[extra]
 					if pool.is_empty():
 						pool = ROCKS2[R_MEADOW]
-				3: pool = [ORES2[hsh(tx >> 3, tz >> 3, 25) % ORES2.size()]]
+				3: pool = [planos.data["sprite_superficie"][planos.ore(self, 0, tx, tz)]]   # reparto de la capa 0
 				4: pool = PEBBLES2
 				5: pool = TWIGS2
 				6: pool = FLOWERS2[region] if extra < 0 else FLOWERS3[extra]
-			if pool.is_empty():
+			if pool.is_empty() or planos.on_hole(self, tx, tz):
 				return {}
 			return _prop(tx, tz, pool[hh % pool.size()], kind, hh)
 	return {}
@@ -448,5 +550,7 @@ func map_color(x: float, z: float) -> Color:
 	if s.y == W_SEA:
 		return [Color("6fc0e0"), Color("6fc0e0"), Color("3a80c0"), Color("1f5590"), Color("12325c")][s.z]
 	if s.y != W_NONE:
-		return Color("3a8fd4")
+		return Color("ff6a1a") if s.y == W_LAVA else Color("3a8fd4")
+	if plane_of(x, z) != 0 and s.x == ROCK_LV:
+		return MAP_ROCK
 	return MAP3[s.w]

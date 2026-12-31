@@ -1,0 +1,13 @@
+{"id": "cripta", "version": 1, "nombre": "Cripta", "plano": "subterranea", "material": "piedra", "guardian": "limo",
+ "planta": [
+  "###########",
+  "#A.......B#",
+  "#..I...I..#",
+  "#....X....#",
+  "#..I...I..#",
+  "#....G....#",
+  "#....C....#",
+  "####...####"
+ ],
+ "botin": [{"id": "reliquia", "min": 1, "max": 1}, {"id": "mineral_oro", "min": 2, "max": 4, "prob": 1.0}, {"id": "lingote_hierro", "min": 2, "max": 3, "prob": 1.0}]
+}

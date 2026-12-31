@@ -1,0 +1,16 @@
+{"id": "santuario", "version": 1, "nombre": "Santuario de las columnas", "plano": "superficie", "material": "piedra", "guardian": "lobo",
+ "planta": [
+  "I.....I.....I",
+  ".............",
+  "..A.......B..",
+  ".............",
+  "I...=====...I",
+  "....=.X.=....",
+  "....=...=....",
+  "I.....G.....I",
+  ".............",
+  "......C......",
+  "I.....I.....I"
+ ],
+ "botin": [{"id": "reliquia", "min": 1, "max": 1}, {"id": "mineral_oro", "min": 1, "max": 3, "prob": 1.0}, {"id": "vidrio", "min": 2, "max": 5, "prob": 1.0}, {"id": "miel", "min": 1, "max": 2, "prob": 0.5}]
+}

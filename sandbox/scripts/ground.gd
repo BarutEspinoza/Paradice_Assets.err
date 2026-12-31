@@ -149,9 +149,13 @@ func compose(wg: WorldGen, data: Dictionary) -> Dictionary:
 					var atlas: Image = layers[nxt]["atlas"]
 					if atlas != null:
 						img.blend_rect(atlas, Rect2i(mask * tp + src.x, row * tp + src.y, half, half), dst)
-	_snow_relief(wg, data, img)
+	# bajo tierra e interiores (v3) el arte va prestado y teñido: sin ventisqueros ni hojas y matas sueltas
+	var plane := wg.plane_of(ox, oz)
+	var closed := plane >= 1 and (plane <= 4 or plane == 8)
+	if plane == 0:
+		_snow_relief(wg, data, img)
 	var liq := _snow_water(wg, data, wet)
-	var decals := _scatter(wg, data, img, rank)
+	var decals := 0 if closed else _scatter(wg, data, img, rank)
 	return {"img": img, "wet": wet, "liq": liq, "liq_bi": maxi(wg.biome_ids.find("bosque"), 0), "decals": decals}
 
 ## Relieve de la nieve: ventisqueros suaves (sombra azulada abajo, filo claro arriba) para que no sea un plano.
