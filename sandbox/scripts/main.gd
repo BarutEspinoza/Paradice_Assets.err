@@ -705,6 +705,9 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 		if ghost_ok:
 			world.ask("srv_place", [placing, ghost_tile.x, ghost_tile.y])
 		return
+	# con lazo, tijeras o comida en la mano, el clic va al animal de al lado
+	if (held() in ["lazo", "tijeras"] or held() in AnimalDirector.FOODS) and world.animals.act(local_player, held(), INF):
+		return
 	var best := {}
 	var bd := 90.0
 	# en marcha el clic ataca: recoger se cancelaria al instante
@@ -742,6 +745,8 @@ func _act(e: Dictionary) -> void:
 				world.eco.ask("srv_fill")
 			else:
 				local_player.request_drink()
+		elif type in AnimalDirector.BUILDINGS:
+			world.ask("srv_interact", [e["tile"].x, e["tile"].y])
 		elif type == "cofre":
 			ui.open_chest(e["tile"])
 		elif def.has("prod"):
@@ -796,6 +801,8 @@ func _act_nearest() -> bool:
 	# las hierbas ceden el turno a lo que haya igual de cerca
 	list.sort_custom(func(a, b): return a["dist"] + (1.2 if a["kind"] == "flower" else 0.0) < b["dist"] + (1.2 if b["kind"] == "flower" else 0.0))
 	var tool: String = Economy.tool_of(held()).get("tipo", "")
+	if world.animals.act(local_player, held(), INF if list.is_empty() else float(list[0]["dist"])):
+		return true
 	if list.is_empty() or list[0]["dist"] > 1.6:
 		if tool == "pala" and world.eco.can_dig(dig_tile()) == "":
 			_dig(dig_tile())
@@ -1010,6 +1017,9 @@ func _hud_info(delta: float) -> void:
 	var tool: String = Economy.tool_of(held()).get("tipo", "")
 	if (near.is_empty() or near[0]["dist"] > 1.6) and tool == "pala" and world.eco.can_dig(dig_tile()) == "":
 		info = "%s cavar (%s)" % [InputHints.tag("Clic / F", "X"), world.eco.soil_key(dig_tile())]
+	var farm := world.animals.prompt(lp, held())
+	if farm != "":
+		info = farm
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]

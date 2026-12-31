@@ -40,3 +40,4 @@
 8. Pendiente de probar por el propietario: si un invierno se sobrevive y si una tormenta impone.
 9. Quedó fuera: peces por estación (no hay pesca), crías (etapa 3), música y sonidos sin escuchar.
 10. Flojo: nieve y hielo con bordes cuadrados; solo se revisó a ojo la zona templada.
+- 2026-12-31 · ORCHESTRATOR_32, etapa 3 · vida animal (Sonnet, ~284 mil tokens), dibujos (Sonnet, ~302 mil), sonidos (Sonnet, ~185 mil) unidos; guardado versión 6; 27 pruebas en verde · corregido un error anterior: recoger algo sin herramienta llevando objetos fallaba (`Inv.best_tool`) · `test_ui` ahora despeja el suelo junto al aserradero (fallaba al azar)

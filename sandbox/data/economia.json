@@ -28,6 +28,12 @@
   }
  },
  "objetos": {
+  "abeja_reina": {
+   "nombre": "Abeja reina",
+   "color": "f0c020",
+   "forma": "gota",
+   "pila": 20
+  },
   "gelatina": {"nombre": "Gelatina", "color": "7ad06a", "forma": "gota", "pila": 99},
   "piel": {"nombre": "Piel", "color": "a06a3c", "forma": "monton", "pila": 99},
   "tronco": {
@@ -274,6 +280,11 @@
   }
  },
  "aspecto": {
+    "cancela": ["b98a52", "monton", "eco_cancela"],
+    "comedero": ["b98a52", "monton", "eco_comedero"],
+    "bebedero": ["aab0b6", "monton", "eco_bebedero"],
+    "gallinero": ["a04028", "monton", "eco_gallinero"],
+    "colmenar": ["d8a040", "monton", "eco_colmenar"],
     "invernadero": ["a8e0f0", "monton", "eco_invernadero"],
     "brasero": ["f08020", "monton", "eco_brasero"],
     "pozo_cubierto": ["aab0b6", "monton", "eco_pozo_cubierto"],
@@ -1221,7 +1232,7 @@
   "inanicion_cada_s": 10
  },
  "animales": {
-  "_todo": "Aún no hay animales en el sandbox: nada lee esto. Valores provisionales.",
+  "_todo": "Días de juego sin forraje. Lee scripts/animals/; el resto de números en animales.json.",
   "dias_sin_forraje_enfermar": 2,
   "dias_sin_forraje_morir": 5
  },

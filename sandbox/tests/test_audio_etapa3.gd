@@ -4,7 +4,7 @@
 #   godot --headless --path . -s tests/test_audio_etapa3.gd
 extends SceneTree
 
-class Animal extends Node:
+class AnimalDoble extends Node:
 	var kind := "vaca"
 	var young := false
 	var state := "idle"
@@ -62,8 +62,8 @@ func limpia() -> void:
 	s._especie_libre.clear()
 	s._comedero_libre = 0.0
 
-func animal(kind: String, dx: float = 2.0) -> Animal:
-	var a := Animal.new()
+func animal(kind: String, dx: float = 2.0) -> AnimalDoble:
+	var a := AnimalDoble.new()
 	a.kind = kind
 	a.pos = s.oyente + Vector2(dx, 0)
 	a.add_to_group("animal")
@@ -74,11 +74,11 @@ func mira(delta: float = 0.0) -> void:
 	s._observar_animales(w, delta)
 
 ## Hace que al animal le toque hablar ya.
-func toca(a: Animal) -> void:
+func toca(a: AnimalDoble) -> void:
 	s._animales[a.get_instance_id()]["t"] = 0.0
 	mira(0.01)
 
-func fuera(a: Animal) -> void:
+func fuera(a: AnimalDoble) -> void:
 	w.remove_child(a)
 	a.free()
 

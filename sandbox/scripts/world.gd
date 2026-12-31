@@ -54,6 +54,11 @@ const BUILD := {
 	"invernadero": {"half": Vector2(0.5, 0.45), "solid": true, "label": "Invernadero", "sprite": "eco_invernadero", "prod": true},
 	"brasero": {"half": Vector2(0.25, 0.25), "solid": true, "label": "Brasero", "sprite": "eco_brasero"},
 	"pozo_cubierto": {"half": Vector2(0.45, 0.42), "solid": true, "label": "Pozo cubierto", "sprite": "eco_pozo_cubierto"},
+	"cancela": {"half": Vector2(0.5, 0.5), "solid": true, "label": "Cancela", "sprite": "eco_cancela"},
+	"comedero": {"half": Vector2(0.45, 0.3), "solid": false, "label": "Comedero", "sprite": "eco_comedero"},
+	"bebedero": {"half": Vector2(0.45, 0.3), "solid": false, "label": "Bebedero", "sprite": "eco_bebedero"},
+	"gallinero": {"half": Vector2(0.45, 0.42), "solid": true, "label": "Gallinero", "sprite": "eco_gallinero"},
+	"colmenar": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Colmenar", "sprite": "eco_colmenar"},
 }
 const MAX_LEVEL := 5
 const WELL_REACH := 1.8        # desde dónde se saca agua del pozo cubierto
@@ -72,6 +77,7 @@ var combat: CombatNet            # golpes, escudo, armadura, flechas (autoridad 
 var clock: Clock                 # hora y día
 var lights: Lights               # oscuridad y alcance de las luces
 var enemies: EnemyDirector       # enemigos (autoridad del servidor)
+var animals: AnimalDirector      # vida animal (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var rest: RestNet                # cama, sueño y saco al morir
 var sky: Climate                  # estación y tiempo
@@ -159,6 +165,10 @@ func _ready() -> void:
 	enemies.name = "Enemies"
 	enemies.world = self
 	add_child(enemies)
+	animals = AnimalDirector.new()
+	animals.name = "Animals"
+	animals.world = self
+	add_child(animals)
 	rest = RestNet.new()
 	rest.name = "Rest"
 	rest.world = self
@@ -180,6 +190,8 @@ func _ready() -> void:
 	ice.world = self
 	add_child(ice)
 	pack.sprites["eco_pararrayos"] = Fuego.rod_info()
+	for k in AnimalArt.BUILDS:
+		pack.sprites["eco_" + k] = AnimalArt.building(k)
 	for k in ["invernadero", "brasero", "pozo_cubierto"]:
 		pack.sprites["eco_" + k] = EcoSprites.info(k)
 	look = Estilo.new()
@@ -308,6 +320,7 @@ func load_state(data: Dictionary) -> void:
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
 	rest.load_state(data)
+	animals.load_state(data.get("animals", {}))
 	sky.season_days = int(data.get("season_days", 7))
 
 func save_dict() -> Dictionary:
@@ -318,7 +331,7 @@ func save_dict() -> Dictionary:
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
-		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true)}
+		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -433,7 +446,7 @@ func solids_near(x: float, z: float) -> Array:
 		for dx in range(-2, 3):
 			var t := base + Vector2i(dx, dz)
 			var b := get_bld(t)
-			if not b.is_empty() and BUILD.get(b["type"], {}).get("solid", false):
+			if not b.is_empty() and BUILD.get(b["type"], {}).get("solid", false) and not b.get("o", false):
 				var h: Vector2 = BUILD[b["type"]]["half"]
 				res.append([t.x + 0.5, t.y + 0.5, h.x, h.y, 0.0])
 			var p := prop_present(t)
@@ -898,6 +911,7 @@ func _process(delta: float) -> void:
 		eco.tick(delta)
 		combat.tick(delta)
 		enemies.tick(delta)
+		animals.tick(delta)
 		rest.tick(delta)
 		fire.tick(delta)
 		_acc_regrow += delta
@@ -1139,6 +1153,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	rest.join(id)
 	fire.join(id)
 	building.send_home(id)
+	animals.join(id)
 	join_done.emit(id)
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -1158,6 +1173,7 @@ func srv_harvest(tx: int, tz: int) -> void:
 	if p.is_empty() or not HARV.has(p["kind"]):
 		return
 	_last_hit[id] = now
+	animals.on_harvest(id, t)
 	var kind: String = p["kind"]
 	var h: Dictionary = HARV[kind]
 	var pinv: Dictionary = Inv.norm(inv.get_or_add(id, {}))
@@ -1240,6 +1256,7 @@ func srv_upgrade(tx: int, tz: int) -> void:
 		if not b.get("items", {}).is_empty():
 			_to(id, "cl_msg", ["Vacía el cofre antes de desmontarlo."])
 			return
+		animals.on_dismantle(id, b)
 		_d(chunk_of(t))["bld"].erase(t)
 		_bc("cl_bld", [tx, tz, {}])
 		give(id, b["type"], 1)
@@ -1266,6 +1283,8 @@ func srv_interact(tx: int, tz: int) -> void:
 	if b.is_empty() or not _in_range(id, tx, tz, 4.5):
 		return
 	var def: Dictionary = BUILD[b["type"]]
+	if animals.interact_bld(id, t, b):
+		return
 	if def.has("prod"):
 		eco.collect(id, t, b)
 	elif b["type"] == "cofre":

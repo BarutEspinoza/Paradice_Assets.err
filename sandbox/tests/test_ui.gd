@@ -237,6 +237,14 @@ func _run() -> void:
 	await frames(10)
 	var ta := place_near("aserradero")
 	check(ta.x != 9999, "aserradero colocado")
+	# el mundo es aleatorio: se quitan las piedras y matas pegadas para que F llegue al edificio
+	for dz in range(0, 4):
+		for dx in range(-2, 3):
+			var t: Vector2i = ta + Vector2i(dx, dz)
+			if not w.prop_present(t).is_empty():
+				w._d(w.chunk_of(t), true)["rm"][t] = w.game_time
+				w._visual_hit(t, 9, true)
+	await frames(30)
 	p.teleport(ta.x + 0.5, ta.y + 1.6)
 	await frames(5)
 	await key(KEY_F)

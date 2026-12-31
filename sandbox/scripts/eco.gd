@@ -351,7 +351,6 @@ func dug(t: Vector2i) -> Array:
 	var d: Variant = world._d(world.chunk_of(t))
 	return [0, 0] if d == null else d.get("dig", {}).get(t, [0, 0])
 
-# TODO animales: sin forraje enferman y mueren (data["animales"] en economia.json) cuando existan buey y vaca.
 # TODO desplantador: recoger musgo e insectos cuando existan esos props en el mundo.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_dig(tx: int, tz: int) -> void:
@@ -425,6 +424,18 @@ func srv_fill() -> void:
 		world.give(id, "cubo_agua", 1)
 		return
 	msg(id, "Acércate al agua para llenar el cubo.")
+
+# ------------------------------------------------------------------ animales y panales (ver scripts/animals/)
+## Usar el animal `aid` con lo que se lleve en la mano (lazo, tijeras, forraje o nada).
+@rpc("any_peer", "call_remote", "reliable")
+func srv_animal(aid: int) -> void:
+	if multiplayer.is_server():
+		world.animals.use(_id(), aid)
+
+@rpc("any_peer", "call_remote", "reliable")
+func srv_hive(tx: int, tz: int) -> void:
+	if multiplayer.is_server() and world._in_range(_id(), tx, tz, 3.0):
+		Abejas.use_wild(world.animals, _id(), Vector2i(tx, tz))
 
 # ------------------------------------------------------------------ producción
 static func levels_of(type: String) -> Array:

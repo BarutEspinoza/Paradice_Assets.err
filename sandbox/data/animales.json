@@ -1,0 +1,28 @@
+{
+ "_nota": "Vida animal (etapa 3). Días = días de juego (24 min reales). Los días para enfermar y morir están en economia.json (animales). Valores supuestos salvo forraje 10/h en corral, 20/h en edificio, gestación 2, adulto 3, 1 grande por 9 casillas y lana cada 3.",
+ "ajustes": {
+  "forraje_dia": 4, "forraje_dia_pequeno": 1, "gasto_en_edificio": 2.0, "gasto_cria": 0.5, "gasto_pasto": 0.5,
+  "rico_dura": 2.0, "pienso_dura": 2.0, "come_bajo": 0.5, "reserva_max": 1.0, "reserva_captura": 0.5, "hambre_aviso_d": 0.25, "moribundo_d": 4, "cura_d": 1,
+  "agua_dia": 0.5, "comedero_cap": 200, "bebedero_cap": 60, "agua_por_cubo": 20, "gallinero_cap": 30,
+  "cria_prob_primavera": 0.5, "cria_prob_fuera": 0.25, "gestacion_d": 2, "adulto_d": 3, "descanso_cria_d": 3,
+  "casillas_grande": 9, "casillas_pequeno": 2, "cercado_max": 400,
+  "cupo_domesticos": 60, "cupo_salvajes": 16, "cupo_salvajes_jugador": 8, "aparece_cada_s": 5, "aparece_min_m": 16, "aparece_max_m": 40, "borrar_m": 96,
+  "lazo_max": 3, "lazo_alcance_m": 3.5, "lazo_rompe_m": 30, "mano_alcance_m": 3.0,
+  "ia_hz": 4, "mover_hz": 20, "red_hz": 5,
+  "zorro_cada_s": 90, "zorro_susto_m": 4.0,
+  "panal_uno_de": 45, "panal_vuelve_d": 3, "miel_cada_d": 1, "cera_cada_d": 2, "colmenar_cap": 10,
+  "avispon_s": 15, "avispon_vel": 4.6, "avispon_dano": 4, "avispon_cada_s": 1.5
+ },
+ "especies": {
+  "vaca":    {"grande": true,  "vel": 1.3, "radio": 0.55, "alto": 1.45, "largo": 2.4, "color": "e8e2d8", "mancha": "3a2c24", "vida": 60, "biomas": ["pradera", "bosque"], "grupo": [1, 3], "productos": {"leche": {"cada_d": 1, "n": 1}}},
+  "buey":    {"grande": true,  "vel": 1.2, "radio": 0.6,  "alto": 1.6,  "largo": 2.7, "color": "8a5a34", "mancha": "6a4228", "vida": 80, "biomas": ["pradera", "sabana"], "grupo": [1, 2], "productos": {}},
+  "caballo": {"grande": true,  "vel": 2.2, "radio": 0.55, "alto": 1.6,  "largo": 2.4, "color": "9a6236", "mancha": "3a241a", "vida": 60, "biomas": ["pradera", "sabana"], "grupo": [1, 3], "productos": {}},
+  "cerdo":   {"grande": true,  "vel": 1.3, "radio": 0.4,  "alto": 0.85, "largo": 1.5, "color": "e8a8a0", "mancha": "c87870", "vida": 40, "biomas": ["bosque", "pantano"], "grupo": [1, 3], "productos": {}},
+  "oveja":   {"grande": true,  "vel": 1.3, "radio": 0.38, "alto": 0.75, "largo": 1.2, "color": "f0ece0", "mancha": "4a3c34", "vida": 35, "biomas": ["pradera", "montaña", "nieve"], "grupo": [2, 4], "productos": {"lana": {"cada_d": 3, "n": 2, "herramienta": "tijeras"}}},
+  "cabra":   {"grande": true,  "vel": 1.5, "radio": 0.36, "alto": 0.7,  "largo": 1.1, "color": "c8b8a0", "mancha": "6a5848", "vida": 35, "biomas": ["montaña", "sabana", "desierto"], "grupo": [1, 3], "productos": {"leche": {"cada_d": 1, "n": 1}}},
+  "gallina": {"grande": false, "vel": 1.0, "radio": 0.2,  "alto": 0.45, "largo": 0.45, "color": "d89040", "mancha": "c02828", "vida": 8, "ave": true, "biomas": ["pradera", "bosque", "sabana"], "grupo": [2, 4], "productos": {"huevo": {"cada_d": 1, "n": 1}, "pluma": {"cada_d": 3, "n": 1}}},
+  "pato":    {"grande": false, "vel": 1.0, "radio": 0.22, "alto": 0.4,  "largo": 0.55, "color": "f0f0e8", "mancha": "e89820", "vida": 8, "ave": true, "biomas": ["pantano", "playa", "pradera"], "grupo": [2, 3], "productos": {"huevo": {"cada_d": 1, "n": 1}, "pluma": {"cada_d": 3, "n": 1}}},
+  "conejo":  {"grande": false, "vel": 2.4, "radio": 0.18, "alto": 0.35, "largo": 0.45, "color": "b0a090", "mancha": "e8e0d8", "vida": 8, "huidizo": true, "biomas": ["pradera", "bosque", "nieve"], "grupo": [1, 3], "productos": {}},
+  "zorro":   {"grande": false, "vel": 3.2, "radio": 0.28, "alto": 0.45, "largo": 0.75, "color": "d86820", "mancha": "f0e8d8", "vida": 20, "biomas": [], "grupo": [1, 1], "productos": {}}
+ }
+}

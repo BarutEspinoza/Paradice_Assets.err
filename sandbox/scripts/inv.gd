@@ -136,6 +136,8 @@ static func auto_bag(inv: Dictionary) -> void:
 static func best_tool(inv: Dictionary, type: String) -> int:
 	var best := -1
 	var score := -INF
+	if type == "":      # no pide herramienta
+		return -1
 	var slots: Array = inv.get("s", [])
 	for i in slots.size():
 		if slots[i] == null:
