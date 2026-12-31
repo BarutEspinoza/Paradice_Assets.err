@@ -85,6 +85,7 @@ func _ready() -> void:
 	hud.menu.setup(self)
 	hud.pause_box.main = self
 	hud.minimap.main = self
+	hud.mapa.main = self
 	layer.visible = render_enabled
 	ui = EcoUI.new()
 	hud.game.add_child(ui)
@@ -128,6 +129,7 @@ func _setup_input() -> void:
 		"saltar": [KEY_SPACE], "rodar": [KEY_R, KEY_ALT], "agacharse": [KEY_CTRL], "andar": [KEY_Z], "atacar": [KEY_J], "bloquear": [KEY_K],
 		"inventario": [KEY_I], "equipo": [KEY_TAB], "hot_1": [KEY_1], "hot_2": [KEY_2], "hot_3": [KEY_3], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "comer": [KEY_G], "mejorar": [KEY_U], "panel": [KEY_C],
 		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "depurar": [KEY_F3], "dbg_borde": [KEY_F4],
+		"mapa": [KEY_M],
 		"correr": [KEY_SHIFT], "pausa": [KEY_P]}
 	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
 		"agacharse": [JOY_BUTTON_B], "rodar": [JOY_BUTTON_RIGHT_STICK], "inventario": [JOY_BUTTON_BACK],
@@ -328,6 +330,7 @@ func _stop_net() -> void:
 func back_to_menu(reason: String = "") -> void:
 	_autosave()
 	_save_profile()
+	hud.mapa.close()
 	build.set_active(false)
 	playing = false
 	world_name = ""
@@ -547,6 +550,15 @@ func _unhandled_input(ev: InputEvent) -> void:
 			local_player.b_blocked = true
 			_set_pause(false)
 		return
+	# mapa grande: abierto se queda con la entrada; M lo abre y View mantenido también
+	if hud.mapa.visible:
+		hud.mapa.handle(ev)
+		return
+	if ev.is_action_pressed("mapa") and not build.active:      # construyendo, M cambia el material
+		hud.mapa.open()
+		return
+	if ev is InputEventJoypadButton and ev.pressed and ev.button_index == JOY_BUTTON_BACK:
+		hud.mapa.arm_hold()
 	if ui.any_open() or hud.equip_panel.visible:
 		_panel_input(ev)
 		return

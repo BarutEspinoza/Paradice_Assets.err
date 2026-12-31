@@ -86,6 +86,7 @@ var animals: AnimalDirector      # vida animal (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
 var rest: RestNet                # cama, sueño y saco al morir
+var mapa: Mapa                   # mapa descubierto y marcas de cada jugador
 var sky: Climate                  # estación y tiempo
 var temp: Temperatura             # frío y calor del jugador local
 var fire: Fuego                   # rayos y fuego (autoridad del servidor)
@@ -186,6 +187,10 @@ func _ready() -> void:
 	rest.name = "Rest"
 	rest.world = self
 	add_child(rest)
+	mapa = Mapa.new()
+	mapa.name = "Mapa"
+	mapa.world = self
+	add_child(mapa)
 	sky = Climate.new()
 	sky.name = "Sky"
 	sky.world = self
@@ -337,6 +342,7 @@ func load_state(data: Dictionary) -> void:
 	difficulty = String(data.get("difficulty", "normal"))
 	ruins.load_state(data)
 	rest.load_state(data)
+	mapa.load_state(data)
 	animals.load_state(data.get("animals", {}))
 	sky.season_days = int(data.get("season_days", 7))
 
@@ -349,7 +355,7 @@ func save_dict() -> Dictionary:
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
-		"ruins": ruins.save_data()}
+		"ruins": ruins.save_data(), "maps": mapa.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -1248,6 +1254,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	clock.send(id)
 	ruins.join(id)
 	rest.join(id)
+	mapa.join(id)
 	fire.join(id)
 	building.send_home(id)
 	animals.join(id)

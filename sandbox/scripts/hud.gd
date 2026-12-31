@@ -43,6 +43,7 @@ var craft_panel: CraftScreen
 var pause_box: PauseScreen
 var equip_panel: PanelContainer
 var minimap: UIMinimap
+var mapa: UIMapa                    # mapa grande a pantalla completa
 var widgets: Control               # corazones, minimapa, mochila: se ocultan bajo los paneles
 var overlay: Control               # banderas «lleno» sobre los edificios
 var equip_labels: Dictionary = {}
@@ -68,6 +69,9 @@ func _ready() -> void:
 	UIKit.ensure_actions()
 	_build_menu()
 	_build_game()
+	mapa = UIMapa.new()
+	add_child(mapa)
+	mapa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_pause()
 	get_viewport().size_changed.connect(apply_scale)
 	apply_scale()
@@ -285,13 +289,22 @@ func focus_default() -> void:
 	elif menu.visible and menu.screen != null:
 		menu.screen.focus_first()
 
+## Las coordenadas solo se ven con las ayudas de prueba (F3) abiertas.
+func _debug_coords() -> void:
+	var lp: Player = null if eco_ui == null or not eco_ui.debug_panel.visible else eco_ui.main.local_player
+	dbg_lbl.visible = lp != null
+	if lp != null:
+		var wg: WorldGen = eco_ui.world.wg
+		var s := wg.to_plane(lp.px, lp.pz, 0)
+		dbg_lbl.text = "X %d · Z %d · capa %d" % [roundi(s[0]), roundi(s[1]), wg.plane_of(lp.px, lp.pz)]
+
 const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar y trepar · Ctrl agacharse · R o Alt rodar\n" \
 	+ "Clic: recoger lo apuntado o atacar · J atacar · clic derecho o K bloquear · G comer\n" \
 	+ "F usar o recoger (puertas, cofres, edificios, agua) · C interfaz de la estación cercana o fabricar a mano\n" \
-	+ "I inventario · 1-3 barra rápida · B construir por bloques · U mejorar o desmontar · Tab apariencia\n" \
+	+ "I inventario · M mapa · 1-3 barra rápida · B construir por bloques · U mejorar o desmontar · Tab apariencia\n" \
 	+ "Q/E girar · Rueda zoom · F3 ayudas de prueba · F5 guardar · Esc o P cerrar y pausa · F1 ayuda\n" \
 	+ "Mando: stick izq. mover · A saltar · B agacharse o cerrar · R3 rodar · X usar o atacar · RT atacar · LT bloquear\n" \
-	+ "View inventario · Y fabricar (mantener: construir) · stick derecho: barra rápida · LB/RB girar · cruceta zoom, mejorar, ayuda · Start pausa"
+	+ "View inventario (mantener: mapa) · Y fabricar (mantener: construir) · stick derecho: barra rápida · LB/RB girar · cruceta zoom, mejorar, ayuda · Start pausa"
 
 func show_menu(on: bool) -> void:
 	menu.visible = on
@@ -332,6 +345,7 @@ func _process(delta: float) -> void:
 	_f1.visible = not pause_box.visible
 	_layout()
 	overlay.queue_redraw()
+	_debug_coords()
 	if eco_ui != null and eco_ui.main.local_player != null:
 		var inv: Dictionary = eco_ui.world.my_inv
 		var s: Array = inv.get("s", [])
