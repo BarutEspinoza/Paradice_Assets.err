@@ -193,6 +193,6 @@ func cl_unlock(id: String, day: int) -> void:
 		return
 	mine[id] = day
 	world.message.emit("Logro: %s" % def(id).get("nombre", id))
-	Sfx.n().play("nivel_mejora")
+	Sfx.n().play("logro")
 	unlocked.emit(id)
 	changed.emit()

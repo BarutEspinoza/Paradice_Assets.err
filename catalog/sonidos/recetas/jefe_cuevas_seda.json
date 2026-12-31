@@ -1,0 +1,164 @@
+{
+ "id": "jefe_cuevas_seda",
+ "categoria": "jefes",
+ "descripcion": "Araña madre: disparo de seda que silba y se pega",
+ "duracion": 1.7000000000000002,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.42,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.231,
+      1
+     ],
+     [
+      0.294,
+      0.8
+     ],
+     [
+      0.42,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 6500,
+      "a": 1800,
+      "t": 0.42
+     },
+     "q": 4.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1500
+     ],
+     [
+      0.4,
+      3100
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2400,
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.4,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.07,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1400,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    1800,
+    4500
+   ],
+   "dur_grano_ms": [
+    3,
+    9
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.42,
+   "dur": 0.5
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 8000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.8,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

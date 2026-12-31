@@ -1,0 +1,330 @@
+{
+ "id": "jefe_pantano_salto",
+ "categoria": "jefes",
+ "descripcion": "El Viejo Fangal: salto del gigante: panzazo en el fango",
+ "duracion": 2.3,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 1.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.25,
+      0.8
+     ],
+     [
+      1.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    48,
+    62
+   ],
+   "t": 0.0,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 9,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.02,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.027,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 2600,
+      "a": 350,
+      "t": 0.7
+     },
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 110,
+   "freq_grano": [
+    500,
+    2400
+   ],
+   "dur_grano_ms": [
+    6,
+    20
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -6,
+   "t": 0.1,
+   "dur": 0.9
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      90
+     ],
+     [
+      0.13,
+      206.99999999999997
+     ]
+    ]
+   },
+   "t": 0.55,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      130
+     ],
+     [
+      0.13,
+      299.0
+     ]
+    ]
+   },
+   "t": 0.68,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      170
+     ],
+     [
+      0.13,
+      390.99999999999994
+     ]
+    ]
+   },
+   "t": 0.81,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      90
+     ],
+     [
+      0.13,
+      206.99999999999997
+     ]
+    ]
+   },
+   "t": 0.94,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      130
+     ],
+     [
+      0.13,
+      299.0
+     ]
+    ]
+   },
+   "t": 1.07,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": []
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

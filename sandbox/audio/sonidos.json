@@ -1528,6 +1528,98 @@
    ]
   },
   {
+   "id": "faro_cimientos",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_cimientos_01.wav"
+   ],
+   "segundos": [
+    2.8411337868480726
+   ]
+  },
+  {
+   "id": "faro_cohete",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_cohete_01.wav",
+    "faro_cohete_02.wav",
+    "faro_cohete_03.wav"
+   ],
+   "segundos": [
+    2.26843537414966,
+    2.3456689342403627,
+    2.2770521541950113
+   ]
+  },
+  {
+   "id": "faro_encendido",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_encendido_01.wav"
+   ],
+   "segundos": [
+    4.599977324263039
+   ]
+  },
+  {
+   "id": "faro_entrega",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_entrega_01.wav"
+   ],
+   "segundos": [
+    0.607687074829932
+   ]
+  },
+  {
+   "id": "faro_fiesta",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_fiesta_01.wav"
+   ],
+   "segundos": [
+    3.489886621315193
+   ]
+  },
+  {
+   "id": "faro_fuste",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_fuste_01.wav"
+   ],
+   "segundos": [
+    2.660839002267574
+   ]
+  },
+  {
+   "id": "faro_primera_piedra",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_primera_piedra_01.wav"
+   ],
+   "segundos": [
+    2.024172335600907
+   ]
+  },
+  {
+   "id": "faro_reinos",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "faro_reinos_01.wav"
+   ],
+   "segundos": [
+    3.4
+   ]
+  },
+  {
    "id": "fiesta_brindis",
    "categoria": "facciones",
    "loop": false,
@@ -2243,6 +2335,414 @@
    ]
   },
   {
+   "id": "jefe_bosque_bosque_vivo",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_bosque_bosque_vivo_01.wav"
+   ],
+   "segundos": [
+    1.8183219954648526
+   ]
+  },
+  {
+   "id": "jefe_bosque_caida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_bosque_caida_01.wav"
+   ],
+   "segundos": [
+    3.6649659863945576
+   ]
+  },
+  {
+   "id": "jefe_bosque_fase",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_bosque_fase_01.wav"
+   ],
+   "segundos": [
+    2.496235827664399
+   ]
+  },
+  {
+   "id": "jefe_bosque_raices",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_bosque_raices_01.wav"
+   ],
+   "segundos": [
+    1.003764172335601
+   ]
+  },
+  {
+   "id": "jefe_bosque_rama",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_bosque_rama_01.wav"
+   ],
+   "segundos": [
+    0.9438321995464852
+   ]
+  },
+  {
+   "id": "jefe_bosque_voz",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_bosque_voz_01.wav",
+    "jefe_bosque_voz_02.wav"
+   ],
+   "segundos": [
+    1.6656462585034013,
+    1.6656916099773242
+   ]
+  },
+  {
+   "id": "jefe_cuevas_caida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_cuevas_caida_01.wav"
+   ],
+   "segundos": [
+    3.7925850340136056
+   ]
+  },
+  {
+   "id": "jefe_cuevas_fase",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_cuevas_fase_01.wav"
+   ],
+   "segundos": [
+    2.9965759637188207
+   ]
+  },
+  {
+   "id": "jefe_cuevas_mordisco",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_cuevas_mordisco_01.wav"
+   ],
+   "segundos": [
+    1.3999773242630384
+   ]
+  },
+  {
+   "id": "jefe_cuevas_seda",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_cuevas_seda_01.wav"
+   ],
+   "segundos": [
+    1.7
+   ]
+  },
+  {
+   "id": "jefe_cuevas_telaranas",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_cuevas_telaranas_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
+   "id": "jefe_cuevas_voz",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_cuevas_voz_01.wav",
+    "jefe_cuevas_voz_02.wav"
+   ],
+   "segundos": [
+    1.6470521541950114,
+    1.692312925170068
+   ]
+  },
+  {
+   "id": "jefe_mar_caida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_mar_caida_01.wav"
+   ],
+   "segundos": [
+    3.5346485260770977
+   ]
+  },
+  {
+   "id": "jefe_mar_coletazo",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_mar_coletazo_01.wav"
+   ],
+   "segundos": [
+    2.2380272108843537
+   ]
+  },
+  {
+   "id": "jefe_mar_dentellada",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_mar_dentellada_01.wav"
+   ],
+   "segundos": [
+    1.7342857142857142
+   ]
+  },
+  {
+   "id": "jefe_mar_fase",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_mar_fase_01.wav"
+   ],
+   "segundos": [
+    3.4
+   ]
+  },
+  {
+   "id": "jefe_mar_remolino",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_mar_remolino_01.wav"
+   ],
+   "segundos": [
+    3.2
+   ]
+  },
+  {
+   "id": "jefe_mar_voz",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_mar_voz_01.wav",
+    "jefe_mar_voz_02.wav"
+   ],
+   "segundos": [
+    2.6,
+    2.6
+   ]
+  },
+  {
+   "id": "jefe_montana_caida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_montana_caida_01.wav"
+   ],
+   "segundos": [
+    3.1325850340136054
+   ]
+  },
+  {
+   "id": "jefe_montana_derrumbe",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_montana_derrumbe_01.wav"
+   ],
+   "segundos": [
+    1.8501587301587301
+   ]
+  },
+  {
+   "id": "jefe_montana_fase",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_montana_fase_01.wav"
+   ],
+   "segundos": [
+    2.474761904761905
+   ]
+  },
+  {
+   "id": "jefe_montana_punetazo",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_montana_punetazo_01.wav"
+   ],
+   "segundos": [
+    1.3211111111111111
+   ]
+  },
+  {
+   "id": "jefe_montana_temblor",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_montana_temblor_01.wav"
+   ],
+   "segundos": [
+    2.3092743764172337
+   ]
+  },
+  {
+   "id": "jefe_montana_voz",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_montana_voz_01.wav",
+    "jefe_montana_voz_02.wav"
+   ],
+   "segundos": [
+    1.6483900226757369,
+    1.6268253968253967
+   ]
+  },
+  {
+   "id": "jefe_nieve_aullido",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_nieve_aullido_01.wav"
+   ],
+   "segundos": [
+    2.2821315192743765
+   ]
+  },
+  {
+   "id": "jefe_nieve_caida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_nieve_caida_01.wav"
+   ],
+   "segundos": [
+    3.2016099773242632
+   ]
+  },
+  {
+   "id": "jefe_nieve_embestida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_nieve_embestida_01.wav"
+   ],
+   "segundos": [
+    2.076825396825397
+   ]
+  },
+  {
+   "id": "jefe_nieve_fase",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_nieve_fase_01.wav"
+   ],
+   "segundos": [
+    3.029546485260771
+   ]
+  },
+  {
+   "id": "jefe_nieve_voz",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_nieve_voz_01.wav",
+    "jefe_nieve_voz_02.wav"
+   ],
+   "segundos": [
+    2.1671428571428573,
+    2.1671428571428573
+   ]
+  },
+  {
+   "id": "jefe_nieve_zarpazo",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_nieve_zarpazo_01.wav"
+   ],
+   "segundos": [
+    1.0882766439909297
+   ]
+  },
+  {
+   "id": "jefe_pantano_burbujas",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_pantano_burbujas_01.wav"
+   ],
+   "segundos": [
+    1.8958503401360545
+   ]
+  },
+  {
+   "id": "jefe_pantano_caida",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_pantano_caida_01.wav"
+   ],
+   "segundos": [
+    2.9522902494331067
+   ]
+  },
+  {
+   "id": "jefe_pantano_fase",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_pantano_fase_01.wav"
+   ],
+   "segundos": [
+    2.313764172335601
+   ]
+  },
+  {
+   "id": "jefe_pantano_lengua",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_pantano_lengua_01.wav"
+   ],
+   "segundos": [
+    0.9046258503401361
+   ]
+  },
+  {
+   "id": "jefe_pantano_salto",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_pantano_salto_01.wav"
+   ],
+   "segundos": [
+    1.5375963718820862
+   ]
+  },
+  {
+   "id": "jefe_pantano_voz",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "jefe_pantano_voz_01.wav",
+    "jefe_pantano_voz_02.wav"
+   ],
+   "segundos": [
+    1.4213832199546486,
+    1.4214285714285715
+   ]
+  },
+  {
    "id": "lastre_soltar",
    "categoria": "aire",
    "loop": false,
@@ -2483,6 +2983,17 @@
     0.8302267573696145,
     0.8299546485260771,
     0.829342403628118
+   ]
+  },
+  {
+   "id": "logro",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "logro_01.wav"
+   ],
+   "segundos": [
+    1.8779591836734695
    ]
   },
   {
@@ -2732,6 +3243,17 @@
    ]
   },
   {
+   "id": "musica_final",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_final_01.ogg"
+   ],
+   "segundos": [
+    45.164149659863945
+   ]
+  },
+  {
    "id": "musica_grises",
    "categoria": "musica",
    "loop": false,
@@ -2751,6 +3273,204 @@
    ],
    "segundos": [
     76.53077097505668
+   ]
+  },
+  {
+   "id": "musica_jefe_bosque_1",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_bosque_1_01.ogg"
+   ],
+   "segundos": [
+    22.5
+   ]
+  },
+  {
+   "id": "musica_jefe_bosque_2",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_bosque_2_01.ogg"
+   ],
+   "segundos": [
+    20.83328798185941
+   ]
+  },
+  {
+   "id": "musica_jefe_bosque_3",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_bosque_3_01.ogg"
+   ],
+   "segundos": [
+    19.23079365079365
+   ]
+  },
+  {
+   "id": "musica_jefe_cuevas_1",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_cuevas_1_01.ogg"
+   ],
+   "segundos": [
+    17.068979591836733
+   ]
+  },
+  {
+   "id": "musica_jefe_cuevas_2",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_cuevas_2_01.ogg"
+   ],
+   "segundos": [
+    15.804580498866214
+   ]
+  },
+  {
+   "id": "musica_jefe_cuevas_3",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_cuevas_3_01.ogg"
+   ],
+   "segundos": [
+    14.588888888888889
+   ]
+  },
+  {
+   "id": "musica_jefe_mar_1",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_mar_1_01.ogg"
+   ],
+   "segundos": [
+    26.756780045351473
+   ]
+  },
+  {
+   "id": "musica_jefe_mar_2",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_mar_2_01.ogg"
+   ],
+   "segundos": [
+    24.774784580498867
+   ]
+  },
+  {
+   "id": "musica_jefe_mar_3",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_mar_3_01.ogg"
+   ],
+   "segundos": [
+    22.868979591836734
+   ]
+  },
+  {
+   "id": "musica_jefe_montana_1",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_montana_1_01.ogg"
+   ],
+   "segundos": [
+    24.75
+   ]
+  },
+  {
+   "id": "musica_jefe_montana_2",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_montana_2_01.ogg"
+   ],
+   "segundos": [
+    22.91668934240363
+   ]
+  },
+  {
+   "id": "musica_jefe_montana_3",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_montana_3_01.ogg"
+   ],
+   "segundos": [
+    21.153786848072563
+   ]
+  },
+  {
+   "id": "musica_jefe_nieve_1",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_nieve_1_01.ogg"
+   ],
+   "segundos": [
+    15.0
+   ]
+  },
+  {
+   "id": "musica_jefe_nieve_2",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_nieve_2_01.ogg"
+   ],
+   "segundos": [
+    13.88888888888889
+   ]
+  },
+  {
+   "id": "musica_jefe_nieve_3",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_nieve_3_01.ogg"
+   ],
+   "segundos": [
+    12.820498866213152
+   ]
+  },
+  {
+   "id": "musica_jefe_pantano_1",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_pantano_1_01.ogg"
+   ],
+   "segundos": [
+    21.521678004535147
+   ]
+  },
+  {
+   "id": "musica_jefe_pantano_2",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_pantano_2_01.ogg"
+   ],
+   "segundos": [
+    19.92748299319728
+   ]
+  },
+  {
+   "id": "musica_jefe_pantano_3",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_jefe_pantano_3_01.ogg"
+   ],
+   "segundos": [
+    18.394580498866212
    ]
   },
   {
@@ -3455,6 +4175,17 @@
     0.7523582766439909,
     0.7461904761904762,
     0.7949433106575964
+   ]
+  },
+  {
+   "id": "pieza_faro",
+   "categoria": "jefes",
+   "loop": false,
+   "archivos": [
+    "pieza_faro_01.wav"
+   ],
+   "segundos": [
+    2.036326530612245
    ]
   },
   {

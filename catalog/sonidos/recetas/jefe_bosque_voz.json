@@ -1,0 +1,188 @@
+{
+ "id": "jefe_bosque_voz",
+ "categoria": "jefes",
+ "descripcion": "Espíritu del bosque: su voz",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      92.0
+     ],
+     [
+      0.65,
+      118.0
+     ],
+     [
+      1.3,
+      80.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.39,
+      1
+     ],
+     [
+      0.845,
+      0.8
+     ],
+     [
+      1.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 430,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 5,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      138.0
+     ],
+     [
+      0.65,
+      176.0
+     ],
+     [
+      1.3,
+      121.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.455,
+      1
+     ],
+     [
+      0.845,
+      0.8
+     ],
+     [
+      1.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 4,
+    "semitonos": 0.3
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 1.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.455,
+      1
+     ],
+     [
+      0.78,
+      0.8
+     ],
+     [
+      1.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 40,
+   "freq_grano": [
+    400,
+    1500
+   ],
+   "dur_grano_ms": [
+    6,
+    18
+   ],
+   "q": 4.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8.0,
+   "t": 0.1,
+   "dur": 0.9
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

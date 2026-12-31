@@ -259,7 +259,8 @@ func cl_state(d: Dictionary) -> void:
 @rpc("authority", "call_remote", "reliable")
 func cl_party() -> void:
 	_party_t = PARTY_S
-	Sfx.n().play("nivel_mejora")
+	Sfx.n().play("faro_encendido")
+	Sfx.n().play("faro_fiesta")
 	Sfx.n().play("campana_fin", center())
 	party.emit()
 
@@ -300,6 +301,7 @@ func _process(delta: float) -> void:
 
 ## Un cohete de la fiesta: chispas de un color que se apagan solas.
 func _spark(at: Vector3) -> void:
+	Sfx.n().play("faro_cohete", center())
 	var fx := CPUParticles3D.new()
 	var mesh := QuadMesh.new()
 	mesh.size = Vector2(0.18, 0.18)

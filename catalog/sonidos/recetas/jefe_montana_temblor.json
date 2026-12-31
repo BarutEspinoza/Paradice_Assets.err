@@ -1,0 +1,100 @@
+{
+ "id": "jefe_montana_temblor",
+ "categoria": "jefes",
+ "descripcion": "Gólem de piedra: temblor: la tierra entera retumba",
+ "duracion": 2.8000000000000003,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 2.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.8,
+      0.8
+     ],
+     [
+      2.0,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": {
+      "de": 700,
+      "a": 120,
+      "t": 1.8
+     },
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 11,
+     "prof": 0.55
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    40,
+    52
+   ],
+   "t": 0,
+   "dur": 0.9,
+   "decaimiento": 1.0,
+   "golpe_ms": 12,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 70,
+   "freq_grano": [
+    200,
+    1100
+   ],
+   "dur_grano_ms": [
+    8,
+    30
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8,
+   "t": 0.1,
+   "dur": 1.5
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.55,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

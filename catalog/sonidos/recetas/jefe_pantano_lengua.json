@@ -1,0 +1,214 @@
+{
+ "id": "jefe_pantano_lengua",
+ "categoria": "jefes",
+ "descripcion": "El Viejo Fangal: la lengua sale disparada y restalla",
+ "duracion": 1.5,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.24,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.132,
+      1
+     ],
+     [
+      0.168,
+      0.8
+     ],
+     [
+      0.24,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 300,
+      "a": 2100,
+      "t": 0.24
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      130
+     ],
+     [
+      0.22,
+      520
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.132,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.22,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.003,
+      1
+     ],
+     [
+      0.028,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1700,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      150
+     ],
+     [
+      0.13,
+      345.0
+     ]
+    ]
+   },
+   "t": 0.3,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.3,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 800,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

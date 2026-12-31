@@ -1,0 +1,158 @@
+{
+ "id": "pieza_faro",
+ "categoria": "jefes",
+ "descripcion": "Pieza de jefe conseguida: destello y nota cálida",
+ "duracion": 2.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    3500,
+    8000
+   ],
+   "dur_grano_ms": [
+    2,
+    5
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0,
+   "dur": 0.5
+  },
+  {
+   "tipo": "fm",
+   "freq": 659.26,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.05,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 880.0,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.14,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 1046.5,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.23,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 1318.51,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.32,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 220.0,
+   "t": 0.05,
+   "dur": 1.8,
+   "decaimiento": 1.9800000000000002,
+   "brillo": 0.3,
+   "ganancia_db": -6,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      1.08,
+      0.7
+     ],
+     [
+      1.8,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    520,
+    660
+   ],
+   "t": 0,
+   "dur": 0.6,
+   "decaimiento": 0.6,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

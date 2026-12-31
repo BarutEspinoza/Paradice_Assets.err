@@ -1,0 +1,146 @@
+{
+ "id": "faro_fuste",
+ "categoria": "jefes",
+ "descripcion": "Terminado el fuste: martillos y acorde que sube",
+ "duracion": 3.0,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    230,
+    276.0
+   ],
+   "t": 0.0,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 4,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    230,
+    276.0
+   ],
+   "t": 0.19,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 4,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    230,
+    276.0
+   ],
+   "t": 0.38,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 4,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "fm",
+   "freq": 293.66,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.65,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -7,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 440.0,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.81,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -7,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 587.33,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.97,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -7,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 698.46,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 1.13,
+   "dur": 1.8,
+   "env": {
+    "a": 0.015,
+    "caida": 1.8
+   },
+   "ganancia_db": -7,
+   "pan": 0.0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 294,
+   "t": 0.65,
+   "dur": 1.6,
+   "decaimiento": 1.0,
+   "golpe_ms": 2,
+   "ganancia_db": -9
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

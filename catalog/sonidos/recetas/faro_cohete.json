@@ -1,0 +1,166 @@
+{
+ "id": "faro_cohete",
+ "categoria": "jefes",
+ "descripcion": "Cohete de la fiesta: silbido, estallido y chisporroteo",
+ "duracion": 2.4,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      700
+     ],
+     [
+      0.55,
+      2300
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.066,
+      1
+     ],
+     [
+      0.413,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.55,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.083,
+      1
+     ],
+     [
+      0.385,
+      0.8
+     ],
+     [
+      0.55,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -36,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 700,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.6,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.006,
+      1
+     ],
+     [
+      0.045,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2600,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    85,
+    110
+   ],
+   "t": 0.6,
+   "dur": 0.4,
+   "decaimiento": 0.5,
+   "golpe_ms": 6,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "granos",
+   "densidad": 110,
+   "freq_grano": [
+    2500,
+    7500
+   ],
+   "dur_grano_ms": [
+    2,
+    5
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8,
+   "t": 0.72,
+   "dur": 1.2
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.7,
+   "mezcla": 0.25,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -268,7 +268,13 @@ func _deliver(id: String, players: Array) -> void:
 		return
 	st["pending"] = false
 	world.give(best.peer_id, item, 1)
+	world._to_node(self, best.peer_id, "cl_pieza", [])
 	_share()
+
+## Quien recibe la pieza lo oye.
+@rpc("authority", "call_remote", "reliable")
+func cl_pieza() -> void:
+	Sfx.n().play("pieza_faro")
 
 # ------------------------------------------------------------------ brotes y arpón
 ## F, clic o ataque del jugador de este equipo. true = atendido.

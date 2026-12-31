@@ -1,0 +1,472 @@
+{
+ "id": "jefe_nieve_voz",
+ "categoria": "jefes",
+ "descripcion": "Gran alfa blanco: su voz",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      161.5
+     ],
+     [
+      0.4,
+      294.5
+     ],
+     [
+      1.12,
+      275.5
+     ],
+     [
+      1.6,
+      180.5
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.128,
+      1
+     ],
+     [
+      1.04,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 297,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      161.5
+     ],
+     [
+      0.4,
+      294.5
+     ],
+     [
+      1.12,
+      275.5
+     ],
+     [
+      1.6,
+      180.5
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.128,
+      1
+     ],
+     [
+      1.04,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 675,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      161.5
+     ],
+     [
+      0.4,
+      294.5
+     ],
+     [
+      1.12,
+      275.5
+     ],
+     [
+      1.6,
+      180.5
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.128,
+      1
+     ],
+     [
+      1.04,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2340,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.16,
+      1
+     ],
+     [
+      0.96,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 675,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80.0
+     ],
+     [
+      0.2,
+      96.0
+     ],
+     [
+      0.5,
+      64.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.325,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 375,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80.0
+     ],
+     [
+      0.2,
+      96.0
+     ],
+     [
+      0.5,
+      64.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.325,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 660,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      80.0
+     ],
+     [
+      0.2,
+      96.0
+     ],
+     [
+      0.5,
+      64.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.04,
+      1
+     ],
+     [
+      0.325,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -21.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1950,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      0.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -11.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 660,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.0,
+   "dur": 1.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.42,
+      1
+     ],
+     [
+      0.7,
+      0.8
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

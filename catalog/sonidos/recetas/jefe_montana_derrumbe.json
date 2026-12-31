@@ -1,0 +1,246 @@
+{
+ "id": "jefe_montana_derrumbe",
+ "categoria": "jefes",
+ "descripcion": "Gólem de piedra: rocas que caen y se parten",
+ "duracion": 2.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    95,
+    133.0
+   ],
+   "t": 0.0,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 5,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 120,
+   "freq_grano": [
+    600,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9,
+   "t": 0.0,
+   "dur": 0.3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    150,
+    210.0
+   ],
+   "t": 0.22,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 5,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "granos",
+   "densidad": 120,
+   "freq_grano": [
+    600,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.22,
+   "dur": 0.3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    75,
+    105.0
+   ],
+   "t": 0.38,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 5,
+   "ganancia_db": -1
+  },
+  {
+   "tipo": "granos",
+   "densidad": 120,
+   "freq_grano": [
+    600,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -10,
+   "t": 0.38,
+   "dur": 0.3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    180,
+    251.99999999999997
+   ],
+   "t": 0.66,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 5,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "granos",
+   "densidad": 120,
+   "freq_grano": [
+    600,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -15,
+   "t": 0.66,
+   "dur": 0.3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    110,
+    154.0
+   ],
+   "t": 0.82,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 5,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "granos",
+   "densidad": 120,
+   "freq_grano": [
+    600,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -11,
+   "t": 0.82,
+   "dur": 0.3
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    135,
+    189.0
+   ],
+   "t": 1.15,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 5,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "granos",
+   "densidad": 120,
+   "freq_grano": [
+    600,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -17,
+   "t": 1.15,
+   "dur": 0.3
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 1.5,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.075,
+      1
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      1.5,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.55,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

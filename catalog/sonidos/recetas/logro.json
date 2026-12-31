@@ -1,0 +1,199 @@
+{
+ "id": "logro",
+ "categoria": "jefes",
+ "descripcion": "Logro: cuatro notas que suben y un brillo",
+ "duracion": 2.2,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "cuerda",
+   "freq": 392.0,
+   "t": 0.0,
+   "dur": 1.4,
+   "decaimiento": 1.54,
+   "brillo": 0.5,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.84,
+      0.7
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 523.25,
+   "t": 0.11,
+   "dur": 1.4,
+   "decaimiento": 1.54,
+   "brillo": 0.5,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.84,
+      0.7
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 659.26,
+   "t": 0.22,
+   "dur": 1.4,
+   "decaimiento": 1.54,
+   "brillo": 0.5,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.84,
+      0.7
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 0.33,
+   "dur": 1.4,
+   "decaimiento": 1.54,
+   "brillo": 0.5,
+   "ganancia_db": -4,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.84,
+      0.7
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "fm",
+   "freq": 1046.5,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.44,
+   "dur": 1.5,
+   "env": {
+    "a": 0.015,
+    "caida": 1.5
+   },
+   "ganancia_db": -8,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 1567.98,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.5,
+   "dur": 1.2,
+   "env": {
+    "a": 0.015,
+    "caida": 1.2
+   },
+   "ganancia_db": -14,
+   "pan": 0.0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 60,
+   "freq_grano": [
+    4500,
+    9000
+   ],
+   "dur_grano_ms": [
+    2,
+    4
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -18,
+   "t": 0.44,
+   "dur": 0.6
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 7500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.5,
+   "mezcla": 0.18,
+   "amortiguacion": 0.55
+  }
+ ]
+}

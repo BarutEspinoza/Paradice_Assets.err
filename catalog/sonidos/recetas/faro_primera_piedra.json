@@ -1,0 +1,83 @@
+{
+ "id": "faro_primera_piedra",
+ "categoria": "jefes",
+ "descripcion": "Primera piedra del Gran Faro: sillar que asienta y campana",
+ "duracion": 2.8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.105,
+      1
+     ],
+     [
+      0.21,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    72,
+    95
+   ],
+   "t": 0.3,
+   "dur": 0.5,
+   "decaimiento": 0.6,
+   "golpe_ms": 9,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 392,
+   "t": 0.75,
+   "dur": 1.6,
+   "decaimiento": 1.0,
+   "golpe_ms": 2,
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

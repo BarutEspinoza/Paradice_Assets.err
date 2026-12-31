@@ -1,0 +1,95 @@
+{
+ "id": "jefe_bosque_rama",
+ "categoria": "jefes",
+ "descripcion": "Espíritu del bosque: latigazo de rama",
+ "duracion": 1.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.36,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.198,
+      1
+     ],
+     [
+      0.252,
+      0.8
+     ],
+     [
+      0.36,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 300,
+      "a": 2600,
+      "t": 0.36
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    130,
+    175
+   ],
+   "t": 0.3,
+   "dur": 0.4,
+   "decaimiento": 0.45,
+   "golpe_ms": 7,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 160,
+   "freq_grano": [
+    1500,
+    6000
+   ],
+   "dur_grano_ms": [
+    2,
+    8
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8,
+   "t": 0.3,
+   "dur": 0.45
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

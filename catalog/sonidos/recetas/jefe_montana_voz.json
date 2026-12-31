@@ -1,0 +1,296 @@
+{
+ "id": "jefe_montana_voz",
+ "categoria": "jefes",
+ "descripcion": "Gólem de piedra: su voz",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      58.0
+     ],
+     [
+      0.385,
+      72.5
+     ],
+     [
+      1.1,
+      43.5
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.088,
+      1
+     ],
+     [
+      0.715,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 350,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      58.0
+     ],
+     [
+      0.385,
+      72.5
+     ],
+     [
+      1.1,
+      43.5
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.088,
+      1
+     ],
+     [
+      0.715,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 616,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      58.0
+     ],
+     [
+      0.385,
+      72.5
+     ],
+     [
+      1.1,
+      43.5
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.088,
+      1
+     ],
+     [
+      0.715,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1820,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.66,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 616,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 1.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.18,
+      1
+     ],
+     [
+      0.72,
+      0.8
+     ],
+     [
+      1.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 420,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 17,
+     "prof": 0.6
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 70,
+   "freq_grano": [
+    200,
+    900
+   ],
+   "dur_grano_ms": [
+    8,
+    24
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9.0,
+   "t": 0.0,
+   "dur": 1.0
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    70.0,
+    95.0
+   ],
+   "t": 0.0,
+   "dur": 0.4,
+   "decaimiento": 0.5,
+   "golpe_ms": 6,
+   "ganancia_db": -6.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.55,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

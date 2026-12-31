@@ -1,0 +1,576 @@
+{
+ "id": "jefe_mar_fase",
+ "categoria": "jefes",
+ "descripcion": "La Farolera del abismo: cambia de fase (se crece, ruge y suena el metal)",
+ "duracion": 3.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -4,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.81,
+      1
+     ],
+     [
+      0.828,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 200,
+      "a": 2400,
+      "t": 0.85
+     },
+     "q": 1.4
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      86.1
+     ],
+     [
+      0.57,
+      155.79999999999998
+     ],
+     [
+      1.235,
+      68.88
+     ],
+     [
+      1.9,
+      54.12
+     ]
+    ]
+   },
+   "t": 0.75,
+   "dur": 1.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.475,
+      1
+     ],
+     [
+      1.235,
+      0.8
+     ],
+     [
+      1.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 3.2,
+    "semitonos": 0.7
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      262.4
+     ],
+     [
+      0.64,
+      385.4
+     ],
+     [
+      1.6,
+      172.2
+     ]
+    ]
+   },
+   "t": 0.85,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.48,
+      1
+     ],
+     [
+      0.88,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.0,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.5,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.75,
+   "dur": 1.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.54,
+      1
+     ],
+     [
+      0.99,
+      0.8
+     ],
+     [
+      1.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 340,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      172.2
+     ],
+     [
+      0.13,
+      396.05999999999995
+     ]
+    ]
+   },
+   "t": 1.25,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.0,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      131.2
+     ],
+     [
+      0.13,
+      301.75999999999993
+     ]
+    ]
+   },
+   "t": 1.95,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.0,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      132.3
+     ],
+     [
+      0.57,
+      239.4
+     ],
+     [
+      1.235,
+      105.84
+     ],
+     [
+      1.9,
+      83.16
+     ]
+    ]
+   },
+   "t": 0.95,
+   "dur": 1.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.475,
+      1
+     ],
+     [
+      1.235,
+      0.8
+     ],
+     [
+      1.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 3.2,
+    "semitonos": 0.7
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      403.2
+     ],
+     [
+      0.64,
+      592.2
+     ],
+     [
+      1.6,
+      264.6
+     ]
+    ]
+   },
+   "t": 1.05,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.48,
+      1
+     ],
+     [
+      0.88,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18.0,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.5,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.95,
+   "dur": 1.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.54,
+      1
+     ],
+     [
+      0.99,
+      0.8
+     ],
+     [
+      1.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -15.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 340,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      264.6
+     ],
+     [
+      0.13,
+      608.58
+     ]
+    ]
+   },
+   "t": 1.45,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20.0,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      201.6
+     ],
+     [
+      0.13,
+      463.67999999999995
+     ]
+    ]
+   },
+   "t": 2.15,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.8,
+   "dur": 1.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      1.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    48,
+    62
+   ],
+   "t": 0.8,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 9,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 147,
+   "t": 0.8,
+   "dur": 1.6,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 208,
+   "t": 0.8,
+   "dur": 1.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -11
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

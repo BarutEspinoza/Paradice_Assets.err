@@ -1,0 +1,342 @@
+{
+ "id": "jefe_bosque_caida",
+ "categoria": "jefes",
+ "descripcion": "El Espíritu del bosque se calma: suspiro y campanas claras",
+ "duracion": 3.8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      119.60000000000001
+     ],
+     [
+      0.65,
+      153.4
+     ],
+     [
+      1.3,
+      104.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.39,
+      1
+     ],
+     [
+      0.845,
+      0.8
+     ],
+     [
+      1.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 430,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 5,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      179.4
+     ],
+     [
+      0.65,
+      228.8
+     ],
+     [
+      1.3,
+      157.3
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.455,
+      1
+     ],
+     [
+      0.845,
+      0.8
+     ],
+     [
+      1.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 4,
+    "semitonos": 0.3
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 1.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.455,
+      1
+     ],
+     [
+      0.78,
+      0.8
+     ],
+     [
+      1.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 0.9
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 40,
+   "freq_grano": [
+    400,
+    1500
+   ],
+   "dur_grano_ms": [
+    6,
+    18
+   ],
+   "q": 4.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -14.0,
+   "t": 0.1,
+   "dur": 0.9
+  },
+  {
+   "tipo": "fm",
+   "freq": 523.25,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.5,
+   "dur": 2.2,
+   "env": {
+    "a": 0.015,
+    "caida": 2.2
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 659.26,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.72,
+   "dur": 2.2,
+   "env": {
+    "a": 0.015,
+    "caida": 2.2
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 783.99,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 0.94,
+   "dur": 2.2,
+   "env": {
+    "a": 0.015,
+    "caida": 2.2
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "fm",
+   "freq": 1046.5,
+   "ratio": 2,
+   "indice": {
+    "de": 0.7,
+    "a": 0.05,
+    "t": 0.5
+   },
+   "t": 1.16,
+   "dur": 2.2,
+   "env": {
+    "a": 0.015,
+    "caida": 2.2
+   },
+   "ganancia_db": -6,
+   "pan": 0.0
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 261.63,
+   "t": 0.4,
+   "dur": 3.0,
+   "ganancia_db": -10,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2000000000000002,
+      1
+     ],
+     [
+      1.9500000000000002,
+      0.8
+     ],
+     [
+      3.0,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": 392.0,
+   "t": 0.4,
+   "dur": 3.0,
+   "ganancia_db": -10,
+   "pan": 0.0,
+   "vibrato": {
+    "hz": 4.2,
+    "semitonos": 0.06
+   },
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2000000000000002,
+      1
+     ],
+     [
+      1.9500000000000002,
+      0.8
+     ],
+     [
+      3.0,
+      0
+     ]
+    ]
+   },
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.45,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

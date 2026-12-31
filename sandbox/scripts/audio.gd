@@ -107,6 +107,22 @@ const EFECTOS := {
 	"gas_barril": [-6, 1, 16], "lastre_soltar": [-6, 2, 30], "toma_tierra": [-6, 2, 40], "golpe_tierra": [-3, 2, 60],
 	"rayo_aire": [-2, 2, 120], "racha_tormenta": [-7, 2, 40], "piratas_cuerno": [-6, 1, 0], "piratas_flecha": [-5, 2, 40],
 	"piratas_gritos": [-7, 1, 50], "piratas_huyen": [-7, 1, 0],
+	# etapa 9: jefes (salen de world.bosses, replicado), Gran Faro y logros
+	"jefe_bosque_voz": [-5, 1, 60], "jefe_bosque_raices": [-4, 2, 60], "jefe_bosque_rama": [-4, 2, 60],
+	"jefe_bosque_bosque_vivo": [-4, 2, 60], "jefe_bosque_fase": [-3, 1, 80], "jefe_bosque_caida": [-3, 1, 80],
+	"jefe_montana_voz": [-5, 1, 60], "jefe_montana_punetazo": [-4, 2, 60], "jefe_montana_temblor": [-4, 2, 60],
+	"jefe_montana_derrumbe": [-4, 2, 60], "jefe_montana_fase": [-3, 1, 80], "jefe_montana_caida": [-3, 1, 80],
+	"jefe_cuevas_voz": [-5, 1, 60], "jefe_cuevas_mordisco": [-4, 2, 60], "jefe_cuevas_seda": [-4, 2, 60],
+	"jefe_cuevas_telaranas": [-4, 2, 60], "jefe_cuevas_fase": [-3, 1, 80], "jefe_cuevas_caida": [-3, 1, 80],
+	"jefe_nieve_voz": [-5, 1, 60], "jefe_nieve_zarpazo": [-4, 2, 60], "jefe_nieve_embestida": [-4, 2, 60],
+	"jefe_nieve_aullido": [-4, 2, 60], "jefe_nieve_fase": [-3, 1, 80], "jefe_nieve_caida": [-3, 1, 80],
+	"jefe_pantano_voz": [-5, 1, 60], "jefe_pantano_lengua": [-4, 2, 60], "jefe_pantano_salto": [-4, 2, 60],
+	"jefe_pantano_burbujas": [-4, 2, 60], "jefe_pantano_fase": [-3, 1, 80], "jefe_pantano_caida": [-3, 1, 80],
+	"jefe_mar_voz": [-5, 1, 60], "jefe_mar_dentellada": [-4, 2, 60], "jefe_mar_coletazo": [-4, 2, 60],
+	"jefe_mar_remolino": [-4, 2, 60], "jefe_mar_fase": [-3, 1, 80], "jefe_mar_caida": [-3, 1, 80],
+	"pieza_faro": [-6, 1, 0], "faro_primera_piedra": [-6, 1, 0], "faro_entrega": [-7, 2, 40], "faro_cimientos": [-6, 1, 0],
+	"faro_fuste": [-6, 1, 0], "faro_reinos": [-6, 1, 0], "faro_encendido": [-4, 1, 0], "faro_fiesta": [-7, 1, 0],
+	"faro_cohete": [-8, 3, 120], "logro": [-7, 1, 0],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -128,7 +144,14 @@ const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -1
 	"musica_pueblo_dia": -12.0, "musica_pueblo_noche": -13.0, "musica_fiesta": -11.0,
 	"musica_asalto_aviso": -12.0, "musica_asalto_combate": -11.0, "musica_asalto_fin": -11.0,
 	"musica_rastrojeros": -12.0, "musica_rio": -12.0, "musica_grises": -12.0,
-	"musica_vuelo": -11.0, "musica_tormenta_aire": -11.0}
+	"musica_vuelo": -11.0, "musica_tormenta_aire": -11.0,
+	"musica_jefe_bosque_1": -11.0, "musica_jefe_bosque_2": -11.0, "musica_jefe_bosque_3": -11.0,
+	"musica_jefe_montana_1": -11.0, "musica_jefe_montana_2": -11.0, "musica_jefe_montana_3": -11.0,
+	"musica_jefe_cuevas_1": -11.0, "musica_jefe_cuevas_2": -11.0, "musica_jefe_cuevas_3": -11.0,
+	"musica_jefe_nieve_1": -11.0, "musica_jefe_nieve_2": -11.0, "musica_jefe_nieve_3": -11.0,
+	"musica_jefe_pantano_1": -11.0, "musica_jefe_pantano_2": -11.0, "musica_jefe_pantano_3": -11.0,
+	"musica_jefe_mar_1": -11.0, "musica_jefe_mar_2": -11.0, "musica_jefe_mar_3": -11.0,
+	"musica_final": -10.0}
 ## bandidos: especie -> voz (suenan con los mismos estados que los bichos, sin voz de reposo)
 const BANDIDOS := {"bandido": "bandido", "bandido_escudo": "bandido", "bandido_lanza": "bandido",
 	"bandido_arquero": "bandido", "jefa": "jefa"}
@@ -188,7 +211,8 @@ const SIN_TONO := ["campana_alarma", "campana_fin", "orden_reunir", "orden_mante
 	"expedicion_llega", "hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
 	"gallo_amanecer", "aviso_atardecer", "dormir", "campana_hora", "cuerno_rastrojeros", "cuerno_rio", "cuerno_grises",
 	"silbido_rastrojeros", "silbido_rio", "silbido_grises", "alianza_sellada", "paz_vuelve", "vasallo_jura",
-	"faccion_tregua", "faccion_regalo", "guerra_tambores", "fiesta_palmas", "gas_alarma", "piratas_cuerno", "piratas_huyen"]
+	"faccion_tregua", "faccion_regalo", "guerra_tambores", "fiesta_palmas", "gas_alarma", "piratas_cuerno", "piratas_huyen",
+	"logro", "pieza_faro", "faro_primera_piedra", "faro_cimientos", "faro_fuste", "faro_reinos", "faro_encendido"]
 ## Gente del pueblo (grupo "npc")
 const GENTE_PAUSA := 4.0       # s entre dos murmullos, sean de quien sean
 const GENTE_PERSONA := 10.0    # s antes de que repita la misma persona
@@ -206,6 +230,8 @@ const CAMPANADAS := [9, 12, 15, 18, 21]   # horas que toca la campana del pueblo
 const RAYO_TELA := 20.0        # tela perdida de golpe a partir de la que es un rayo
 const FLECHA_TELA := 5.5       # hasta aquí, con piratas encima, es una flecha
 const GAS_AVISO := 0.2         # parte del depósito por debajo de la que suena la alarma
+const FARO_SONIDO := {1: "faro_cimientos", 2: "faro_fuste", 3: "faro_reinos"}   # fase terminada (la 4 es el encendido)
+const FARO_ASIENTA := 2.0      # s al entrar en los que la obra ya hecha se apunta sin sonar
 
 var mudo := false                 # sin salida de audio (pruebas sin cabeza); la lógica sigue igual
 var noche_forzada := false
@@ -288,6 +314,11 @@ var _fiesta_n := 0
 var _en_fiesta := false
 var vuelo := ""                    # el jugador local en el aire: "vuelo", "tormenta_aire" o ""
 var _naves: Dictionary = {}        # id de nave -> estado observado (con sus esperas)
+var combate_jefe := ""             # "<id>_<fase>" del jefe con el que lucha el oyente, o ""
+var final_faro := false            # dura la fiesta del encendido
+var _jefes: Dictionary = {}        # id de jefe -> [estado, fase] observados
+var _faro: Array = []              # [fundado, fase, entregado] observados
+var _faro_desde := -1.0
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -347,7 +378,7 @@ func stream(id: String, variante: int = 0) -> AudioStream:
 		if ruta.ends_with(".ogg"):
 			var o := AudioStreamOggVorbis.load_from_file(abs_ruta)
 			if o != null:
-				o.loop = not MUSICA.has(id)
+				o.loop = not MUSICA.has(id) or id.begins_with("musica_jefe_")
 			s = o
 		else:
 			s = AudioStreamWAV.load_from_file(abs_ruta)
@@ -588,6 +619,8 @@ func frame(main: Node, delta: float) -> void:
 	_observar_asalto(world)
 	_observar_mundo_vivo(world, delta)
 	_observar_aire(world, lp, delta)
+	_observar_jefes(world)
+	_observar_faro(world)
 	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
@@ -1045,6 +1078,66 @@ func _observar_mundo_vivo(world: Node, delta: float) -> void:
 			_fiesta_n += 1
 			play("fiesta_vitores" if _fiesta_n % 2 == 0 else "fiesta_palmas", plaza)
 
+# ------------------------------------------------------------------ las grandes metas
+## Jefes: voz al despertar y al avisar, su golpe, el cambio de fase y la caída. Todo sale de world.bosses.live
+## (replicado), así que suena igual en anfitrión y cliente.
+func _observar_jefes(world: Node) -> void:
+	var jefes: Variant = world.get("bosses")
+	combate_jefe = ""
+	if jefes == null:
+		return
+	var vistos: Dictionary = {}
+	for id in jefes.live:
+		var b: Node = jefes.live[id]
+		var estado := String(b.state)
+		var fase := int(b.phase)
+		var pos: Vector2 = b.pos
+		var lucha: bool = estado in b.FIGHTING
+		var o: Array = _jefes.get(id, [])
+		var voz: String = "jefe_" + id + "_"
+		if o.is_empty():          # recién visto: solo saluda si ya está peleando
+			if lucha:
+				play(voz + "voz", pos)
+		elif lucha and fase > int(o[1]):
+			play(voz + "fase", pos)
+		elif estado != o[0]:
+			if estado == "golpe":
+				play(voz + String(b.attack), pos)
+			elif estado == "aviso" or (lucha and o[0] == "reposo"):
+				play(voz + "voz", pos)
+				if estado == "aviso" and pos.distance_to(oyente) <= AMENAZA_M:
+					_aviso_hasta = reloj + 1.5
+			elif estado in ["calma", "muerto"] and not o[0] in ["calma", "muerto"]:
+				play(voz + "caida", pos)
+		vistos[id] = [estado, fase]
+		# la música es de quien está en la arena (como la barra de vida)
+		if lucha and pos.distance_to(oyente) <= jefes.cfg("arena_m") + 4.0:
+			combate_jefe = "%s_%d" % [id, fase]
+	_jefes = vistos
+
+## El Gran Faro: primera piedra, entregas y fases terminadas (world.project.state, replicado).
+func _observar_faro(world: Node) -> void:
+	var p: Variant = world.get("project")
+	final_faro = false
+	if p == null:
+		return
+	final_faro = float(p._party_t) > 0.0
+	var entregado := 0
+	for item in p.state.get("given", {}):
+		entregado += int(p.state["given"][item])
+	var ahora := [p.founded(), p.phase(), entregado]
+	if _faro_desde < 0.0:
+		_faro_desde = reloj
+	if reloj - _faro_desde >= FARO_ASIENTA and not _faro.is_empty():
+		if ahora[0] and not _faro[0]:
+			play("faro_primera_piedra")
+		elif ahora[1] > _faro[1]:
+			if FARO_SONIDO.has(ahora[1]):
+				play(FARO_SONIDO[ahora[1]])
+		elif ahora[2] > _faro[2]:
+			play("faro_entrega", p.center())
+	_faro = ahora
+
 # ------------------------------------------------------------------ el cielo
 ## Globos y dirigibles: todo se deduce de world.air.list (replicado), así que suena igual en anfitrión y cliente.
 func _observar_aire(world: Node, lp: Node, delta: float) -> void:
@@ -1370,6 +1463,11 @@ func _vagon(tile: Vector2i, stock: int) -> void:
 func _olvidar() -> void:
 	_naves.clear()
 	vuelo = ""
+	_jefes.clear()
+	_faro.clear()
+	_faro_desde = -1.0
+	combate_jefe = ""
+	final_faro = false
 	campo = ""
 	_en_fiesta = false
 	_enemigos.clear()
@@ -1773,10 +1871,14 @@ func _capa(capa: String, id: String, vol: float) -> void:
 func ambiente_actual(capa: String = "base") -> String:
 	return _capas[capa]["id"]
 
-## Qué toca sonar: combate > noche con amenaza > noche > día (dos piezas que se turnan).
+## Qué toca sonar: jefe > final > asalto > combate > noche con amenaza > noche > día (dos piezas que se turnan).
 func _clase_pedida(activa: bool) -> String:
 	if not activa:
 		return ""
+	if combate_jefe != "":
+		return "jefe_" + combate_jefe
+	if final_faro:
+		return "final"
 	if fase_asalto == "llegada":
 		return "asalto_aviso"
 	if fase_asalto == "combate":
@@ -1805,7 +1907,11 @@ func _clase_pedida(activa: bool) -> String:
 	return "noche" if noche else "dia"
 
 static func _clase(id: String) -> String:
+	if id.begins_with("musica_jefe_"):
+		return id.trim_prefix("musica_")
 	match id:
+		"musica_final":
+			return "final"
 		"musica_asalto_aviso":
 			return "asalto_aviso"
 		"musica_asalto_combate":
@@ -1841,15 +1947,16 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	if musica_id != "":
 		var fuera := clase != _clase(musica_id)
 		# el combate entra y corta deprisa; lo demás, con calma
-		var fundido := 1.0 if clase == "combate" or clase.begins_with("asalto") else 4.0
+		var urge := clase == "combate" or clase == "final" or clase.begins_with("asalto") or clase.begins_with("jefe_")
+		var fundido := 1.0 if urge else (2.0 if musica_id.begins_with("musica_jefe_") else 4.0)
 		_musica_vol = move_toward(_musica_vol, 0.0 if fuera else 1.0, delta / fundido)
 		_musica.volume_db = float(MUSICA[musica_id]) + linear_to_db(maxf(_musica_vol, 0.001))
-		var fin := reloj >= _musica_fin
+		var fin := reloj >= _musica_fin and not musica_id.begins_with("musica_jefe_")   # la del jefe va en bucle
 		if fin or (fuera and _musica_vol <= 0.0):
 			_musica.stop()
 			musica_id = ""
 			_musica_espera = randf_range(45.0, 110.0) if fin else 10.0
-			if clase == "combate" or clase.begins_with("asalto") or (clase == "tensa" and fuera):
+			if urge or (clase == "tensa" and fuera):
 				_musica_espera = 0.0      # la tensión no espera
 			elif clase == "tensa":
 				_musica_espera = randf_range(8.0, 20.0)
@@ -1863,9 +1970,14 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	elif (clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta", "vuelo", "tormenta_aire"] or clase.begins_with("tema_")) and clase != _clase_antes:
 		_musica_espera = minf(_musica_espera, 4.0)      # el sitio nuevo se presenta pronto
 	_clase_antes = clase
-	if clase == "combate" or clase.begins_with("asalto"):
+	if clase == "combate" or clase == "final" or clase.begins_with("asalto") or clase.begins_with("jefe_"):
 		_musica_espera = 0.0
 	if _musica_espera <= 0.0:
+		if clase == "final" or clase.begins_with("jefe_"):
+			empezar_musica("musica_" + clase)
+			_musica_vol = 0.5
+			_turno += 1
+			return
 		match clase:
 			"asalto_aviso", "asalto_combate", "asalto_fin":
 				empezar_musica("musica_" + clase)

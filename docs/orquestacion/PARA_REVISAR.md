@@ -63,3 +63,9 @@
 - Aspecto de globos, dirigibles y piratas sin aprobar; sonidos sin escuchar.
 - «Reinos» con varios dirigibles: se usaron los tres grupos de la etapa 7.
 - La opción «mostrar coordenadas» (D25) no existe.
+
+## Etapa 9
+- Aspecto de los seis jefes; pantano y mar son originales sin aprobar (capturas no incluidas en el repositorio).
+- Distancia a las guaridas: 66–253 km en mundos nuevos (¿acercarlas o dar pistas?), ~150 m en mundos antiguos.
+- Cantidades del Gran Faro, qué material representa a cada reino y qué cuenta como «apoyo de otros».
+- Trofeos: solo iconos de logro. Sonidos sin escuchar.

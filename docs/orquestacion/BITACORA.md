@@ -133,3 +133,16 @@
 9. Sin probar en juego: corte del viaje por un dirigible enemigo, botín de la expedición aérea y mando físico.
 10. Nadie ha volado, mirado en movimiento ni escuchado nada de esto.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 9 · jefes (~328 mil) y Gran Faro con logros (~284 mil), Sonnet, unidos; guardado versión 12; 59 de 60 pruebas en verde en la tanda y `test_mapa` ajustada (las guaridas se marcan solas) y repetida aparte 2 veces · falta audio
+- 2026-12-31 · ORCHESTRATOR_32, etapa 9 cerrada · audio (Sonnet, ~220 mil): 46 efectos, temas de jefe y final · 61 pruebas en verde · subagentes de la etapa: 3, ~0,83 millones; total etapas 1–9 ~14,3 millones
+
+### Resumen de la etapa 9
+1. Seis jefes con tres fases y avisos; el del bosque se calma replantando.
+2. Cada uno suelta su pieza del faro, una sola vez por mundo.
+3. El Gran Faro por cuatro fases sobre la torre de piedra, con créditos y mástil; el mundo sigue.
+4. 42 logros por jugador, en la pausa. Guardado versión 12.
+5. 46 sonidos, seis temas de jefe y uno de final; nadie los ha escuchado.
+6. Los jefes de pantano («El Viejo Fangal») y mar («La Farolera del abismo») son diseños nuevos sin aprobar.
+7. Flojo: en mundos nuevos las guaridas quedan a 66–253 km del inicio; la marca en el mapa sale a 4 km.
+8. Flojo: en mundos antiguos un jefe puede quedar a ~150 m del inicio.
+9. Faltan los trofeos como objetos (hoy solo iconos); cantidades sin equilibrar jugando.
+10. Nadie ha peleado un jefe jugando, ni visto las pantallas del faro y los logros.

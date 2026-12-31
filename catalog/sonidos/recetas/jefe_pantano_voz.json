@@ -1,0 +1,252 @@
+{
+ "id": "jefe_pantano_voz",
+ "categoria": "jefes",
+ "descripcion": "El Viejo Fangal: su voz",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      74.0
+     ],
+     [
+      0.126,
+      112.0
+     ],
+     [
+      0.42,
+      66.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.42,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.294,
+      0.8
+     ],
+     [
+      0.42,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 520,
+     "q": 2.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.85
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      74.0
+     ],
+     [
+      0.126,
+      112.0
+     ],
+     [
+      0.42,
+      66.0
+     ]
+    ]
+   },
+   "t": 0.55,
+   "dur": 0.42,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.05,
+      1
+     ],
+     [
+      0.294,
+      0.8
+     ],
+     [
+      0.42,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 520,
+     "q": 2.2
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 27,
+     "prof": 0.85
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      120.0
+     ],
+     [
+      0.13,
+      276.0
+     ]
+    ]
+   },
+   "t": 0.3,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9.0,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      96.0
+     ],
+     [
+      0.13,
+      220.79999999999998
+     ]
+    ]
+   },
+   "t": 0.95,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -7.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 1.1,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.22,
+      1
+     ],
+     [
+      0.66,
+      0.8
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3400,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

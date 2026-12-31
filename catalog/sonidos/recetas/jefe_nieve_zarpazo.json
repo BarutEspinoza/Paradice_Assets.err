@@ -1,0 +1,134 @@
+{
+ "id": "jefe_nieve_zarpazo",
+ "categoria": "jefes",
+ "descripcion": "Gran alfa blanco: zarpazo: aire rasgado y nieve",
+ "duracion": 1.5,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.14,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -2,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 900,
+      "a": 4200,
+      "t": 0.2
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.07,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.11,
+      1
+     ],
+     [
+      0.14,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 800,
+      "a": 3800,
+      "t": 0.2
+     },
+     "q": 3.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    160
+   ],
+   "t": 0.2,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 6,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 200,
+   "freq_grano": [
+    2200,
+    6500
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -8,
+   "t": 0.22,
+   "dur": 0.45
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

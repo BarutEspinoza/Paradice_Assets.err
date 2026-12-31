@@ -1,0 +1,606 @@
+{
+ "id": "jefe_cuevas_fase",
+ "categoria": "jefes",
+ "descripcion": "Araña madre: cambia de fase (se crece, ruge y suena el metal)",
+ "duracion": 3.4,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -4,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.81,
+      1
+     ],
+     [
+      0.828,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 200,
+      "a": 2400,
+      "t": 0.85
+     },
+     "q": 1.4
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.75,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.495,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 4264.0,
+      "a": 2378.0,
+      "t": 0.8
+     },
+     "q": 2.5
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      508.4
+     ],
+     [
+      0.24,
+      803.5999999999999
+     ],
+     [
+      0.8,
+      352.59999999999997
+     ]
+    ]
+   },
+   "t": 0.75,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.48,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1900,
+     "q": 2.0
+    }
+   ],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 0.75,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 0.817,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 0.884,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -8.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 0.915,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -9.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 0.982,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 1.049,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 1.08,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -8.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 1.147,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -9.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 1.214,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 1.245,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    738.0,
+    1066.0
+   ],
+   "t": 1.312,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -8.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.95,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.495,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 6552.0,
+      "a": 3654.0,
+      "t": 0.8
+     },
+     "q": 2.5
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      781.2
+     ],
+     [
+      0.24,
+      1234.8
+     ],
+     [
+      0.8,
+      541.8
+     ]
+    ]
+   },
+   "t": 0.95,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.48,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -19.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1900,
+     "q": 2.0
+    }
+   ],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 0.95,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -12.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.017,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -13.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.084,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -14.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.115,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -15.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.182,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -12.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.249,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -13.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.28,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -14.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.347,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -15.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.414,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -12.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.445,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -13.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    1134.0,
+    1638.0
+   ],
+   "t": 1.512,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -14.0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.8,
+   "dur": 1.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.06,
+      1
+     ],
+     [
+      0.3,
+      0.8
+     ],
+     [
+      1.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "piedra",
+   "freq": [
+    48,
+    62
+   ],
+   "t": 0.8,
+   "dur": 0.8,
+   "decaimiento": 0.8,
+   "golpe_ms": 9,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 147,
+   "t": 0.8,
+   "dur": 1.6,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -7
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 208,
+   "t": 0.8,
+   "dur": 1.4,
+   "decaimiento": 1.0,
+   "golpe_ms": 4,
+   "ganancia_db": -11
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 8000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.8,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

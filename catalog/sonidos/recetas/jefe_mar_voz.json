@@ -1,0 +1,247 @@
+{
+ "id": "jefe_mar_voz",
+ "categoria": "jefes",
+ "descripcion": "La Farolera del abismo: su voz",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      105.0
+     ],
+     [
+      0.57,
+      190.0
+     ],
+     [
+      1.235,
+      84.0
+     ],
+     [
+      1.9,
+      66.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 1.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.475,
+      1
+     ],
+     [
+      1.235,
+      0.8
+     ],
+     [
+      1.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ],
+   "vibrato": {
+    "hz": 3.2,
+    "semitonos": 0.7
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      320.0
+     ],
+     [
+      0.64,
+      470.0
+     ],
+     [
+      1.6,
+      210.0
+     ]
+    ]
+   },
+   "t": 0.1,
+   "dur": 1.6,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.48,
+      1
+     ],
+     [
+      0.88,
+      0.8
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.0,
+   "fx": [],
+   "vibrato": {
+    "hz": 5.5,
+    "semitonos": 0.5
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.0,
+   "dur": 1.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.54,
+      1
+     ],
+     [
+      0.99,
+      0.8
+     ],
+     [
+      1.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 340,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      210.0
+     ],
+     [
+      0.13,
+      482.99999999999994
+     ]
+    ]
+   },
+   "t": 0.5,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14.0,
+   "fx": []
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      160.0
+     ],
+     [
+      0.13,
+      368.0
+     ]
+    ]
+   },
+   "t": 1.2,
+   "dur": 0.13,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.085,
+      0.8
+     ],
+     [
+      0.13,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12.0,
+   "fx": []
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.75,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "id": "jefe_cuevas_voz",
+ "categoria": "jefes",
+ "descripcion": "Araña madre: su voz",
+ "duracion": 2.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.09,
+      1
+     ],
+     [
+      0.495,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": {
+      "de": 5200.0,
+      "a": 2900.0,
+      "t": 0.8
+     },
+     "q": 2.5
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      620.0
+     ],
+     [
+      0.24,
+      980.0
+     ],
+     [
+      0.8,
+      430.0
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.8,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      1
+     ],
+     [
+      0.48,
+      0.8
+     ],
+     [
+      0.8,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -13.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1900,
+     "q": 2.0
+    }
+   ],
+   "vibrato": {
+    "hz": 31,
+    "semitonos": 1.5
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.0,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.067,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.134,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -8.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.165,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -9.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.232,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.299,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.33,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -8.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.397,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -9.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.464,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.495,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -7.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    900.0,
+    1300.0
+   ],
+   "t": 0.562,
+   "dur": 0.05,
+   "decaimiento": 0.06,
+   "golpe_ms": 1,
+   "ganancia_db": -8.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 8000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.8,
+   "mezcla": 0.16,
+   "amortiguacion": 0.55
+  }
+ ]
+}
