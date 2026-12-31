@@ -246,6 +246,7 @@ func warn() -> void:
 		scout = e
 		_scout_t = 0.0
 		_scout_fled = false
+	world.alarm.suena("aviso_asalto")
 	_say("Humo en el %s y huellas cerca: alguien vigila la finca. Mañana habrá asalto." % _compass(at, Vector2(camp)))
 
 static func _compass(from: Vector2, to: Vector2) -> String:
@@ -281,6 +282,7 @@ func _scout_step(passed: float) -> void:
 			var away := me + (Vector2(camp) - me).limit_length(30.0)
 			world.squads.order(scout.squad, "replegar", away)
 			world.squads.list[scout.squad]["broken"] = true     # corre sin turnos
+		world.alarm.suena("explorador_huye", me)
 		_say("Has espantado al explorador: vendrán menos.")
 	elif _scout_t > float(cfg("explorador_h")) * Clock.DAY_S / 24.0:
 		_remove_scout()
@@ -358,6 +360,7 @@ func _tidy_camp() -> void:
 			if not b.is_empty():
 				_unplace(chest)
 			chest = null
+			world.alarm.suena("botin_recuperado")
 			_say("Has recuperado todo lo del campamento.")
 	if smoke != null and not warned and chest == null:
 		_put_out()
@@ -568,6 +571,7 @@ func _leave(r: Dictionary) -> void:
 
 func _finish() -> void:
 	var stolen := _count(loot)
+	world.alarm.suena("derrota" if stolen > 0 else "celebracion")
 	if stolen > 0:
 		_stash()
 		_say("Se han llevado %d cosas a su campamento, al %s. Puedes ir a recuperarlas." % [stolen, _compass(home() if home() != null else entry, Vector2(camp))])
@@ -675,4 +679,5 @@ func _steal(r: Dictionary, t: Vector2i) -> int:
 			b["s"][i] = null
 	_taken[t] = int(_taken[t]) - got
 	NpcStore._publicar(world, t, b)
+	world.alarm.suena("saqueo", Vector2(t.x + 0.5, t.y + 0.5))
 	return got

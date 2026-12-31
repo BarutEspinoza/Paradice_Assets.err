@@ -1,0 +1,207 @@
+{
+ "id": "bandido_aviso",
+ "categoria": "asalto",
+ "descripcion": "Bandido: toma aire antes de golpear",
+ "duracion": 0.45,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -12,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      90.0
+     ],
+     [
+      0.3,
+      125.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.195,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 284,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      90.0
+     ],
+     [
+      0.3,
+      125.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.195,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 645,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      90.0
+     ],
+     [
+      0.3,
+      125.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.024,
+      1
+     ],
+     [
+      0.195,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2236,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.03,
+      1
+     ],
+     [
+      0.18,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 645,
+     "q": 1.2
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2600,
+   "q": 0.707
+  }
+ ]
+}

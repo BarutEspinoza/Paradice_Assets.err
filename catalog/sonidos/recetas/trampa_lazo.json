@@ -1,0 +1,133 @@
+{
+ "id": "trampa_lazo",
+ "categoria": "asalto",
+ "descripcion": "El lazo salta: cuerda que silba y aprieta",
+ "duracion": 0.8,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -9,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    260,
+    310
+   ],
+   "t": 0,
+   "dur": 0.1,
+   "decaimiento": 0.15,
+   "golpe_ms": 2,
+   "ganancia_db": -8
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.02,
+   "dur": 0.25,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      1
+     ],
+     [
+      0.175,
+      0.8
+     ],
+     [
+      0.25,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 2.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "tri",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      160
+     ],
+     [
+      0.07,
+      240
+     ],
+     [
+      0.35,
+      150
+     ]
+    ]
+   },
+   "t": 0.24,
+   "dur": 0.35,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.017,
+      1
+     ],
+     [
+      0.175,
+      0.8
+     ],
+     [
+      0.35,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [],
+   "vibrato": {
+    "hz": 22,
+    "semitonos": 0.8
+   }
+  },
+  {
+   "tipo": "granos",
+   "densidad": 90,
+   "freq_grano": [
+    500,
+    1300
+   ],
+   "dur_grano_ms": [
+    4,
+    10
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -10,
+   "t": 0.24,
+   "dur": 0.3
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  }
+ ]
+}

@@ -1,0 +1,633 @@
+{
+ "id": "explorador_huye",
+ "categoria": "asalto",
+ "descripcion": "El explorador se asusta: chillido y pies que corren",
+ "duracion": 1.3,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      210.0
+     ],
+     [
+      0.28,
+      315.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.28,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.182,
+      0.8
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 480,
+     "q": 3.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      210.0
+     ],
+     [
+      0.28,
+      315.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.28,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.182,
+      0.8
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1750,
+     "q": 4.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      210.0
+     ],
+     [
+      0.28,
+      315.0
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.28,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.022,
+      1
+     ],
+     [
+      0.182,
+      0.8
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2600,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 6.5,
+    "semitonos": 0.45
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.28,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.028,
+      1
+     ],
+     [
+      0.168,
+      0.8
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1750,
+     "q": 1.2
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.32,
+   "dur": 0.08,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.008,
+      1
+     ],
+     [
+      0.024,
+      0.8
+     ],
+     [
+      0.08,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.32,
+   "dur": 0.05,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.02,
+      0.8
+     ],
+     [
+      0.05,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -16,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.46,
+   "dur": 0.08,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.008,
+      1
+     ],
+     [
+      0.024,
+      0.8
+     ],
+     [
+      0.08,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.46,
+   "dur": 0.05,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.02,
+      0.8
+     ],
+     [
+      0.05,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -18,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.6,
+   "dur": 0.08,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.008,
+      1
+     ],
+     [
+      0.024,
+      0.8
+     ],
+     [
+      0.08,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -8,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.6,
+   "dur": 0.05,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.02,
+      0.8
+     ],
+     [
+      0.05,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -20,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.74,
+   "dur": 0.08,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.008,
+      1
+     ],
+     [
+      0.024,
+      0.8
+     ],
+     [
+      0.08,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.74,
+   "dur": 0.05,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.02,
+      0.8
+     ],
+     [
+      0.05,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -22,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.88,
+   "dur": 0.08,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.008,
+      1
+     ],
+     [
+      0.024,
+      0.8
+     ],
+     [
+      0.08,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.88,
+   "dur": 0.05,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.02,
+      0.8
+     ],
+     [
+      0.05,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 1.02,
+   "dur": 0.08,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.008,
+      1
+     ],
+     [
+      0.024,
+      0.8
+     ],
+     [
+      0.08,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -14,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 1.02,
+   "dur": 0.05,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.01,
+      1
+     ],
+     [
+      0.02,
+      0.8
+     ],
+     [
+      0.05,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -26,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2200,
+     "q": 1.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.1,
+   "amortiguacion": 0.55
+  }
+ ]
+}

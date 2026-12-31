@@ -42,3 +42,10 @@
 - Precios, sueldos y ritmos sin equilibrar jugando.
 - Los vecinos se quedan parados en horas de trabajo; no hay niños, ancianos ni animación de dormir, sentarse o charlar.
 - Sin encargos de escolta ni rescate, ni ferias o caravanas en la gaceta.
+
+## Etapa 6
+- Frecuencia y tamaño de los asaltos sin equilibrar jugando (primero el día 8, luego cada 5 a 8).
+- Sonidos y música de asalto sin escuchar. Una alarma por bandidos sueltos también pone música de asalto.
+- Desmontar a mano una pieza dañada suena a rotura.
+- Ballesta (según D1) y ariete: no están.
+- El vigía solo avisa despierto: para la noche hay que ponerle turno de noche y nada lo recuerda.

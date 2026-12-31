@@ -1,0 +1,104 @@
+{
+ "id": "estacas_pincha",
+ "categoria": "asalto",
+ "descripcion": "Foso y estacas: pisotón, madera afilada y tierra",
+ "duracion": 0.7,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.2,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.02,
+      1
+     ],
+     [
+      0.08,
+      0.8
+     ],
+     [
+      0.2,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 800,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    330,
+    420
+   ],
+   "t": 0.04,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 2,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    280,
+    360
+   ],
+   "t": 0.12,
+   "dur": 0.12,
+   "decaimiento": 0.15,
+   "golpe_ms": 2,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "granos",
+   "densidad": 50,
+   "freq_grano": [
+    600,
+    2200
+   ],
+   "dur_grano_ms": [
+    4,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -12,
+   "t": 0.08,
+   "dur": 0.4
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.07,
+   "amortiguacion": 0.55
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "id": "golpe_fuerte",
+ "categoria": "asalto",
+ "descripcion": "Golpe de la jefa: tremendo, la madera cruje entera",
+ "duracion": 1.0,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -4,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 0,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    60,
+    74
+   ],
+   "t": 0,
+   "dur": 0.6,
+   "decaimiento": 0.6,
+   "golpe_ms": 9,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    105,
+    125
+   ],
+   "t": 0.01,
+   "dur": 0.4,
+   "decaimiento": 0.5,
+   "golpe_ms": 4,
+   "ganancia_db": -4
+  },
+  {
+   "tipo": "granos",
+   "densidad": 110,
+   "freq_grano": [
+    700,
+    3200
+   ],
+   "dur_grano_ms": [
+    3,
+    12
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -9,
+   "t": 0.03,
+   "dur": 0.45
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.15,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.007,
+      1
+     ],
+     [
+      0.03,
+      0.8
+     ],
+     [
+      0.15,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 900,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.15,
+   "amortiguacion": 0.55
+  }
+ ]
+}

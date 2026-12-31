@@ -105,6 +105,7 @@ func damage(tile_key: Variant, amount: float, attacker: Variant = null) -> bool:
 				world._bc_blk(up, {})
 	else:
 		world.building.remove_piece(k, b)
+	world.squads.spots.forget_paths()
 	broken.emit(k, piece, attacker)
 	return true
 

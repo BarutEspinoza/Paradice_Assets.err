@@ -1,0 +1,295 @@
+{
+ "id": "campana_alarma",
+ "categoria": "asalto",
+ "descripcion": "Campana de alarma a rebato",
+ "duracion": 3.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 0.002,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 0.002,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 0.002,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 0.291,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 0.291,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 0.291,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 0.614,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 0.614,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 0.614,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 0.913,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 0.913,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 0.913,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 1.199,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 1.199,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 1.199,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 1.505,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 1.505,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 1.505,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 1.791,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 1.791,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 1.791,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 2.092,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": -3
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 2.092,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 2.092,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 587,
+   "t": 2.394,
+   "dur": 1.1,
+   "decaimiento": 0.9,
+   "golpe_ms": 2,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "campana",
+   "freq": 440,
+   "t": 2.394,
+   "dur": 1.0,
+   "decaimiento": 0.8,
+   "golpe_ms": 3,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": 1760,
+   "t": 2.394,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -20
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.2,
+   "amortiguacion": 0.55
+  }
+ ]
+}

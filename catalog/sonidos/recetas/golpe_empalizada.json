@@ -1,0 +1,91 @@
+{
+ "id": "golpe_empalizada",
+ "categoria": "asalto",
+ "descripcion": "Golpe en troncos: seco y con astillas",
+ "duracion": 0.55,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    110,
+    140
+   ],
+   "t": 0,
+   "dur": 0.3,
+   "decaimiento": 0.3,
+   "golpe_ms": 5,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.07,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.014,
+      0.8
+     ],
+     [
+      0.07,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -4,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1600,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "granos",
+   "densidad": 70,
+   "freq_grano": [
+    1800,
+    4200
+   ],
+   "dur_grano_ms": [
+    2,
+    7
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -13,
+   "t": 0.02,
+   "dur": 0.18
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.2,
+   "mezcla": 0.07,
+   "amortiguacion": 0.55
+  }
+ ]
+}

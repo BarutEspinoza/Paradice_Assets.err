@@ -1,0 +1,161 @@
+{
+ "id": "derrota",
+ "categoria": "asalto",
+ "descripcion": "Golpe perdido: campanillas y cuerda que bajan",
+ "duracion": 2.6,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "cuerda",
+   "freq": 329.63,
+   "t": 0.0,
+   "dur": 1.6,
+   "decaimiento": 1.7600000000000002,
+   "brillo": 0.3,
+   "ganancia_db": -6,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.96,
+      0.7
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 261.63,
+   "t": 0.35,
+   "dur": 1.6,
+   "decaimiento": 1.7600000000000002,
+   "brillo": 0.3,
+   "ganancia_db": -7,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.96,
+      0.7
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 220.0,
+   "t": 0.7,
+   "dur": 1.6,
+   "decaimiento": 1.7600000000000002,
+   "brillo": 0.3,
+   "ganancia_db": -8,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.96,
+      0.7
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 164.81,
+   "t": 1.05,
+   "dur": 1.6,
+   "decaimiento": 1.7600000000000002,
+   "brillo": 0.3,
+   "ganancia_db": -9,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.96,
+      0.7
+     ],
+     [
+      1.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "de": 110,
+    "a": 48,
+    "t": 0.12
+   },
+   "t": 1.05,
+   "dur": 0.4,
+   "env": {
+    "a": 0.006,
+    "caida": 0.38
+   },
+   "ganancia_db": -8
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.6,
+   "mezcla": 0.22,
+   "amortiguacion": 0.55
+  }
+ ]
+}

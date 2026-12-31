@@ -13,6 +13,17 @@
    ]
   },
   {
+   "id": "alistar",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "alistar_01.wav"
+   ],
+   "segundos": [
+    1.1
+   ]
+  },
+  {
    "id": "ambiente_bosque_dia",
    "categoria": "ambiente",
    "loop": true,
@@ -275,6 +286,21 @@
    ]
   },
   {
+   "id": "armar_equipo",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "armar_equipo_01.wav",
+    "armar_equipo_02.wav",
+    "armar_equipo_03.wav"
+   ],
+   "segundos": [
+    0.9693197278911565,
+    0.9757369614512472,
+    0.9919727891156462
+   ]
+  },
+  {
    "id": "aserradero_loop",
    "categoria": "estaciones",
    "loop": true,
@@ -320,6 +346,17 @@
    ]
   },
   {
+   "id": "aviso_asalto",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "aviso_asalto_01.wav"
+   ],
+   "segundos": [
+    2.7999773242630384
+   ]
+  },
+  {
    "id": "aviso_atardecer",
    "categoria": "avisos",
    "loop": false,
@@ -342,6 +379,92 @@
    ]
   },
   {
+   "id": "bandido_alerta",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "bandido_alerta_01.wav",
+    "bandido_alerta_02.wav",
+    "bandido_alerta_03.wav"
+   ],
+   "segundos": [
+    0.6999773242630386,
+    0.6999773242630386,
+    0.6999773242630386
+   ]
+  },
+  {
+   "id": "bandido_ataque",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "bandido_ataque_01.wav",
+    "bandido_ataque_02.wav",
+    "bandido_ataque_03.wav"
+   ],
+   "segundos": [
+    0.23879818594104307,
+    0.2392063492063492,
+    0.23936507936507936
+   ]
+  },
+  {
+   "id": "bandido_aviso",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "bandido_aviso_01.wav",
+    "bandido_aviso_02.wav",
+    "bandido_aviso_03.wav"
+   ],
+   "segundos": [
+    0.31047619047619046,
+    0.31,
+    0.3112925170068027
+   ]
+  },
+  {
+   "id": "bandido_herido",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "bandido_herido_01.wav",
+    "bandido_herido_02.wav",
+    "bandido_herido_03.wav"
+   ],
+   "segundos": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  {
+   "id": "bandido_muerte",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "bandido_muerte_01.wav",
+    "bandido_muerte_02.wav"
+   ],
+   "segundos": [
+    1.0126984126984127,
+    1.018390022675737
+   ]
+  },
+  {
+   "id": "bandido_rendido",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "bandido_rendido_01.wav",
+    "bandido_rendido_02.wav"
+   ],
+   "segundos": [
+    0.9513151927437642,
+    0.9651927437641723
+   ]
+  },
+  {
    "id": "beber",
    "categoria": "vida",
    "loop": false,
@@ -356,6 +479,17 @@
     0.8289342403628118,
     0.7992517006802721,
     0.8165986394557823
+   ]
+  },
+  {
+   "id": "botin_recuperado",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "botin_recuperado_01.wav"
+   ],
+   "segundos": [
+    1.476031746031746
    ]
   },
   {
@@ -509,6 +643,28 @@
    ]
   },
   {
+   "id": "campana_alarma",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "campana_alarma_01.wav"
+   ],
+   "segundos": [
+    3.6
+   ]
+  },
+  {
+   "id": "campana_fin",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "campana_fin_01.wav"
+   ],
+   "segundos": [
+    3.4946031746031747
+   ]
+  },
+  {
    "id": "campana_hora",
    "categoria": "pueblo",
    "loop": false,
@@ -584,6 +740,17 @@
     1.5151473922902494,
     1.5242403628117913,
     1.5164399092970522
+   ]
+  },
+  {
+   "id": "celebracion",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "celebracion_01.wav"
+   ],
+   "segundos": [
+    2.461156462585034
    ]
   },
   {
@@ -800,6 +967,39 @@
    ]
   },
   {
+   "id": "cuerno_asalto",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "cuerno_asalto_01.wav"
+   ],
+   "segundos": [
+    2.7999773242630384
+   ]
+  },
+  {
+   "id": "cuerno_retirada",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "cuerno_retirada_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
+   "id": "derrota",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "derrota_01.wav"
+   ],
+   "segundos": [
+    2.308480725623583
+   ]
+  },
+  {
    "id": "dormir",
    "categoria": "vida",
    "loop": false,
@@ -808,6 +1008,21 @@
    ],
    "segundos": [
     3.6
+   ]
+  },
+  {
+   "id": "empalizada_rompe",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "empalizada_rompe_01.wav",
+    "empalizada_rompe_02.wav",
+    "empalizada_rompe_03.wav"
+   ],
+   "segundos": [
+    1.361859410430839,
+    1.3816553287981859,
+    1.3619274376417234
    ]
   },
   {
@@ -900,6 +1115,21 @@
    ]
   },
   {
+   "id": "estacas_pincha",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "estacas_pincha_01.wav",
+    "estacas_pincha_02.wav",
+    "estacas_pincha_03.wav"
+   ],
+   "segundos": [
+    0.5502267573696145,
+    0.5481179138321995,
+    0.580952380952381
+   ]
+  },
+  {
    "id": "excavar",
    "categoria": "exploracion",
    "loop": false,
@@ -912,6 +1142,28 @@
     1.5775963718820862,
     1.5592290249433107,
     1.5653968253968253
+   ]
+  },
+  {
+   "id": "expedicion_llega",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "expedicion_llega_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
+   "id": "explorador_huye",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "explorador_huye_01.wav"
+   ],
+   "segundos": [
+    1.2702267573696144
    ]
   },
   {
@@ -1089,6 +1341,38 @@
    ]
   },
   {
+   "id": "golpe_empalizada",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "golpe_empalizada_01.wav",
+    "golpe_empalizada_02.wav",
+    "golpe_empalizada_03.wav",
+    "golpe_empalizada_04.wav"
+   ],
+   "segundos": [
+    0.2622675736961451,
+    0.28399092970521544,
+    0.2338548752834467,
+    0.2761904761904762
+   ]
+  },
+  {
+   "id": "golpe_fuerte",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "golpe_fuerte_01.wav",
+    "golpe_fuerte_02.wav",
+    "golpe_fuerte_03.wav"
+   ],
+   "segundos": [
+    0.6773242630385488,
+    0.6746712018140589,
+    0.6736281179138321
+   ]
+  },
+  {
    "id": "golpe_madera",
    "categoria": "golpes",
    "loop": false,
@@ -1131,6 +1415,40 @@
    ]
   },
   {
+   "id": "golpe_porton",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "golpe_porton_01.wav",
+    "golpe_porton_02.wav",
+    "golpe_porton_03.wav",
+    "golpe_porton_04.wav"
+   ],
+   "segundos": [
+    0.3472108843537415,
+    0.3287074829931973,
+    0.3436054421768707,
+    0.3277777777777778
+   ]
+  },
+  {
+   "id": "golpe_puerta",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "golpe_puerta_01.wav",
+    "golpe_puerta_02.wav",
+    "golpe_puerta_03.wav",
+    "golpe_puerta_04.wav"
+   ],
+   "segundos": [
+    0.2786394557823129,
+    0.2890022675736961,
+    0.27990929705215417,
+    0.2754421768707483
+   ]
+  },
+  {
    "id": "goteo",
    "categoria": "exploracion",
    "loop": false,
@@ -1158,6 +1476,32 @@
    ],
    "segundos": [
     16.0
+   ]
+  },
+  {
+   "id": "grito_alarma",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "grito_alarma_01.wav",
+    "grito_alarma_02.wav"
+   ],
+   "segundos": [
+    1.1,
+    1.1
+   ]
+  },
+  {
+   "id": "grito_milicia",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "grito_milicia_01.wav",
+    "grito_milicia_02.wav"
+   ],
+   "segundos": [
+    0.9976190476190476,
+    0.9976190476190476
    ]
   },
   {
@@ -1387,6 +1731,19 @@
     0.5112925170068027,
     0.5099546485260771,
     0.5095691609977324
+   ]
+  },
+  {
+   "id": "jefa_grito",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "jefa_grito_01.wav",
+    "jefa_grito_02.wav"
+   ],
+   "segundos": [
+    1.2407256235827664,
+    1.2009297052154195
    ]
   },
   {
@@ -1655,6 +2012,32 @@
    ]
   },
   {
+   "id": "madera_rompe",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "madera_rompe_01.wav",
+    "madera_rompe_02.wav",
+    "madera_rompe_03.wav"
+   ],
+   "segundos": [
+    1.0170975056689342,
+    1.0210657596371882,
+    1.0208390022675737
+   ]
+  },
+  {
+   "id": "marcha_salida",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "marcha_salida_01.wav"
+   ],
+   "segundos": [
+    2.4
+   ]
+  },
+  {
    "id": "mercado_loop",
    "categoria": "ambiente",
    "loop": true,
@@ -1736,6 +2119,39 @@
    "segundos": [
     2.4,
     2.4
+   ]
+  },
+  {
+   "id": "musica_asalto_aviso",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_asalto_aviso_01.ogg"
+   ],
+   "segundos": [
+    35.62698412698413
+   ]
+  },
+  {
+   "id": "musica_asalto_combate",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_asalto_combate_01.ogg"
+   ],
+   "segundos": [
+    42.29467120181406
+   ]
+  },
+  {
+   "id": "musica_asalto_fin",
+   "categoria": "musica",
+   "loop": false,
+   "archivos": [
+    "musica_asalto_fin_01.ogg"
+   ],
+   "segundos": [
+    18.2
    ]
   },
   {
@@ -2006,6 +2422,50 @@
    "segundos": [
     0.8870068027210884,
     0.8867120181405895
+   ]
+  },
+  {
+   "id": "orden_atacar",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "orden_atacar_01.wav"
+   ],
+   "segundos": [
+    0.8
+   ]
+  },
+  {
+   "id": "orden_mantener",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "orden_mantener_01.wav"
+   ],
+   "segundos": [
+    0.85
+   ]
+  },
+  {
+   "id": "orden_replegar",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "orden_replegar_01.wav"
+   ],
+   "segundos": [
+    1.0
+   ]
+  },
+  {
+   "id": "orden_reunir",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "orden_reunir_01.wav"
+   ],
+   "segundos": [
+    0.85
    ]
   },
   {
@@ -2320,6 +2780,36 @@
    ]
   },
   {
+   "id": "perro_grune",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "perro_grune_01.wav",
+    "perro_grune_02.wav",
+    "perro_grune_03.wav"
+   ],
+   "segundos": [
+    0.9098639455782312,
+    0.9099319727891156,
+    0.9097278911564626
+   ]
+  },
+  {
+   "id": "perro_ladra",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "perro_ladra_01.wav",
+    "perro_ladra_02.wav",
+    "perro_ladra_03.wav"
+   ],
+   "segundos": [
+    1.2928344671201815,
+    1.3,
+    1.3
+   ]
+  },
+  {
    "id": "pez_pica",
    "categoria": "exploracion",
    "loop": false,
@@ -2362,6 +2852,60 @@
     0.7523582766439909,
     0.7461904761904762,
     0.7949433106575964
+   ]
+  },
+  {
+   "id": "porton_abrir",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "porton_abrir_01.wav",
+    "porton_abrir_02.wav"
+   ],
+   "segundos": [
+    1.262562358276644,
+    1.2492063492063492
+   ]
+  },
+  {
+   "id": "porton_cerrar",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "porton_cerrar_01.wav",
+    "porton_cerrar_02.wav"
+   ],
+   "segundos": [
+    0.8615873015873016,
+    0.8525850340136054
+   ]
+  },
+  {
+   "id": "porton_rompe",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "porton_rompe_01.wav",
+    "porton_rompe_02.wav",
+    "porton_rompe_03.wav"
+   ],
+   "segundos": [
+    1.5811111111111111,
+    1.6484353741496598,
+    1.5725396825396825
+   ]
+  },
+  {
+   "id": "porton_tranca",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "porton_tranca_01.wav",
+    "porton_tranca_02.wav"
+   ],
+   "segundos": [
+    0.4367800453514739,
+    0.4336281179138322
    ]
   },
   {
@@ -2435,6 +2979,21 @@
    ]
   },
   {
+   "id": "reparar_pieza",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "reparar_pieza_01.wav",
+    "reparar_pieza_02.wav",
+    "reparar_pieza_03.wav"
+   ],
+   "segundos": [
+    0.7916780045351474,
+    0.7909977324263039,
+    0.791156462585034
+   ]
+  },
+  {
    "id": "roca_rompe",
    "categoria": "golpes",
    "loop": false,
@@ -2466,6 +3025,21 @@
     0.20965986394557823,
     0.20938775510204083,
     0.20975056689342403
+   ]
+  },
+  {
+   "id": "saqueo",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "saqueo_01.wav",
+    "saqueo_02.wav",
+    "saqueo_03.wav"
+   ],
+   "segundos": [
+    0.8222448979591837,
+    0.8213151927437642,
+    0.785374149659864
    ]
   },
   {
@@ -2503,6 +3077,32 @@
    "segundos": [
     1.9,
     1.9
+   ]
+  },
+  {
+   "id": "trampa_cepo",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "trampa_cepo_01.wav",
+    "trampa_cepo_02.wav"
+   ],
+   "segundos": [
+    0.38283446712018143,
+    0.38882086167800456
+   ]
+  },
+  {
+   "id": "trampa_lazo",
+   "categoria": "asalto",
+   "loop": false,
+   "archivos": [
+    "trampa_lazo_01.wav",
+    "trampa_lazo_02.wav"
+   ],
+   "segundos": [
+    0.5995918367346939,
+    0.5995918367346939
    ]
   },
   {

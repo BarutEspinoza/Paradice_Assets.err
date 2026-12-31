@@ -1,0 +1,137 @@
+{
+ "id": "porton_cerrar",
+ "categoria": "asalto",
+ "descripcion": "Portón que se cierra con un golpe hondo",
+ "duracion": 1.0,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      250
+     ],
+     [
+      0.4,
+      180
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.4,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.12,
+      1
+     ],
+     [
+      0.28,
+      0.8
+     ],
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -10,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 850,
+     "q": 5.0
+    }
+   ],
+   "vibrato": {
+    "hz": 19,
+    "semitonos": 0.8
+   }
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    78,
+    96
+   ],
+   "t": 0.42,
+   "dur": 0.45,
+   "decaimiento": 0.5,
+   "golpe_ms": 8,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    130,
+    160
+   ],
+   "t": 0.42,
+   "dur": 0.3,
+   "decaimiento": 0.4,
+   "golpe_ms": 4,
+   "ganancia_db": -5
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0.42,
+   "dur": 0.18,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.009,
+      1
+     ],
+     [
+      0.036,
+      0.8
+     ],
+     [
+      0.18,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -6,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 700,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3500,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

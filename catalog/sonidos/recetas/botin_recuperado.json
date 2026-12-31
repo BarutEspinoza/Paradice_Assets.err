@@ -1,0 +1,184 @@
+{
+ "id": "botin_recuperado",
+ "categoria": "asalto",
+ "descripcion": "Lo robado vuelve: monedas y cuerda alegre",
+ "duracion": 1.8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2500,
+    3000
+   ],
+   "t": 0.0,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    3100,
+    3600
+   ],
+   "t": 0.09,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    2800,
+    3300
+   ],
+   "t": 0.17,
+   "dur": 0.2,
+   "decaimiento": 0.2,
+   "golpe_ms": 1,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 392.0,
+   "t": 0.25,
+   "dur": 1.1,
+   "decaimiento": 1.2100000000000002,
+   "brillo": 0.45,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.66,
+      0.7
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 493.88,
+   "t": 0.41,
+   "dur": 1.1,
+   "decaimiento": 1.2100000000000002,
+   "brillo": 0.45,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.66,
+      0.7
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 587.33,
+   "t": 0.57,
+   "dur": 1.1,
+   "decaimiento": 1.2100000000000002,
+   "brillo": 0.45,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.66,
+      0.7
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "tipo": "cuerda",
+   "freq": 783.99,
+   "t": 0.73,
+   "dur": 1.1,
+   "decaimiento": 1.2100000000000002,
+   "brillo": 0.45,
+   "ganancia_db": -5,
+   "pan": 0.0,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.012,
+      1
+     ],
+     [
+      0.66,
+      0.7
+     ],
+     [
+      1.1,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 6000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.15,
+   "amortiguacion": 0.55
+  }
+ ]
+}

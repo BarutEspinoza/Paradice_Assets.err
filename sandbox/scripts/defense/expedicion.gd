@@ -110,6 +110,7 @@ func start(ids: Array, target_id: String, by: String, from: Vector2) -> String:
 		state["troop"].append(_ficha(n))
 		state["spots"][n.npc_id] = n.combat_pos()      # donde estaba: allí vuelve
 		w.npcs._remove(n)
+	w.alarm.suena("marcha_salida")
 	w._bc("cl_msg", ["%d soldados salen hacia %s (%d s)." % [troop.size(), t["name"], int(travel)]])
 	return ""
 
@@ -257,6 +258,7 @@ func _resolve(win: bool) -> void:
 			w.villages.outlaws.reward(state["by"], t["vid"], t["name"])
 	state["phase"] = "vuelta"
 	state["t"] = state["travel"]
+	w.alarm.suena("celebracion" if win else "cuerno_retirada")
 	w._bc("cl_msg", ["%s en %s. Vuelven a casa." % ["Victoria" if win else "Retirada", t["name"]]])
 
 ## Como mucho la parte fijada de cada cosa que haya, y no más de `cap` unidades. Lo quitado deja de estar allí.
@@ -303,5 +305,6 @@ func _home() -> void:
 	var got: Array = []
 	for id in state["loot"]:
 		got.append("%d %s" % [state["loot"][id], Economy.name_of(id).to_lower()])
+	w.alarm.suena("expedicion_llega")
 	w._bc("cl_msg", ["La expedición ha vuelto" + ("." if got.is_empty() else " con " + ", ".join(got) + ".")])
 	state = {}

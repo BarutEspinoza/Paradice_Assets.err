@@ -1,0 +1,99 @@
+{
+ "id": "golpe_puerta",
+ "categoria": "asalto",
+ "descripcion": "Golpe en una puerta: la hoja retumba y el pestillo salta",
+ "duracion": 0.6,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -8,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    160,
+    200
+   ],
+   "t": 0,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 3,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    1200,
+    1500
+   ],
+   "t": 0.03,
+   "dur": 0.1,
+   "decaimiento": 0.12,
+   "golpe_ms": 1,
+   "ganancia_db": -17
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    240,
+    290
+   ],
+   "t": 0.05,
+   "dur": 0.15,
+   "decaimiento": 0.2,
+   "golpe_ms": 2,
+   "ganancia_db": -10
+  },
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0,
+   "dur": 0.06,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.003,
+      1
+     ],
+     [
+      0.012,
+      0.8
+     ],
+     [
+      0.06,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -9,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 2500,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 4200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.09,
+   "amortiguacion": 0.55
+  }
+ ]
+}

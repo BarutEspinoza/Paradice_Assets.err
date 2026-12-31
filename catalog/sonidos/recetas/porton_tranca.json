@@ -1,0 +1,99 @@
+{
+ "id": "porton_tranca",
+ "categoria": "asalto",
+ "descripcion": "La tranca cae en sus hierros",
+ "duracion": 0.6,
+ "variantes": 2,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "ruido",
+   "color": "rosa",
+   "t": 0.0,
+   "dur": 0.14,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.084,
+      1
+     ],
+     [
+      0.098,
+      0.8
+     ],
+     [
+      0.14,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 800,
+     "q": 2.0
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    210,
+    250
+   ],
+   "t": 0.15,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -2
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    700,
+    860
+   ],
+   "t": 0.15,
+   "dur": 0.3,
+   "decaimiento": 0.35,
+   "golpe_ms": 1,
+   "ganancia_db": -9
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    760,
+    900
+   ],
+   "t": 0.24,
+   "dur": 0.2,
+   "decaimiento": 0.25,
+   "golpe_ms": 1,
+   "ganancia_db": -15
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.25,
+   "mezcla": 0.08,
+   "amortiguacion": 0.55
+  }
+ ]
+}

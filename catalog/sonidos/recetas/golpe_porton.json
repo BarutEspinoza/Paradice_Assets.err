@@ -1,0 +1,99 @@
+{
+ "id": "golpe_porton",
+ "categoria": "asalto",
+ "descripcion": "Golpe en el portón: tablón grueso y herrajes que tiemblan",
+ "duracion": 0.8,
+ "variantes": 4,
+ "canales": 1,
+ "pico_db": -6,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    68,
+    88
+   ],
+   "t": 0,
+   "dur": 0.5,
+   "decaimiento": 0.55,
+   "golpe_ms": 6,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    120,
+    150
+   ],
+   "t": 0,
+   "dur": 0.3,
+   "decaimiento": 0.4,
+   "golpe_ms": 3,
+   "ganancia_db": -6
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    480,
+    620
+   ],
+   "t": 0.02,
+   "dur": 0.3,
+   "decaimiento": 0.3,
+   "golpe_ms": 2,
+   "ganancia_db": -15
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.004,
+      1
+     ],
+     [
+      0.018,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -5,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1200,
+     "q": 0.707
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 3000,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.3,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

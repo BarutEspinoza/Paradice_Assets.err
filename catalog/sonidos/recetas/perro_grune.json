@@ -1,0 +1,114 @@
+{
+ "id": "perro_grune",
+ "categoria": "asalto",
+ "descripcion": "El perro gruñe: ha olido algo",
+ "duracion": 1.0,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -13,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "saw",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      72
+     ],
+     [
+      0.54,
+      92
+     ],
+     [
+      0.9,
+      80
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.225,
+      1
+     ],
+     [
+      0.675,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 420,
+     "q": 1.4
+    }
+   ],
+   "vibrato": {
+    "hz": 27,
+    "semitonos": 1.6
+   }
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.9,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.27,
+      1
+     ],
+     [
+      0.63,
+      0.8
+     ],
+     [
+      0.9,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -12,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 500,
+     "q": 0.707
+    },
+    {
+     "tipo": "tremolo",
+     "hz": 28,
+     "prof": 0.7
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 2200,
+   "q": 0.707
+  }
+ ]
+}

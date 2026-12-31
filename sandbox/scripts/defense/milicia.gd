@@ -98,6 +98,7 @@ func enlist(id: String) -> String:
 	n.ficha["haciendo"] = ""
 	n.tarea = {}
 	_dress(n)
+	world.alarm.suena("alistar", n.combat_pos())
 	return ""
 
 func discharge(n: NPC) -> void:
@@ -254,6 +255,7 @@ func order(what: String, at: Vector2) -> String:
 		world.squads.disband(squad)
 		squad = world.squads.form(troop, "aliados")
 	world.squads.order(squad, what, at)
+	world.alarm.suena("orden_" + what, at)
 	return ""
 
 # ------------------------------------------------------------------ red
@@ -312,6 +314,8 @@ func srv_equip(on: bool) -> void:
 			equip(n)
 		else:
 			unequip(n)
+	if not soldiers().is_empty():
+		world.alarm.suena("armar_equipo", w["pos"])
 	_done(w, "")
 
 ## Dejar en el armero las armas y armaduras de las casillas (no lo que llevas puesto), o sacarlo todo.

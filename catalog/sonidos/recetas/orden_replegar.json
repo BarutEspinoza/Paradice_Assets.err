@@ -1,0 +1,244 @@
+{
+ "id": "orden_replegar",
+ "categoria": "asalto",
+ "descripcion": "Silbido de replegar: tres que bajan",
+ "duracion": 1.0,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2500
+     ],
+     [
+      0.22,
+      1600
+     ]
+    ]
+   },
+   "t": 0.0,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.0,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.154,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2500,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2280
+     ],
+     [
+      0.22,
+      1400
+     ]
+    ]
+   },
+   "t": 0.27,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.27,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.154,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2280,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2060
+     ],
+     [
+      0.22,
+      1200
+     ]
+    ]
+   },
+   "t": 0.54,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.026,
+      1
+     ],
+     [
+      0.165,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.54,
+   "dur": 0.22,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.033,
+      1
+     ],
+     [
+      0.154,
+      0.8
+     ],
+     [
+      0.22,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2060,
+     "q": 6.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

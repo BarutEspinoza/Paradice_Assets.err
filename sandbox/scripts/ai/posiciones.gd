@@ -8,6 +8,9 @@ var sq: Squads
 var _cost: Dictionary = {}      # casilla -> coste (memoria corta)
 var _solids: Dictionary = {}    # casilla -> obstáculos cercanos (memoria corta)
 var _t := 0.0
+var _far: Dictionary = {}       # casilla -> [coste, cerrada] para buscar caminos (memoria más larga)
+var _far_t := 0.0
+var _failed: Dictionary = {}    # destino -> [hasta cuándo, desde dónde]: no repetir enseguida una búsqueda sin salida
 var paths_left := 0
 
 func _init(p_sq: Squads) -> void:
@@ -17,8 +20,27 @@ func clear() -> void:
 	_cost.clear()
 	_solids.clear()
 
+## Algo se ha construido o roto: los caminos hay que volver a mirarlos.
+func forget_paths() -> void:
+	clear()
+	_far.clear()
+	_failed.clear()
+
+func _find(from: Vector2i, to: Vector2i, doors: bool) -> Array:
+	var bad: Array = _failed.get(to, [])
+	if not bad.is_empty() and sq.clock < bad[0] and Vector2(bad[1] - from).length() <= 3.0:
+		return []
+	var res := NpcPath.buscar(sq.world, from, to, doors, int(Squads.cfg("ruta_nodos")), _far, Squads.cfg("ruta_peso"))
+	if res.is_empty():
+		_failed[to] = [sq.clock + 4.0, from]
+	return res
+
 func tick(dt: float) -> void:
 	paths_left = int(Squads.cfg("rutas_por_paso"))
+	_far_t += dt
+	if _far_t >= 5.0:
+		_far_t = 0.0
+		_far.clear()
 	_t += dt
 	if _t >= 1.0:
 		_t = 0.0
@@ -95,7 +117,7 @@ func _walk(u: SquadUnit, goal: Vector2, speed: float, dt: float) -> bool:
 			paths_left -= 1
 			u.path_at = sq.clock
 			u.path_to = gt
-			u.path = NpcPath.buscar(sq.world, tile(me), gt, doors, int(Squads.cfg("ruta_nodos")))
+			u.path = _find(tile(me), gt, doors)
 		if u.path.is_empty():
 			return false           # sin camino (puerta cerrada, muro): no se empuja contra él
 		var next: Vector2i = u.path[0]

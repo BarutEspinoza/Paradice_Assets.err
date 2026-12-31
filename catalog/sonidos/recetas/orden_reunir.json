@@ -1,0 +1,169 @@
+{
+ "id": "orden_reunir",
+ "categoria": "asalto",
+ "descripcion": "Silbido de reunir: sube dos veces",
+ "duracion": 0.85,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1500
+     ],
+     [
+      0.28,
+      2300
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.28,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.034,
+      1
+     ],
+     [
+      0.21,
+      0.8
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.28,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.042,
+      1
+     ],
+     [
+      0.196,
+      0.8
+     ],
+     [
+      0.28,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1500,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1600
+     ],
+     [
+      0.34,
+      2500
+     ]
+    ]
+   },
+   "t": 0.38,
+   "dur": 0.34,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.041,
+      1
+     ],
+     [
+      0.255,
+      0.8
+     ],
+     [
+      0.34,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.38,
+   "dur": 0.34,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.051,
+      1
+     ],
+     [
+      0.238,
+      0.8
+     ],
+     [
+      0.34,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1600,
+     "q": 6.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

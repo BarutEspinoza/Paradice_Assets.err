@@ -72,6 +72,7 @@ func tick(dt: float) -> void:
 			if not c.is_empty() and (entered or c.get("un_uso", false)):
 				if c.has("inmoviliza_s"):
 					_held[id] = {"pos": pos, "left": float(c["inmoviliza_s"])}
+				world.alarm.suena({"cepo": "trampa_cepo", "trampa_lazo": "trampa_lazo"}.get(piece, "estacas_pincha"), pos)
 				if c.has("dano"):
 					e.take_hit(float(c["dano"]), 0, Vector2(t.x + 0.5, t.y + 0.5))
 				if c.get("un_uso", false):

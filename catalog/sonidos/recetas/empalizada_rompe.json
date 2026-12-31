@@ -1,0 +1,182 @@
+{
+ "id": "empalizada_rompe",
+ "categoria": "asalto",
+ "descripcion": "La empalizada cede: troncos que crujen y ruedan",
+ "duracion": 1.7,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -7,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    90,
+    112
+   ],
+   "t": 0,
+   "dur": 0.5,
+   "decaimiento": 0.5,
+   "golpe_ms": 7,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 160,
+   "freq_grano": [
+    500,
+    3800
+   ],
+   "dur_grano_ms": [
+    3,
+    16
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -4,
+   "t": 0.0,
+   "dur": 0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.009,
+      1
+     ],
+     [
+      0.06,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1400,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    113,
+    331
+   ],
+   "t": 0.192,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    240,
+    309
+   ],
+   "t": 0.362,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -7.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    180,
+    327
+   ],
+   "t": 0.504,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -9.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    168,
+    303
+   ],
+   "t": 0.643,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -10.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    184,
+    279
+   ],
+   "t": 0.781,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -12.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    126,
+    275
+   ],
+   "t": 0.927,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -13.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    252,
+    318
+   ],
+   "t": 1.096,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -15.0
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}

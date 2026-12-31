@@ -15,7 +15,7 @@
  "ruido": {"golpe": 9, "correr": 7, "rodar": 5, "andar": 4, "agachado": 1.5, "tras_muro": 0.6},
  "escuadron": {
   "_nota": "Táctica de grupo (etapa 6). Todo (supuesto): se ajusta al probar.",
-  "piensa_s": 0.3, "grupo_s": 0.5, "rutas_por_paso": 1, "ruta_nodos": 1200,
+  "piensa_s": 0.3, "grupo_s": 0.5, "rutas_por_paso": 1, "ruta_nodos": 1200, "ruta_peso": 1.4,
   "vista_m": 20, "vista_vigia_m": 40, "cono_grados": 160, "cerca_m": 3, "oido_m": 8, "voz_m": 15,
   "reaccion_min_s": 0.2, "reaccion_max_s": 0.45, "olvido_s": 8,
   "andar": 1.9, "correr": 3.6, "arrastrar": 1.2,

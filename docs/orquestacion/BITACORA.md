@@ -90,3 +90,16 @@
 10. Nadie ha escuchado los sonidos ni jugado un pueblo a pie.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 6 · defensas (~219 mil) y táctica de grupo (~279 mil), Sonnet, unidos; 46 pruebas en verde; corregido que un combatiente se metiera unos cm en una pared de lado
 - 2026-12-31 · ORCHESTRATOR_32, etapa 6 · milicia (~257 mil) y asaltos con campana (~348 mil), Sonnet, unidos; guardado versión 9; añadido el botón «De vigía»; 49 de 50 pruebas en verde en la tanda y `test_escuadron` repetida aparte: su media oscila entre 1,5 y 2,1 ms (límite 2), igual que antes de unir · falta audio
+- 2026-12-31 · ORCHESTRATOR_32, etapa 6 cerrada · audio (Sonnet, ~276 mil): 43 sonidos y 3 músicas de asalto · arreglado un tirón de 70–170 ms al buscar caminos en los asaltos · 51 pruebas en verde · subagentes de la etapa: 5, ~1,4 millones; total etapas 1–6 ~11,7 millones
+
+### Resumen de la etapa 6
+1. Defensas: empalizada, muro con adarve, portones, campanario, torre, foso y trampas; se rompen y se reparan.
+2. Asaltos con aviso el día antes; roban como mucho el 20 % y lo robado se recupera en su campamento.
+3. Campana de alarma, puestos y órdenes (teclas 4, 5 y 6). Botón «De vigía» en la ficha de tu gente.
+4. Táctica de grupo igual para los tuyos y para los bandidos.
+5. Milicia con cuartel y armería, tus asaltos y la marca de proscrito. Guardado versión 9.
+6. 43 sonidos y música de asalto en tres momentos; nadie los ha escuchado.
+7. Flojo: queda algún tirón suelto (~140 ms) la primera vez que alguien no encuentra camino.
+8. Flojo: `test_escuadron` roza su límite (media 1,5–2,3 ms, límite 2) y a veces falla.
+9. Faltan: el pastor que encierra animales, huellas dibujadas, ariete y ballesta.
+10. Pendiente de probar por el propietario: que una finca preparada aguante sola y que una sin muros solo pierda bienes.

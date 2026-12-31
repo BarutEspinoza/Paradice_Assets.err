@@ -39,10 +39,22 @@ func join(peer: int) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func cl_alarm(on: bool, pos: Vector2) -> void:
+	var antes := _on
 	_on = on
 	at = pos
 	if on:
-		Sfx.n().play("campana_hora", pos, 4.0, 1.3)
+		Sfx.n().play("campana_alarma", pos)
+		Sfx.n().play("grito_alarma", pos)
+	elif antes:
+		Sfx.n().play("campana_fin", pos)
+
+## Anfitrión: un sonido de algo que solo se sabe aquí; lo oyen todos (pos null = sin sitio).
+func suena(id: String, pos: Variant = null) -> void:
+	world._bc_node(self, "cl_sonido", [id, pos])
+
+@rpc("authority", "call_remote", "reliable")
+func cl_sonido(id: String, pos: Variant) -> void:
+	Sfx.n().evento(id, pos)
 
 func _center() -> Vector2:
 	var h: Variant = world.raids.home()
@@ -133,6 +145,7 @@ func srv_order(orden: String) -> void:
 				_come_down(world.npcs.list.get(id), posts[id])
 				posts[id]["kind"] = "grupo"
 	world.squads.order(squad, orden, point)
+	suena("orden_" + orden, pos)
 	world._to(peer, "cl_msg", ["Orden: %s." % {"reunir": "reunirse aquí", "mantener": "mantener el sitio", "replegar": "replegarse"}[orden]])
 
 # ------------------------------------------------------------------ puestos
@@ -257,6 +270,7 @@ func _arm(n: NPC) -> void:
 			n.ficha["equipo"]["herramienta"] = NpcStore.sacar_casilla(world, t, found["i"])
 			n.ficha["arma_de"] = t
 			world.npcs.cambiada(n)
+			suena("armar_equipo", n.combat_pos())
 			return
 
 func _disarm(n: NPC) -> void:
@@ -366,8 +380,11 @@ func _watch(passed: float) -> void:
 			continue
 		if not foes.any(func(e): return e.combat_pos().distance_to(m.combat_pos()) <= float(cfg("olfato_m"))):
 			continue
+		if not _noticed.has(id):
+			suena("perro_grune", m.combat_pos())
 		_noticed[id] = float(_noticed.get(id, 0.0)) + passed
 		if _noticed[id] >= float(cfg("ladra_s")):
+			suena("perro_ladra", m.combat_pos())
 			world._bc("cl_msg", ["El perro ladra."])
 			ring(m.combat_pos())
 			return
@@ -444,5 +461,6 @@ func end() -> void:
 			world.npcs._estado(n, "ocio")
 	var broken: int = world.defense.damaged().size()
 	clear()
+	_on = true          # para que cl_alarm sepa que sonaba
 	world._bc_node(self, "cl_alarm", [false, at])
 	world._bc("cl_msg", ["Fin de la alarma: %d heridos, %d caídos y %d piezas dañadas." % [hurt, down, broken]])

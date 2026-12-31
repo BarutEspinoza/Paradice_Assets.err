@@ -45,16 +45,18 @@ static func cerrada(w: World, t: Vector2i) -> bool:
 	return gate.get("type", "") == "cancela" and not gate.get("o", false)
 
 ## Casillas desde `from` (sin incluirla) hasta `to`, o hasta una vecina si `to` está ocupada. [] = sin camino;
-## [from] = ya está.
-static func buscar(w: World, from: Vector2i, to: Vector2i, abre: bool = true, tope: int = MAX_NODES) -> Array:
-	var cost_of := {}
+## [from] = ya está. `memo` (casilla -> [coste, cerrada]) se puede compartir entre búsquedas para no preguntar
+## dos veces al mundo; `peso` > 1 va más derecho al destino (mira menos casillas, camino algo menos corto).
+static func buscar(w: World, from: Vector2i, to: Vector2i, abre: bool = true, tope: int = MAX_NODES,
+		memo: Variant = null, peso: float = 1.0) -> Array:
+	var cost_of: Dictionary = {} if memo == null else memo
 	var goal_free := _cost(w, to, cost_of, abre) > 0.0
 	if _arrived(from, to, goal_free):
 		return [from]
 	var prev := {from: from}
 	var g := {from: 0.0}
 	var heap: Array = []
-	_push(heap, [_h(from, to), from])
+	_push(heap, [_h(from, to) * peso, from])
 	var n := 0
 	while not heap.is_empty() and n < tope:
 		var cur: Vector2i = _pop(heap)[1]
@@ -86,7 +88,7 @@ static func buscar(w: World, from: Vector2i, to: Vector2i, abre: bool = true, to
 			if t < float(g.get(next, INF)):
 				g[next] = t
 				prev[next] = cur
-				_push(heap, [t + _h(next, to), next])
+				_push(heap, [t + _h(next, to) * peso, next])
 	return []
 
 static func _arrived(t: Vector2i, to: Vector2i, goal_free: bool) -> bool:
@@ -97,11 +99,10 @@ static func _arrived(t: Vector2i, to: Vector2i, goal_free: bool) -> bool:
 static func _cost(w: World, t: Vector2i, cache: Dictionary, abre: bool) -> float:
 	var v: Variant = cache.get(t)
 	if v == null:
-		v = coste(w, t)
-		if not abre and v > 0.0 and cerrada(w, t):     # quien no abre puertas las trata como muro
-			v = 0.0
+		var c := coste(w, t)
+		v = [c, c > 0.0 and cerrada(w, t)]
 		cache[t] = v
-	return v
+	return 0.0 if v[1] and not abre else float(v[0])     # quien no abre puertas las trata como muro
 
 static func _h(a: Vector2i, b: Vector2i) -> float:
 	var dx := absi(a.x - b.x)

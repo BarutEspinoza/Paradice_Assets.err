@@ -72,6 +72,19 @@ const EFECTOS := {
 	"voz4_saludo": [-10, 1, 16], "voz4_duda": [-10, 1, 16], "voz4_alegria": [-10, 1, 16], "voz4_queja": [-10, 1, 16], "voz4_miedo": [-10, 1, 16],
 	"voz5_saludo": [-10, 1, 16], "voz5_duda": [-10, 1, 16], "voz5_alegria": [-10, 1, 16], "voz5_queja": [-10, 1, 16], "voz5_miedo": [-10, 1, 16],
 	"voz6_saludo": [-10, 1, 16], "voz6_duda": [-10, 1, 16], "voz6_alegria": [-10, 1, 16], "voz6_queja": [-10, 1, 16], "voz6_miedo": [-10, 1, 16],
+	# etapa 6: alarma, órdenes, asalto y milicia (alcance 0 = aviso que oye todo el mundo)
+	"campana_alarma": [-5, 1, 150], "campana_fin": [-8, 1, 150], "grito_alarma": [-6, 2, 45], "grito_milicia": [-8, 2, 30],
+	"orden_reunir": [-7, 1, 60], "orden_mantener": [-7, 1, 60], "orden_replegar": [-7, 1, 60], "orden_atacar": [-7, 1, 60],
+	"porton_abrir": [-6, 2, 30], "porton_cerrar": [-5, 2, 30], "porton_tranca": [-7, 2, 24],
+	"golpe_porton": [-3, 3, 45], "golpe_puerta": [-5, 3, 34], "golpe_empalizada": [-4, 3, 40], "golpe_fuerte": [-2, 2, 55],
+	"porton_rompe": [-2, 2, 70], "madera_rompe": [-4, 2, 40], "empalizada_rompe": [-3, 2, 55], "reparar_pieza": [-7, 2, 24],
+	"bandido_alerta": [-6, 2, 34], "bandido_aviso": [-7, 2, 24], "bandido_ataque": [-6, 3, 24], "bandido_herido": [-6, 3, 26],
+	"bandido_muerte": [-5, 3, 30], "bandido_rendido": [-8, 2, 24], "jefa_grito": [-4, 1, 45],
+	"cuerno_asalto": [-5, 1, 0], "cuerno_retirada": [-7, 1, 0], "aviso_asalto": [-7, 1, 0], "explorador_huye": [-6, 1, 40],
+	"saqueo": [-6, 2, 24], "botin_recuperado": [-7, 1, 0], "celebracion": [-6, 1, 0], "derrota": [-7, 1, 0],
+	"perro_ladra": [-4, 1, 70], "perro_grune": [-9, 1, 20],
+	"trampa_lazo": [-5, 2, 30], "trampa_cepo": [-4, 2, 34], "estacas_pincha": [-6, 2, 26],
+	"armar_equipo": [-9, 2, 16], "alistar": [-7, 1, 24], "marcha_salida": [-7, 1, 0], "expedicion_llega": [-7, 1, 0],
 }
 ## bucles: id -> volumen dB
 const BUCLES := {"fuego_loop": -10.0, "horno_loop": -9.0, "aserradero_loop": -10.0, "mina_loop": -9.0, "fabricar_trabajo": -8.0,
@@ -89,7 +102,14 @@ const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -1
 	"musica_noche_tensa": -13.0, "musica_combate": -12.0,
 	"musica_primavera": -11.0, "musica_verano": -11.0, "musica_otono": -11.0, "musica_invierno": -11.0,
 	"musica_cueva": -12.0, "musica_mar": -12.0,
-	"musica_pueblo_dia": -12.0, "musica_pueblo_noche": -13.0, "musica_fiesta": -11.0}
+	"musica_pueblo_dia": -12.0, "musica_pueblo_noche": -13.0, "musica_fiesta": -11.0,
+	"musica_asalto_aviso": -12.0, "musica_asalto_combate": -11.0, "musica_asalto_fin": -11.0}
+## bandidos: especie -> voz (suenan con los mismos estados que los bichos, sin voz de reposo)
+const BANDIDOS := {"bandido": "bandido", "bandido_escudo": "bandido", "bandido_lanza": "bandido",
+	"bandido_arquero": "bandido", "jefa": "jefa"}
+const PORTONES := ["porton", "porton_reforzado"]
+const CHOQUE_S := 8.0          # s de música de combate tras el último golpe de un asalto
+const CHOQUE_M := 30.0         # golpes a esta distancia cuentan como combate
 const CLASES_ENEMIGO := ["limo", "jabali", "lobo", "oso"]
 const CLASES_ANIMAL := ["vaca", "buey", "caballo", "cerdo", "oveja", "cabra", "gallina", "pato", "conejo", "zorro"]
 const ENJAMBRE_BUCLE := {"abejas": "abejas_loop", "avispon": "avispones_loop"}
@@ -132,7 +152,9 @@ const MENSAJES := [["Compras ", "monedas"], ["Vendes ", "monedas"], ["Encargo cu
 	["Casilla ocupada", "ui_error"], ["Demasiado", "ui_error"], ["Hay un", "ui_error"], ["Hay alguien", "ui_error"],
 	["Has ordeñado", "ordenar"], ["Has esquilado", "esquilar"], ["Barrenando:", "taladro"], ["Tu caballo viene", "silbido"],
 	["Ningún caballo te oye", "silbido"], ["Has botado", "chapoteo"], ["Has pescado", "pez_sacado"]]
-const SIN_TONO := ["hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
+const SIN_TONO := ["campana_alarma", "campana_fin", "orden_reunir", "orden_mantener", "orden_replegar", "orden_atacar",
+	"cuerno_asalto", "cuerno_retirada", "aviso_asalto", "celebracion", "derrota", "botin_recuperado", "marcha_salida",
+	"expedicion_llega", "hogar_construido", "nivel_mejora", "fabricar_listo", "ui_error", "ui_atras", "ui_abrir", "hambre_aviso",
 	"gallo_amanecer", "aviso_atardecer", "dormir", "campana_hora"]
 ## Gente del pueblo (grupo "npc")
 const GENTE_PAUSA := 4.0       # s entre dos murmullos, sean de quien sean
@@ -215,6 +237,12 @@ var _gente_libre := 0.0           # instante desde el que puede sonar otro murmu
 var _gente_urgente := 0.0         # lo mismo para un susto, que espera menos
 var _pueblo: Dictionary = {}      # pueblo en el que está el oyente (world.villages.of), o {}
 var _yunque_t := 8.0
+var fase_asalto := ""             # música de asalto: "" | "llegada" | "combate" | "fin"
+var _raid_antes: Variant = null   # world.raids.cl_phase visto (null = aún nada)
+var _sitio_antes := false         # había asalto o alarma
+var _choque_hasta := 0.0
+var _fin_hasta := 0.0
+var _rotas: Dictionary = {}       # casilla -> instante en que sonó una rotura o una trampa
 
 func _ready() -> void:
 	mudo = DisplayServer.get_name() == "headless" or "--sin-sonido" in OS.get_cmdline_user_args()
@@ -420,16 +448,59 @@ func bloque(world: Node, k: Vector3i, b: Dictionary) -> void:
 		return
 	var old: Dictionary = world.building.get_block(k)
 	var pos := Vector2(k.x + 0.5, k.z + 0.5)
+	var casilla := Vector2i(k.x, k.z)
 	if b.is_empty():
 		if not old.is_empty() and not old.has("top"):
-			play("construir_quitar", pos)
+			if float(old.get("dmg", 0.0)) > 0.0:
+				_rotas[casilla] = reloj
+				_choque(pos)
+				play(_rotura(old), pos)
+			elif reloj - float(_rotas.get(casilla, -10.0)) > 0.5:     # lo de encima cae con lo roto
+				play("construir_quitar", pos)
+	elif not old.is_empty() and float(b.get("dmg", 0.0)) != float(old.get("dmg", 0.0)):
+		var dano := float(b.get("dmg", 0.0)) - float(old.get("dmg", 0.0))
+		if dano > 0.0:
+			_choque(pos)
+			play("golpe_fuerte" if dano >= float(Estructuras.data()["asalto"]["golpe_pieza_jefa"]) else _golpe_en(b), pos)
+		else:
+			play("reparar_pieza", pos)
 	elif old.is_empty():
 		play("construir_colocar", pos)
 	elif b.get("p", "") == "puerta" and b.get("o", false) != old.get("o", false):
-		if _en_cerca(world, k):
+		if String(b.get("d", "")) in PORTONES:
+			if b.get("o", false):
+				play("porton_abrir", pos)
+			else:
+				play("porton_cerrar", pos)
+				_pendientes.append([reloj + 0.6, "porton_tranca", pos])
+		elif _en_cerca(world, k):
 			play("cancela", pos)
 		else:
 			play("puerta_abrir" if b.get("o", false) else "puerta_cerrar", pos)
+
+static func _golpe_en(b: Dictionary) -> String:
+	var d := String(b.get("d", ""))
+	if d in PORTONES:
+		return "golpe_porton"
+	if d != "":
+		return "golpe_empalizada"
+	return "golpe_puerta" if b.get("p", "") in ["puerta", "ventana"] else "golpe_empalizada"
+
+static func _rotura(b: Dictionary) -> String:
+	var d := String(b.get("d", ""))
+	if d in PORTONES:
+		return "porton_rompe"
+	return "empalizada_rompe" if d != "" else "madera_rompe"
+
+## Sonido que solo sabe el anfitrión (órdenes, perro, trampas, saqueo...): llega por world.alarm.cl_sonido.
+func evento(id: String, pos: Variant = null) -> void:
+	if pos != null and (id.begins_with("trampa_") or id == "estacas_pincha"):
+		_choque(pos)
+	play(id, pos)
+
+func _choque(pos: Vector2) -> void:
+	if hay_oyente and pos.distance_to(oyente) <= CHOQUE_M:
+		_choque_hasta = reloj + CHOQUE_S
 
 ## Una puerta pegada a una cerca es la cancela del corral.
 func _en_cerca(world: Node, k: Vector3i) -> bool:
@@ -469,6 +540,7 @@ func frame(main: Node, delta: float) -> void:
 	_observar_enemigos(world, delta)
 	_observar_animales(world, delta)
 	_observar_gente(world, delta)
+	_observar_asalto(world)
 	_reloj_paso(world)
 	_interfaz(main)
 	_hambre(lp, delta)
@@ -760,6 +832,9 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 		if not world.is_ancestor_of(n):
 			continue
 		var kind := String(n.get("kind"))
+		if BANDIDOS.has(kind):
+			_observar_bandido(n, kind, vistos)
+			continue
 		if not kind in CLASES_ENEMIGO:
 			continue
 		var estado := String(n.get("state"))
@@ -797,6 +872,84 @@ func _observar_enemigos(world: Node, delta: float) -> void:
 					play("aullido", pos)
 	_enemigos = vistos
 
+## Bandidos y su jefa: gritos al lanzarse, avisar, golpear, caer y rendirse (`state` replicado).
+func _observar_bandido(n: Node, kind: String, vistos: Dictionary) -> void:
+	var estado := String(n.get("state"))
+	var pos: Vector2 = n.combat_pos()
+	var key: int = n.get_instance_id()
+	var o: Dictionary = _enemigos.get(key, {})
+	if o.is_empty():
+		o = {"estado": estado}
+	elif estado != o["estado"]:
+		var voz: String = BANDIDOS[kind]
+		var id := ""
+		match estado:
+			"alert", "chase":
+				if o["estado"] in ["idle", "patrol", "return", "block"]:
+					id = "bandido_alerta"
+			"windup":
+				id = "arco_tensar" if kind == "bandido_arquero" else "bandido_aviso"
+			"attack":
+				id = "bandido_ataque"
+			"hurt":
+				id = "bandido_herido"
+			"down", "dead":
+				if not o["estado"] in ["down", "dead"]:
+					id = "bandido_muerte"
+			"surrender":
+				id = "bandido_rendido"
+		if voz == "jefa" and id in ["bandido_alerta", "bandido_aviso"]:
+			id = "jefa_grito"
+		if id != "":
+			play(id, pos)
+		o["estado"] = estado
+		if estado in ["windup", "alert"] and pos.distance_to(oyente) <= AMENAZA_M:
+			_aviso_hasta = reloj + 1.5
+		if estado in ["windup", "attack", "hurt", "down", "dead"]:
+			_choque(pos)
+	vistos[key] = o
+	if estado in ["dead", "down", "surrender"]:
+		return
+	var d := pos.distance_to(oyente)
+	if d <= COMBATE_M and estado in PERSIGUEN:
+		_combate_hasta = reloj + 6.0
+	if d <= AMENAZA_M:
+		_amenaza_hasta = reloj + 10.0
+
+# ------------------------------------------------------------------ asaltos
+## Cuernos y fase de la música a partir de lo replicado: world.raids.cl_phase y world.alarm.active().
+## llegada (hay asalto o alarma, aún sin golpes) -> combate -> fin (retirada o rematada).
+func _observar_asalto(world: Node) -> void:
+	var raids: Variant = world.get("raids")
+	var alarma: Variant = world.get("alarm")
+	if raids == null or alarma == null:
+		return
+	var raid: String = raids.cl_phase
+	var sitio: bool = raid != "" or alarma.active()
+	if _raid_antes != null and raid != _raid_antes:
+		if raid == "asalto":
+			play("cuerno_asalto")
+		elif raid == "huida":
+			play("cuerno_retirada")
+	var f := fase_asalto
+	if raid == "huida":
+		f = "fin"
+	elif (raid == "asalto" and _raid_antes != "asalto") or (sitio and not _sitio_antes):
+		f = "llegada"
+		_choque_hasta = 0.0       # lo de antes no cuenta: primero se llega
+	elif not sitio and f in ["llegada", "combate"]:
+		f = "fin"
+	if f == "llegada" and reloj < _choque_hasta:
+		f = "combate"
+	elif f == "fin" and fase_asalto == "fin" and not sitio and reloj >= _fin_hasta:
+		f = ""
+	if f == "fin" and fase_asalto != "fin":
+		var s := stream("musica_asalto_fin")
+		_fin_hasta = reloj + (s.get_length() + 2.0 if s != null else 0.0)
+	fase_asalto = f
+	_raid_antes = raid
+	_sitio_antes = sitio
+
 # ------------------------------------------------------------------ gente y pueblo
 ## Las personas no llaman al audio: se deduce de `state`, `job`, `anim`, `moving` y su ficha (todo replicado).
 ## Murmullos espaciados: una pausa común y otra por persona.
@@ -812,10 +965,20 @@ func _observar_gente(world: Node, delta: float) -> void:
 		var key: int = n.get_instance_id()
 		var o: Dictionary = _gente.get(key, {})
 		if o.is_empty():          # recién vista: callada hasta que le toque
-			o = {"estado": estado, "problema": problema, "t": randf_range(6.0, GENTE_CADA[1]), "libre": 0.0,
+			o = {"estado": estado, "problema": problema, "anim": String(n.get("anim")), "t": randf_range(6.0, GENTE_CADA[1]), "libre": 0.0,
 				"saludo": 0.0, "golpe": randf_range(0.3, 1.0), "paso": 0.0}
 		vistos[key] = o
+		var anim := String(n.get("anim"))
+		if anim != o["anim"]:
+			if anim.begins_with("attack_") or "_attack_" in anim:
+				play("espada_swing", pos)
+				_choque(pos)
+			elif anim == "hurt":
+				play("herido", pos)
+			o["anim"] = anim
 		if estado != o["estado"]:
+			if estado == "pelear" and ficha is Dictionary and ficha.get("milicia", false):
+				play("grito_milicia", pos)
 			if estado in ASUSTADOS and not o["estado"] in ASUSTADOS:
 				_voz_gente(n, o, "miedo", true)
 			elif estado == "comer":
@@ -990,6 +1153,11 @@ func _olvidar() -> void:
 	_enemigos.clear()
 	_animales.clear()
 	_gente.clear()
+	fase_asalto = ""
+	_raid_antes = null
+	_sitio_antes = false
+	_choque_hasta = 0.0
+	_rotas.clear()
 	_pueblo = {}
 	_minas.clear()
 	_hora_antes = -1.0
@@ -1386,6 +1554,12 @@ func ambiente_actual(capa: String = "base") -> String:
 func _clase_pedida(activa: bool) -> String:
 	if not activa:
 		return ""
+	if fase_asalto == "llegada":
+		return "asalto_aviso"
+	if fase_asalto == "combate":
+		return "asalto_combate"
+	if fase_asalto == "fin" and reloj < _fin_hasta:
+		return "asalto_fin"
 	if reloj < _combate_hasta:
 		return "combate"
 	if lugar == "cueva":
@@ -1403,6 +1577,12 @@ func _clase_pedida(activa: bool) -> String:
 
 static func _clase(id: String) -> String:
 	match id:
+		"musica_asalto_aviso":
+			return "asalto_aviso"
+		"musica_asalto_combate":
+			return "asalto_combate"
+		"musica_asalto_fin":
+			return "asalto_fin"
 		"musica_combate":
 			return "combate"
 		"musica_noche_tensa":
@@ -1426,7 +1606,7 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	if musica_id != "":
 		var fuera := clase != _clase(musica_id)
 		# el combate entra y corta deprisa; lo demás, con calma
-		var fundido := 1.0 if clase == "combate" else 4.0
+		var fundido := 1.0 if clase == "combate" or clase.begins_with("asalto") else 4.0
 		_musica_vol = move_toward(_musica_vol, 0.0 if fuera else 1.0, delta / fundido)
 		_musica.volume_db = float(MUSICA[musica_id]) + linear_to_db(maxf(_musica_vol, 0.001))
 		var fin := reloj >= _musica_fin
@@ -1434,7 +1614,7 @@ func _musica_paso(delta: float, activa: bool) -> void:
 			_musica.stop()
 			musica_id = ""
 			_musica_espera = randf_range(45.0, 110.0) if fin else 10.0
-			if clase == "combate" or (clase == "tensa" and fuera):
+			if clase == "combate" or clase.begins_with("asalto") or (clase == "tensa" and fuera):
 				_musica_espera = 0.0      # la tensión no espera
 			elif clase == "tensa":
 				_musica_espera = randf_range(8.0, 20.0)
@@ -1448,10 +1628,13 @@ func _musica_paso(delta: float, activa: bool) -> void:
 	elif clase in ["cueva", "mar", "pueblo", "pueblo_noche", "fiesta"] and clase != _clase_antes:
 		_musica_espera = minf(_musica_espera, 4.0)      # el sitio nuevo se presenta pronto
 	_clase_antes = clase
-	if clase == "combate":
+	if clase == "combate" or clase.begins_with("asalto"):
 		_musica_espera = 0.0
 	if _musica_espera <= 0.0:
 		match clase:
+			"asalto_aviso", "asalto_combate", "asalto_fin":
+				empezar_musica("musica_" + clase)
+				_musica_vol = 0.5
 			"combate":
 				empezar_musica("musica_combate")
 				_musica_vol = 0.5

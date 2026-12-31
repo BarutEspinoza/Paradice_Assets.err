@@ -1,0 +1,248 @@
+{
+ "id": "orden_atacar",
+ "categoria": "asalto",
+ "descripcion": "Silbido de atacar: corto, corto y arriba",
+ "duracion": 0.8,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -10,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2100
+     ],
+     [
+      0.09,
+      2100
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.011,
+      1
+     ],
+     [
+      0.068,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.063,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2100,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2100
+     ],
+     [
+      0.09,
+      2100
+     ]
+    ]
+   },
+   "t": 0.14,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.011,
+      1
+     ],
+     [
+      0.068,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.14,
+   "dur": 0.09,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.013,
+      1
+     ],
+     [
+      0.063,
+      0.8
+     ],
+     [
+      0.09,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2100,
+     "q": 6.0
+    }
+   ]
+  },
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      2000
+     ],
+     [
+      0.096,
+      2900
+     ],
+     [
+      0.32,
+      2800
+     ]
+    ]
+   },
+   "t": 0.28,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.038,
+      1
+     ],
+     [
+      0.24,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0.28,
+   "dur": 0.32,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.048,
+      1
+     ],
+     [
+      0.224,
+      0.8
+     ],
+     [
+      0.32,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 2000,
+     "q": 6.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

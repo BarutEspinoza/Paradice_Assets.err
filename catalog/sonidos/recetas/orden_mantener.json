@@ -1,0 +1,98 @@
+{
+ "id": "orden_mantener",
+ "categoria": "asalto",
+ "descripcion": "Silbido de mantener: una nota firme y larga",
+ "duracion": 0.85,
+ "variantes": 1,
+ "canales": 1,
+ "pico_db": -11,
+ "capas": [
+  {
+   "tipo": "osc",
+   "forma": "sine",
+   "freq": {
+    "puntos": [
+     [
+      0.0,
+      1950
+     ],
+     [
+      0.065,
+      2050
+     ],
+     [
+      0.65,
+      2050
+     ]
+    ]
+   },
+   "t": 0,
+   "dur": 0.65,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.078,
+      1
+     ],
+     [
+      0.488,
+      0.8
+     ],
+     [
+      0.65,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": 0.0,
+   "fx": []
+  },
+  {
+   "tipo": "ruido",
+   "color": "blanco",
+   "t": 0,
+   "dur": 0.65,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.098,
+      1
+     ],
+     [
+      0.455,
+      0.8
+     ],
+     [
+      0.65,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -24.0,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "bp",
+     "corte": 1950,
+     "q": 6.0
+    }
+   ]
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "reverb",
+   "sala": 0.35,
+   "mezcla": 0.12,
+   "amortiguacion": 0.55
+  }
+ ]
+}

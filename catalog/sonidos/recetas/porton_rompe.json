@@ -1,0 +1,221 @@
+{
+ "id": "porton_rompe",
+ "categoria": "asalto",
+ "descripcion": "El portón revienta y caen tablones y hierros",
+ "duracion": 2.0,
+ "variantes": 3,
+ "canales": 1,
+ "pico_db": -5,
+ "capas": [
+  {
+   "tipo": "modal",
+   "material": "madera",
+   "freq": [
+    62,
+    78
+   ],
+   "t": 0,
+   "dur": 0.5,
+   "decaimiento": 0.5,
+   "golpe_ms": 7,
+   "ganancia_db": 0
+  },
+  {
+   "tipo": "granos",
+   "densidad": 160,
+   "freq_grano": [
+    500,
+    3800
+   ],
+   "dur_grano_ms": [
+    3,
+    16
+   ],
+   "q": 2.0,
+   "grano": "ruido",
+   "inicio": false,
+   "ganancia_db": -4,
+   "t": 0.0,
+   "dur": 0.5
+  },
+  {
+   "tipo": "ruido",
+   "color": "marron",
+   "t": 0,
+   "dur": 0.3,
+   "env": {
+    "puntos": [
+     [
+      0,
+      0
+     ],
+     [
+      0.009,
+      1
+     ],
+     [
+      0.06,
+      0.8
+     ],
+     [
+      0.3,
+      0
+     ]
+    ]
+   },
+   "ganancia_db": -3,
+   "fx": [
+    {
+     "tipo": "filtro",
+     "modo": "lp",
+     "corte": 1400,
+     "q": 0.707
+    }
+   ]
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    84,
+    190
+   ],
+   "t": 0.236,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -6.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    92,
+    243
+   ],
+   "t": 0.424,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -7.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    176,
+    228
+   ],
+   "t": 0.579,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -9.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    127,
+    197
+   ],
+   "t": 0.758,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -10.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    185,
+    202
+   ],
+   "t": 0.933,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -12.0
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    83,
+    241
+   ],
+   "t": 1.168,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -13.5
+  },
+  {
+   "tipo": "modal",
+   "material": "madera_hueca",
+   "freq": [
+    122,
+    216
+   ],
+   "t": 1.302,
+   "dur": 0.25,
+   "decaimiento": 0.3,
+   "golpe_ms": 3,
+   "ganancia_db": -15.0
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    430,
+    700
+   ],
+   "t": 0.05,
+   "dur": 0.45,
+   "decaimiento": 0.5,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    430,
+    700
+   ],
+   "t": 0.5,
+   "dur": 0.45,
+   "decaimiento": 0.5,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  },
+  {
+   "tipo": "modal",
+   "material": "metal",
+   "freq": [
+    430,
+    700
+   ],
+   "t": 0.9,
+   "dur": 0.45,
+   "decaimiento": 0.5,
+   "golpe_ms": 2,
+   "ganancia_db": -12
+  }
+ ],
+ "fx": [
+  {
+   "tipo": "filtro",
+   "modo": "lp",
+   "corte": 5200,
+   "q": 0.707
+  },
+  {
+   "tipo": "reverb",
+   "sala": 0.4,
+   "mezcla": 0.14,
+   "amortiguacion": 0.55
+  }
+ ]
+}
