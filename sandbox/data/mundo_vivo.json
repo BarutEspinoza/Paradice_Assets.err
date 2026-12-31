@@ -1,0 +1,18 @@
+{
+ "_nota": "Etapa 7, carril 7-C. Caravanas, fiestas, sequías, migraciones y humo. Valores de partida (supuesto). Segundos = reales (1 s = 1 min de juego).",
+ "caravanas": {
+  "salida_prob": 0.6, "max": 6, "destino_m": 5000, "vel_m_s": 1.4, "espera_s": 180, "excedente": 0.5, "lleva": 0.25, "clases": 3,
+  "ver_m": 90, "escolta_m": 30, "escolta_min": 0.5, "paga_parte": 0.15, "rep_escolta": 8, "rep_rescate": 10, "plazo_dias": 3
+ },
+ "emboscada": {
+  "prob": 0.2, "prob_guerra": 0.8, "campamento_m": 500, "cerca_m": 64, "enemigo": "bandido", "enemigos": 2, "aparecen_m": 14,
+  "dano_m": 8, "aguante": 100, "dano_s": 2.0, "perdida_resumida": 0.5, "guardias": 2, "rescate_m": 40
+ },
+ "fiestas": {"dia": 2, "comida": ["guiso", "pan", "carne_asada", "queso", "verdura", "bayas"], "rep": 3, "alcance_m": 6,
+  "nombres": {"primavera": "de las flores", "verano": "de la siega", "otono": "de la vendimia", "invierno": "de la lumbre"}},
+ "sequia": {"queda": 0.4, "precio": 1.5, "despues_dias": 4, "comida": ["trigo", "verdura", "bayas", "forraje", "pan"]},
+ "migracion": {"dias": 3, "animales": ["oveja", "cabra", "caballo"], "manada": 4, "cada_s": 30, "aparece_m": 30, "vel_m_s": 0.8,
+  "estaciones": ["primavera", "otono"]},
+ "humo": {"ver_m": 1500, "dibujo_m": 60},
+ "noticias": 6
+}

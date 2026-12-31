@@ -87,6 +87,7 @@ func srv_pull() -> void:
 		return
 	var sea := world.wg.sample2(floori(l["x"]), floori(l["z"])).y == WorldGen.W_SEA
 	var list := table(world.sky.season_at(l["x"], l["z"]), sea, not sea and world.wg.frozen(l["x"], l["z"]))
+	list = world.caravans.fish_table(list, sea)
 	if list.is_empty():
 		msg(id, "No pica nada aquí.")
 		return

@@ -112,9 +112,11 @@ func state_of(vid: Vector3i) -> Dictionary:
 func _refresh(st: Dictionary, v: Dictionary) -> void:
 	var day := world.clock.day()
 	var cycle := (day - 1) / int(Trade.cfg()["repone_dias"])
-	if cycle != int(st["cycle"]):
+	var restocked := cycle != int(st["cycle"])
+	if restocked:
 		Trade.restock(st, world.seed_value, cycle)
 		st["empty"] = {}
+	world.caravans.season_effects(st, v, restocked)
 	if world.sky.state(v["pos"].x, v["pos"].y) == "tormenta":
 		st["storm_day"] = day
 	if int(st["quest_day"]) != day:
@@ -421,6 +423,9 @@ func srv_finish(vid: Vector3i, qid: int) -> void:
 	var q := Quests.find(st, qid)
 	if q.is_empty() or q["by"] != w["name"] or not world.inv.has(id):
 		return
+	if q.has("caravan"):          # escolta y rescate los resuelve world.caravans al cumplirse
+		world._to(id, "cl_msg", ["Se paga al terminar el viaje."])
+		return
 	var copy := Inv.norm(world.inv[id]).duplicate(true)
 	if q["type"] == "cazar":
 		if int(q["kills"]) < int(q["n"]):
@@ -497,7 +502,7 @@ func view_for(pname: String, vid: Vector3i) -> Dictionary:
 		goods[item] = [Trade.buy_price(st, item, winter, res, r), Trade.sell_price(st, item, winter, res, r), int(st["stock"].get(item, 0))]
 	st.erase("recargo")
 	var gazette: Dictionary = st["gazette"].duplicate(true)
-	gazette["lines"] = outlaws.lines() + gazette["lines"]
+	gazette["lines"] = outlaws.lines() + world.factions.lines() + world.caravans.lines(vid) + gazette["lines"]
 	return {"id": vid, "name": v["name"], "kind": v["kind"], "rep": r, "rank": Reputation.rank(r), "goods": goods,
 		"quests": st["quests"].duplicate(true), "gazette": gazette, "me": pname,
 		"map_price": int(VillagePlan.data["cartografo"]["precio"])}

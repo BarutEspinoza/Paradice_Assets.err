@@ -106,7 +106,9 @@ var raids: Asalto                 # asaltos que recibes (autoridad del servidor)
 var alarm: Campana                # la campana de alarma (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
+var factions: Factions           # facciones (autoridad del servidor)
 var villages: Villages           # pueblos: comercio, reputación, encargos y gaceta (autoridad del servidor)
+var caravans: Caravanas           # caravanas, fiestas, sequías, migraciones y humo (autoridad del servidor)
 var layers: Capas                 # planos: excavado, agujeros y traslado (autoridad del servidor)
 var mining: Mineria               # picar, taladro, carga y viejo minero
 var rest: RestNet                # cama, sueño y saco al morir
@@ -240,6 +242,14 @@ func _ready() -> void:
 	villages.name = "Villages"
 	villages.world = self
 	add_child(villages)
+	factions = Factions.new()
+	factions.name = "Factions"
+	factions.world = self
+	add_child(factions)
+	caravans = Caravanas.new()
+	caravans.name = "Caravans"
+	caravans.world = self
+	add_child(caravans)
 	layers = Capas.new()
 	layers.name = "Layers"
 	layers.world = self
@@ -330,6 +340,8 @@ func _clear() -> void:
 	building.clear()
 	ruins.clear()
 	villages.clear()
+	factions.clear()
+	caravans.clear()
 	militia.clear()
 	alarm.clear()
 	boats.clear()
@@ -429,6 +441,7 @@ func load_state(data: Dictionary) -> void:
 	difficulty = String(data.get("difficulty", "normal"))
 	ruins.load_state(data)
 	villages.load_state(data)
+	caravans.load_state(data.get("caravans", {}))
 	mining.load_state(data)
 	boats.load_state(data)
 	mounts.load_state(data)
@@ -438,6 +451,7 @@ func load_state(data: Dictionary) -> void:
 	npcs.load_state(data.get("npcs", {}))
 	militia.load_state(data.get("militia", {}))
 	raids.load_state(data.get("raids", {}))
+	factions.load_state(data.get("factions", {}))
 	sky.season_days = int(data.get("season_days", 7))
 
 func save_dict() -> Dictionary:
@@ -451,7 +465,8 @@ func save_dict() -> Dictionary:
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
 		"npcs": npcs.save_data(), "militia": militia.save_data(), "raids": raids.save_data(),
 		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data(),
-		"boats": boats.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data()}
+		"boats": boats.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data(),
+		"caravans": caravans.save_data(), "factions": factions.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -1138,6 +1153,8 @@ func _process(delta: float) -> void:
 		rest.tick(delta)
 		ruins.tick(delta)
 		villages.tick(delta)
+		factions.tick(delta)
+		caravans.tick(delta)
 		fire.tick(delta)
 		defense.tick(delta)      # después de mover a todos: las trampas corrigen posiciones
 		_acc_regrow += delta
@@ -1412,6 +1429,7 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	animals.join(id)
 	npcs.join(id)
 	raids.join(id)
+	factions.join(id)
 	alarm.join(id)
 	boats.join(id)
 	mounts.join(id)
@@ -1436,6 +1454,7 @@ func srv_harvest(tx: int, tz: int) -> void:
 		return
 	_last_hit[id] = now
 	animals.on_harvest(id, t)
+	factions.on_harvest(id, t)
 	var kind: String = p["kind"]
 	var h: Dictionary = HARV[kind]
 	var pinv: Dictionary = Inv.norm(inv.get_or_add(id, {}))

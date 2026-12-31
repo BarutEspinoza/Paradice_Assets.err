@@ -17,6 +17,8 @@ var next_day := -1               # día del próximo asalto (-1 = sin fecha: aú
 var warned := false              # ya se ha anunciado el de `next_day`
 var scared := false              # se espantó al explorador: vienen menos
 var attack_h := 20.0
+var faction := ""                # facción que ataca ("" = bandidos)
+var target := ""                 # jugador al que van a por (solo facciones)
 var camp: Variant = null         # Vector2i del campamento (humo y, al volver, lo robado)
 var smoke: Variant = null        # casilla de su fogata
 var chest: Variant = null        # casilla del cofre con lo robado
@@ -51,6 +53,8 @@ func clear() -> void:
 	next_day = -1
 	warned = false
 	scared = false
+	faction = ""
+	target = ""
 	camp = null
 	smoke = null
 	chest = null
@@ -76,7 +80,8 @@ func save_data() -> Dictionary:
 	for id in raiders:          # lo que llevan encima acaba en su campamento
 		_add(pending, raiders[id]["bag"])
 	return {"next_day": next_day, "warned": warned, "scared": scared, "attack_h": attack_h, "camp": camp,
-		"smoke": smoke, "chest": chest, "loot": pending}
+		"smoke": smoke, "chest": chest, "loot": pending,
+		"faction": faction, "target": target}
 
 func load_state(d: Dictionary) -> void:
 	clear()
@@ -88,6 +93,8 @@ func load_state(d: Dictionary) -> void:
 	smoke = d.get("smoke")
 	chest = d.get("chest")
 	loot = d.get("loot", {}).duplicate()
+	faction = String(d.get("faction", ""))
+	target = String(d.get("target", ""))
 
 func join(peer: int) -> void:
 	if peer != multiplayer.get_unique_id():
@@ -114,6 +121,11 @@ func home() -> Variant:
 	var homes: Dictionary = world.building.homes
 	if homes.is_empty():
 		return null
+	if faction != "":        # una facción solo va a por su enemigo, y si está conectado
+		if not world.names.values().has(target) or not homes.has(target):
+			return null
+		var h: Vector3i = homes[target]
+		return Vector2(h.x + 0.5, h.z + 0.5)
 	var k: Vector3i = homes.values()[0]
 	for id in world.names:
 		if homes.has(world.names[id]):
@@ -191,6 +203,8 @@ func step(dt: float) -> void:
 	if scout != null:
 		_scout_step(passed)
 	var why := blocked()
+	if why != "" and faction != "" and not warned:
+		faction = ""
 	if why != "":
 		if why == "tranquila" and warned:
 			_cancel_warning()
@@ -213,12 +227,16 @@ func step(dt: float) -> void:
 func _cancel_warning() -> void:
 	warned = false
 	scared = false
+	faction = ""
 	_remove_scout()
 	_put_out()
 
 # ------------------------------------------------------------------ aviso
 ## Anuncia el asalto: humo en su campamento, huellas y un explorador mirando la finca.
 func warn() -> void:
+	var who: Dictionary = world.factions.raider()
+	faction = String(who.get("faction", ""))
+	target = String(who.get("player", ""))
 	var at: Variant = home()
 	if at == null:
 		return
@@ -248,6 +266,8 @@ func warn() -> void:
 		_scout_fled = false
 	world.alarm.suena("aviso_asalto")
 	_say("Humo en el %s y huellas cerca: alguien vigila la finca. Mañana habrá asalto." % _compass(at, Vector2(camp)))
+	if faction != "":
+		_say("Un estandarte en alto: son %s." % Factions.title(faction))
 
 static func _compass(from: Vector2, to: Vector2) -> String:
 	var v := to - from
@@ -371,9 +391,16 @@ func start(n: int = 0, from: Vector2 = Vector2.INF) -> bool:
 	var at: Variant = home()
 	if at == null or phase != "":
 		return false
+	if faction != "" and world.factions.attitude(faction, target) >= int(Factions.cfg("umbrales")["emboscada"]):
+		_cancel_warning()         # hubo arreglo
+		schedule(world.clock.day())
+		return false
 	_remove_scout()
 	if n <= 0:
 		n = size_for(wealth(at), people(at), world.difficulty == "dura", scared)
+		if faction != "":
+			n = maxi(world.factions.helped(n, target, faction), int(cfg("min")))
+	var troop: Array = COMPOSITION if faction == "" else world.factions.composition(faction, target)
 	if camp == null:
 		var dist: Array = cfg("campamento_m")
 		var spot := _open_around(at, randf() * TAU, float(dist[0]), float(dist[1]))
@@ -387,7 +414,7 @@ func start(n: int = 0, from: Vector2 = Vector2.INF) -> bool:
 	_reset()
 	var members: Array = []
 	for i in n:
-		var kind: String = "jefa" if i == 0 and n >= int(cfg("jefa_desde")) else COMPOSITION[i % COMPOSITION.size()]
+		var kind: String = "jefa" if i == 0 and n >= int(cfg("jefa_desde")) else troop[i % troop.size()]
 		var p := entry
 		for j in 40:
 			var q := entry + Vector2((i % 4) * 1.2 - 1.8, (i / 4) * 1.2) if j == 0 else entry + Vector2.from_angle(randf() * TAU) * randf_range(0.5, 5.0)
@@ -398,6 +425,8 @@ func start(n: int = 0, from: Vector2 = Vector2.INF) -> bool:
 		e.yaw = atan2(at.x - p.x, at.y - p.y)
 		e.set_meta("asalto", true)
 		e.add_to_group(Trampas.HOSTILES)
+		if faction != "":
+			world.factions.track(e, faction, target, "asalto", i == (1 if n >= int(cfg("jefa_desde")) else 0))
 		raiders[e.get_instance_id()] = {"node": e, "bag": {}, "job": {}, "t": 0.0, "pos": p}
 		members.append(e)
 	total = n
@@ -578,6 +607,7 @@ func _finish() -> void:
 	else:
 		_say("El asalto ha terminado: no se llevan nada.")
 		_put_out()
+	faction = ""
 	var kept := loot
 	_reset()
 	loot = kept

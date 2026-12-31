@@ -56,6 +56,8 @@ static func market(st: Dictionary, item: String, winter: bool, resource: String)
 	if winter and is_food(item):
 		p *= float(cfg()["invierno_comida"])
 	p *= kingdom_mult(resource, int(st["kingdom"]), item)
+	if is_food(item):
+		p *= float(st.get("sequia", 1.0))       # tras una sequía (world.caravans)
 	if scarce(st, item):
 		p *= float(cfg()["escasez_mult"])
 	return p * maxf(float(cfg()["saturacion_minima"]), 1.0 - float(cfg()["saturacion_por_unidad"]) * int(st["sold"].get(item, 0)))

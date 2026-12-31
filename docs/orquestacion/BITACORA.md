@@ -103,3 +103,4 @@
 8. Flojo: `test_escuadron` roza su límite (media 1,5–2,3 ms, límite 2) y a veces falla.
 9. Faltan: el pastor que encierra animales, huellas dibujadas, ariete y ballesta.
 10. Pendiente de probar por el propietario: que una finca preparada aguante sola y que una sin muros solo pierda bienes.
+- 2026-12-31 · ORCHESTRATOR_32, etapa 7 · facciones (~210 mil) y mundo vivo (~235 mil), Sonnet, unidos; guardado versión 10; 51 de 53 pruebas en verde en la tanda, y las dos que fallaron (unas facciones de mentira que chocaban con las reales, y una compra que no contaba el pan cargado en caravana) ajustadas y repetidas aparte · falta arte y audio

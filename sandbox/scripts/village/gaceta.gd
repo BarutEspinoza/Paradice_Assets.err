@@ -24,5 +24,5 @@ static func edition(st: Dictionary, facts: Array, day: int, season_days: int, se
 	if winter:
 		lines.append({"kind": "precio", "t": "Es invierno: la comida está más cara."})
 	for q in st["quests"]:
-		lines.append({"kind": "encargo", "quest": q["id"], "t": "%s. Paga %d monedas, hasta el día %d." % [Quests.text(q), q["reward"], q["until"]]})
+		lines.append({"kind": "encargo", "quest": q["id"], "t": "%s. %s, hasta el día %d." % [Quests.text(q), Quests.pay(q), q["until"]]})
 	return {"issue": idx, "season": Weather.season_name(season), "day": day, "lines": lines}

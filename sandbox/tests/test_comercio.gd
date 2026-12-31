@@ -216,8 +216,11 @@ func trade_tests(v: Dictionary, stall: Vector2i) -> void:
 			await process_frame
 	await secs(1.0)
 	var got := has(1, "pan") + has(peer2, "pan")
-	check(got + int(st["stock"]["pan"]) == 30 and got == 30 and st["stock"]["pan"] == 0,
-		"50 compras a la vez de 30 panes: salen 30 (%d+%d), ni uno más" % [has(1, "pan"), has(peer2, "pan")])
+	var viaja := 0        # el pan que una caravana haya cargado mientras tanto
+	for c in w.caravans.list.values():
+		viaja += int(c["cargo"].get("pan", 0))
+	check(got + viaja + int(st["stock"]["pan"]) == 30 and got >= 20 and st["stock"]["pan"] == 0,
+		"50 compras a la vez de 30 panes: salen 30 (%d+%d, %d en caravana), ni uno más" % [has(1, "pan"), has(peer2, "pan"), viaja])
 	check(has(1, "moneda") >= 0 and has(peer2, "moneda") >= 0 and has(1, "moneda") < 999, "monedas cobradas y nunca negativas")
 
 	# con lo justo

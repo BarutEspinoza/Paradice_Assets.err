@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "notas": "Facciones (etapa 7, carril 7-A/B). Todos los números son propuestas; se ajustan sin tocar código.",
+  "umbrales": {"trato": 40, "emboscada": -60, "alianza": 40, "guerra": -40, "histeresis": 15},
+  "facciones": {
+    "rastrojeros": {"nombre": "Los Rastrojeros", "gente": 3, "gente_max": 8, "tierra": {"tronco": 400, "bayas": 200}, "rebrote": {"tronco": 12, "bayas": 10},
+      "comida": "bayas", "obra": "tronco", "tropa": ["bandido_escudo", "bandido_arquero", "bandido"]},
+    "rio": {"nombre": "La Gente del río", "gente": 4, "gente_max": 9, "tierra": {"pescado": 250, "fibra": 200}, "rebrote": {"pescado": 14, "fibra": 6},
+      "comida": "pescado", "obra": "fibra", "agua": true, "tropa": ["bandido_lanza", "bandido_arquero", "bandido"]},
+    "grises": {"nombre": "Los Grises de la montaña", "gente": 3, "gente_max": 7, "tierra": {"piedra": 500, "mineral_hierro": 200, "carne_cruda": 90}, "rebrote": {"piedra": 8, "mineral_hierro": 3, "carne_cruda": 5},
+      "comida": "carne_cruda", "obra": "piedra", "tropa": ["bandido_escudo", "bandido_lanza", "bandido"]}
+  },
+  "metas": {"turnos_dia": 6, "recoge_por_persona": 2, "despensa_dias": 4, "nivel_max": 3, "coste_nivel": 20, "coste_fogata": 4, "sobrante": 30, "venta_de_golpe": 10},
+  "actos": {"comerciar": 3, "regalo": 4, "curar": 10, "devolver": 12, "perdonar": 10, "quitar_recursos": -3, "defensa": -3, "atacar": -15, "matar": -30, "saquear": -40},
+  "topes_dia": {"comerciar": 9, "regalo": 20, "curar": 20, "quitar_recursos": -9, "defensa": -9},
+  "contagio": {"alianza": 0.4, "guerra": -0.25},
+  "olvido": {"memoria": 0.7, "calma_por_dia": 1},
+  "regalos": {"vendaje": "curar", "pocion_salud": "curar"},
+  "trato": {"recargo": 1.3, "paga": 0.6, "saqueo": 0.2, "alcance_m": 8},
+  "relaciones": {"rastrojeros|rio": 5, "grises|rastrojeros": -20, "grises|rio": 0},
+  "politica": {"ruido": 9, "vuelta_base": 0.02, "trueque": 3, "trueque_prob": 0.3, "hambre": 6, "roce_prob": 0.1, "roce": 22, "asalto_prob": 0.35, "botin": 0.2, "pueblos_m": 1500, "pueblos_max": 4, "noticias_max": 12},
+  "emboscada": {"territorio_m": 120, "n": 3, "cada_dias": 2, "distancia_m": 14, "lejos_m": 70, "max_s": 240},
+  "rivales": {"max": 6, "vuelve_dias": 3,
+    "apodos": {"arco": "Parapeto", "lanza": "Quiebralanzas", "espada": "Cicatriz", "fuego": "Quemado", "manos": "Puños"},
+    "respuesta": {"arco": "bandido_escudo", "lanza": "bandido_arquero", "espada": "bandido_lanza", "fuego": "bandido_arquero", "manos": "bandido"},
+    "nombres": ["Bruna", "Tasio", "Mencía", "Ordoño", "Iria", "Fermín", "Sancha", "Lope"]},
+  "campamento": {"radio_m": [220, 520], "vista_m": 90},
+  "rangos": [["asentamiento", 0, 0, 0], ["aldea", 3, 1, 0], ["pueblo", 6, 4, 1], ["ciudad", 10, 8, 2], ["reino", 18, 12, 4]],
+  "tributo": {"cada_dias": 7, "unidades": 5}
+}

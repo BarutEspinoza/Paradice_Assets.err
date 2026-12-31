@@ -921,6 +921,13 @@ func _act_nearest(repeat: bool = false) -> bool:
 		if not repeat:
 			ui.open_trade(shop["id"], shop["tab"])
 		return not repeat
+	if not repeat and world.caravans.act(local_player):
+		return true
+	var camp := world.factions.near_camp(Vector2(local_player.px, local_player.pz))
+	if camp != "":
+		if not repeat:
+			ui.open_faction(camp)
+		return not repeat
 	if not repeat and world.explore_use(local_player, held()):
 		return true
 	if not repeat and _talk():
@@ -1176,9 +1183,15 @@ func _hud_info(delta: float) -> void:
 	var explore := world.explore_prompt(lp, held())
 	if explore != "":
 		info = explore
+	var feast := world.caravans.prompt(Vector2(lp.px, lp.pz))
+	if feast != "":
+		info = feast
 	var shop := world.villages.prompt(Vector2(lp.px, lp.pz))
 	if shop != "":
 		info = shop
+	var camp := world.factions.near_camp(Vector2(lp.px, lp.pz))
+	if camp != "":
+		info = "%s Tratar con %s" % [InputHints.tag("F", "X"), Factions.title(camp)]
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]

@@ -15,7 +15,15 @@ static func text(q: Dictionary) -> String:
 			return "Hay enfermos: trae %d %s" % [q["n"], Economy.name_of(q["item"]).to_lower()]
 		"reparar":
 			return "La tormenta rompió tejados: trae %d %s" % [q["n"], Economy.name_of(q["item"]).to_lower()]
+		"escolta":
+			return "Escolta la caravana que va a %s" % q["dest"]
+		"rescate":
+			return "Rescata la carga de la caravana que iba a %s" % q["dest"]
 	return "Los lobos rondan: caza %d (llevas %d)" % [q["n"], q.get("kills", 0)]
+
+## La paga, en palabras: en los encargos de caravana es parte de la carga.
+static func pay(q: Dictionary) -> String:
+	return ("Paga en género (vale %d)" if q.has("caravan") else "Paga %d monedas") % q["reward"]
 
 static func _has(list: Array, type: String) -> bool:
 	return list.any(func(q): return q["type"] == type)

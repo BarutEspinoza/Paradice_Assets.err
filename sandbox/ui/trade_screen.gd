@@ -174,11 +174,13 @@ func _build_quests(p: Control, v: Dictionary) -> void:
 		var r := _row(list, 70)
 		var qid: int = q["id"]
 		UIKit.label(r, Quests.text(q), 14, 8, 16, UIKit.INK, 540)
-		UIKit.label(r, "Paga %d monedas · reputación +%d · hasta el día %d" % [q["reward"], q["rep"], q["until"]], 14, 42, 13, UIKit.MUTED)
+		UIKit.label(r, "%s · reputación +%d · hasta el día %d" % [Quests.pay(q), q["rep"], q["until"]], 14, 42, 13, UIKit.MUTED)
 		var mine: bool = q["by"] == v["me"]
 		var b: Button
 		if q["by"] == "":
 			b = UIKit.button(r, "Aceptar", 580, 16, 140, 38, _do.bind("srv_accept", [qid]), "verde")
+		elif mine and q.has("caravan"):
+			UIKit.label(r, "En marcha", 580, 24, 14, UIKit.MUTED)
 		elif mine:
 			b = UIKit.button(r, "Entregar", 580, 16, 140, 38, _do.bind("srv_finish", [qid]), "verde")
 		else:
