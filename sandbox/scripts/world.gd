@@ -67,6 +67,7 @@ var lights: Lights               # oscuridad y alcance de las luces
 var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var rest: RestNet                # cama, sueño y saco al morir
+var sky: Climate                  # estación y tiempo
 var hora: float:                 # 0..24; lo leen audio y luces
 	get:
 		return clock.hour() if clock != null else Clock.START_H
@@ -151,6 +152,10 @@ func _ready() -> void:
 	rest.name = "Rest"
 	rest.world = self
 	add_child(rest)
+	sky = Climate.new()
+	sky.name = "Sky"
+	sky.world = self
+	add_child(sky)
 	for k in ["horno", "fundicion"]:
 		if not pack.sprites.has("eco_" + k):
 			pack.sprites["eco_" + k] = ItemIcons.station_info("eco_" + k, k)
@@ -266,6 +271,7 @@ func load_state(data: Dictionary) -> void:
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
 	rest.load_state(data)
+	sky.season_days = int(data.get("season_days", 7))
 
 func save_dict() -> Dictionary:
 	var players := saved_players.duplicate(true)
@@ -274,7 +280,7 @@ func save_dict() -> Dictionary:
 	return {"seed": seed_value, "gen": gen, "radius": radius, "time": game_time, "diffs": diffs.duplicate(true),
 		"players": players, "host": names.get(1, host_name), "drops": drops.duplicate(true),
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
-		"clock0": clock.zero, "difficulty": difficulty,
+		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true)}
 
 # ------------------------------------------------------------------ diffs

@@ -16,6 +16,7 @@ var moving: bool = false
 var hp: float = 100.0
 var stamina: float = 100.0        # aguante (replicado y guardado)
 var exhausted := false            # al llegar a 0: sin esprintar ni rodar hasta recuperarse un poco
+var weather_regen_mult := 1.0     # gancho para el frío y el calor
 var stamina_regen_mult := 1.0     # gancho para el hambre (< 1 recupera mas despacio)
 var food: float = 100.0           # comida 0-100 (replicada y guardada); poca comida: no se recupera aguante
 var _hp_seen := -1.0
@@ -559,7 +560,7 @@ func spend(cost: float) -> void:
 func _regen(delta: float) -> void:
 	_rest_t += delta
 	if _rest_t >= REGEN_DELAY:
-		stamina = minf(STAMINA_MAX, stamina + REGEN_RATE * stamina_regen_mult * delta)
+		stamina = minf(STAMINA_MAX, stamina + REGEN_RATE * stamina_regen_mult * weather_regen_mult * delta)
 	if exhausted and stamina >= RECOVERED:
 		exhausted = false
 

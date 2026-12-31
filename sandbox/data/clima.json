@@ -1,0 +1,26 @@
+{
+ "_nota": "Del plan, secciones «Reloj del planeta» y «Clima». Probabilidades en % por bloque de 4 h.",
+ "estaciones": ["primavera", "verano", "otono", "invierno"],
+ "dias_por_estacion": 7,
+ "bloque_h": 4,
+ "repite_anterior": 0.4,
+ "celda_m": 2000,
+ "estados": ["despejado", "nublado", "lluvia", "tormenta", "niebla", "nieve", "ventisca"],
+ "prob": {
+  "templada": [[40,25,22,6,7,0,0], [55,20,10,13,2,0,0], [30,28,22,6,14,0,0], [30,28,8,0,9,20,5]],
+  "fria":     [[35,30,8,0,7,17,3], [45,30,15,4,6,0,0], [28,34,8,0,10,16,4], [20,25,0,0,5,32,18]],
+  "seca":     [[80,15,3,2,0,0,0], [90,7,0,3,0,0,0], [75,18,4,3,0,0,0], [70,20,6,2,2,0,0]],
+  "pantano":  [[25,25,25,8,17,0,0], [35,20,20,15,10,0,0], [20,25,25,5,25,0,0], [25,30,20,2,23,0,0]],
+  "costa":    [[40,25,18,7,10,0,0], [60,20,8,10,2,0,0], [25,30,20,15,10,0,0], [25,30,22,13,7,3,0]],
+  "montana":  [[30,30,15,5,10,8,2], [45,28,12,10,5,0,0], [25,30,15,5,10,12,3], [18,22,0,0,8,32,20]]
+ },
+ "temperatura": {
+  "templada": [15, 25, 13, 3], "fria": [2, 10, 0, -12], "seca": [28, 36, 27, 18],
+  "pantano": [20, 29, 18, 9], "costa": [17, 24, 16, 8], "montana": [6, 14, 4, -8]
+ },
+ "ajuste_temperatura": {"noche": -6, "lluvia": -4, "tormenta": -4, "viento": -3, "nieve": -6, "ventisca": -6},
+ "viento": {"nombres": ["calma", "brisa", "fuerte", "vendaval"], "prob": [40, 40, 15, 5]},
+ "vista": {"niebla": 0.5, "ventisca": 0.35},
+ "oido": {"lluvia": 0.7, "tormenta": 0.7},
+ "huerto": {"primavera": 1.0, "verano": 1.0, "otono": 1.1, "invierno": 0.0}
+}

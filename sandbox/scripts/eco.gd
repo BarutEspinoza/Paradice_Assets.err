@@ -395,7 +395,9 @@ func produce(dt: float) -> void:
 		if n >= cap:
 			b["t"] = 0.0
 			continue
-		var t := float(b.get("t", 0.0)) + dt
+		# el huerto crece según la estación (en invierno se para sin perder lo almacenado)
+		var grow: float = float(Weather.data["huerto"][world.sky.season_name()]) if b["type"] == "huerto" else 1.0
+		var t := float(b.get("t", 0.0)) + dt * grow
 		var before := n
 		var main: String = Economy.data["edificios"][b["type"]]["principal"]
 		while t >= float(lv["ciclo"]) and n < cap:
