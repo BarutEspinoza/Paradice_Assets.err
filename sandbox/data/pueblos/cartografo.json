@@ -1,0 +1,13 @@
+{
+ "id": "cartografo",
+ "tipo": "cartografo",
+ "material": "piedra",
+ "techo": "piedra",
+ "planta": [
+  "##V##",
+  "#t..#",
+  "V...V",
+  "#...#",
+  "#VD##"
+ ]
+}

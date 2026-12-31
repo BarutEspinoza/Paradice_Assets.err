@@ -1,0 +1,13 @@
+{
+ "id": "casa_adobe",
+ "tipo": "casa",
+ "material": "adobe",
+ "techo": "adobe",
+ "planta": [
+  "###V###",
+  "#b....#",
+  "V...t.V",
+  "#.....#",
+  "##VD###"
+ ]
+}

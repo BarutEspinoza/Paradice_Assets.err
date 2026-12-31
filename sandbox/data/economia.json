@@ -28,6 +28,12 @@
   }
  },
  "objetos": {
+  "moneda": {
+   "nombre": "Moneda",
+   "color": "ffd24a",
+   "forma": "monton",
+   "pila": 999
+  },
   "mineral_plata": {
    "nombre": "Mineral de plata",
    "color": "dfe6ee",

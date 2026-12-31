@@ -1,0 +1,62 @@
+{
+ "_nota": "Etapa 5, carril 5-C. Precios, existencias, reputación, encargos y gente. Valores de partida (supuesto): ajustables sin tocar código.",
+ "plantillas": {"aldea": "aldea", "pueblo": "pueblo", "ciudad": "pueblo"},
+ "nombres": {
+  "inicio": ["Vado", "Valle", "Puente", "Fuente", "Prado", "Molino", "Encina", "Peña", "Roble", "Arroyo", "Cruz", "Soto"],
+  "fin": ["Alto", "Bajo", "Viejo", "Nuevo", "del Lobo", "de la Sal", "Claro", "Hondo", "de las Cabras", "del Cuervo", "Verde", "Seco"]
+ },
+ "comercio": {
+  "repone_dias": 2, "venta": 0.5,
+  "invierno_comida": 1.5, "escasez_bajo": 0.4, "escasez_mult": 1.25,
+  "saturacion_por_unidad": 0.02, "saturacion_minima": 0.5,
+  "rep_precio": 25, "rep_descuento": 0.10, "rep_prima_venta": 0.10,
+  "rep_sin_trato": -50,
+  "falta_prob": 0.3, "falta_queda": 0.2,
+  "alcance_m": 5.0,
+  "comida": ["bayas", "carne_cruda", "carne_asada", "pescado", "pescado_asado", "huevo", "pan", "tortilla", "carne_curada", "queso", "mermelada", "guiso", "leche", "trigo", "verdura", "miel"],
+  "recurso_barato": {
+   "estaño": ["mineral_estano", "lingote_estano"], "especias": ["guiso", "carne_curada"], "seda": ["tela", "cuerda"],
+   "madera ligera": ["tronco", "tablones"], "sal": ["sal", "carne_curada"], "ámbar": ["resina", "miel"],
+   "mármol": ["piedra", "piedra_cortada"], "añil": ["tela", "lana"]
+  },
+  "recurso_mult": 0.7
+ },
+ "precios": {
+  "tronco": 4, "tablones": 2, "palos": 2, "piedra": 4, "piedra_cortada": 6, "arcilla": 4, "arena": 2, "fibra": 2, "cuerda": 8,
+  "carbon": 6, "resina": 6, "sal": 8, "tela": 16, "cuero": 14, "piel": 8, "lana": 10, "clavos": 4, "vidrio": 8,
+  "mineral_hierro": 10, "mineral_cobre": 8, "mineral_estano": 10, "lingote_hierro": 24, "lingote_cobre": 18, "lingote_estano": 22,
+  "bayas": 2, "trigo": 4, "verdura": 4, "pan": 10, "carne_cruda": 6, "carne_asada": 12, "pescado": 6, "pescado_asado": 12,
+  "huevo": 4, "leche": 6, "queso": 16, "miel": 12, "carne_curada": 16, "guiso": 22, "forraje": 4,
+  "vendaje": 14, "pocion_salud": 40, "flechas": 2, "antorcha": 4, "semilla_cultivo": 4,
+  "hacha_piedra": 30, "pico_piedra": 30, "pala_piedra": 24, "hacha_hierro": 90, "pico_hierro": 90, "martillo": 40, "azada": 30,
+  "cana_pescar": 26, "cubo": 30, "lazo": 20, "mochila_intermedia": 140
+ },
+ "surtido": {
+  "tronco": [40, 80], "tablones": [60, 120], "piedra": [30, 80], "fibra": [30, 50], "cuerda": [8, 20], "carbon": [10, 30],
+  "sal": [15, 30], "tela": [0, 16], "cuero": [0, 12], "clavos": [0, 40], "vidrio": [0, 20],
+  "lingote_hierro": [0, 10], "lingote_cobre": [0, 10],
+  "bayas": [20, 30], "trigo": [30, 60], "verdura": [20, 40], "pan": [20, 40], "carne_asada": [8, 20], "queso": [6, 16],
+  "huevo": [12, 24], "miel": [4, 10], "forraje": [30, 60], "semilla_cultivo": [20, 40],
+  "vendaje": [4, 10], "pocion_salud": [1, 4], "flechas": [20, 60], "antorcha": [20, 40],
+  "hacha_piedra": [2, 4], "pico_piedra": [2, 4], "pala_piedra": [1, 3], "hacha_hierro": [0, 2], "pico_hierro": [0, 2],
+  "martillo": [1, 2], "azada": [1, 3], "cana_pescar": [1, 2], "cubo": [1, 3], "lazo": [1, 2], "mochila_intermedia": [0, 1]
+ },
+ "cartografo": {"precio": 60, "radio_m": 1500},
+ "reputacion": {"min": -100, "max": 100, "precios": 25, "expertos": 50, "aliados": 75,
+  "por_monedas": 50, "max_comercio_dia": 3, "robo": -15, "violencia": -20, "defensa": 10, "encargo_vencido": -3},
+ "encargos": {
+  "max_abiertos": 3, "plazo_dias": 6, "escasez": 0.5,
+  "entregar": {"n": [6, 20], "paga": 0.8, "rep": 8},
+  "medicina": {"item": "vendaje", "n": [2, 4], "paga": 0.8, "rep": 10},
+  "reparar": {"item": "tablones", "n": [20, 40], "paga": 0.8, "rep": 10},
+  "cazar": {"especie": "lobo", "n": [2, 4], "paga_cada": 20, "rep": 10, "radio_m": 600, "cerca_jugador_m": 40}
+ },
+ "gente": {
+  "cuantos": {"aldea": 2, "pueblo": 4, "ciudad": 5}, "cambian_dias": 7,
+  "nombres": ["Alba", "Bruno", "Clara", "Diego", "Elvira", "Fabián", "Greta", "Hugo", "Inés", "Julián", "Lola", "Mateo", "Nuria", "Olmo", "Petra", "Ramiro", "Sancha", "Tadeo", "Urraca", "Vera"],
+  "oficios": ["agricultor", "leñador", "minero", "pastor", "cocinero", "constructor", "guardia", "cazador", "comerciante", "sanador"],
+  "rasgos": ["valiente", "prudente", "madrugador", "noctámbulo", "glotón", "ordenado", "charlatán", "manitas"],
+  "aspectos": ["persona_5_aldeano", "persona_2_granjero", "persona_4_minero", "persona_3_herrero", "persona_8_guardia", "persona_6_mercader", "persona_9_aventurero"],
+  "sueldo_base": 2, "sueldo_por_nivel": 2
+ }
+}

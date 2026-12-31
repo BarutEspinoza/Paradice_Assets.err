@@ -167,8 +167,9 @@ func world_tests() -> void:
 	check(w.building.can_place("muro", Vector3i(free.x, 0, free.y)) == Building.SITE_WHY, "no se pueden poner bloques dentro")
 	check(w.can_place("cofre", free) == Building.SITE_WHY, "ni estaciones")
 	check(w.building.site_at(c + Vector2i(0, 20)).is_empty(), "fuera de la reserva sí")
-	var villages: Array = w.wg.sites_near(0.0, 0.0, 800.0, WorldMacro.K_VILLAGE)
-	check(not villages.is_empty(), "hay una aldea sin contenido")
+	# las aldeas ya tienen casas (test_comercio); los campamentos aún no
+	var villages: Array = w.wg.sites_near(0.0, 0.0, 8000.0, WorldMacro.K_CAMP)
+	check(not villages.is_empty(), "hay un campamento sin contenido")
 	var vc := SiteStamps.center_tile(villages[0], off)
 	var found: Dictionary = w.building.stamps.layout(villages[0], off)["blocks"]
 	check(not found.is_empty() and found.values().all(func(b): return b["p"] == "suelo"), "claro con cimientos (%d losas)" % found.size())

@@ -1,0 +1,13 @@
+{
+ "id": "casa",
+ "tipo": "casa",
+ "material": "madera",
+ "techo": "ladrillo",
+ "planta": [
+  "##V#V##",
+  "#b...b#",
+  "V..t..V",
+  "#.....#",
+  "##VDV##"
+ ]
+}

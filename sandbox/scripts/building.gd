@@ -404,6 +404,9 @@ func srv_remove(k: Vector3i) -> void:
 	var b := get_block(k)
 	if b.is_empty() or not _near(id, Vector2i(k.x, k.z)):
 		return
+	if world.villages.protects(k):
+		world._to(id, "cl_msg", ["Es del pueblo: no se desmonta."])
+		return
 	if b.has("top"):
 		k.y -= int(b["top"])
 		b = get_block(k)

@@ -672,7 +672,9 @@ func toggle_craft() -> void:
 		return
 	var near := _nearest_bld()
 	var type: String = "" if near.is_empty() or near["dist"] > 2.5 else world.get_bld(near["tile"])["type"]
-	if type == "cofre":
+	if type == "gaceta":
+		open_board(near["tile"])
+	elif type == "cofre":
 		ui.open_chest(near["tile"])
 	elif type != "" and World.BUILD[type].has("prod"):
 		ui.open_building(near["tile"])
@@ -690,6 +692,14 @@ func _upgrade(t: Vector2i) -> void:
 			return
 		_upgrade_ask = {}
 	world.ask("srv_upgrade", [t.x, t.y])
+
+## Tablón propio: la gaceta del pueblo más cercano.
+func open_board(t: Vector2i) -> void:
+	var v := world.villages.nearest(Vector2(t.x + 0.5, t.y + 0.5))
+	if v.is_empty():
+		world.message.emit("No hay ningún pueblo lo bastante cerca para traer noticias.")
+	else:
+		ui.open_trade(v["id"], "gaceta", true)
 
 ## Abre o cierra la puerta que haya al alcance.
 func try_door() -> bool:
@@ -814,7 +824,9 @@ func _act(e: Dictionary) -> void:
 	if e["type"] == "bld":
 		var type: String = world.get_bld(e["tile"]).get("type", "")
 		var def: Dictionary = World.BUILD.get(type, {})
-		if type == "cama":
+		if type == "gaceta":
+			open_board(e["tile"])
+		elif type == "cama":
 			world.rest.ask("srv_use_bed", [e["tile"]])
 		elif type == "pozo_cubierto":
 			if held() == "cubo":
@@ -890,6 +902,11 @@ func _act_nearest(repeat: bool = false) -> bool:
 		return false
 	if repeat and (not local_player.ride.is_empty() or world.explore_prompt(local_player, held()) != ""):
 		return false
+	var shop := world.villages.target(Vector2(local_player.px, local_player.pz))
+	if not shop.is_empty():
+		if not repeat:
+			ui.open_trade(shop["id"], shop["tab"])
+		return not repeat
 	if not repeat and world.explore_use(local_player, held()):
 		return true
 	if world.layers.act(local_player) or world.mining.act(local_player, dig_tile(), self):
@@ -1131,6 +1148,9 @@ func _hud_info(delta: float) -> void:
 	var explore := world.explore_prompt(lp, held())
 	if explore != "":
 		info = explore
+	var shop := world.villages.prompt(Vector2(lp.px, lp.pz))
+	if shop != "":
+		info = shop
 	var door: Variant = world.building.door_near(lp.px, lp.pz, lp.facing)
 	if door != null:
 		info = "%s %s puerta" % [InputHints.tag("F", "X"), "cerrar" if world.building.get_block(door).get("o", false) else "abrir"]

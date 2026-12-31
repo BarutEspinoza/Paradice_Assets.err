@@ -63,6 +63,7 @@ const BUILD := {
 	"bebedero": {"half": Vector2(0.45, 0.3), "solid": false, "label": "Bebedero", "sprite": "eco_bebedero"},
 	"gallinero": {"half": Vector2(0.45, 0.42), "solid": true, "label": "Gallinero", "sprite": "eco_gallinero"},
 	"colmenar": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Colmenar", "sprite": "eco_colmenar"},
+	"gaceta": {"half": Vector2(0.4, 0.15), "solid": true, "label": "Gaceta", "sprite": "dec_signpost"},
 	"flor": {"half": Vector2(0.2, 0.2), "solid": false, "label": "Flor", "sprite": "nat_daisy"},
 }
 const MAX_LEVEL := 5
@@ -93,6 +94,7 @@ var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var animals: AnimalDirector      # vida animal (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
+var villages: Villages           # pueblos: comercio, reputación, encargos y gaceta (autoridad del servidor)
 var layers: Capas                 # planos: excavado, agujeros y traslado (autoridad del servidor)
 var mining: Mineria               # picar, taladro, carga y viejo minero
 var rest: RestNet                # cama, sueño y saco al morir
@@ -198,6 +200,10 @@ func _ready() -> void:
 	ruins.world = self
 	add_child(ruins)
 	building.stamps.template_of = ruins.template_of
+	villages = Villages.new()
+	villages.name = "Villages"
+	villages.world = self
+	add_child(villages)
 	layers = Capas.new()
 	layers.name = "Layers"
 	layers.world = self
@@ -287,6 +293,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 func _clear() -> void:
 	building.clear()
 	ruins.clear()
+	villages.clear()
 	boats.clear()
 	mounts.clear()
 	diving.clear()
@@ -383,6 +390,7 @@ func load_state(data: Dictionary) -> void:
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
 	ruins.load_state(data)
+	villages.load_state(data)
 	mining.load_state(data)
 	boats.load_state(data)
 	mounts.load_state(data)
@@ -401,7 +409,7 @@ func save_dict() -> Dictionary:
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
 		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data(),
-		"boats": boats.save_data(), "mounts": mounts.save_data()}
+		"boats": boats.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -526,6 +534,7 @@ func solids_near(x: float, z: float) -> Array:
 					res.append([t.x + 0.5 + p["off"].x, t.y + 0.5 + p["off"].y, 0.0, 0.0, r])
 	res.append_array(building.solids(x, z))
 	res.append_array(ruins.solids(x, z))
+	res.append_array(villages.solids(x, z))
 	return res
 
 # ------------------------------------------------------------------ objetos en el suelo
@@ -950,6 +959,7 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 	chunks[cc] = entry
 	building.on_chunk(cc)
 	ruins.on_chunk(cc, entry)
+	villages.on_chunk(cc, entry)
 	for p in data["props"]:
 		if not is_removed(p["t"]) and not covered(p):
 			_spawn_prop(entry, p)
@@ -1080,6 +1090,7 @@ func _process(delta: float) -> void:
 		fishing.tick(delta)
 		rest.tick(delta)
 		ruins.tick(delta)
+		villages.tick(delta)
 		fire.tick(delta)
 		_acc_regrow += delta
 		if _acc_prod >= 1.0:

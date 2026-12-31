@@ -2,7 +2,8 @@
 class_name SiteStamps
 extends RefCounted
 ## Bloques base de los sitios (MUNDO_V3.md §6). No se guardan: salen de la semilla y de data/ruinas/; en los diffs
-## solo quedan los cambios (bloque base quitado = {}). Las ruinas usan una plantilla; los sitios que aún no tienen
+## solo quedan los cambios (bloque base quitado = {}). Las ruinas usan una plantilla y los pueblos su trazado
+## (scripts/village/plano.gd); los sitios que aún no tienen
 ## contenido enseñan un claro con cimientos. En v1/v2 no hay sitios y todo sale vacío.
 
 const DIR := "res://data/ruinas"
@@ -125,6 +126,8 @@ func layout(site: Dictionary, off: Vector2i) -> Dictionary:
 		if templates().has(tid):
 			res["tpl"] = tid
 			_stamp(res, templates()[tid], c, int(site["rot"]))
+	elif VillagePlan.is_village(site):
+		VillagePlan.stamp(res["blocks"], site, c)
 	elif int(site["plane"]) == 0 and site["kind"] != WorldMacro.K_SINK:
 		_foundations(res["blocks"], site, c)
 	_layouts[id] = res

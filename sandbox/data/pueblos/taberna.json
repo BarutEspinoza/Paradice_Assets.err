@@ -1,0 +1,15 @@
+{
+ "id": "taberna",
+ "tipo": "taberna",
+ "material": "ladrillo",
+ "techo": "ladrillo",
+ "planta": [
+  "##V##V##V##",
+  "#.........#",
+  "V.st..st..V",
+  "#.........#",
+  "V.st..st..V",
+  "#.........#",
+  "##V##D##V##"
+ ]
+}

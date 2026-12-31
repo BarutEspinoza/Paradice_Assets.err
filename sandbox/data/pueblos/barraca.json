@@ -1,0 +1,14 @@
+{
+ "id": "barraca",
+ "tipo": "barraca",
+ "material": "madera",
+ "techo": "adobe",
+ "planta": [
+  "##V##V##",
+  "#b.b.bb#",
+  "V......V",
+  "#b.b.bb#",
+  "V..tt..V",
+  "###DV###"
+ ]
+}

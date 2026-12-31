@@ -15,6 +15,7 @@ var inv_panel: InventoryScreen
 var chest_panel: ChestScreen
 var bld_panel: BuildingScreen
 var craft: CraftScreen
+var trade: TradeScreen
 var debug_panel: PanelContainer
 var hotbar: Control
 var job_box: PanelContainer
@@ -39,6 +40,7 @@ func setup(p_main: Node) -> void:
 	chest_panel = ChestScreen.new()
 	bld_panel = BuildingScreen.new()
 	craft = CraftScreen.new()
+	trade = TradeScreen.new()
 	for p in panels():
 		add_child(p)
 		p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -48,7 +50,7 @@ func setup(p_main: Node) -> void:
 	world.eco.milestone.connect(_on_milestone)
 
 func panels() -> Array:
-	return [inv_panel, chest_panel, bld_panel, craft]
+	return [inv_panel, chest_panel, bld_panel, craft, trade]
 
 ## Panel de partida abierto, o null.
 func active_panel() -> GamePanel:
@@ -146,6 +148,11 @@ func open_building(t: Vector2i) -> void:
 	close_all()
 	bld_panel.tile = t
 	bld_panel.open_panel()
+
+## Puesto, tablón o cartógrafo de un pueblo. `own` = tablón construido por un jugador.
+func open_trade(vid: Vector3i, tab: String, own: bool = false) -> void:
+	close_all()
+	trade.open_on(vid, tab, own)
 
 # ------------------------------------------------------------------ ayudas de prueba
 func _build_debug() -> void:
