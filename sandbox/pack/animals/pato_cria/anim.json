@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "Las rutas de «hoja» parten de pack/animals/. avance_px: píxeles que el juego mueve al animal (hacia donde mira) al entrar en cada fotograma. monton/crece: un fotograma por tamaño. vivero/girar: un fotograma por cada 45° del brazo (radio 2 m, fila 0).",
+ "especies": {
+  "pato_cria": {
+   "cuadro": [
+    14,
+    12
+   ],
+   "ancla": [
+    7,
+    7
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "pato_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "pato_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 12,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.333,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "velocidad_m_s": 0.125
+    },
+    "comer": {
+     "hoja": "pato_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "pato_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "pato_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  }
+ }
+}

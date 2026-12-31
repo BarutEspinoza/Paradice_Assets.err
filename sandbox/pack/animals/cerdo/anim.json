@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "Las rutas de «hoja» parten de pack/animals/. avance_px: píxeles que el juego mueve al animal (hacia donde mira) al entrar en cada fotograma. monton/crece: un fotograma por tamaño. vivero/girar: un fotograma por cada 45° del brazo (radio 2 m, fila 0).",
+ "especies": {
+  "cerdo": {
+   "cuadro": [
+    54,
+    44
+   ],
+   "ancla": [
+    27,
+    29
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "cerdo/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "cerdo/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "velocidad_m_s": 0.417
+    },
+    "comer": {
+     "hoja": "cerdo/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "cerdo/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "cerdo/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  }
+ }
+}

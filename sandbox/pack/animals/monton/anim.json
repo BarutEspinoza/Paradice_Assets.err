@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "Las rutas de «hoja» parten de pack/animals/. avance_px: píxeles que el juego mueve al animal (hacia donde mira) al entrar en cada fotograma. monton/crece: un fotograma por tamaño. vivero/girar: un fotograma por cada 45° del brazo (radio 2 m, fila 0).",
+ "especies": {},
+ "objetos": {
+  "monton": {
+   "cuadro": [
+    46,
+    33
+   ],
+   "ancla": [
+    23,
+    18
+   ],
+   "animaciones": {
+    "crece": {
+     "hoja": "monton/crece.png",
+     "fotogramas": 3,
+     "fps": 1,
+     "bucle": false,
+     "eventos": []
+    }
+   }
+  }
+ }
+}

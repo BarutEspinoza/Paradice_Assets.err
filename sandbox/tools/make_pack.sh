@@ -28,4 +28,6 @@ for especie in limo_bosque jabali lobo oso ave; do
   mkdir -p "$RAIZ/pack/enemies/$especie"
   cp "$ANIM/$especie/"*.png "$RAIZ/pack/enemies/$especie/"
 done
+# fauna de granja, zorro, vagón, montón y máquina del vivero: se generan con el mismo motor
+python3 "$RAIZ/../docs/diseno/fauna/gen_fauna.py" --cli "$CLI" --out "$RAIZ/pack/animals"
 du -sh "$RAIZ/pack"

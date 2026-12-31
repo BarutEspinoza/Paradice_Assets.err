@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "Las rutas de «hoja» parten de pack/animals/. avance_px: píxeles que el juego mueve al animal (hacia donde mira) al entrar en cada fotograma. monton/crece: un fotograma por tamaño. vivero/girar: un fotograma por cada 45° del brazo (radio 2 m, fila 0).",
+ "especies": {
+  "gallina": {
+   "cuadro": [
+    22,
+    20
+   ],
+   "ancla": [
+    11,
+    14
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "gallina/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "gallina/andar.png",
+     "fotogramas": 8,
+     "fps": 9,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.444,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "velocidad_m_s": 0.234
+    },
+    "comer": {
+     "hoja": "gallina/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "gallina/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "gallina/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  }
+ }
+}

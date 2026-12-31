@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "Las rutas de «hoja» parten de pack/animals/. avance_px: píxeles que el juego mueve al animal (hacia donde mira) al entrar en cada fotograma. monton/crece: un fotograma por tamaño. vivero/girar: un fotograma por cada 45° del brazo (radio 2 m, fila 0).",
+ "especies": {
+  "caballo": {
+   "cuadro": [
+    76,
+    76
+   ],
+   "ancla": [
+    38,
+    53
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "caballo/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "caballo/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2
+     ],
+     "velocidad_m_s": 0.75
+    },
+    "comer": {
+     "hoja": "caballo/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "caballo/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "caballo/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  }
+ }
+}

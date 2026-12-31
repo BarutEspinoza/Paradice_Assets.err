@@ -1,0 +1,1532 @@
+{
+ "version": 1,
+ "px_por_m": 24,
+ "filas": [
+  "down",
+  "down_right",
+  "right",
+  "up_right",
+  "up",
+  "up_left",
+  "left",
+  "down_left"
+ ],
+ "render": "--scale real --res 48 --style pixel --grade vivid",
+ "nota": "Las rutas de «hoja» parten de pack/animals/. avance_px: píxeles que el juego mueve al animal (hacia donde mira) al entrar en cada fotograma. monton/crece: un fotograma por tamaño. vivero/girar: un fotograma por cada 45° del brazo (radio 2 m, fila 0).",
+ "especies": {
+  "vaca": {
+   "cuadro": [
+    84,
+    75
+   ],
+   "ancla": [
+    42,
+    50
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "vaca/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "vaca/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2
+     ],
+     "velocidad_m_s": 0.708
+    },
+    "comer": {
+     "hoja": "vaca/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "vaca/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "vaca/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "vaca_cria": {
+   "cuadro": [
+    48,
+    44
+   ],
+   "ancla": [
+    24,
+    30
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "vaca_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "vaca_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2
+     ],
+     "velocidad_m_s": 0.542
+    },
+    "comer": {
+     "hoja": "vaca_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "vaca_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "vaca_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "buey": {
+   "cuadro": [
+    92,
+    86
+   ],
+   "ancla": [
+    46,
+    58
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "buey/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "buey/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2
+     ],
+     "velocidad_m_s": 0.75
+    },
+    "comer": {
+     "hoja": "buey/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "buey/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "buey/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "buey_cria": {
+   "cuadro": [
+    48,
+    43
+   ],
+   "ancla": [
+    24,
+    29
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "buey_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "buey_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      1,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2
+     ],
+     "velocidad_m_s": 0.542
+    },
+    "comer": {
+     "hoja": "buey_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "buey_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "buey_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "caballo": {
+   "cuadro": [
+    76,
+    76
+   ],
+   "ancla": [
+    38,
+    53
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "caballo/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "caballo/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2
+     ],
+     "velocidad_m_s": 0.75
+    },
+    "comer": {
+     "hoja": "caballo/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "caballo/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "caballo/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "caballo_cria": {
+   "cuadro": [
+    42,
+    46
+   ],
+   "ancla": [
+    21,
+    33
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "caballo_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "caballo_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.25,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.75,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2
+     ],
+     "velocidad_m_s": 0.583
+    },
+    "comer": {
+     "hoja": "caballo_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "caballo_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "caballo_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "cerdo": {
+   "cuadro": [
+    54,
+    44
+   ],
+   "ancla": [
+    27,
+    29
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "cerdo/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "cerdo/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "velocidad_m_s": 0.417
+    },
+    "comer": {
+     "hoja": "cerdo/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "cerdo/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "cerdo/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "cerdo_cria": {
+   "cuadro": [
+    30,
+    25
+   ],
+   "ancla": [
+    15,
+    16
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "cerdo_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "cerdo_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "velocidad_m_s": 0.26
+    },
+    "comer": {
+     "hoja": "cerdo_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "cerdo_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "cerdo_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "oveja": {
+   "cuadro": [
+    36,
+    37
+   ],
+   "ancla": [
+    18,
+    26
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "oveja/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "oveja/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "velocidad_m_s": 0.469
+    },
+    "comer": {
+     "hoja": "oveja/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "oveja/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "oveja/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "oveja_cria": {
+   "cuadro": [
+    22,
+    24
+   ],
+   "ancla": [
+    11,
+    17
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "oveja_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "oveja_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "velocidad_m_s": 0.365
+    },
+    "comer": {
+     "hoja": "oveja_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "oveja_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "oveja_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "cabra": {
+   "cuadro": [
+    38,
+    40
+   ],
+   "ancla": [
+    19,
+    28
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "cabra/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "cabra/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+     ],
+     "velocidad_m_s": 0.521
+    },
+    "comer": {
+     "hoja": "cabra/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "cabra/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "cabra/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "cabra_cria": {
+   "cuadro": [
+    22,
+    23
+   ],
+   "ancla": [
+    11,
+    16
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "cabra_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "cabra_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 10,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.2,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.4,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.6,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+     ],
+     "velocidad_m_s": 0.365
+    },
+    "comer": {
+     "hoja": "cabra_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "cabra_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "cabra_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "gallina": {
+   "cuadro": [
+    22,
+    20
+   ],
+   "ancla": [
+    11,
+    14
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "gallina/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "gallina/andar.png",
+     "fotogramas": 8,
+     "fps": 9,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.444,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "velocidad_m_s": 0.234
+    },
+    "comer": {
+     "hoja": "gallina/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "gallina/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "gallina/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "gallina_cria": {
+   "cuadro": [
+    10,
+    9
+   ],
+   "ancla": [
+    5,
+    6
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "gallina_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "gallina_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 14,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.286,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "velocidad_m_s": 0.146
+    },
+    "comer": {
+     "hoja": "gallina_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "gallina_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "gallina_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "pato": {
+   "cuadro": [
+    24,
+    25
+   ],
+   "ancla": [
+    12,
+    15
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "pato/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "pato/andar.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.5,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "velocidad_m_s": 0.208
+    },
+    "comer": {
+     "hoja": "pato/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "pato/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "pato/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "pato_cria": {
+   "cuadro": [
+    14,
+    12
+   ],
+   "ancla": [
+    7,
+    7
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "pato_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "pato_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 12,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.333,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "velocidad_m_s": 0.125
+    },
+    "comer": {
+     "hoja": "pato_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "pato_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "pato_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "conejo": {
+   "cuadro": [
+    24,
+    24
+   ],
+   "ancla": [
+    12,
+    18
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "conejo/reposo.png",
+     "fotogramas": 8,
+     "fps": 6,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "conejo/andar.png",
+     "fotogramas": 8,
+     "fps": 9,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 5,
+       "t_s": 0.556,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      1,
+      2
+     ],
+     "velocidad_m_s": 0.516
+    },
+    "comer": {
+     "hoja": "conejo/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "conejo/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "conejo/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "conejo_cria": {
+   "cuadro": [
+    14,
+    15
+   ],
+   "ancla": [
+    7,
+    10
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "conejo_cria/reposo.png",
+     "fotogramas": 8,
+     "fps": 6,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "conejo_cria/andar.png",
+     "fotogramas": 8,
+     "fps": 9,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 5,
+       "t_s": 0.556,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0
+     ],
+     "velocidad_m_s": 0.234
+    },
+    "comer": {
+     "hoja": "conejo_cria/comer.png",
+     "fotogramas": 8,
+     "fps": 8,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "conejo_cria/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "conejo_cria/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "zorro": {
+   "cuadro": [
+    34,
+    27
+   ],
+   "ancla": [
+    17,
+    18
+   ],
+   "animaciones": {
+    "reposo": {
+     "hoja": "zorro/reposo.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "andar": {
+     "hoja": "zorro/andar.png",
+     "fotogramas": 8,
+     "fps": 11,
+     "bucle": true,
+     "eventos": [
+      {
+       "fotograma": 0,
+       "t_s": 0.0,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 2,
+       "t_s": 0.182,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 4,
+       "t_s": 0.364,
+       "nombre": "pisada"
+      },
+      {
+       "fotograma": 6,
+       "t_s": 0.545,
+       "nombre": "pisada"
+      }
+     ],
+     "avance_px": [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "velocidad_m_s": 0.344
+    },
+    "comer": {
+     "hoja": "zorro/comer.png",
+     "fotogramas": 8,
+     "fps": 5,
+     "bucle": true,
+     "eventos": []
+    },
+    "dormir": {
+     "hoja": "zorro/dormir.png",
+     "fotogramas": 8,
+     "fps": 3,
+     "bucle": true,
+     "eventos": []
+    },
+    "enfermo": {
+     "hoja": "zorro/enfermo.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  }
+ },
+ "objetos": {
+  "vagon": {
+   "cuadro": [
+    38,
+    38
+   ],
+   "ancla": [
+    19,
+    27
+   ],
+   "animaciones": {
+    "vacio": {
+     "hoja": "vagon/vacio.png",
+     "fotogramas": 1,
+     "fps": 1,
+     "bucle": true,
+     "eventos": []
+    },
+    "lleno": {
+     "hoja": "vagon/lleno.png",
+     "fotogramas": 1,
+     "fps": 1,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  },
+  "monton": {
+   "cuadro": [
+    46,
+    33
+   ],
+   "ancla": [
+    23,
+    18
+   ],
+   "animaciones": {
+    "crece": {
+     "hoja": "monton/crece.png",
+     "fotogramas": 3,
+     "fps": 1,
+     "bucle": false,
+     "eventos": []
+    }
+   }
+  },
+  "vivero": {
+   "cuadro": [
+    104,
+    75
+   ],
+   "ancla": [
+    52,
+    51
+   ],
+   "animaciones": {
+    "quieto": {
+     "hoja": "vivero/quieto.png",
+     "fotogramas": 1,
+     "fps": 1,
+     "bucle": true,
+     "eventos": []
+    },
+    "girar": {
+     "hoja": "vivero/girar.png",
+     "fotogramas": 8,
+     "fps": 4,
+     "bucle": true,
+     "eventos": []
+    }
+   }
+  }
+ }
+}

@@ -15,3 +15,8 @@
 - Oso: vida 130 y daño 22 (el plan no daba números); en alerta sigue a cuatro patas.
 - Invernadero, brasero y pozo tienen dibujos sencillos hechos en código.
 - Peces por estación: no hay pesca todavía. ¿En qué etapa entra la pesca?
+
+## Etapa 3
+- Zorro: dibujo nuevo, sin aprobar (`docs/diseno/fauna/zorro.gif`).
+- Variantes elegidas: vaca holstein, buey pardo, yegua baya, conejo marrón, gallina colorada, pato macho.
+- Caballo dormido parece caído de lado; «enfermo» se parece a «comer» en los animales chicos.
