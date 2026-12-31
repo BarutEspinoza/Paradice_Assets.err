@@ -116,7 +116,7 @@ func _run() -> void:
 	quit(fails)
 
 func _data_tests() -> void:
-	check(Economy.recipes.size() == 174, "carga las 174 recetas (%d)" % Economy.recipes.size())
+	check(Economy.recipes.size() == 186, "carga las 186 recetas (%d)" % Economy.recipes.size())
 	var raw := {}
 	for k in Economy.data["recursos"]:
 		for e in Economy.data["recursos"][k]:

@@ -85,6 +85,8 @@ var enemies: EnemyDirector       # enemigos (autoridad del servidor)
 var animals: AnimalDirector      # vida animal (autoridad del servidor)
 var difficulty := "normal"       # "tranquila" | "normal" | "dura"
 var ruins: Ruins                 # ruinas: acertijo, guardián y cofre (autoridad del servidor)
+var layers: Capas                 # planos: excavado, agujeros y traslado (autoridad del servidor)
+var mining: Mineria               # picar, taladro, carga y viejo minero
 var rest: RestNet                # cama, sueño y saco al morir
 var mapa: Mapa                   # mapa descubierto y marcas de cada jugador
 var sky: Climate                  # estación y tiempo
@@ -134,6 +136,7 @@ var _mutex := Mutex.new()
 var _done: Array = []
 var _pending: Dictionary = {}
 var _held: Dictionary = {}        # chunk precargado -> instante (_clock) hasta el que no se descarta
+var _rev: Dictionary = {}         # chunk -> veces que ha cambiado su terreno (excavación)
 var _travels: Dictionary = {}     # servidor: peer -> destino aún no visto {x, z, until}
 var _gen_id := 0
 var _last_hit: Dictionary = {}
@@ -183,6 +186,14 @@ func _ready() -> void:
 	ruins.world = self
 	add_child(ruins)
 	building.stamps.template_of = ruins.template_of
+	layers = Capas.new()
+	layers.name = "Layers"
+	layers.world = self
+	add_child(layers)
+	mining = Mineria.new()
+	mining.name = "Mining"
+	mining.world = self
+	add_child(mining)
 	rest = RestNet.new()
 	rest.name = "Rest"
 	rest.world = self
@@ -247,6 +258,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 	radius = p_radius
 	diffs = p_diffs
 	game_time = p_time
+	layers.load_world()
 	origin_x = 0.0
 	origin_z = 0.0
 	_gen_id += 1
@@ -257,6 +269,9 @@ func _clear() -> void:
 	ruins.clear()
 	fire.clear()
 	ice.clear()
+	layers.clear()
+	mining.clear()
+	_rev.clear()
 	eco.jobs.clear()
 	eco.my_job = {}
 	eco.gather_mult = 1.0
@@ -341,6 +356,7 @@ func load_state(data: Dictionary) -> void:
 	clock.zero = float(data.get("clock0", data.get("time", 0.0)))
 	difficulty = String(data.get("difficulty", "normal"))
 	ruins.load_state(data)
+	mining.load_state(data)
 	rest.load_state(data)
 	mapa.load_state(data)
 	animals.load_state(data.get("animals", {}))
@@ -355,7 +371,7 @@ func save_dict() -> Dictionary:
 		"homes": building.homes.duplicate(true), "perfiles": used_profiles,
 		"clock0": clock.zero, "difficulty": difficulty, "season_days": sky.season_days,
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
-		"ruins": ruins.save_data(), "maps": mapa.save_data()}
+		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -597,12 +613,12 @@ func cl_drop_del(id: int, taker: int) -> void:
 			node.queue_free()
 
 # ------------------------------------------------------------------ streaming de chunks
-func _job(gid: int, w: WorldGen, cx: int, cz: int) -> void:
+func _job(gid: int, w: WorldGen, cx: int, cz: int, rev: int) -> void:
 	# cada tarea usa su propia copia (for_thread): los generadores de ruido no se comparten entre hilos
 	var data := w.gen_chunk(cx, cz)
 	var built := _build_ground(w, data)
 	_mutex.lock()
-	_done.append({"gid": gid, "cc": Vector2i(cx, cz), "data": data, "surfs": built[0], "img": built[1]})
+	_done.append({"gid": gid, "rev": rev, "cc": Vector2i(cx, cz), "data": data, "surfs": built[0], "img": built[1]})
 	_mutex.unlock()
 
 ## Mallas y textura de suelo de un chunk (ejecutable en hilo).
@@ -635,6 +651,10 @@ func update_streaming(fx: float, fz: float) -> void:
 		if res["gid"] != _gen_id:
 			continue
 		var cc: Vector2i = res["cc"]
+		if res["rev"] != _rev.get(cc, 0):
+			continue            # se excavó mientras se generaba: se pide otra vez
+		if chunks.has(cc) and chunks[cc]["rev"] != res["rev"]:
+			_unload(cc)
 		if (maxi(absi(cc.x - ccx), absi(cc.y - ccz)) <= UNLOAD_R or _held.has(cc)) and not chunks.has(cc):
 			_instantiate(res["data"], res["surfs"], res["img"])
 			budget -= 1
@@ -654,12 +674,15 @@ func update_streaming(fx: float, fz: float) -> void:
 		for cc in _held:      # lo precargado va primero
 			if not chunks.has(cc) and not _pending.has(cc) and maxi(absi(cc.x - ccx), absi(cc.y - ccz)) > LOAD_R:
 				want.append([-1, cc])
+		for cc in _rev:      # y antes aún lo excavado, para que se vea al momento
+			if chunks.has(cc) and chunks[cc]["rev"] != _rev[cc] and not _pending.has(cc):
+				want.append([-2, cc])
 		want.sort_custom(func(a, b): return a[0] < b[0])
 		for w in want:
 			if _pending.size() >= MAX_JOBS:
 				break
 			_pending[w[1]] = true
-			_tasks.append(WorkerThreadPool.add_task(_job.bind(_gen_id, wg.for_thread(), w[1].x, w[1].y)))
+			_tasks.append(WorkerThreadPool.add_task(_job.bind(_gen_id, wg.for_thread(), w[1].x, w[1].y, _rev.get(w[1], 0))))
 	# descarga (lo precargado se suelta cuando se llega o cuando caduca)
 	for cc in _held.keys():
 		if _clock > float(_held[cc]) or maxi(absi(cc.x - ccx), absi(cc.y - ccz)) <= LOAD_R:
@@ -667,6 +690,16 @@ func update_streaming(fx: float, fz: float) -> void:
 	for cc in chunks.keys():
 		if maxi(absi(cc.x - ccx), absi(cc.y - ccz)) > UNLOAD_R and not _held.has(cc):
 			_unload(cc)
+
+## El terreno de esas casillas ha cambiado: sus chunks (y los vecinos que las tocan) se vuelven a generar.
+func rebuild_tiles(tiles: Array) -> void:
+	var mark := {}
+	for t in tiles:
+		for dz in range(-1, 2):
+			for dx in range(-1, 2):
+				mark[chunk_of(t + Vector2i(dx, dz))] = true
+	for cc in mark:
+		_rev[cc] = int(_rev.get(cc, 0)) + 1
 
 ## Prepara en hilos los 9 chunks de alrededor de un punto lejano, antes de viajar allí.
 func preload_area(x: float, z: float) -> void:
@@ -883,7 +916,7 @@ func _instantiate(data: Dictionary, surfs: Array, img: Image = null) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.add_child(mi)
 	add_child(node)
-	var entry := {"node": node, "props": {}, "blds": {}, "data": data}
+	var entry := {"node": node, "props": {}, "blds": {}, "data": data, "rev": _rev.get(cc, 0)}
 	chunks[cc] = entry
 	building.on_chunk(cc)
 	ruins.on_chunk(cc, entry)
@@ -1089,6 +1122,8 @@ func can_place(type: String, t: Vector2i) -> String:
 		return "Casilla ocupada"
 	if not building.site_at(t).is_empty():
 		return Building.SITE_WHY
+	if not layers.hole_at(t).is_empty():
+		return "Hay un agujero"
 	var half: Vector2 = BUILD[type]["half"]
 	for dz in range(-2, 3):
 		for dx in range(-2, 3):
@@ -1155,6 +1190,12 @@ func _to(peer: int, m: String, args: Array) -> void:
 		callv(m, args)
 	else:
 		callv("rpc_id", [peer, m] + args)
+
+## Como _bc, pero hacia un componente hijo (Layers...).
+func _bc_node(node: Node, m: String, args: Array) -> void:
+	node.callv(m, args)
+	if _has_remote():
+		node.callv("rpc", [m] + args)
 
 ## Como _to, pero hacia un componente hijo (Rest...).
 func _to_node(node: Node, peer: int, m: String, args: Array) -> void:
@@ -1441,7 +1482,7 @@ func _tick_regrow() -> void:
 				_bc("cl_regrow", [t.x, t.y])
 
 func _regrow_blocked(p: Dictionary) -> bool:
-	if covered(p, REGROW_MARGIN):
+	if covered(p, REGROW_MARGIN) or not layers.hole_at(p["t"]).is_empty():
 		return true
 	if players_root != null:
 		for pl in players_root.get_children():

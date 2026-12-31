@@ -15,5 +15,17 @@
 		"carbon": "1b1b1f", "cobre": "e07a3c", "hierro": "c98a78", "estaño": "b9c6c9", "plata": "eef4ff", "cuarzo": "f6d9f0",
 		"azufre": "f2e13a", "oro": "ffc61a", "amatista": "a45cff", "esmeralda": "2fe07a", "obsidiana": "3a1f55",
 		"rubi": "ff2a44", "zafiro": "2f7bff", "mitrilo": "7ffcff", "oricalco": "ff9a5c", "adamantio": "9dffb0", "piedra_luna": "d8d0ff"
+	},
+	"mineria": {
+		"pico_minimo": {"1": "piedra", "2": "hierro", "3": "acero", "4": "acero"},
+		"golpes": {"piedra": 6, "hierro": 5, "acero": 4},
+		"piedra_p": 0.7,
+		"objeto": {"carbon": "carbon", "cobre": "mineral_cobre", "hierro": "mineral_hierro", "estaño": "mineral_estano", "plata": "mineral_plata",
+			"cuarzo": "cuarzo", "azufre": "azufre", "oro": "mineral_oro", "amatista": "amatista", "esmeralda": "esmeralda", "obsidiana": "obsidiana",
+			"rubi": "rubi", "zafiro": "zafiro", "mitrilo": "mineral_mitrilo", "oricalco": "mineral_oricalco", "adamantio": "mineral_adamantio",
+			"piedra_luna": "piedra_luna"},
+		"cantidad": [1, 2],
+		"taladro_golpes": {"1": 12, "2": 18, "3": 26},
+		"taladro_capas": [0, 1]
 	}
 }

@@ -111,6 +111,7 @@ func _ready() -> void:
 	world.join_done.connect(_on_join_done)
 	world.consumed.connect(func(item): if local_player != null: local_player.apply_food(item))
 	world.init_received.connect(_on_init)
+	world.traveled.connect(_on_traveled)
 	if show_menu:
 		SaveStore.import_legacy()
 	hud.show_menu(show_menu)
@@ -424,7 +425,7 @@ func _on_died() -> void:
 var _had_tools := {}
 ## tipo de herramienta -> objeto que se ve en la mano
 const HAND := {"hacha": "axe", "pico": "pickaxe", "espada": "sword", "lanza": "spear", "pala": "hoe", "azada": "hoe",
-	"martillo": "hammer", "garrote": "hammer"}
+	"martillo": "hammer", "garrote": "hammer", "taladro": "hammer"}
 var _upgrade_ask := {}           # desmontar pide confirmación
 
 func _on_inventory(_inv: Dictionary) -> void:
@@ -624,6 +625,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		var near := _nearest_bld()
 		if not near.is_empty():
 			_upgrade(near["tile"])
+		elif local_player != null and world.layers.take_down(local_player):
+			pass
 		elif ev is InputEventJoypadButton:
 			_eat()      # D-pad arriba sin edificio al lado: comer
 	elif ev.is_action_pressed("accion"):
@@ -704,10 +707,39 @@ func _set_pause(on: bool) -> void:
 		ui.close_all()
 		hud.help_lbl.visible = false
 		hud.pause_box.open()
+		# bajo tierra: salida de emergencia, nadie se queda atrapado
+		if local_player != null and world.layers.plane_of(local_player.px, local_player.pz) != 0:
+			var home := UIKit.button(hud.pause_box.canvas, "Volver a mi cama (deja saco)", 470, 588, 340, 40, go_home, "rojo")
+			home.name = "volver_cama"
 	else:
 		hud.pause_box.visible = false
 	if local_player != null:
 		local_player.input_enabled = not on
+
+## «Volver a mi cama»: lo de la mochila queda en un saco donde estabas y apareces en tu cama (u hogar, o inicio).
+func go_home() -> void:
+	_set_pause(false)
+	if local_player == null or local_player.hp <= 0.0:
+		return
+	var rp := world.respawn_point(multiplayer.get_unique_id(), my_name)
+	world.rest.ask("srv_died", [Vector2(local_player.px, local_player.pz)])
+	local_player.teleport(rp.x, rp.y)
+	_on_traveled(rp.x, rp.y)
+
+## Fundido corto al cambiar de sitio de golpe.
+func _on_traveled(_x: float, _z: float) -> void:
+	if local_player != null:
+		cam_y = local_player.dy
+	if not render_enabled:
+		return
+	var veil := ColorRect.new()
+	veil.color = Color.BLACK
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.game.add_child(veil)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var tw := veil.create_tween()
+	tw.tween_property(veil, "color:a", 0.0, 0.4)
+	tw.tween_callback(veil.queue_free)
 
 ## Gira la camara +-45 grados con una interpolacion corta. Los pasos de 90 dan el encuadre 3/4; los de 45, el isometrico.
 func rotate_camera(dir: int) -> void:
@@ -731,6 +763,14 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 	# con lazo, tijeras o comida en la mano, el clic va al animal de al lado
 	if (held() in ["lazo", "tijeras"] or held() in AnimalDirector.FOODS) and world.animals.act(local_player, held(), INF):
 		return
+	# con el pico en la mano, el clic sobre una pared de al lado la pica
+	if Economy.tool_of(held()).get("tipo", "") == "pico":
+		var high := cam.project_ray_origin(pos)
+		var ray := cam.project_ray_normal(pos)
+		var on_top := high + ray * ((local_player.py + ChunkBuilder.ROCK_DRAW - high.y) / ray.y)
+		var t := Vector2i(floori(on_top.x + world.origin_x), floori(on_top.z + world.origin_z))
+		if world.mining.is_wall(t) and world.mining.mine_at(local_player, t, self):
+			return
 	var best := {}
 	var bd := 90.0
 	# en marcha el clic ataca: recoger se cancelaria al instante
@@ -817,7 +857,9 @@ func _dig(t: Vector2i) -> void:
 
 func _send_act(e: Dictionary) -> void:
 	var t: Vector2i = e["tile"]
-	if e["type"] == "prop":
+	if e.has("mine"):
+		world.mining.ask("srv_mine", [t.x, t.y])
+	elif e["type"] == "prop":
 		world.ask("srv_harvest", [t.x, t.y])
 	elif e["type"] == "dig":
 		world.eco.ask("srv_dig", [t.x, t.y])
@@ -839,6 +881,8 @@ func _act_nearest() -> bool:
 		return true
 	if build.active:
 		return false
+	if world.layers.act(local_player) or world.mining.act(local_player, dig_tile(), self):
+		return true
 	var list := world.props_near(local_player.px, local_player.pz, 3.5)
 	# las hierbas ceden el turno a lo que haya igual de cerca
 	list.sort_custom(func(a, b): return a["dist"] + (1.2 if a["kind"] == "flower" else 0.0) < b["dist"] + (1.2 if b["kind"] == "flower" else 0.0))
@@ -1080,5 +1124,10 @@ func _hud_info(delta: float) -> void:
 		info = "%s beber agua" % InputHints.tag("F", "X")
 	if lp.swimming:
 		info = "Nadando: gasta aguante. Vuelve a la orilla para salir."
+	var deep := world.layers.prompt(lp)
+	if deep == "" or Economy.tool_of(held()).get("tipo", "") == "taladro" or held() == "carga_mineria":
+		deep = world.mining.prompt(lp, dig_tile())
+	if deep != "":
+		info = deep
 	# con un panel abierto el texto de cercanía quedaría escrito encima
 	hud.info_lbl.text = "" if ui.any_open() or hud.pause_box.visible else info

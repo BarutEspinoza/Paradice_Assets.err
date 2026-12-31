@@ -59,3 +59,4 @@
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4-0b mundo v3 (~263 mil), 4-I0 planos (~273 mil), 4-H hemisferios (~168 mil), todos Sonnet; 31 pruebas en verde · v3 aún no se usa (el juego crea v2) · `gen_chunk` v3 es un 21 % más lento en tierra que v2 (incumple §10, pendiente)
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4-0c capas y fondos (~275 mil) y 4-S + 4A-2 ruinas (~235 mil), Sonnet; 33 pruebas en verde · pendiente para 4-I: excavar en el subsuelo las salas de las ruinas subterráneas; margen de `gen_chunk` justo (126-128 % de v2)
 - 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-4 brújula y mapa (Sonnet) unido
+- 2026-12-31 · ORCHESTRATOR_32, etapa 4 · 4A-1 minería (Sonnet, ~332 mil) unido · pendiente para 4-I: oscuridad bajo tierra, aves fuera del subsuelo

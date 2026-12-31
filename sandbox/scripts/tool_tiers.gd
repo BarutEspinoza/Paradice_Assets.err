@@ -5,7 +5,7 @@ extends RefCounted
 ## Los números están en data/economia.json ("golpes" y "herramientas").
 
 const HP := 1000      # puntos de vida de un recurso; cada golpe quita ceil(HP / golpes)
-const TIERS := ["mano", "madera", "piedra", "hierro"]     # de peor a mejor
+const TIERS := ["mano", "madera", "piedra", "hierro", "acero"]     # de peor a mejor
 const TOOL_FOR := {"tree": "hacha", "rock": "pico", "ore": "pico", "cavar": "pala"}
 static var HITS: Dictionary = _load()
 

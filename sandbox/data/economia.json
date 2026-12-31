@@ -28,6 +28,17 @@
   }
  },
  "objetos": {
+  "mineral_plata": {"nombre": "Mineral de plata", "color": "dfe6ee", "forma": "mineral", "pila": 99},
+  "azufre": {"nombre": "Azufre", "color": "f2e13a", "forma": "mineral", "pila": 99},
+  "amatista": {"nombre": "Amatista", "color": "a45cff", "forma": "mineral", "pila": 99},
+  "esmeralda": {"nombre": "Esmeralda", "color": "2fe07a", "forma": "mineral", "pila": 99},
+  "obsidiana": {"nombre": "Obsidiana", "color": "3a1f55", "forma": "mineral", "pila": 99},
+  "rubi": {"nombre": "Rubí", "color": "ff2a44", "forma": "mineral", "pila": 99},
+  "zafiro": {"nombre": "Zafiro", "color": "2f7bff", "forma": "mineral", "pila": 99},
+  "mineral_mitrilo": {"nombre": "Mineral de mitrilo", "color": "7ffcff", "forma": "mineral", "pila": 99},
+  "mineral_oricalco": {"nombre": "Mineral de oricalco", "color": "ff9a5c", "forma": "mineral", "pila": 99},
+  "mineral_adamantio": {"nombre": "Mineral de adamantio", "color": "9dffb0", "forma": "mineral", "pila": 99},
+  "piedra_luna": {"nombre": "Piedra de luna", "color": "d8d0ff", "forma": "mineral", "pila": 99},
   "abeja_reina": {
    "nombre": "Abeja reina",
    "color": "f0c020",
@@ -281,6 +292,19 @@
   }
  },
  "aspecto": {
+    "anclaje": ["a8b0b8", "monton"],
+    "escala_mano": ["b98a52", "pieza_escalera"],
+    "montacargas": ["b07840", "mesa"],
+    "taladro_tornillo": ["e4eaf4", "martillo"],
+    "carga_mineria": ["c04838", "cubo"],
+    "vara_zahori": ["b98a52", "palos"],
+    "pico_acero": ["9fc4ff", "pico"],
+    "polvora": ["4a4a52", "monton"],
+    "lingote_plata": ["dfe6ee", "lingote"],
+    "lingote_acero": ["9fc4ff", "lingote"],
+    "lingote_mitrilo": ["7ffcff", "lingote"],
+    "lingote_oricalco": ["ff9a5c", "lingote"],
+    "lingote_adamantio": ["9dffb0", "lingote"],
     "cancela": ["b98a52", "monton", "eco_cancela"],
     "comedero": ["b98a52", "monton", "eco_comedero"],
     "bebedero": ["aab0b6", "monton", "eco_bebedero"],
@@ -451,6 +475,9 @@
   ]
  },
  "herramientas": {
+  "pico_acero": {"tipo": "pico", "nivel": "acero", "durabilidad": 600, "dano": 19},
+  "taladro_tornillo": {"tipo": "taladro", "nivel": "hierro", "durabilidad": 120, "dano": 0},
+  "vara_zahori": {"tipo": "vara", "nivel": "madera", "durabilidad": 999, "dano": 0},
   "hacha_madera": {
    "tipo": "hacha",
    "nivel": "madera",
@@ -595,49 +622,57 @@
    14,
    11,
    8,
-   4
+   4,
+  4
   ],
   "rock": [
    14,
    11,
    8,
-   4
+   4,
+  3
   ],
   "ore": [
    0,
    0,
    10,
-   5
+   5,
+  4
   ],
   "bush": [
    1,
    1,
    1,
-   1
+   1,
+  1
   ],
   "pebble": [
    1,
    1,
    1,
-   1
+   1,
+  1
   ],
   "twig": [
    1,
    1,
    1,
-   1
+   1,
+  1
   ],
   "flower": [
    1,
    1,
    1,
-   1
+   1,
+  1
   ],
   "cavar": [
    0,
    4,
    3,
-   2
+   2,
+  2
   ]
  },
  "recursos": {
