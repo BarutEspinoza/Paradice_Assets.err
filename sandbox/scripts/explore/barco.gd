@@ -341,9 +341,12 @@ func tick(dt: float) -> void:
 					_dirty_pos = true
 			continue
 		var pilot := player_of(world, b["riders"][0])
-		var at := Vector2(pilot.px, pilot.pz)
+		# viajando con rumbo lo mueve world.voyage, no el timonel
+		var at := Vector2(b["x"], b["z"]) if world.voyage.sails(bid) else Vector2(pilot.px, pilot.pz)
 		var was := Vector2(b["x"], b["z"])
-		if not _synced.has(pilot.peer_id):
+		if world.voyage.sails(bid):
+			pass
+		elif not _synced.has(pilot.peer_id):
 			if at.distance_to(was) < 2.0:
 				_synced[pilot.peer_id] = true
 		elif at.distance_to(was) < 4.0 and world.wg.liquid(at.x, at.y) and at != was:
@@ -392,7 +395,7 @@ func ride_step(p: Player, delta: float) -> void:
 		return
 	var b: Dictionary = boats[bid]
 	var seat: int = b["riders"].find(p.peer_id)
-	if seat == 0:
+	if seat == 0 and not world.voyage.sails(bid):
 		var dir := p._read_dir(world.cam_yaw) if p.input_enabled else Vector2.ZERO
 		var wg := world.wg
 		ride_move(p, delta, speed_of(b["k"], Vector2(p.px, p.pz), dir), func(x, z): return not wg.liquid(x, z))
@@ -532,7 +535,10 @@ func open_cargo(p: Player) -> bool:
 	open_panel("Carga: " + Economy.name_of(boats[bid]["k"]),
 		func(): return boats[bid]["cargo"] if boats.has(bid) else null,
 		func(store, i): ask("srv_cargo", [bid, store, i]),
-		[["Echar o levar ancla", func(): ask("srv_anchor", [bid])], ["Recoger el barco", func(): ask("srv_pickup", [bid])]])
+		[["Marcar rumbo y acelerar (Y)", func():
+			panel.close()
+			world.voyage.panel.open()],
+		["Echar o levar ancla", func(): ask("srv_anchor", [bid])], ["Recoger el barco", func(): ask("srv_pickup", [bid])]])
 	return true
 
 ## Dos listas de montones: pulsar pasa el montón al otro lado. Lo usan barcos y alforjas.

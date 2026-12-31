@@ -119,6 +119,8 @@ func _players() -> Array:
 		if p.hp <= 0.0:
 			_dead[id] = true
 			continue
+		if world.air.aloft(id):
+			continue
 		if _dead.erase(id):
 			_calm[id] = age + cfg("reaparecido_s")
 		if age >= float(_calm.get(id, 0.0)):
@@ -284,7 +286,7 @@ func try_spawn() -> void:
 	if world.players_root == null:
 		return
 	for p in world.players_root.get_children():
-		if p.hp <= 0.0:
+		if p.hp <= 0.0 or world.air.aloft(p.peer_id):
 			continue
 		var here := Vector2(p.px, p.pz)
 		var mult := float(rules()["cupo"])

@@ -86,7 +86,7 @@ func old_save() -> void:
 	var m7 := SaveStore.migrate(bare.duplicate(true))
 	var added: Array = m7.keys().filter(func(k): return not bare.has(k))
 	added.sort()
-	check(added == ["boats", "caravans", "factions", "maps", "militia", "mounts", "npcs", "quests", "raids", "ruins", "villages"] and added.all(func(k): return m7[k].is_empty()), "la migración solo añade claves vacías %s" % [added])
+	check(added == ["air", "boats", "caravans", "factions", "maps", "militia", "mounts", "npcs", "quests", "raids", "ruins", "travel", "villages"] and added.all(func(k): return m7[k].is_empty()), "la migración solo añade claves vacías %s" % [added])
 	var m := make_main("Viejo")
 	await process_frame
 	m.start_solo(1, 250000.0, "Ana", Color.RED, "Seis")

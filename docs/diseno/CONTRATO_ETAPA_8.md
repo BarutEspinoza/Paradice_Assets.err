@@ -17,7 +17,7 @@ Alcance: `PLAN_JUEGO.md`, «Etapa 8» y «Viajar». D21, D22 y D23 están decidi
 - `moored(id) -> bool`, `save_data()`, `load_state(d)`, `clear()`.
 - El dirigible (8-B) es otra `kind` en el mismo sistema, gobernable.
 
-## Viaje (`scripts/travel/`, `world.travel`, carril 8-C)
+## Viaje (`scripts/travel/`, `world.voyage`, carril 8-C)
 Rumbo fijo y «acelerar 2 horas»: avanza reloj, clima, hambre, consumo y posición igual que esperando, y se detiene
 ante una interrupción (tormenta, combustible, llegada, rival). Con varios jugadores, todos los de a bordo y los
 conectados deben aceptar (D23). Sirve para barco (`explore/barco.gd`) y para `world.air` (leído con

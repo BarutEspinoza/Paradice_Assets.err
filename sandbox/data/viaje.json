@@ -1,0 +1,12 @@
+{
+	"_nota": "Viaje con rumbo y tiempo acelerado (D21-D23). Horas de juego; 1 h de juego = 60 s de simulación.",
+	"factor": 20,
+	"paso_s": 0.25,
+	"tramos": {"2h": 2, "6h": 6, "amanecer": 0, "1d": 24, "3d": 72},
+	"peligro_m": 15,
+	"combustible_aviso": 5,
+	"viento_contra": -0.3,
+	"suceso_min_h": 6,
+	"suceso_max_h": 42,
+	"sucesos": ["Algo asoma a lo lejos: merece la pena mirar.", "Una bandada da vueltas sobre algo.", "Hay un resplandor en el horizonte."]
+}

@@ -570,7 +570,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventJoypadButton and ev.is_action_pressed("correr") and local_player != null:
 		local_player.sprint_lock = not local_player.sprint_lock
 		return
-	if build.handle(ev):
+	if not world.air.aloft(multiplayer.get_unique_id()) and build.handle(ev):
 		return
 	for i in Inv.HOTBAR:
 		if ev.is_action_pressed("hot_%d" % (i + 1)):
@@ -768,7 +768,7 @@ func rotate_camera(dir: int) -> void:
 	_tween.tween_property(self, "cam_yaw", cam_target, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func _click(pos: Vector2, attack: bool = true) -> void:
-	if local_player == null:
+	if local_player == null or world.air.craft_of(local_player.peer_id) != -1:
 		return
 	if build.active:
 		if attack:
@@ -904,8 +904,11 @@ func _nearest_bld() -> Dictionary:
 
 ## `repeat`: tecla mantenida (no sube, baja ni lanza la caña una y otra vez).
 func _act_nearest(repeat: bool = false) -> bool:
-	if local_player == null or world.boats.panel_open():
+	if local_player == null or world.boats.panel_open() or world.voyage.panel_open():
 		return false
+	# en el globo, la tecla de usar es solo del globo
+	if world.air.craft_of(local_player.peer_id) != -1:
+		return not repeat and world.explore_use(local_player, held())
 	if held() == "martillo" and world.defense.repair_near(local_player):
 		return true
 	if not repeat and not build.active and world.alarm.use(local_player):
@@ -1065,13 +1068,14 @@ func _process(delta: float) -> void:
 			cam_yaw += rx * CAM_STICK_SPEED * delta
 			cam_target = cam_yaw
 	world.cam_yaw = cam_yaw
-	world.update_streaming(local_player.dx, local_player.dz)
+	world.update_streaming(local_player.dx, local_player.dz, world.air.view.streaming())
 	_update_camera(delta)
+	world.air.view.update(self, delta)
 	_update_ghost(delta)
 	build.update(delta)
 	world.building.update_view(delta, local_player.px, local_player.pz, local_player.py, cam_yaw)
 	# con un panel abierto el personaje no se mueve (la cruceta y el stick navegan el panel)
-	var blocked := hud.pause_box.visible or ui.any_open() or world.boats.panel_open()
+	var blocked := hud.pause_box.visible or ui.any_open() or world.boats.panel_open() or world.voyage.panel_open()
 	if blocked != _blocked:
 		_blocked = blocked
 		local_player.input_enabled = not blocked
@@ -1112,7 +1116,7 @@ var _blocked := false
 
 func _over_ui() -> bool:
 	var mp := hud.get_global_mouse_position()
-	return ui.any_open() or world.boats.panel_open() or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
+	return ui.any_open() or world.boats.panel_open() or world.voyage.panel_open() or (hud.equip_panel.visible and hud.equip_panel.get_global_rect().has_point(mp)) \
 		or (ui.hotbar.visible and Rect2(ui.hotbar.global_position, Vector2(184, 56)).has_point(mp))
 
 func _update_camera(delta: float) -> void:
@@ -1216,5 +1220,7 @@ func _hud_info(delta: float) -> void:
 		info = "%s Hablar con %s" % [InputHints.tag("F", "X"), who.display_name]
 	elif world.npcs.pet_near(lp.px, lp.pz) != null:
 		info = "%s Llamar o dejar a la mascota" % InputHints.tag("F", "X")
+	if world.air.craft_of(lp.peer_id) != -1:
+		info = world.air.prompt(lp, held())
 	# con un panel abierto el texto de cercanía quedaría escrito encima
 	hud.info_lbl.text = "" if ui.any_open() or hud.pause_box.visible else info

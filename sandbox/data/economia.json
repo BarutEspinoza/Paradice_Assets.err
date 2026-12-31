@@ -28,6 +28,10 @@
   }
  },
  "objetos": {
+  "globo_pequeno": {"nombre": "Globo pequeño", "color": "c8482e", "forma": "monton", "pila": 1},
+  "globo_mediano": {"nombre": "Globo mediano", "color": "2e6ea8", "forma": "monton", "pila": 1},
+  "globo_grande": {"nombre": "Globo grande", "color": "5a8a3a", "forma": "monton", "pila": 1},
+  "mastil_amarre": {"nombre": "Mástil de amarre", "color": "9a6a3c", "forma": "pieza_poste", "pila": 10},
   "moneda": {
    "nombre": "Moneda",
    "color": "ffd24a",

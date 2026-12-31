@@ -7,6 +7,7 @@ extends Node3D
 const CS := WorldGen.CS
 const NEW_RADIUS_V3 := 250000.0
 const Estilo := preload("res://scripts/weather/estilo.gd")
+const Travel := preload("res://scripts/travel/travel.gd")
 const Aves := preload("res://scripts/enemies/aves.gd")
 const LOAD_R := 3
 const UNLOAD_R := 5
@@ -71,6 +72,7 @@ const BUILD := {
 	"caja_sueldos": {"half": Vector2(0.4, 0.3), "solid": true, "label": "Caja de sueldos", "sprite": "cnt_chest_gold"},
 	"cama_barraca": {"half": Vector2(0.45, 0.48), "solid": true, "label": "Cama de barraca", "sprite": "mob_bed_single"},
 	"mesa_comedor": {"half": Vector2(0.5, 0.35), "solid": true, "label": "Mesa de comedor", "sprite": "mob_table_rect"},
+	"mastil_amarre": {"half": Vector2(0.2, 0.2), "solid": true, "label": "Mástil de amarre", "sprite": "eco_mastil"},
 }
 const MAX_LEVEL := 5
 const WELL_REACH := 1.8        # desde dónde se saca agua del pozo cubierto
@@ -113,10 +115,12 @@ var layers: Capas                 # planos: excavado, agujeros y traslado (autor
 var mining: Mineria               # picar, taladro, carga y viejo minero
 var rest: RestNet                # cama, sueño y saco al morir
 var mapa: Mapa                   # mapa descubierto y marcas de cada jugador
+var voyage: Travel               # rumbo fijo y tiempo acelerado (scripts/travel/)
 var boats: Boats                 # barcos; montura, buceo y pesca (autoridad del servidor)
 var mounts: Mounts
 var diving: Diving
 var fishing: Fishing
+var air: Aire                     # globos y viento (autoridad del servidor; scripts/air/)
 var sky: Climate                  # estación y tiempo
 var temp: Temperatura             # frío y calor del jugador local
 var fire: Fuego                   # rayos y fuego (autoridad del servidor)
@@ -266,6 +270,10 @@ func _ready() -> void:
 	mapa.name = "Mapa"
 	mapa.world = self
 	add_child(mapa)
+	voyage = Travel.new()
+	voyage.name = "Travel"
+	voyage.world = self
+	add_child(voyage)
 	boats = Boats.new()
 	mounts = Mounts.new()
 	diving = Diving.new()
@@ -274,6 +282,10 @@ func _ready() -> void:
 		e[0].name = e[1]
 		e[0].world = self
 		add_child(e[0])
+	air = Aire.new()
+	air.name = "Air"
+	air.world = self
+	add_child(air)
 	sky = Climate.new()
 	sky.name = "Sky"
 	sky.world = self
@@ -345,6 +357,8 @@ func _clear() -> void:
 	militia.clear()
 	alarm.clear()
 	boats.clear()
+	air.clear()
+	voyage.clear()
 	mounts.clear()
 	diving.clear()
 	fishing.clear()
@@ -415,6 +429,8 @@ func _player_data(id: int) -> Dictionary:
 ## Un jugador que se va conserva sus cosas por nombre.
 func forget_peer(id: int) -> void:
 	boats.leave(id)
+	air.leave(id)
+	voyage.leave(id)
 	mounts.leave(id)
 	diving.stop(id)
 	if inv.has(id) and names.has(id):
@@ -444,6 +460,8 @@ func load_state(data: Dictionary) -> void:
 	caravans.load_state(data.get("caravans", {}))
 	mining.load_state(data)
 	boats.load_state(data)
+	air.load_state(data.get("air", {}))
+	voyage.load_state(data.get("travel", {}))
 	mounts.load_state(data)
 	rest.load_state(data)
 	mapa.load_state(data)
@@ -465,8 +483,9 @@ func save_dict() -> Dictionary:
 		"beds": rest.beds.duplicate(true), "sacks": rest.sacks.duplicate(true), "animals": animals.save_data(),
 		"npcs": npcs.save_data(), "militia": militia.save_data(), "raids": raids.save_data(),
 		"ruins": ruins.save_data(), "maps": mapa.save_data(), "quests": mining.save_data(),
-		"boats": boats.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data(),
-		"caravans": caravans.save_data(), "factions": factions.save_data()}
+		"boats": boats.save_data(), "air": air.save_data(), "mounts": mounts.save_data(), "villages": villages.save_data(),
+		"caravans": caravans.save_data(), "factions": factions.save_data(),
+		"travel": voyage.save_data()}
 
 # ------------------------------------------------------------------ diffs
 func _d(cc: Vector2i, create: bool = false) -> Variant:
@@ -724,7 +743,8 @@ func _build_ground(w: WorldGen, data: Dictionary) -> Array:
 	var res := ground.compose(w, data)
 	return [ChunkBuilder.build(w, data, res, ground, ground.phase(w)), res["img"]]
 
-func update_streaming(fx: float, fz: float) -> void:
+## `request`: false desde la altura (no se piden chunks nuevos).
+func update_streaming(fx: float, fz: float, request: bool = true) -> void:
 	focus_x = fx
 	focus_z = fz
 	if not started:
@@ -760,7 +780,7 @@ func update_streaming(fx: float, fz: float) -> void:
 		if WorkerThreadPool.is_task_completed(id):
 			WorkerThreadPool.wait_for_task_completion(id)
 			_tasks.erase(id)
-	if _pending.size() < MAX_JOBS:
+	if request and _pending.size() < MAX_JOBS:
 		var want: Array = []
 		for dz in range(-LOAD_R, LOAD_R + 1):
 			for dx in range(-LOAD_R, LOAD_R + 1):
@@ -1134,40 +1154,45 @@ func _process(delta: float) -> void:
 		if a.fade < 0.0 and a.finished:
 			a.fade = 0.4
 	if multiplayer.is_server():
-		game_time += delta
-		_acc_prod += delta
-		eco.tick(delta)
-		combat.tick(delta)
-		enemies.tick(delta)
-		_tick_travels()
-		animals.tick(delta)
-		npcs.tick(delta)
-		squads.tick(delta)
-		militia.tick(delta)
-		raids.tick(delta)
-		alarm.tick(delta)
-		mounts.tick(delta)
-		boats.tick(delta)
-		diving.tick(delta)
-		fishing.tick(delta)
-		rest.tick(delta)
-		ruins.tick(delta)
-		villages.tick(delta)
-		factions.tick(delta)
-		caravans.tick(delta)
-		fire.tick(delta)
-		defense.tick(delta)      # después de mover a todos: las trampas corrigen posiciones
-		_acc_regrow += delta
-		if _acc_prod >= 1.0:
-			eco.produce(_acc_prod)
-			_acc_prod = 0.0
-		_acc_drop += delta
-		if _acc_drop >= 0.1:
-			_acc_drop = 0.0
-			_tick_drops()
-		if _acc_regrow >= 5.0:
-			_tick_regrow()
-			_acc_regrow = 0.0
+		voyage.run(delta)        # llama a sim_step una vez, o muchas si se está acelerando
+
+## Un paso de la simulación del anfitrión (lo que pasa al esperar).
+func sim_step(delta: float) -> void:
+	game_time += delta
+	_acc_prod += delta
+	eco.tick(delta)
+	combat.tick(delta)
+	enemies.tick(delta)
+	_tick_travels()
+	animals.tick(delta)
+	npcs.tick(delta)
+	squads.tick(delta)
+	militia.tick(delta)
+	raids.tick(delta)
+	alarm.tick(delta)
+	mounts.tick(delta)
+	boats.tick(delta)
+	air.tick(delta)
+	diving.tick(delta)
+	fishing.tick(delta)
+	rest.tick(delta)
+	ruins.tick(delta)
+	villages.tick(delta)
+	factions.tick(delta)
+	caravans.tick(delta)
+	fire.tick(delta)
+	defense.tick(delta)      # después de mover a todos: las trampas corrigen posiciones
+	_acc_regrow += delta
+	if _acc_prod >= 1.0:
+		eco.produce(_acc_prod)
+		_acc_prod = 0.0
+	_acc_drop += delta
+	if _acc_drop >= 0.1:
+		_acc_drop = 0.0
+		_tick_drops()
+	if _acc_regrow >= 5.0:
+		_tick_regrow()
+		_acc_regrow = 0.0
 
 # ------------------------------------------------------------------ consultas para el cliente
 func props_near(x: float, z: float, r: float) -> Array:
@@ -1286,10 +1311,14 @@ func respawn_point(id: int, pname: String = "") -> Vector2:
 # ------------------------------------------------------------------ montura, barcos, buceo y pesca (scripts/explore/)
 ## F / X (o clic con la caña) del jugador local. true = atendida.
 func explore_use(p: Player, item: String) -> bool:
-	return diving.act(p, item) or fishing.act(p, item) or boats.act(p, item) or mounts.act(p, item)
+	if air.craft_of(p.peer_id) != -1:
+		return air.act(p, item)
+	return air.act(p, item) or diving.act(p, item) or fishing.act(p, item) or boats.act(p, item) or mounts.act(p, item)
 
 func explore_prompt(p: Player, item: String) -> String:
-	for s in [diving, fishing, mounts, boats]:
+	if air.craft_of(p.peer_id) != -1:
+		return air.prompt(p, item)
+	for s in [air, diving, fishing, mounts, boats]:
 		var t: String = s.prompt(p, item)
 		if t != "":
 			return t
@@ -1297,7 +1326,9 @@ func explore_prompt(p: Player, item: String) -> String:
 
 ## U / cruceta arriba: alforjas o carga del barco.
 func explore_cargo(p: Player) -> bool:
-	return (boats.boat_of(p.peer_id) == 0 and mounts.open_cargo(p)) or boats.open_cargo(p)
+	if air.craft_of(p.peer_id) != -1:
+		return air.open_cargo(p)
+	return (boats.boat_of(p.peer_id) == 0 and mounts.open_cargo(p)) or boats.open_cargo(p) or air.open_cargo(p)
 
 # ------------------------------------------------------------------ red: utilidades
 func _sender() -> int:
@@ -1432,6 +1463,8 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 	factions.join(id)
 	alarm.join(id)
 	boats.join(id)
+	air.join(id)
+	voyage.join(id)
 	mounts.join(id)
 	diving.join(id)
 	join_done.emit(id)
@@ -1503,7 +1536,7 @@ func srv_place(type: String, tx: int, tz: int) -> void:
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
-	if not BUILD.has(type):
+	if not BUILD.has(type) or air.aloft(id):
 		return
 	var t := Vector2i(tx, tz)
 	if not _in_range(id, tx, tz, 10.0):

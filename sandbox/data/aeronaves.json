@@ -1,0 +1,23 @@
+{
+ "_nota": "Aeronaves (etapa 8). Globos: el viento los lleva; se gobiernan eligiendo altura. Alturas 0..3 (0 = suelo). Viento en m/s, carbón en unidades por segundo, tela 0..100.",
+ "paso_s": 0.25,
+ "metros_por_altura": 6.0,
+ "subida_niveles_s": 0.25,
+ "bajada_niveles_s": 0.25,
+ "caida_sin_carbon_s": 0.08,
+ "viento": {"vel_ms": [1.0, 3.0, 5.0, 7.0], "giro_octavos": [0, 0, 3, 6], "segun_clima": [0.7, 1.0, 1.35], "tormenta": 1.6},
+ "globos": {
+  "globo_pequeno": {"nombre": "Globo pequeño", "personas": 1, "huecos": 4, "cofres": 0, "carbon_subir_s": 0.2, "carbon_mantener_s": 0.02, "carbon_max": 40, "alto_m": 3.2},
+  "globo_mediano": {"nombre": "Globo mediano", "personas": 2, "huecos": 0, "cofres": 1, "carbon_subir_s": 0.35, "carbon_mantener_s": 0.035, "carbon_max": 80, "alto_m": 4.2},
+  "globo_grande": {"nombre": "Globo grande", "personas": 4, "huecos": 0, "cofres": 3, "carbon_subir_s": 0.55, "carbon_mantener_s": 0.055, "carbon_max": 160, "alto_m": 5.4}
+ },
+ "carbon_por_vez": 10,
+ "lastre": 3,
+ "tela_por_arreglo": 40,
+ "tela_minima_para_subir": 25,
+ "embarque_m": 3.0,
+ "aterrizaje": {"riesgo": 0.3, "dano_min": 8, "dano_max": 22, "claro_m": 6.0},
+ "mastil": {"atrae_m": 9.0, "tiron_ms": 3.0, "pueblo_m": 10.0},
+ "tormenta": {"cada_s": 6.0, "p_tela": 0.35, "tela": 6, "p_rayo": 0.07, "rayo": 25, "desvio_ms": 4.0, "p_suelo": 0.1, "suelo": 4},
+ "vista": {"desde": 0.6, "alto_m": [15.0, 45.0, 75.0, 110.0], "nubes": 9}
+}

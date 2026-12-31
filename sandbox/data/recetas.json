@@ -217,6 +217,13 @@
   {"id": "trampa_lazo", "nombre": "Trampa de lazo", "categoria": "construccion", "estacion": "mesa_trabajo", "ingredientes": {"cuerda": 3, "palos": 2}, "resultado": "trampa_lazo", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "mesa_trabajo", "pieza": "suelo", "material": "madera"},
   {"id": "cepo", "nombre": "Cepo", "categoria": "construccion", "estacion": "yunque", "ingredientes": {"lingote_hierro": 2, "clavos": 4}, "resultado": "cepo", "cantidad": 1, "tiempo_s": 6, "desbloqueo": "yunque", "pieza": "suelo", "material": "madera"},
   {"id": "cuartel", "nombre": "Cuartel", "categoria": "edificios", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 30, "piedra": 20, "tela": 4}, "resultado": "cuartel", "cantidad": 1, "tiempo_s": 20, "desbloqueo": "mesa_trabajo"},
-  {"id": "armero", "nombre": "Armero", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 12, "clavos": 8}, "resultado": "armero", "cantidad": 1, "tiempo_s": 8, "desbloqueo": "mesa_trabajo"}
+  {"id": "armero", "nombre": "Armero", "categoria": "muebles_y_luz", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 12, "clavos": 8}, "resultado": "armero", "cantidad": 1, "tiempo_s": 8, "desbloqueo": "mesa_trabajo"},
+  {"id": "tela_encerada", "nombre": "Tela encerada", "categoria": "materiales", "estacion": "telar", "ingredientes": {"tela": 2, "cera": 1}, "resultado": "tela_encerada", "cantidad": 1, "tiempo_s": 12, "desbloqueo": "telar"},
+  {"id": "cesta", "nombre": "Cesta de globo", "categoria": "materiales", "estacion": "mesa_trabajo", "ingredientes": {"palos": 12, "cuerda": 4}, "resultado": "cesta", "cantidad": 1, "tiempo_s": 20, "desbloqueo": "telar"},
+  {"id": "quemador", "nombre": "Quemador", "categoria": "materiales", "estacion": "yunque", "ingredientes": {"lingote_hierro": 4}, "resultado": "quemador", "cantidad": 1, "tiempo_s": 25, "desbloqueo": "yunque"},
+  {"id": "globo_pequeno", "nombre": "Globo pequeño", "categoria": "edificios", "estacion": "telar", "ingredientes": {"tela_encerada": 8, "cuerda": 8, "cesta": 1, "quemador": 1}, "resultado": "globo_pequeno", "cantidad": 1, "tiempo_s": 60, "desbloqueo": "telar"},
+  {"id": "globo_mediano", "nombre": "Globo mediano", "categoria": "edificios", "estacion": "telar", "ingredientes": {"tela_encerada": 16, "cuerda": 14, "cesta": 2, "quemador": 1}, "resultado": "globo_mediano", "cantidad": 1, "tiempo_s": 90, "desbloqueo": "telar"},
+  {"id": "globo_grande", "nombre": "Globo grande", "categoria": "edificios", "estacion": "telar", "ingredientes": {"tela_encerada": 30, "cuerda": 24, "cesta": 4, "quemador": 2}, "resultado": "globo_grande", "cantidad": 1, "tiempo_s": 150, "desbloqueo": "telar"},
+  {"id": "mastil_amarre", "nombre": "Mástil de amarre", "categoria": "edificios", "estacion": "mesa_trabajo", "ingredientes": {"tablones": 20, "lingote_hierro": 2, "cuerda": 6}, "resultado": "mastil_amarre", "cantidad": 1, "tiempo_s": 30, "desbloqueo": "telar"}
  ]
 }
