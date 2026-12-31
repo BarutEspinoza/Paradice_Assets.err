@@ -59,6 +59,7 @@ const BUILD := {
 	"bebedero": {"half": Vector2(0.45, 0.3), "solid": false, "label": "Bebedero", "sprite": "eco_bebedero"},
 	"gallinero": {"half": Vector2(0.45, 0.42), "solid": true, "label": "Gallinero", "sprite": "eco_gallinero"},
 	"colmenar": {"half": Vector2(0.35, 0.35), "solid": true, "label": "Colmenar", "sprite": "eco_colmenar"},
+	"flor": {"half": Vector2(0.2, 0.2), "solid": false, "label": "Flor", "sprite": "nat_daisy"},
 }
 const MAX_LEVEL := 5
 const WELL_REACH := 1.8        # desde dónde se saca agua del pozo cubierto

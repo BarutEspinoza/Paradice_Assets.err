@@ -252,6 +252,11 @@ func _building_tests() -> void:
 	var pay := Building.payment(inv(), "cerca", "madera")
 	check(pay["give"] == {"valla": 1} and pay["refund"] == {"valla": 1}, "una tanda de 2 cercas: pone una y guarda otra")
 
+## Desde la etapa 3 el aserradero y la mina piden un buey o vaca con forraje.
+func staff(t: Vector2i) -> void:
+	w.animals.assign(w.animals.spawn("buey", Vector2(t.x + 0.5, t.y + 1.5), false, true), t)
+	w.get_bld(t)["feed"] = {"forraje": 200}
+
 func _production_tests() -> void:
 	empty_inv()
 	p.teleport(0.5, 3.5)
@@ -260,6 +265,7 @@ func _production_tests() -> void:
 	var t := place_near("aserradero", Vector2(p.px, p.pz))
 	check(t.x != 9999, "aserradero colocado")
 	var b := w.get_bld(t)
+	staff(t)
 	w.eco.produce(60.0)
 	check(int(b["buf"].get("tronco", 0)) == 8, "aserradero N1: 8 troncos por minuto (%s)" % str(b["buf"]))
 	w.eco.produce(3600.0)
@@ -278,6 +284,7 @@ func _production_tests() -> void:
 	w.give(1, "mina", 1, true)
 	var tm := place_near("mina", Vector2(p.px, p.pz))
 	var mina := w.get_bld(tm)
+	staff(tm)
 	seed(5)
 	w.eco.produce(20.0 * 200)
 	check(int(mina["buf"].get("piedra", 0)) > 150 and int(mina["buf"].get("mineral_hierro", 0)) > 0, "la mina da piedra y, por suerte, hierro (%s)" % str(mina["buf"]))

@@ -4,7 +4,7 @@ extends GamePanel
 ## Aserradero, mina y huerto (bocetos 13 y 14): almacén de salida, bandera «lleno», recoger y mejorar.
 
 const INFO := {
-	"aserradero": ["Aserradero y vivero", "El buey mueve la sierra: planta, tala y apila la madera.", "t_bosque_floor"],
+	"aserradero": ["Aserradero y vivero", "Un buey o una vaca mueve la máquina: planta, tala y apila.", "t_bosque_floor"],
 	"mina": ["Mina y cantera", "Cantera con carretillas y montones de piedra.", "t_playa_floor"],
 	"huerto": ["Huerto", "El huerto crece solo: pasa a recoger la cosecha.", "t_bosque_floor"],
 	"invernadero": ["Invernadero", "Bajo vidrio crece todo el año; en invierno, a la mitad.", "t_bosque_floor"],
@@ -20,7 +20,17 @@ func bld() -> Dictionary:
 
 func signature() -> String:
 	var b := bld()
-	return str([b.get("buf"), b.get("level"), _inv().get("s")])
+	var a := ui.world.animals.assigned(tile)
+	var c := _candidate()
+	return str([b.get("buf"), b.get("level"), _inv().get("s"), b.get("why"), b.get("feed"),
+		[] if a == null else [a.id, a.health], -1 if c == null else c.id])
+
+func _candidate() -> Animal:
+	var res := ui.world.animals.candidates(tile, ui.world.multiplayer.get_unique_id())
+	return null if res.is_empty() else res[0]
+
+func _works() -> bool:
+	return bld().get("type", "") in Eco.WORK
 
 func rate(b: Dictionary) -> float:
 	var l: Dictionary = Eco.levels_of(b["type"])[int(b["level"]) - 1]
@@ -50,7 +60,8 @@ func build_content() -> void:
 		var l := UIKit.label(flag, "¡LLENO! Producción detenida", 0, 5, 16, Color.WHITE, 254, HORIZONTAL_ALIGNMENT_CENTER)
 		UIKit.shadow(l, Color("3a0c08"))
 	else:
-		UIKit.label(a, "Produciendo", 300, 254, 16, UIKit.OK, 198, HORIZONTAL_ALIGNMENT_RIGHT)
+		var stopped := type in Eco.WORK and String(b.get("why", "sin_animal")) != ""
+		UIKit.label(a, "PARADO" if stopped else "Produciendo", 300, 254, 16, UIKit.BAD if stopped else UIKit.OK, 198, HORIZONTAL_ALIGNMENT_RIGHT)
 	var bar := UIKit.rect(a, 22, 280, 476, 28, UIKit.flat(Color("3a2416"), Color("241409"), 3))
 	var w := 470.0 * clampf(float(stock) / maxf(cap, 1), 0.0, 1.0)
 	UIKit.rect(bar, 3, 3, w, 22, UIKit.flat(Color("c02c22" if full else "7ca83c")))
@@ -70,14 +81,24 @@ func build_content() -> void:
 	marks["collect"] = collect_b
 	var note := "Lleno: recoge para que siga." if full else "%d %s/min · lleno en %d min" % [roundi(rate(b)),
 		Economy.name_of(Economy.data["edificios"][type]["principal"]).to_lower(), ceili((cap - stock) / maxf(rate(b), 0.01))]
-	UIKit.label(a, note, 224, 398, 13, UIKit.MUTED)
+	if type in Eco.WORK and String(b.get("why", "sin_animal")) != "":
+		var why := String(b.get("why", "sin_animal"))
+		note = "Parado: %s." % Eco.WHY[why]
+		UIKit.label(a, "Lo que ya había en el almacén no se pierde.", 22, 468, 13, UIKit.MUTED)
+		if why == "sin_animal":
+			var help := UIKit.label(a, "Desde esta versión necesita un buey o una vaca: átalo con el lazo, tráelo cerca y asígnalo aquí.", 22, 488, 13, UIKit.MUTED, 476)
+			help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		UIKit.label(a, note, 22, 444, 16, UIKit.BAD)
+	else:
+		UIKit.label(a, note, 224, 398, 13, UIKit.MUTED)
 
 	var r := UIKit.panel(canvas, 714, 66, 440, 602, "Nivel %d" % lv)
 	UIKit.label(r, "Requisitos", 22, 34, 18)
-	var reqs := [["ic_buey", "Buey en el malacate", "Aún no hay animales: no se exige"],
-		["ic_carbon", "Combustible", "La mina no gasta combustible todavía"] if type == "mina" else ["ic_saco", "Forraje", "Sin forraje por ahora: no se exige"]]
+	var reqs: Array = []
 	if type in ["huerto", "invernadero"]:
 		reqs = [["ic_bayas", "Cuidados", "El huerto no necesita nada más"]]
+	else:
+		_work_cards(r, b)
 	for i in reqs.size():
 		var card := UIKit.rect(r, 22, 64 + i * 72, 396, 66, UIKit.flat(Color("f5e6bd"), Color("9a7244"), 3))
 		var sl := UIKit.rect(card, 8, 5, 56, 56, UIKit.box("slot", 1.5, 6))
@@ -106,7 +127,37 @@ func build_content() -> void:
 		var up := UIKit.button(r, "Mejorar" if ok else "Faltan materiales", 22, 446, 396, 40, upgrade, "verde" if ok else "no")
 		up.disabled = not ok
 		marks["upgrade"] = up
-	UIHints.make(canvas, [["R", "X", "Recoger todo"], ["U", "Y", "Mejorar"], ["Esc", "B", "Cerrar"]])
+	var hints := [["R", "X", "Recoger todo"], ["U", "Y", "Mejorar"]]
+	if type in Eco.WORK:
+		hints.append_array([["T", "LB", "Poner o quitar animal"], ["G", "RB", "Meter forraje"]])
+	hints.append(["Esc", "B", "Cerrar"])
+	UIHints.make(canvas, hints)
+
+## Los dos requisitos del vivero y la mina, cada uno con su botón.
+func _work_cards(r: Control, b: Dictionary) -> void:
+	var a := ui.world.animals.assigned(tile)
+	var c := _candidate()
+	var food: Dictionary = b.get("feed", {})
+	var have := Inv.count(_inv(), "forraje") + Inv.count(_inv(), "forraje_rico")
+	var who := "Ninguno" if a == null else "%s: %s" % [a.kind.capitalize(), a.health]
+	if a == null and c != null:
+		who = "Cerca: %s (%s)" % [c.kind, c.health]
+	var cards := [
+		["ic_buey", "Buey o vaca", who, a != null and a.health == "sano", "Quitar" if a != null else "Asignar",
+			a != null or c != null, toggle_animal, "animal"],
+		["ic_saco", "Forraje: %d" % Eco.total(food), "Come 20 por hora · llevas %d" % have, Eco.total(food) > 0, "Meter",
+			have > 0, put_food, "feed"],
+	]
+	for i in cards.size():
+		var d: Array = cards[i]
+		var card := UIKit.rect(r, 22, 64 + i * 72, 396, 66, UIKit.flat(Color("f5e6bd"), Color("9a7244"), 3))
+		var sl := UIKit.rect(card, 8, 5, 56, 56, UIKit.box("slot", 1.5, 6))
+		UIKit.picture(sl, UIKit.art(d[0]), 4, 4, 48, 48)
+		UIKit.label(card, d[1], 74, 13, 16)
+		UIKit.label(card, d[2], 74, 38, 13, UIKit.OK if d[3] else UIKit.BAD)
+		var btn := UIKit.button(card, d[4], 282, 13, 104, 40, d[6], "verde" if d[5] else "no")
+		btn.disabled = not d[5]
+		marks[d[7]] = btn
 
 func _illustration(art: Control, type: String) -> void:
 	if type == "mina":
@@ -138,6 +189,27 @@ func upgrade() -> void:
 	ui.world.ask("srv_upgrade", [tile.x, tile.y])
 	rebuild()
 
+func toggle_animal() -> void:
+	if not _works():
+		return
+	var id := -1
+	if ui.world.animals.assigned(tile) == null:
+		var c := _candidate()
+		if c == null:
+			ui.world.message.emit("No hay ningún buey o vaca tuyo cerca: tráelo con el lazo.")
+			return
+		id = c.id
+	ui.world.eco.ask("srv_assign", [tile.x, tile.y, id])
+	want = "animal"
+	rebuild()
+
+func put_food() -> void:
+	if not _works():
+		return
+	ui.world.eco.ask("srv_feed", [tile.x, tile.y])
+	want = "feed"
+	rebuild()
+
 func handle(ev: InputEvent) -> bool:
 	var key: int = ev.physical_keycode if ev is InputEventKey and ev.pressed and not ev.echo else 0
 	var btn: int = ev.button_index if ev is InputEventJoypadButton and ev.pressed else -1
@@ -145,6 +217,10 @@ func handle(ev: InputEvent) -> bool:
 		collect()
 	elif key == KEY_U or btn == JOY_BUTTON_Y:
 		upgrade()
+	elif key == KEY_T or btn == JOY_BUTTON_LEFT_SHOULDER:
+		toggle_animal()
+	elif key == KEY_G or btn == JOY_BUTTON_RIGHT_SHOULDER:
+		put_food()
 	else:
 		return false
 	return true

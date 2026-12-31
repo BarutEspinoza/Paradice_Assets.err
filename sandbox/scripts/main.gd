@@ -119,6 +119,7 @@ func _ready() -> void:
 	multiplayer.connection_failed.connect(func(): hud.set_status("No se pudo conectar."); _stop_net())
 	multiplayer.server_disconnected.connect(func(): back_to_menu("Se perdió la conexión con el anfitrión."))
 	multiplayer.peer_disconnected.connect(_on_peer_left)
+	multiplayer.peer_connected.connect(_keep_packets)
 	_apply_cmdline()
 
 ## Teclado y mando (Xbox: A/B/X/Y, LB/RB, LT/RT, stick izquierdo L3, View = BACK, Menu = START).
@@ -346,6 +347,16 @@ func _clear_players() -> void:
 	for c in players.get_children():
 		c.free()
 	local_player = null
+
+## Al entrar hay parones y ENet, al ver retrasos, tira paquetes sin garantía durante 5 s: las posiciones
+## de los demás llegaban tarde. Se le pide que no descarte (es una partida de 4, sobra ancho de banda).
+func _keep_packets(id: int) -> void:
+	var enet := multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if enet == null or (not multiplayer.is_server() and id != 1):
+		return
+	var peer := enet.get_peer(id)
+	if peer != null:
+		peer.throttle_configure(5000, ENetPacketPeer.PACKET_THROTTLE_SCALE, 0)
 
 func _on_connected() -> void:
 	world.local_id = multiplayer.get_unique_id()
@@ -720,8 +731,15 @@ func _click(pos: Vector2, attack: bool = true) -> void:
 			bd = d
 			best = e
 	if not best.is_empty():
+		if _trowel(best):
+			return
 		_act(best)
 		return
+	if not running and Economy.tool_of(held()).get("tipo", "") == "desplantador":
+		var at := world.pick_ground(cam.project_ray_origin(pos), cam.project_ray_normal(pos), local_player.py)
+		if not at.is_empty() and Vector2(at[0] - local_player.px, at[1] - local_player.pz).length() < 2.5:
+			world.eco.ask("srv_trowel", [floori(at[0]), floori(at[1])])
+			return
 	if not running and Economy.tool_of(held()).get("tipo", "") == "pala":
 		var g := world.pick_ground(cam.project_ray_origin(pos), cam.project_ray_normal(pos), local_player.py)
 		if not g.is_empty() and Vector2(g[0] - local_player.px, g[1] - local_player.pz).length() < 2.5:
@@ -763,6 +781,18 @@ func _act(e: Dictionary) -> void:
 	if not local_player.request_gather(e) and local_player.info.is_empty():
 		_send_act(e)
 
+## Con el desplantador en la mano, lo que se puede rascar o arrancar no se golpea. true = atendido.
+func _trowel(e: Dictionary) -> bool:
+	if Economy.tool_of(held()).get("tipo", "") != "desplantador" or not _trowelable(e):
+		return false
+	world.eco.ask("srv_trowel", [e["tile"].x, e["tile"].y])
+	return true
+
+func _trowelable(e: Dictionary) -> bool:
+	if e["type"] == "bld":
+		return world.get_bld(e["tile"]).get("type", "") == "flor"
+	return e["kind"] == "flower" or Economy.data["desplantador"]["tablas"].has(e["kind"])
+
 ## Casilla que se cava con la pala: la de delante.
 func dig_tile() -> Vector2i:
 	var p := local_player
@@ -803,6 +833,13 @@ func _act_nearest() -> bool:
 	var tool: String = Economy.tool_of(held()).get("tipo", "")
 	if world.animals.act(local_player, held(), INF if list.is_empty() else float(list[0]["dist"])):
 		return true
+	if tool == "desplantador":
+		for e in list:
+			if e["dist"] <= 1.6 and _trowel(e):
+				return true
+		if list.is_empty() or list[0]["dist"] > 1.6:
+			world.eco.ask("srv_trowel", [dig_tile().x, dig_tile().y])
+			return true
 	if list.is_empty() or list[0]["dist"] > 1.6:
 		if tool == "pala" and world.eco.can_dig(dig_tile()) == "":
 			_dig(dig_tile())
@@ -1008,6 +1045,8 @@ func _hud_info(delta: float) -> void:
 				var cost := world.upgrade_cost(b)
 				info = "%s Abrir %s · %d / %d%s\n%s mejorar (%s)" % [InputHints.tag("F", "X"), def["label"].to_lower(), stock, cap, "  ¡LLENO!" if stock >= cap else "",
 					InputHints.tag("U", "Cruceta"), Economy.ingredients_text(cost) if not cost.is_empty() else "máximo"]
+				if String(b.get("why", "")) != "":
+					info += "\nPARADO: " + Eco.WHY[b["why"]]
 			elif b["type"] == "pozo_cubierto":
 				info = "%s Beber o llenar el cubo\n%s dos veces: desmontar" % [InputHints.tag("F", "X"), InputHints.tag("U", "Cruceta")]
 			elif b["type"] == "cofre":
@@ -1017,6 +1056,8 @@ func _hud_info(delta: float) -> void:
 	var tool: String = Economy.tool_of(held()).get("tipo", "")
 	if (near.is_empty() or near[0]["dist"] > 1.6) and tool == "pala" and world.eco.can_dig(dig_tile()) == "":
 		info = "%s cavar (%s)" % [InputHints.tag("Clic / F", "X"), world.eco.soil_key(dig_tile())]
+	if Economy.tool_of(held()).get("tipo", "") == "desplantador" and not near.is_empty() and near[0]["dist"] <= 1.6 and _trowelable(near[0]):
+		info = "%s Usar el desplantador" % InputHints.tag("F", "X")
 	var farm := world.animals.prompt(lp, held())
 	if farm != "":
 		info = farm

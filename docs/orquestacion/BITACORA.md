@@ -41,3 +41,16 @@
 9. Quedó fuera: peces por estación (no hay pesca), crías (etapa 3), música y sonidos sin escuchar.
 10. Flojo: nieve y hielo con bordes cuadrados; solo se revisó a ojo la zona templada.
 - 2026-12-31 · ORCHESTRATOR_32, etapa 3 · vida animal (Sonnet, ~284 mil tokens), dibujos (Sonnet, ~302 mil), sonidos (Sonnet, ~185 mil) unidos; guardado versión 6; 26 pruebas en verde · corregido un error anterior: recoger algo sin herramienta llevando objetos fallaba (`Inv.best_tool`) · `test_ui` ahora despeja el suelo junto al aserradero (fallaba al azar)
+- 2026-12-31 · ORCHESTRATOR_32, etapa 3 cerrada · vivero, mina, desplantador, mochilas, sacrificio e interfaz (Sonnet, ~299 mil tokens) · 27 pruebas en verde · **arreglado el fallo de red «conocido»**: ENet tiraba paquetes 5 s tras los parones de entrada; ahora la posición llega en ~0,1 s (12 de 12) y `test_multiplayer` pasó 15 de 15 · gasto de la etapa en subagentes: 4, ~1,07 millones; total etapas 1–3 ~3,6 millones
+
+### Resumen de la etapa 3
+1. Animales salvajes por zonas; se capturan con lazo y se guardan en cercados con cancela.
+2. Comen, pastan, enferman, mueren y crían; dan leche, huevo, lana y plumas.
+3. Abejas, colmenar, avispones y un zorro que roba gallinas.
+4. Vivero y mina ahora necesitan un buey o vaca con forraje; se ve trabajar.
+5. Desplantador y las mochilas intermedia y de viajero ya se consiguen.
+6. Se puede sacrificar un animal propio (lanza o espada, F dos veces). Confirmar si te gusta.
+7. Guardado versión 6. Arreglado un fallo de red y otro al recoger cosas.
+8. Pendiente de probar por el propietario: mantener un corral un año sin que canse.
+9. Quedó fuera: vivero de 6×6 (sigue en 1 casilla) y raíles en la mina.
+10. Flojo: el zorro es nuevo sin aprobar; el vivero y la mina suenan aunque estén parados.

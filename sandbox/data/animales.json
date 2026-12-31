@@ -10,8 +10,14 @@
   "lazo_max": 3, "lazo_alcance_m": 3.5, "lazo_rompe_m": 30, "mano_alcance_m": 3.0,
   "ia_hz": 4, "mover_hz": 20, "red_hz": 5,
   "zorro_cada_s": 90, "zorro_susto_m": 4.0,
+  "asignar_m": 24, "vivero_dz": 3.0, "vivero_radio": 2.0, "aviso_icono_m": 16,
   "panal_uno_de": 45, "panal_vuelve_d": 3, "miel_cada_d": 1, "cera_cada_d": 2, "colmenar_cap": 10,
   "avispon_s": 15, "avispon_vel": 4.6, "avispon_dano": 4, "avispon_cada_s": 1.5
+ },
+ "sacrificio": {
+  "vaca": {"carne_cruda": 3, "piel": 3}, "buey": {"carne_cruda": 4, "piel": 3}, "caballo": {"carne_cruda": 3, "piel": 2},
+  "cerdo": {"carne_cruda": 4, "piel": 1}, "oveja": {"carne_cruda": 2, "piel": 2}, "cabra": {"carne_cruda": 2, "piel": 2},
+  "gallina": {"carne_cruda": 1, "pluma": 2}, "pato": {"carne_cruda": 1, "pluma": 2}, "conejo": {"carne_cruda": 1, "piel": 1}
  },
  "especies": {
   "vaca":    {"grande": true,  "vel": 1.3, "radio": 0.55, "alto": 1.45, "largo": 2.4, "color": "e8e2d8", "mancha": "3a2c24", "vida": 60, "biomas": ["pradera", "bosque"], "grupo": [1, 3], "productos": {"leche": {"cada_d": 1, "n": 1}}},

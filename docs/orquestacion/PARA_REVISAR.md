@@ -20,3 +20,6 @@
 - Zorro: dibujo nuevo, sin aprobar (`docs/diseno/fauna/zorro.gif`).
 - Variantes elegidas: vaca holstein, buey pardo, yegua baya, conejo marrón, gallina colorada, pato macho.
 - Caballo dormido parece caído de lado; «enfermo» se parece a «comer» en los animales chicos.
+- Sacrificio de animales: añadido porque la economía pone el corral como fuente de piel y carne. ¿Se queda?
+- Un animal de edificio sin forraje puede morir (ECONOMIA.md decía lo contrario).
+- Vivero en 1 casilla con la máquina al lado; el plan pedía 6×6.

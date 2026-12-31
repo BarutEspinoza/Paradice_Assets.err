@@ -8,6 +8,9 @@ const GROUP := "animal"
 const BUILDINGS := ["cancela", "comedero", "bebedero", "gallinero", "colmenar"]
 const FOODS := ["forraje", "forraje_rico", "pienso"]
 const STEP_D := 0.05          # la vida se calcula en pasos de como mucho estos días
+const Granja := preload("res://scripts/animals/granja.gd")
+const WARN := {"hambre": "tiene hambre", "enfermo": "ha enfermado", "moribundo": "está a punto de morir"}
+const WEAPONS := ["lanza", "espada"]      # con ellas en la mano, F sobre un animal propio lo sacrifica
 
 static var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/animales.json"))
 
@@ -36,6 +39,8 @@ var _draw_t := 0.0
 var _seq := 0
 var _seen_seq := 0
 var _used: Dictionary = {}      # peer -> msec del último lazo
+var _kill: Dictionary = {}      # peer -> [animal, msec] a la espera de confirmar
+var farm: Node                  # vivero, vagones y montones (cada equipo los dibuja)
 var _bees: Dictionary = {}      # casilla -> Swarm (adorno local)
 
 static func cfg(key: String) -> float:
@@ -46,6 +51,9 @@ static func species(kind: String) -> Dictionary:
 
 func _ready() -> void:
 	pens.world = world
+	farm = Granja.new()
+	farm.director = self
+	add_child(farm)
 
 func msg(peer: int, text: String) -> void:
 	world._to(peer, "cl_msg", [text])
@@ -99,6 +107,9 @@ func clear() -> void:
 	forced_hives = {}
 	pens.invalidate()
 	_used.clear()
+	_kill.clear()
+	if farm != null:
+		farm.clear()
 	_next = 1
 	_last = -1.0
 	_day = 0.0
@@ -197,6 +208,69 @@ func assign(node: Animal, casilla: Variant) -> void:
 		node.goal = Vector2(casilla.x + 0.5, casilla.y + 1.5)
 		node.home = node.goal
 	dirty = true
+
+## El asignado a ese edificio, esté como esté, o null.
+func assigned(casilla: Vector2i) -> Animal:
+	for id in list:
+		if list[id].work == casilla:
+			return list[id]
+	return null
+
+## Bueyes y vacas adultos y propios que `peer` puede poner a trabajar en `casilla`; el mejor, primero.
+func candidates(casilla: Vector2i, peer: int) -> Array:
+	var at := Vector2(casilla.x + 0.5, casilla.y + 0.5)
+	var res: Array = []
+	for id in list:
+		var a: Animal = list[id]
+		if not a.tamed or a.young or not a.kind in Eco.WORKERS or a.work != null or (a.leader != 0 and a.leader != peer):
+			continue
+		if a.leader == peer or a.combat_pos().distance_to(at) <= cfg("asignar_m"):
+			res.append(a)
+	var score := func(a: Animal) -> float:
+		return (0.0 if a.leader == peer else 1000.0) + (0.0 if a.health == "sano" else 2000.0) + a.combat_pos().distance_to(at)
+	res.sort_custom(func(a, b): return score.call(a) < score.call(b))
+	return res
+
+## Sitio del animal que trabaja: delante de la máquina del vivero, o a un lado de la boca de la mina.
+func work_spot(casilla: Vector2i) -> Vector2:
+	var c := Vector2(casilla.x + 0.5, casilla.y + 0.5)
+	if world.get_bld(casilla).get("type", "") == "aserradero":
+		return c + Vector2(0, cfg("vivero_dz") + cfg("vivero_radio"))
+	return c + Vector2(-2.4, 1.8)
+
+## Asigna y coloca el animal junto al edificio (desde un corral no sabría salir solo).
+func put_to_work(a: Animal, casilla: Vector2i) -> void:
+	assign(a, casilla)
+	_place(a, work_spot(casilla))
+	_set_state(a, "idle")
+
+func release(a: Animal) -> void:
+	a.work = null
+	a.home = a.combat_pos()
+	a.goal = a.home
+	a.path = []
+	_set_state(a, "idle")
+	dirty = true
+
+## ¿Está dando vueltas moviendo el vivero?
+func turning(a: Animal) -> bool:
+	if a.work == null or a.health != "sano" or a.leader != 0:
+		return false
+	var b := world.get_bld(a.work)
+	return b.get("type", "") == "aserradero" and b.get("why", "x") == "" and Eco.total(b.get("buf", {})) < Eco.capacity_of(b)
+
+func _turn(a: Animal, dt: float) -> void:
+	var r := cfg("vivero_radio")
+	var c := Vector2(a.work.x + 0.5, a.work.y + 0.5 + cfg("vivero_dz"))
+	var from := a.combat_pos() - c
+	var ang := atan2(from.x, from.y) + float(species(a.kind)["vel"]) * 0.6 / r * dt
+	a.st.x = c.x + sin(ang) * r
+	a.st.z = c.y + cos(ang) * r
+	a.st.y = world.wg.ground_h(a.st.x, a.st.z)
+	a.yaw = ang + PI / 2.0
+	a.moving = true
+	a.goal = a.combat_pos()
+	_set_state(a, "walk")
 
 # ------------------------------------------------------------------ bucle del servidor
 func tick(dt: float) -> void:
@@ -427,6 +501,8 @@ func _health(a: Animal) -> void:
 	if h != a.health:
 		a.health = h
 		dirty = true
+		if a.tamed and WARN.has(h):
+			say("Aviso · %s: %s." % [a.kind.capitalize(), WARN[h]])
 
 # ------------------------------------------------------------------ movimiento e IA
 func _step_animals(dt: float) -> void:
@@ -437,6 +513,9 @@ func _step_animals(dt: float) -> void:
 		# lejos de todos no se mueve (la vida sigue)
 		if not player_near(a.combat_pos(), 80.0):
 			a.moving = false
+			continue
+		if turning(a):
+			_turn(a, dt)
 			continue
 		a.t += dt
 		a.wait_t -= dt
@@ -620,6 +699,8 @@ func use(peer: int, id: int) -> void:
 		return
 	if item == "lazo":
 		_lasso(peer, a)
+	elif Economy.tool_of(item).get("tipo", "") in WEAPONS and a.tamed:
+		_slaughter(peer, a)
 	elif item == "tijeras" and a.kind == "oveja":
 		if not _collect(peer, a, "lana"):
 			msg(peer, "Aún no tiene lana.")
@@ -682,6 +763,31 @@ func _lasso(peer: int, a: Animal) -> void:
 	a.wait_t = 0.0
 	_set_state(a, "follow")
 	msg(peer, "Atado: %s. Llévalo a un cercado y suéltalo con el lazo." % a.kind)
+
+## Sacrificio (piel y carne): pide una segunda pulsación; con la tecla mantenida nunca se confirma.
+func _slaughter(peer: int, a: Animal) -> void:
+	if a.young:
+		msg(peer, "Es una cría: déjala crecer.")
+		return
+	if a.work != null:
+		msg(peer, "Está trabajando: quítalo antes del edificio.")
+		return
+	var now := Time.get_ticks_msec()
+	var ask: Array = _kill.get(peer, [0, -100000])
+	var held_down := now - int(ask[1]) < 800
+	if held_down or ask[0] != a.id or now - int(ask[1]) > 5000:
+		_kill[peer] = [a.id, now]
+		if not held_down:
+			msg(peer, "¿Sacrificar %s? Pulsa otra vez para confirmar." % a.kind)
+		return
+	_kill.erase(peer)
+	var out: Dictionary = data["sacrificio"].get(a.kind, {})
+	var got: Array = []
+	for k in out:
+		world.give(peer, k, int(out[k]), true)
+		got.append("%d %s" % [int(out[k]), Economy.name_of(k).to_lower()])
+	remove(a.id)
+	msg(peer, "Sacrificado: %s (%s)." % [a.kind, ", ".join(got)])
 
 # ------------------------------------------------------------------ construcciones de la granja
 ## Lo llama World.srv_interact. false = no es una construcción de la granja.
@@ -808,7 +914,7 @@ func _send() -> void:
 	var rows: Array = []
 	for id in list:
 		var a: Animal = list[id]
-		rows.append([id, a.kind, a.young, a.st.x, a.st.z, a.st.y, a.yaw, a.state, a.health, a.moving, a.leader, a.ready_items.keys()])
+		rows.append([id, a.kind, a.young, a.st.x, a.st.z, a.st.y, a.yaw, a.state, a.health, a.moving, a.leader, a.ready_items.keys(), a.tamed, a.work])
 	var sw: Array = []
 	for id in swarms:
 		sw.append([id, swarms[id].x, swarms[id].z, swarms[id].y])
@@ -848,6 +954,8 @@ func _apply(seq: int, rows: Array, sw: Array) -> void:
 		a.ready_items = {}
 		for k in r[11]:
 			a.ready_items[k] = 1
+		a.tamed = r[12]
+		a.work = r[13]
 	for id in list.keys():
 		if not seen.has(id):
 			remove(id)
@@ -916,6 +1024,9 @@ func near_animal(at: Vector2, item: String) -> Animal:
 	for id in list:
 		var a: Animal = list[id]
 		var d := a.combat_pos().distance_to(at) - a.combat_radius()
+		# el que está trabajando no le quita la tecla al edificio
+		if a.work != null and item != "lazo" and not item in FOODS and a.ready_items.is_empty():
+			d += 1.5
 		if a.kind != "zorro" and d < bd:
 			bd = d
 			best = a
@@ -957,6 +1068,8 @@ func prompt(p: Player, item: String) -> String:
 			verb = "Esquilar"
 		elif item in FOODS:
 			verb = "Dar de comer a"
+		elif Economy.tool_of(item).get("tipo", "") in WEAPONS and a.tamed and not a.young:
+			verb = "Sacrificar (dos veces)"
 		elif not a.ready_items.is_empty():
 			verb = "Recoger de"
 		return "%s %s %s%s (%s)" % [InputHints.tag("F", "X"), verb, a.kind, " (cría)" if a.young else "", a.health]

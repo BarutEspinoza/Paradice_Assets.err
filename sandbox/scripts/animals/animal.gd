@@ -41,7 +41,9 @@ var scared_from := Vector2.INF
 
 # dibujo
 var actor: SpriteActor
-var mark: Label3D
+var mark: Label3D             # nombre y estado, al lado
+var badge: Sprite3D            # icono de hambre o enfermedad, desde más lejos
+static var _badges: Dictionary = {}
 var _drawn_young := false
 var _at := Vector3.INF
 
@@ -59,11 +61,20 @@ func _ready() -> void:
 	mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	mark.no_depth_test = true
 	mark.pixel_size = 0.01
-	mark.font_size = 48
+	mark.font_size = 28
 	mark.outline_size = 12
 	mark.visible = false
 	add_child(mark)
 	Lights.above_night(mark)
+	badge = Sprite3D.new()
+	badge.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	badge.no_depth_test = true
+	badge.shaded = false
+	badge.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	badge.pixel_size = 1.0 / PackDB.get_instance().px_per_m
+	badge.visible = false
+	add_child(badge)
+	Lights.above_night(badge)
 	_dress()
 
 func _dress() -> void:
@@ -74,7 +85,8 @@ func _dress() -> void:
 	add_child(actor)
 	var info := AnimalArt.info(kind, young)
 	actor.setup(info, PackDB.get_instance().px_per_m)
-	mark.position = Vector3(0, float(info.get("top_m", 1.0)) + 0.3, 0)
+	mark.position = Vector3(0, float(info.get("top_m", 1.0)) + 1.05, 0)
+	badge.position = Vector3(0, float(info.get("top_m", 1.0)) + 0.45, 0)
 
 func combat_pos() -> Vector2:
 	return Vector2(st.x, st.z)
@@ -111,7 +123,37 @@ func draw(delta: float, server: bool) -> void:
 	actor.yaw = yaw
 	actor.play(anim_name())
 	actor.update(delta, w.cam_yaw)
-	var text := {"hambre": "hambre", "enfermo": "+", "moribundo": "++"}.get(health, "") as String
-	mark.visible = text != ""
-	mark.text = text
-	mark.modulate = Color(1.0, 0.8, 0.2) if health == "hambre" else Color(1.0, 0.3, 0.2)
+	var far := combat_pos().distance_to(Vector2(w.focus_x, w.focus_z))
+	var bad := health != "sano"
+	badge.visible = bad and far < AnimalDirector.cfg("aviso_icono_m")
+	if badge.visible:
+		badge.texture = badge_of(health)
+	mark.visible = bad and far < 4.0
+	mark.text = "%s: %s" % [kind, health]
+	mark.modulate = Color(1.0, 0.85, 0.3) if health == "hambre" else Color(1.0, 0.5, 0.4)
+
+## Iconos de 13 × 13: mata de forraje (hambre), cruz (enfermo) y exclamaciones (moribundo).
+static func badge_of(state: String) -> Texture2D:
+	if _badges.has(state):
+		return _badges[state]
+	var img := Image.create_empty(13, 13, false, Image.FORMAT_RGBA8)
+	var back := Color({"hambre": "ffd23a", "enfermo": "f4f0e4", "moribundo": "c02c22"}[state])
+	for y in 13:
+		for x in 13:
+			var r := Vector2(x - 6, y - 6).length()
+			if r <= 6.4:
+				img.set_pixel(x, y, Color("2a170c") if r > 5.4 else back)
+	match state:
+		"hambre":
+			for d in [[3, 5], [6, 3], [9, 5]]:
+				img.fill_rect(Rect2i(d[0], d[1], 1, 9 - d[1]), Color("4a6a18"))
+			img.fill_rect(Rect2i(3, 9, 7, 1), Color("7a4a18"))
+		"enfermo":
+			img.fill_rect(Rect2i(5, 2, 3, 9), Color("c02c22"))
+			img.fill_rect(Rect2i(2, 5, 9, 3), Color("c02c22"))
+		_:
+			for x in [4, 7]:
+				img.fill_rect(Rect2i(x, 2, 2, 6), Color.WHITE)
+				img.fill_rect(Rect2i(x, 9, 2, 2), Color.WHITE)
+	_badges[state] = ImageTexture.create_from_image(img)
+	return _badges[state]

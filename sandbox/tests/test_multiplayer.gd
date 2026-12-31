@@ -123,6 +123,8 @@ func _run() -> void:
 		st = free[1]
 	c1.world.ask("srv_place", ["aserradero", st.x, st.y])
 	check(await wait_until(func(): return not sw.get_bld(st).is_empty(), 5.0), "coloca el aserradero")
+	sw.animals.assign(sw.animals.spawn("buey", Vector2(st.x + 0.5, st.y + 1.5), false, true), st)
+	sw.get_bld(st)["feed"] = {"forraje": 20}
 	sw.eco.produce(60.0)
 	check(await wait_until(func(): return float(sw.get_bld(st).get("stock", 0.0)) > 1.0, 12.0), "el aserradero produce solo (stock %.1f)" % float(sw.get_bld(st).get("stock", 0.0)))
 	var wood0 := Inv.count(sw.inv[cid], "tronco")

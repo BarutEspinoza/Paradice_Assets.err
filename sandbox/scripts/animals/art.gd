@@ -77,6 +77,40 @@ static func _info(id: String, atlas: Image, cell: Vector2i, anchor: Vector2i, ro
 	return {"id": "animal_" + id, "tex": ImageTexture.create_from_image(atlas), "views": 8, "frame_w": cell.x, "frame_h": cell.y,
 		"scale": pack.px_per_m / ppm, "anchor_px": [anchor.x, anchor.y], "anims": rows, "top_m": top / cos(deg_to_rad(pack.pitch_deg))}
 
+## Ficha de un objeto del pack ("objetos" de anim.json: vivero, vagon, monton): 8 vistas en filas y los
+## fotogramas en columnas. Las animaciones van una debajo de otra. {} si no está el arte.
+static func object(name: String) -> Dictionary:
+	var key := "obj_" + name
+	if _cache.has(key):
+		return _cache[key]
+	var file := _json(DIR + "anim.json")
+	var sp: Dictionary = file.get("objetos", {}).get(name, {})
+	var res := {}
+	if not sp.is_empty():
+		var cell := Vector2i(int(sp["cuadro"][0]), int(sp["cuadro"][1]))
+		var anims: Dictionary = sp["animaciones"]
+		var cols := 1
+		for a in anims:
+			cols = maxi(cols, int(anims[a]["fotogramas"]))
+		var atlas := Image.create_empty(cell.x * cols, cell.y * 8 * anims.size(), false, Image.FORMAT_RGBA8)
+		var rows := {}
+		var row := 0
+		for a in anims:
+			var path := DIR + String(anims[a]["hoja"])
+			var img := Image.new()
+			if not FileAccess.file_exists(path) or img.load(ProjectSettings.globalize_path(path)) != OK:
+				_cache[key] = {}
+				return {}
+			img.convert(Image.FORMAT_RGBA8)
+			atlas.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), Vector2i(0, row * cell.y))
+			rows[a] = {"row": row, "frames": int(anims[a]["fotogramas"]), "fps": float(anims[a]["fps"])}
+			row += 8
+		var anchor := Vector2i(int(sp["ancla"][0]), int(sp["ancla"][1]))
+		var ppm := float(file.get("px_por_m", PPM))
+		res = _info(name, atlas, cell, anchor, rows, ppm, anchor.y / ppm)
+	_cache[key] = res
+	return res
+
 # ------------------------------------------------------------------ dibujo provisional
 static func drawn(kind: String, young: bool) -> Dictionary:
 	var s := AnimalDirector.species(kind)

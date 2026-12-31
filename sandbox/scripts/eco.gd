@@ -8,6 +8,11 @@ signal job_changed                      # cliente: fabricación en curso
 signal milestone(id: String, t: float)  # cliente: hito conseguido
 
 const QUEUE_MAX := 50
+const WORK := ["aserradero", "mina"]        # solo producen con un buey o una vaca sanos y alimentados
+const WORKERS := ["buey", "vaca"]
+## b["why"] de esos edificios ("" = trabajando). Texto corto para la pantalla y los avisos.
+const WHY := {"sin_animal": "falta un buey o una vaca", "sin_forraje": "el animal no tiene forraje",
+	"enfermo": "el animal está enfermo"}
 
 var world: World
 var jobs: Dictionary = {}        # servidor: peer -> {r, left, t, total}
@@ -351,7 +356,6 @@ func dug(t: Vector2i) -> Array:
 	var d: Variant = world._d(world.chunk_of(t))
 	return [0, 0] if d == null else d.get("dig", {}).get(t, [0, 0])
 
-# TODO desplantador: recoger musgo e insectos cuando existan esos props en el mundo.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_dig(tx: int, tz: int) -> void:
 	if not multiplayer.is_server():
@@ -405,6 +409,69 @@ func srv_dig(tx: int, tz: int) -> void:
 	if not d.has("dig"):
 		d["dig"] = {}
 	d["dig"][t] = cur
+
+# ------------------------------------------------------------------ desplantador
+## Rasca piedras, ramas, troncos o el suelo (musgo y bichos), arranca hierbas enteras para trasplantarlas y
+## recoge las flores ya plantadas. Cantidades en data/economia.json ("desplantador").
+@rpc("any_peer", "call_remote", "reliable")
+func srv_trowel(tx: int, tz: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _id()
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_dig_t.get(id, -10.0)) < world.hit_cooldown or not world._in_range(id, tx, tz, 3.5):
+		return
+	_dig_t[id] = now
+	var inv := _inv(id)
+	var slot := Inv.best_tool(inv, "desplantador")
+	if slot < 0:
+		msg(id, "Necesitas un desplantador.")
+		return
+	var t := Vector2i(tx, tz)
+	var cfg: Dictionary = Economy.data["desplantador"]
+	var b := world.get_bld(t)
+	if not b.is_empty():
+		if b["type"] == "flor":
+			world._d(world.chunk_of(t))["bld"].erase(t)
+			world._bc("cl_bld", [tx, tz, {}])
+			world.give(id, "flor", 1)
+		return
+	var p := world.prop_present(t)
+	var key: String = "suelo" if p.is_empty() else p["kind"]
+	if not cfg["tablas"].has(key) and key != "flower":
+		return
+	if key == "suelo":
+		var wg := world.wg
+		if wg.is_water_tile(t.x, t.y, wg.level(t.x, t.y)) or world.building.column_used(t):
+			return
+	if key == "flower":
+		var removed: Dictionary = world._d(world.chunk_of(t), true)
+		removed["rm"][t] = world.game_time
+		removed["hits"].erase(t)
+		world._bc("cl_hit", [tx, tz, ToolTiers.HP, true])
+		wear(id, slot)
+		world.give(id, "flor", 1)
+		msg(id, "Arrancada entera: se puede plantar en otro sitio.")
+		return
+	var d: Dictionary = world._d(world.chunk_of(t), true)
+	var scraped: Dictionary = d.get_or_add("scrape", {})
+	if world.game_time - float(scraped.get(t, -1.0e9)) < float(cfg["vuelve_s"][key]):
+		msg(id, "Aquí no queda nada por ahora.")
+		return
+	scraped[t] = world.game_time
+	var iron: bool = Economy.tool_of(inv["s"][slot]["id"])["nivel"] == "hierro"
+	wear(id, slot)
+	var got: Array = []
+	for e in cfg["tablas"][key]:
+		if randf() < float(e[1]):
+			var n := 1
+			if iron and e[0] == "musgo":
+				n += 1
+			elif iron and e[0] == "insecto":
+				n *= 2
+			world.give(id, e[0], n, true)
+			got.append("%d %s" % [n, Economy.name_of(e[0]).to_lower()])
+	msg(id, "No había nada." if got.is_empty() else "Recogido: " + ", ".join(got))
 
 ## Llena un cubo en la orilla (el cubo no se gasta).
 @rpc("any_peer", "call_remote", "reliable")
@@ -473,6 +540,9 @@ func produce(dt: float) -> void:
 			b["buf"] = {}
 		var buf: Dictionary = b["buf"]
 		var n := total(buf)
+		if b["type"] in WORK and not _check_worker(e[0], b):
+			b["t"] = 0.0
+			continue
 		if n >= cap:
 			b["t"] = 0.0
 			continue
@@ -500,6 +570,82 @@ func produce(dt: float) -> void:
 			world._bc("cl_bld", [e[0].x, e[0].y, b])
 			if n >= cap:
 				msg(int(b.get("owner", 1)), "%s: ¡LLENO!" % World.BUILD[b["type"]]["label"])
+
+## "" si el animal asignado puede trabajar; si no, el motivo (clave de WHY).
+func work_state(t: Vector2i) -> String:
+	var d := world.animals
+	d._check_world()
+	if d.worker_for(t, WORKERS) != null:
+		return ""
+	var a := d.assigned(t)
+	if a == null or a.leader != 0 or a.young:
+		return "sin_animal"
+	return "enfermo" if a.health in ["enfermo", "moribundo"] else "sin_forraje"
+
+## Anota en el edificio si trabaja, lo difunde al cambiar y avisa al dueño cuando se para.
+func _check_worker(t: Vector2i, b: Dictionary) -> bool:
+	var why := work_state(t)
+	if b.get("why", null) != why:
+		b["why"] = why
+		world._bc("cl_bld", [t.x, t.y, b])
+		if why != "":
+			var owner := int(b.get("owner", 1))
+			if world.players_root == null or not world.players_root.has_node(str(owner)):
+				owner = 1
+			msg(owner, "%s parado: %s." % [World.BUILD[b["type"]]["label"], WHY[why]])
+	return why == ""
+
+## Asignar un buey o una vaca al edificio (aid < 0: quitar el que haya).
+@rpc("any_peer", "call_remote", "reliable")
+func srv_assign(tx: int, tz: int, aid: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _id()
+	var t := Vector2i(tx, tz)
+	var b := world.get_bld(t)
+	if not b.get("type", "") in WORK or not world._in_range(id, tx, tz, 4.5):
+		return
+	var d := world.animals
+	var old := d.assigned(t)
+	if aid < 0:
+		if old != null:
+			d.release(old)
+			msg(id, "Has quitado: %s." % old.kind)
+	else:
+		var a: Animal = d.list.get(aid)
+		if a == null or not a in d.candidates(t, id):
+			msg(id, "Ese animal no puede trabajar aquí: tráelo cerca con el lazo.")
+			return
+		if old != null and old != a:
+			d.release(old)
+		d.put_to_work(a, t)
+		msg(id, "A trabajar: %s." % a.kind)
+	_check_worker(t, b)
+
+## Mete en el edificio el forraje que se lleve (normal y enriquecido).
+@rpc("any_peer", "call_remote", "reliable")
+func srv_feed(tx: int, tz: int) -> void:
+	if not multiplayer.is_server():
+		return
+	var id := _id()
+	var b := world.get_bld(Vector2i(tx, tz))
+	if not b.get("type", "") in WORK or not world._in_range(id, tx, tz, 4.5):
+		return
+	var inv := _inv(id)
+	var food: Dictionary = b.get_or_add("feed", {})
+	var cap := int(AnimalDirector.cfg("comedero_cap"))
+	var moved := 0
+	for k in ["forraje", "forraje_rico"]:
+		var n := mini(Inv.count(inv, k), cap - total(food))
+		if n > 0:
+			world.take(id, {k: n})
+			food[k] = int(food.get(k, 0)) + n
+			moved += n
+	if moved == 0:
+		msg(id, "El forraje está lleno." if total(food) >= cap else "No llevas forraje (se hace a mano con fibra).")
+		return
+	world._bc("cl_bld", [tx, tz, b])
+	msg(id, "Forraje: %d de %d." % [total(food), cap])
 
 ## Recoger lo almacenado (lo que no quepa se queda dentro).
 func collect(id: int, t: Vector2i, b: Dictionary) -> void:
