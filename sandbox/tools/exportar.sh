@@ -22,6 +22,12 @@ rm "$COPIA/pack/.gdignore" "$COPIA/audio/.gdignore"
 find "$COPIA/pack" "$COPIA/audio" -type f \( -name '*.png' -o -name '*.wav' -o -name '*.ogg' \) -print0 |
 	while IFS= read -r -d '' f; do printf '[remap]\n\nimporter="keep"\n' > "$f.import"; done
 
+# Solo para probar el ejecutable: SONDA=<script.gd> lo añade como autoload.
+if [ -n "${SONDA:-}" ]; then
+	cp "$SONDA" "$COPIA/sonda.gd"
+	printf '\n[autoload]\n\nSonda="*res://sonda.gd"\n' >> "$COPIA/project.godot"
+fi
+
 cat > "$COPIA/export_presets.cfg" <<EOF
 [preset.0]
 
