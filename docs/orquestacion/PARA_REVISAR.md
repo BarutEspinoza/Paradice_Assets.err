@@ -76,3 +76,7 @@
 - Internet por código: falta probar UPnP con un router real y jugar con latencia real. Un servidor intermediario cuesta dinero.
 - La caída, el frío y el hambre del invitado los calcula su equipo.
 - Quedan teclas fijas (Esc, P, Start, B, H, F1–F12) y el texto grande no llega a algunos elementos dibujados a mano.
+- El tutorial da por hecho «dormir» de día con solo usar la cama; el progreso es por equipo, no por personaje.
+- Quedan 8 árboles y el farol con 1 vista (darles 4 costaría ~150 MB de memoria).
+- Nadie ha escuchado el tema del menú.
+- Memoria y fotogramas en un equipo real sin medir (ver `RENDIMIENTO.md`).

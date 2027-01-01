@@ -185,7 +185,8 @@ func _advance() -> void:
 
 # ------------------------------------------------------------------ bucle y aviso
 func _process(delta: float) -> void:
-	var p: Player = main.local_player
+	# al salir al menú el jugador se libera antes de que main lo olvide
+	var p: Player = main.local_player if is_instance_valid(main.local_player) else null
 	if not here or not main.playing or p == null or not main.world.started or not main.world.my_inv.has("s"):
 		box.visible = false
 		_player = null

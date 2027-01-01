@@ -148,3 +148,16 @@
 10. Nadie ha peleado un jefe jugando, ni visto las pantallas del faro y los logros.
 - 2027-01-01 · ORCHESTRATOR_32, etapa 10, primera tanda · Sonnet ×3: red segura (~392 mil), controles y accesibilidad (~225 mil), guardado (~128 mil); unidos · 61 de 61 pruebas en verde
 - 2027-01-01 · ORCHESTRATOR_32, etapa 10, segunda tanda · Sonnet ×3 en marcha: tutorial, rendimiento, arte y audio; borrador de tienda escrito por el orquestador
+- 2027-01-01 · ORCHESTRATOR_32, etapa 10 cerrada · segunda tanda Sonnet ×3: tutorial (~227 mil), arte y audio (~216 mil), rendimiento (~263 mil) · 64 pruebas sin fallos; 9 mostraban un error del tutorial al salir al menú, corregido por el orquestador y 11 repetidas limpias · subagentes de la etapa: 6, ~1,45 millones; total etapas 1–10 ~15,8 millones
+
+### Resumen de la etapa 10
+1. Red segura: el anfitrión comprueba lo que manda cada invitado; código de invitación sin servidor propio.
+2. Controles reasignables, texto grande, alto contraste, sin destellos, subtítulos y ayuda de apuntado.
+3. Guardado versión 13 con copias y recuperación; cargan las versiones 1 a 12.
+4. Tutorial de 10 pasos, saltable y repetible.
+5. Rendimiento: 2 horas con 4 jugadores en un solo proceso sin diferencias ni fugas; sin NPC, jefes ni asaltos en esa corrida, y sin medir dibujo.
+6. Vistas a 45° corregidas, palmeras con 4, tema de menú y limitador de volumen.
+7. Borrador de la página de tienda, sin publicar.
+8. Sin probar: UPnP, internet real, Windows, mando físico.
+9. Pendiente: 3 personas nuevas sobreviven la primera noche sin ayuda.
+10. Ejecutables, publicar, unir a `main` y servidor de pago piden permiso.

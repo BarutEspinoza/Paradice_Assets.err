@@ -10,7 +10,7 @@
 - Etapa 7: cerrada (54 pruebas). Guardado versión 10.
 - Etapa 8: cerrada (58 pruebas). Guardado versión 11.
 - Etapa 9: cerrada (61 pruebas). Guardado versión 12.
-- Etapa 10 (pulido y lanzamiento): en curso; primera tanda unida (61 pruebas). Falta tutorial, rendimiento, arte y audio, tienda. Guardado sigue en 12 hasta el cierre. Lo que gaste dinero, ejecutables o publicar pide permiso.
+- Etapa 10 (pulido y lanzamiento): cerrada el 2027-01-01 (64 pruebas). Guardado versión 13. No queda etapa en el plan pedido: siguen las notas del propietario y las pruebas con gente.
 - Intermitentes: `test_escuadron` (límite 2 ms), `test_combate` (bloqueo desde el cliente).
 - Godot 4.6: se baja de la página de descargas de GitHub de godotengine. Pruebas: cada `sandbox/tests/test_*.gd` con `--headless -s`, una por una (usan puertos fijos).
 - Arte: `sandbox/tools/make_pack.sh` con `pixmotor-cli`; tarda 30 minutos.
