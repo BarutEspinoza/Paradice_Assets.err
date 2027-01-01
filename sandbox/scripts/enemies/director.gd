@@ -12,6 +12,7 @@ const GROUP := "enemy"
 const ATTACKING := ["windup", "attack"]
 const BLOCKS_SIGHT := ["muro", "ventana", "puerta"]   # la puerta abierta no tiene caja: se ve por ella
 const FIRES := ["fogata", "antorcha", "farol"]
+const ROWS_PER_PACKET := 8
 const SIGHT_MAX := 96.0          # m: nadie ve ni dispara más lejos (y entre planos el rayo sería de cientos de km)
 
 static var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemigos.json"))
@@ -529,7 +530,9 @@ func _send() -> void:
 	if changed:
 		cl_state.rpc(_seq, rows)
 	else:
-		cl_move.rpc(_seq, rows)
+		for i in range(0, maxi(rows.size(), 1), ROWS_PER_PACKET):   # cada tanda cabe en un paquete
+			_seq += 1
+			cl_move.rpc(_seq, rows.slice(i, i + ROWS_PER_PACKET))
 
 @rpc("authority", "call_remote", "reliable")
 func cl_state(seq: int, rows: Array) -> void:
@@ -537,10 +540,10 @@ func cl_state(seq: int, rows: Array) -> void:
 
 @rpc("authority", "call_remote", "unreliable_ordered")
 func cl_move(seq: int, rows: Array) -> void:
-	_apply(seq, rows)
+	_apply(seq, rows, false)
 
-## Foto completa: lo que no venga ya no existe.
-func _apply(seq: int, rows: Array) -> void:
+## `full`: foto completa, lo que no venga ya no existe. Las altas y bajas siempre llegan por cl_state.
+func _apply(seq: int, rows: Array, full: bool = true) -> void:
 	if not _check_world() or seq <= _seen_seq:
 		return
 	_seen_seq = seq
@@ -565,5 +568,5 @@ func _apply(seq: int, rows: Array) -> void:
 			e.seen_blows = e.blows
 			e.sync_pos()
 	for id in list.keys():
-		if not seen.has(id):
+		if full and not seen.has(id):
 			remove(id)

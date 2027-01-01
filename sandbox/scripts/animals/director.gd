@@ -14,6 +14,8 @@ const WEAPONS := ["lanza", "espada"]      # con ellas en la mano, F sobre un ani
 
 static var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/animales.json"))
 
+const ROWS_PER_PACKET := 8
+
 var world: World
 var pens := Cercado.new()
 var list: Dictionary = {}       # id -> Animal
@@ -923,7 +925,10 @@ func _send() -> void:
 	if dirty:
 		cl_state.rpc(_seq, rows, sw)
 	else:
-		cl_move.rpc(_seq, rows, sw)
+		# sin reenvíos: en tandas que quepan en un paquete (partido en trozos, uno perdido tiraba la foto entera)
+		for i in range(0, maxi(rows.size(), 1), ROWS_PER_PACKET):
+			_seq += 1
+			cl_move.rpc(_seq, rows.slice(i, i + ROWS_PER_PACKET), sw if i == 0 else [])
 	dirty = false
 
 @rpc("authority", "call_remote", "reliable")
@@ -932,9 +937,10 @@ func cl_state(seq: int, rows: Array, sw: Array) -> void:
 
 @rpc("authority", "call_remote", "unreliable_ordered")
 func cl_move(seq: int, rows: Array, sw: Array) -> void:
-	_apply(seq, rows, sw)
+	_apply(seq, rows, sw, false)
 
-func _apply(seq: int, rows: Array, sw: Array) -> void:
+## `full`: foto completa, lo que no venga ya no existe. Las altas y bajas siempre llegan por cl_state.
+func _apply(seq: int, rows: Array, sw: Array, full: bool = true) -> void:
 	if not _check_world() or seq <= _seen_seq:
 		return
 	_seen_seq = seq
@@ -958,7 +964,7 @@ func _apply(seq: int, rows: Array, sw: Array) -> void:
 		a.tamed = r[12]
 		a.work = r[13]
 	for id in list.keys():
-		if not seen.has(id):
+		if full and not seen.has(id):
 			remove(id)
 	var seen_sw := {}
 	for r in sw:
@@ -968,7 +974,7 @@ func _apply(seq: int, rows: Array, sw: Array) -> void:
 		s.z = r[2]
 		s.y = r[3]
 	for id in swarms.keys():
-		if not seen_sw.has(id):
+		if full and not seen_sw.has(id):
 			swarms[id].queue_free()
 			swarms.erase(id)
 

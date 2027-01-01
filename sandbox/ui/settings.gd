@@ -1,7 +1,7 @@
 # © 2026 Byleem Codex.
 class_name Settings
 extends RefCounted
-## Ajustes en user://ajustes.cfg: vídeo, escala de la interfaz y volúmenes por bus de audio.
+## Ajustes en user://ajustes.cfg: vídeo, escala de la interfaz, volúmenes por bus de audio y progreso del tutorial.
 
 const BUSES := {"general": "Master", "musica": "Musica", "efectos": "Efectos", "ambiente": "Ambiente"}
 const DEFAULTS := {
@@ -9,6 +9,7 @@ const DEFAULTS := {
 	"audio": {"general": 80, "musica": 60, "efectos": 90, "ambiente": 70, "silenciar_sin_foco": true},
 	"accesibilidad": {"texto": 100, "contraste": false, "sin_destellos": false, "subtitulos": false, "ayuda_apuntado": false},
 	"controles": {"teclado": {}, "mando": {}},
+	"tutorial": {"activo": true, "paso": "", "terminado": false, "repetido": false},
 }
 const MODES := ["ventana", "completa", "sin_bordes"]
 const RESOLUTIONS := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]

@@ -3485,6 +3485,17 @@
    ]
   },
   {
+   "id": "musica_menu",
+   "categoria": "musica",
+   "loop": true,
+   "archivos": [
+    "musica_menu_01.ogg"
+   ],
+   "segundos": [
+    78.29
+   ]
+  },
+  {
    "id": "musica_noche",
    "categoria": "musica",
    "loop": false,

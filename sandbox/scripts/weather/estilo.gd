@@ -402,6 +402,10 @@ static func sync(a: SpriteActor) -> void:
 			a.spr.remove_meta("claro")
 
 # ------------------------------------------------------------------ suelo y acantilados
+## Al arrancar un mundo los materiales del anterior ya no valen: sin soltarlos se acumulaban en cada entrada.
+func forget_land() -> void:
+	_land_mats.clear()
+
 ## Material de una superficie de terreno ("ground", "ground_alpha" o "cl:parte") con estación y nieve.
 func land(m: StandardMaterial3D, role: String) -> Material:
 	var ground := role.begins_with("ground")

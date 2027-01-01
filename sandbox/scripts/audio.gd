@@ -151,7 +151,7 @@ const MUSICA := {"musica_exploracion_dia": -11.0, "musica_exploracion_tarde": -1
 	"musica_jefe_nieve_1": -11.0, "musica_jefe_nieve_2": -11.0, "musica_jefe_nieve_3": -11.0,
 	"musica_jefe_pantano_1": -11.0, "musica_jefe_pantano_2": -11.0, "musica_jefe_pantano_3": -11.0,
 	"musica_jefe_mar_1": -11.0, "musica_jefe_mar_2": -11.0, "musica_jefe_mar_3": -11.0,
-	"musica_final": -10.0}
+	"musica_final": -10.0, "musica_menu": -11.0}
 ## bandidos: especie -> voz (suenan con los mismos estados que los bichos, sin voz de reposo)
 const BANDIDOS := {"bandido": "bandido", "bandido_escudo": "bandido", "bandido_lanza": "bandido",
 	"bandido_arquero": "bandido", "jefa": "jefa"}
@@ -358,6 +358,13 @@ func _asegurar_buses() -> void:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, b)
 			AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+	# tope de seguridad: muchas voces a la vez no deben recortar la salida (suelto no llega a actuar)
+	for i in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter:
+			return
+	var tope := AudioEffectHardLimiter.new()
+	tope.ceiling_db = -0.5
+	AudioServer.add_bus_effect(0, tope)
 
 func _on_node(n: Node) -> void:
 	if n is BaseButton and not n.pressed.is_connected(_clic):
@@ -381,7 +388,7 @@ func stream(id: String, variante: int = 0) -> AudioStream:
 		if ruta.ends_with(".ogg"):
 			var o := AudioStreamOggVorbis.load_from_file(abs_ruta)
 			if o != null:
-				o.loop = not MUSICA.has(id) or id.begins_with("musica_jefe_")
+				o.loop = not MUSICA.has(id) or _en_bucle(id)
 			s = o
 		else:
 			s = AudioStreamWAV.load_from_file(abs_ruta)
@@ -1910,10 +1917,20 @@ func _clase_pedida(activa: bool) -> String:
 		return "pueblo_noche" if noche else "pueblo"
 	return "noche" if noche else "dia"
 
+## Piezas que se repiten hasta que cambia la situación.
+static func _en_bucle(id: String) -> bool:
+	return id.begins_with("musica_jefe_") or id == "musica_menu"
+
+## En pantalla está el menú principal (Main llama a frame cada fotograma, también fuera de partida).
+func _en_menu() -> bool:
+	return is_instance_valid(_main) and reloj - _visto < 0.5 and not _main.playing and _main.show_menu
+
 static func _clase(id: String) -> String:
 	if id.begins_with("musica_jefe_"):
 		return id.trim_prefix("musica_")
 	match id:
+		"musica_menu":
+			return "menu"
 		"musica_final":
 			return "final"
 		"musica_asalto_aviso":
@@ -1947,15 +1964,15 @@ static func _clase(id: String) -> String:
 	return "dia"
 
 func _musica_paso(delta: float, activa: bool) -> void:
-	var clase := _clase_pedida(activa)
+	var clase := "menu" if _en_menu() else _clase_pedida(activa)
 	if musica_id != "":
 		var fuera := clase != _clase(musica_id)
 		# el combate entra y corta deprisa; lo demás, con calma
-		var urge := clase == "combate" or clase == "final" or clase.begins_with("asalto") or clase.begins_with("jefe_")
-		var fundido := 1.0 if urge else (2.0 if musica_id.begins_with("musica_jefe_") else 4.0)
+		var urge := clase == "menu" or clase == "combate" or clase == "final" or clase.begins_with("asalto") or clase.begins_with("jefe_")
+		var fundido := 1.0 if urge else (2.0 if _en_bucle(musica_id) else 4.0)
 		_musica_vol = move_toward(_musica_vol, 0.0 if fuera else 1.0, delta / fundido)
 		_musica.volume_db = float(MUSICA[musica_id]) + linear_to_db(maxf(_musica_vol, 0.001))
-		var fin := reloj >= _musica_fin and not musica_id.begins_with("musica_jefe_")   # la del jefe va en bucle
+		var fin := reloj >= _musica_fin and not _en_bucle(musica_id)   # la del jefe y la del menú se repiten
 		if fin or (fuera and _musica_vol <= 0.0):
 			_musica.stop()
 			musica_id = ""
@@ -1964,6 +1981,10 @@ func _musica_paso(delta: float, activa: bool) -> void:
 				_musica_espera = 0.0      # la tensión no espera
 			elif clase == "tensa":
 				_musica_espera = randf_range(8.0, 20.0)
+		return
+	if clase == "menu":
+		empezar_musica("musica_menu")
+		_musica_vol = 0.5
 		return
 	if not activa:
 		_musica_espera = 8.0

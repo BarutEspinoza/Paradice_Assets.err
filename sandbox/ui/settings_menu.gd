@@ -168,6 +168,22 @@ func _access(p: Control) -> void:
 		else:
 			for j in 2:
 				_choice(p, "%s%d" % [key, j], ["Sí", "No"][j], 368.0 + j * 202, y, 198, a[key] == (j == 0), set_access.bind(key, j == 0, "%s%d" % [key, j]))
+	_tutorial_row(p, _row(p, rows.size(), "Tutorial", 109, 60))
+
+## Ver o no el tutorial, y empezarlo de nuevo.
+func _tutorial_row(p: Control, y: float) -> void:
+	var on: bool = Settings.data["tutorial"]["activo"]
+	for j in 2:
+		_choice(p, "tutorial%d" % j, ["Sí", "No"][j], 368.0 + j * 100, y, 96, on == (j == 0), func():
+			if main != null:
+				main.tutorial.set_enabled(j == 0)
+				_focus = "tutorial%d" % j
+				_build())
+	_choice(p, "repetir", "Repetir", 572.0, y, 196, false, func():
+		if main != null:
+			main.tutorial.restart()
+			_focus = "repetir"
+			_build())
 
 func set_access(key: String, value: Variant, focus: String = "") -> void:
 	Settings.data["accesibilidad"][key] = value

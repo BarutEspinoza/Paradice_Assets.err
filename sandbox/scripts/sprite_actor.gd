@@ -109,8 +109,11 @@ func view_index(cam_yaw: float) -> int:
 	var views: int = info["views"]
 	if views <= 1:
 		return 0
-	var stp := TAU / float(views)
-	return posmod(int(roundf((yaw - cam_yaw) / stp)), views)
+	# con menos de 8 filas guardadas el pack dice en view_map qué fila toca a cada giro de 45 grados
+	var vm: Array = info.get("view_map", [])
+	var n := vm.size() if not vm.is_empty() else views
+	var k := posmod(int(roundf((yaw - cam_yaw) / (TAU / float(n)))), n)
+	return int(vm[k]) if not vm.is_empty() else k
 
 func update(dt: float, cam_yaw: float) -> void:
 	var anims: Dictionary = info["anims"]

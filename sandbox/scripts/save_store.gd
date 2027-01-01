@@ -8,7 +8,7 @@ extends RefCounted
 ## Archivo: [u32 largo][var][md5 del var (16)]["PJS1"]. La firma va dentro del largo y el lector de Godot ignora
 ## lo que sobra, así que no cambia la versión; los archivos sin firma se siguen leyendo.
 
-const VERSION := 12
+const VERSION := 13
 const FILE := "mundo.dat"
 const BAK := "mundo.bak"                    # la copia más reciente; detrás van mundo.bak2 y mundo.bak3
 const TMP := "mundo.tmp"
@@ -241,6 +241,9 @@ static func migrate(raw: Variant) -> Dictionary:
 			if not d.has(k):
 				d[k] = {}
 		v = 12
+	# v12 -> v13 (1.0): sin claves nuevas; marca las partidas ya con la red segura
+	if v == 12:
+		v = 13
 	if v != VERSION:
 		return {}
 	d["version"] = VERSION

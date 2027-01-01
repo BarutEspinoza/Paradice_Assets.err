@@ -357,6 +357,7 @@ func start(p_seed: int, p_radius: float, p_diffs: Dictionary = {}, p_time: float
 		ground = g if g.ok else null
 	_water_mats.clear()
 	_mats.clear()
+	look.forget_land()
 	wg = WorldGen.make(p_gen)
 	wg.setup(p_seed, p_radius, pack, p_gen)
 	wg.ice = ice.solid_tile

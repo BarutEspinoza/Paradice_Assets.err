@@ -16,6 +16,11 @@ trap 'rm -rf "$TMP"' EXIT
   --tiles t_elev_cliff_montana_pasto,t_elev_cliff_nieve_roca \
   --keep-anims idle,shake,hit,cracking,break,fall,open,close,grow,walk,run \
   --max-sheet-kb 700 --jobs "$(nproc)" --out "$TMP/pack"
+# las palmeras están inclinadas y se notan al girar la cámara: 4 vistas (45°) aunque pasen del tope de 700 KiB
+"$CLI" pack --catalog "$CATALOGO" --res 48 --style pixel --grade vivid --transitions organic \
+  --ids <(printf 'nat_palm_coconut\nnat_palm_short\n') --biome bosque \
+  --keep-anims idle,shake,hit,cracking,break,fall,open,close,grow,walk,run --max-sheet-kb 800 --out "$TMP/vistas"
+python3 "$AQUI/pack_views.py" "$TMP/pack" "$TMP/vistas"
 python3 "$AQUI/pack_post.py" "$TMP/pack"
 python3 "$AQUI/pack_split.py" "$TMP/pack"
 rm -rf "$RAIZ/pack"

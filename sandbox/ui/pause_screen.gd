@@ -46,6 +46,15 @@ func _build() -> void:
 		UIKit.label(box, "Invitar: %s" % main.invite_code, 14, 12, 16)
 		UIKit.button(box, "Copiar", 252, 8, 74, 28, func(): DisplayServer.clipboard_set(main.invite_code), "", 13)
 		UIKit.label(box, main.invite_note, 14, 44, 12, UIKit.MUTED, 312)
+	if main != null and main.tutorial.running():
+		var t := UIKit.panel(canvas, 120, 118, 330, 130, "")
+		UIKit.label(t, "Tutorial en marcha", 16, 18, 16)
+		UIKit.button(t, "Saltar este paso", 14, 48, 302, 30, func():
+			main.tutorial.skip_step()
+			open(), "", 14)
+		UIKit.button(t, "Saltar tutorial", 14, 86, 302, 30, func():
+			main.tutorial.skip_all()
+			open(), "", 14)
 	UIHints.make(canvas, [["Esc", "Start", "Continuar"], ["Enter", "A", "Elegir"], ["", "B", "Volver"]])
 	focus_first.call_deferred()
 

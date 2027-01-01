@@ -18,7 +18,7 @@ var world: World
 var beds: Dictionary = {}       # servidor: nombre -> Vector2i
 var sacks: Dictionary = {}      # id -> {x, z, name, s: [casillas]}  (todos los equipos)
 var my_bed: Variant = null      # copia local de la cama propia
-var sleepers: Dictionary = {}   # servidor: peer -> {tile, hp}
+var sleepers: Dictionary = {}   # servidor: peer -> {tile, at, hp}
 var _next := 1
 var _nodes: Dictionary = {}
 var _age: Dictionary = {}
@@ -106,7 +106,7 @@ func srv_use_bed(t: Vector2i) -> void:
 	if world.enemies.near(Vector2(p.px, p.pz), SAFE_M):
 		world._to(id, "cl_msg", ["No puedes dormir: hay enemigos cerca."])
 		return
-	sleepers[id] = {"tile": t, "hp": p.hp}
+	sleepers[id] = {"tile": t, "at": Vector2(p.px, p.pz), "hp": p.hp}
 	var total := world.players_root.get_child_count()
 	if sleepers.size() < total:
 		for pl in world.players_root.get_children():
@@ -217,8 +217,8 @@ func tick(dt: float) -> void:
 		_age[k] += dt
 	for id in sleepers.keys():
 		var p := _player(id)
-		var t: Vector2i = sleepers[id]["tile"]
-		if p == null or p.hp < float(sleepers[id]["hp"]) or Vector2(p.px, p.pz).distance_to(Vector2(t.x + 0.5, t.y + 0.5)) > 2.0:
+		# se mide desde donde se acostó: la cama se usa a hasta 3,5 m y medir desde ella lo levantaba al instante
+		if p == null or p.hp < float(sleepers[id]["hp"]) or Vector2(p.px, p.pz).distance_to(sleepers[id]["at"]) > 1.0:
 			sleepers.erase(id)
 	_acc += dt
 	if _acc >= 0.2 and world.players_root != null:

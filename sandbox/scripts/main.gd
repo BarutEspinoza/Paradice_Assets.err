@@ -6,6 +6,7 @@ extends Node
 const PORT := 7777
 const Invite := preload("res://scripts/net/invite.gd")
 const PortOpener := preload("res://scripts/net/port_opener.gd")
+const Tutorial := preload("res://scripts/tutorial/tutorial.gd")
 const AUTOSAVE_S := 120.0
 const DIST := 300.0
 const CAM_STICK_SPEED := 2.0   # rad/s con el stick derecho a tope
@@ -28,6 +29,7 @@ var spawner: MultiplayerSpawner
 var cam: Camera3D
 var hud: HUD
 var ui: EcoUI
+var tutorial: Tutorial
 var local_player: Player
 var cam_yaw := 0.0
 var cam_target := 0.0
@@ -113,6 +115,9 @@ func _ready() -> void:
 	build = BuildingMode.new()
 	add_child(build)
 	build.setup(self)
+	tutorial = Tutorial.new()
+	hud.game.add_child(tutorial)
+	tutorial.setup(self)
 	hud.exit_pressed.connect(back_to_menu)
 	hud.resume_pressed.connect(_set_pause.bind(false))
 	hud.save_pressed.connect(save_game)
@@ -897,6 +902,7 @@ func _act(e: Dictionary) -> void:
 			open_board(e["tile"])
 		elif type == "cama":
 			world.rest.ask("srv_use_bed", [e["tile"]])
+			tutorial.note("cama")
 		elif type == "pozo_cubierto":
 			if held() == "cubo":
 				world.eco.ask("srv_fill")
