@@ -161,3 +161,4 @@
 8. Sin probar: UPnP, internet real, Windows, mando físico.
 9. Pendiente: 3 personas nuevas sobreviven la primera noche sin ayuda.
 10. Ejecutables, publicar, unir a `main` y servidor de pago piden permiso.
+- 2027-01-01 · ORCHESTRATOR_32 · el propietario pidió el ejecutable: Windows x86_64 generado en el contenedor (`sandbox/tools/exportar.sh`), no se sube al repositorio. Comprobado el equivalente de Linux (arranca, dibujos y 831 sonidos cargan); el .exe no se ha ejecutado · sin subagentes
