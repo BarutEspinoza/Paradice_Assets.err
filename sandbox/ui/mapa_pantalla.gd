@@ -181,7 +181,7 @@ func _gui_input(ev: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if _hold >= 0.0:
-		if not Input.is_joy_button_pressed(0, JOY_BUTTON_BACK) and not Input.is_action_pressed("inventario"):
+		if not Input.is_action_pressed("inventario"):
 			_hold = -1.0
 		else:
 			_hold += delta
@@ -318,7 +318,7 @@ func _draw() -> void:
 	var hints: Array = [["gp", "LB"], ["gp", "RB"], ["t", "Zoom  "], ["gp", "A"], ["t", "Marca  "], ["gp", "Y"], ["t", "Tipo  "],
 		["gp", "X"], ["t", "Centrar  "], ["gp", "B"], ["t", "Cerrar"]] if InputHints.gamepad else \
 		[["k", "Rueda"], ["t", "Zoom  "], ["k", "Clic der."], ["t", "Marca  "], ["k", "T"], ["t", "Tipo  "],
-		["k", "Espacio"], ["t", "Centrar  "], ["k", "M"], ["t", "Cerrar"]]
+		["k", "Espacio"], ["t", "Centrar  "], ["k", InputHints.kb("M")], ["t", "Cerrar"]]
 	if InputHints.gamepad and _layers_shown.size() > 1:
 		hints.append_array([["t", "  "], ["gp", "Cruceta"], ["t", "Capa"]])
 	UIKit.draw_parts(self, hints, 16, size.y - 32, 14, Color.WHITE)

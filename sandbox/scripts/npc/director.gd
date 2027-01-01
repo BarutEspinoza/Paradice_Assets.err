@@ -1073,6 +1073,8 @@ func cl_gone(id: String) -> void:
 ## Los sitios se toman de donde esté quien lo pide.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_config(id: String, what: String, arg: String = "") -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not _check_world():
 		return
 	var peer := world._sender()
@@ -1080,7 +1082,9 @@ func srv_config(id: String, what: String, arg: String = "") -> void:
 	var pos: Variant = world._player_pos(peer)
 	if n == null or pos == null or n.ficha.get("vecino", false):
 		return
-	if what in ["ayudar", "cofre", "entrega", "cama"] and n.combat_pos().distance_to(pos) > 40.0:
+	if arg.length() > 32 or not what in ["oficio", "rol", "turno", "sueldo", "zona", "cofre", "entrega", "cama", "plano", "despedir", "ayudar"]:
+		return
+	if (peer != 1 or what in ["ayudar", "cofre", "entrega", "cama"]) and n.combat_pos().distance_to(pos) > 40.0:
 		world._to(peer, "cl_msg", ["Demasiado lejos."])
 		return
 	var said := ""
@@ -1171,6 +1175,8 @@ func plano_de(z: Array) -> Dictionary:
 ## Contratar a alguien de la lista de un pueblo (el anfitrión usa su propia ficha, no la del cliente).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_hire(village_id: String, index: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var peer := world._sender()
@@ -1178,6 +1184,10 @@ func srv_hire(village_id: String, index: int) -> void:
 	if v == null:
 		return
 	var who: String = world.names.get(peer, "")
+	var town: Dictionary = v.by_id(v.id_of(village_id))
+	var at: Variant = world._player_pos(peer)
+	if peer != 1 and (town.is_empty() or at == null or at.distance_to(town["pos"]) > 250.0):
+		return
 	var cands: Array = v.candidates(village_id, who)
 	if index < 0 or index >= cands.size():
 		return
@@ -1189,6 +1199,8 @@ func srv_hire(village_id: String, index: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_pet(id: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var peer := world._sender()

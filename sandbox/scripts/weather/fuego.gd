@@ -221,6 +221,7 @@ func strike(pos: Vector2) -> void:
 				if p.peer_id == multiplayer.get_unique_id():
 					p.net_damage(dmg, p.px, p.pz)
 				else:
+					world.guard.damage(p.peer_id, dmg)
 					p.net_damage.rpc_id(p.peer_id, dmg, p.px, p.pz)
 	var t := Vector2i(floori(pos.x), floori(pos.y))
 	if rng.randf() < float(data["incendio_p"]):
@@ -370,7 +371,7 @@ func _draw_bolt(pos: Vector2) -> void:
 		_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 		layer.add_child(_flash)
-	_flash.color = Color(0.9, 0.95, 1.0, 0.45)
+	_flash.color = Color(0.9, 0.95, 1.0, Settings.flash_alpha(0.45))
 
 func _sprite(tex: Texture2D, pixel: float) -> Sprite3D:
 	var s := Sprite3D.new()

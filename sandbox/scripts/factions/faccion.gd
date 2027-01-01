@@ -670,6 +670,8 @@ func _no(peer: int, text: String) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_gift(id: String, item: String, n: int) -> void:
+	if not world.guard.admit():
+		return
 	var peer := _at(id)
 	if peer == 0 or n <= 0 or n > 99 or item == Trade.COIN or Trade.base_price(item) <= 0:
 		return
@@ -688,6 +690,8 @@ func srv_gift(id: String, item: String, n: int) -> void:
 ## Solo con actitud por encima de 40. Se vende lo que tienen y se paga con sus monedas.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_trade(id: String, item: String, n: int, buying: bool) -> void:
+	if not world.guard.admit():
+		return
 	var peer := _at(id)
 	if peer == 0 or n <= 0 or n > 99 or item == Trade.COIN or Trade.base_price(item) <= 0:
 		return
@@ -722,6 +726,8 @@ func srv_trade(id: String, item: String, n: int, buying: bool) -> void:
 ## Saquear el campamento: hasta el 20 % de cada cosa, y lo recuerdan.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_loot(id: String) -> void:
+	if not world.guard.admit():
+		return
 	var peer := _at(id)
 	if peer == 0:
 		return
@@ -741,12 +747,16 @@ func srv_loot(id: String) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_vassal(vid: Vector3i) -> void:
+	if not world.guard.admit():
+		return
 	var peer := world._sender()
 	if multiplayer.is_server() and world.names.has(peer) and make_vassal(vid, world.names[peer]):
 		publish()
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_tribute() -> void:
+	if not world.guard.admit():
+		return
 	var peer := world._sender()
 	if not multiplayer.is_server() or not world.names.has(peer) or world.players_root.get_node_or_null(str(peer)) == null:
 		return

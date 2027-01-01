@@ -53,6 +53,8 @@ func water_ahead(p: Player) -> Variant:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_cast() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -75,6 +77,8 @@ func srv_cast() -> void:
 ## Segunda pulsación: tirar.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_pull() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

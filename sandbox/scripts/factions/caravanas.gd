@@ -556,6 +556,8 @@ func act(p: Player) -> bool:
 ## Una ración por fiesta, sacada de las existencias del pueblo.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_feast() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

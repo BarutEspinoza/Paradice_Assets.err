@@ -3,11 +3,7 @@ class_name SettingsMenu
 extends UIScreen
 ## Ajustes: vídeo, audio, controles e idioma (bocetos 05, 06 y 07). Se usa en el título y en la pausa.
 
-const TABS := [["Vídeo", 74], ["Audio", 74], ["Controles", 112], ["Idioma", 85]]
-const CONTROLS := [["Mover", "W A S D", "Stick izq."], ["Saltar / trepar", "Espacio", "A"], ["Correr / andar", "Shift / Z", "L3"],
-	["Agacharse / rodar", "Ctrl / R", "B / R3"], ["Usar / recoger", "F", "X"], ["Atacar / bloquear", "Clic izq. / der.", "RT / LT"],
-	["Inventario", "I", "View"], ["Estación o fabricar", "C", "Y"], ["Barra rápida", "1 2 3", "Stick der."], ["Girar cámara", "Q / E", "LB / RB"],
-	["Pausa / cerrar", "Esc", "Start / B"]]
+const TABS := [["Vídeo", 68], ["Audio", 68], ["Controles", 104], ["Accesibilidad", 134], ["Idioma", 76]]
 const VIDEO_ROWS := ["modo", "resolucion", "vsync", "fps", "escala", "entera"]
 const AUDIO_ROWS := [["Volumen general", "general"], ["Música", "musica"], ["Efectos", "efectos"], ["Ambiente", "ambiente"]]
 
@@ -18,6 +14,7 @@ var _bg := ""
 var _before: Dictionary = {}
 var _marks: Dictionary = {}
 var _focus := "tab0"
+var controls: ControlsScreen
 
 func open(p_main: Node, bg: String, on_back: Callable) -> void:
 	main = p_main
@@ -30,8 +27,8 @@ func _build() -> void:
 	clear()
 	_marks = {}
 	backdrop(_bg, 0.55)
-	var h := 620.0 if tab == 2 else 560.0
-	var p := UIKit.panel(canvas, 240, 46 if tab == 2 else 74, 800, h, "Ajustes")
+	var h := 530.0 if tab == 2 else 560.0
+	var p := UIKit.panel(canvas, 240, 74, 800, h, "Ajustes")
 	UIKit.rect(p, 22, 69, 756, 3, UIKit.flat(Color("6d4526")))
 	var x := 22.0
 	for i in TABS.size():
@@ -44,13 +41,14 @@ func _build() -> void:
 		b.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
 		_marks["tab%d" % i] = b
 		x += TABS[i][1] + 5
-	UIHints.make(p, [["Q E", "LB RB", "cambiar pestaña"]], 36, 420).position = Vector2(352, 38)
+	UIHints.make(p, [["Q E", "LB RB", "pestaña"]], 36, 280).position = Vector2(505, 38)
 	p.get_child(p.get_child_count() - 1).modulate = Color(0.75, 0.62, 0.45)
 	match tab:
 		0: _video(p)
 		1: _audio(p)
 		2: _controls(p)
-		3:
+		3: _access(p)
+		4:
 			UIKit.label(p, "Idioma", 30, 100, 18)
 			UIKit.button(p, "Español", 368, 94, 400, 36, Callable(), "verde", 14)
 			UIKit.label(p, "De momento el juego solo está en español.", 30, 148, 13, UIKit.MUTED)
@@ -58,7 +56,7 @@ func _build() -> void:
 	_marks["volver"] = UIKit.button(p, "Volver", 22, fy, 130, 38, back)
 	if tab == 0:
 		UIKit.label(p, "Al cambiar la pantalla: ¿Conservar? (10 s, vuelve solo)", 162, fy + 12, 12, UIKit.MUTED, 340, HORIZONTAL_ALIGNMENT_CENTER)
-	if tab != 3:
+	if tab != 4:
 		_marks["reset"] = UIKit.button(p, "Restablecer", 508, fy, 130, 38, _reset)
 		_marks["aplicar"] = UIKit.button(p, "Aplicar", 648, fy, 130, 38, apply, "verde")
 	UIHints.make(canvas, [["Enter", "A", "Cambiar"], ["Esc", "B", "Volver"], ["F11", "", "Ventana / completa"]])
@@ -151,26 +149,52 @@ func step_volume(key: String, d: int) -> void:
 	_build()
 
 func _controls(p: Control) -> void:
-	for d in [["Acción", 30, 0], ["Teclado y ratón", 321, 198], ["Mando Xbox", 568, 199]]:
-		UIKit.label(p, d[0], d[1], 78, 13, UIKit.MUTED, d[2], HORIZONTAL_ALIGNMENT_CENTER) if d[2] > 0 else UIKit.label(p, d[0], d[1], 78, 13, UIKit.MUTED)
-	for i in CONTROLS.size():
-		var y := 112.0 + i * 36.5
-		if i % 2 == 1:
-			UIKit.rect(p, 22, y - 18, 756, 36, UIKit.flat(Color("f5e6bd")))
-		UIKit.label(p, CONTROLS[i][0], 30, y - 10, 16)
-		for d in [[1, 321], [2, 568]]:
-			var cell := UIKit.rect(p, d[1], y - 16, 198, 32, UIKit.box("b_normal", 2, 8))
-			var l := UIKit.label(cell, CONTROLS[i][d[0]], 0, 7, 14, UIKit.CREAM, 198, HORIZONTAL_ALIGNMENT_CENTER)
-			UIKit.shadow(l, Color("3a2010"))
-	UIKit.label(p, "Estos son los controles actuales (de momento no se pueden cambiar). Esc siempre cierra o abre la pausa.",
-		22, 520, 13, UIKit.MUTED, 756, HORIZONTAL_ALIGNMENT_CENTER)
+	controls = ControlsScreen.new()
+	p.add_child(controls)
+	controls.open(self)
+	controls.changed.connect(_refresh_hud)
+
+func _access(p: Control) -> void:
+	var a: Dictionary = Settings.data["accesibilidad"]
+	var rows := [["texto", "Tamaño del texto"], ["contraste", "Alto contraste"], ["sin_destellos", "Rayos sin destellos"],
+		["subtitulos", "Subtítulos de sonidos"], ["ayuda_apuntado", "Ayuda de apuntado"]]
+	for i in rows.size():
+		var y := _row(p, i, rows[i][1], 109, 60)
+		var key: String = rows[i][0]
+		if key == "texto":
+			_stepper(p, key, "%d %%" % a[key], y, func(d):
+				var list := Settings.TEXT_SIZES
+				set_access(key, list[clampi(list.find(a[key]) + d, 0, list.size() - 1)], key + (">" if d > 0 else "<")))
+		else:
+			for j in 2:
+				_choice(p, "%s%d" % [key, j], ["Sí", "No"][j], 368.0 + j * 202, y, 198, a[key] == (j == 0), set_access.bind(key, j == 0, "%s%d" % [key, j]))
+
+func set_access(key: String, value: Variant, focus: String = "") -> void:
+	Settings.data["accesibilidad"][key] = value
+	Settings.save_file()
+	UIKit.refresh_theme()
+	_refresh_hud()
+	_focus = focus
+	_build()
+
+func _refresh_hud() -> void:
+	if main != null:
+		main.hud.apply_access()
 
 func _reset() -> void:
-	var sec := "video" if tab == 0 else "audio"
-	if tab == 2:
-		return
-	Settings.data[sec] = Settings.DEFAULTS[sec].duplicate(true)
-	Settings.apply_audio()
+	match tab:
+		2:
+			Bindings.reset()
+			Settings.save_file()
+		3:
+			Settings.data["accesibilidad"] = Settings.DEFAULTS["accesibilidad"].duplicate(true)
+			Settings.save_file()
+			UIKit.refresh_theme()
+		_:
+			var sec := "video" if tab == 0 else "audio"
+			Settings.data[sec] = Settings.DEFAULTS[sec].duplicate(true)
+			Settings.apply_audio()
+	_refresh_hud()
 	_focus = "reset"
 	_build()
 

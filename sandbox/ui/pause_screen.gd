@@ -21,11 +21,11 @@ func _build() -> void:
 	var p := UIKit.panel(canvas, 470, 118, 340, 462, "Pausa")
 	first = UIKit.button(p, "Continuar", 22, 30, 296, 46, func(): hud.resume_pressed.emit(), "", 20)
 	var y := 86.0
-	var save := UIKit.button(p, "Guardar partida" + ("" if InputHints.gamepad else "  [F5]"), 22, y, 296, 38, func(): hud.save_pressed.emit())
+	var save := UIKit.button(p, "Guardar partida" + ("" if InputHints.gamepad else "  [%s]" % InputHints.kb("F5")), 22, y, 296, 38, func(): hud.save_pressed.emit())
 	save.name = "guardar"
 	UIKit.button(p, "Ajustes", 22, y + 45, 145, 38, open_settings)
 	UIKit.button(p, "Logros", 173, y + 45, 145, 38, open_achievements)
-	UIKit.button(p, "Ayuda y controles" + ("" if InputHints.gamepad else "  [F1]"), 22, y + 90, 296, 38, func():
+	UIKit.button(p, "Ayuda y controles" + ("" if InputHints.gamepad else "  [%s]" % InputHints.kb("F1")), 22, y + 90, 296, 38, func():
 		hud.resume_pressed.emit()
 		hud.help_lbl.visible = true)
 	var mp := UIKit.button(p, "Abrir a multijugador", 22, y + 135, 296, 38, func(): main.open_to_lan())
@@ -37,9 +37,15 @@ func _build() -> void:
 	UIKit.label(p, info, 22, 306, 13, UIKit.MUTED, 296, HORIZONTAL_ALIGNMENT_CENTER)
 	log_btn = UIKit.button(p, "", 22, 352, 296, 32, func(): hud.log_toggled.emit(), "", 13)
 	set_log_text(main != null and main.ui.log_on)
-	UIKit.button(p, "Ayudas F3", 22, 392, 94, 32, func(): hud.debug_pressed.emit(), "", 13)
+	var dbg := UIKit.button(p, "Ayudas F3", 22, 392, 94, 32, func(): hud.debug_pressed.emit(), "", 13)
+	dbg.disabled = main != null and not main.multiplayer.is_server()
 	UIKit.button(p, "Exportar", 123, 392, 94, 32, func(): hud.export_pressed.emit(), "", 13)
 	UIKit.button(p, "Cerrar juego", 224, 392, 94, 32, func(): hud.quit_pressed.emit(), "", 13)
+	if main != null and main.invite_code != "":
+		var box := UIKit.panel(canvas, 830, 118, 340, 92, "")
+		UIKit.label(box, "Invitar: %s" % main.invite_code, 14, 12, 16)
+		UIKit.button(box, "Copiar", 252, 8, 74, 28, func(): DisplayServer.clipboard_set(main.invite_code), "", 13)
+		UIKit.label(box, main.invite_note, 14, 44, 12, UIKit.MUTED, 312)
 	UIHints.make(canvas, [["Esc", "Start", "Continuar"], ["Enter", "A", "Elegir"], ["", "B", "Volver"]])
 	focus_first.call_deferred()
 

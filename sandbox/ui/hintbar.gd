@@ -36,6 +36,8 @@ func _draw() -> void:
 	var total := -22.0
 	for g in groups:
 		total += UIKit.draw_parts(self, g, 0, 0, 14, Color.WHITE, false) + 22.0
+	var f := minf(Settings.text_scale(), size.x / maxf(total, 1.0))
+	draw_set_transform(Vector2(size.x / 2.0 * (1.0 - f), 26.0 * (1.0 - f) / 2.0), 0.0, Vector2(f, f))
 	var x := roundf((size.x - total) / 2.0)
 	for g in groups:
 		x += UIKit.draw_parts(self, g, x, 0) + 22.0

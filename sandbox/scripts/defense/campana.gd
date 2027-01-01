@@ -114,6 +114,8 @@ func prompt(p: Player) -> String:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_ring() -> void:
+	if not world.guard.admit():
+		return
 	var pos: Variant = world._player_pos(world._sender()) if multiplayer.is_server() else null
 	if pos != null and not _tower_near(pos, float(cfg("tocar_m")) + 0.5).is_empty():
 		ring(pos)
@@ -129,6 +131,8 @@ func order(orden: String) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_order(orden: String) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not _on or not orden in ORDERS:
 		return
 	var peer := world._sender()

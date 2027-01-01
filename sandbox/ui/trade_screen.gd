@@ -107,7 +107,7 @@ func build_content() -> void:
 			_build_quests(p, v)
 		"mapa":
 			_build_map(p, v)
-	UIHints.make(canvas, [["Enter", "A", "Elegir"], ["Q/E", "LB/RB", "Pestaña"], ["Esc", "B", "Cerrar"]])
+	UIHints.make(canvas, [["Enter", "A", "Elegir"], [InputHints.kb("Q/E"), InputHints.btn("LB/RB").replace(" ", "_"), "Pestaña"], ["Esc", "B", "Cerrar"]])
 
 func _list(p: Control) -> VBoxContainer:
 	_scroll = ScrollContainer.new()

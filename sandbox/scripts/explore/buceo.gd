@@ -108,6 +108,8 @@ func _position(p: Player) -> Vector2:
 ## delta: +1 baja, -1 sube.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_dive(delta: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -301,6 +303,7 @@ func _hurt(p: Player, dmg: float, from: Vector2) -> void:
 	if p.peer_id == multiplayer.get_unique_id():
 		p.net_damage(dmg, f.x, f.y)
 	else:
+		world.guard.damage(p.peer_id, dmg)
 		p.net_damage.rpc_id(p.peer_id, dmg, f.x, f.y)
 
 # ------------------------------------------------------------------ peligros
@@ -372,6 +375,8 @@ func _hazard_tick(dt: float) -> void:
 ## El arpón en la mano ahuyenta al tiburón.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_scare() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

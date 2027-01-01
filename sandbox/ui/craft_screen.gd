@@ -125,7 +125,9 @@ func build_content() -> void:
 		UIKit.picture(frame, UIKit.icon(r["resultado"]), 4, 4, 96, 96)
 		UIKit.label(d, "%s%s" % [r["nombre"], " × %d" % r["cantidad"] if r["cantidad"] > 1 else ""], 140, 46, 24 if r["nombre"].length() < 18 else 18)
 		var desc := Slots.describe({"id": r["resultado"], "n": 1}).split("\n")
-		UIKit.label(d, "%s\n%s\nTarda %d s" % [desc[0], desc[1] if desc.size() > 1 and not desc[1].begins_with("Sirve") else "", r["tiempo_s"]], 140, 80, 13, UIKit.MUTED, 254)
+		var dl := UIKit.label(d, "%s\n%s\nTarda %d s" % [desc[0], desc[1] if desc.size() > 1 and not desc[1].begins_with("Sirve") else "", r["tiempo_s"]], 140, 80, 13, UIKit.MUTED, 254)
+		if Settings.text_scale() > 1.0:
+			UIKit.fit_height(dl, 68.0, 13)
 		UIKit.label(d, "Ingredientes (tienes / necesitas)", 22, 150, 18)
 		var keys: Array = r["ingredientes"].keys()
 		var step := minf(60.0, 236.0 / maxi(keys.size(), 1))
@@ -155,7 +157,7 @@ func build_content() -> void:
 			rebuild(), "rojo", 14)
 	elif locked > 0:
 		UIKit.label(d, "%d recetas por descubrir" % locked, 22, 500, 13, UIKit.MUTED)
-	UIHints.make(canvas, [["Enter", "A", "Elegir / fabricar"], ["R", "X", "Fabricar ×5"], ["Q E", "LB RB", "Categoría"], ["C Esc", "Y B", "Cerrar"]])
+	UIHints.make(canvas, [["Enter", "A", "Elegir / fabricar"], ["R", "X", "Fabricar ×5"], ["Q E", "LB RB", "Categoría"], [InputHints.kb("C").replace(" ", "_") + " Esc", InputHints.btn("Y").replace(" ", "_") + " B", "Cerrar"]])
 
 func craft(n: int) -> void:
 	if recipe != "":

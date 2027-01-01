@@ -285,18 +285,24 @@ func _done(w: Dictionary, why: String) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_view() -> void:
+	if not world.guard.admit(false):
+		return
 	var w := _who(false)
 	if not w.is_empty():
 		_send(w["peer"])
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_enlist(id: String) -> void:
+	if not world.guard.admit():
+		return
 	var w := _who()
 	if not w.is_empty():
 		_done(w, enlist(id))
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_discharge(id: String) -> void:
+	if not world.guard.admit():
+		return
 	var w := _who()
 	var n: NPC = world.npcs.list.get(id)
 	if not w.is_empty() and n != null and n.ficha.get("milicia", false):
@@ -306,6 +312,8 @@ func srv_discharge(id: String) -> void:
 ## Equipar (o devolver el equipo de) toda la tropa que esté en casa.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_equip(on: bool) -> void:
+	if not world.guard.admit():
+		return
 	var w := _who()
 	if w.is_empty():
 		return
@@ -321,6 +329,8 @@ func srv_equip(on: bool) -> void:
 ## Dejar en el armero las armas y armaduras de las casillas (no lo que llevas puesto), o sacarlo todo.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_rack(deposit: bool) -> void:
+	if not world.guard.admit():
+		return
 	var w := _who()
 	if w.is_empty() or not world.inv.has(w["peer"]):
 		return
@@ -353,18 +363,24 @@ static func is_military(id: String) -> bool:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_order(what: String) -> void:
+	if not world.guard.admit():
+		return
 	var w := _who(false)
 	if not w.is_empty():
 		_done(w, order(what, w["pos"]))
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_raid(ids: Array, target: String) -> void:
+	if not world.guard.admit():
+		return
 	var w := _who()
-	if not w.is_empty():
+	if not w.is_empty() and ids.size() <= 64 and target.length() <= 96:
 		_done(w, expedition.start(ids, target, w["name"], w["pos"]))
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_retreat() -> void:
+	if not world.guard.admit(false):
+		return
 	var w := _who(false)
 	if not w.is_empty():
 		expedition.retreat()

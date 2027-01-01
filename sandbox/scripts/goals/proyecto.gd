@@ -142,6 +142,8 @@ func ask(m: String, args: Array = []) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_found() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or founded():
 		return
 	var id := world._sender()
@@ -157,6 +159,8 @@ func srv_found() -> void:
 ## Entrega lo que lleves de lo que aún falta en esta fase, y ni una unidad más.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_give() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not founded() or lit():
 		return
 	var id := world._sender()

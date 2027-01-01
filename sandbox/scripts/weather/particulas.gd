@@ -298,4 +298,4 @@ func _update_flash(v: Dictionary, delta: float) -> void:
 	_flash.visible = _bolt > 0.0
 	if _flash.visible:
 		_flash.size = get_viewport().get_visible_rect().size
-		_flash.color.a = 0.45 * (_bolt / 0.45) * (1.0 if _bolt > 0.32 or _bolt < 0.24 else 0.2)
+		_flash.color.a = Settings.flash_alpha(0.45 * (_bolt / 0.45) * (1.0 if _bolt > 0.32 or _bolt < 0.24 else 0.2))

@@ -240,6 +240,10 @@ func _refresh_debug() -> void:
 		b[0].set_pressed_no_signal(int(world.eco.gather_mult) == b[1])
 
 func toggle_debug() -> void:
+	if not main.multiplayer.is_server():
+		debug_panel.visible = false
+		main.world.message.emit("Las ayudas de prueba son solo del anfitrión.")
+		return
 	var on := not debug_panel.visible
 	close_all()
 	debug_panel.visible = on

@@ -97,6 +97,8 @@ func _peers(without: int = 0) -> Array:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_propose(dir: int, span: String) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not cfg["tramos"].has(span):
 		return
 	var id := world._sender()
@@ -117,6 +119,8 @@ func srv_propose(dir: int, span: String) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_vote(yes: bool) -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server() or state.get("phase", "") != "voto":
 		return
 	var id := world._sender()
@@ -132,6 +136,8 @@ func srv_vote(yes: bool) -> void:
 ## Cualquiera puede parar.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_stop() -> void:
+	if not world.guard.admit(false):
+		return
 	if multiplayer.is_server() and not state.is_empty():
 		stop("%s ha parado el viaje." % world.names.get(world._sender(), "?"))
 

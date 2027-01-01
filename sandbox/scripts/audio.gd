@@ -233,6 +233,9 @@ const GAS_AVISO := 0.2         # parte del depósito por debajo de la que suena 
 const FARO_SONIDO := {1: "faro_cimientos", 2: "faro_fuste", 3: "faro_reinos"}   # fase terminada (la 4 es el encendido)
 const FARO_ASIENTA := 2.0      # s al entrar en los que la obra ya hecha se apunta sin sonar
 
+## Un efecto empieza a sonar (para subtítulos). `rel`: desplazamiento en pantalla desde quien oye (x<0 izquierda), o null.
+signal sonando(id: String, rel: Variant)
+
 var mudo := false                 # sin salida de audio (pruebas sin cabeza); la lógica sigue igual
 var noche_forzada := false
 var reloj := 0.0                  # segundos propios (caducidad de voces y esperas)
@@ -455,6 +458,7 @@ func play(id: String, pos: Variant = null, vol_db: float = 0.0, tono_base: float
 	p.position = _pantalla(rel)
 	if not mudo:
 		p.play()
+	sonando.emit(id, _pantalla(rel) - _pantalla(Vector2.ZERO) if pos != null and hay_oyente and cfg[2] > 0 else null)
 	return k
 
 func _pantalla(rel: Vector2) -> Vector2:

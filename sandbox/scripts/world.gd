@@ -7,6 +7,7 @@ extends Node3D
 const CS := WorldGen.CS
 const NEW_RADIUS_V3 := 250000.0
 const Estilo := preload("res://scripts/weather/estilo.gd")
+const Guard := preload("res://scripts/net/guard.gd")
 const Travel := preload("res://scripts/travel/travel.gd")
 const Aves := preload("res://scripts/enemies/aves.gd")
 const Jefes := preload("res://scripts/goals/jefes/jefes.gd")
@@ -94,6 +95,7 @@ static func new_radius() -> float:
 	return NEW_RADIUS_V3 if new_gen >= 3 else 62500.0
 
 var pack: PackDB
+var guard: Guard                  # red segura: comprueba a los invitados (scripts/net/)
 var building: Building           # construcción por bloques
 var defense: Estructuras         # aguante, daños, reparación y trampas de las defensas
 var eco: Eco                     # inventario, fabricación, pala, producción e hitos
@@ -189,6 +191,10 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	pack = PackDB.get_instance()
+	guard = Guard.new()
+	guard.name = "Guard"
+	guard.world = self
+	add_child(guard)
 	building = Building.new()
 	building.name = "Building"
 	building.world = self
@@ -456,6 +462,7 @@ func forget_peer(id: int) -> void:
 		saved_players[names[id]] = _player_data(id)
 	eco.jobs.erase(id)
 	inv.erase(id)
+	guard.forget(id)
 
 ## Estado guardado de un jugador (el anfitrion lo recupera aunque cambie de nombre).
 func saved_player(pname: String, id: int) -> Dictionary:
@@ -464,6 +471,7 @@ func saved_player(pname: String, id: int) -> Dictionary:
 	return saved_players.get(host_name, {}) if id == 1 else {}
 
 func load_state(data: Dictionary) -> void:
+	guard.clear()
 	saved_players = data.get("players", {}).duplicate(true)
 	host_name = data.get("host", "")
 	inv.clear()
@@ -1185,6 +1193,7 @@ func sim_step(delta: float) -> void:
 	_acc_prod += delta
 	eco.tick(delta)
 	combat.tick(delta)
+	guard.tick(delta)
 	enemies.tick(delta)
 	bosses.tick(delta)
 	_tick_travels()
@@ -1369,6 +1378,8 @@ func _bc(m: String, args: Array) -> void:
 		callv("rpc", [m] + args)
 
 func _to(peer: int, m: String, args: Array) -> void:
+	if m == "cl_travel":
+		guard.grant(peer, Vector2(args[0], args[1]))
 	if peer == multiplayer.get_unique_id():
 		callv(m, args)
 	else:
@@ -1456,16 +1467,28 @@ func cl_home(k: Vector3i) -> void:
 # ------------------------------------------------------------------ red: servidor
 @rpc("any_peer", "call_remote", "reliable")
 func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> void:
+	if not guard.admit(false, true):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
+	if id != 1:
+		if names.has(id):      # ya está dentro: no se cambia de nombre ni de inventario a mitad
+			return
+		var taken: Array = []
+		for other in Array(multiplayer.get_peers()) + [1]:
+			if other != id and names.has(other):
+				taken.append(names[other])
+		pname = Guard.clean_name(pname, taken)
+		if not Color.html_is_valid(color_html):
+			color_html = "#ffffff"
 	names[id] = pname
 	colors[id] = Color.html(color_html)
-	chars[id] = String(profile.get("role", ""))
+	chars[id] = str(profile.get("role", "")).left(64)
 	if not inv.has(id):
 		# el inventario viaja con el personaje; uno sin estrenar recoge lo que el mundo guardara a su nombre
 		if profile.get("inv") is Dictionary:
-			inv[id] = profile["inv"].duplicate(true)
+			inv[id] = profile["inv"].duplicate(true) if id == 1 else Guard.clean_inv(profile["inv"])
 		elif not profile.is_empty() and used_profiles and not saved_players.has(pname):
 			inv[id] = {}
 		else:
@@ -1498,6 +1521,8 @@ func srv_join(pname: String, color_html: String, profile: Dictionary = {}) -> vo
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_harvest(tx: int, tz: int) -> void:
+	if not guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
@@ -1545,12 +1570,15 @@ func srv_harvest(tx: int, tz: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_consume(item: String) -> void:
+	if not guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
 	if Economy.food_of(item).is_empty() or not has_items(inv.get(id, {}), {item: 1}):
 		return
 	take(id, {item: 1})
+	guard.ate(id, item)
 	_to(id, "cl_consumed", [item])
 
 @rpc("authority", "call_remote", "reliable")
@@ -1560,6 +1588,8 @@ func cl_consumed(item: String) -> void:
 ## Coloca una estación o edificio: gasta el objeto fabricado.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_place(type: String, tx: int, tz: int) -> void:
+	if not guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
@@ -1585,6 +1615,8 @@ func srv_place(type: String, tx: int, tz: int) -> void:
 ## Mejora un edificio de producción; en una estación (o cofre vacío) la desmonta y devuelve el objeto.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_upgrade(tx: int, tz: int) -> void:
+	if not guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
@@ -1616,6 +1648,8 @@ func srv_upgrade(tx: int, tz: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_interact(tx: int, tz: int) -> void:
+	if not guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _sender()
@@ -1657,7 +1691,11 @@ func _use_chest(id: int, t: Vector2i, b: Dictionary) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_set_radius(r: float) -> void:
+	if not guard.admit(false):
+		return
 	if not multiplayer.is_server() or _sender() != 1:
+		return
+	if not is_finite(r) or r < 100.0 or r > 1.0e7:
 		return
 	_bc("cl_radius", [r])
 

@@ -84,6 +84,8 @@ func cl_bed(t: Vector2i) -> void:
 # ------------------------------------------------------------------ dormir
 @rpc("any_peer", "call_remote", "reliable")
 func srv_use_bed(t: Vector2i) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -134,12 +136,17 @@ func cl_woke() -> void:
 ## El cliente avisa de su muerte (solo le perjudica a él).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_died(at: Vector2) -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
 	var p := _player(id)
 	if p == null:
 		return
+	if not at.is_finite():
+		return
+	world.guard.respawned(id)
 	sleepers.erase(id)
 	world.diving.stop(id)      # «Volver a mi cama» desde el fondo: sin esto se seguía sin aire en tierra
 	var here := Vector2(p.px, p.pz)

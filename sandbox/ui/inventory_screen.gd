@@ -120,7 +120,7 @@ func build_content() -> void:
 	if st == "mano":
 		dashed(f, 22, 392, 298, 66)
 		UIKit.label(f, "Sin mesa cerca solo se ve lo que se hace a mano. Para lo demás necesitas una mesa de trabajo.", 30, 398, 13, UIKit.MUTED, 282)
-	UIHints.make(canvas, [["I Esc", "View B", "Cerrar"], ["Enter", "A", "Coger / dejar"], ["C", "Y", "Fabricar" if not InputHints.gamepad else "Soltar"]])
+	UIHints.make(canvas, [[InputHints.kb("I").replace(" ", "_") + " Esc", InputHints.btn("View").replace(" ", "_") + " B", "Cerrar"], ["Enter", "A", "Coger / dejar"], [InputHints.kb("C").replace(" ", "_"), "Y", "Fabricar" if not InputHints.gamepad else "Soltar"]])
 
 func _use_text(sl: Variant) -> String:
 	if sl == null:

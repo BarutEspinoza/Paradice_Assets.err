@@ -167,6 +167,8 @@ func nearest(at: Vector2, r: float) -> int:
 ## Botar el barco que se lleva en la mano en el agua de delante.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_launch() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -200,6 +202,8 @@ func srv_launch() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_board(bid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -227,6 +231,8 @@ func srv_board(bid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_leave() -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -259,6 +265,8 @@ func leave(id: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_anchor(bid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not boats.has(bid):
 		return
 	var id := world._sender()
@@ -275,6 +283,8 @@ func _near(id: int, bid: int) -> bool:
 ## Vuelve a ser un objeto: solo vacío y sin nadie encima.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_pickup(bid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not boats.has(bid):
 		return
 	var id := world._sender()
@@ -312,6 +322,8 @@ static func transfer(w: World, id: int, cargo: Array, store: bool, i: int) -> bo
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_cargo(bid: int, store: bool, i: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not boats.has(bid):
 		return
 	var id := world._sender()

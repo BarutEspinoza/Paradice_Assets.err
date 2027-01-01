@@ -348,6 +348,8 @@ func travel(id: int, t: Vector2i) -> String:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_use_hole(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -358,6 +360,8 @@ func srv_use_hole(tx: int, tz: int) -> void:
 ## Pone cuerda, escalera o montacargas (desde arriba). Lo que hubiera se devuelve.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_equip(tx: int, tz: int, eq: String) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -389,6 +393,8 @@ func srv_equip(tx: int, tz: int, eq: String) -> void:
 ## Recoge el equipo: desde arriba y solo si no hay nadie más abajo que pueda necesitarlo para volver.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_unequip(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

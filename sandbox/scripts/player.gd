@@ -522,6 +522,26 @@ func _die() -> void:
 	_start("death")
 	action_dur += 0.6
 
+const AIM_HALF_DEG := 50.0
+
+## Ayuda de apuntado (accesibilidad): antes del impacto o de soltar la flecha, gira hacia el enemigo más
+## cercano que esté más o menos delante y al alcance. Solo cambia hacia dónde mira quien juega.
+func _aim_assist() -> void:
+	if not Settings.acc("ayuda_apuntado") or world == null:
+		return
+	var reach := float(Combat.data["arco"]["alcance"]) if _bow else float(Combat.melee(Inv.selected(world.my_inv))["alcance"]) + 0.5
+	var from := Vector2(px, pz)
+	var best := Vector2.INF
+	for n in get_tree().get_nodes_in_group(CombatNet.TARGETS):
+		if not world.is_ancestor_of(n) or (n.has_method("targetable") and not n.targetable()):
+			continue
+		var to: Vector2 = n.combat_pos()
+		if from.distance_to(to) - float(n.combat_radius()) <= reach and from.distance_to(to) < from.distance_to(best) \
+				and Combat.in_arc(from, facing, to, AIM_HALF_DEG):
+			best = to
+	if best != Vector2.INF:
+		face_to(best.x, best.y)
+
 ## Mirar hacia un punto del mundo.
 func face_to(x: float, z: float) -> void:
 	if absf(x - px) + absf(z - pz) > 0.05:
@@ -835,6 +855,7 @@ func _physics_process(delta: float) -> void:
 			gather_hit.emit(_target)
 		if _attacking(action) and not _fired and action_t >= _impact_time():
 			_fired = true
+			_aim_assist()
 			if _bow:
 				shot.emit()
 			else:

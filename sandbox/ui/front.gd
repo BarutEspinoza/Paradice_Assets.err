@@ -18,6 +18,7 @@ var draft_old := ""                # nombre anterior si se está editando
 var view_dir := 1
 var _dialog: FileDialog
 
+const WARN := Color("a0341c")
 const SEASONS := [[5, "Cortas\n5 días"], [7, "Normales\n7 días"], [10, "Largas\n10 días"]]
 const DIFFICULTIES := [["tranquila", "Tranquila"], ["normal", "Normal"], ["dura", "Dura"]]
 const NAME_COLORS := ["ffffff", "f25959", "66a0ff", "73e680", "ffe666", "bf80f2", "ffa64d"]
@@ -141,7 +142,9 @@ func show_chars() -> void:
 		var sub := "%s · %s" % [Profiles.role_name(d["role"]), Profiles.played_text(float(d.get("playtime", 0.0)))]
 		if Time.get_unix_time_from_system() - int(d.get("last", 0)) < 86400 and d.has("inv"):
 			sub += " · última vez hoy"
-		UIKit.label(card, sub, 122, 52, 13, UIKit.MUTED)
+		if Profiles.recovered(nm):
+			sub = "Archivo dañado: recuperado de una copia"
+		UIKit.label(card, sub, 122, 52, 13, WARN if Profiles.recovered(nm) else UIKit.MUTED)
 		UIKit.button(card, "Editar", 462, 29, 74, 32, func(): show_creator(nm), "", 14)
 		UIKit.button(card, "Borrar", 552, 29, 74, 32, func(): _delete_char(nm), "rojo", 14)
 		if nm == char_name:
@@ -160,6 +163,9 @@ func show_chars() -> void:
 	go.disabled = char_name == ""
 	if screen.first == null:
 		screen.first = dashed
+	var broken := Profiles.broken()
+	if not broken.is_empty():
+		set_status("No se puede leer el personaje «%s» ni sus copias." % broken[0])
 	UIHints.make(c, [["Enter", "A", "Elegir"], ["E", "X", "Editar"], ["Supr", "Y", "Borrar"], ["Esc", "B", "Atrás"]])
 	_done()
 
@@ -350,7 +356,10 @@ func show_worlds(focus_new: bool = false) -> void:
 		UIKit.tiled(frame, art, 3, 3, 50, 50)
 		UIKit.label(card, nm, 82, 14, 20)
 		UIKit.label(card, "Semilla %d · radio %s" % [w.get("seed", 0), km(float(w.get("radius", 62500.0)))], 82, 44, 13, UIKit.MUTED)
-		UIKit.label(card, ago(int(w["saved_at"])), 372, 28, 13, UIKit.MUTED, 200, HORIZONTAL_ALIGNMENT_RIGHT)
+		var when: String = "Dañado: hay copia" if w["recovered"] else ago(int(w["saved_at"]))
+		UIKit.label(card, when, 372, 28, 13, WARN if w["recovered"] else UIKit.MUTED, 200, HORIZONTAL_ALIGNMENT_RIGHT)
+		if w["recovered"] and nm == world_sel and message == "":
+			message = "«%s» estaba dañado: se usará la copia del %s." % [nm, SaveStore.when_text(int(w["saved_at"]))]
 		if nm == world_sel:
 			screen.first = card
 	if list.is_empty():
@@ -398,7 +407,7 @@ func show_worlds(focus_new: bool = false) -> void:
 					lengths[j].add_theme_stylebox_override(st, UIKit.box("b_normal" if SEASONS[j][0] == l[0] else "b_no", 2, 8)))
 	var create := UIKit.button(n, "Crear y entrar" if mode == "solo" else "Crear y abrir partida", 22, 412, 330, 36, func(): _create_world(wname.text), "verde")
 	if mode == "multi":
-		UIKit.label(n, "Unirse a otra partida (IP)", 22, 456, 13, UIKit.MUTED)
+		UIKit.label(n, "Unirse: código de invitación o IP", 22, 456, 13, UIKit.MUTED)
 		ip_edit = _edit(n, "127.0.0.1", 22, 472, 220, 36)
 		UIKit.button(n, "Unirse", 250, 471, 102, 38, _join)
 	var prof := Profiles.load_profile(char_name)
@@ -408,6 +417,9 @@ func show_worlds(focus_new: bool = false) -> void:
 	if screen.first == null or focus_new:
 		screen.first = create
 	UIHints.make(c, [["Enter", "A", "Elegir"], ["N", "Y", "Nuevo mundo"], ["Esc", "B", "Atrás"]])
+	var broken := SaveStore.broken_worlds()
+	if not broken.is_empty() and message == "":
+		message = ("«%s» es de una versión más nueva del juego." if broken[0]["newer"] else "«%s» está dañado y no queda copia buena.") % broken[0]["name"]
 	set_status(message)
 	message = ""
 	_done()

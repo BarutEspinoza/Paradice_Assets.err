@@ -7,11 +7,14 @@ const BUSES := {"general": "Master", "musica": "Musica", "efectos": "Efectos", "
 const DEFAULTS := {
 	"video": {"modo": "ventana", "resolucion": "1280x720", "vsync": true, "fps": 144, "escala": 100, "entera": false},
 	"audio": {"general": 80, "musica": 60, "efectos": 90, "ambiente": 70, "silenciar_sin_foco": true},
+	"accesibilidad": {"texto": 100, "contraste": false, "sin_destellos": false, "subtitulos": false, "ayuda_apuntado": false},
+	"controles": {"teclado": {}, "mando": {}},
 }
 const MODES := ["ventana", "completa", "sin_bordes"]
 const RESOLUTIONS := ["1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440", "3840x2160"]
 const FPS := [30, 60, 120, 144, 240, 0]
 const SCALES := [75, 100, 125, 150, 175, 200]
+const TEXT_SIZES := [100, 125, 150]
 
 static var path := "user://ajustes.cfg"      # variable para que las pruebas no toquen los reales
 static var data: Dictionary = DEFAULTS.duplicate(true)
@@ -26,6 +29,9 @@ static func load_file() -> void:
 			var v: Variant = c.get_value(s, k, data[s][k])
 			if typeof(v) == typeof(data[s][k]):
 				data[s][k] = v
+	for dev in ["teclado", "mando"]:
+		var d: Variant = data["controles"].get(dev)
+		data["controles"][dev] = d if d is Dictionary else {}
 
 static func save_file() -> bool:
 	var c := ConfigFile.new()
@@ -76,3 +82,14 @@ static func ui_scale(view: Vector2) -> float:
 	if data["video"]["entera"]:
 		s = floorf(s)
 	return clampf(s, 0.5, 4.0)
+
+## Opción de accesibilidad (sí/no).
+static func acc(k: String) -> bool:
+	return data["accesibilidad"][k]
+
+static func text_scale() -> float:
+	return clampi(int(data["accesibilidad"]["texto"]), 100, 150) / 100.0
+
+## Opacidad de un fogonazo: 0 con «rayos sin destellos».
+static func flash_alpha(a: float) -> float:
+	return 0.0 if acc("sin_destellos") else a

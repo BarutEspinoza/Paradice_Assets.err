@@ -97,9 +97,13 @@ func why_not(id: int, recipe: String) -> String:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_craft(recipe: String, times: int = 1) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
+	if not Economy.recipes.has(recipe):
+		return
 	if jobs.has(id):
 		if jobs[id]["r"] == recipe:
 			jobs[id]["left"] = mini(int(jobs[id]["left"]) + clampi(times, 1, QUEUE_MAX), QUEUE_MAX)
@@ -140,6 +144,8 @@ func _finish(id: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_cancel() -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -159,6 +165,8 @@ func _send_job(id: int) -> void:
 ## op: "sel" (barra rápida), "move" (intercambiar o juntar), "drop" (tirar al suelo), "bag" (equipar mochila).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_slot(op: String, a: int, b: int = -1) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -204,6 +212,8 @@ func srv_slot(op: String, a: int, b: int = -1) -> void:
 ## from_w "all": `to_w` es una operación del cofre (take_all, store_all, stack, sort).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_box(tx: int, tz: int, from_w: String, fi: int, to_w: String, ti: int, half: bool = false) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -237,6 +247,8 @@ func srv_box(tx: int, tz: int, from_w: String, fi: int, to_w: String, ti: int, h
 ## Con `a` >= 0 se pone la ropa de esa casilla (cambiándola por la puesta); con -1 se la quita.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_wear(a: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -273,6 +285,8 @@ func _auto_wear(id: int) -> void:
 ## Con agua (gasta el cubo de agua; el cubo vacío no se gasta) o echando tierra con la pala.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_douse(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -360,6 +374,8 @@ func dug(t: Vector2i) -> Array:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_dig(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -417,6 +433,8 @@ func srv_dig(tx: int, tz: int) -> void:
 ## recoge las flores ya plantadas. Cantidades en data/economia.json ("desplantador").
 @rpc("any_peer", "call_remote", "reliable")
 func srv_trowel(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -478,6 +496,8 @@ func srv_trowel(tx: int, tz: int) -> void:
 ## Llena un cubo en la orilla (el cubo no se gasta).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_fill() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -498,11 +518,15 @@ func srv_fill() -> void:
 ## Usar el animal `aid` con lo que se lleve en la mano (lazo, tijeras, forraje o nada).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_animal(aid: int) -> void:
+	if not world.guard.admit():
+		return
 	if multiplayer.is_server():
 		world.animals.use(_id(), aid)
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_hive(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if multiplayer.is_server() and world._in_range(_id(), tx, tz, 3.0):
 		Abejas.use_wild(world.animals, _id(), Vector2i(tx, tz))
 
@@ -600,6 +624,8 @@ func _check_worker(t: Vector2i, b: Dictionary) -> bool:
 ## Asignar un buey o una vaca al edificio (aid < 0: quitar el que haya).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_assign(tx: int, tz: int, aid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -627,6 +653,8 @@ func srv_assign(tx: int, tz: int, aid: int) -> void:
 ## Mete en el edificio el forraje que se lleve (normal y enriquecido).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_feed(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()
@@ -687,6 +715,8 @@ func check_milestones(id: int) -> void:
 ## Solo el anfitrión: "kit" (material de arranque), "speed" (x1/x2/x5), "reset" (cronómetro a cero).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_debug(cmd: String, arg: float = 0.0) -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := _id()

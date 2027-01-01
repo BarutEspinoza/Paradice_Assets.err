@@ -4,12 +4,22 @@ extends Node
 ## Todo usa `multiplayer` del propio nodo, asi que se pueden instanciar varios Main en un mismo proceso (pruebas).
 
 const PORT := 7777
+const Invite := preload("res://scripts/net/invite.gd")
+const PortOpener := preload("res://scripts/net/port_opener.gd")
 const AUTOSAVE_S := 120.0
 const DIST := 300.0
 const CAM_STICK_SPEED := 2.0   # rad/s con el stick derecho a tope
 
 @export var show_menu := true
 @export var render_enabled := true
+
+## Abrir el puerto en el router (UPnP). Solo en el juego con ventana; las pruebas no lo tocan nunca.
+var use_upnp := true
+var invite_code := ""             # anfitrión: el código para invitar ("" = no hay partida abierta)
+var invite_note := ""             # hasta dónde sirve ese código
+var _opener: PortOpener            # mientras la partida esté abierta (al cerrarla se quita del router)
+var _invite_port := 0
+var _asking := false               # aún no ha contestado el router
 
 var pack: PackDB
 var world: World
@@ -49,6 +59,8 @@ func _ready() -> void:
 	world = World.new()
 	world.name = "World"
 	add_child(world)
+	world.guard.enabled = show_menu
+	use_upnp = show_menu and render_enabled and DisplayServer.get_name() != "headless"
 	players = Node3D.new()
 	players.name = "Players"
 	add_child(players)
@@ -80,6 +92,7 @@ func _ready() -> void:
 		Settings.apply_audio()
 		if show_menu:
 			Settings.apply_video()
+	Bindings.apply()
 	hud = HUD.new()
 	layer.add_child(hud)
 	hud.menu.setup(self)
@@ -130,7 +143,7 @@ func _setup_input() -> void:
 		"saltar": [KEY_SPACE], "rodar": [KEY_R, KEY_ALT], "agacharse": [KEY_CTRL], "andar": [KEY_Z], "atacar": [KEY_J], "bloquear": [KEY_K],
 		"inventario": [KEY_I], "equipo": [KEY_TAB], "hot_1": [KEY_1], "hot_2": [KEY_2], "hot_3": [KEY_3], "rot_izq": [KEY_Q], "rot_der": [KEY_E], "accion": [KEY_F], "comer": [KEY_G], "mejorar": [KEY_U], "panel": [KEY_C],
 		"cancelar": [KEY_ESCAPE], "guardar": [KEY_F5], "ayuda": [KEY_F1], "depurar": [KEY_F3], "dbg_borde": [KEY_F4],
-		"mapa": [KEY_M],
+		"mapa": [KEY_M], "viajar": [KEY_Y],
 		"correr": [KEY_SHIFT], "pausa": [KEY_P], "orden_reunir": [KEY_4], "orden_mantener": [KEY_5], "orden_replegar": [KEY_6]}
 	var buttons := {"saltar": [JOY_BUTTON_A], "cancelar": [JOY_BUTTON_B], "accion": [JOY_BUTTON_X], "panel": [JOY_BUTTON_Y],
 		"agacharse": [JOY_BUTTON_B], "rodar": [JOY_BUTTON_RIGHT_STICK], "inventario": [JOY_BUTTON_BACK],
@@ -211,9 +224,11 @@ func play(p: Dictionary, wname: String, p_seed: int, p_radius: float, multi: boo
 	else:
 		start_solo(p_seed, p_radius, pname, color, wname)
 
-func join(p: Dictionary, ip: String) -> void:
+## `where`: código de invitación, IP o «IP:puerto».
+func join(p: Dictionary, where: String) -> void:
 	profile = p
-	join_game(ip, PORT, p.get("name", "Viajero"), Color.html(p.get("color", "ffffff")))
+	var to := Invite.parse(where, PORT)
+	join_game(to["ip"], to["port"], p.get("name", "Viajero"), Color.html(p.get("color", "ffffff")))
 
 ## Abre la partida en curso a otros jugadores (menú de pausa).
 func open_to_lan() -> void:
@@ -307,7 +322,35 @@ func host_game(port: int, p_seed: int, p_radius: float, pname: String, color: Co
 	world_name = wname
 	_save_t = 0.0
 	_begin_world(p_seed, p_radius, pname, color, data)
+	_open_invite(port)
 	return OK
+
+## El código sale al momento con la dirección de casa; si el router deja abrir el puerto, se cambia por el de
+## internet.
+func _open_invite(port: int) -> void:
+	_invite_port = port
+	invite_code = Invite.encode(Invite.local_ip(), port)
+	invite_note = "Solo en tu red local."
+	if use_upnp:
+		_opener = PortOpener.new()
+		_opener.start(port)
+		_asking = true
+		invite_note = "Probando a abrir el puerto en el router..."
+	world.message.emit("Código de invitación: %s (también en el menú de pausa)." % invite_code)
+
+func _poll_invite() -> void:
+	if not _asking:
+		return
+	var got := _opener.poll()
+	if got.is_empty():
+		return
+	_asking = false
+	if got["ip"] == "":
+		invite_note = "El router no deja abrir el puerto: solo red local, o por IP abriéndolo a mano."
+	else:
+		invite_code = Invite.encode(got["ip"], _invite_port)
+		invite_note = "Sirve desde internet."
+	world.message.emit("%s Código: %s" % [invite_note, invite_code])
 
 func join_game(ip: String, port: int, pname: String, color: Color) -> Error:
 	_stop_net()
@@ -323,7 +366,19 @@ func join_game(ip: String, port: int, pname: String, color: Color) -> Error:
 	hud.set_status("Conectando a %s:%d ..." % [ip, port])
 	return OK
 
+func _close_port() -> void:
+	if _opener != null:
+		_opener.close()
+		_opener = null
+
+func _exit_tree() -> void:
+	_close_port()
+
 func _stop_net() -> void:
+	_close_port()
+	_asking = false
+	invite_code = ""
+	invite_note = ""
 	if multiplayer.has_multiplayer_peer():
 		multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -380,7 +435,7 @@ func _on_join_done(id: int) -> void:
 	if id == 1 and not profile.is_empty():
 		p_load = profile.get("loadout", p_load)
 	spawner.spawn({"id": id, "name": world.names[id], "tint": world.colors[id], "x": st.get("x", 0.5 + (n % 4) * 1.6),
-		"z": st.get("z", 3.0), "hp": st.get("hp", 100.0), "stamina": st.get("stamina", 100.0), "loadout": p_load,
+		"z": st.get("z", 3.0), "hp": st.get("hp", 100.0), "stamina": st.get("stamina", 100.0), "food": st.get("food", 100.0), "loadout": p_load,
 		"char": world.chars.get(id, "")})
 	if id == 1:
 		_on_init()
@@ -393,6 +448,8 @@ func _on_player_added(n: Node) -> void:
 	var p := n as Player
 	if p == null:
 		return
+	if multiplayer.has_multiplayer_peer() and multiplayer.is_server():
+		world.guard.watch(p)
 	if p.peer_id == multiplayer.get_unique_id():
 		local_player = p
 		p.died.connect(_on_died)
@@ -497,7 +554,7 @@ func _begin_place(type: String) -> void:
 	ghost.setup(pack.sprites[def["sprite"]], pack.px_per_m, Color(1, 1, 1, 0.6))
 	_footprint = Footprint.new()
 	add_child(_footprint)
-	hud.push_message("Colocando %s: %s colocar, %s cancelar" % [def["label"], InputHints.pick("clic izquierdo o F", "X"),
+	hud.push_message("Colocando %s: %s colocar, %s cancelar" % [def["label"], InputHints.pick("clic izquierdo o " + InputHints.kb("F"), InputHints.btn("X")),
 		InputHints.pick("Esc / clic derecho", "B")])
 
 var _footprint: Footprint
@@ -558,7 +615,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("mapa") and not build.active:      # construyendo, M cambia el material
 		hud.mapa.open()
 		return
-	if ev is InputEventJoypadButton and ev.pressed and ev.button_index == JOY_BUTTON_BACK:
+	if ev is InputEventJoypadButton and ev.is_action_pressed("inventario"):
 		hud.mapa.arm_hold()
 	if ui.any_open() or hud.equip_panel.visible:
 		_panel_input(ev)
@@ -620,7 +677,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 		for o in ["reunir", "mantener", "replegar"]:
 			if ev.is_action_pressed("orden_" + o):
 				world.alarm.order(o)
-	elif ev.is_action_pressed("dbg_borde") and local_player != null:
+	elif ev.is_action_pressed("dbg_borde") and local_player != null and multiplayer.is_server():
 		var c: Vector2i = (world.wg as WorldGen3).rim if world.gen >= 3 else Vector2i.ZERO
 		local_player.teleport(c.x + world.wg.d0 - 12.0, c.y + 0.5)
 	elif ev.is_action_pressed("comer"):
@@ -652,7 +709,7 @@ func _panel_input(ev: InputEvent) -> void:
 	if ui.handle(ev):
 		return
 	# Y del mando: construcción (mantener) o fabricar (pulsar), como sin panel
-	if ev is InputEventJoypadButton and ev.button_index == JOY_BUTTON_Y and build.handle(ev):
+	if ev is InputEventJoypadButton and ev.is_action("panel") and build.handle(ev):
 		return
 	if ev.is_action_pressed("cancelar") or ev.is_action_pressed("pausa"):
 		if local_player != null:
@@ -1063,6 +1120,7 @@ func import_file(path: String) -> void:
 # ------------------------------------------------------------------ bucle
 func _process(delta: float) -> void:
 	Sfx.n().frame(self, delta)
+	_poll_invite()
 	if not playing or local_player == null or not world.started:
 		return
 	# stick derecho: giro continuo de la camara

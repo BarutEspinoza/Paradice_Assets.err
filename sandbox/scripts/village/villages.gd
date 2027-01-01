@@ -325,6 +325,8 @@ func _by_board(vid: Vector3i) -> bool:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_view(vid: Vector3i) -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -337,10 +339,14 @@ func srv_view(vid: Vector3i) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_buy(vid: Vector3i, item: String, n: int) -> void:
+	if not world.guard.admit():
+		return
 	_trade(vid, item, n, true)
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_sell(vid: Vector3i, item: String, n: int) -> void:
+	if not world.guard.admit():
+		return
 	_trade(vid, item, n, false)
 
 func _trade(vid: Vector3i, item: String, n: int, buying: bool) -> void:
@@ -396,6 +402,8 @@ func _traded(st: Dictionary, pname: String, vid: Vector3i, coins: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_accept(vid: Vector3i, qid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var w := _at(vid, ["gaceta"])
@@ -413,6 +421,8 @@ func srv_accept(vid: Vector3i, qid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_finish(vid: Vector3i, qid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var w := _at(vid, ["gaceta"])
@@ -453,6 +463,8 @@ func srv_finish(vid: Vector3i, qid: int) -> void:
 ## El cartógrafo vende el mapa de los alrededores: descubre las celdas y marca pueblos y ruinas.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_map(vid: Vector3i) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var w := _at(vid, ["cartografo"])

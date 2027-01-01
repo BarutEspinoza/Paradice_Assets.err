@@ -66,7 +66,7 @@ func refresh() -> void:
 	if s["phase"] == "viaje":
 		if _mode != "viaje":
 			_build("viaje", head, false)
-			_button(box.get_child(0), "Parar " + InputHints.tag("Y", "B"), func(): travel.ask("srv_stop"))
+			_button(box.get_child(0), "Parar [%s]" % InputHints.pick(InputHints.kb("Y"), "B"), func(): travel.ask("srv_stop"))
 	elif me in s["yes"]:
 		_build("voto", head + "\nEsperando a los demás (%d de %d)." % [s["yes"].size(), s["need"].size()], true)
 		_button(box.get_child(0), "Cancelar", func(): travel.ask("srv_stop")).grab_focus.call_deferred()

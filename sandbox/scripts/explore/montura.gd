@@ -96,6 +96,8 @@ func _usable(id: int, aid: int) -> Animal:
 # ------------------------------------------------------------------ peticiones
 @rpc("any_peer", "call_remote", "reliable")
 func srv_saddle(aid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -120,6 +122,8 @@ func srv_saddle(aid: int) -> void:
 ## Quitar la silla (y las alforjas): solo vacías y sin jinete.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_unsaddle(aid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not tacks.has(aid):
 		return
 	var id := world._sender()
@@ -140,6 +144,8 @@ func srv_unsaddle(aid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_bags(aid: int, store: bool, i: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server() or not tacks.has(aid) or tacks[aid]["bags"] == null:
 		return
 	var id := world._sender()
@@ -152,6 +158,8 @@ func srv_bags(aid: int, store: bool, i: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_mount(aid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -178,6 +186,8 @@ func srv_mount(aid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_dismount() -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -215,6 +225,8 @@ func leave(id: int) -> void:
 ## Silbido: el caballo ensillado más cercano (a menos de 100 m) viene.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_whistle() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

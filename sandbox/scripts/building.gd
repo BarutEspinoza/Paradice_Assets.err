@@ -421,6 +421,8 @@ func _near(id: int, t: Vector2i) -> bool:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_place(piece: String, mat: String, k: Vector3i, rot: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -459,6 +461,8 @@ func srv_place(piece: String, mat: String, k: Vector3i, rot: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_remove(k: Vector3i) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -489,6 +493,8 @@ func remove_piece(k: Vector3i, b: Dictionary) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_toggle(k: Vector3i) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

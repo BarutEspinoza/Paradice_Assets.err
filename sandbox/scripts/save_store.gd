@@ -1,13 +1,22 @@
 # © 2026 Byleem Codex.
 class_name SaveStore
 extends RefCounted
-## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con una copia de respaldo,
-## formato versionado (con migración) y exportar/importar a un archivo .paradice (un zip).
+## Guardado por mundo en user://mundos/<nombre>/: escritura atómica (tmp + renombrar) con copias rotativas,
+## firma para detectar archivos dañados, formato versionado (con migración) y exportar/importar a un .paradice (un zip).
+## Las mismas copias y firma sirven para los personajes (ver Profiles).
+##
+## Archivo: [u32 largo][var][md5 del var (16)]["PJS1"]. La firma va dentro del largo y el lector de Godot ignora
+## lo que sobra, así que no cambia la versión; los archivos sin firma se siguen leyendo.
 
 const VERSION := 12
 const FILE := "mundo.dat"
-const BAK := "mundo.bak"
+const BAK := "mundo.bak"                    # la copia más reciente; detrás van mundo.bak2 y mundo.bak3
 const TMP := "mundo.tmp"
+const BASE := "mundo"
+## Orden en que se prueban: el principal, el temporal (corte entre renombrados) y las copias de nueva a vieja.
+const SUFFIXES := [".dat", ".tmp", ".bak", ".bak2", ".bak3"]
+const DAMAGED := ".danado"                  # el archivo dañado que se sustituye se aparta, no se borra
+const MAGIC := "PJS1"
 const EXT := "paradice"
 const EXPORT_FOLDER := "mundos_exportados"
 const LEGACY_WORLD := "Mi mundo"
@@ -35,10 +44,7 @@ static func dir_of(name: String) -> String:
 	return root.path_join(safe_name(name))
 
 static func exists(name: String) -> bool:
-	for f in [FILE, BAK, TMP]:
-		if FileAccess.file_exists(dir_of(name).path_join(f)):
-			return true
-	return false
+	return has_copies(dir_of(name).path_join(BASE))
 
 static func free_name(base: String) -> String:
 	var n := safe_name(base)
@@ -55,30 +61,85 @@ static func save(name: String, data: Dictionary) -> bool:
 	data["version"] = VERSION
 	data["name"] = safe_name(name)
 	data["saved_at"] = int(Time.get_unix_time_from_system())
-	var f := FileAccess.open(d.path_join(TMP), FileAccess.WRITE)
+	return write_safe(d.path_join(BASE), data, func(path): return not _read(path).is_empty())
+
+# ------------------------------------------------------------------ archivos con copias (mundos y personajes)
+static func has_copies(base: String) -> bool:
+	return SUFFIXES.any(func(s): return FileAccess.file_exists(base + s))
+
+static func delete_copies(base: String) -> void:
+	for s in SUFFIXES + [DAMAGED]:
+		if FileAccess.file_exists(base + s):
+			DirAccess.remove_absolute(base + s)
+
+## Escribe base.tmp, lo vuelve a leer y lo renombra a base.dat. `usable.call(ruta)` dice si un archivo sirve:
+## solo lo que sirve pasa a las copias, para que un archivo dañado nunca desplace a uno bueno.
+static func write_safe(base: String, data: Dictionary, usable: Callable) -> bool:
+	var main := base + ".dat"
+	var tmp := base + ".tmp"
+	# tras un corte, el temporal puede ser lo más nuevo que hay: se asciende antes de escribir encima
+	if FileAccess.file_exists(tmp) and not usable.call(main) and usable.call(tmp):
+		_set_aside(base)
+		DirAccess.rename_absolute(tmp, main)
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return false
-	f.store_var(data)
+	f.store_buffer(_pack(data))
+	f.flush()
 	var err := f.get_error()
 	f.close()
-	if err != OK or _read(d.path_join(TMP)).is_empty():
+	if err != OK or not usable.call(tmp):
 		return false
-	# el respaldo solo se sustituye por un archivo que se pueda leer
-	if not _read(d.path_join(FILE)).is_empty():
-		DirAccess.rename_absolute(d.path_join(FILE), d.path_join(BAK))
-	return DirAccess.rename_absolute(d.path_join(TMP), d.path_join(FILE)) == OK
+	if usable.call(main):
+		for p in [[".bak2", ".bak3"], [".bak", ".bak2"], [".dat", ".bak"]]:
+			if FileAccess.file_exists(base + p[0]):
+				DirAccess.rename_absolute(base + p[0], base + p[1])
+	else:
+		_set_aside(base)
+	return DirAccess.rename_absolute(tmp, main) == OK
+
+static func _set_aside(base: String) -> void:
+	if FileAccess.file_exists(base + ".dat"):
+		DirAccess.rename_absolute(base + ".dat", base + DAMAGED)
+
+static func _md5(b: PackedByteArray) -> PackedByteArray:
+	var h := HashingContext.new()
+	h.start(HashingContext.HASH_MD5)
+	h.update(b)
+	return h.finish()
+
+static func _pack(data: Dictionary) -> PackedByteArray:
+	var body := var_to_bytes(data)
+	var tail := _md5(body) + MAGIC.to_ascii_buffer()
+	var out := PackedByteArray([0, 0, 0, 0])
+	out.encode_u32(0, body.size() + tail.size())
+	out.append_array(body)
+	out.append_array(tail)
+	return out
+
+## El contenido, o null si está truncado o la firma no cuadra.
+static func _unpack(bytes: PackedByteArray) -> Variant:
+	if bytes.size() < 8 or bytes.decode_u32(0) != bytes.size() - 4:
+		return null
+	var body := bytes.slice(4)
+	if body.size() > 20 and body.slice(-4) == MAGIC.to_ascii_buffer():
+		var sum := body.slice(-20, -4)
+		body = body.slice(0, -20)
+		if _md5(body) != sum:
+			return null
+	return bytes_to_var(body)
+
+## El diccionario guardado en `path`, sin interpretar, o null.
+static func read_raw(path: String) -> Variant:
+	if not FileAccess.file_exists(path):
+		return null
+	var v: Variant = _unpack(FileAccess.get_file_as_bytes(path))
+	return v if v is Dictionary else null
 
 static func _read(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
+	var raw: Variant = read_raw(path)
+	if raw == null:
 		return {}
-	var f := FileAccess.open(path, FileAccess.READ)
-	if f == null or f.get_length() < 8:
-		return {}
-	var size := f.get_32()
-	if size != f.get_length() - 4:      # archivo truncado
-		return {}
-	f.seek(0)
-	var raw: Variant = f.get_var()
 	_keep_old(path, raw)
 	return migrate(raw)
 
@@ -93,13 +154,35 @@ static func _keep_old(path: String, raw: Variant) -> void:
 	if not FileAccess.file_exists(copy):
 		DirAccess.copy_absolute(path, copy)
 
-## Datos del mundo ya migrados, o {} si no existe o está dañado (se prueba también el respaldo).
-static func load_world(name: String) -> Dictionary:
-	for file in [FILE, TMP, BAK]:
-		var d := _read(dir_of(name).path_join(file))
+## {data, recovered, newer}. `recovered`: el archivo principal no servía y los datos salen de una copia.
+## `newer`: lo guardó una versión más nueva del juego; no se recurre a una copia vieja para no pisarlo.
+static func load_info(name: String) -> Dictionary:
+	var base := dir_of(name).path_join(BASE)
+	for s in SUFFIXES:
+		var raw: Variant = read_raw(base + s)
+		if raw == null:
+			continue
+		if int(raw.get("version", 0)) > VERSION:
+			return {"data": {}, "recovered": false, "newer": true}
+		var d := _read(base + s)
 		if not d.is_empty():
-			return d
-	return {}
+			return {"data": d, "recovered": s != ".dat", "newer": false}
+	return {"data": {}, "recovered": false, "newer": false}
+
+## Datos del mundo ya migrados, o {} si no existe o no queda ninguna copia que sirva.
+static func load_world(name: String) -> Dictionary:
+	return load_info(name)["data"]
+
+## Mundos con archivos pero sin nada que se pueda abrir: [{name, newer}].
+static func broken_worlds() -> Array:
+	var res: Array = []
+	if not DirAccess.dir_exists_absolute(root):
+		return res
+	for n in DirAccess.get_directories_at(root):
+		var info := load_info(n)
+		if info["data"].is_empty() and exists(n):
+			res.append({"name": n, "newer": info["newer"]})
+	return res
 
 static func migrate(raw: Variant) -> Dictionary:
 	if not raw is Dictionary or not raw.has("seed") or not raw.has("diffs"):
@@ -128,7 +211,7 @@ static func migrate(raw: Variant) -> Dictionary:
 		v = 5
 	if v == 5:
 		if not d.has("animals"):
-			d["animals"] = []
+			d["animals"] = {}
 		v = 6
 	if v == 6:
 		_to_v7(d)
@@ -217,24 +300,27 @@ static func import_legacy() -> void:
 	if not d.is_empty():
 		save(LEGACY_WORLD, d)
 
-## [{name, saved_at}] del más reciente al más antiguo.
+## [{name, saved_at, recovered...}] del más reciente al más antiguo.
 static func list_worlds() -> Array:
 	var res: Array = []
 	if not DirAccess.dir_exists_absolute(root):
 		return res
 	for n in DirAccess.get_directories_at(root):
-		var d := load_world(n)
+		var info := load_info(n)
+		var d: Dictionary = info["data"]
 		if not d.is_empty():
-			res.append({"name": n, "saved_at": int(d.get("saved_at", 0)), "seed": int(d["seed"]), "radius": float(d.get("radius", 62500.0))})
+			res.append({"name": n, "recovered": info["recovered"], "saved_at": int(d.get("saved_at", 0)), "seed": int(d["seed"]), "radius": float(d.get("radius", 62500.0))})
 	res.sort_custom(func(a, b): return a["saved_at"] > b["saved_at"])
 	return res
 
-## Borra la carpeta del mundo (partida, respaldo y temporal).
+## Borra la carpeta del mundo (partida, copias y temporal).
 static func delete_world(name: String) -> void:
 	var d := dir_of(name)
-	for f in [FILE, BAK, TMP]:
-		if FileAccess.file_exists(d.path_join(f)):
-			DirAccess.remove_absolute(d.path_join(f))
+	delete_copies(d.path_join(BASE))
+	for v in range(1, VERSION):
+		var old := d.path_join("mundo.v%d.bak" % v)
+		if FileAccess.file_exists(old):
+			DirAccess.remove_absolute(old)
 	DirAccess.remove_absolute(d)
 
 static func when_text(unix: int) -> String:
@@ -262,7 +348,12 @@ static func export_dir() -> String:
 
 ## Devuelve la ruta del archivo creado o "".
 static func export_world(name: String) -> String:
-	var src := FileAccess.get_file_as_bytes(dir_of(name).path_join(FILE))
+	var src := PackedByteArray()
+	for s in SUFFIXES:          # la primera copia que sirva: nunca se exporta un archivo dañado
+		var path := dir_of(name).path_join(BASE + s)
+		if not _read(path).is_empty():
+			src = FileAccess.get_file_as_bytes(path)
+			break
 	if src.is_empty():
 		return ""
 	var dir := export_dir()
@@ -288,9 +379,7 @@ static func import_world(path: String) -> String:
 			entry = f
 	var bytes := z.read_file(entry) if entry != "" else PackedByteArray()
 	z.close()
-	if bytes.size() < 8 or bytes.decode_u32(0) != bytes.size() - 4:
-		return ""
-	var d := migrate(bytes_to_var(bytes.slice(4)))
+	var d := migrate(_unpack(bytes))
 	if d.is_empty():
 		return ""
 	var name := free_name(str(d.get("name", path.get_file().get_basename())))

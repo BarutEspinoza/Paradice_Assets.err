@@ -329,6 +329,8 @@ func _asker() -> Player:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_plant(i: int) -> void:
+	if not world.guard.admit():
+		return
 	var p := _asker()
 	var b = live.get("bosque")
 	if p == null or b == null or not b.state in Jefe.FIGHTING or i < 0 or i >= int(info("bosque")["brotes"]) or b.planted & (1 << i):
@@ -347,6 +349,8 @@ func srv_plant(i: int) -> void:
 ## Desde un barco no se puede golpear como a pie: el anfitrión aplica el arma de la mano.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_harpoon() -> void:
+	if not world.guard.admit():
+		return
 	var p := _asker()
 	var b = live.get("mar")
 	if p == null or b == null or not b.state in Jefe.FIGHTING or world.boats.boat_of(p.peer_id) == 0:

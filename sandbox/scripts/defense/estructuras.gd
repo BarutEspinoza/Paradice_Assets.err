@@ -290,6 +290,8 @@ func restore(k: Vector3i) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_repair(k: Vector3i) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

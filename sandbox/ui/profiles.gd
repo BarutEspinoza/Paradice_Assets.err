@@ -5,42 +5,64 @@ extends RefCounted
 
 static var root := "user://personajes"     # variable para que las pruebas no toquen los reales
 
+static func _base(name: String) -> String:
+	return root.path_join(SaveStore.safe_name(name))
+
 static func path_of(name: String) -> String:
-	return root.path_join(SaveStore.safe_name(name) + ".dat")
+	return _base(name) + ".dat"
 
 static func exists(name: String) -> bool:
-	return FileAccess.file_exists(path_of(name))
+	return SaveStore.has_copies(_base(name))
 
+static func _valid(path: String) -> bool:
+	var v: Variant = SaveStore.read_raw(path)
+	return v != null and v.has("name")
+
+## Escritura atómica con copias rotativas, como los mundos.
 static func save(p: Dictionary) -> bool:
 	if DirAccess.make_dir_recursive_absolute(root) != OK:
 		return false
-	var f := FileAccess.open(path_of(p["name"]) + ".tmp", FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_var(p)
-	f.close()
-	return DirAccess.rename_absolute(path_of(p["name"]) + ".tmp", path_of(p["name"])) == OK
+	return SaveStore.write_safe(_base(p["name"]), p, _valid)
+
+## De dónde sale el personaje: la ruta que sirve ("" = ninguna).
+static func _source(name: String) -> String:
+	for s in SaveStore.SUFFIXES:
+		if _valid(_base(name) + s):
+			return _base(name) + s
+	return ""
 
 static func load_profile(name: String) -> Dictionary:
-	var f := FileAccess.open(path_of(name), FileAccess.READ)
-	if f == null or f.get_length() < 8:
-		return {}
-	var v: Variant = f.get_var()
-	return v if v is Dictionary and v.has("name") else {}
+	var path := _source(name)
+	return {} if path == "" else SaveStore.read_raw(path)
+
+## El archivo principal estaba dañado o faltaba y se usa una copia.
+static func recovered(name: String) -> bool:
+	var path := _source(name)
+	return path != "" and path != path_of(name)
 
 static func delete(name: String) -> void:
-	DirAccess.remove_absolute(path_of(name))
+	SaveStore.delete_copies(_base(name))
+
+## Nombres de todos los personajes con algún archivo, sirva o no.
+static func _names() -> Array:
+	var res: Array = []
+	if DirAccess.dir_exists_absolute(root):
+		for f in DirAccess.get_files_at(root):
+			if "." + f.get_extension() in SaveStore.SUFFIXES and not f.get_basename() in res:
+				res.append(f.get_basename())
+	return res
+
+## Personajes con archivos pero sin ninguna copia que se pueda abrir.
+static func broken() -> Array:
+	return _names().filter(func(n): return _source(n) == "")
 
 ## Del usado más recientemente al más antiguo.
 static func list() -> Array:
 	var res: Array = []
-	if not DirAccess.dir_exists_absolute(root):
-		return res
-	for f in DirAccess.get_files_at(root):
-		if f.ends_with(".dat"):
-			var p := load_profile(f.get_basename())
-			if not p.is_empty():
-				res.append(p)
+	for n in _names():
+		var p := load_profile(n)
+		if not p.is_empty():
+			res.append(p)
 	res.sort_custom(func(a, b): return int(a.get("last", 0)) > int(b.get("last", 0)))
 	return res
 

@@ -75,6 +75,8 @@ func can_mine(t: Vector2i, inv: Dictionary) -> String:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_mine(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -139,6 +141,8 @@ func _drill_why(id: int, t: Vector2i, blast: bool) -> String:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_drill(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -174,6 +178,8 @@ func srv_drill(tx: int, tz: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_blast(tx: int, tz: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -206,6 +212,8 @@ func _near_miner(x: float, z: float) -> bool:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_talk() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()

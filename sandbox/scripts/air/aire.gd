@@ -280,6 +280,8 @@ func nearest(at: Vector2, r: float) -> int:
 ## Montar el globo que se lleva en la mano, delante y en tierra firme.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_deploy() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -306,6 +308,8 @@ func srv_deploy() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_board(cid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -324,6 +328,8 @@ func srv_board(cid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_leave() -> void:
+	if not world.guard.admit(false):
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -344,6 +350,8 @@ func srv_leave() -> void:
 ## Altura que se quiere (0 = tomar tierra).
 @rpc("any_peer", "call_remote", "reliable")
 func srv_goal(level: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -366,6 +374,8 @@ func srv_goal(level: int) -> void:
 ## Soltar un saco de lastre: sube una altura de golpe, sin carbón.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_ballast() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -388,6 +398,8 @@ func srv_ballast() -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_fuel(cid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -409,6 +421,8 @@ func srv_fuel(cid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_repair(cid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -428,6 +442,8 @@ func srv_repair(cid: int) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_cargo(cid: int, store: bool, i: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -441,6 +457,8 @@ func srv_cargo(cid: int, store: bool, i: int) -> void:
 ## Vuelve a ser un objeto: en el suelo, vacío, entero y sin nadie.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_pickup(cid: int) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -488,6 +506,8 @@ func _load_gas(peer: int, c: Dictionary) -> void:
 ## Llenar un barril vacío en el agua de un pantano.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_gas() -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var id := world._sender()
@@ -508,6 +528,8 @@ func _ship(cid: int) -> Dictionary:
 ## Virar (-1 / +1, un octavo) y echar a andar o parar las hélices.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_steer(turn: int, toggle: bool) -> void:
+	if not world.guard.admit():
+		return
 	if not multiplayer.is_server():
 		return
 	var cid := craft_of(world._sender())
@@ -529,6 +551,8 @@ func srv_steer(turn: int, toggle: bool) -> void:
 ## `role`: "npc" (tripulación) o "troop" (tropa o pasaje). on = embarcar.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_people(cid: int, role: String, on: bool) -> void:
+	if not world.guard.admit():
+		return
 	var c := _ship(cid)
 	if c.is_empty() or not role in ["npc", "troop"]:
 		return
@@ -545,6 +569,8 @@ func srv_people(cid: int, role: String, on: bool) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_refit(cid: int, tipo: String) -> void:
+	if not world.guard.admit():
+		return
 	var c := _ship(cid)
 	if c.is_empty():
 		return
@@ -555,6 +581,8 @@ func srv_refit(cid: int, tipo: String) -> void:
 ## Expedición con la tropa del dirigible de asalto.
 @rpc("any_peer", "call_remote", "reliable")
 func srv_raid(cid: int, target: String) -> void:
+	if not world.guard.admit():
+		return
 	var c := _ship(cid)
 	if c.is_empty():
 		return

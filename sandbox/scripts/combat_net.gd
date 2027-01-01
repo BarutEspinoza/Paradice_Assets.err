@@ -66,6 +66,8 @@ func _actor() -> int:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_roll() -> void:
+	if not world.guard.admit():
+		return
 	var id := _actor()
 	if id == 0:
 		return
@@ -84,8 +86,10 @@ func _targets() -> Array:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_swing(yaw: float, heavy: bool) -> void:
+	if not world.guard.admit():
+		return
 	var id := _actor()
-	if id == 0:
+	if id == 0 or not is_finite(yaw):
 		return
 	var f := fighter(id)
 	var c: Dictionary = Combat.data["golpe"]
@@ -121,14 +125,18 @@ func srv_swing(yaw: float, heavy: bool) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_draw() -> void:
+	if not world.guard.admit():
+		return
 	var id := _actor()
 	if id != 0:
 		fighter(id)["draw_at"] = _now()
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_shoot(yaw: float) -> void:
+	if not world.guard.admit():
+		return
 	var id := _actor()
-	if id == 0:
+	if id == 0 or not is_finite(yaw):
 		return
 	var f := fighter(id)
 	var a: Dictionary = Combat.data["arco"]
@@ -217,6 +225,7 @@ func hit_player(id: int, base: float, from: Vector2) -> float:
 	if kind != "":
 		cl_fx(kind, Vector2(p.px, p.pz))
 		cl_fx.rpc(kind, Vector2(p.px, p.pz))
+	world.guard.damage(id, dmg)
 	if id == multiplayer.get_unique_id():
 		cl_hit(dmg, from, cost, broken)
 	else:

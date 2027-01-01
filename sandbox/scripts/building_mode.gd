@@ -92,7 +92,7 @@ func handle(ev: InputEvent) -> bool:
 	if main.hud.pause_box.visible or main.local_player == null:
 		return false
 	# Y del mando: pulsación corta = panel de fabricación (al soltar); mantenida = modo construcción
-	if ev is InputEventJoypadButton and ev.button_index == JOY_BUTTON_Y:
+	if ev is InputEventJoypadButton and ev.is_action("panel"):
 		if ev.pressed:
 			_y_t = 0.0
 		elif _y_t >= 0.0:
@@ -326,5 +326,5 @@ func _update_bar() -> void:
 	var price := "tienes %d piezas" % made if made > 0 else "cuesta %s%s" % [", ".join(parts), " (da %d)" % n if n > 1 else ""]
 	_info.text = "%s · %s · capa %s%s" % [Economy.recipes[rid]["nombre"], price, lay,
 		"" if why == "" or not has_target else "\n" + why]
-	_hint.text = InputHints.pick("1-0 pieza · G defensas · M material · T girar · V capa · clic colocar · mantener clic der. quitar · F puerta · B salir",
+	_hint.text = InputHints.pick("1-0 pieza · G defensas · M material · T girar · V capa · clic colocar · mantener clic der. quitar · %s puerta · B salir" % InputHints.kb("F"),
 		"D-pad pieza/material · R3 girar · X capa/puerta · RT colocar · mantener LT quitar · B salir")

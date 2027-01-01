@@ -53,11 +53,13 @@ var _pad_hints := false
 var _bag_icon: TextureRect
 var _bag_lbl: Label
 var _f1: Control
+var subtitles: UISubtitles
 
 func _panel(alpha: float = 0.72) -> PanelContainer:
 	var p := PanelContainer.new()
 	var sb := UIKit.box("p_oscuro", 2, 12, Vector2(14, 10))
-	sb.modulate_color = Color(1, 1, 1, clampf(alpha + 0.15, 0.0, 1.0))
+	if sb is StyleBoxTexture:
+		sb.modulate_color = Color(1, 1, 1, clampf(alpha + 0.15, 0.0, 1.0))
 	p.add_theme_stylebox_override("panel", sb)
 	p.theme = UIKit.theme()
 	p.add_theme_color_override("font_color", UIKit.LIGHT)
@@ -100,8 +102,10 @@ func _layout() -> void:
 	_bag_icon.position = Vector2(size.x / 2 + 108, size.y - 76)
 	_bag_lbl.position = Vector2(size.x / 2 + 150, size.y - 66)
 	dbg_lbl.position = Vector2(size.x - 470, size.y - 80)
+	subtitles.position = Vector2(size.x - UISubtitles.WIDTH - 16, size.y - 36 - subtitles.size.y)
 	help_lbl.position = ((size - help_lbl.size) / 2).round()
 	if eco_ui == null or not eco_ui.main.build.active:
+		msg_lbl.reset_size()      # el fondo de alto contraste no debe ser mayor que el texto
 		msg_lbl.position = Vector2(16, size.y - 14 - msg_lbl.get_minimum_size().y)
 
 func _build_menu() -> void:
@@ -157,8 +161,11 @@ func _build_game() -> void:
 	widgets.add_child(_f1)
 	_f1.size = Vector2(130, 24)
 	_f1.draw.connect(func():
-		var k := ["gp", "Cruceta"] if InputHints.gamepad else ["k", "F1"]
+		var k := ["gp", "Cruceta" if Bindings.codes("ayuda", "mando") == [JOY_BUTTON_DPAD_DOWN] else Bindings.pad_label("ayuda")] if InputHints.gamepad else ["k", Bindings.kb_label("ayuda")]
 		UIKit.draw_parts(_f1, [k, ["t", "Ayuda"]], 0, 0, 14, Color.WHITE))
+	subtitles = UISubtitles.new()
+	game.add_child(subtitles)
+	subtitles.size = Vector2(UISubtitles.WIDTH, 140)
 	info_lbl = UIPrompt.new()
 	game.add_child(info_lbl)
 	info_lbl.size = Vector2(640, 90)
@@ -172,13 +179,41 @@ func _build_game() -> void:
 	dbg_lbl.visible = false
 	_build_equipment()
 	_build_help()
+	apply_access()
 
 func _build_help() -> void:
 	help_lbl = UIKit.panel(game, 0, 0, 760, 340, "Ayuda y controles")
-	var l := UIKit.label(help_lbl, HELP_TEXT, 26, 40, 15, UIKit.INK, 708)
+	var l := UIKit.label(help_lbl, help_text(), 26, 40, 15, UIKit.INK, 708)
 	l.add_theme_constant_override("line_spacing", 4)
-	UIKit.label(help_lbl, "F1 cierra la ayuda", 22, 306, 13, UIKit.MUTED, 716, HORIZONTAL_ALIGNMENT_CENTER)
+	# con texto grande el panel crece lo que pida el texto (sin salirse de una pantalla de 720)
+	var h := l.get_line_count() * (l.get_line_height() + 4.0)
+	while h > 600.0 and l.get_theme_font_size("font_size") > 15:
+		l.add_theme_font_size_override("font_size", l.get_theme_font_size("font_size") - 1)
+		h = l.get_line_count() * (l.get_line_height() + 4.0)
+	help_lbl.size.y = maxf(340.0, h + 90.0)
+	UIKit.label(help_lbl, "%s cierra la ayuda" % Bindings.kb_label("ayuda"), 22, help_lbl.size.y - 34, 13, UIKit.MUTED, 716, HORIZONTAL_ALIGNMENT_CENTER)
 	help_lbl.visible = false
+
+## Aplica texto grande, contraste y teclas reasignadas a lo que el HUD ya tiene construido.
+func apply_access() -> void:
+	UIKit.refresh_theme()
+	msg_lbl.add_theme_font_size_override("font_size", UIKit.ts(14))
+	starve_lbl.add_theme_font_size_override("font_size", UIKit.ts(14))
+	_bag_lbl.add_theme_font_size_override("font_size", UIKit.ts(14))
+	dbg_lbl.add_theme_font_size_override("font_size", UIKit.ts(13))
+	if Settings.acc("contraste"):
+		msg_lbl.add_theme_stylebox_override("normal", UIKit.flat(Color.BLACK))
+	else:
+		msg_lbl.remove_theme_stylebox_override("normal")
+	var shown := help_lbl.visible
+	game.remove_child(help_lbl)
+	help_lbl.queue_free()
+	_build_help()
+	help_lbl.visible = shown
+	info_lbl.queue_redraw()
+	subtitles.queue_redraw()
+	_f1.queue_redraw()
+	_layout()
 
 ## Bandera roja sobre los edificios cercanos con el almacén lleno.
 func _draw_flags() -> void:
@@ -298,13 +333,22 @@ func _debug_coords() -> void:
 		var s := wg.to_plane(lp.px, lp.pz, 0)
 		dbg_lbl.text = "X %d · Z %d · capa %d" % [roundi(s[0]), roundi(s[1]), wg.plane_of(lp.px, lp.pz)]
 
-const HELP_TEXT := "Teclado: WASD mover · Shift esprintar · Z andar · Espacio saltar y trepar · Ctrl agacharse · R o Alt rodar\n" \
-	+ "Clic: recoger lo apuntado o atacar · J atacar · clic derecho o K bloquear · G comer\n" \
-	+ "F usar o recoger (puertas, cofres, edificios, agua) · C interfaz de la estación cercana o fabricar a mano\n" \
-	+ "I inventario · M mapa · 1-3 barra rápida · B construir por bloques · U mejorar o desmontar · Tab apariencia\n" \
-	+ "Q/E girar · Rueda zoom · F3 ayudas de prueba · F5 guardar · Esc o P cerrar y pausa · F1 ayuda\n" \
-	+ "Mando: stick izq. mover · A saltar · B agacharse o cerrar · R3 rodar · X usar o atacar · RT atacar · LT bloquear\n" \
-	+ "View inventario (mantener: mapa) · Y fabricar (mantener: construir) · stick derecho: barra rápida · LB/RB girar · cruceta zoom, mejorar, ayuda · Start pausa"
+func help_text() -> String:
+	var k := func(a: String) -> String: return Bindings.kb_label(a)
+	var p := func(a: String) -> String: return Bindings.pad_label(a)
+	return "Teclado: %s%s%s%s mover · %s correr · %s andar · %s saltar y trepar · %s agacharse · %s rodar\n" % [
+			k.call("mov_adelante"), k.call("mov_izq"), k.call("mov_atras"), k.call("mov_der"), k.call("correr"), k.call("andar"),
+			k.call("saltar"), k.call("agacharse"), k.call("rodar")] \
+		+ "Clic: recoger lo apuntado o atacar · %s atacar · clic derecho o %s bloquear · %s comer\n" % [k.call("atacar"), k.call("bloquear"), k.call("comer")] \
+		+ "%s usar o recoger (puertas, cofres, edificios, agua) · %s interfaz de la estación cercana o fabricar a mano\n" % [k.call("accion"), k.call("panel")] \
+		+ "%s inventario · %s mapa · %s %s %s barra rápida · B construir por bloques · %s mejorar o desmontar · %s apariencia\n" % [
+			k.call("inventario"), k.call("mapa"), k.call("hot_1"), k.call("hot_2"), k.call("hot_3"), k.call("mejorar"), k.call("equipo")] \
+		+ "%s/%s girar · Rueda zoom · F3 ayudas de prueba · %s guardar · Esc o P cerrar y pausa · %s ayuda\n" % [
+			k.call("rot_izq"), k.call("rot_der"), k.call("guardar"), k.call("ayuda")] \
+		+ "Mando: stick izq. mover · %s saltar · %s agacharse (B cierra) · %s rodar · %s usar o atacar · %s atacar · %s bloquear\n" % [
+			p.call("saltar"), p.call("agacharse"), p.call("rodar"), p.call("accion"), p.call("atacar"), p.call("bloquear")] \
+		+ "%s inventario (mantener: mapa) · %s fabricar (mantener: construir) · stick derecho: barra rápida · %s/%s girar · cruceta zoom, mejorar, ayuda · Start pausa" % [
+			p.call("inventario"), p.call("panel"), p.call("rot_izq"), p.call("rot_der")]
 
 func show_menu(on: bool) -> void:
 	menu.visible = on

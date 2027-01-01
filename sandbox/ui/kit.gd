@@ -21,6 +21,15 @@ const ICONS := {"tronco": "tronco", "piedra": "piedra", "bayas": "bayas", "tablo
 	"espada_bronce": "espada", "escudo_hierro": "escudo", "escudo_madera": "escudo_r", "lanza_piedra": "lanza", "palos": "lena",
 	"fogata": "fogata", "yunque": "yunque", "silla": "silla"}
 
+## Alto contraste: marco -> [fondo, borde, grosor]
+const HC := {"p_pergamino": ["ffffff", "000000", 6], "p_oscuro": ["000000", "ffffff", 4], "p_madera": ["000000", "ffffff", 4],
+	"b_normal": ["000000", "ffffff", 3], "b_foco": ["003a8c", "ffde5a", 4], "b_verde": ["004d00", "ffffff", 3],
+	"b_rojo": ["7a0000", "ffffff", 3], "b_no": ["333333", "ffffff", 2]}
+
+## Tamaño de letra con el ajuste de accesibilidad.
+static func ts(size: int) -> int:
+	return roundi(size * Settings.text_scale())
+
 static var _tex: Dictionary = {}
 static var _font: Font
 static var _theme: Theme
@@ -56,7 +65,14 @@ static func icon(item: String) -> Texture2D:
 		return art("ic_" + ICONS[item])
 	return ItemIcons.icon(item)
 
-static func box(name: String, scale: float, margin: float, content := Vector2.ZERO) -> StyleBoxTexture:
+static func box(name: String, scale: float, margin: float, content := Vector2.ZERO) -> StyleBox:
+	if Settings.acc("contraste") and HC.has(name):
+		var h := flat(Color(HC[name][0]), Color(HC[name][1]), HC[name][2])
+		h.content_margin_left = content.x
+		h.content_margin_right = content.x
+		h.content_margin_top = content.y
+		h.content_margin_bottom = content.y
+		return h
 	var s := StyleBoxTexture.new()
 	s.texture = art(name, scale)
 	s.set_texture_margin_all(margin)
@@ -82,12 +98,20 @@ static func ring(grow: int = 4, width: int = 2, col: Color = GOLD) -> StyleBoxFl
 	return s
 
 static func theme() -> Theme:
+	if _theme == null:
+		_theme = Theme.new()
+		_fill_theme(_theme)
+	return _theme
+
+## Tras cambiar texto o contraste: el mismo tema se rellena de nuevo (los controles vivos se actualizan).
+static func refresh_theme() -> void:
 	if _theme != null:
-		return _theme
-	var t := Theme.new()
+		_fill_theme(_theme)
+
+static func _fill_theme(t: Theme) -> void:
 	t.default_font = font()
-	t.default_font_size = 16
-	t.set_color("font_color", "Label", INK)
+	t.default_font_size = ts(16)
+	t.set_color("font_color", "Label", Color.BLACK if Settings.acc("contraste") else INK)
 	t.set_constant("line_spacing", "Label", 1)
 	for st in [["normal", "b_normal"], ["hover", "b_foco"], ["pressed", "b_foco"], ["disabled", "b_no"]]:
 		t.set_stylebox(st[0], "Button", box(st[1], 2, 8, Vector2(10, 4)))
@@ -108,14 +132,12 @@ static func theme() -> Theme:
 	t.set_color("font_placeholder_color", "LineEdit", Color("a08a68"))
 	t.set_stylebox("panel", "TooltipPanel", box("p_oscuro", 2, 12, Vector2(14, 10)))
 	t.set_color("font_color", "TooltipLabel", LIGHT)
-	t.set_font_size("font_size", "TooltipLabel", 15)
+	t.set_font_size("font_size", "TooltipLabel", ts(15))
 	var bar := flat(Color("3a2416"), Color("241409"), 3)
 	t.set_stylebox("scroll", "VScrollBar", flat(Color(0.23, 0.14, 0.09, 0.25)))
 	for g in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		t.set_stylebox(g, "VScrollBar", flat(Color("9a7244")))
 	t.set_stylebox("panel", "PopupMenu", bar)
-	_theme = t
-	return t
 
 ## A = aceptar y B = cancelar en la interfaz (Godot no los trae de serie).
 static func ensure_actions() -> void:
@@ -145,7 +167,7 @@ static func panel(parent: Node, x: float, y: float, w: float, h: float, title: S
 	var p := rect(parent, x, y, w, h, box("p_" + kind, 2, 12))
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	if title != "":
-		var tw := font().get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 68.0
+		var tw := font().get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, ts(24)).x + 68.0
 		var plate := rect(p, roundf((w - tw) / 2.0) if title_x < 0.0 else title_x, -26, tw, 54, box("p_madera", 2, 12))
 		var l := label(plate, title, 0, 0, 24, Color("ffe39a"))
 		at(l, 0, 10, tw, 32)
@@ -171,7 +193,20 @@ static func label(parent: Node, text: String, x: float, y: float, size: int = 16
 		l.size.x = width
 		l.horizontal_alignment = align
 	l.text = text
-	l.add_theme_font_size_override("font_size", size)
+	# con texto grande, lo que cabía en una línea sigue en una línea (nunca más pequeño que de serie)
+	var fs := ts(size)
+	var room := width
+	if room <= 0.0 and parent is Control and (parent as Control).size.x > 0.0:
+		room = (parent as Control).size.x - x - 6.0
+	if fs > size and room > 0.0 and _wide(text, size) <= room:
+		while fs > size and _wide(text, fs) > room:
+			fs -= 1
+	l.add_theme_font_size_override("font_size", fs)
+	if Settings.acc("contraste"):
+		if color.get_luminance() >= 0.55:
+			outline(l)
+		else:
+			color = color.darkened(0.35) if color == BAD or color == OK else Color.BLACK
 	l.add_theme_color_override("font_color", color)
 	l.position = Vector2(x, y)
 	parent.add_child(l)
@@ -179,13 +214,29 @@ static func label(parent: Node, text: String, x: float, y: float, size: int = 16
 		l.size.x = width
 	return l
 
+static func _wide(text: String, size: int) -> float:
+	var w := 0.0
+	for line in text.split("\n"):
+		w = maxf(w, font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x)
+	return w
+
+## Encoge la letra de una etiqueta de varias líneas hasta que quepa en `h` de alto.
+static func fit_height(l: Label, h: float, min_size: int) -> void:
+	var fs := l.get_theme_font_size("font_size")
+	while fs > min_size and font().get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, l.size.x, fs).y > h:
+		fs -= 1
+		l.add_theme_font_size_override("font_size", fs)
+
 ## kind: "" marrón, "verde", "rojo", "no" (gris, pero pulsable).
 static func button(parent: Node, text: String, x: float, y: float, w: float, h: float, cb: Callable = Callable(), kind: String = "", size: int = 16) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.theme = theme()
 	b.focus_mode = Control.FOCUS_ALL
-	b.add_theme_font_size_override("font_size", size)
+	var fs := ts(size)      # texto grande sin salirse del botón
+	while fs > size and font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w - 14.0:
+		fs -= 1
+	b.add_theme_font_size_override("font_size", fs)
 	if kind != "":
 		var tex := "b_" + kind
 		for st in ["normal", "hover", "pressed"]:

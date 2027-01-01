@@ -137,12 +137,16 @@ func unmark(p: int, x: float, z: float) -> void:
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_mark(p: int, x: float, z: float, t: int) -> void:
+	if not world.guard.admit(false):
+		return
 	var id := multiplayer.get_remote_sender_id()
 	if multiplayer.is_server() and world.names.has(id):
 		add_mark(entry(world.names[id]), p, x, z, t)
 
 @rpc("any_peer", "call_remote", "reliable")
 func srv_unmark(p: int, x: float, z: float) -> void:
+	if not world.guard.admit(false):
+		return
 	var id := multiplayer.get_remote_sender_id()
 	if multiplayer.is_server() and world.names.has(id):
 		del_mark(entry(world.names[id]), p, x, z)
