@@ -69,3 +69,10 @@
 - Distancia a las guaridas: 66–253 km en mundos nuevos (¿acercarlas o dar pistas?), ~150 m en mundos antiguos.
 - Cantidades del Gran Faro, qué material representa a cada reino y qué cuenta como «apoyo de otros».
 - Trofeos: solo iconos de logro. Sonidos sin escuchar.
+
+## Etapa 10
+- Un personaje retocado puede entrar a una partida con objetos que no ganó: su inventario viaja en el equipo del invitado. Cerrarlo impide que el personaje viaje entre mundos. Decide el propietario.
+- Los nombres son la identidad (sin contraseña); el código de invitación no es una contraseña.
+- Internet por código: falta probar UPnP con un router real y jugar con latencia real. Un servidor intermediario cuesta dinero.
+- La caída, el frío y el hambre del invitado los calcula su equipo.
+- Quedan teclas fijas (Esc, P, Start, B, H, F1–F12) y el texto grande no llega a algunos elementos dibujados a mano.

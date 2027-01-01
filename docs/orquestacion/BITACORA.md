@@ -146,3 +146,4 @@
 8. Flojo: en mundos antiguos un jefe puede quedar a ~150 m del inicio.
 9. Faltan los trofeos como objetos (hoy solo iconos); cantidades sin equilibrar jugando.
 10. Nadie ha peleado un jefe jugando, ni visto las pantallas del faro y los logros.
+- 2027-01-01 · ORCHESTRATOR_32, etapa 10, primera tanda · Sonnet ×3: red segura (~392 mil), controles y accesibilidad (~225 mil), guardado (~128 mil); unidos · 61 de 61 pruebas en verde
