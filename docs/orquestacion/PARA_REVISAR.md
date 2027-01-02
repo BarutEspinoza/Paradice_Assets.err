@@ -80,3 +80,8 @@
 - Quedan 8 árboles y el farol con 1 vista (darles 4 costaría ~150 MB de memoria).
 - Nadie ha escuchado el tema del menú.
 - Memoria y fotogramas en un equipo real sin medir (ver `RENDIMIENTO.md`).
+
+## Boceto de luz y efectos
+- Hierba instanciada, sombras de sol proyectadas, brillo de fuegos, rayos y color, sobre el pixel art. No está en el juego: espera aprobación.
+- Rayos y sombras se ven aunque llueva; al integrarlo deben depender del clima, la hora y la capa.
+- Rendimiento sin medir en un equipo con tarjeta gráfica.
