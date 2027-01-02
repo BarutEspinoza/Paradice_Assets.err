@@ -4,7 +4,7 @@ extends UIScreen
 ## Ajustes: vídeo, audio, controles e idioma (bocetos 05, 06 y 07). Se usa en el título y en la pausa.
 
 const TABS := [["Vídeo", 68], ["Audio", 68], ["Controles", 104], ["Accesibilidad", 134], ["Idioma", 76]]
-const VIDEO_ROWS := ["modo", "resolucion", "vsync", "fps", "escala", "entera"]
+const VIDEO_ROWS := ["modo", "resolucion", "vsync", "fps", "escala", "entera", "efectos", "destello"]
 const AUDIO_ROWS := [["Volumen general", "general"], ["Música", "musica"], ["Efectos", "efectos"], ["Ambiente", "ambiente"]]
 
 var main: Node
@@ -75,9 +75,9 @@ func _row(p: Control, i: int, text: String, y0: float, step: float) -> float:
 
 func _video(p: Control) -> void:
 	var v: Dictionary = Settings.data["video"]
-	var names := ["Modo de pantalla", "Resolución", "Sincronización vertical", "Límite de FPS", "Escala de la interfaz", "Píxel perfecto (escala entera)"]
+	var names := ["Modo de pantalla", "Resolución", "Sincronización vertical", "Límite de FPS", "Escala de la interfaz", "Píxel perfecto (escala entera)", "Efectos de luz y hierba", "Brillo de las luces"]
 	for i in names.size():
-		var y := _row(p, i, names[i], 105, 49)
+		var y := _row(p, i, names[i], 105, 44)
 		var key: String = VIDEO_ROWS[i]
 		match key:
 			"modo":
@@ -87,7 +87,11 @@ func _video(p: Control) -> void:
 					var w: float = [120.0, 152.0, 120.0][j]
 					_choice(p, "modo%d" % j, labels[j], bx, y, w, v["modo"] == Settings.MODES[j], _set_video.bind("modo", Settings.MODES[j], "modo%d" % j))
 					bx += w + 4
-			"vsync", "entera":
+			"destello":
+				for j in 2:
+					_choice(p, "destello%d" % j, ["Redondo", "Anamórfico"][j], 368.0 + j * 202, y, 198,
+						v[key] == ["redondo", "anamorfico"][j], _set_video.bind(key, ["redondo", "anamorfico"][j], "destello%d" % j))
+			"vsync", "entera", "efectos":
 				for j in 2:
 					_choice(p, "%s%d" % [key, j], ["Sí", "No"][j], 368.0 + j * 202, y, 198, v[key] == (j == 0), _set_video.bind(key, j == 0, "%s%d" % [key, j]))
 			_:

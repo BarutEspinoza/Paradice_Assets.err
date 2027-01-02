@@ -113,6 +113,19 @@ func _sync() -> void:
 					bucket.append(Vector3(x, z, r * r))
 					_cells[key] = bucket
 
+## Luces colocadas a menos de `r` metros, las más cercanas primero: [x, z, radio, altura] (para el halo).
+func sources_near(pos: Vector2, r: float) -> Array:
+	if world == null or not world.started:
+		return []
+	_sync()
+	var res: Array = []
+	for l in _list:
+		if Vector2(l[0], l[1]).distance_squared_to(pos) <= r * r:
+			var spec: Dictionary = cfg["luces"][l[2]]
+			res.append([l[0], l[1], float(spec["radio"]), float(spec.get("altura", 0.8))])
+	res.sort_custom(func(a, b): return Vector2(a[0], a[1]).distance_squared_to(pos) < Vector2(b[0], b[1]).distance_squared_to(pos))
+	return res
+
 # ------------------------------------------------------------------ cielo
 static func _col(a: Array) -> Color:
 	return Color(float(a[0]), float(a[1]), float(a[2]))

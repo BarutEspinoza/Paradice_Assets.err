@@ -7,6 +7,7 @@ const PORT := 7777
 const Invite := preload("res://scripts/net/invite.gd")
 const PortOpener := preload("res://scripts/net/port_opener.gd")
 const Tutorial := preload("res://scripts/tutorial/tutorial.gd")
+const Efectos := preload("res://scripts/fx/efectos.gd")
 const AUTOSAVE_S := 120.0
 const DIST := 300.0
 const CAM_STICK_SPEED := 2.0   # rad/s con el stick derecho a tope
@@ -30,6 +31,7 @@ var cam: Camera3D
 var hud: HUD
 var ui: EcoUI
 var tutorial: Tutorial
+var fx: Node3D                   # efectos de imagen (hierba, sombras, brillo)
 var local_player: Player
 var cam_yaw := 0.0
 var cam_target := 0.0
@@ -118,6 +120,10 @@ func _ready() -> void:
 	tutorial = Tutorial.new()
 	hud.game.add_child(tutorial)
 	tutorial.setup(self)
+	if render_enabled:
+		fx = Efectos.new()
+		add_child(fx)
+		fx.setup(self)
 	hud.exit_pressed.connect(back_to_menu)
 	hud.resume_pressed.connect(_set_pause.bind(false))
 	hud.save_pressed.connect(save_game)

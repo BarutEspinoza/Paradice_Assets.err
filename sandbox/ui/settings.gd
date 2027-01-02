@@ -5,7 +5,8 @@ extends RefCounted
 
 const BUSES := {"general": "Master", "musica": "Musica", "efectos": "Efectos", "ambiente": "Ambiente"}
 const DEFAULTS := {
-	"video": {"modo": "ventana", "resolucion": "1280x720", "vsync": true, "fps": 144, "escala": 100, "entera": false},
+	"video": {"modo": "ventana", "resolucion": "1280x720", "vsync": true, "fps": 144, "escala": 100, "entera": false,
+		"efectos": true, "destello": "redondo"},
 	"audio": {"general": 80, "musica": 60, "efectos": 90, "ambiente": 70, "silenciar_sin_foco": true},
 	"accesibilidad": {"texto": 100, "contraste": false, "sin_destellos": false, "subtitulos": false, "ayuda_apuntado": false},
 	"controles": {"teclado": {}, "mando": {}},
