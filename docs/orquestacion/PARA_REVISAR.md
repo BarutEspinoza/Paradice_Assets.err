@@ -85,3 +85,5 @@
 - Hierba instanciada, sombras de sol proyectadas, brillo de fuegos, rayos y color, sobre el pixel art. No está en el juego: espera aprobación.
 - Rayos y sombras se ven aunque llueva; al integrarlo deben depender del clima, la hora y la capa.
 - Rendimiento sin medir en un equipo con tarjeta gráfica.
+- (2027-01-02) Los efectos ya están en el juego. Falta medir fotogramas con tarjeta gráfica; coste de CPU medido: hierba 4 ms como máximo, sombras 7 ms como máximo.
+- Fallo visual anterior a los efectos: franjas verdes verticales en algunos desniveles y rampas.

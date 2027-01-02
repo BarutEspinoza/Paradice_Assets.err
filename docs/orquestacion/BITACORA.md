@@ -163,3 +163,4 @@
 10. Ejecutables, publicar, unir a `main` y servidor de pago piden permiso.
 - 2027-01-01 · ORCHESTRATOR_32 · el propietario pidió el ejecutable: Windows x86_64 generado en el contenedor (`sandbox/tools/exportar.sh`), no se sube al repositorio. Comprobado el equivalente de Linux (arranca, dibujos y 831 sonidos cargan); el .exe no se ha ejecutado · sin subagentes
 - 2027-01-02 · ORCHESTRATOR_32 · boceto de luz y efectos pedido por el propietario (`sandbox/tools/boceto_luz.gd`), fuera del juego · sin subagentes
+- 2027-01-02 · ORCHESTRATOR_32 · efectos de imagen en el juego (brillo redondo, anamórfico opcional), pedido del propietario · 65 pruebas en verde; `test_milicia` mostró un error una vez y pasó 2 repeticiones (intermitente) · sin subagentes
