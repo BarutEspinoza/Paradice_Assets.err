@@ -2,7 +2,7 @@
 extends SceneTree
 ## BOCETO, no forma parte del juego: captura la misma escena antes y después de añadir hierba instanciada,
 ## sombras de sol, brillo en las luces, rayos y gradación de color. Mantiene el pixel art.
-## Uso (con pantalla o xvfb): SALIDA=<carpeta> godot --path . --resolution 1280x720 -s tools/boceto_luz.gd
+## Uso (con pantalla o xvfb): [ANAMORFICO=1] SALIDA=<carpeta> godot --path . --resolution 1280x720 -s tools/boceto_luz.gd
 
 const SUN := Vector2(0.85, 0.35)     # hacia dónde caen las sombras en el suelo (x, z)
 
@@ -212,6 +212,7 @@ uniform vec4 fires[8];          // x, y (uv), radio (en altos de pantalla), fuer
 uniform int count;
 uniform float rays;
 uniform float bloom;
+uniform float ana;               // 1 = destellos horizontales de lente anamórfica
 uniform vec3 shadow_tint;
 uniform vec3 light_tint;
 uniform float aspect = 1.7778;
@@ -239,6 +240,16 @@ void fragment() {
 		vec2 d = (SCREEN_UV - fires[i].xy) * vec2(aspect, 1.0);
 		float k = length(d) / fires[i].z;
 		c += vec3(1.0, 0.55, 0.18) * (exp(-k * k * 5.0) * 0.55 + exp(-k * k * 40.0) * 0.45) * fires[i].w;
+	}
+	if (ana > 0.0) {
+		for (int i = 0; i < count; i++) {
+			vec2 d = (SCREEN_UV - fires[i].xy) * vec2(aspect, 1.0);
+			float len = fires[i].z * 2.4;
+			float core_line = exp(-pow(d.y / 0.0035, 2.0)) * exp(-abs(d.x) / (len * 0.75));
+			float soft_line = exp(-pow(d.y / 0.018, 2.0)) * exp(-abs(d.x) / (len * 0.5));
+			vec3 tint = mix(vec3(1.0, 0.62, 0.3), vec3(0.3, 0.55, 1.0), smoothstep(0.03, 0.3, abs(d.x)));
+			c += tint * (core_line * 0.85 + soft_line * 0.3) * fires[i].w * ana;
+		}
 	}
 	float band = SCREEN_UV.x * aspect - SCREEN_UV.y * 0.75;
 	float beam = smoothstep(0.45, 0.95, smooth_n(band * 7.0 + TIME * 0.05) * 0.6 + smooth_n(band * 17.0 - TIME * 0.08) * 0.4);
@@ -270,6 +281,7 @@ void fragment() {
 		fires.append(Vector4.ZERO)
 	mat.set_shader_parameter("fires", fires)
 	mat.set_shader_parameter("count", count)
+	mat.set_shader_parameter("ana", 1.0 if OS.get_environment("ANAMORFICO") == "1" else 0.0)
 	mat.set_shader_parameter("rays", 0.04 if night else 0.2)
 	mat.set_shader_parameter("bloom", 0.5 if night else 0.3)
 	mat.set_shader_parameter("shadow_tint", Vector3(0.9, 0.94, 1.18) if night else Vector3(0.93, 0.92, 1.1))
